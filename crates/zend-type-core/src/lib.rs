@@ -4745,6 +4745,83 @@ pub fn verify_error_given_none(value_present: bool)
     !value_present
 }
 
+
+/// zend_execute.c scalar-hint decisions: type mask
+/// bits are 1<<type (long 16, double 32, string 64,
+/// bool 12); weak hints try long (numeric strings
+/// split long/double when both allowed), then double,
+/// string, bool; strict hints only widen long to
+/// double; weak null passes for internal args when
+/// any scalar bit is set; unhandled match falls back
+/// to the type name when args are ignored, a string
+/// value meets a zero limit, or appending fails;
+/// asymmetric visibility wording keys on private(set)
+/// 1<<12 then readonly 1<<7.
+pub fn weak_hint_long(mask: u32) -> bool {
+    mask & 16 != 0
+}
+pub fn weak_hint_numeric_string(mask: u32, ztype: i32)
+    -> bool {
+    mask & 32 != 0 && ztype == 6
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum WeakNumeric {
+    Long,
+    Double,
+    None,
+}
+pub fn weak_numeric_result(ztype: i32) -> WeakNumeric {
+    match ztype {
+        4 => WeakNumeric::Long,
+        5 => WeakNumeric::Double,
+        _ => WeakNumeric::None,
+    }
+}
+pub fn weak_hint_double(mask: u32) -> bool {
+    mask & 32 != 0
+}
+pub fn weak_hint_string(mask: u32) -> bool {
+    mask & 64 != 0
+}
+pub fn weak_hint_bool(mask: u32) -> bool {
+    mask & 12 == 12
+}
+pub fn weak_hint_bool_type_info(bval: bool) -> u32 {
+    if bval { 3 } else { 2 }
+}
+pub fn strict_hint_reject(mask: u32, ztype: i32)
+    -> bool {
+    mask & 32 == 0 || ztype != 4
+}
+pub fn weak_null_internal(is_internal: bool,
+    mask: u32) -> bool {
+    is_internal && mask & (8 | 4 | 16 | 32 | 64) != 0
+}
+pub fn match_unhandled_type_only(ignore_args: bool,
+    ztype: i32, max_len: i64, append_failed: bool)
+    -> bool {
+    ignore_args || (ztype == 6 && max_len == 0)
+        || append_failed
+}
+pub fn asymmetric_visibility_literal(flags: u32)
+    -> &'static [u8] {
+    if flags & (1 << 12) != 0 {
+        b"private(set)\0"
+    } else if flags & (1 << 7) != 0 {
+        b"protected(set) readonly\0"
+    } else {
+        b"protected(set)\0"
+    }
+}
+pub fn asymmetric_scope_literal(scope_present: bool)
+    -> &'static [u8] {
+    if scope_present {
+        b"scope \0"
+    } else {
+        b"global scope\0"
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7102,5 +7179,43 @@ mod tests {
         assert!(!cu(false, true, 2));
         assert!(hs(true) && !hs(false));
         assert!(gn(false) && !gn(true));
+    }
+
+    #[test]
+    fn scalar_hint_vectors() {
+        use super::{weak_hint_long as wl,
+            weak_hint_numeric_string as wn,
+            weak_numeric_result as wr, WeakNumeric,
+            weak_hint_double as wd,
+            weak_hint_string as ws,
+            weak_hint_bool as wb,
+            weak_hint_bool_type_info as wt,
+            strict_hint_reject as sr,
+            weak_null_internal as ni,
+            match_unhandled_type_only as mt,
+            asymmetric_visibility_literal as av,
+            asymmetric_scope_literal as asl};
+        assert!(wl(16) && !wl(32));
+        assert!(wn(48, 6) && !wn(16, 6) && !wn(48, 4));
+        assert_eq!(wr(4), WeakNumeric::Long);
+        assert_eq!(wr(5), WeakNumeric::Double);
+        assert_eq!(wr(6), WeakNumeric::None);
+        assert!(wd(32) && ws(64) && !ws(32));
+        assert!(wb(12) && !wb(4));
+        assert_eq!(wt(true), 3);
+        assert_eq!(wt(false), 2);
+        assert!(sr(16, 4) && sr(32, 5) && !sr(32, 4));
+        assert!(ni(true, 16) && !ni(true, 128)
+            && !ni(false, 16));
+        assert!(mt(true, 4, 5, false));
+        assert!(mt(false, 6, 0, false));
+        assert!(mt(false, 4, 5, true));
+        assert!(!mt(false, 4, 5, false));
+        assert_eq!(av(1 << 12), &b"private(set)\0"[..]);
+        assert_eq!(av(1 << 7),
+            &b"protected(set) readonly\0"[..]);
+        assert_eq!(av(0), &b"protected(set)\0"[..]);
+        assert_eq!(asl(true), &b"scope \0"[..]);
+        assert_eq!(asl(false), &b"global scope\0"[..]);
     }
 }

@@ -5017,20 +5017,27 @@ unsafe extern "C" fn zend_verify_weak_scalar_type_hint(
     let mut dval: ::core::ffi::c_double = 0.;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut bval: bool = false;
-    if type_mask & MAY_BE_LONG as uint32_t != 0 {
-        if type_mask & MAY_BE_DOUBLE as uint32_t != 0
-            && zval_get_type(arg) as ::core::ffi::c_int == IS_STRING
-        {
+    if crate::zend_type_core::weak_hint_long(type_mask) {
+        if crate::zend_type_core::weak_hint_numeric_string(
+            type_mask,
+            zval_get_type(arg) as ::core::ffi::c_int,
+        ) {
             let mut type_0: uint8_t =
                 is_numeric_str_function((*arg).value.str_0, &raw mut lval, &raw mut dval);
-            if type_0 as ::core::ffi::c_int == IS_LONG {
+            if crate::zend_type_core::weak_numeric_result(
+                type_0 as ::core::ffi::c_int,
+            ) == crate::zend_type_core::WeakNumeric::Long
+            {
                 zend_string_release((*arg).value.str_0 as *mut zend_string);
                 let mut __z: *mut zval = arg;
                 (*__z).value.lval = lval;
                 (*__z).u1.type_info = IS_LONG as uint32_t;
                 return 1 as ::core::ffi::c_int != 0;
             }
-            if type_0 as ::core::ffi::c_int == IS_DOUBLE {
+            if crate::zend_type_core::weak_numeric_result(
+                type_0 as ::core::ffi::c_int,
+            ) == crate::zend_type_core::WeakNumeric::Double
+            {
                 zend_string_release((*arg).value.str_0 as *mut zend_string);
                 let mut __z_0: *mut zval = arg;
                 (*__z_0).value.dval = dval;
@@ -5043,13 +5050,13 @@ unsafe extern "C" fn zend_verify_weak_scalar_type_hint(
             (*__z_1).value.lval = lval;
             (*__z_1).u1.type_info = IS_LONG as uint32_t;
             return 1 as ::core::ffi::c_int != 0;
-        } else if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        } else if crate::zend_type_core::wrong_assign_exception_pending(
+            !executor_globals.exception.is_null(),
+        ) {
             return 0 as ::core::ffi::c_int != 0;
         }
     }
-    if type_mask & MAY_BE_DOUBLE as uint32_t != 0
+    if crate::zend_type_core::weak_hint_double(type_mask)
         && zend_parse_arg_double_weak(arg, &raw mut dval, 0 as uint32_t) as ::core::ffi::c_int != 0
     {
         zval_ptr_dtor(arg as *mut zval);
@@ -5058,20 +5065,19 @@ unsafe extern "C" fn zend_verify_weak_scalar_type_hint(
         (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
         return 1 as ::core::ffi::c_int != 0;
     }
-    if type_mask & MAY_BE_STRING as uint32_t != 0
+    if crate::zend_type_core::weak_hint_string(type_mask)
         && zend_parse_arg_str_weak(arg, &raw mut str, 0 as uint32_t) as ::core::ffi::c_int != 0
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if type_mask & MAY_BE_BOOL as uint32_t == MAY_BE_BOOL as uint32_t
+    if crate::zend_type_core::weak_hint_bool(type_mask)
         && zend_parse_arg_bool_weak(arg, &raw mut bval, 0 as uint32_t) as ::core::ffi::c_int != 0
     {
         zval_ptr_dtor(arg as *mut zval);
-        (*arg).u1.type_info = (if bval as ::core::ffi::c_int != 0 {
-            IS_TRUE
-        } else {
-            IS_FALSE
-        }) as uint32_t;
+        (*arg).u1.type_info =
+            crate::zend_type_core::weak_hint_bool_type_info(
+                bval,
+            );
         return 1 as ::core::ffi::c_int != 0;
     }
     return 0 as ::core::ffi::c_int != 0;
@@ -5083,21 +5089,21 @@ pub unsafe extern "C" fn zend_verify_scalar_type_hint(
     mut strict: bool,
     mut is_internal_arg: bool,
 ) -> bool {
-    if strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if type_mask & MAY_BE_DOUBLE as uint32_t == 0
-            || zval_get_type(arg) as ::core::ffi::c_int != IS_LONG
-        {
+    if strict {
+        if crate::zend_type_core::strict_hint_reject(
+            type_mask,
+            zval_get_type(arg) as ::core::ffi::c_int,
+        ) {
             return 0 as ::core::ffi::c_int != 0;
         }
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    } else if crate::zend_type_core::cast_scalar_path(
+        zval_get_type(arg) as ::core::ffi::c_int,
+    ) == false
     {
-        return is_internal_arg as ::core::ffi::c_int != 0
-            && type_mask
-                & (MAY_BE_TRUE | MAY_BE_FALSE | MAY_BE_LONG | MAY_BE_DOUBLE | MAY_BE_STRING)
-                    as uint32_t
-                != 0;
+        return crate::zend_type_core::weak_null_internal(
+            is_internal_arg,
+            type_mask,
+        );
     }
     return zend_verify_weak_scalar_type_hint(type_mask, arg);
 }
@@ -5126,7 +5132,9 @@ pub unsafe extern "C" fn zend_verify_property_type_error(
     mut property: *const zval,
 ) {
     let mut type_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::wrong_assign_exception_pending(
+        !executor_globals.exception.is_null(),
+    ) {
         return;
     }
     type_str = zend_type_to_string((*info).type_0);
@@ -5146,7 +5154,9 @@ pub unsafe extern "C" fn zend_magic_get_property_type_inconsistency_error(
     mut info: *const zend_property_info,
     mut property: *const zval,
 ) {
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::wrong_assign_exception_pending(
+        !executor_globals.exception.is_null(),
+    ) {
         return;
     }
     let mut type_str: *mut zend_string = zend_type_to_string((*info).type_0);
@@ -5168,11 +5178,25 @@ pub unsafe extern "C" fn zend_match_unhandled_error(mut value: *const zval) {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if executor_globals.exception_ignore_args as ::core::ffi::c_int != 0
-        || zval_get_type(value) as ::core::ffi::c_int == IS_STRING && max_len == 0 as zend_long
-        || smart_str_append_zval(&raw mut msg, value, max_len as size_t) as ::core::ffi::c_int
-            != SUCCESS as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::match_unhandled_type_only(
+        executor_globals.exception_ignore_args
+            as ::core::ffi::c_int
+            != 0,
+        zval_get_type(value) as ::core::ffi::c_int,
+        max_len,
+        executor_globals.exception_ignore_args
+            as ::core::ffi::c_int
+            == 0
+            && !(zval_get_type(value) as ::core::ffi::c_int
+                == IS_STRING
+                && max_len == 0 as zend_long)
+            && smart_str_append_zval(
+                &raw mut msg,
+                value,
+                max_len as size_t,
+            ) as ::core::ffi::c_int
+                != SUCCESS as ::core::ffi::c_int,
+    ) {
         smart_str_appendl(
             &raw mut msg,
             b"of type \0" as *const u8 as *const ::core::ffi::c_char,
@@ -5255,14 +5279,11 @@ pub unsafe extern "C" fn zend_asymmetric_visibility_property_modification_error(
         scope =
             zend_get_called_scope(executor_globals.current_execute_data as *mut zend_execute_data);
     }
-    let mut visibility: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if (*prop_info).flags & ZEND_ACC_PRIVATE_SET as uint32_t != 0 {
-        visibility = b"private(set)\0" as *const u8 as *const ::core::ffi::c_char;
-    } else if (*prop_info).flags & ZEND_ACC_READONLY as uint32_t != 0 {
-        visibility = b"protected(set) readonly\0" as *const u8 as *const ::core::ffi::c_char;
-    } else {
-        visibility = b"protected(set)\0" as *const u8 as *const ::core::ffi::c_char;
-    }
+    let mut visibility: *const ::core::ffi::c_char =
+        crate::zend_type_core::asymmetric_visibility_literal(
+            (*prop_info).flags,
+        )
+        .as_ptr() as *const ::core::ffi::c_char;
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot %s %s property %s::$%s from %s%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5270,11 +5291,10 @@ pub unsafe extern "C" fn zend_asymmetric_visibility_property_modification_error(
         visibility,
         &raw mut (*(*(*prop_info).ce).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*prop_info).name).val as *mut ::core::ffi::c_char,
-        if !scope.is_null() {
-            b"scope \0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"global scope\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::asymmetric_scope_literal(
+            !scope.is_null(),
+        )
+        .as_ptr() as *const ::core::ffi::c_char,
         if !scope.is_null() {
             &raw mut (*(*scope).name).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
