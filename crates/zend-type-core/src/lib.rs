@@ -6034,6 +6034,10 @@ pub fn fn_call_via_trampoline(fn_flags: u32) -> bool { fn_flags & (1 << 18) != 0
 /// Generator/yield extended_value kind tests (exact values).
 pub fn extended_returns_function(extended_value: u32) -> bool { extended_value == 1 }
 pub fn extended_returns_value(extended_value: u32) -> bool { extended_value == 2 }
+
+/// Exact type-info mask tests (only-long / only-double).
+pub fn info_is_may_be_long(info: u32) -> bool { info == (1 << 4) }
+pub fn info_is_may_be_double(info: u32) -> bool { info == (1 << 5) }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9264,5 +9268,13 @@ mod tests {
         assert!(!crate::extended_returns_function(3));
         assert!(crate::extended_returns_value(2));
         assert!(!crate::extended_returns_value(0));
+    }
+
+    #[test]
+    fn info_may_be_cases() {
+        assert!(crate::info_is_may_be_long(1 << 4));
+        assert!(!crate::info_is_may_be_long((1 << 4) | (1 << 5)));
+        assert!(crate::info_is_may_be_double(1 << 5));
+        assert!(!crate::info_is_may_be_double(0));
     }
 }
