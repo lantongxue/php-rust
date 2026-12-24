@@ -17933,11 +17933,10 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
     } else {
         ZEND_ACC_NODISCARD
     }) as uint32_t;
-    if ((*fbc).common.fn_flags
-        & (((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t | no_discard)
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::do_fcall_warn_needed(
+        (*fbc).common.fn_flags,
+        no_discard,
+    ) {
         if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
             zend_deprecated_function(fbc);
         }
@@ -17945,18 +17944,20 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
             zend_nodiscard_function(fbc);
         }
         if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if ((*call).This.u1.type_info
-                & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::call_info_release_this(
+                (*call).This.u1.type_info,
+            ) {
                 zend_object_release(
                     ((*call).func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
             }
-            if (*opline).result_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::result_type_is_var_tmp(
+                (*opline).result_type as ::core::ffi::c_int,
+                IS_VAR,
+                IS_TMP_VAR,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -17976,10 +17977,9 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
     }
     match current_block {
         13472856163611868459 => {
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::func_type_is_user(
+                (*fbc).type_0 as ::core::ffi::c_int,
+            ) {
                 ret = ::core::ptr::null_mut::<zval>();
                 (*call).prev_execute_data = execute_data as *mut zend_execute_data;
                 execute_data = call;
@@ -18094,11 +18094,10 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
     } else {
         ZEND_ACC_NODISCARD
     }) as uint32_t;
-    if ((*fbc).common.fn_flags
-        & (((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t | no_discard)
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::do_fcall_warn_needed(
+        (*fbc).common.fn_flags,
+        no_discard,
+    ) {
         if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
             zend_deprecated_function(fbc);
         }
@@ -18106,18 +18105,20 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
             zend_nodiscard_function(fbc);
         }
         if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if ((*call).This.u1.type_info
-                & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::call_info_release_this(
+                (*call).This.u1.type_info,
+            ) {
                 zend_object_release(
                     ((*call).func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
             }
-            if (*opline).result_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::result_type_is_var_tmp(
+                (*opline).result_type as ::core::ffi::c_int,
+                IS_VAR,
+                IS_TMP_VAR,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -18137,10 +18138,9 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
     }
     match current_block {
         13472856163611868459 => {
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::func_type_is_user(
+                (*fbc).type_0 as ::core::ffi::c_int,
+            ) {
                 ret = ::core::ptr::null_mut::<zval>();
                 ret = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -18258,11 +18258,10 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
     } else {
         ZEND_ACC_NODISCARD
     }) as uint32_t;
-    if ((*fbc).common.fn_flags
-        & (((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t | no_discard)
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::do_fcall_warn_needed(
+        (*fbc).common.fn_flags,
+        no_discard,
+    ) {
         if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
             zend_deprecated_function(fbc);
         }
@@ -18270,18 +18269,20 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
             zend_nodiscard_function(fbc);
         }
         if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if ((*call).This.u1.type_info
-                & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::call_info_release_this(
+                (*call).This.u1.type_info,
+            ) {
                 zend_object_release(
                     ((*call).func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
             }
-            if (*opline).result_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::result_type_is_var_tmp(
+                (*opline).result_type as ::core::ffi::c_int,
+                IS_VAR,
+                IS_TMP_VAR,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -18301,10 +18302,9 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
     }
     match current_block {
         13472856163611868459 => {
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::func_type_is_user(
+                (*fbc).type_0 as ::core::ffi::c_int,
+            ) {
                 ret = ::core::ptr::null_mut::<zval>();
                 if (*opline).result_type as ::core::ffi::c_int != IS_UNUSED {
                     ret = (execute_data as *mut ::core::ffi::c_char)

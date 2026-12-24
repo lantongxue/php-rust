@@ -5717,6 +5717,15 @@ pub fn func_type_is_user(func_type: i32) -> bool {
     func_type == 2
 }
 
+
+/// zend_execute.c DO_FCALL handler decisions: on the
+/// warning-exception path a call frame carrying
+/// RELEASE_THIS (1<<22) releases its object before
+/// the result slot is undefed.
+pub fn call_info_release_this(call_info: u32) -> bool {
+    call_info & (1 << 22) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8602,5 +8611,12 @@ mod tests {
         assert!(vt(4, 4, 8) && vt(8, 4, 8));
         assert!(!vt(2, 4, 8) && !vt(0, 4, 8));
         assert!(fu(2) && !fu(1) && !fu(3));
+    }
+
+    #[test]
+    fn do_fcall_vectors() {
+        use super::call_info_release_this as rt;
+        assert!(rt(1 << 22) && rt((1 << 22) | 1));
+        assert!(!rt(1 << 21) && !rt(0));
     }
 }
