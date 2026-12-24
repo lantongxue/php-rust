@@ -9118,4 +9118,9 @@ mod tests {
     fn type_info_flags_more_cases() {
         assert!(crate::type_info_has_flags(0x100));
     }
+
+    #[test]
+    fn ptr_result_variants_cases() {
+        assert!(crate::ptr_is_absent(true));
+    }
 }

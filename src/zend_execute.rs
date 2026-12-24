@@ -9988,7 +9988,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
                 if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     if !check_type_array_assignable((*prop_info).type_0) {
                         zend_throw_auto_init_in_prop_error(prop_info);
-                        if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                        if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                             (*result).u1.type_info = _IS_ERROR as uint32_t;
                         }
                         return 0 as ::core::ffi::c_int != 0;
@@ -10004,7 +10004,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
                             != 0 as uint32_t)
                         {
                             zend_throw_access_uninit_prop_by_ref_error(prop_info);
-                            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                                 (*result).u1.type_info = _IS_ERROR as uint32_t;
                             }
                             return 0 as ::core::ffi::c_int != 0;
@@ -10766,7 +10766,7 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
             );
         }
     }
-    if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return ::core::ptr::null_mut::<zval>();
     }
     *prop_info = property_info;
@@ -10860,7 +10860,7 @@ unsafe extern "C" fn zend_fetch_static_property_address(
             opline,
             execute_data,
         );
-        if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return ::core::ptr::null_mut::<zval>();
         }
     }
@@ -10906,7 +10906,7 @@ pub unsafe extern "C" fn zend_fetch_static_property(
         opline,
         execute_data,
     );
-    if crate::zend_type_core::ptr_is_present(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if flags != 0
             && crate::zend_type_core::prop_type_mask_typed(
             (*property_info).type_0.type_mask,
@@ -18422,7 +18422,7 @@ unsafe extern "C" fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut return_value: *mut zval = (*execute_data).return_value;
-    if !return_value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(return_value.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
         let mut gen_execute_data: *mut zend_execute_data =
             ::core::ptr::null_mut::<zend_execute_data>();
@@ -20303,7 +20303,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                     }
                 } else {
                     let mut _pz_0: *mut zval = arg;
-                    if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     let mut _ref_0: *mut zend_reference = (if 0 != 0 {
@@ -20706,7 +20706,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                             val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                         }
                         let mut _pz_0: *mut zval = val;
-                        if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
                         {
                             zval_addref_p(_pz_0 as *mut zval);
                         }
@@ -23878,7 +23878,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
                     name = (*_p_0).key as *mut zend_string;
                     param_0 = _z_0;
                     let mut _pz_0: *mut zval = param_0;
-                    if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     zend_hash_add_new(
@@ -24575,7 +24575,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
     {
         (*execute_data).opline = opline as *const zend_op;
         retval_ptr = _zval_undefined_op1(execute_data);
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
         }
     } else if return_value.is_null() {
@@ -24793,7 +24793,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
     {
         (*execute_data).opline = opline as *const zend_op;
         retval_ptr = _zval_undefined_op1(execute_data);
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
         }
     } else if return_value.is_null() {
@@ -25006,7 +25006,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
         );
         retval_ptr = (opline as *mut ::core::ffi::c_char)
             .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             if IS_CONST == IS_VAR
                 && (zval_get_type(retval_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -25120,7 +25120,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
                     b"Only variable references should be returned by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     let mut _ref_0: *mut zend_reference = (if 0 != 0 {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -25235,7 +25235,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
         match current_block_72 {
             11739054925370445424 => {}
             _ => {
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
@@ -25549,7 +25549,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
                     b"Only variable references should be returned by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     let mut _ref_0: *mut zend_reference = (if 0 != 0 {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -25670,7 +25670,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
         match current_block_88 {
             12705158477165241210 => {}
             _ => {
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
@@ -33577,7 +33577,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -35168,7 +35168,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35191,7 +35191,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35213,7 +35213,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -35236,7 +35236,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35260,7 +35260,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if result.is_null() {
+                if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35283,7 +35283,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
                     .u1
-                    .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                    .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
             }
             return opline;
@@ -35310,7 +35310,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35334,7 +35334,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35358,7 +35358,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -35379,7 +35379,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35403,7 +35403,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35427,7 +35427,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -35466,7 +35466,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35489,7 +35489,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35511,7 +35511,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -35543,7 +35543,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35567,7 +35567,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -35591,7 +35591,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -40124,7 +40124,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -42591,7 +42591,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -46337,7 +46337,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -65063,7 +65063,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
     {
         (*execute_data).opline = opline as *const zend_op;
         retval_ptr = _zval_undefined_op1(execute_data);
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
         }
     } else if return_value.is_null() {
@@ -65388,7 +65388,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
                     b"Only variable references should be returned by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     let mut _ref_0: *mut zend_reference = (if 0 != 0 {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -65509,7 +65509,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
         match current_block_75 {
             15514718523126015390 => {}
             _ => {
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
@@ -68014,7 +68014,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -68705,7 +68705,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68728,7 +68728,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68750,7 +68750,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -68773,7 +68773,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68797,7 +68797,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if result.is_null() {
+                if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68820,7 +68820,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
                     .u1
-                    .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                    .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
             }
             return opline;
@@ -68852,7 +68852,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68876,7 +68876,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68900,7 +68900,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -68926,7 +68926,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68950,7 +68950,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -68974,7 +68974,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -69013,7 +69013,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -69036,7 +69036,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -69058,7 +69058,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -69095,7 +69095,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -69119,7 +69119,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -69143,7 +69143,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -69637,7 +69637,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -71155,7 +71155,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -72240,7 +72240,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -73442,7 +73442,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
     {
         (*execute_data).opline = opline as *const zend_op;
         retval_ptr = _zval_undefined_op1(execute_data);
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
         }
     } else if return_value.is_null() {
@@ -73767,7 +73767,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
                     b"Only variable references should be returned by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     let mut _ref_0: *mut zend_reference = (if 0 != 0 {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -73888,7 +73888,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
         match current_block_75 {
             15514718523126015390 => {}
             _ => {
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
@@ -84949,7 +84949,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -85948,7 +85948,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -85971,7 +85971,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -85993,7 +85993,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -86016,7 +86016,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86040,7 +86040,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if result.is_null() {
+                if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86063,7 +86063,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
                     .u1
-                    .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                    .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
             }
             return opline;
@@ -86095,7 +86095,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86119,7 +86119,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86143,7 +86143,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -86169,7 +86169,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86193,7 +86193,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86217,7 +86217,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -86256,7 +86256,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86279,7 +86279,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86301,7 +86301,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -86338,7 +86338,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86362,7 +86362,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -86386,7 +86386,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -93228,7 +93228,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -99565,7 +99565,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -107154,7 +107154,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -129630,7 +129630,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
     {
         (*execute_data).opline = opline as *const zend_op;
         retval_ptr = _zval_undefined_op1(execute_data);
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
         }
     } else if return_value.is_null() {
@@ -129837,7 +129837,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
                 as *const ::core::ffi::c_char,
         );
         retval_ptr = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-        if !return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
             if IS_CV == IS_VAR
                 && (zval_get_type(retval_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -129951,7 +129951,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
                     b"Only variable references should be returned by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     let mut _ref_0: *mut zend_reference = (if 0 != 0 {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -130066,7 +130066,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
         match current_block_72 {
             11739054925370445424 => {}
             _ => {
-                if !return_value.is_null() {
+                if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
                     if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
@@ -143042,7 +143042,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -144949,7 +144949,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -144972,7 +144972,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -144994,7 +144994,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -145017,7 +145017,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145041,7 +145041,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if result.is_null() {
+                if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                     opline = opline.offset(2 as ::core::ffi::c_int as isize);
                 } else {
                     opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145064,7 +145064,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
                     .u1
-                    .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                    .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
             }
             return opline;
@@ -145090,7 +145090,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145114,7 +145114,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145138,7 +145138,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -145159,7 +145159,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145183,7 +145183,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145207,7 +145207,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -145246,7 +145246,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if crate::zend_type_core::ptr_is_present(result.is_null()) {
+            if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145269,7 +145269,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result.is_null() {
+            if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145291,7 +145291,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -145322,7 +145322,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if crate::zend_type_core::ptr_is_present(result.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145346,7 +145346,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         opline = opline.offset(2 as ::core::ffi::c_int as isize);
                     } else {
                         opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -145370,7 +145370,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                         as *mut zval))
                         .u1
                         .type_info =
-                        (if crate::zend_type_core::ptr_is_present(result.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                        (if crate::zend_type_core::ptr_is_present(crate::zend_type_core::ptr_is_absent(result.is_null())) { IS_TRUE } else { IS_FALSE }) as uint32_t;
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
@@ -154584,7 +154584,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -160217,7 +160217,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -170924,7 +170924,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = expr_ptr;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             } else if (zval_get_type(expr_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
