@@ -12686,7 +12686,7 @@ unsafe extern "C" fn cleanup_live_vars(
                             {
                                 last = last.offset(-1);
                             }
-                            if (*last).opcode as ::core::ffi::c_int == ZEND_ROPE_INIT {
+                            if crate::zend_type_core::opcode_matches((*last).opcode as ::core::ffi::c_int, ZEND_ROPE_INIT) {
                                 zend_string_release_ex(*rope, 0 as ::core::ffi::c_int != 0);
                             } else {
                                 let mut j: ::core::ffi::c_int =
@@ -21842,8 +21842,8 @@ unsafe extern "C" fn ZEND_HANDLE_EXCEPTION_SPEC_HANDLER(
         as ::core::ffi::c_long as uint32_t;
     let mut i: ::core::ffi::c_int = 0;
     let mut current_try_catch_offset: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    if ((*throw_op).opcode as ::core::ffi::c_int == ZEND_FREE
-        || (*throw_op).opcode as ::core::ffi::c_int == ZEND_FE_FREE)
+    if (crate::zend_type_core::opcode_matches((*throw_op).opcode as ::core::ffi::c_int, ZEND_FREE)
+        || crate::zend_type_core::opcode_matches((*throw_op).opcode as ::core::ffi::c_int, ZEND_FE_FREE))
         && (*throw_op).extended_value & ZEND_FREE_ON_RETURN as uint32_t != 0
     {
         let mut new_throw_op_num: uint32_t = throw_op_num.wrapping_add((*throw_op).op2.opline_num);
@@ -23499,7 +23499,7 @@ unsafe extern "C" fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
             _ => {}
         }
         opline = opline.offset(1);
-        if !(((*opline).opcode as ::core::ffi::c_int == 64 as ::core::ffi::c_int)
+        if !(crate::zend_type_core::opcode_matches((*opline).opcode as ::core::ffi::c_int, 64)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -23647,7 +23647,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     params = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if arg_num <= arg_count {
+    if crate::zend_type_core::arg_num_within_count(arg_num, arg_count) {
         let mut arg_info: *mut zend_arg_info = (*(*execute_data).func)
             .common
             .arg_info
@@ -23710,7 +23710,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
                 __fill_idx = __fill_idx.wrapping_add(1);
                 param = param.offset(1);
                 arg_num = arg_num.wrapping_add(1);
-                if !(arg_num <= arg_count) {
+                if !(crate::zend_type_core::arg_num_within_count(arg_num, arg_count)) {
                     break;
                 }
             }
@@ -23729,7 +23729,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
                 __fill_idx = __fill_idx.wrapping_add(1);
                 param = param.offset(1);
                 arg_num = arg_num.wrapping_add(1);
-                if !(arg_num <= arg_count) {
+                if !(crate::zend_type_core::arg_num_within_count(arg_num, arg_count)) {
                     break;
                 }
             }
@@ -67675,7 +67675,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
         arg_num = (*opline).op2.num;
     }
     let mut current_block_14: u64;
-    if (arg_num <= 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::arg_num_within_fast(arg_num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*(*execute_data).call).func).quick_arg_flags
             >> arg_num
                 .wrapping_add(3 as uint32_t)
@@ -83319,7 +83319,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
         arg_num = (*opline).op2.num;
     }
-    if (arg_num <= 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::arg_num_within_fast(arg_num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*(*execute_data).call).func).quick_arg_flags
             >> arg_num
                 .wrapping_add(3 as uint32_t)
@@ -83767,7 +83767,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
         arg_num = (*opline).op2.num;
     }
     let mut current_block_42: u64;
-    if (arg_num <= 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::arg_num_within_fast(arg_num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*(*execute_data).call).func).quick_arg_flags
             >> arg_num
                 .wrapping_add(3 as uint32_t)
@@ -113544,7 +113544,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
     } else {
         arg_num = (*opline).op2.num;
     }
-    if (arg_num <= 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::arg_num_within_fast(arg_num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*(*execute_data).call).func).quick_arg_flags
             >> arg_num
                 .wrapping_add(3 as uint32_t)
@@ -142019,7 +142019,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
         arg_num = (*opline).op2.num;
     }
     let mut current_block_40: u64;
-    if (arg_num <= 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::arg_num_within_fast(arg_num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*(*execute_data).call).func).quick_arg_flags
             >> arg_num
                 .wrapping_add(3 as uint32_t)
@@ -144257,7 +144257,7 @@ unsafe extern "C" fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
             (*__z_0).u1.type_info = IS_REFERENCE_EX as uint32_t;
         }
         opline = opline.offset(1);
-        if !(((*opline).opcode as ::core::ffi::c_int == 168 as ::core::ffi::c_int)
+        if !(crate::zend_type_core::opcode_matches((*opline).opcode as ::core::ffi::c_int, 168)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
