@@ -5848,6 +5848,19 @@ pub fn isset_mode(extended_value: u32) -> bool {
     extended_value & 1 == 0
 }
 
+
+/// zend_execute.c YIELD handler decisions: yielding
+/// in a forced-closed generator (flags 0x2) goes to
+/// the closed-generator helper; a by-reference
+/// generator (fn_flags 1<<12) notices when a
+/// non-variable is yielded by reference.
+pub fn generator_forced_close(flags: i32) -> bool {
+    flags & 0x2 != 0
+}
+pub fn fn_returns_by_ref(fn_flags: u32) -> bool {
+    fn_flags & (1 << 12) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8818,5 +8831,14 @@ mod tests {
         use super::isset_mode as im;
         assert!(im(0) && im(2) && im(4));
         assert!(!im(1) && !im(3));
+    }
+
+    #[test]
+    fn yield_vectors() {
+        use super::{generator_forced_close as fc,
+            fn_returns_by_ref as rb};
+        assert!(fc(0x2) && fc(0x3));
+        assert!(!fc(0x1) && !fc(0));
+        assert!(rb(1 << 12) && !rb(1 << 11) && !rb(0));
     }
 }

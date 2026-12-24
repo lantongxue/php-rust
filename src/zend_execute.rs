@@ -28824,11 +28824,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     val = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot use \"yield from\" in a force-closed generator\0" as *const u8
@@ -34632,21 +34628,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -41043,21 +41031,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -43102,21 +43082,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -47258,21 +47230,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -53200,11 +53164,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     val = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot use \"yield from\" in a force-closed generator\0" as *const u8
@@ -68404,21 +68364,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -70038,21 +69990,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -71565,21 +71509,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -72662,21 +72598,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -85685,21 +85613,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -93983,21 +93903,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -100124,21 +100036,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -107921,21 +107825,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -114793,21 +114689,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_UNUSED != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -121231,21 +121119,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_UNUSED != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -122271,21 +122151,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_UNUSED != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -128659,21 +128531,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_UNUSED != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -132637,11 +132501,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     val = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot use \"yield from\" in a force-closed generator\0" as *const u8
@@ -144542,21 +144402,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -155978,21 +155830,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -161377,21 +161221,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
@@ -172311,21 +172147,13 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
 ) -> *const zend_op {
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
-    if ((*generator).flags as ::core::ffi::c_int
-        & ZEND_GENERATOR_FORCED_CLOSE as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
     }
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
-        if ((*(*execute_data).func).op_array.fn_flags
-            & ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
             if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
