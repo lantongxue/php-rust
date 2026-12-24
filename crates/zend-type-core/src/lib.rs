@@ -4494,6 +4494,42 @@ pub fn hash_release_persistent(gc_flags: u32) -> bool {
     gc_flags & (1 << 7) != 0
 }
 
+
+/// zend_execute.c copy/assign decisions: reference
+/// unwrap keys on IS_REFERENCE (10; the operand-type
+/// macro arm is dead in this translation unit, kept
+/// as-is); the IS_CONST addref arm is likewise dead,
+/// const/CV operands addref when type flags are set
+/// (mask 0xff00); a released reference frees at
+/// refcount zero; assign goes through the typed-ref
+/// path when the reference has typed sources.
+pub fn ztype_is_reference(ztype: i32) -> bool {
+    ztype == 10
+}
+pub fn copy_dead_const_branch() -> bool {
+    false
+}
+pub fn copy_addref_const_cv(value_type: i32) -> bool {
+    value_type & (1 | 8) != 0
+}
+pub fn type_info_has_flags(type_info: u32) -> bool {
+    type_info & 0xff00 != 0
+}
+pub fn copy_ref_release_applies(ref_present: bool)
+    -> bool {
+    ref_present
+}
+pub fn refcount_reached_zero(refcount: u32) -> bool {
+    refcount == 0
+}
+pub fn assign_has_type_flags(type_flags: i32) -> bool {
+    type_flags != 0
+}
+pub fn assign_typed_ref_applies(sources_present: bool)
+    -> bool {
+    sources_present
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6726,5 +6762,25 @@ mod tests {
         assert!(gr(7) && !gr(1 << 4) && !gr(0x400));
         assert!(ar(0) && !ar(1 << 6));
         assert!(hp(1 << 7) && !hp(0));
+    }
+
+    #[test]
+    fn copy_assign_vectors() {
+        use super::{ztype_is_reference as ir,
+            copy_dead_const_branch as dc,
+            copy_addref_const_cv as ac,
+            type_info_has_flags as tf,
+            copy_ref_release_applies as rr,
+            refcount_reached_zero as rz,
+            assign_has_type_flags as af,
+            assign_typed_ref_applies as at};
+        assert!(ir(10) && !ir(7));
+        assert!(!dc());
+        assert!(ac(1) && ac(8) && !ac(2) && !ac(4));
+        assert!(tf(0x100) && !tf(7));
+        assert!(rr(true) && !rr(false));
+        assert!(rz(0) && !rz(1));
+        assert!(af(1) && !af(0));
+        assert!(at(true) && !at(false));
     }
 }

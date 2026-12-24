@@ -3350,15 +3350,9 @@ unsafe extern "C" fn zend_copy_to_variable(
     mut value_type: uint8_t,
 ) {
     let mut ref_0: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
-    if (if 0 != 0 {
-        value_type as ::core::ffi::c_int
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
-    {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(value) as ::core::ffi::c_int,
+    ) {
         ref_0 = (*value).value.counted;
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
     }
@@ -3368,35 +3362,26 @@ unsafe extern "C" fn zend_copy_to_variable(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if if 0 != 0 {
-        (value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    } != 0
-    {
-        if ((*variable_ptr).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+    if crate::zend_type_core::copy_dead_const_branch() {
+        if crate::zend_type_core::type_info_has_flags(
+            (*variable_ptr).u1.type_info,
+        ) {
             zval_addref_p(variable_ptr as *mut zval);
         }
-    } else if value_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0 {
-        if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    } else if crate::zend_type_core::copy_addref_const_cv(
+        value_type as ::core::ffi::c_int,
+    ) {
+        if crate::zend_type_core::type_info_has_flags(
+            (*variable_ptr).u1.type_info,
+        ) {
             zval_addref_p(variable_ptr as *mut zval);
         }
-    } else if (if 0 != 0 {
-        (value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-            as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && !ref_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+    } else if crate::zend_type_core::copy_ref_release_applies(
+        !ref_0.is_null(),
+    ) {
+        if crate::zend_type_core::refcount_reached_zero(
+            zend_gc_delref(&raw mut (*ref_0).gc),
+        ) {
             if 0 != 0 {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
@@ -3474,7 +3459,9 @@ unsafe extern "C" fn zend_copy_to_variable(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags(
+            (*variable_ptr).u1.type_info,
+        ) {
             zval_addref_p(variable_ptr as *mut zval);
         }
     }
@@ -3487,23 +3474,26 @@ unsafe extern "C" fn zend_assign_to_variable(
     mut strict: bool,
 ) -> *mut zval {
     let mut current_block_13: u64;
-    if ((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::assign_has_type_flags(
+        (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int,
+    ) {
         let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
-        if zval_get_type(variable_ptr) as ::core::ffi::c_int == IS_REFERENCE {
-            if !(*(*variable_ptr).value.ref_0).sources.ptr.is_null() as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+        if crate::zend_type_core::ztype_is_reference(
+            zval_get_type(variable_ptr) as ::core::ffi::c_int,
+        ) {
+            if crate::zend_type_core::assign_typed_ref_applies(
+                !(*(*variable_ptr).value.ref_0)
+                    .sources
+                    .ptr
+                    .is_null(),
+            ) {
                 return zend_assign_to_typed_ref(variable_ptr, value, value_type, strict);
             }
             variable_ptr = &raw mut (*(*variable_ptr).value.ref_0).val as *mut zval;
-            if !((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if !crate::zend_type_core::assign_has_type_flags(
+                (*variable_ptr).u1.v.type_flags
+                    as ::core::ffi::c_int,
+            ) {
                 current_block_13 = 8831408221741692167;
             } else {
                 current_block_13 = 10879442775620481940;
@@ -3517,7 +3507,9 @@ unsafe extern "C" fn zend_assign_to_variable(
                 garbage = (*variable_ptr).value.counted;
                 zend_copy_to_variable(variable_ptr, value, value_type);
                 let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                if zend_gc_delref(_p) == 0 as uint32_t {
+                if crate::zend_type_core::refcount_reached_zero(
+                    zend_gc_delref(_p),
+                ) {
                     rc_dtor_func(_p as *mut zend_refcounted);
                 } else {
                     gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -3538,15 +3530,18 @@ unsafe extern "C" fn zend_assign_to_variable_ex(
     mut garbage_ptr: *mut *mut zend_refcounted,
 ) -> *mut zval {
     let mut current_block_4: u64;
-    if ((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if zval_get_type(variable_ptr) as ::core::ffi::c_int == IS_REFERENCE {
-            if !(*(*variable_ptr).value.ref_0).sources.ptr.is_null() as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+    if crate::zend_type_core::assign_has_type_flags(
+        (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int,
+    ) {
+        if crate::zend_type_core::ztype_is_reference(
+            zval_get_type(variable_ptr) as ::core::ffi::c_int,
+        ) {
+            if crate::zend_type_core::assign_typed_ref_applies(
+                !(*(*variable_ptr).value.ref_0)
+                    .sources
+                    .ptr
+                    .is_null(),
+            ) {
                 return zend_assign_to_typed_ref_ex(
                     variable_ptr,
                     value,
@@ -3556,10 +3551,10 @@ unsafe extern "C" fn zend_assign_to_variable_ex(
                 );
             }
             variable_ptr = &raw mut (*(*variable_ptr).value.ref_0).val as *mut zval;
-            if !((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if !crate::zend_type_core::assign_has_type_flags(
+                (*variable_ptr).u1.v.type_flags
+                    as ::core::ffi::c_int,
+            ) {
                 current_block_4 = 8515828400728868193;
             } else {
                 current_block_4 = 2473556513754201174;
