@@ -22707,3 +22707,92 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 596 (2026-12-25): OPcache JIT zend_jit_trace
+chunk 3. zend_jit_trace.c:2829-4122 translated into
+src/ext_opcache_jit_zend_jit_ir.rs (now 45,228
+lines) in three parts (A 2829-3396
+zend_jit_trace_use_var +
+zend_jit_trace_allocate_registers whole functions,
+RA_* macros inlined, dominates/zend_ssa_is_last_use
+pulled forward from zend_jit.c:118-169 as faithful
+bodies since use_var cannot run without them;
+B 3397-3853 cleanup_stack, setup_ret_counter,
+may_delay_fetch_this, stack/exit deoptimization
+checks, zend_jit_trace_deoptimization, set_var_range,
+update_condition_ranges, with zend_jit_hot_counters
+and zend_jit_ret_trace_counter_handler pulled
+forward from zend_jit.c:78/99; C 3854-4122
+may_skip_comparison, trace_next_is_send_result,
+find_ssa_var, trace_must_store_type, trace_may_throw,
+zend_may_throw_ex real extern from
+src/zend_inference.rs). No deferred abort stubs in
+this chunk; zend_jit_dump_trace (7832) loud abort
+stub still deferred to the file-tail chunk. JIT
+stays degraded-disabled, no fake enable. Probe:
+trace3a 56 + trace3b 60 + trace3c 111 scenarios,
+C/Rust byte-identical 89,095 lines (same md5
+6eebcd39f29c1ccd5ea319350bcfc464; baseline 88,214
+reproduced before scenarios). Coverage:
+allocate_registers empty-trace NULL + arena release,
+single-use pruning, use-chain pass, START_ENTER,
+parent register reuse (reg/STORE/ZREG_NONE/
+ZVAL_COPY), unsupported-opline deletion, guard and
+double result_def matrix, var_supports_reg four
+rejections, keep-alive CASE/FETCH_LIST_R, OP_DATA,
+loop phi resolution six arms incl. count-to-zero
+NULL, recursive call/ret phi, ENTER/BACK nesting,
+use_var direct 12, is_last_use direct 6;
+cleanup/deopt/range helpers main branches;
+may_skip/next_is_send_result/find_ssa_var/
+must_store_type/may_throw branch matrices. NOT run:
+ZEND_JIT_DEBUG_REG_ALLOC dump (needs functional
+zend_dump_var probe stub both sides; probe stub is
+loud abort), trace without END record (upstream
+out-of-bounds, recorded not encoded), deoptimization
+return-0 early arms, ZREG_CONST non-long/double
+(unreachable), METHOD_CALL spilled poly reg,
+unguarded ssa_op-1 / frame->call derefs and
+1U<<type>=32 (upstream UB shapes, preserved),
+OP_INFO without DONE_PASS_TWO (module helper
+resolves opline-relative, probe sets DONE_PASS_TWO
+both sides), may_throw against the real
+zend_may_throw_ex body (probe uses deterministic
+functional stub mirrored both sides: ECHO opcode ||
+t1 MAY_BE_RCN || t2 MAY_BE_RC1). Probe incidents,
+fixture bugs only, recorded in tmp/r596 part notes.
+VPS validation (validate-main r596, LOCK_WAIT_SECS=40,
+first run): incremental four-binary build 93s,
+cdylib 0s, local tests first run 1,224/1,227
+(A 796/799 incl. new e2e round596 passing,
+B 339/339, small 89/89; failures named in
+local-tests.log: cli-server bad-address wording and
+enchant provider order, the two known environment
+diffs, plus known R65 cli-server head-size flake,
+first-run number kept). .phpt 19 chunks 1,130s,
+merge assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298, rust-only 7
+first run (the rounds 567-595 list: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev merged
+(r595) in/out all empty. VPS disk 19G free of 39G
+(target 1.9G); LEFTOVER_DAEMONS_KILLED=2,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs + R65 flake only).
+
+Next: zend_jit_trace.c remaining ~4,959 lines
+(zend_jit_trace main function 4123-7439 next),
+then zend_jit.c 4,139, zend_jit_vm_helpers.c
+1,427, zend_jit_helpers.c 3,498 + vm_helpers
+ABI + tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606 jit
+.phpt execution parity; phpinfo Rust identifier
++ H11 right after JIT completion, then Xdebug
+and the event extension (user queue
+2026-12-23). php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.

@@ -42039,3 +42039,3190 @@ pub unsafe fn zend_jit_trace_build_tssa(
     // zend_jit_trace.c:2815
     tssa
 }
+
+// ---- Round 596 (JIT zend_jit_trace chunk 3 part A):
+// ---- zend_jit_trace.c:2829-3396 translated:
+// ---- zend_jit_trace_use_var (:2829-2857) and
+// ---- zend_jit_trace_allocate_registers (:2859-3396),
+// ---- both complete functions. The RA_* macros
+// ---- (:2818-2827, just above the range) are expanded
+// ---- inline at each site. Integrator splices this
+// ---- at the end of src/ext_opcache_jit_zend_jit_ir.rs
+// ---- (after zend_jit_trace_build_tssa). JIT still
+// ---- degraded-disabled, no fake enable.
+//
+// Scope: live-range interval construction for a
+// recorded trace. use_var closes/flags one interval
+// at a use; allocate_registers seeds intervals for
+// the root frame (reusing parent-trace registers
+// where recorded), walks the trace records
+// (VM / ENTER / BACK / END) starting, deleting and
+// flagging intervals per SSA use/def, resolves loop
+// phis at the tail, drops single-use intervals, and
+// returns the arena-allocated zend_jit_reg_var array
+// or NULL (arena released to the checkpoint) when
+// nothing can live in a register. The optional
+// ZEND_JIT_DEBUG_REG_ALLOC dump at the tail is
+// translated verbatim (fprintf to stderr +
+// zend_dump_var).
+//
+// New in this part (values probed 2026-12-25 with a
+// small C program including the php-src headers in
+// zend_jit.c's include order (main/php.h, SAPI.h,
+// php_version.h, ZendAccelerator.h,
+// zend_shared_alloc.h, Zend/zend_execute.h, zend_vm.h,
+// zend_exceptions.h, zend_constants.h, zend_closures.h,
+// zend_ini.h, zend_observer.h, zend_smart_str.h,
+// jit/zend_jit.h, Optimizer/zend_func_info.h,
+// zend_ssa.h, zend_inference.h, zend_call_graph.h,
+// zend_dump.h, zend_worklist.h,
+// jit/zend_jit_internal.h, jit/ir/ir.h); NOT
+// layout-derived; integrator dedupes if a sibling
+// part landed the same definition):
+//   constants: ZEND_COPY_TMP (167, u8 opcode;
+//     Zend/zend_vm_opcodes.h), ZEND_BIND_LEXICAL
+//     (182, u8 opcode), ZEND_JIT_DEBUG_REG_ALLOC
+//     (1<<2, zend_long against jit_globals.debug;
+//     jit/zend_jit.h), BB_LEVEL_OFFSET (40, usize;
+//     offsetof(zend_basic_block, level), for
+//     dominates; BB_LOOP_HEADER_OFFSET 36 already
+//     in the module).
+//   pulled-forward helpers (static in zend_jit.c,
+//     which #includes zend_jit_trace.c at its end,
+//     so upstream they are visible here; the
+//     zend_jit.c chunk has not landed yet, same
+//     pattern as zend_jit_build_cfg):
+//     dominates (zend_jit.c:118-123, private),
+//     zend_ssa_is_last_use (zend_jit.c:125-169,
+//     pub; sibling trace parts may reuse it).
+//   extern "C" (real symbol, definition already
+//     translated in this crate; no deferred abort
+//     stub in this part):
+//     zend_dump_var (Zend/Optimizer/zend_dump.h:44,
+//       ZEND_API; src/zend_dump.rs #[no_mangle]).
+// Re-probed in the same run (already in the module,
+// values confirmed, not redefined): IR_NULL -1 /
+// IR_UNUSED 0 (so RA_HAS_IVAL/RA_HAS_REG, ref != 0,
+// is true exactly for started-not-deleted intervals:
+// RA_IVAL_START/RA_REG_START write IR_NULL,
+// RA_IVAL_DEL/RA_REG_DEL write IR_UNUSED, calloc
+// zeroes), IS_CV 8, IS_UNKNOWN 255,
+// IS_TRACE_REFERENCE 1<<5, ZREG_LOAD 1<<0 /
+// ZREG_STORE 1<<1 / ZREG_LAST_USE 1<<2 /
+// ZREG_ZVAL_COPY 2<<4 / ZREG_NONE -1,
+// ZEND_JIT_TRACE_START_ENTER 1<<1, stop enum
+// LOOP 0 / RECURSIVE_CALL 1 / RECURSIVE_RET 2 /
+// RETURN 3 / LINK 4, trace ops VM 0 / ENTER 6 /
+// BACK 7 / END 8, MAY_BE_LONG 1<<4 / MAY_BE_DOUBLE
+// 1<<5 / MAY_BE_ANY 1022 / MAY_BE_GUARD 1<<28,
+// ZEND_BB_LOOP_HEADER 1<<16, NO_ALIAS 0;
+// zend_jit_reg_var sizeof 8 (ref@0, flags@4; the
+// struct is defined in zend_jit_ir.c:288-291, not a
+// header, so the probe measured an identical
+// replica), zend_ssa sizeof 80 (cfg@0, vars_count@40,
+// blocks@48, ops@56, vars@64, var_info@72),
+// zend_basic_block sizeof 64 (flags@8, idom@32,
+// loop_header@36), zend_cfg blocks@8 map@24,
+// zend_ssa_phi sizeof 104 (next@0, var@64,
+// ssa_var@68, sources@96), zend_ssa_block sizeof 8
+// (phis@0), zend_op_array sizeof 256
+// (function_name@8, T@72, last_var@92, opcodes@104),
+// zend_jit_trace_rec sizeof 16 (op@0, start@1,
+// stop@2, info@0, ptr@8, op1_type@1),
+// zend_jit_trace_exit_info sizeof 48
+// (stack_size@20, stack_offset@24),
+// zend_jit_trace_info sizeof 104 (id@0, exit_info@72,
+// stack_map@80), zend_jit_trace_stack sizeof 8
+// (reg@2, flags@3, ref@4),
+// zend_jit_trace_stack_frame sizeof 72 (prev@8,
+// func@16, stack@60), zend_ssa_var sizeof 48 (var@0,
+// definition@8, use_chain@12, definition_phi@16,
+// phi_use_chain@24), zend_ssa_var_info sizeof 40
+// (type@0), zend_ssa_op sizeof 36; opcodes
+// ZEND_ASSIGN 22, ZEND_CASE 48, ZEND_CASE_STRICT 196,
+// ZEND_SWITCH_LONG 187, ZEND_MATCH 195,
+// ZEND_FETCH_LIST_R 98, ZEND_SWITCH_STRING 188,
+// ZEND_FE_FETCH_R 78, ZEND_FE_FETCH_RW 126,
+// ZEND_FETCH_LIST_W 155, ZEND_VERIFY_RETURN_TYPE 124,
+// ZEND_ROPE_ADD 55, ZEND_PRE_INC 34, ZEND_ADD 1,
+// ZEND_FETCH_DIM_R 81, ZEND_FETCH_OBJ_R 82,
+// ZEND_FETCH_CONSTANT 99, ZEND_ASSIGN_DIM 23,
+// ZEND_FRAMELESS_ICALL_3 207, ZEND_RECV_INIT 64,
+// ZEND_BIND_GLOBAL 168 (all already in the module).
+//
+// Existing module items relied on (private ones
+// marked *): zend_jit_var_supports_reg,
+// zend_jit_opline_supports_reg, zend_ssa_is_no_val_use,
+// zend_ssa_next_use, zend_ssa_next_use_phi,
+// zend_jit_trace_op_len, zend_jit_trace_call_frame,
+// zend_jit_trace_ret_frame, zend_arena_calloc,
+// zend_arena_checkpoint*, zend_arena_release*,
+// cg_arena_ptr* (&CG(arena)), jit_globals
+// (debug / current_frame; JIT_G), zend_jit_traces
+// (ZEND_JIT_TRACE_NUM is zend_jit_traces[0].id),
+// zend_func_info_of* (ZEND_FUNC_INFO; the extension's
+// func_info is at offset 0, so
+// &jit_extension->func_info.ssa is
+// func_info + FUNC_INFO_SSA_OFFSET, the
+// zend_jit_trace_build_ssa shape),
+// op_array_function_name*, zend_string_val*
+// (ZSTR_VAL), trace_op*, trace_rec_stop*,
+// trace_rec_opline* / trace_rec_op_array* /
+// trace_rec_info* / trace_rec_next* (16-byte record
+// stride, never p.add(1) on the 32-byte view),
+// trace_op1_type* (p->op1_type),
+// stack_var / set_stack_var (STACK_VAR /
+// SET_STACK_VAR), stack_reg (STACK_REG), stack_flags
+// (STACK_FLAGS), ex_var_to_num (EX_VAR_TO_NUM),
+// ssa_var_alias* (bitfield access on _flags),
+// fprintf / stderr externs, and the views zend_op /
+// zend_op_array (t, last_var, opcodes) /
+// zend_function / zend_ssa / zend_ssa_op /
+// zend_ssa_var (no_val()) / zend_ssa_var_info /
+// zend_ssa_phi / zend_ssa_block / zend_tssa
+// (tssa_opcodes) / zend_jit_reg_var (ref_ / flags) /
+// zend_jit_trace_rec / zend_jit_trace_info /
+// zend_jit_trace_stack / zend_jit_trace_stack_frame /
+// zend_jit_op_array_trace_extension. No import
+// additions.
+//
+// Macro expansions written inline, as in earlier
+// chunks: RA_HAS_IVAL(var) / RA_HAS_REG(var) is
+// ra[var].ref_ != 0 (IR_UNUSED); RA_IVAL_FLAGS(var) /
+// RA_REG_FLAGS(var) is the ra[var].flags lvalue (u32;
+// the ZREG_* constants are u8 in the module, hence
+// `as u32` at each site); RA_IVAL_START(var, line) /
+// RA_REG_START(var, line) is ra[var].ref_ = IR_NULL
+// (the line argument is discarded upstream too);
+// RA_IVAL_END(var, line) and RA_IVAL_CLOSE(var, line)
+// expand to nothing (kept as comments at the sites
+// so the splice stays auditable against the C);
+// RA_IVAL_DEL(var) / RA_REG_DEL(var) is
+// ra[var].ref_ = IR_UNUSED (flags are NOT cleared,
+// exactly as upstream). ZEND_JIT_TRACE_GET_FIRST_
+// SSA_VAR(info) is info >> ZEND_JIT_TRACE_SSA_VAR_
+// SHIFT (9, already in the module).
+// ZEND_VOIDP(vars_op_array) in the redundant memset
+// is the plain pointer cast. trace_buffer->start /
+// ->stop are the raw offset reads the build_tssa
+// parts already use (TRACE_REC_START_OFFSET /
+// trace_rec_stop); p->stop on the END record is the
+// same byte. memset(..., 0, ...) is write_bytes.
+//
+// C int/uint32_t conversions mirrored at each site:
+// parent_vars_count is uint32_t, so i <
+// parent_vars_count and i >= parent_vars_count
+// compare unsigned ((i as u32) < ...; i is
+// non-negative at both sites); j = op_array->last_var
+// + op_array->T is uint32_t arithmetic assigned back
+// to int j; the FOR loops over last_var + T keep the
+// signed i < j shape of the C (j already holds the
+// converted value); ssa->vars_count (int) sign-extends
+// into the size_t calloc count; the use index in
+// use_var is uint32_t (pointer difference truncated).
+// Locals that C leaves uninitialised are
+// zero/NULL-initialised here; every one is
+// overwritten before any read on the paths taken
+// (p is read after the record loop for p->stop: the
+// loop only exits via the END record, so p always
+// points at it -- a trace with no END record walks
+// off the buffer upstream too, recorded not encoded).
+//
+// Preserved upstream quirks:
+//   - count is not a plain interval count: reusing a
+//     parent register adds 2, phi resolution can add
+//     one more, and several deletions decrement it
+//     for intervals that may already have been
+//     counted out; the final `if (count)` gates and
+//     the inner `if (!count)` return are kept
+//     verbatim, including count possibly going
+//     negative (then both gates pass as true).
+//   - The single-use pruning loop reads
+//     STACK_REG(parent_stack, i) only when
+//     i < parent_vars_count (short-circuit), so a
+//     NULL parent_stack is never dereferenced there;
+//     same for the seeding loop.
+//   - ENTER clears intervals of the CALLER frame
+//     (stack still points at it) before switching
+//     frames; BACK closes intervals by stack SLOT
+//     index (RA_IVAL_CLOSE(i, idx-1), a no-op macro)
+//     for i < last_var, not by SSA var.
+//   - BACK at level 0 seeds last_var + T fresh vars
+//     with ZREG_LOAD (return frame), BACK at
+//     level > 0 only decrements level; level is
+//     never clamped, an unbalanced BACK at level 0
+//     is the return-frame path by design.
+//   - The OP_DATA arm (ASSIGN_DIM family /
+//     FRAMELESS_ICALL_3) advances ssa_op/opline by
+//     2 and idx by 2 regardless of len; RECV_INIT /
+//     BIND_GLOBAL consume the whole run of the same
+//     opcode, one idx step each, and do not re-check
+//     support_opline for the run members.
+//   - result_use handling never sets ZREG_LAST_USE
+//     after use_var (only op1/op2 do, op1 with the
+//     keep-alive opcode list setting ZREG_STORE
+//     instead); duplicate uses (op2 == op1,
+//     result == op1/op2) are skipped exactly as C.
+//   - Phi tail: sources[1] intervals get
+//     ZREG_LAST_USE cleared but flags otherwise kept;
+//     the STOP_LOOP slot loop then ENDs (no-op) or
+//     CLOSEs (no-op) by slot index i < last_var --
+//     both macros are empty, so only the flag
+//     clearing is observable.
+//   - SSA resolution asserts !RA_HAS_REG(sources[0])
+//     before starting it; kept as debug_assert!.
+//   - The debug dump prints vars_op_array[i] through
+//     zend_dump_var with IS_CV only when
+//     var_num < vars_op_array[i]->last_var (uint32_t
+//     vs int compares unsigned upstream; var_num is
+//     ssa->vars[i].var converted to uint32_t), and
+//     the function name is the CURRENT op_array's
+//     (the last frame's), not necessarily the root's.
+//
+// Deferred loud abort stubs (jit_deferred_abort!):
+// none. Every callee is already in the module or a
+// real extern above. zend_ssa_is_last_use /
+// dominates are translated here (pulled forward
+// from zend_jit.c) rather than stubbed, because
+// use_var cannot run without them.
+
+pub const ZEND_COPY_TMP: u8 = 167;
+pub const ZEND_BIND_LEXICAL: u8 = 182;
+// zend_jit.h (zend_long against jit_globals.debug;
+// ZEND_JIT_DEBUG_SSA 1<<1 already in the module).
+pub const ZEND_JIT_DEBUG_REG_ALLOC: zend_long = 1 << 2;
+// offsetof(zend_basic_block, level)
+pub const BB_LEVEL_OFFSET: usize = 40;
+
+extern "C" {
+    // Zend/Optimizer/zend_dump.h:44 (ZEND_API);
+    // definition in src/zend_dump.rs.
+    fn zend_dump_var(
+        op_array: *const zend_op_array,
+        var_type: u8,
+        var_num: u32,
+    );
+}
+
+/// dominates (zend_jit.c:118-123), pulled forward
+/// (see header).
+unsafe fn dominates(
+    blocks: *const zend_basic_block,
+    a: c_int,
+    mut b: c_int,
+) -> bool {
+    // blocks[b].level is the c_int at offset 40
+    // (loop_header@36, level@40; the view's _pad2
+    // covers both, BB_LOOP_HEADER_OFFSET shape).
+    while *((blocks.add(b as usize) as *const u8).add(BB_LEVEL_OFFSET)
+        as *const c_int)
+        > *((blocks.add(a as usize) as *const u8)
+            .add(BB_LEVEL_OFFSET)
+            as *const c_int)
+    {
+        b = (*blocks.add(b as usize)).idom;
+    }
+    a == b
+}
+
+/// zend_ssa_is_last_use (zend_jit.c:125-169),
+/// pulled forward (see header).
+pub unsafe fn zend_ssa_is_last_use(
+    op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    var: c_int,
+    use_: c_int,
+) -> bool {
+    let next_use: c_int;
+
+    if !(*(*ssa).vars.add(var as usize)).phi_use_chain.is_null() {
+        let mut phi = (*(*ssa).vars.add(var as usize)).phi_use_chain;
+        loop {
+            if !(*(*ssa).vars.add((*phi).ssa_var as usize)).no_val() {
+                return false;
+            }
+            phi = zend_ssa_next_use_phi(ssa, var, phi);
+            if phi.is_null() {
+                break;
+            }
+        }
+    }
+
+    // ssa->cfg.blocks[ssa->cfg.map[use]].loop_header
+    // (raw read at BB_LOOP_HEADER_OFFSET; the view
+    // has no loop_header member).
+    let use_block = (*ssa)
+        .cfg
+        .blocks
+        .add(*(*ssa).cfg.map.add(use_ as usize) as usize);
+    if *((use_block as *const u8).add(BB_LOOP_HEADER_OFFSET)
+        as *const c_int)
+        > 0
+        || (*use_block).flags & ZEND_BB_LOOP_HEADER != 0
+    {
+        let b = *(*ssa).cfg.map.add(use_ as usize) as c_int;
+        let mut prev_use = (*(*ssa).vars.add(var as usize)).use_chain;
+        let def_block: c_int;
+
+        if (*(*ssa).vars.add(var as usize)).definition >= 0 {
+            def_block = *(*ssa).cfg.map.add(
+                (*(*ssa).vars.add(var as usize)).definition as usize,
+            ) as c_int;
+        } else {
+            debug_assert!(
+                !(*(*ssa).vars.add(var as usize))
+                    .definition_phi
+                    .is_null()
+            );
+            def_block =
+                (*(*(*ssa).vars.add(var as usize)).definition_phi).block;
+        }
+        if dominates(
+            (*ssa).cfg.blocks,
+            def_block,
+            if (*(*ssa).cfg.blocks.add(b as usize)).flags
+                & ZEND_BB_LOOP_HEADER
+                != 0
+            {
+                b
+            } else {
+                *(((*ssa).cfg.blocks.add(b as usize) as *const u8)
+                    .add(BB_LOOP_HEADER_OFFSET)
+                    as *const c_int)
+            },
+        ) {
+            return false;
+        }
+
+        while prev_use >= 0 && prev_use != use_ {
+            if b != *(*ssa).cfg.map.add(prev_use as usize) as c_int
+                && dominates(
+                    (*ssa).cfg.blocks,
+                    b,
+                    *(*ssa).cfg.map.add(prev_use as usize) as c_int,
+                )
+                && !zend_ssa_is_no_val_use(
+                    (*op_array).opcodes.add(prev_use as usize),
+                    (*ssa).ops.add(prev_use as usize),
+                    var,
+                )
+            {
+                return false;
+            }
+            prev_use = zend_ssa_next_use((*ssa).ops, var, prev_use);
+        }
+    }
+
+    next_use = zend_ssa_next_use((*ssa).ops, var, use_);
+    if next_use < 0 {
+        return true;
+    } else if zend_ssa_is_no_val_use(
+        (*op_array).opcodes.add(next_use as usize),
+        (*ssa).ops.add(next_use as usize),
+        var,
+    ) {
+        return true;
+    }
+    false
+}
+
+// zend_jit_trace.c:2829
+pub unsafe fn zend_jit_trace_use_var(
+    line: c_int,
+    var: c_int,
+    def: c_int,
+    use_chain: c_int,
+    ra: *mut zend_jit_reg_var,
+    ssa: *const zend_ssa,
+    ssa_opcodes: *const *const zend_op,
+    op_array: *const zend_op_array,
+    op_array_ssa: *const zend_ssa,
+) {
+    // ZEND_ASSERT(RA_HAS_IVAL(var))
+    debug_assert!((*ra.add(var as usize)).ref_ != 0);
+    // ZEND_ASSERT(!(RA_IVAL_FLAGS(var) & ZREG_LAST_USE))
+    debug_assert!(
+        (*ra.add(var as usize)).flags & ZREG_LAST_USE as u32 == 0
+    );
+    // RA_IVAL_END(var, line) -- empty macro
+    if def >= 0 {
+        (*ra.add(var as usize)).flags |= ZREG_LAST_USE as u32;
+    } else if use_chain < 0
+        && (*ra.add(var as usize)).flags
+            & (ZREG_LOAD as u32 | ZREG_STORE as u32)
+            != 0
+    {
+        (*ra.add(var as usize)).flags |= ZREG_LAST_USE as u32;
+    } else if use_chain >= 0
+        && !zend_ssa_is_no_val_use(
+            *ssa_opcodes.add(use_chain as usize),
+            (*ssa).ops.add(use_chain as usize),
+            var,
+        )
+    {
+        /* pass */
+    } else if !(*op_array_ssa).vars.is_null() {
+        // uint32_t use = ssa_opcodes[line] -
+        // op_array->opcodes (pointer difference
+        // truncated to uint32_t)
+        let use_ = (*ssa_opcodes.add(line as usize))
+            .offset_from((*op_array).opcodes) as u32;
+
+        if (*(*ssa).ops.add(line as usize)).op1_use == var {
+            if zend_ssa_is_last_use(
+                op_array,
+                op_array_ssa,
+                (*(*op_array_ssa).ops.add(use_ as usize)).op1_use,
+                use_ as c_int,
+            ) {
+                (*ra.add(var as usize)).flags |=
+                    ZREG_LAST_USE as u32;
+            }
+        } else if (*(*ssa).ops.add(line as usize)).op2_use == var {
+            if zend_ssa_is_last_use(
+                op_array,
+                op_array_ssa,
+                (*(*op_array_ssa).ops.add(use_ as usize)).op2_use,
+                use_ as c_int,
+            ) {
+                (*ra.add(var as usize)).flags |=
+                    ZREG_LAST_USE as u32;
+            }
+        } else if (*(*ssa).ops.add(line as usize)).result_use == var {
+            if zend_ssa_is_last_use(
+                op_array,
+                op_array_ssa,
+                (*(*op_array_ssa).ops.add(use_ as usize)).result_use,
+                use_ as c_int,
+            ) {
+                (*ra.add(var as usize)).flags |=
+                    ZREG_LAST_USE as u32;
+            }
+        }
+    }
+}
+
+// zend_jit_trace.c:2859
+pub unsafe fn zend_jit_trace_allocate_registers(
+    trace_buffer: *mut zend_jit_trace_rec,
+    ssa: *mut zend_ssa,
+    parent_trace: u32,
+    exit_num: u32,
+) -> *mut zend_jit_reg_var {
+    // const zend_op **ssa_opcodes =
+    // ((zend_tssa*)ssa)->tssa_opcodes
+    let ssa_opcodes: *const *const zend_op =
+        (*(ssa as *mut zend_tssa)).tssa_opcodes;
+    let mut p: *mut zend_jit_trace_rec = ::core::ptr::null_mut();
+    let mut op_array: *const zend_op_array = ::core::ptr::null();
+    let mut jit_extension: *mut zend_jit_op_array_trace_extension =
+        ::core::ptr::null_mut();
+    let mut op_array_ssa: *const zend_ssa = ::core::ptr::null();
+    let mut ssa_op: *const zend_ssa_op = ::core::ptr::null();
+    let mut i: c_int = 0;
+    let mut j: c_int = 0;
+    let mut idx: c_int = 0;
+    let mut count: c_int = 0;
+    let mut level: c_int = 0;
+    let ra: *mut zend_jit_reg_var;
+    let vars_op_array: *mut *const zend_op_array;
+    let checkpoint: *mut c_void;
+    let mut frame: *mut zend_jit_trace_stack_frame =
+        ::core::ptr::null_mut();
+    let mut stack: *mut zend_jit_trace_stack = ::core::ptr::null_mut();
+    let parent_vars_count: u32 = if parent_trace != 0 {
+        (*(*zend_jit_traces.add(parent_trace as usize))
+            .exit_info
+            .add(exit_num as usize))
+        .stack_size
+    } else {
+        0
+    };
+    let parent_stack: *mut zend_jit_trace_stack =
+        if parent_vars_count != 0 {
+            (*zend_jit_traces.add(parent_trace as usize))
+                .stack_map
+                .add(
+                    (*(*zend_jit_traces.add(parent_trace as usize))
+                        .exit_info
+                        .add(exit_num as usize))
+                    .stack_offset as usize,
+                )
+        } else {
+            ::core::ptr::null_mut()
+        };
+    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    ra = zend_arena_calloc(
+        cg_arena_ptr(),
+        (*ssa).vars_count as isize as usize,
+        ::core::mem::size_of::<zend_jit_reg_var>(),
+    ) as *mut zend_jit_reg_var;
+    vars_op_array = zend_arena_calloc(
+        cg_arena_ptr(),
+        (*ssa).vars_count as isize as usize,
+        ::core::mem::size_of::<*const zend_op_array>(),
+    ) as *mut *const zend_op_array;
+    // memset(ZEND_VOIDP(vars_op_array), 0,
+    // sizeof(zend_op_array*) * ssa->vars_count)
+    ::core::ptr::write_bytes(
+        vars_op_array as *mut u8,
+        0,
+        ::core::mem::size_of::<*const zend_op_array>()
+            * ((*ssa).vars_count as isize as usize),
+    );
+
+    // op_array = trace_buffer->op_array
+    op_array = trace_rec_op_array(trace_buffer);
+    // jit_extension = (zend_jit_op_array_trace_
+    // extension*)ZEND_FUNC_INFO(op_array)
+    jit_extension = zend_func_info_of(op_array)
+        as *mut zend_jit_op_array_trace_extension;
+    // op_array_ssa = &jit_extension->func_info.ssa
+    op_array_ssa = (jit_extension as *mut u8)
+        .add(FUNC_INFO_SSA_OFFSET) as *const zend_ssa;
+    frame = jit_globals.current_frame;
+    (*frame).prev = ::core::ptr::null_mut();
+    (*frame).func = op_array as *const zend_function;
+    stack = (*frame).stack.as_mut_ptr();
+
+    count = 0;
+
+    i = 0;
+    j = (*op_array).last_var;
+    // trace_buffer->start
+    if *((trace_buffer as *const u8).add(TRACE_REC_START_OFFSET))
+        != ZEND_JIT_TRACE_START_ENTER
+    {
+        // j += op_array->T (uint32_t arithmetic)
+        j = (j as u32).wrapping_add((*op_array).t) as c_int;
+    }
+    while i < j {
+        set_stack_var(stack, i as u32, i);
+        *vars_op_array.add(i as usize) = op_array;
+        /* We don't start intervals for variables used in Phi */
+        if ((*(*ssa).vars.add(i as usize)).use_chain >= 0
+            /*|| ssa->vars[i].phi_use_chain*/)
+            && !zend_ssa_is_no_val_use(
+                *ssa_opcodes
+                    .add((*(*ssa).vars.add(i as usize)).use_chain
+                        as usize),
+                (*ssa).ops.add(
+                    (*(*ssa).vars.add(i as usize)).use_chain as usize,
+                ),
+                i,
+            )
+            && ssa_var_alias((*ssa).vars.add(i as usize)) == NO_ALIAS
+            && zend_jit_var_supports_reg(ssa, i)
+        {
+            // RA_IVAL_START(i, 0)
+            (*ra.add(i as usize)).ref_ = IR_NULL;
+            if (i as u32) < parent_vars_count
+                && stack_reg(parent_stack, i as u32) != ZREG_NONE
+                && stack_flags(parent_stack, i as u32)
+                    != ZREG_ZVAL_COPY
+            {
+                /* We will try to reuse register from parent trace */
+                (*ra.add(i as usize)).flags =
+                    stack_flags(parent_stack, i as u32) as u32;
+                count += 2;
+            } else {
+                (*ra.add(i as usize)).flags = ZREG_LOAD as u32;
+                count += 1;
+            }
+        }
+        i += 1;
+    }
+
+    if *((trace_buffer as *const u8).add(TRACE_REC_START_OFFSET))
+        == ZEND_JIT_TRACE_START_ENTER
+    {
+        // j = op_array->last_var + op_array->T
+        j = ((*op_array).last_var as u32)
+            .wrapping_add((*op_array).t) as c_int;
+        while i < j {
+            set_stack_var(stack, i as u32, -1);
+            i += 1;
+        }
+    }
+
+    // trace_buffer->stop
+    if trace_rec_stop(trace_buffer)
+        == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP as u8
+        || trace_rec_stop(trace_buffer)
+            == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSIVE_CALL
+                as u8
+        || trace_rec_stop(trace_buffer)
+            == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSIVE_RET
+                as u8
+    {
+        // zend_ssa_phi *phi = ssa->blocks[1].phis
+        let mut phi = (*((*ssa).blocks as *mut zend_ssa_block).add(1))
+            .phis;
+
+        while !phi.is_null() {
+            set_stack_var(stack, (*phi).var as u32, (*phi).ssa_var);
+            *vars_op_array.add((*phi).ssa_var as usize) = op_array;
+            if (*(*ssa).vars.add((*phi).ssa_var as usize)).use_chain
+                >= 0
+                && ssa_var_alias(
+                    (*ssa).vars.add((*phi).ssa_var as usize),
+                ) == NO_ALIAS
+                && zend_jit_var_supports_reg(ssa, (*phi).ssa_var)
+            {
+                // RA_IVAL_START(phi->ssa_var, 0)
+                (*ra.add((*phi).ssa_var as usize)).ref_ = IR_NULL;
+                count += 1;
+            }
+            phi = (*phi).next;
+        }
+    }
+
+    // p = trace_buffer + ZEND_JIT_TRACE_START_REC_SIZE
+    p = (trace_buffer as *mut u8)
+        .add(ZEND_JIT_TRACE_START_REC_SIZE * TRACE_REC_SIZE)
+        as *mut zend_jit_trace_rec;
+    level = 0;
+    ssa_op = (*ssa).ops;
+    idx = 0;
+    loop {
+        if trace_op(p) == ZEND_JIT_TRACE_VM {
+            let mut opline: *const zend_op = trace_rec_opline(p);
+            let len: c_int;
+            let mut support_opline: bool;
+
+            support_opline = zend_jit_opline_supports_reg(
+                op_array, ssa, opline, ssa_op, p,
+            );
+
+            if support_opline
+                && (*opline).opcode == ZEND_ASSIGN
+                && (*opline).op1_type == IS_CV
+                && (((*ssa_op).op1_def >= 0
+                    && ssa_var_alias(
+                        (*ssa).vars.add((*ssa_op).op1_def as usize),
+                    ) != NO_ALIAS)
+                    || (trace_op1_type(p) != IS_UNKNOWN
+                        && trace_op1_type(p) & IS_TRACE_REFERENCE
+                            != 0))
+            {
+                /* avoid register allocation in case of possibility of indirect modification
+                 * or assignment through a (possibly typed) reference */
+                support_opline = false;
+            }
+
+            if (*ssa_op).op1_use >= 0
+                && (*ra.add((*ssa_op).op1_use as usize)).ref_ != 0
+            {
+                if !support_opline {
+                    // RA_IVAL_DEL(ssa_op->op1_use)
+                    (*ra.add((*ssa_op).op1_use as usize)).ref_ =
+                        IR_UNUSED;
+                    count -= 1;
+                } else if !zend_ssa_is_no_val_use(
+                    opline,
+                    ssa_op,
+                    (*ssa_op).op1_use,
+                ) {
+                    zend_jit_trace_use_var(
+                        idx,
+                        (*ssa_op).op1_use,
+                        (*ssa_op).op1_def,
+                        (*ssa_op).op1_use_chain,
+                        ra,
+                        ssa,
+                        ssa_opcodes,
+                        op_array,
+                        op_array_ssa,
+                    );
+                    if (*opline).op1_type != IS_CV {
+                        if (*opline).opcode == ZEND_CASE
+                            || (*opline).opcode == ZEND_CASE_STRICT
+                            || (*opline).opcode == ZEND_SWITCH_LONG
+                            || (*opline).opcode == ZEND_MATCH
+                            || (*opline).opcode == ZEND_FETCH_LIST_R
+                            || (*opline).opcode == ZEND_COPY_TMP
+                            || (*opline).opcode == ZEND_SWITCH_STRING
+                            || (*opline).opcode == ZEND_FE_FETCH_R
+                            || (*opline).opcode == ZEND_FE_FETCH_RW
+                            || (*opline).opcode == ZEND_FETCH_LIST_W
+                            || (*opline).opcode
+                                == ZEND_VERIFY_RETURN_TYPE
+                            || (*opline).opcode == ZEND_BIND_LEXICAL
+                            || (*opline).opcode == ZEND_ROPE_ADD
+                        {
+                            /* The value is kept alive and may be used outside of the trace */
+                            (*ra.add((*ssa_op).op1_use as usize))
+                                .flags |= ZREG_STORE as u32;
+                        } else {
+                            (*ra.add((*ssa_op).op1_use as usize))
+                                .flags |= ZREG_LAST_USE as u32;
+                        }
+                    }
+                }
+            }
+            if (*ssa_op).op2_use >= 0
+                && (*ssa_op).op2_use != (*ssa_op).op1_use
+                && (*ra.add((*ssa_op).op2_use as usize)).ref_ != 0
+            {
+                if !support_opline {
+                    // RA_IVAL_DEL(ssa_op->op2_use)
+                    (*ra.add((*ssa_op).op2_use as usize)).ref_ =
+                        IR_UNUSED;
+                    count -= 1;
+                } else if !zend_ssa_is_no_val_use(
+                    opline,
+                    ssa_op,
+                    (*ssa_op).op2_use,
+                ) {
+                    zend_jit_trace_use_var(
+                        idx,
+                        (*ssa_op).op2_use,
+                        (*ssa_op).op2_def,
+                        (*ssa_op).op2_use_chain,
+                        ra,
+                        ssa,
+                        ssa_opcodes,
+                        op_array,
+                        op_array_ssa,
+                    );
+                    if (*opline).op2_type != IS_CV {
+                        (*ra.add((*ssa_op).op2_use as usize)).flags |=
+                            ZREG_LAST_USE as u32;
+                    }
+                }
+            }
+            if (*ssa_op).result_use >= 0
+                && (*ssa_op).result_use != (*ssa_op).op1_use
+                && (*ssa_op).result_use != (*ssa_op).op2_use
+                && (*ra.add((*ssa_op).result_use as usize)).ref_ != 0
+            {
+                if !support_opline {
+                    // RA_IVAL_DEL(ssa_op->result_use)
+                    (*ra.add((*ssa_op).result_use as usize)).ref_ =
+                        IR_UNUSED;
+                    count -= 1;
+                } else if !zend_ssa_is_no_val_use(
+                    opline,
+                    ssa_op,
+                    (*ssa_op).result_use,
+                ) {
+                    zend_jit_trace_use_var(
+                        idx,
+                        (*ssa_op).result_use,
+                        (*ssa_op).result_def,
+                        (*ssa_op).res_use_chain,
+                        ra,
+                        ssa,
+                        ssa_opcodes,
+                        op_array,
+                        op_array_ssa,
+                    );
+                }
+            }
+
+            if (*ssa_op).op1_def >= 0 {
+                // RA_IVAL_CLOSE(EX_VAR_TO_NUM(opline->op1.var), idx)
+                // -- empty macro
+                set_stack_var(
+                    stack,
+                    ex_var_to_num((*opline).op1.var),
+                    (*ssa_op).op1_def,
+                );
+            }
+            if (*ssa_op).op2_def >= 0 {
+                // RA_IVAL_CLOSE(EX_VAR_TO_NUM(opline->op2.var), idx)
+                // -- empty macro
+                set_stack_var(
+                    stack,
+                    ex_var_to_num((*opline).op2.var),
+                    (*ssa_op).op2_def,
+                );
+            }
+            if (*ssa_op).result_def >= 0 {
+                // RA_IVAL_CLOSE(EX_VAR_TO_NUM(opline->result.var), idx)
+                // -- empty macro
+                set_stack_var(
+                    stack,
+                    ex_var_to_num((*opline).result.var),
+                    (*ssa_op).result_def,
+                );
+            }
+
+            if support_opline {
+                if (*ssa_op).result_def >= 0
+                    && ((*(*ssa).vars.add((*ssa_op).result_def as usize))
+                        .use_chain
+                        >= 0
+                        || !(*(*ssa)
+                            .vars
+                            .add((*ssa_op).result_def as usize))
+                        .phi_use_chain
+                        .is_null())
+                    && ssa_var_alias(
+                        (*ssa).vars.add((*ssa_op).result_def as usize),
+                    ) == NO_ALIAS
+                    && zend_jit_var_supports_reg(
+                        ssa,
+                        (*ssa_op).result_def,
+                    )
+                {
+                    if (*(*ssa)
+                        .var_info
+                        .add((*ssa_op).result_def as usize))
+                    .type_
+                        & MAY_BE_GUARD
+                        == 0
+                        || (*opline).opcode == ZEND_PRE_INC
+                        || (*opline).opcode == ZEND_PRE_DEC
+                        || (*opline).opcode == ZEND_POST_INC
+                        || (*opline).opcode == ZEND_POST_DEC
+                        || (*opline).opcode == ZEND_ADD
+                        || (*opline).opcode == ZEND_SUB
+                        || (*opline).opcode == ZEND_MUL
+                        || (*opline).opcode == ZEND_FETCH_DIM_R
+                        || (*opline).opcode == ZEND_FETCH_OBJ_R
+                        || (*opline).opcode == ZEND_FETCH_CONSTANT
+                    {
+                        if (*(*ssa)
+                            .var_info
+                            .add((*ssa_op).result_def as usize))
+                        .type_
+                            & MAY_BE_DOUBLE
+                            == 0
+                            || ((*opline).opcode != ZEND_PRE_INC
+                                && (*opline).opcode != ZEND_PRE_DEC)
+                        {
+                            *vars_op_array
+                                .add((*ssa_op).result_def as usize) =
+                                op_array;
+                            // RA_IVAL_START(ssa_op->result_def, idx)
+                            (*ra.add((*ssa_op).result_def as usize))
+                                .ref_ = IR_NULL;
+                            count += 1;
+                        }
+                    }
+                }
+                if (*ssa_op).op1_def >= 0
+                    && ((*(*ssa).vars.add((*ssa_op).op1_def as usize))
+                        .use_chain
+                        >= 0
+                        || !(*(*ssa)
+                            .vars
+                            .add((*ssa_op).op1_def as usize))
+                        .phi_use_chain
+                        .is_null())
+                    && ssa_var_alias(
+                        (*ssa).vars.add((*ssa_op).op1_def as usize),
+                    ) == NO_ALIAS
+                    && zend_jit_var_supports_reg(ssa, (*ssa_op).op1_def)
+                    && ((*(*ssa)
+                        .var_info
+                        .add((*ssa_op).op1_def as usize))
+                    .type_
+                        & MAY_BE_GUARD
+                        == 0
+                        || (*opline).opcode == ZEND_PRE_INC
+                        || (*opline).opcode == ZEND_PRE_DEC
+                        || (*opline).opcode == ZEND_POST_INC
+                        || (*opline).opcode == ZEND_POST_DEC)
+                {
+                    *vars_op_array.add((*ssa_op).op1_def as usize) =
+                        op_array;
+                    // RA_IVAL_START(ssa_op->op1_def, idx)
+                    (*ra.add((*ssa_op).op1_def as usize)).ref_ =
+                        IR_NULL;
+                    count += 1;
+                }
+                if (*ssa_op).op2_def >= 0
+                    && ((*(*ssa).vars.add((*ssa_op).op2_def as usize))
+                        .use_chain
+                        >= 0
+                        || !(*(*ssa)
+                            .vars
+                            .add((*ssa_op).op2_def as usize))
+                        .phi_use_chain
+                        .is_null())
+                    && ssa_var_alias(
+                        (*ssa).vars.add((*ssa_op).op2_def as usize),
+                    ) == NO_ALIAS
+                    && zend_jit_var_supports_reg(ssa, (*ssa_op).op2_def)
+                    && (*(*ssa)
+                        .var_info
+                        .add((*ssa_op).op2_def as usize))
+                    .type_
+                        & MAY_BE_GUARD
+                        == 0
+                {
+                    *vars_op_array.add((*ssa_op).op2_def as usize) =
+                        op_array;
+                    // RA_IVAL_START(ssa_op->op2_def, idx)
+                    (*ra.add((*ssa_op).op2_def as usize)).ref_ =
+                        IR_NULL;
+                    count += 1;
+                }
+            }
+
+            len = zend_jit_trace_op_len(opline);
+            match (*opline).opcode {
+                ZEND_ASSIGN_DIM
+                | ZEND_ASSIGN_OBJ
+                | ZEND_ASSIGN_STATIC_PROP
+                | ZEND_ASSIGN_DIM_OP
+                | ZEND_ASSIGN_OBJ_OP
+                | ZEND_ASSIGN_STATIC_PROP_OP
+                | ZEND_ASSIGN_OBJ_REF
+                | ZEND_ASSIGN_STATIC_PROP_REF
+                | ZEND_FRAMELESS_ICALL_3 => {
+                    /* OP_DATA */
+                    ssa_op = ssa_op.add(1);
+                    opline = opline.add(1);
+                    if (*ssa_op).op1_use >= 0
+                        && (*ra.add((*ssa_op).op1_use as usize)).ref_
+                            != 0
+                        && !zend_ssa_is_no_val_use(
+                            opline,
+                            ssa_op,
+                            (*ssa_op).op1_use,
+                        )
+                    {
+                        if support_opline {
+                            zend_jit_trace_use_var(
+                                idx,
+                                (*ssa_op).op1_use,
+                                (*ssa_op).op1_def,
+                                (*ssa_op).op1_use_chain,
+                                ra,
+                                ssa,
+                                ssa_opcodes,
+                                op_array,
+                                op_array_ssa,
+                            );
+                            if (*opline).op1_type != IS_CV {
+                                (*ra.add((*ssa_op).op1_use as usize))
+                                    .flags |= ZREG_LAST_USE as u32;
+                            }
+                        } else {
+                            // RA_IVAL_DEL(ssa_op->op1_use)
+                            (*ra.add((*ssa_op).op1_use as usize))
+                                .ref_ = IR_UNUSED;
+                            count -= 1;
+                        }
+                    }
+                    if (*ssa_op).op1_def >= 0 {
+                        // RA_IVAL_CLOSE(EX_VAR_TO_NUM(
+                        // opline->op1.var), idx) -- empty macro
+                        set_stack_var(
+                            stack,
+                            ex_var_to_num((*opline).op1.var),
+                            (*ssa_op).op1_def,
+                        );
+                        if support_opline
+                            && ((*(*ssa)
+                                .vars
+                                .add((*ssa_op).op1_def as usize))
+                            .use_chain
+                                >= 0
+                                || !(*(*ssa)
+                                    .vars
+                                    .add((*ssa_op).op1_def as usize))
+                                .phi_use_chain
+                                .is_null())
+                            && ssa_var_alias(
+                                (*ssa)
+                                    .vars
+                                    .add((*ssa_op).op1_def as usize),
+                            ) == NO_ALIAS
+                            && zend_jit_var_supports_reg(
+                                ssa,
+                                (*ssa_op).op1_def,
+                            )
+                            && (*(*ssa)
+                                .var_info
+                                .add((*ssa_op).op1_def as usize))
+                            .type_
+                                & MAY_BE_GUARD
+                                == 0
+                        {
+                            *vars_op_array
+                                .add((*ssa_op).op1_def as usize) =
+                                op_array;
+                            // RA_IVAL_START(ssa_op->op1_def, idx)
+                            (*ra.add((*ssa_op).op1_def as usize))
+                                .ref_ = IR_NULL;
+                            count += 1;
+                        }
+                    }
+                    ssa_op = ssa_op.add(1);
+                    opline = opline.add(1);
+                    idx += 2;
+                }
+                ZEND_RECV_INIT => {
+                    ssa_op = ssa_op.add(1);
+                    opline = opline.add(1);
+                    idx += 1;
+                    while (*opline).opcode == ZEND_RECV_INIT {
+                        /* RECV_INIT doesn't support registers */
+                        if (*ssa_op).result_use >= 0
+                            && (*ra.add((*ssa_op).result_use as usize))
+                                .ref_
+                                != 0
+                        {
+                            // RA_IVAL_DEL(ssa_op->result_use)
+                            (*ra.add((*ssa_op).result_use as usize))
+                                .ref_ = IR_UNUSED;
+                            count -= 1;
+                        }
+                        if (*ssa_op).result_def >= 0 {
+                            // RA_IVAL_CLOSE(EX_VAR_TO_NUM(
+                            // opline->result.var), idx)
+                            // -- empty macro
+                            set_stack_var(
+                                stack,
+                                ex_var_to_num((*opline).result.var),
+                                (*ssa_op).result_def,
+                            );
+                        }
+                        ssa_op = ssa_op.add(1);
+                        opline = opline.add(1);
+                        idx += 1;
+                    }
+                }
+                ZEND_BIND_GLOBAL => {
+                    ssa_op = ssa_op.add(1);
+                    opline = opline.add(1);
+                    idx += 1;
+                    while (*opline).opcode == ZEND_BIND_GLOBAL {
+                        /* BIND_GLOBAL doesn't support registers */
+                        if (*ssa_op).op1_def >= 0 {
+                            // RA_IVAL_CLOSE(EX_VAR_TO_NUM(
+                            // opline->op1.var), idx)
+                            // -- empty macro
+                            set_stack_var(
+                                stack,
+                                ex_var_to_num((*opline).op1.var),
+                                (*ssa_op).op1_def,
+                            );
+                        }
+                        ssa_op = ssa_op.add(1);
+                        opline = opline.add(1);
+                        idx += 1;
+                    }
+                }
+                _ => {
+                    ssa_op = ssa_op.wrapping_offset(len as isize);
+                    idx += len;
+                }
+            }
+        } else if trace_op(p) == ZEND_JIT_TRACE_ENTER {
+            /* New call frames */
+            let prev_frame = frame;
+
+            /* Clear allocated registers */
+            i = 0;
+            while i
+                < ((*op_array).last_var as u32)
+                    .wrapping_add((*op_array).t) as c_int
+            {
+                j = stack_var(stack, i as u32);
+                if j >= 0
+                    && (*ra.add(j as usize)).ref_ != 0
+                    && (*ra.add(j as usize)).flags
+                        & ZREG_LAST_USE as u32
+                        == 0
+                {
+                    // RA_IVAL_DEL(j)
+                    (*ra.add(j as usize)).ref_ = IR_UNUSED;
+                    count -= 1;
+                }
+                i += 1;
+            }
+
+            frame = zend_jit_trace_call_frame(frame, op_array, 0);
+            (*frame).prev = prev_frame;
+            // frame->func = (const zend_function*)p->op_array
+            (*frame).func =
+                trace_rec_op_array(p) as *const zend_function;
+            stack = (*frame).stack.as_mut_ptr();
+            op_array = trace_rec_op_array(p);
+            jit_extension = zend_func_info_of(op_array)
+                as *mut zend_jit_op_array_trace_extension;
+            op_array_ssa = (jit_extension as *mut u8)
+                .add(FUNC_INFO_SSA_OFFSET) as *const zend_ssa;
+            // j = ZEND_JIT_TRACE_GET_FIRST_SSA_VAR(p->info)
+            j = (trace_rec_info(p) >> ZEND_JIT_TRACE_SSA_VAR_SHIFT)
+                as c_int;
+            i = 0;
+            while i < (*op_array).last_var {
+                set_stack_var(stack, i as u32, j);
+                *vars_op_array.add(j as usize) = op_array;
+                if (*(*ssa).vars.add(j as usize)).use_chain >= 0
+                    && ssa_var_alias((*ssa).vars.add(j as usize))
+                        == NO_ALIAS
+                    && zend_jit_var_supports_reg(ssa, j)
+                {
+                    // RA_IVAL_START(j, idx)
+                    (*ra.add(j as usize)).ref_ = IR_NULL;
+                    (*ra.add(j as usize)).flags = ZREG_LOAD as u32;
+                    count += 1;
+                }
+                j += 1;
+                i += 1;
+            }
+            i = (*op_array).last_var;
+            while i
+                < ((*op_array).last_var as u32)
+                    .wrapping_add((*op_array).t) as c_int
+            {
+                set_stack_var(stack, i as u32, -1);
+                i += 1;
+            }
+            level += 1;
+        } else if trace_op(p) == ZEND_JIT_TRACE_BACK {
+            /* Close exiting call frames */
+            i = 0;
+            while i < (*op_array).last_var {
+                // RA_IVAL_CLOSE(i, idx-1) -- empty macro
+                i += 1;
+            }
+            op_array = trace_rec_op_array(p);
+            jit_extension = zend_func_info_of(op_array)
+                as *mut zend_jit_op_array_trace_extension;
+            op_array_ssa = (jit_extension as *mut u8)
+                .add(FUNC_INFO_SSA_OFFSET) as *const zend_ssa;
+            frame = zend_jit_trace_ret_frame(frame, op_array);
+            stack = (*frame).stack.as_mut_ptr();
+            if level == 0 {
+                /* New return frames */
+                (*frame).prev = ::core::ptr::null_mut();
+                (*frame).func = op_array as *const zend_function;
+                // j = ZEND_JIT_TRACE_GET_FIRST_SSA_VAR(p->info)
+                j = (trace_rec_info(p)
+                    >> ZEND_JIT_TRACE_SSA_VAR_SHIFT) as c_int;
+                i = 0;
+                while i
+                    < ((*op_array).last_var as u32)
+                        .wrapping_add((*op_array).t) as c_int
+                {
+                    set_stack_var(stack, i as u32, j);
+                    *vars_op_array.add(j as usize) = op_array;
+                    if (*(*ssa).vars.add(j as usize)).use_chain >= 0
+                        && ssa_var_alias((*ssa).vars.add(j as usize))
+                            == NO_ALIAS
+                        && zend_jit_var_supports_reg(ssa, j)
+                        && (*(*ssa).var_info.add(j as usize)).type_
+                            & MAY_BE_GUARD
+                            == 0
+                    {
+                        // RA_IVAL_START(j, idx)
+                        (*ra.add(j as usize)).ref_ = IR_NULL;
+                        (*ra.add(j as usize)).flags =
+                            ZREG_LOAD as u32;
+                        count += 1;
+                    }
+                    j += 1;
+                    i += 1;
+                }
+            } else {
+                level -= 1;
+            }
+        } else if trace_op(p) == ZEND_JIT_TRACE_END {
+            break;
+        }
+        // p++
+        p = trace_rec_next(p);
+    }
+
+    if trace_rec_stop(trace_buffer)
+        == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP as u8
+        || trace_rec_stop(trace_buffer)
+            == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSIVE_CALL
+                as u8
+        || trace_rec_stop(trace_buffer)
+            == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSIVE_RET
+                as u8
+    {
+        // zend_ssa_phi *phi = ssa->blocks[1].phis
+        let mut phi = (*((*ssa).blocks as *mut zend_ssa_block).add(1))
+            .phis;
+
+        while !phi.is_null() {
+            i = *(*phi).sources.add(1);
+            if (*ra.add(i as usize)).ref_ != 0
+                && !(*(*ssa).vars.add((*phi).ssa_var as usize)).no_val()
+            {
+                // RA_IVAL_END(i, idx) -- empty macro
+                (*ra.add(i as usize)).flags &=
+                    !(ZREG_LAST_USE as u32);
+            }
+            phi = (*phi).next;
+        }
+
+        if trace_rec_stop(trace_buffer)
+            == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP as u8
+        {
+            i = 0;
+            while i < (*op_array).last_var {
+                if (*ra.add(i as usize)).ref_ != 0
+                    && (*(*ssa).vars.add(i as usize))
+                        .phi_use_chain
+                        .is_null()
+                {
+                    // RA_IVAL_END(i, idx) -- empty macro
+                    (*ra.add(i as usize)).flags &=
+                        !(ZREG_LAST_USE as u32);
+                } else {
+                    // RA_IVAL_CLOSE(i, idx) -- empty macro
+                }
+                i += 1;
+            }
+        }
+    }
+
+    if count != 0 {
+        i = 0;
+        while i < (*ssa).vars_count {
+            if (*ra.add(i as usize)).ref_ != 0 {
+                if (*ra.add(i as usize)).flags & ZREG_LOAD as u32 != 0
+                    && (*ra.add(i as usize)).flags
+                        & ZREG_LAST_USE as u32
+                        != 0
+                    && ((i as u32) >= parent_vars_count
+                        || stack_reg(parent_stack, i as u32)
+                            == ZREG_NONE)
+                    && zend_ssa_next_use(
+                        (*ssa).ops,
+                        i,
+                        (*(*ssa).vars.add(i as usize)).use_chain,
+                    ) < 0
+                {
+                    /* skip life range with single use */
+                    // RA_REG_DEL(i)
+                    (*ra.add(i as usize)).ref_ = IR_UNUSED;
+                    count -= 1;
+                }
+            }
+            i += 1;
+        }
+    }
+
+    if count != 0 {
+        /* SSA resolution */
+        if trace_rec_stop(trace_buffer)
+            == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP as u8
+            || trace_rec_stop(trace_buffer)
+                == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSIVE_CALL
+                    as u8
+            || trace_rec_stop(trace_buffer)
+                == zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSIVE_RET
+                    as u8
+        {
+            // zend_ssa_phi *phi = ssa->blocks[1].phis
+            let mut phi =
+                (*((*ssa).blocks as *mut zend_ssa_block).add(1)).phis;
+
+            while !phi.is_null() {
+                let def = (*phi).ssa_var;
+                let mut use_ = *(*phi).sources.add(1);
+
+                if (*ra.add(def as usize)).ref_ != 0 {
+                    if (*ra.add(use_ as usize)).ref_ == 0 {
+                        (*ra.add(def as usize)).flags |=
+                            ZREG_LOAD as u32;
+                        if (*ra.add(def as usize)).flags
+                            & ZREG_LAST_USE as u32
+                            != 0
+                            && (*(*ssa).vars.add(def as usize))
+                                .use_chain
+                                >= 0
+                            && (*(*ssa).vars.add(def as usize))
+                                .phi_use_chain
+                                .is_null()
+                            && zend_ssa_next_use(
+                                (*ssa).ops,
+                                def,
+                                (*(*ssa).vars.add(def as usize))
+                                    .use_chain,
+                            ) < 0
+                        {
+                            /* remove interval used once */
+                            // RA_REG_DEL(def)
+                            (*ra.add(def as usize)).ref_ = IR_UNUSED;
+                            count -= 1;
+                        }
+                    } else if (*(*ssa).var_info.add(def as usize)).type_
+                        & MAY_BE_ANY
+                        != (*(*ssa).var_info.add(use_ as usize)).type_
+                            & MAY_BE_ANY
+                    {
+                        (*ra.add(def as usize)).flags |=
+                            ZREG_LOAD as u32;
+                        (*ra.add(use_ as usize)).flags |=
+                            ZREG_STORE as u32;
+                    } else {
+                        /* trace-entry value */
+                        use_ = *(*phi).sources.add(0);
+                        if zend_jit_var_supports_reg(ssa, use_) {
+                            // ZEND_ASSERT(!RA_HAS_REG(use))
+                            debug_assert!(
+                                (*ra.add(use_ as usize)).ref_ == 0
+                            );
+                            // RA_REG_START(use, 0)
+                            (*ra.add(use_ as usize)).ref_ = IR_NULL;
+                            (*ra.add(use_ as usize)).flags =
+                                ZREG_LOAD as u32;
+                            count += 1;
+                        } else {
+                            (*ra.add(def as usize)).flags |=
+                                ZREG_LOAD as u32;
+                            /* back-edge value */
+                            (*ra.add(*(*phi).sources.add(1) as usize))
+                                .flags |= ZREG_STORE as u32;
+                        }
+                    }
+                } else if (*ra.add(use_ as usize)).ref_ != 0 {
+                    if (*(*ssa).vars.add(use_ as usize)).use_chain >= 0
+                    {
+                        (*ra.add(use_ as usize)).flags |=
+                            ZREG_STORE as u32; // TODO: ext/opcache/tests/jit/reg_alloc_00[67].phpt ???
+                    } else {
+                        // RA_REG_DEL(use)
+                        (*ra.add(use_ as usize)).ref_ = IR_UNUSED;
+                        count -= 1;
+                    }
+                }
+                phi = (*phi).next;
+            }
+        } else if trace_rec_stop(p)
+            >= zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LINK as u8
+        {
+            i = 0;
+            while i
+                < ((*op_array).last_var as u32)
+                    .wrapping_add((*op_array).t) as c_int
+            {
+                let var = stack_var(stack, i as u32);
+                /* A side trace must define the variable, otherwise it may set ZREG_STORE on
+                 * variables inherited from the parent trace that are only stored when linking. */
+                if var >= 0
+                    && (*ra.add(var as usize)).ref_ != 0
+                    && (*(*ssa).vars.add(var as usize)).definition >= 0
+                    && (*ra.add(var as usize)).flags
+                        & (ZREG_LOAD as u32
+                            | ZREG_STORE as u32
+                            | ZREG_LAST_USE as u32)
+                        == 0
+                {
+                    (*ra.add(var as usize)).flags |=
+                        ZREG_STORE as u32;
+                }
+                i += 1;
+            }
+        }
+
+        if count == 0 {
+            zend_arena_release(cg_arena_ptr(), checkpoint);
+            return ::core::ptr::null_mut();
+        }
+
+        if jit_globals.debug & ZEND_JIT_DEBUG_REG_ALLOC != 0 {
+            // fprintf(stderr, "---- TRACE %d Live Ranges
+            // \"%s\"\n", ZEND_JIT_TRACE_NUM,
+            // op_array->function_name ?
+            // ZSTR_VAL(op_array->function_name) : "[main]")
+            fprintf(
+                stderr,
+                c"---- TRACE %d Live Ranges \"%s\"\n".as_ptr(),
+                (*zend_jit_traces).id as c_int,
+                if !op_array_function_name(op_array).is_null() {
+                    zend_string_val(op_array_function_name(op_array))
+                } else {
+                    c"[main]".as_ptr()
+                },
+            );
+            i = 0;
+            while i < (*ssa).vars_count {
+                if (*ra.add(i as usize)).ref_ != 0 {
+                    fprintf(stderr, c"#%d.".as_ptr(), i);
+                    let var_num =
+                        (*(*ssa).vars.add(i as usize)).var as u32;
+                    zend_dump_var(
+                        *vars_op_array.add(i as usize),
+                        // var_num < vars_op_array[i]->last_var
+                        // (uint32_t vs int: unsigned compare)
+                        if var_num
+                            < (**vars_op_array.add(i as usize))
+                                .last_var as u32
+                        {
+                            IS_CV
+                        } else {
+                            0
+                        },
+                        var_num,
+                    );
+                    if (*ra.add(i as usize)).flags
+                        & ZREG_LAST_USE as u32
+                        != 0
+                    {
+                        fprintf(stderr, c" last_use".as_ptr());
+                    }
+                    if (*ra.add(i as usize)).flags
+                        & ZREG_LOAD as u32
+                        != 0
+                    {
+                        fprintf(stderr, c" load".as_ptr());
+                    }
+                    if (*ra.add(i as usize)).flags
+                        & ZREG_STORE as u32
+                        != 0
+                    {
+                        fprintf(stderr, c" store".as_ptr());
+                    }
+                    fprintf(stderr, c"\n".as_ptr());
+                }
+                i += 1;
+            }
+            fprintf(stderr, c"\n".as_ptr());
+        }
+
+        return ra;
+    }
+
+    zend_arena_release(cg_arena_ptr(), checkpoint);
+    ::core::ptr::null_mut()
+}
+// ---- Round 596 (JIT zend_jit_trace chunk 3
+// ---- part B): zend_jit_trace.c:3397-3853
+// ---- translated. Nine complete static functions:
+// ---- zend_jit_trace_cleanup_stack (3397-3423),
+// ---- zend_jit_trace_setup_ret_counter (3425-3440),
+// ---- zend_jit_may_delay_fetch_this (3442-3507),
+// ---- zend_jit_trace_stack_needs_deoptimization
+// ---- (3509-3521),
+// ---- zend_jit_trace_stack_has_unstored_refs
+// ---- (3523-3534, incl. its comment),
+// ---- zend_jit_trace_exit_needs_deoptimization
+// ---- (3536-3550), zend_jit_trace_deoptimization
+// ---- (3552-3732), zend_jit_trace_set_var_range
+// ---- (3734-3741) and
+// ---- zend_jit_trace_update_condition_ranges
+// ---- (3743-3853). Splice: everything below goes
+// ---- at module level (end of
+// ---- src/ext_opcache_jit_zend_jit_ir.rs area);
+// ---- sibling parts of this chunk may carry
+// ---- duplicates of the new items -- integrator
+// ---- keeps one. JIT still degraded-disabled, no
+// ---- fake enable. ZEND_ASSERT maps to
+// ---- debug_assert!, ZEND_UNREACHABLE to
+// ---- unreachable!(), as elsewhere in the module.
+//
+// New in this part (values probed 2026-12-25 with
+// a small C program including the php-src headers
+// in zend_jit.c's include order -- main/php.h,
+// main/SAPI.h, php_version.h, ZendAccelerator.h,
+// zend_shared_alloc.h, Zend/zend_execute.h,
+// Zend/zend_vm.h, Zend/zend_exceptions.h,
+// Zend/zend_constants.h, Zend/zend_closures.h,
+// Zend/zend_ini.h, Zend/zend_observer.h,
+// zend_smart_str.h, jit/zend_jit.h,
+// Optimizer/zend_func_info.h,
+// Optimizer/zend_ssa.h, Optimizer/zend_inference.h,
+// Optimizer/zend_call_graph.h,
+// Optimizer/zend_dump.h, Optimizer/zend_worklist.h,
+// jit/zend_jit_internal.h, zend_vm_opcodes.h;
+// NOT layout-derived). Probe output:
+//   HOT_COUNTERS=128 START_RETURN=4
+//   opcodes INIT_METHOD_CALL=112
+//     FETCH_OBJ_FUNC_ARG=94 FETCH_OBJ_R=82
+//     FETCH_OBJ_IS=91 FETCH_OBJ_W=85 ASSIGN_OBJ=24
+//     ASSIGN_OBJ_OP=28 PRE_INC_OBJ=132
+//     PRE_DEC_OBJ=133 POST_INC_OBJ=134
+//     POST_DEC_OBJ=135 DO_UCALL=130
+//     DO_FCALL_BY_NAME=131 DO_FCALL=60
+//     INCLUDE_OR_EVAL=73 IS_EQUAL=18 CASE=48
+//     IS_IDENTICAL=16 CASE_STRICT=196
+//     IS_NOT_IDENTICAL=17 IS_NOT_EQUAL=19
+//     IS_SMALLER_OR_EQUAL=21 IS_SMALLER=20 ADD=1
+//   ZREG LOAD=1 STORE=2 LAST_USE=4 SPILL=8
+//     CONST=16 ZVAL_COPY=32 TYPE_ONLY=48
+//     ADDREF=64 THIS=80 NONE=-1
+//   EXIT RESTORE=8 FREE1=32 FREE2=64
+//     CHECK_EXC=2048 METHOD=512
+//   MAY_BE_ANY=1022 MAY_BE_LONG=16 IS_LONG=4
+//     IS_DOUBLE=5 IS_STRING=6 IS_CONST=1 IS_CV=8
+//     IS_UNUSED=0
+//   var_info sizeof=40 type@0 range@8 ce@32,
+//     range sizeof=24 min@0 max@8 underflow@16
+//     overflow@17, has_range flags byte=1,
+//     delayed_fetch_this flags byte=16
+//   ssa sizeof=80 ops@56 vars@64 var_info@72,
+//     ssa_op sizeof=36 op1_use@0 op2_use@4
+//     result_use@8 result_def@20 op1_chain@24
+//     op2_chain@28 res_chain@32
+//   ssa_var sizeof=48 definition@8 use_chain@12
+//     phi_use_chain@24, no_val u32@40=1
+//   stack sizeof=8 type@0 mem_type@1 reg@2
+//     flags@3 ref@4
+//   exit_info sizeof=48 opline@0 op_array@8
+//     flags@16 stack_size@20 stack_offset@24
+//     poly_func@28 poly_this@36, snapshot
+//     sizeof=8 ref@0 reg@4
+//   trace_info sizeof=104 root@4 exit_info@72
+//     stack_map@80 constants@96, exit_const
+//     sizeof=8
+//   op_trace_info sizeof=32 counter@16
+//     trace_flags@24; zend_op sizeof=32
+//     handler@0 op1@8 op2@12 result@16 ext@20
+//     opcode@28 op1_type@29 op2_type@30
+//   frame sizeof=72 call@0 func@16 _info@44
+//     stack@60, MASK_LAST_SEND_BY_VAL=4
+//   zend_string val@24, zval sizeof=16 value@0
+// (ZREG_FP / IR_ADDR are defined in
+// zend_jit_ir.c, not in a header; the module's
+// existing ZREG_FP=14 / IR_ADDR are used.)
+//   constant ZEND_HOT_COUNTERS_COUNT (128; u32,
+//     zend_jit_internal.h:146, used in the
+//     counter-number modulo against the u32
+//     zend_jit_traces[0].root).
+//   globals zend_jit_hot_counters
+//     ([i16; 128], zeroed; declared
+//     zend_jit_internal.h:148, defined
+//     zend_jit.c:78 -- pulled forward with its
+//     definition, integrator keeps one copy when
+//     the zend_jit.c chunk lands) and
+//     zend_jit_ret_trace_counter_handler
+//     (zend_vm_opcode_handler_t, None; static in
+//     zend_jit.c:99, visible here only because
+//     zend_jit_trace.c is #included into
+//     zend_jit.c at zend_jit.c:3395 -- same
+//     pull-forward, assigned by the zend_jit.c
+//     chunk's startup code later).
+//   constant SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT
+//     (1 << 4; delayed_fetch_this is the 5th
+//     bitfield bool after type@0 -- has_range,
+//     is_instanceof, recursive, use_as_double,
+//     delayed_fetch_this --
+//     Zend/Optimizer/zend_ssa.h:121-133, flags
+//     byte at the existing
+//     SSA_VAR_INFO_FLAGS_OFFSET=4, probed byte
+//     value 16 above; consistent with the
+//     existing HAS_RANGE 1<<0 / IS_INSTANCEOF
+//     1<<1 / AVOID_REFCOUNTING 1<<5 bits).
+//   helpers: set_ssa_var_info_delayed_fetch_this
+//     (raw flags-byte RMW, ssa_var_info_ce style;
+//     only the set-to-1 direction is used here),
+//     z_strval_p (Z_STRVAL_P(zv) =
+//     Z_STR_P(zv)->val, val at the existing
+//     ZEND_STRING_VAL_OFFSET=24, zval value.ptr
+//     union member), zend_op_trace_info_of
+//     (ZEND_OP_TRACE_INFO(opline, offset),
+//     zend_jit_internal.h:360-361:
+//     (zend_op_trace_info*)((char*)opline +
+//     offset)), trace_frame_is_last_send_by_val
+//     (TRACE_FRAME_IS_LAST_SEND_BY_VAL(frame),
+//     zend_jit_internal.h:614-615, against the
+//     existing TRACE_FRAME_MASK_LAST_SEND_BY_VAL),
+//     ssa_op1_min_range / ssa_op1_max_range /
+//     ssa_op2_min_range / ssa_op2_max_range
+//     (_ssa_opN_min/max_range,
+//     Zend/Optimizer/zend_inference.h:48-82
+//     DEFINE_SSA_OP_MIN_RANGE/MAX_RANGE; the
+//     OP1_MIN_RANGE() etc. macros at :134-144
+//     pass (op_array, ssa, opline, ssa_op) --
+//     op_array is unused by the bodies, kept as
+//     _op_array exactly like the module's
+//     ssa_op1_info/ssa_op2_info).
+//
+// Reused from the module (grep-verified, no
+// redefinition): zend_jit_ctx / zend_ssa /
+// zend_ssa_op / zend_ssa_var / zend_ssa_var_info /
+// zend_ssa_range / zend_op / zend_op_array /
+// zend_jit_trace_stack / zend_jit_trace_exit_info /
+// zend_jit_exit_const / zend_jit_trace_info /
+// zend_op_trace_info / zend_jit_trace_stack_frame /
+// zend_vm_opcode_handler_t views, clear_stack_ref /
+// stack_ref / set_stack_ref / set_stack_ref_ex /
+// stack_type / stack_mem_type / stack_reg /
+// stack_flags / set_stack_type / set_stack_reg_ex,
+// ex_var_to_num / ex_num_to_var,
+// zend_ssa_is_no_val_use, ssa_op1_info (OP1_INFO /
+// OP1_DATA_INFO) / ssa_op2_info (OP2_INFO),
+// rt_constant, z_type_p / z_lval_p,
+// ssa_var_info_has_range /
+// set_ssa_var_info_has_range / ssa_var_info_range,
+// zend_jit_supported_binary_op,
+// zend_jit_store_const_long /
+// zend_jit_store_const_double / zend_jit_store_type /
+// zend_jit_load_this / zend_jit_zval_try_addref /
+// zend_jit_store_spill_slot / zend_jit_store_reg /
+// zend_jit_escape_if_undef / zend_jit_restore_zval /
+// zend_jit_save_call_chain / zend_jit_free_op /
+// zend_jit_check_exception /
+// zend_jit_deopt_rload_spilled /
+// zend_jit_free_trampoline, zend_addr_mem_zval,
+// jit_globals (hot_return / current_frame),
+// zend_jit_traces (its [0].root is
+// ZEND_JIT_COUNTER_NUM, zend_jit_trace.c:28 --
+// written as a direct field access, the round-594
+// pattern), ZREG_LOAD/STORE/LAST_USE/SPILL_SLOT/
+// CONST/ZVAL_COPY/TYPE_ONLY/ZVAL_ADDREF/THIS/NONE/FP,
+// ZEND_JIT_EXIT_RESTORE_CALL/FREE_OP1/FREE_OP2/
+// CHECK_EXCEPTION/METHOD_CALL,
+// ZEND_JIT_TRACE_START_RETURN, MAY_BE_ANY/LONG,
+// IS_LONG/DOUBLE/STRING/CONST/CV/UNUSED, all
+// opcodes named above, TRACE_FRAME_MASK_LAST_
+// SEND_BY_VAL, SSA_VAR_INFO_FLAGS_OFFSET,
+// ZEND_STRING_VAL_OFFSET, ZEND_LONG_MAX/MIN,
+// IR_ADDR. No import additions.
+//
+// Deferred loud abort stubs
+// (jit_deferred_abort!): none. Every callee is
+// defined here or already in the module; the two
+// pulled-forward globals above are real
+// definitions, not stubs.
+//
+// Preserved upstream quirks / UB (recorded, not
+// encoded around):
+//   - cleanup_stack dereferences jit->ra without
+//     a NULL check (unlike deoptimization).
+//   - may_delay_fetch_this reads
+//     ssa->vars[result_def] with result_def
+//     possibly -1, and ssa_opcodes[i] for
+//     definition <= i < use; the ASSIGN_OBJ_OP
+//     self-check reads (opline+1) unconditionally
+//     once op1 is CV.
+//   - setup_ret_counter writes through
+//     opline+1 and the caller-supplied offset
+//     with no bounds check; the handler assert
+//     is the only guard on a NULL handler.
+//   - deoptimization: the ZREG_THIS polymorphic
+//     arm dereferences ssa->var_info with no ssa
+//     NULL check (the spill/reg arms do check);
+//     constants[STACK_REF] indexes unchecked;
+//     1 << type with type >= 31 would be UB
+//     upstream (type is a recorded IS_* here);
+//     a second ZREG_ZVAL_COPY slot only trips
+//     the check2 assert in debug builds and
+//     silently overwrites check2 in release;
+//     FREE_OP1/FREE_OP2 read opline-1 with no
+//     NULL check on opline.
+//   - update_condition_ranges: the equality arm
+//     groups ZEND_IS_NOT_IDENTICAL with the
+//     equality opcodes under !exit_if_true
+//     (verbatim; ZEND_IS_NOT_EQUAL is the
+//     separate exit_if_true arm), and
+//     set_var_range writes through
+//     ssa->var_info[use] whenever use >= 0 even
+//     if var_info is NULL (reachable with both
+//     operands const-long).
+//   - OP1_INFO/OP2_INFO/OP1_DATA_INFO and the
+//     range helpers resolve const operands
+//     opline-relative (RT_CONSTANT), via the
+//     module's ssa_op1_info/ssa_op2_info; upstream
+//     CRT_CONSTANT (zend_cfg.h:103-111) takes
+//     that arm only when op_array fn_flags has
+//     ZEND_ACC_DONE_PASS_TWO, else literals+num.
+//     At trace-compile time pass two is done, so
+//     the arms coincide; a NULL op_array is UB
+//     upstream on the const arm (fn_flags deref)
+//     and merely unused here.
+//   - int conversions mirrored: -1 passed to
+//     the u32 call_level/info parameters is
+//     u32::MAX (module precedent at the
+//     escape_if_undef call site);
+//     EX_NUM_TO_VAR(check2) (u32) narrows to the
+//     c_int var parameter of restore_zval;
+//     extended_value (u32) narrows to the u8 op
+//     parameter of supported_binary_op.
+
+pub const ZEND_HOT_COUNTERS_COUNT: u32 = 128;
+
+// zend_jit.c:78 (declared zend_jit_internal.h:148).
+pub static mut zend_jit_hot_counters: [i16; ZEND_HOT_COUNTERS_COUNT as usize] =
+    [0; ZEND_HOT_COUNTERS_COUNT as usize];
+
+// zend_jit.c:99, static there; same-TU visibility
+// via the #include at zend_jit.c:3395.
+pub static mut zend_jit_ret_trace_counter_handler: zend_vm_opcode_handler_t = None;
+
+pub const SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT: u8 = 1 << 4;
+
+// ssa->var_info[i].delayed_fetch_this = 1 (raw
+// flags-byte access; the zend_ssa_var_info view
+// has only type_).
+unsafe fn set_ssa_var_info_delayed_fetch_this(info: *mut zend_ssa_var_info) {
+    let flags = (info as *mut u8).add(SSA_VAR_INFO_FLAGS_OFFSET);
+    *flags |= SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT;
+}
+
+/// Z_STRVAL_P(zv) (zend_types.h): Z_STR_P(zv)->val.
+unsafe fn z_strval_p(zv: *const zval) -> *const c_char {
+    ((*zv).value.ptr as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
+}
+
+// ZEND_OP_TRACE_INFO(opline, offset)
+// (zend_jit_internal.h:360-361).
+unsafe fn zend_op_trace_info_of(
+    opline: *mut zend_op,
+    offset: usize,
+) -> *mut zend_op_trace_info {
+    (opline as *mut u8).add(offset) as *mut zend_op_trace_info
+}
+
+// TRACE_FRAME_IS_LAST_SEND_BY_VAL(frame)
+// (zend_jit_internal.h:614-615).
+unsafe fn trace_frame_is_last_send_by_val(
+    frame: *const zend_jit_trace_stack_frame,
+) -> bool {
+    (*frame)._info & TRACE_FRAME_MASK_LAST_SEND_BY_VAL != 0
+}
+
+/// _ssa_op1_min_range (Zend/Optimizer/
+/// zend_inference.h:48-63, DEFINE_SSA_OP_MIN_RANGE).
+pub unsafe fn ssa_op1_min_range(
+    _op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+) -> zend_long {
+    if (*opline).op1_type == IS_CONST {
+        let zv = rt_constant(opline, (*opline).op1);
+        if z_type_p(zv) == IS_LONG {
+            return z_lval_p(zv);
+        }
+    } else if (*opline).op1_type != IS_UNUSED
+        && !(*ssa).var_info.is_null()
+        && (*ssa_op).op1_use >= 0
+        && ssa_var_info_has_range((*ssa).var_info.add((*ssa_op).op1_use as usize))
+    {
+        return (*ssa_var_info_range(
+            (*ssa).var_info.add((*ssa_op).op1_use as usize),
+        ))
+        .min;
+    }
+    ZEND_LONG_MIN
+}
+
+/// _ssa_op1_max_range (Zend/Optimizer/
+/// zend_inference.h:65-80, DEFINE_SSA_OP_MAX_RANGE).
+pub unsafe fn ssa_op1_max_range(
+    _op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+) -> zend_long {
+    if (*opline).op1_type == IS_CONST {
+        let zv = rt_constant(opline, (*opline).op1);
+        if z_type_p(zv) == IS_LONG {
+            return z_lval_p(zv);
+        }
+    } else if (*opline).op1_type != IS_UNUSED
+        && !(*ssa).var_info.is_null()
+        && (*ssa_op).op1_use >= 0
+        && ssa_var_info_has_range((*ssa).var_info.add((*ssa_op).op1_use as usize))
+    {
+        return (*ssa_var_info_range(
+            (*ssa).var_info.add((*ssa_op).op1_use as usize),
+        ))
+        .max;
+    }
+    ZEND_LONG_MAX
+}
+
+/// _ssa_op2_min_range (Zend/Optimizer/
+/// zend_inference.h:48-63, DEFINE_SSA_OP_MIN_RANGE).
+pub unsafe fn ssa_op2_min_range(
+    _op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+) -> zend_long {
+    if (*opline).op2_type == IS_CONST {
+        let zv = rt_constant(opline, (*opline).op2);
+        if z_type_p(zv) == IS_LONG {
+            return z_lval_p(zv);
+        }
+    } else if (*opline).op2_type != IS_UNUSED
+        && !(*ssa).var_info.is_null()
+        && (*ssa_op).op2_use >= 0
+        && ssa_var_info_has_range((*ssa).var_info.add((*ssa_op).op2_use as usize))
+    {
+        return (*ssa_var_info_range(
+            (*ssa).var_info.add((*ssa_op).op2_use as usize),
+        ))
+        .min;
+    }
+    ZEND_LONG_MIN
+}
+
+/// _ssa_op2_max_range (Zend/Optimizer/
+/// zend_inference.h:65-80, DEFINE_SSA_OP_MAX_RANGE).
+pub unsafe fn ssa_op2_max_range(
+    _op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+) -> zend_long {
+    if (*opline).op2_type == IS_CONST {
+        let zv = rt_constant(opline, (*opline).op2);
+        if z_type_p(zv) == IS_LONG {
+            return z_lval_p(zv);
+        }
+    } else if (*opline).op2_type != IS_UNUSED
+        && !(*ssa).var_info.is_null()
+        && (*ssa_op).op2_use >= 0
+        && ssa_var_info_has_range((*ssa).var_info.add((*ssa_op).op2_use as usize))
+    {
+        return (*ssa_var_info_range(
+            (*ssa).var_info.add((*ssa_op).op2_use as usize),
+        ))
+        .max;
+    }
+    ZEND_LONG_MAX
+}
+
+// zend_jit_trace.c:3397-3423
+pub unsafe fn zend_jit_trace_cleanup_stack(
+    jit: *mut zend_jit_ctx,
+    stack: *mut zend_jit_trace_stack,
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+    ssa: *const zend_ssa,
+    ssa_opcodes: *const *const zend_op,
+) {
+    if (*ssa_op).op1_use >= 0
+        && (*(*jit).ra.add((*ssa_op).op1_use as usize)).ref_ != 0
+        && (*(*jit).ra.add((*ssa_op).op1_use as usize)).flags
+            & ZREG_LAST_USE as u32
+            != 0
+        && ((*ssa_op).op1_use_chain == -1
+            || zend_ssa_is_no_val_use(
+                *ssa_opcodes.add((*ssa_op).op1_use_chain as usize),
+                (*ssa).ops.add((*ssa_op).op1_use_chain as usize),
+                (*ssa_op).op1_use,
+            ))
+    {
+        // CLEAR_STACK_REF(stack, EX_VAR_TO_NUM(opline->op1.var))
+        clear_stack_ref(stack, ex_var_to_num((*opline).op1.var));
+    }
+    if (*ssa_op).op2_use >= 0
+        && (*ssa_op).op2_use != (*ssa_op).op1_use
+        && (*(*jit).ra.add((*ssa_op).op2_use as usize)).ref_ != 0
+        && (*(*jit).ra.add((*ssa_op).op2_use as usize)).flags
+            & ZREG_LAST_USE as u32
+            != 0
+        && ((*ssa_op).op2_use_chain == -1
+            || zend_ssa_is_no_val_use(
+                *ssa_opcodes.add((*ssa_op).op2_use_chain as usize),
+                (*ssa).ops.add((*ssa_op).op2_use_chain as usize),
+                (*ssa_op).op2_use,
+            ))
+    {
+        // CLEAR_STACK_REF(stack, EX_VAR_TO_NUM(opline->op2.var))
+        clear_stack_ref(stack, ex_var_to_num((*opline).op2.var));
+    }
+    if (*ssa_op).result_use >= 0
+        && (*ssa_op).result_use != (*ssa_op).op1_use
+        && (*ssa_op).result_use != (*ssa_op).op2_use
+        && (*(*jit).ra.add((*ssa_op).result_use as usize)).ref_ != 0
+        && (*(*jit).ra.add((*ssa_op).result_use as usize)).flags
+            & ZREG_LAST_USE as u32
+            != 0
+        && ((*ssa_op).res_use_chain == -1
+            || zend_ssa_is_no_val_use(
+                *ssa_opcodes.add((*ssa_op).res_use_chain as usize),
+                (*ssa).ops.add((*ssa_op).res_use_chain as usize),
+                (*ssa_op).result_use,
+            ))
+    {
+        // CLEAR_STACK_REF(stack, EX_VAR_TO_NUM(opline->result.var))
+        clear_stack_ref(stack, ex_var_to_num((*opline).result.var));
+    }
+}
+
+// zend_jit_trace.c:3425-3440
+pub unsafe fn zend_jit_trace_setup_ret_counter(
+    opline: *const zend_op,
+    offset: usize,
+) {
+    let next_opline = opline.add(1) as *mut zend_op;
+
+    if jit_globals.hot_return != 0
+        && (*zend_op_trace_info_of(next_opline, offset)).trace_flags == 0
+    {
+        debug_assert!(zend_jit_ret_trace_counter_handler.is_some());
+        if (*zend_op_trace_info_of(next_opline, offset))
+            .counter
+            .is_null()
+        {
+            (*zend_op_trace_info_of(next_opline, offset)).counter =
+                &raw mut zend_jit_hot_counters[(*zend_jit_traces).root as usize];
+            // ZEND_JIT_COUNTER_NUM =
+            //   (ZEND_JIT_COUNTER_NUM + 1) %
+            //   ZEND_HOT_COUNTERS_COUNT
+            (*zend_jit_traces).root =
+                ((*zend_jit_traces).root + 1) % ZEND_HOT_COUNTERS_COUNT;
+        }
+        (*zend_op_trace_info_of(next_opline, offset)).trace_flags =
+            ZEND_JIT_TRACE_START_RETURN;
+        (*next_opline).handler = match zend_jit_ret_trace_counter_handler {
+            Some(handler) => handler as *const c_void,
+            None => ::core::ptr::null(),
+        };
+    }
+}
+
+// zend_jit_trace.c:3442-3507
+pub unsafe fn zend_jit_may_delay_fetch_this(
+    op_array: *const zend_op_array,
+    ssa: *mut zend_ssa,
+    ssa_opcodes: *const *const zend_op,
+    ssa_op: *const zend_ssa_op,
+) -> bool {
+    let var = (*ssa_op).result_def;
+    let use_ = (*(*ssa).vars.add(var as usize)).use_chain;
+    let opline: *const zend_op;
+
+    if use_ < 0
+        || !(*(*ssa).vars.add(var as usize))
+            .phi_use_chain
+            .is_null()
+        || (*(*ssa).ops.add(use_ as usize)).op1_use != var
+        || (*(*ssa).ops.add(use_ as usize)).op1_use_chain != -1
+    {
+        return false;
+    }
+
+    opline = *ssa_opcodes.add(use_ as usize);
+    if (*opline).opcode == ZEND_INIT_METHOD_CALL {
+        return (*opline).op2_type == IS_CONST
+            && z_type_p(rt_constant(opline, (*opline).op2)) == IS_STRING;
+    } else if (*opline).opcode == ZEND_FETCH_OBJ_FUNC_ARG {
+        if jit_globals.current_frame.is_null()
+            || (*jit_globals.current_frame).call.is_null()
+            || (*(*jit_globals.current_frame).call).func.is_null()
+            || !trace_frame_is_last_send_by_val(
+                (*jit_globals.current_frame).call,
+            )
+        {
+            return false;
+        }
+    } else if (*opline).opcode != ZEND_FETCH_OBJ_R
+        && (*opline).opcode != ZEND_FETCH_OBJ_IS
+        && (*opline).opcode != ZEND_FETCH_OBJ_W
+        && (*opline).opcode != ZEND_ASSIGN_OBJ
+        && (*opline).opcode != ZEND_ASSIGN_OBJ_OP
+        && (*opline).opcode != ZEND_PRE_INC_OBJ
+        && (*opline).opcode != ZEND_PRE_DEC_OBJ
+        && (*opline).opcode != ZEND_POST_INC_OBJ
+        && (*opline).opcode != ZEND_POST_DEC_OBJ
+    {
+        return false;
+    }
+
+    if (*opline).op2_type != IS_CONST
+        || z_type_p(rt_constant(opline, (*opline).op2)) != IS_STRING
+        || *z_strval_p(rt_constant(opline, (*opline).op2)) == 0
+    {
+        return false;
+    }
+
+    if (*opline).opcode == ZEND_ASSIGN_OBJ_OP {
+        if (*opline).op1_type == IS_CV
+            && (*opline.add(1)).op1_type == IS_CV
+            && (*opline.add(1)).op1.var == (*opline).op1.var
+        {
+            /* skip $a->prop += $a; */
+            return false;
+        }
+        if !zend_jit_supported_binary_op(
+            (*opline).extended_value as u8,
+            MAY_BE_ANY,
+            // OP1_DATA_INFO()
+            ssa_op1_info(
+                op_array,
+                ssa,
+                opline.add(1),
+                if ssa_op.is_null() {
+                    ::core::ptr::null()
+                } else {
+                    ssa_op.add(1)
+                },
+            ),
+        ) {
+            return false;
+        }
+    }
+
+    let mut i = (*(*ssa).vars.add(var as usize)).definition;
+    while i < use_ {
+        if (**ssa_opcodes.add(i as usize)).opcode == ZEND_DO_UCALL
+            || (**ssa_opcodes.add(i as usize)).opcode == ZEND_DO_FCALL_BY_NAME
+            || (**ssa_opcodes.add(i as usize)).opcode == ZEND_DO_FCALL
+            || (**ssa_opcodes.add(i as usize)).opcode == ZEND_INCLUDE_OR_EVAL
+        {
+            return false;
+        }
+        i += 1;
+    }
+
+    true
+}
+
+// zend_jit_trace.c:3509-3521
+pub unsafe fn zend_jit_trace_stack_needs_deoptimization(
+    stack: *mut zend_jit_trace_stack,
+    stack_size: u32,
+) -> c_int {
+    let mut i: u32 = 0;
+    while i < stack_size {
+        if stack_flags(stack, i) & !(ZREG_LOAD | ZREG_STORE | ZREG_LAST_USE)
+            != 0
+        {
+            return 1;
+        } else if stack_reg(stack, i) != ZREG_NONE {
+            return 1;
+        }
+        i += 1;
+    }
+    0
+}
+
+/* While a trace is being compiled, a register-allocated variable is tracked by
+ * its IR reference only (STACK_REG() is still ZREG_NONE). */
+// zend_jit_trace.c:3525-3534
+pub unsafe fn zend_jit_trace_stack_has_unstored_refs(
+    stack: *mut zend_jit_trace_stack,
+    stack_size: u32,
+) -> bool {
+    let mut i: u32 = 0;
+    while i < stack_size {
+        if stack_ref(stack, i) != 0
+            && stack_flags(stack, i) & (ZREG_LOAD | ZREG_STORE) == 0
+        {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+// zend_jit_trace.c:3536-3550
+pub unsafe fn zend_jit_trace_exit_needs_deoptimization(
+    trace_num: u32,
+    exit_num: u32,
+) -> c_int {
+    let opline = (*(*zend_jit_traces.add(trace_num as usize))
+        .exit_info
+        .add(exit_num as usize))
+    .opline;
+    let flags = (*(*zend_jit_traces.add(trace_num as usize))
+        .exit_info
+        .add(exit_num as usize))
+    .flags;
+    let stack_size: u32;
+    let stack: *mut zend_jit_trace_stack;
+
+    if !opline.is_null()
+        || flags
+            & (ZEND_JIT_EXIT_RESTORE_CALL
+                | ZEND_JIT_EXIT_FREE_OP1
+                | ZEND_JIT_EXIT_FREE_OP2
+                | ZEND_JIT_EXIT_CHECK_EXCEPTION)
+            != 0
+    {
+        return 1;
+    }
+
+    stack_size = (*(*zend_jit_traces.add(trace_num as usize))
+        .exit_info
+        .add(exit_num as usize))
+    .stack_size;
+    stack = (*zend_jit_traces.add(trace_num as usize))
+        .stack_map
+        .add(
+            (*(*zend_jit_traces.add(trace_num as usize))
+                .exit_info
+                .add(exit_num as usize))
+            .stack_offset as usize,
+        );
+    zend_jit_trace_stack_needs_deoptimization(stack, stack_size)
+}
+
+// zend_jit_trace.c:3552-3732
+pub unsafe fn zend_jit_trace_deoptimization(
+    jit: *mut zend_jit_ctx,
+    exit_info: *const zend_jit_trace_exit_info,
+    parent_stack: *mut zend_jit_trace_stack,
+    parent_vars_count: c_int,
+    ssa: *mut zend_ssa,
+    stack: *mut zend_jit_trace_stack,
+    constants: *mut zend_jit_exit_const,
+    polymorphic_side_trace: bool,
+) -> c_int {
+    let flags = (*exit_info).flags;
+    let opline = (*exit_info).opline;
+
+    let mut check2: c_int = -1;
+
+    // TODO: Merge this loop with the following register LOAD loop to implement parallel move ???
+    let mut i: c_int = 0;
+    while i < parent_vars_count {
+        let reg = stack_reg(parent_stack, i as u32);
+
+        if stack_flags(parent_stack, i as u32) == ZREG_CONST {
+            let type_ = stack_type(parent_stack, i as u32);
+
+            if type_ == IS_LONG {
+                if zend_jit_store_const_long(
+                    jit,
+                    i,
+                    (*constants.add(stack_ref(parent_stack, i as u32) as usize))
+                        .i,
+                ) == 0
+                {
+                    return 0;
+                }
+            } else if type_ == IS_DOUBLE {
+                if zend_jit_store_const_double(
+                    jit,
+                    i,
+                    (*constants.add(stack_ref(parent_stack, i as u32) as usize))
+                        .d,
+                ) == 0
+                {
+                    return 0;
+                }
+            } else {
+                unreachable!()
+            }
+            if !stack.is_null() {
+                set_stack_type(stack, i as u32, type_, true);
+                if !(*jit).ra.is_null()
+                    && (*(*jit).ra.add(i as usize)).ref_ != 0
+                {
+                    set_stack_ref(
+                        stack,
+                        i as u32,
+                        (*(*jit).ra.add(i as usize)).ref_,
+                    );
+                }
+            }
+        } else if stack_flags(parent_stack, i as u32) == ZREG_TYPE_ONLY {
+            debug_assert!(reg == ZREG_NONE);
+
+            let type_ = stack_type(parent_stack, i as u32);
+
+            if zend_jit_store_type(jit, i, type_) == 0 {
+                return 0;
+            }
+            if !stack.is_null() {
+                set_stack_type(stack, i as u32, type_, true);
+            }
+        } else if stack_flags(parent_stack, i as u32) == ZREG_THIS {
+            if polymorphic_side_trace {
+                // ssa->var_info[i].delayed_fetch_this = 1
+                set_ssa_var_info_delayed_fetch_this(
+                    (*ssa).var_info.add(i as usize),
+                );
+                if !stack.is_null() {
+                    set_stack_reg_ex(stack, i as u32, ZREG_NONE, ZREG_THIS);
+                }
+            } else if zend_jit_load_this(jit, ex_num_to_var(i)) == 0 {
+                return 0;
+            }
+        } else if stack_flags(parent_stack, i as u32) == ZREG_ZVAL_ADDREF {
+            let dst = zend_addr_mem_zval(
+                ZREG_FP as i32,
+                ex_num_to_var(i) as usize,
+            );
+            zend_jit_zval_try_addref(jit, dst);
+        } else if stack_flags(parent_stack, i as u32) == ZREG_ZVAL_COPY {
+            debug_assert!(reg != ZREG_NONE);
+            debug_assert!(check2 == -1);
+            check2 = i;
+        } else if stack_flags(parent_stack, i as u32) & ZREG_SPILL_SLOT != 0 {
+            if !ssa.is_null() && (*(*ssa).vars.add(i as usize)).no_val() {
+                /* pass */
+            } else {
+                let type_ = stack_type(parent_stack, i as u32);
+
+                if zend_jit_store_spill_slot(
+                    jit,
+                    1u32 << type_,
+                    i,
+                    reg,
+                    stack_ref(parent_stack, i as u32),
+                    stack_mem_type(parent_stack, i as u32) != type_,
+                ) == 0
+                {
+                    return 0;
+                }
+                if !stack.is_null() {
+                    if !(*jit).ra.is_null()
+                        && (*(*jit).ra.add(i as usize)).ref_ != 0
+                    {
+                        set_stack_type(stack, i as u32, type_, false);
+                        if stack_flags(parent_stack, i as u32)
+                            & (ZREG_LOAD | ZREG_STORE)
+                            != 0
+                        {
+                            set_stack_ref_ex(
+                                stack,
+                                i as u32,
+                                (*(*jit).ra.add(i as usize)).ref_,
+                                ZREG_LOAD,
+                            );
+                        } else {
+                            set_stack_ref(
+                                stack,
+                                i as u32,
+                                (*(*jit).ra.add(i as usize)).ref_,
+                            );
+                        }
+                    } else {
+                        set_stack_type(stack, i as u32, type_, true);
+                    }
+                }
+            }
+        } else if reg != ZREG_NONE {
+            if !ssa.is_null() && (*(*ssa).vars.add(i as usize)).no_val() {
+                /* pass */
+            } else {
+                let type_ = stack_type(parent_stack, i as u32);
+
+                if zend_jit_store_reg(
+                    jit,
+                    1u32 << type_,
+                    i,
+                    reg,
+                    stack_flags(parent_stack, i as u32)
+                        & (ZREG_LOAD | ZREG_STORE)
+                        != 0,
+                    stack_mem_type(parent_stack, i as u32) != type_,
+                ) == 0
+                {
+                    return 0;
+                }
+                if !stack.is_null() {
+                    if !(*jit).ra.is_null()
+                        && (*(*jit).ra.add(i as usize)).ref_ != 0
+                    {
+                        set_stack_type(stack, i as u32, type_, false);
+                        if stack_flags(parent_stack, i as u32)
+                            & (ZREG_LOAD | ZREG_STORE)
+                            != 0
+                        {
+                            set_stack_ref_ex(
+                                stack,
+                                i as u32,
+                                (*(*jit).ra.add(i as usize)).ref_,
+                                ZREG_LOAD,
+                            );
+                        } else {
+                            set_stack_ref(
+                                stack,
+                                i as u32,
+                                (*(*jit).ra.add(i as usize)).ref_,
+                            );
+                        }
+                    } else {
+                        set_stack_type(stack, i as u32, type_, true);
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+
+    if check2 != -1 {
+        let reg = stack_reg(parent_stack, check2 as u32);
+
+        debug_assert!(
+            stack_flags(parent_stack, check2 as u32) == ZREG_ZVAL_COPY
+        );
+        debug_assert!(reg != ZREG_NONE);
+        if zend_jit_escape_if_undef(
+            jit,
+            check2,
+            flags,
+            opline,
+            (*exit_info).op_array,
+            reg,
+        ) == 0
+        {
+            return 0;
+        }
+        if zend_jit_restore_zval(jit, ex_num_to_var(check2) as c_int, reg)
+            == 0
+        {
+            return 0;
+        }
+    }
+
+    if flags & ZEND_JIT_EXIT_RESTORE_CALL != 0 {
+        if zend_jit_save_call_chain(jit, u32::MAX) == 0 {
+            // -1, verbatim upstream
+            return 0;
+        }
+    }
+
+    if flags & ZEND_JIT_EXIT_FREE_OP2 != 0 {
+        let op = opline.sub(1);
+
+        if zend_jit_free_op(jit, op, u32::MAX, (*op).op2.var) == 0 {
+            // -1, verbatim upstream
+            return 0;
+        }
+    }
+
+    if flags & ZEND_JIT_EXIT_FREE_OP1 != 0 {
+        let op = opline.sub(1);
+
+        if zend_jit_free_op(jit, op, u32::MAX, (*op).op1.var) == 0 {
+            // -1, verbatim upstream
+            return 0;
+        }
+    }
+
+    if flags
+        & (ZEND_JIT_EXIT_FREE_OP1
+            | ZEND_JIT_EXIT_FREE_OP2
+            | ZEND_JIT_EXIT_CHECK_EXCEPTION)
+        != 0
+    {
+        zend_jit_check_exception(jit);
+    }
+
+    if flags & ZEND_JIT_EXIT_METHOD_CALL != 0 {
+        (*jit).poly_func_ref = zend_jit_deopt_rload_spilled(
+            jit,
+            IR_ADDR as ir_type,
+            (*exit_info).poly_func.reg,
+            (*exit_info).poly_func.ref_,
+        );
+        (*jit).poly_this_ref = zend_jit_deopt_rload_spilled(
+            jit,
+            IR_ADDR as ir_type,
+            (*exit_info).poly_this.reg,
+            (*exit_info).poly_this.ref_,
+        );
+
+        if !polymorphic_side_trace {
+            if zend_jit_free_trampoline(jit, (*jit).poly_func_ref) == 0 {
+                return 0;
+            }
+        }
+    }
+
+    1
+}
+
+// zend_jit_trace.c:3734-3741
+pub unsafe fn zend_jit_trace_set_var_range(
+    info: *mut zend_ssa_var_info,
+    min: zend_long,
+    max: zend_long,
+) {
+    // info->has_range = 1
+    set_ssa_var_info_has_range(info, true);
+    (*ssa_var_info_range(info)).min = min;
+    (*ssa_var_info_range(info)).max = max;
+    (*ssa_var_info_range(info)).underflow = false;
+    (*ssa_var_info_range(info)).overflow = false;
+}
+
+// zend_jit_trace.c:3743-3853
+pub unsafe fn zend_jit_trace_update_condition_ranges(
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+    op_array: *const zend_op_array,
+    ssa: *mut zend_ssa,
+    exit_if_true: bool,
+) {
+    let op1_min: zend_long;
+    let op1_max: zend_long;
+    let op2_min: zend_long;
+    let op2_max: zend_long;
+
+    if ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_ANY != MAY_BE_LONG
+        || ssa_op2_info(op_array, ssa, opline, ssa_op) & MAY_BE_ANY
+            != MAY_BE_LONG
+    {
+        // (OP1_INFO() & MAY_BE_ANY) != MAY_BE_LONG ||
+        // (OP2_INFO() & MAY_BE_ANY) != MAY_BE_LONG
+        return;
+    }
+
+    // OP1_MIN_RANGE() / OP1_MAX_RANGE() /
+    // OP2_MIN_RANGE() / OP2_MAX_RANGE()
+    op1_min = ssa_op1_min_range(op_array, ssa, opline, ssa_op);
+    op1_max = ssa_op1_max_range(op_array, ssa, opline, ssa_op);
+    op2_min = ssa_op2_min_range(op_array, ssa, opline, ssa_op);
+    op2_max = ssa_op2_max_range(op_array, ssa, opline, ssa_op);
+
+    match (*opline).opcode {
+        ZEND_IS_EQUAL | ZEND_CASE | ZEND_IS_IDENTICAL | ZEND_CASE_STRICT
+        | ZEND_IS_NOT_IDENTICAL => {
+            if !exit_if_true {
+                /* op1 == op2 */
+                if (*ssa_op).op1_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        ::core::cmp::max(op1_min, op2_min),
+                        ::core::cmp::min(op1_max, op2_max),
+                    );
+                }
+                if (*ssa_op).op2_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        ::core::cmp::max(op2_min, op1_min),
+                        ::core::cmp::min(op2_max, op1_max),
+                    );
+                }
+            }
+        }
+        ZEND_IS_NOT_EQUAL => {
+            if exit_if_true {
+                /* op1 == op2 */
+                if (*ssa_op).op1_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        ::core::cmp::max(op1_min, op2_min),
+                        ::core::cmp::min(op1_max, op2_max),
+                    );
+                }
+                if (*ssa_op).op2_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        ::core::cmp::max(op2_min, op1_min),
+                        ::core::cmp::min(op2_max, op1_max),
+                    );
+                }
+            }
+        }
+        ZEND_IS_SMALLER_OR_EQUAL => {
+            if !exit_if_true {
+                /* op1 <= op2 */
+                if (*ssa_op).op1_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        op1_min,
+                        ::core::cmp::min(op1_max, op2_max),
+                    );
+                }
+                if (*ssa_op).op2_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        ::core::cmp::max(op2_min, op1_min),
+                        op2_max,
+                    );
+                }
+            } else {
+                /* op1 > op2 */
+                if (*ssa_op).op1_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        if op2_min != ZEND_LONG_MAX {
+                            ::core::cmp::max(op1_min, op2_min + 1)
+                        } else {
+                            op1_min
+                        },
+                        op1_max,
+                    );
+                }
+                if (*ssa_op).op2_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        op2_min,
+                        if op1_max != ZEND_LONG_MIN {
+                            ::core::cmp::min(op2_max, op1_max - 1)
+                        } else {
+                            op2_max
+                        },
+                    );
+                }
+            }
+        }
+        ZEND_IS_SMALLER => {
+            if !exit_if_true {
+                /* op1 < op2 */
+                if (*ssa_op).op1_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        op1_min,
+                        if op2_max != ZEND_LONG_MIN {
+                            ::core::cmp::min(op1_max, op2_max - 1)
+                        } else {
+                            op1_max
+                        },
+                    );
+                }
+                if (*ssa_op).op2_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        if op1_min != ZEND_LONG_MAX {
+                            ::core::cmp::max(op2_min, op1_min + 1)
+                        } else {
+                            op2_min
+                        },
+                        op2_max,
+                    );
+                }
+            } else {
+                /* op1 >= op2 */
+                if (*ssa_op).op1_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op1_use as usize),
+                        ::core::cmp::max(op1_min, op2_min),
+                        op1_max,
+                    );
+                }
+                if (*ssa_op).op2_use >= 0 {
+                    zend_jit_trace_set_var_range(
+                        (*ssa).var_info.add((*ssa_op).op2_use as usize),
+                        op2_min,
+                        ::core::cmp::min(op2_max, op1_max),
+                    );
+                }
+            }
+        }
+        _ => {}
+    }
+}
+// ---- Round 596 (JIT zend_jit_trace chunk 3
+// ---- part C): zend_jit_trace.c:3854-4122.
+// ---- Covers five complete static helpers:
+// ---- zend_jit_may_skip_comparison
+// ---- (:3854-3945), zend_jit_trace_next_is_
+// ---- send_result (:3947-3974),
+// ---- zend_jit_find_ssa_var (:3976-4076),
+// ---- zend_jit_trace_must_store_type
+// ---- (:4078-4094) and zend_jit_trace_may_throw
+// ---- (:4096-4121). Line 4122 is blank; the big
+// ---- zend_jit_trace function starting at :4123
+// ---- is NOT in this part. Splice: module level,
+// ---- at the end of
+// ---- src/ext_opcache_jit_zend_jit_ir.rs (after
+// ---- the chunk-3 parts A/B helpers these call,
+// ---- in any order relative to them as long as
+// ---- the whole file is one module). JIT still
+// ---- degraded-disabled, no fake enable.
+//
+// New in this part (values probed 2026-12-25
+// with a small C program including the php-src
+// headers in zend_jit.c's include order --
+// main/php.h, main/SAPI.h, php_version.h,
+// ZendAccelerator.h, zend_shared_alloc.h,
+// Zend/zend_execute.h, Zend/zend_vm.h,
+// Zend/zend_exceptions.h, Zend/zend_constants.h,
+// Zend/zend_closures.h, Zend/zend_ini.h,
+// Zend/zend_observer.h, zend_smart_str.h,
+// jit/zend_jit.h, Optimizer/zend_func_info.h,
+// Optimizer/zend_ssa.h,
+// Optimizer/zend_inference.h,
+// Optimizer/zend_call_graph.h,
+// Optimizer/zend_dump.h,
+// Optimizer/zend_worklist.h,
+// jit/zend_jit_internal.h; sibling parts may
+// define the same names -- integrator dedup):
+//   No new constants, views or helpers. Every
+//   opcode/IS_*/MAY_BE_* value used below was
+//   re-probed and already exists in the module
+//   with the same value (grep-verified):
+//   ZEND_PRE_INC=34, ZEND_PRE_DEC=35,
+//   ZEND_POST_INC=36, ZEND_POST_DEC=37,
+//   ZEND_ADD=1, ZEND_SUB=2, ZEND_JMPZ=43,
+//   ZEND_JMPNZ=44, ZEND_IS_EQUAL=18,
+//   ZEND_IS_NOT_EQUAL=19, ZEND_IS_SMALLER=20,
+//   ZEND_IS_SMALLER_OR_EQUAL=21, ZEND_CASE=48,
+//   ZEND_IS_IDENTICAL=16,
+//   ZEND_IS_NOT_IDENTICAL=17,
+//   ZEND_CASE_STRICT=196, ZEND_SEND_VAL=65,
+//   ZEND_SEND_VAL_EX=116, ZEND_ASSIGN_DIM_OP=27,
+//   ZEND_CONCAT=8, ZEND_JIT_TRACE_VM=0,
+//   IS_CONST=1, IS_TMP_VAR=2, IS_LONG=4,
+//   IS_UNKNOWN=255, IS_TRACE_REFERENCE=1<<5,
+//   MAY_BE_UNDEF=1<<0, MAY_BE_ANY=1022,
+//   MAY_BE_REF=1<<10, MAY_BE_LONG=1<<4,
+//   MAY_BE_ARRAY=1<<7, MAY_BE_ARRAY_OF_REF=1<<20,
+//   MAY_BE_ARRAY_KEY_ANY=(1<<21)|(1<<22)|
+//   (1<<23)|(1<<29), MAY_BE_ARRAY_PACKED=1<<21.
+//   Probed offsets relied on (all already named
+//   in the existing module views): zend_op
+//   op1@8 op2@12 result@16 extended_value@20
+//   opcode@28 op1_type@29 op2_type@30
+//   result_type@31 sizeof 32; zend_ssa_op
+//   op1_use@0 op2_use@4 result_use@8 op1_def@12
+//   op2_def@16 result_def@20 sizeof 36; zend_ssa
+//   cfg@0 blocks@48 ops@56 vars@64 var_info@72
+//   sizeof 80 (the view's blocks is *mut c_void,
+//   cast to *mut zend_ssa_block at the phi
+//   sites, module precedent); zend_cfg
+//   blocks_count@0 blocks@8 predecessors@16
+//   map@24 sizeof 40; zend_basic_block start@12
+//   len@16 predecessors_count@24
+//   predecessor_offset@28 sizeof 64;
+//   zend_ssa_block phis@0 sizeof 8; zend_ssa_phi
+//   next@0 var@64 ssa_var@68 sizeof 104;
+//   zend_ssa_var var@0 sizeof 48;
+//   zend_ssa_var_info type@0 sizeof 40; zval
+//   value.lval@0 u1.v.type@8 sizeof 16;
+//   zend_jit_trace_rec op@0 op1_type@1
+//   opline@8 sizeof 16 (TRACE_REC_SIZE -- p+1 is
+//   a 16-byte stride via trace_rec_next, never
+//   p.add(1)); zend_jit_trace_stack_frame
+//   call@0 func@16 sizeof 72; zend_worklist
+//   visited@0 stack@8 sizeof 24.
+//   extern "C" (real ZEND_API symbol, body in
+//   src/zend_inference.rs, #[no_mangle] there):
+//   zend_may_throw_ex
+//   (Zend/Optimizer/zend_inference.h:236).
+//   This is NOT a deferred stub; the probe
+//   harness needs a functional stub/link for it
+//   on both sides (see partC-notes.txt).
+// Deferred loud abort stubs
+// (jit_deferred_abort!): none. Every callee is
+// already in the module: ssa_op1_info /
+// ssa_op2_info (OP1_INFO()/OP2_INFO(),
+// Zend/Optimizer/zend_inference.h:198-199,
+// over _ssa_op1_info/_ssa_op2_info),
+// z_type_p / z_lval_p, trace_op /
+// trace_rec_opline / trace_rec_next /
+// trace_op1_type (private, same module after
+// splice), arg_must_be_sent_by_ref
+// (ARG_MUST_BE_SENT_BY_REF,
+// Zend/zend_compile.h:1155-1156),
+// zend_jit_trace_send_type (:477-498, landed
+// earlier), zend_worklist_alloca /
+// zend_worklist_free_alloca /
+// zend_worklist_push / zend_worklist_pop /
+// zend_worklist_len (ZEND_WORKLIST_ALLOCA /
+// ZEND_WORKLIST_FREE_ALLOCA / zend_worklist_*,
+// Zend/Optimizer/zend_worklist.h:72-81,90-117;
+// the alloca/free pair is the module's
+// heap-buffer mapping of ALLOCA_FLAG(use_heap)).
+// Macros expanded inline (module precedent):
+// RT_CONSTANT(opline, node) is the
+// opline-relative constant address
+// (ZEND_USE_ABS_CONST_ADDR == 0), written in
+// the module's established
+// `.add(node.constant as i32 as isize as usize)`
+// shape; MAY_BE_PACKED_ONLY(t)
+// (Zend/zend_type_info.h:70) is
+// ((t) & MAY_BE_ARRAY_KEY_ANY) ==
+// MAY_BE_ARRAY_PACKED (probed: packed alone
+// true, packed|numeric-hash false, 0 false,
+// packed|MAY_BE_LONG true).
+// Preserved upstream quirks / UB (recorded,
+// not encoded, not "fixed"):
+// - may_skip_comparison else-arm constant
+//   identity check (:3931,:3936) passes
+//   `&ssa_opcodes[prev_ssa_op - ssa->ops]` --
+//   the address of the pointer slot, not the
+//   previous opline -- as the RT_CONSTANT base.
+//   Translated verbatim: the base below is
+//   ssa_opcodes.add(prev_idx) as *const u8.
+//   In practice this makes the check fail
+//   (return 0) whenever an operand is a
+//   constant, unless the offsets happen to
+//   compensate; that is upstream behaviour.
+// - may_skip_comparison reads (ssa_op-1)
+//   unguarded in all three arms; ssa_op ==
+//   ssa->ops is upstream UB. The JMPZ/JMPNZ
+//   sub-step does check prev_ssa_op !=
+//   ssa->ops before reading (prev_ssa_op-1).
+// - next_is_send_result dereferences frame
+//   unguarded at :3964 (frame->call) after a
+//   match; frame == NULL with a matching
+//   ZEND_SEND_VAL next op is an upstream null
+//   dereference (the SEND_VAL_EX arm does
+//   check frame). Preserved verbatim.
+// - must_store_type computes 1U << type with
+//   a uint8_t type; type >= 32 is upstream UB.
+// - OP1_INFO()/OP2_INFO() in C read constants
+//   via CRT_CONSTANT (literals[] when
+//   ZEND_ACC_DONE_PASS_TWO is clear); the
+//   module's pre-existing ssa_op1_info /
+//   ssa_op2_info helpers always read the
+//   opline-relative RT_CONSTANT. That helper
+//   divergence predates this part and is not
+//   changed here; the probe sets
+//   DONE_PASS_TWO so both sides read the same
+//   constant.
+// - find_ssa_var's op_array parameter is
+//   unused upstream (kept, underscore-named).
+//   Its phi scans do not break on a match:
+//   the LAST phi with phi->var == var_num
+//   wins. The worklist visited set makes each
+//   predecessor block expand at most once;
+//   zend_worklist_push's bool result is
+//   discarded exactly as in C.
+// int/uint32_t conversions mirrored:
+// opline_num == bb->start and ssa var/phi var
+// == var_num compare as u32 (C converts the
+// int operand to uint32_t); cfg.map[] (u32)
+// widens to c_int for b; ssa_op - ssa->ops is
+// a signed pointer difference used as an
+// ssa_opcodes index.
+
+extern "C" {
+    // Zend/Optimizer/zend_inference.h:236
+    // (ZEND_API; body in src/zend_inference.rs).
+    fn zend_may_throw_ex(
+        opline: *const zend_op,
+        ssa_op: *const zend_ssa_op,
+        op_array: *const zend_op_array,
+        ssa: *const zend_ssa,
+        t1: u32,
+        t2: u32,
+    ) -> bool;
+}
+
+/// zend_jit_may_skip_comparison
+/// (zend_jit_trace.c:3854-3945).
+/// OP1_INFO()/OP2_INFO() are evaluated on the
+/// REASSIGNED opline/ssa_op (the previous op),
+/// as upstream; the && between them
+/// short-circuits exactly as in C.
+pub unsafe fn zend_jit_may_skip_comparison(
+    mut opline: *const zend_op,
+    mut ssa_op: *const zend_ssa_op,
+    ssa: *const zend_ssa,
+    ssa_opcodes: *const *const zend_op,
+    op_array: *const zend_op_array,
+) -> bool {
+    let mut prev_opcode: u8;
+
+    if (*opline).op1_type == IS_CONST
+        // Z_TYPE_P(RT_CONSTANT(opline, opline->op1))
+        && z_type_p(
+            (opline as *const u8)
+                .add((*opline).op1.constant as i32 as isize as usize)
+                as *const zval,
+        ) == IS_LONG
+        // Z_LVAL_P(RT_CONSTANT(opline, opline->op1))
+        && z_lval_p(
+            (opline as *const u8)
+                .add((*opline).op1.constant as i32 as isize as usize)
+                as *const zval,
+        ) == 0
+    {
+        if (*ssa_op).op2_use >= 0 {
+            if (*ssa_op.sub(1)).op1_def == (*ssa_op).op2_use {
+                ssa_op = ssa_op.sub(1);
+                opline =
+                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                prev_opcode = (*opline).opcode;
+                if prev_opcode == ZEND_PRE_INC
+                    || prev_opcode == ZEND_PRE_DEC
+                    || prev_opcode == ZEND_POST_INC
+                    || prev_opcode == ZEND_POST_DEC
+                {
+                    return (ssa_op1_info(op_array, ssa, opline, ssa_op)
+                        & ((MAY_BE_UNDEF | MAY_BE_ANY | MAY_BE_REF)
+                            - MAY_BE_LONG))
+                        == 0;
+                }
+            } else if (*ssa_op.sub(1)).result_def == (*ssa_op).op2_use {
+                ssa_op = ssa_op.sub(1);
+                opline =
+                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                prev_opcode = (*opline).opcode;
+                if prev_opcode == ZEND_ADD || prev_opcode == ZEND_SUB {
+                    return (ssa_op1_info(op_array, ssa, opline, ssa_op)
+                        & ((MAY_BE_UNDEF | MAY_BE_ANY | MAY_BE_REF)
+                            - MAY_BE_LONG))
+                        == 0
+                        && (ssa_op2_info(op_array, ssa, opline, ssa_op)
+                            & ((MAY_BE_UNDEF | MAY_BE_ANY | MAY_BE_REF)
+                                - MAY_BE_LONG))
+                            == 0;
+                }
+            }
+        }
+    } else if (*opline).op2_type == IS_CONST
+        // Z_TYPE_P(RT_CONSTANT(opline, opline->op2))
+        && z_type_p(
+            (opline as *const u8)
+                .add((*opline).op2.constant as i32 as isize as usize)
+                as *const zval,
+        ) == IS_LONG
+        // Z_LVAL_P(RT_CONSTANT(opline, opline->op2))
+        && z_lval_p(
+            (opline as *const u8)
+                .add((*opline).op2.constant as i32 as isize as usize)
+                as *const zval,
+        ) == 0
+    {
+        if (*ssa_op).op1_use >= 0 {
+            if (*ssa_op.sub(1)).op1_def == (*ssa_op).op1_use {
+                ssa_op = ssa_op.sub(1);
+                opline =
+                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                prev_opcode = (*opline).opcode;
+                if prev_opcode == ZEND_PRE_INC
+                    || prev_opcode == ZEND_PRE_DEC
+                    || prev_opcode == ZEND_POST_INC
+                    || prev_opcode == ZEND_POST_DEC
+                {
+                    return (ssa_op1_info(op_array, ssa, opline, ssa_op)
+                        & ((MAY_BE_UNDEF | MAY_BE_ANY | MAY_BE_REF)
+                            - MAY_BE_LONG))
+                        == 0;
+                }
+            } else if (*ssa_op.sub(1)).result_def == (*ssa_op).op1_use {
+                ssa_op = ssa_op.sub(1);
+                opline =
+                    *ssa_opcodes.add(ssa_op.offset_from((*ssa).ops) as usize);
+                prev_opcode = (*opline).opcode;
+                if prev_opcode == ZEND_ADD || prev_opcode == ZEND_SUB {
+                    return (ssa_op1_info(op_array, ssa, opline, ssa_op)
+                        & ((MAY_BE_UNDEF | MAY_BE_ANY | MAY_BE_REF)
+                            - MAY_BE_LONG))
+                        == 0
+                        && (ssa_op2_info(op_array, ssa, opline, ssa_op)
+                            & ((MAY_BE_UNDEF | MAY_BE_ANY | MAY_BE_REF)
+                                - MAY_BE_LONG))
+                            == 0;
+                }
+            }
+        }
+    } else {
+        let mut prev_ssa_op: *const zend_ssa_op = ssa_op.sub(1);
+        prev_opcode = (**ssa_opcodes
+            .add(prev_ssa_op.offset_from((*ssa).ops) as usize))
+        .opcode;
+
+        if (prev_opcode == ZEND_JMPZ || prev_opcode == ZEND_JMPNZ)
+            && prev_ssa_op != (*ssa).ops
+            && (*prev_ssa_op).op1_use >= 0
+            && (*prev_ssa_op).op1_use == (*prev_ssa_op.sub(1)).result_def
+        {
+            prev_ssa_op = prev_ssa_op.sub(1);
+            prev_opcode = (**ssa_opcodes
+                .add(prev_ssa_op.offset_from((*ssa).ops) as usize))
+            .opcode;
+        }
+
+        if (*ssa_op).op1_use == (*prev_ssa_op).op1_use
+            && (*ssa_op).op2_use == (*prev_ssa_op).op2_use
+        {
+            if prev_opcode == ZEND_IS_EQUAL
+                || prev_opcode == ZEND_IS_NOT_EQUAL
+                || prev_opcode == ZEND_IS_SMALLER
+                || prev_opcode == ZEND_IS_SMALLER_OR_EQUAL
+                || prev_opcode == ZEND_CASE
+                || prev_opcode == ZEND_IS_IDENTICAL
+                || prev_opcode == ZEND_IS_NOT_IDENTICAL
+                || prev_opcode == ZEND_CASE_STRICT
+            {
+                if (*ssa_op).op1_use < 0 {
+                    // RT_CONSTANT(opline, opline->op1)
+                    // != RT_CONSTANT(
+                    // &ssa_opcodes[prev_ssa_op -
+                    // ssa->ops],
+                    // ssa_opcodes[prev_ssa_op -
+                    // ssa->ops]->op1); the slot
+                    // address as base is upstream's
+                    // (see header).
+                    let prev_idx =
+                        prev_ssa_op.offset_from((*ssa).ops) as usize;
+                    if (opline as *const u8).add(
+                        (*opline).op1.constant as i32 as isize as usize,
+                    ) != (ssa_opcodes.add(prev_idx) as *const u8).add(
+                        (**ssa_opcodes.add(prev_idx)).op1.constant as i32
+                            as isize as usize,
+                    ) {
+                        return false;
+                    }
+                }
+                if (*ssa_op).op2_use < 0 {
+                    // RT_CONSTANT(opline, opline->op2)
+                    // != RT_CONSTANT(
+                    // &ssa_opcodes[prev_ssa_op -
+                    // ssa->ops],
+                    // ssa_opcodes[prev_ssa_op -
+                    // ssa->ops]->op2); slot-address
+                    // base as upstream (see header).
+                    let prev_idx =
+                        prev_ssa_op.offset_from((*ssa).ops) as usize;
+                    if (opline as *const u8).add(
+                        (*opline).op2.constant as i32 as isize as usize,
+                    ) != (ssa_opcodes.add(prev_idx) as *const u8).add(
+                        (**ssa_opcodes.add(prev_idx)).op2.constant as i32
+                            as isize as usize,
+                    ) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// zend_jit_trace_next_is_send_result
+/// (zend_jit_trace.c:3947-3974).
+/// frame is dereferenced unguarded after a
+/// match (frame->call at :3964), as upstream.
+pub unsafe fn zend_jit_trace_next_is_send_result(
+    opline: *const zend_op,
+    p: *mut zend_jit_trace_rec,
+    frame: *mut zend_jit_trace_stack_frame,
+) -> bool {
+    if (*opline).result_type == IS_TMP_VAR
+        // (p+1)->op == ZEND_JIT_TRACE_VM
+        && trace_op(trace_rec_next(p)) == ZEND_JIT_TRACE_VM
+        // (p+1)->opline == opline + 1
+        && trace_rec_opline(trace_rec_next(p)) == opline.add(1)
+        && ((*opline.add(1)).opcode == ZEND_SEND_VAL
+            || ((*opline.add(1)).opcode == ZEND_SEND_VAL_EX
+                && !frame.is_null()
+                && !(*frame).call.is_null()
+                && !(*(*frame).call).func.is_null()
+                // !ARG_MUST_BE_SENT_BY_REF(
+                // frame->call->func,
+                // (opline+1)->op2.num)
+                && !arg_must_be_sent_by_ref(
+                    (*(*frame).call).func,
+                    (*opline.add(1)).op2.num,
+                )))
+        && (*opline.add(1)).op1_type == IS_TMP_VAR
+        && (*opline.add(1)).op2_type != IS_CONST /* Named parameters not supported in JIT */
+        && (*opline.add(1)).op1.var == (*opline).result.var
+    {
+        if !(*frame).call.is_null() && !(*(*frame).call).func.is_null() {
+            // uint8_t res_type = (p+1)->op1_type;
+            let res_type: u8 = trace_op1_type(trace_rec_next(p));
+
+            if res_type != IS_UNKNOWN && res_type & IS_TRACE_REFERENCE == 0 {
+                zend_jit_trace_send_type(
+                    opline.add(1),
+                    (*frame).call,
+                    res_type,
+                );
+            }
+        }
+        return true;
+    }
+    false
+}
+
+/// zend_jit_find_ssa_var
+/// (zend_jit_trace.c:3976-4076).
+/// op_array is unused upstream. The C
+/// `goto found` is a labelled block; the
+/// worklist buffer is freed on both the found
+/// and not-found exits, as upstream.
+pub unsafe fn zend_jit_find_ssa_var(
+    _op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    mut opline_num: u32,
+    var_num: u32,
+) -> c_int {
+    let mut ssa_var: c_int;
+    let mut j: c_int;
+    let mut b: c_int = *(*ssa).cfg.map.add(opline_num as usize) as c_int;
+    let mut bb: *const zend_basic_block = (*ssa).cfg.blocks.add(b as usize);
+    let mut phi: *const zend_ssa_phi;
+    let mut ssa_op: *const zend_ssa_op;
+    let mut worklist: zend_worklist = zend_worklist {
+        visited: ::core::ptr::null_mut(),
+        stack: zend_worklist_stack {
+            buf: ::core::ptr::null_mut(),
+            len: 0,
+            capacity: 0,
+        },
+    };
+    // ALLOCA_FLAG(use_heap): heap buffer, see
+    // header.
+
+    loop {
+        ssa_op = (*ssa).ops.add(opline_num as usize);
+        ssa_var = (*ssa_op).result_def;
+        if ssa_var >= 0
+            && (*(*ssa).vars.add(ssa_var as usize)).var as u32 == var_num
+        {
+            return ssa_var;
+        }
+        ssa_var = (*ssa_op).op2_def;
+        if ssa_var >= 0
+            && (*(*ssa).vars.add(ssa_var as usize)).var as u32 == var_num
+        {
+            return ssa_var;
+        }
+        ssa_var = (*ssa_op).op1_def;
+        if ssa_var >= 0
+            && (*(*ssa).vars.add(ssa_var as usize)).var as u32 == var_num
+        {
+            return ssa_var;
+        }
+        if opline_num == (*bb).start as u32 {
+            break;
+        }
+        opline_num -= 1;
+    }
+    phi = (*((*ssa).blocks as *mut zend_ssa_block).add(b as usize)).phis;
+    ssa_var = -1;
+    while !phi.is_null() {
+        if (*phi).var as u32 == var_num {
+            ssa_var = (*phi).ssa_var;
+        }
+        phi = (*phi).next;
+    }
+    if ssa_var >= 0 {
+        return ssa_var;
+    }
+
+    if (*bb).predecessors_count == 0 {
+        return -1;
+    }
+
+    // ZEND_WORKLIST_ALLOCA(&worklist,
+    // ssa->cfg.blocks_count, use_heap)
+    zend_worklist_alloca(&raw mut worklist, (*ssa).cfg.blocks_count);
+
+    j = 0;
+    while j < (*bb).predecessors_count {
+        b = *(*ssa)
+            .cfg
+            .predecessors
+            .add(((*bb).predecessor_offset + j) as usize);
+        zend_worklist_push(&raw mut worklist, b);
+        j += 1;
+    }
+
+    // while (zend_worklist_len(&worklist) != 0)
+    // { ... goto found; ... } ssa_var = -1;
+    // found:
+    ssa_var = 'found: {
+        while zend_worklist_len(&raw const worklist) != 0 {
+            b = zend_worklist_pop(&raw mut worklist);
+            bb = (*ssa).cfg.blocks.add(b as usize);
+            if (*bb).len != 0 {
+                opline_num = ((*bb).start + (*bb).len - 1) as u32;
+                loop {
+                    ssa_op = (*ssa).ops.add(opline_num as usize);
+                    ssa_var = (*ssa_op).result_def;
+                    if ssa_var >= 0
+                        && (*(*ssa).vars.add(ssa_var as usize)).var as u32
+                            == var_num
+                    {
+                        break 'found ssa_var;
+                    }
+                    ssa_var = (*ssa_op).op2_def;
+                    if ssa_var >= 0
+                        && (*(*ssa).vars.add(ssa_var as usize)).var as u32
+                            == var_num
+                    {
+                        break 'found ssa_var;
+                    }
+                    ssa_var = (*ssa_op).op1_def;
+                    if ssa_var >= 0
+                        && (*(*ssa).vars.add(ssa_var as usize)).var as u32
+                            == var_num
+                    {
+                        break 'found ssa_var;
+                    }
+                    if opline_num == (*bb).start as u32 {
+                        break;
+                    }
+                    opline_num -= 1;
+                }
+            }
+            phi = (*((*ssa).blocks as *mut zend_ssa_block).add(b as usize))
+                .phis;
+            ssa_var = -1;
+            while !phi.is_null() {
+                if (*phi).var as u32 == var_num {
+                    ssa_var = (*phi).ssa_var;
+                }
+                phi = (*phi).next;
+            }
+            if ssa_var >= 0 {
+                break 'found ssa_var;
+            }
+            j = 0;
+            while j < (*bb).predecessors_count {
+                b = *(*ssa)
+                    .cfg
+                    .predecessors
+                    .add(((*bb).predecessor_offset + j) as usize);
+                zend_worklist_push(&raw mut worklist, b);
+                j += 1;
+            }
+        }
+        -1
+    };
+
+    // found: ZEND_WORKLIST_FREE_ALLOCA(
+    // &worklist, use_heap)
+    zend_worklist_free_alloca(&raw mut worklist);
+    ssa_var
+}
+
+/// zend_jit_trace_must_store_type
+/// (zend_jit_trace.c:4078-4094).
+pub unsafe fn zend_jit_trace_must_store_type(
+    op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    opline_num: u32,
+    var_num: u32,
+    type_: u8,
+) -> bool {
+    if !(*ssa).var_info.is_null() {
+        let ssa_var: c_int =
+            zend_jit_find_ssa_var(op_array, ssa, opline_num, var_num);
+
+        if ssa_var >= 0 {
+            if (*(*ssa).var_info.add(ssa_var as usize)).type_
+                & (MAY_BE_ANY | MAY_BE_UNDEF)
+                != 1u32 << type_
+            {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+/// zend_jit_trace_may_throw
+/// (zend_jit_trace.c:4096-4121).
+/// MAY_BE_PACKED_ONLY(t1) expanded inline
+/// (see header); every non-matching shape
+/// falls through to zend_may_throw_ex with
+/// t1/t2 only (t3/val_type are consumed by
+/// the ASSIGN_DIM_OP guard alone), as
+/// upstream.
+pub unsafe fn zend_jit_trace_may_throw(
+    opline: *const zend_op,
+    ssa_op: *const zend_ssa_op,
+    op_array: *const zend_op_array,
+    ssa: *const zend_ssa,
+    t1: u32,
+    t2: u32,
+    t3: u32,
+    val_type: u32,
+) -> bool {
+    match (*opline).opcode {
+        ZEND_ASSIGN_DIM_OP => {
+            if (*opline).extended_value != ZEND_CONCAT as u32
+                && val_type == IS_LONG as u32
+                && t1 & (MAY_BE_ANY | MAY_BE_UNDEF | MAY_BE_REF)
+                    == MAY_BE_ARRAY
+                // MAY_BE_PACKED_ONLY(t1)
+                && t1 & MAY_BE_ARRAY_KEY_ANY == MAY_BE_ARRAY_PACKED
+                && t1 & MAY_BE_ARRAY_OF_REF == 0
+                && t2 & (MAY_BE_ANY | MAY_BE_UNDEF | MAY_BE_REF)
+                    == MAY_BE_LONG
+                && t3 & (MAY_BE_ANY | MAY_BE_UNDEF | MAY_BE_REF)
+                    == MAY_BE_LONG
+            {
+                return false;
+            }
+        }
+        _ => {}
+    }
+    zend_may_throw_ex(opline, ssa_op, op_array, ssa, t1, t2)
+}

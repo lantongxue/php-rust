@@ -10,47 +10,47 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 595 轮）
+## 当前状态（2026-12-25，第 596 轮）
 
-- 第 595 轮完成：**OPcache JIT——
-  zend_jit_trace chunk 2**（JIT 本身仍
+- 第 596 轮完成：**OPcache JIT——
+  zend_jit_trace chunk 3**（JIT 本身仍
   降级禁用，不假装启用）。
-  zend_jit_trace.c 1330-2816 行（1,487 行 C）
-  zend_jit_trace_build_tssa 整函数忠实翻译进
+  zend_jit_trace.c 2829-4122 行（1,294 行 C）
+  忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 42,041 行）：阶段1 计数与 indirect-var
-  标记、阶段2 TSSA 构造与 rename、阶段3
-  use-def 链、阶段4 类型推断主循环（guard
-  switch 80 case、ENTER/BACK/INIT_CALL/
-  DO_ICALL）、phi guard 传播、debug dump
-  块；zend_jit_build_cfg 自 zend_jit.c 提前
-  真身替换响亮 abort stub（opt_level=2
-  路径可跑），zend_jit_dump_trace 响亮
-  abort stub 延后。单元探针扩 trace2 44
-  场景，与 C 版逐字节一致（88,214 行；
-  opt>=3 analyze1/2、debug dump、
-  MAX_SSA_VAR 未跑，NOTES 明记）。
+  （现 45,228 行）：use_var/
+  allocate_registers、cleanup_stack、
+  deoptimization 家族、range 更新、
+  may_skip_comparison、find_ssa_var、
+  may_throw；dominates/is_last_use 与
+  hot_counters 自 zend_jit.c 提前真身，
+  本块无延后 stub（dump_trace 仍延后）。
+  单元探针扩 trace3 227 场景，与 C 版
+  逐字节一致（89,095 行；未跑路径
+  NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 94 秒，本地测试
-  首跑 1,224/1,226（A 796/798、
-  B 339/339、小目标 89/89；2 个失败为
+  增量四二进制构建 93 秒，本地测试
+  首跑 1,224/1,227（A 796/799、
+  B 339/339、小目标 89/89；失败为
   cli-server 坏地址文案、enchant
-  provider 顺序两个已知环境差异）。
+  provider 顺序两个已知环境差异 +
+  已知 R65 服务器抖动）。
   VPS 盘剩 19G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,175 秒）：C 版 20,237 过 / 295 失败 /
+  1,130 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-594 轮
+  Rust 独有失败首跑 **7**（第 567-595 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_trace.c 余约 6,265 行
-  继续（其后 zend_jit.c 4,139、
+- 下一步：zend_jit_trace.c 余约 4,959 行
+  继续（zend_jit_trace 主函数起；其后
+  zend_jit.c 4,139、
   zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
   ABI + tls/protect 生命周期，仍在降级
@@ -58,9 +58,6 @@
   Rust 标识与 H11 退出码在 JIT 完成后
   紧接着做，其后 Xdebug、event 扩展。
   php-test 更新已按用户决定取消。
-  框架路线 Composer → Laravel → Symfony →
-  WordPress 已走完，WordPress 剩余组亦已
-  收尾。
 
 ## 已落地
 
