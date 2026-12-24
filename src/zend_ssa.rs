@@ -1748,7 +1748,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(1 as ::core::ffi::c_int as isize),
                                     var_0,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -1781,7 +1781,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(0 as ::core::ffi::c_int as isize),
                                     var,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -2032,11 +2032,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -2046,11 +2046,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -2061,12 +2061,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val2 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var2, val2 - 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -2076,12 +2076,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var2, val2);
                                             }
                                             if val2 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var2, val2 + 1 as zend_long);
                                                 }
                                             }
@@ -2094,11 +2094,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -2108,11 +2108,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -2123,12 +2123,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val1 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var1, val1 + 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -2138,12 +2138,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var1, val1);
                                             }
                                             if val1 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var1, val1 - 1 as zend_long);
                                                 }
                                             }
@@ -2179,7 +2179,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_DEC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2187,7 +2187,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2200,7 +2200,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_INC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2208,7 +2208,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2242,7 +2242,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as uint32_t
                                             as ::core::ffi::c_int;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -2250,7 +2250,7 @@ unsafe extern "C" fn place_essa_pis(
                                         );
                                     }
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_not_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -2282,12 +2282,12 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(-(1 as ::core::ffi::c_int as isize)))
                                     .extended_value;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_3);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_type_mask(pi, mask_for_type_check(type_0));
                                     }
                                     if type_0 != MAY_BE_RESOURCE as uint32_t {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_3);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_not_type_mask(pi, mask_for_type_check(type_0));
                                         }
                                     }
@@ -2418,26 +2418,26 @@ unsafe extern "C" fn place_essa_pis(
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 } else {
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 }
@@ -2498,9 +2498,9 @@ unsafe extern "C" fn place_essa_pis(
                                         as *mut zend_string;
                                     let mut ce: *mut zend_class_entry =
                                         zend_optimizer_get_class_entry(script, op_array, lcname);
-                                    if !ce.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_5);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_type_mask(pi, MAY_BE_OBJECT as uint32_t);
                                             (*pi).constraint.type_0.ce = ce;
                                         }
@@ -2531,7 +2531,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(1 as ::core::ffi::c_int as isize),
                                     var_0,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(0 as ::core::ffi::c_int as isize),
                                     var,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -2815,11 +2815,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -2829,11 +2829,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -2844,12 +2844,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val2 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var2, val2 - 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -2859,12 +2859,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var2, val2);
                                             }
                                             if val2 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var2, val2 + 1 as zend_long);
                                                 }
                                             }
@@ -2877,11 +2877,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -2891,11 +2891,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -2906,12 +2906,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val1 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var1, val1 + 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -2921,12 +2921,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var1, val1);
                                             }
                                             if val1 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var1, val1 - 1 as zend_long);
                                                 }
                                             }
@@ -2962,7 +2962,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_DEC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2970,7 +2970,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2983,7 +2983,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_INC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -2991,7 +2991,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -3025,7 +3025,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as uint32_t
                                             as ::core::ffi::c_int;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -3033,7 +3033,7 @@ unsafe extern "C" fn place_essa_pis(
                                         );
                                     }
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_not_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -3065,12 +3065,12 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(-(1 as ::core::ffi::c_int as isize)))
                                     .extended_value;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_3);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_type_mask(pi, mask_for_type_check(type_0));
                                     }
                                     if type_0 != MAY_BE_RESOURCE as uint32_t {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_3);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_not_type_mask(pi, mask_for_type_check(type_0));
                                         }
                                     }
@@ -3201,26 +3201,26 @@ unsafe extern "C" fn place_essa_pis(
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 } else {
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 }
@@ -3281,9 +3281,9 @@ unsafe extern "C" fn place_essa_pis(
                                         as *mut zend_string;
                                     let mut ce: *mut zend_class_entry =
                                         zend_optimizer_get_class_entry(script, op_array, lcname);
-                                    if !ce.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_5);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_type_mask(pi, MAY_BE_OBJECT as uint32_t);
                                             (*pi).constraint.type_0.ce = ce;
                                         }
@@ -3314,7 +3314,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(1 as ::core::ffi::c_int as isize),
                                     var_0,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -3347,7 +3347,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(0 as ::core::ffi::c_int as isize),
                                     var,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -3598,11 +3598,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -3612,11 +3612,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -3627,12 +3627,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val2 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var2, val2 - 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -3642,12 +3642,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var2, val2);
                                             }
                                             if val2 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var2, val2 + 1 as zend_long);
                                                 }
                                             }
@@ -3660,11 +3660,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -3674,11 +3674,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -3689,12 +3689,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val1 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var1, val1 + 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -3704,12 +3704,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var1, val1);
                                             }
                                             if val1 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var1, val1 - 1 as zend_long);
                                                 }
                                             }
@@ -3745,7 +3745,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_DEC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -3753,7 +3753,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -3766,7 +3766,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_INC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -3774,7 +3774,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -3808,7 +3808,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as uint32_t
                                             as ::core::ffi::c_int;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -3816,7 +3816,7 @@ unsafe extern "C" fn place_essa_pis(
                                         );
                                     }
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_not_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -3848,12 +3848,12 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(-(1 as ::core::ffi::c_int as isize)))
                                     .extended_value;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_3);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_type_mask(pi, mask_for_type_check(type_0));
                                     }
                                     if type_0 != MAY_BE_RESOURCE as uint32_t {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_3);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_not_type_mask(pi, mask_for_type_check(type_0));
                                         }
                                     }
@@ -3984,26 +3984,26 @@ unsafe extern "C" fn place_essa_pis(
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 } else {
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 }
@@ -4064,9 +4064,9 @@ unsafe extern "C" fn place_essa_pis(
                                         as *mut zend_string;
                                     let mut ce: *mut zend_class_entry =
                                         zend_optimizer_get_class_entry(script, op_array, lcname);
-                                    if !ce.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_5);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_type_mask(pi, MAY_BE_OBJECT as uint32_t);
                                             (*pi).constraint.type_0.ce = ce;
                                         }
@@ -4097,7 +4097,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(1 as ::core::ffi::c_int as isize),
                                     var_0,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -4130,7 +4130,7 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(0 as ::core::ffi::c_int as isize),
                                     var,
                                 );
-                                if !pi.is_null() {
+                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                     pi_not_type_mask(pi, MAY_BE_NULL as uint32_t);
                                 }
                             }
@@ -4381,11 +4381,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -4395,11 +4395,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var2, val2);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -4410,12 +4410,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val2 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var2, val2 - 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var2, val2);
                                             }
                                         } else if (*opline
@@ -4425,12 +4425,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var1);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var2, val2);
                                             }
                                             if val2 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var1);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var2, val2 + 1 as zend_long);
                                                 }
                                             }
@@ -4443,11 +4443,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -4457,11 +4457,11 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_NOT_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_equals(pi, var1, val1);
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_not_equals(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -4472,12 +4472,12 @@ unsafe extern "C" fn place_essa_pis(
                                         {
                                             if val1 < ZEND_LONG_MAX as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_min(pi, var1, val1 + 1 as zend_long);
                                                 }
                                             }
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_max(pi, var1, val1);
                                             }
                                         } else if (*opline
@@ -4487,12 +4487,12 @@ unsafe extern "C" fn place_essa_pis(
                                             == ZEND_IS_SMALLER_OR_EQUAL
                                         {
                                             pi = add_pi(arena, op_array, dfg, ssa, j, bt, var2);
-                                            if !pi.is_null() {
+                                            if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                 pi_range_min(pi, var1, val1);
                                             }
                                             if val1 > ZEND_LONG_MIN as zend_long {
                                                 pi = add_pi(arena, op_array, dfg, ssa, j, bf, var2);
-                                                if !pi.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                     pi_range_max(pi, var1, val1 - 1 as zend_long);
                                                 }
                                             }
@@ -4528,7 +4528,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_DEC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -4536,7 +4536,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -4549,7 +4549,7 @@ unsafe extern "C" fn place_essa_pis(
                                         == ZEND_POST_INC
                                     {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -4557,7 +4557,7 @@ unsafe extern "C" fn place_essa_pis(
                                             );
                                         }
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_1);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_range_not_equals(
                                                 pi,
                                                 -(1 as ::core::ffi::c_int),
@@ -4591,7 +4591,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as uint32_t
                                             as ::core::ffi::c_int;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -4599,7 +4599,7 @@ unsafe extern "C" fn place_essa_pis(
                                         );
                                     }
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_2);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_range_not_equals(
                                             pi,
                                             -(1 as ::core::ffi::c_int),
@@ -4631,12 +4631,12 @@ unsafe extern "C" fn place_essa_pis(
                                         .offset(-(1 as ::core::ffi::c_int as isize)))
                                     .extended_value;
                                     pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_3);
-                                    if !pi.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                         pi_type_mask(pi, mask_for_type_check(type_0));
                                     }
                                     if type_0 != MAY_BE_RESOURCE as uint32_t {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bf, var_3);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_not_type_mask(pi, mask_for_type_check(type_0));
                                         }
                                     }
@@ -4767,26 +4767,26 @@ unsafe extern "C" fn place_essa_pis(
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 } else {
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bf, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_type_mask(pi, type_mask);
                                                     }
                                                     pi = add_pi(
                                                         arena, op_array, dfg, ssa, j, bt, var_4,
                                                     );
-                                                    if !pi.is_null() {
+                                                    if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                                         pi_not_type_mask(pi, type_mask);
                                                     }
                                                 }
@@ -4847,9 +4847,9 @@ unsafe extern "C" fn place_essa_pis(
                                         as *mut zend_string;
                                     let mut ce: *mut zend_class_entry =
                                         zend_optimizer_get_class_entry(script, op_array, lcname);
-                                    if !ce.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                                         pi = add_pi(arena, op_array, dfg, ssa, j, bt, var_5);
-                                        if !pi.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(pi.is_null()) {
                                             pi_type_mask(pi, MAY_BE_OBJECT as uint32_t);
                                             (*pi).constraint.type_0.ce = ce;
                                         }
@@ -5355,7 +5355,7 @@ unsafe extern "C" fn zend_ssa_rename_in_block(
                 *var.offset((*phi).var as isize) = (*phi).ssa_var;
             }
             phi = (*phi).next;
-            if phi.is_null() {
+            if crate::zend_type_core::ptr_is_absent(phi.is_null()) {
                 break;
             }
         }
@@ -5403,7 +5403,7 @@ unsafe extern "C" fn zend_ssa_rename_in_block(
             *(*blocks.offset(n as isize)).successors.offset(i as isize);
         let mut p: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
         p = (*ssa_blocks.offset(succ as isize)).phis;
-        while !p.is_null() {
+        while crate::zend_type_core::ptr_is_present(p.is_null()) {
             if (*p).pi == n {
                 if (*p).has_range_constraint {
                     if (*p).constraint.range.min_var >= 0 as ::core::ffi::c_int {
@@ -5438,7 +5438,7 @@ unsafe extern "C" fn zend_ssa_rename_in_block(
                     j += 1;
                 }
                 *(*p).sources.offset(j as isize) = *var.offset((*p).var as isize);
-                if !fe_fetch_ssa_op.is_null()
+                if crate::zend_type_core::ptr_is_present(fe_fetch_ssa_op.is_null())
                     && i == 0 as ::core::ffi::c_int
                     && *(*p).sources.offset(j as isize) == (*fe_fetch_ssa_op).op2_def
                 {
@@ -5448,10 +5448,10 @@ unsafe extern "C" fn zend_ssa_rename_in_block(
             p = (*p).next;
         }
         p = (*ssa_blocks.offset(succ as isize)).phis;
-        while !p.is_null() && (*p).pi >= 0 as ::core::ffi::c_int {
+        while crate::zend_type_core::ptr_is_present(p.is_null()) && (*p).pi >= 0 as ::core::ffi::c_int {
             if (*p).pi == n {
                 let mut q: *mut zend_ssa_phi = (*p).next;
-                while !q.is_null() {
+                while crate::zend_type_core::ptr_is_present(q.is_null()) {
                     if (*q).pi < 0 as ::core::ffi::c_int && (*q).var == (*p).var {
                         j = 0 as ::core::ffi::c_int;
                         while j < (*blocks.offset(succ as isize)).predecessors_count {
@@ -6739,7 +6739,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         ));
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut ::core::ffi::c_int;
-    if var.is_null() {
+    if crate::zend_type_core::ptr_is_absent(var.is_null()) {
         if dfg_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             _efree(dfg.tmp as *mut ::core::ffi::c_void);
         }
@@ -6837,7 +6837,7 @@ pub unsafe extern "C" fn zend_build_ssa(
                                 (*phi_0).ssa_var = -(1 as ::core::ffi::c_int);
                                 let mut pp: *mut *mut zend_ssa_phi =
                                     &raw mut (*ssa_blocks.offset(j as isize)).phis;
-                                while !(*pp).is_null() {
+                                while crate::zend_type_core::ptr_is_present((*pp).is_null()) {
                                     if (**pp).pi < 0 as ::core::ffi::c_int {
                                         break;
                                     }
@@ -6908,7 +6908,7 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
 ) {
     let mut ssa_vars: *mut zend_ssa_var = ::core::ptr::null_mut::<zend_ssa_var>();
     let mut i: ::core::ffi::c_int = 0;
-    if (*ssa).vars.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*ssa).vars.is_null()) {
         (*ssa).vars = zend_arena_calloc(
             arena,
             (*ssa).vars_count as size_t,
@@ -6979,7 +6979,7 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
     i = 0 as ::core::ffi::c_int;
     while i < (*ssa).cfg.blocks_count {
         let mut phi: *mut zend_ssa_phi = (*(*ssa).blocks.offset(i as isize)).phis;
-        while !phi.is_null() {
+        while crate::zend_type_core::ptr_is_present(phi.is_null()) {
             (*phi).block = i;
             (*ssa_vars.offset((*phi).ssa_var as isize)).var = (*phi).var;
             let ref mut fresh12 = (*ssa_vars.offset((*phi).ssa_var as isize)).definition_phi;
@@ -6989,14 +6989,14 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
                 p = (*ssa_vars
                     .offset(*(*phi).sources.offset(0 as ::core::ffi::c_int as isize) as isize))
                 .phi_use_chain;
-                while !p.is_null() && p != phi {
+                while crate::zend_type_core::ptr_is_present(p.is_null()) && p != phi {
                     p = zend_ssa_next_use_phi(
                         ssa,
                         *(*phi).sources.offset(0 as ::core::ffi::c_int as isize),
                         p,
                     );
                 }
-                if p.is_null() {
+                if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                     let ref mut fresh13 =
                         *(*phi).use_chains.offset(0 as ::core::ffi::c_int as isize);
                     *fresh13 = (*ssa_vars
@@ -7031,10 +7031,10 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
                     let mut p_0: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
                     p_0 = (*ssa_vars.offset(*(*phi).sources.offset(j as isize) as isize))
                         .phi_use_chain;
-                    while !p_0.is_null() && p_0 != phi {
+                    while crate::zend_type_core::ptr_is_present(p_0.is_null()) && p_0 != phi {
                         p_0 = zend_ssa_next_use_phi(ssa, *(*phi).sources.offset(j as isize), p_0);
                     }
-                    if p_0.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(p_0.is_null()) {
                         let ref mut fresh17 = *(*phi).use_chains.offset(j as isize);
                         *fresh17 = (*ssa_vars.offset(*(*phi).sources.offset(j as isize) as isize))
                             .phi_use_chain;
@@ -7242,10 +7242,10 @@ unsafe extern "C" fn zend_ssa_remove_use_of_phi_source(
 ) {
     let mut cur: *mut *mut zend_ssa_phi =
         &raw mut (*(*ssa).vars.offset(source as isize)).phi_use_chain;
-    while !(*cur).is_null() && *cur != phi {
+    while crate::zend_type_core::ptr_is_present((*cur).is_null()) && *cur != phi {
         cur = zend_ssa_next_use_phi_ptr(ssa, source, *cur);
     }
-    if !(*cur).is_null() {
+    if crate::zend_type_core::ptr_is_present((*cur).is_null()) {
         *cur = next_use_phi;
     }
 }
@@ -7369,7 +7369,7 @@ pub unsafe extern "C" fn zend_ssa_remove_uses_of_var(
         var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*var).phi_use_chain;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         next_phi = zend_ssa_next_use_phi(ssa, _var_num, phi);
         let mut i: ::core::ffi::c_int = 0;
         let mut end: ::core::ffi::c_int = if (*phi).pi >= 0 as ::core::ffi::c_int {
@@ -7442,7 +7442,7 @@ pub unsafe extern "C" fn zend_ssa_remove_predecessor(
         return;
     }
     phi = (*next_ssa_block).phis;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         if (*phi).pi >= 0 as ::core::ffi::c_int {
             if (*phi).pi == from {
                 zend_ssa_rename_var_uses(
@@ -7487,7 +7487,7 @@ pub unsafe extern "C" fn zend_ssa_remove_block(
     let mut j: ::core::ffi::c_int = 0;
     (*block).flags = ((*block).flags as ::core::ffi::c_uint & !ZEND_BB_REACHABLE) as uint32_t;
     phi = (*ssa_block).phis;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         zend_ssa_remove_uses_of_var(ssa, (*phi).ssa_var);
         zend_ssa_remove_phi(ssa, phi);
         phi = (*phi).next;
@@ -7588,7 +7588,7 @@ unsafe extern "C" fn propagate_phi_type_widening(
         as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*(*ssa).vars.offset(var as isize)).phi_use_chain;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         next_phi = zend_ssa_next_use_phi(ssa, _var_num, phi);
         if (*(*ssa).var_info.offset(var as isize)).type_0
             & !(*(*ssa).var_info.offset((*phi).ssa_var as isize)).type_0
@@ -7667,7 +7667,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
         old_var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*old_var).phi_use_chain;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         next_phi = zend_ssa_next_use_phi(ssa, _var_num_0, phi);
         let mut j: ::core::ffi::c_int = 0;
         let mut after_first_new_source: bool = 0 as ::core::ffi::c_int != 0;
@@ -7690,7 +7690,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
             } else if *(*phi).sources.offset(j as isize) == old {
                 *(*phi).sources.offset(j as isize) = new;
                 if !after_first_new_source {
-                    if !existing_use_chain_ptr.is_null() {
+                    if crate::zend_type_core::ptr_is_present(existing_use_chain_ptr.is_null()) {
                         let ref mut fresh24 = *(*phi).use_chains.offset(j as isize);
                         *fresh24 = *existing_use_chain_ptr;
                         *existing_use_chain_ptr = ::core::ptr::null_mut::<zend_ssa_phi>();

@@ -4404,8 +4404,8 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
     let mut p: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut use_heap: bool = false;
     let mut current_block_2: u64;
-    if (*op_array).function_name.is_null() || (*ssa).vars.is_null()
-        || (*ssa).ops.is_null()
+    if crate::zend_type_core::ptr_is_absent((*op_array).function_name.is_null()) || crate::zend_type_core::ptr_is_absent((*ssa).vars.is_null())
+        || crate::zend_type_core::ptr_is_absent((*ssa).ops.is_null())
     {
         current_block_2 = 10680521327981672866;
     } else {
@@ -7107,7 +7107,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                     let mut call_info: *const zend_call_info = ::core::ptr::null::<
                         zend_call_info,
                     >();
-                    if func_info.is_null() || (*func_info).call_map.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(func_info.is_null()) || crate::zend_type_core::ptr_is_absent((*func_info).call_map.is_null()) {
                         current_block_218 = 7549100979104075880;
                     } else {
                         current_block_218 = 3813860224257983916;
@@ -7121,7 +7121,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                     opline.offset_from((*op_array).opcodes)
                                         as ::core::ffi::c_long as isize,
                                 );
-                            if call_info.is_null()
+                            if crate::zend_type_core::ptr_is_absent(call_info.is_null())
                                 || (*call_info).is_prototype as ::core::ffi::c_int != 0
                             {
                                 current_block_218 = 7549100979104075880;
@@ -12435,7 +12435,7 @@ unsafe extern "C" fn add_usages(
             loop {
                 zend_bitset_incl(worklist, (*p).ssa_var as uint32_t);
                 p = zend_ssa_next_use_phi(ssa, var, p);
-                if p.is_null() {
+                if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                     break;
                 }
             }
@@ -13763,7 +13763,7 @@ unsafe extern "C" fn lookup_prop_info(
     >();
     let mut current_block_7: u64;
     if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0
-        && (scope.is_null() || (*scope).ce_flags & ZEND_ACC_LINKED as uint32_t != 0)
+        && (crate::zend_type_core::ptr_is_absent(scope.is_null()) || (*scope).ce_flags & ZEND_ACC_LINKED as uint32_t != 0)
     {
         current_block_7 = 792017965103506125;
     } else {
@@ -13798,7 +13798,7 @@ unsafe extern "C" fn lookup_prop_info(
     let mut current_block_11: u64;
     if crate::zend_type_core::ptr_is_present(prop_info.is_null())
         && ((*prop_info).ce == scope
-            || scope.is_null() && (*prop_info).flags & ZEND_ACC_PUBLIC as uint32_t != 0)
+            || crate::zend_type_core::ptr_is_absent(scope.is_null()) && (*prop_info).flags & ZEND_ACC_PUBLIC as uint32_t != 0)
     {
         current_block_11 = 7351195479953500246;
     } else {
@@ -14054,7 +14054,7 @@ unsafe extern "C" fn zend_fetch_prop_type(
     mut pce: *mut *mut zend_class_entry,
 ) -> uint32_t {
     let mut current_block_4: u64;
-    if prop_info.is_null() {
+    if crate::zend_type_core::ptr_is_absent(prop_info.is_null()) {
         current_block_4 = 18088007599891946824;
     } else {
         current_block_4 = 4644295000439058019;
@@ -17113,7 +17113,7 @@ unsafe extern "C" fn _zend_update_type_info(
                 opline,
                 &raw mut is_prototype,
             );
-            if cc.is_null()
+            if crate::zend_type_core::ptr_is_absent(cc.is_null())
                 || !((*cc).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                     != 0 as uint32_t)
             {
@@ -19325,7 +19325,7 @@ unsafe extern "C" fn _zend_update_type_info(
                             let mut current_block_4099: u64;
                             while j >= 0 as ::core::ffi::c_int {
                                 let mut opcode: uint8_t = 0;
-                                if ssa_opcodes.is_null() {
+                                if crate::zend_type_core::ptr_is_absent(ssa_opcodes.is_null()) {
                                     current_block_4099 = 12578264844157454491;
                                 } else {
                                     current_block_4099 = 15837818343600672306;
@@ -19961,7 +19961,7 @@ unsafe extern "C" fn _zend_update_type_info(
             match current_block_4198 {
                 7688221690610994710 => {
                     let mut current_block_4196: u64;
-                    if ssa_opcodes.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(ssa_opcodes.is_null()) {
                         current_block_4196 = 1325417787380204723;
                     } else {
                         current_block_4196 = 18088617173753480435;
@@ -21451,7 +21451,7 @@ unsafe extern "C" fn _zend_update_type_info(
         6350351363078582206 => {
             tmp = MAY_BE_UNDEF as uint32_t;
             let mut current_block_3631: u64;
-            if (*op_array).function_name.is_null() {
+            if crate::zend_type_core::ptr_is_absent((*op_array).function_name.is_null()) {
                 current_block_3631 = 11378910921246114771;
             } else {
                 current_block_3631 = 13626782741615153009;
@@ -22923,7 +22923,7 @@ unsafe extern "C" fn _zend_update_type_info(
                 }
             }
             let mut current_block_3361: u64;
-            if crate::zend_type_core::ptr_is_present(ce.is_null()) && (*ce).constructor.is_null()
+            if crate::zend_type_core::ptr_is_present(ce.is_null()) && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())
                 && (*ce).c2rust_unnamed_0.create_object.is_none()
                 && (*(*ce).default_object_handlers).get_constructor
                     == Some(
@@ -28204,7 +28204,7 @@ unsafe extern "C" fn _zend_update_type_info(
                     match current_block_1953 {
                         17629481466481224937 => {
                             let mut current_block_1951: u64;
-                            if ssa_opcodes.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(ssa_opcodes.is_null()) {
                                 current_block_1951 = 15573655963211802588;
                             } else {
                                 current_block_1951 = 3804859526907017574;
@@ -29502,7 +29502,7 @@ unsafe extern "C" fn _zend_update_type_info(
                         .ce;
                     let mut add_rc: bool = t1 & (MAY_BE_OBJECT | MAY_BE_REF) as uint32_t
                         != 0
-                        && (ce_0.is_null() || crate::zend_type_core::ptr_is_present((*ce_0).__set.is_null())
+                        && (crate::zend_type_core::ptr_is_absent(ce_0.is_null()) || crate::zend_type_core::ptr_is_present((*ce_0).__set.is_null())
                             || (*ce_0).c2rust_unnamed_0.create_object.is_some()
                             || (*(*ce_0).default_object_handlers).write_property
                                 != Some(
@@ -38011,7 +38011,7 @@ unsafe extern "C" fn _zend_update_type_info(
                                                                 *mut *mut ::core::ffi::c_void,
                                                                 *mut zval,
                                                             ) -> *mut zval,
-                                                    ) && (*ce_1).__get.is_null()
+                                                    ) && crate::zend_type_core::ptr_is_absent((*ce_1).__get.is_null())
                                                 && !result_may_be_separated(ssa, ssa_op)
                                             {
                                                 current_block_4308 = 16953628812673854723;
@@ -40300,7 +40300,7 @@ unsafe extern "C" fn _zend_update_type_info(
                     let mut call_info: *mut zend_call_info = ::core::ptr::null_mut::<
                         zend_call_info,
                     >();
-                    if func_info.is_null() || (*func_info).call_map.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(func_info.is_null()) || crate::zend_type_core::ptr_is_absent((*func_info).call_map.is_null()) {
                         current_block = 15984542928371923433;
                     } else {
                         current_block = 15804710015995904005;
@@ -40314,7 +40314,7 @@ unsafe extern "C" fn _zend_update_type_info(
                                     opline.offset_from((*op_array).opcodes)
                                         as ::core::ffi::c_long as isize,
                                 );
-                            if call_info.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(call_info.is_null()) {
                                 current_block = 15984542928371923433;
                             } else {
                                 current_block = 472361426106345690;
@@ -40944,7 +40944,7 @@ unsafe extern "C" fn join_class_entries(
         _ => return ce1,
     }
     let mut current_block_4: u64;
-    if ce1.is_null() || ce2.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ce1.is_null()) || crate::zend_type_core::ptr_is_absent(ce2.is_null()) {
         current_block_4 = 14916268686031723178;
     } else {
         current_block_4 = 4644295000439058019;
@@ -41456,7 +41456,7 @@ unsafe extern "C" fn zend_infer_types_ex(
                                 match current_block_15 {
                                     2979737022853876585 => {
                                         let mut current_block_13: u64;
-                                        if ce.is_null() {
+                                        if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
                                             current_block_13 = 12800627514080957624;
                                         } else {
                                             current_block_13 = 10599921512955367680;
@@ -44142,7 +44142,7 @@ unsafe extern "C" fn zend_mark_cv_references(
                                                 _ => {}
                                             }
                                             p = zend_ssa_next_use_phi(ssa, var, p);
-                                            if p.is_null() {
+                                            if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                                                 break;
                                             }
                                         }
@@ -44317,7 +44317,7 @@ pub unsafe extern "C" fn zend_ssa_inference(
     >();
     let mut i: ::core::ffi::c_int = 0;
     let mut current_block_1: u64;
-    if (*ssa).var_info.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*ssa).var_info.is_null()) {
         current_block_1 = 11174649648027449784;
     } else {
         current_block_1 = 14916268686031723178;
@@ -44334,7 +44334,7 @@ pub unsafe extern "C" fn zend_ssa_inference(
     }
     ssa_var_info = (*ssa).var_info;
     let mut current_block_18: u64;
-    if (*op_array).function_name.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*op_array).function_name.is_null()) {
         current_block_18 = 17778012151635330486;
     } else {
         current_block_18 = 17179679302217393232;
@@ -45197,7 +45197,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     let mut ce: *const zend_class_entry = (*var_info).ce;
                     let mut current_block_121: u64;
                     if (*var_info).is_instanceof() as ::core::ffi::c_int != 0
-                        || ce.is_null() || (*ce).c2rust_unnamed_0.create_object.is_some()
+                        || crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*ce).c2rust_unnamed_0.create_object.is_some()
                         || (*(*ce).default_object_handlers).write_property
                             != Some(
                                 zend_std_write_property
