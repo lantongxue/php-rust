@@ -16329,7 +16329,7 @@ unsafe extern "C" fn zend_fetch_static_prop_helper_SPEC(
         &raw mut prop_info,
         (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS as uint32_t,
         type_0,
-        (if type_0 == BP_VAR_W {
+        (if crate::zend_type_core::bp_var_is_w(type_0) {
             (*opline).extended_value
         } else {
             0 as uint32_t
@@ -16346,7 +16346,7 @@ unsafe extern "C" fn zend_fetch_static_prop_helper_SPEC(
             | (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as uint32_t
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
-        && (type_0 == BP_VAR_W || type_0 == BP_VAR_RW || type_0 == BP_VAR_UNSET)
+        && (crate::zend_type_core::bp_var_is_w(type_0) || crate::zend_type_core::bp_var_is_rw(type_0) || crate::zend_type_core::bp_var_is_unset(type_0))
         && !zend_asymmetric_property_has_set_access(prop_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -16368,7 +16368,7 @@ unsafe extern "C" fn zend_fetch_static_prop_helper_SPEC(
     }
     match current_block {
         11650488183268122163 => {
-            if type_0 == BP_VAR_R || type_0 == BP_VAR_IS {
+            if crate::zend_type_core::bp_var_is_r(type_0) || crate::zend_type_core::bp_var_is_is(type_0) {
                 current_block = 3685330142636918899;
             } else {
                 let ref mut fresh42 = (*((execute_data as *mut ::core::ffi::c_char)
@@ -41366,13 +41366,13 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         {
             current_block_73 = 1473880484048552706;
         } else {
-            if type_0 == BP_VAR_W {
+            if crate::zend_type_core::bp_var_is_w(type_0) {
                 retval = zend_hash_add_new(
                     target_symbol_table,
                     name as *mut zend_string,
                     &raw mut executor_globals.uninitialized_zval,
                 ) as *mut zval;
-            } else if type_0 == BP_VAR_IS || type_0 == BP_VAR_UNSET {
+            } else if crate::zend_type_core::bp_var_is_is(type_0) || crate::zend_type_core::bp_var_is_unset(type_0) {
                 retval = &raw mut executor_globals.uninitialized_zval;
             } else {
                 if IS_CONST == IS_CV {
@@ -41388,7 +41388,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
                     },
                     name,
                 );
-                if type_0 == BP_VAR_RW && executor_globals.exception.is_null() {
+                if crate::zend_type_core::bp_var_is_rw(type_0) && executor_globals.exception.is_null() {
                     retval = zend_hash_update(
                         target_symbol_table,
                         name as *mut zend_string,
@@ -41414,9 +41414,9 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
             {
                 current_block_73 = 1473880484048552706;
             } else {
-                if type_0 == BP_VAR_W {
+                if crate::zend_type_core::bp_var_is_w(type_0) {
                     (*retval).u1.type_info = IS_NULL as uint32_t;
-                } else if type_0 == BP_VAR_IS || type_0 == BP_VAR_UNSET {
+                } else if crate::zend_type_core::bp_var_is_is(type_0) || crate::zend_type_core::bp_var_is_unset(type_0) {
                     retval = &raw mut executor_globals.uninitialized_zval;
                 } else {
                     zend_error_unchecked(
@@ -41429,7 +41429,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
                         },
                         name,
                     );
-                    if type_0 == BP_VAR_RW && executor_globals.exception.is_null() {
+                    if crate::zend_type_core::bp_var_is_rw(type_0) && executor_globals.exception.is_null() {
                         (*retval).u1.type_info = IS_NULL as uint32_t;
                     } else {
                         retval = &raw mut executor_globals.uninitialized_zval;
@@ -41460,7 +41460,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
     if IS_CONST != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
-    if type_0 == BP_VAR_R || type_0 == BP_VAR_IS {
+    if crate::zend_type_core::bp_var_is_r(type_0) || crate::zend_type_core::bp_var_is_is(type_0) {
         let mut _z3: *mut zval = retval;
         if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
@@ -61508,13 +61508,13 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         {
             current_block_74 = 11108756388078314648;
         } else {
-            if type_0 == BP_VAR_W {
+            if crate::zend_type_core::bp_var_is_w(type_0) {
                 retval = zend_hash_add_new(
                     target_symbol_table,
                     name as *mut zend_string,
                     &raw mut executor_globals.uninitialized_zval,
                 ) as *mut zval;
-            } else if type_0 == BP_VAR_IS || type_0 == BP_VAR_UNSET {
+            } else if crate::zend_type_core::bp_var_is_is(type_0) || crate::zend_type_core::bp_var_is_unset(type_0) {
                 retval = &raw mut executor_globals.uninitialized_zval;
             } else {
                 if IS_TMP_VAR | IS_VAR == IS_CV {
@@ -61530,7 +61530,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
                     },
                     name,
                 );
-                if type_0 == BP_VAR_RW && executor_globals.exception.is_null() {
+                if crate::zend_type_core::bp_var_is_rw(type_0) && executor_globals.exception.is_null() {
                     retval = zend_hash_update(
                         target_symbol_table,
                         name as *mut zend_string,
@@ -61556,9 +61556,9 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
             {
                 current_block_74 = 11108756388078314648;
             } else {
-                if type_0 == BP_VAR_W {
+                if crate::zend_type_core::bp_var_is_w(type_0) {
                     (*retval).u1.type_info = IS_NULL as uint32_t;
-                } else if type_0 == BP_VAR_IS || type_0 == BP_VAR_UNSET {
+                } else if crate::zend_type_core::bp_var_is_is(type_0) || crate::zend_type_core::bp_var_is_unset(type_0) {
                     retval = &raw mut executor_globals.uninitialized_zval;
                 } else {
                     zend_error_unchecked(
@@ -61571,7 +61571,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
                         },
                         name,
                     );
-                    if type_0 == BP_VAR_RW && executor_globals.exception.is_null() {
+                    if crate::zend_type_core::bp_var_is_rw(type_0) && executor_globals.exception.is_null() {
                         (*retval).u1.type_info = IS_NULL as uint32_t;
                     } else {
                         retval = &raw mut executor_globals.uninitialized_zval;
@@ -61607,7 +61607,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
     if IS_TMP_VAR | IS_VAR != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
-    if type_0 == BP_VAR_R || type_0 == BP_VAR_IS {
+    if crate::zend_type_core::bp_var_is_r(type_0) || crate::zend_type_core::bp_var_is_is(type_0) {
         let mut _z3: *mut zval = retval;
         if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
@@ -156655,13 +156655,13 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         {
             current_block_73 = 3051133519419035357;
         } else {
-            if type_0 == BP_VAR_W {
+            if crate::zend_type_core::bp_var_is_w(type_0) {
                 retval = zend_hash_add_new(
                     target_symbol_table,
                     name as *mut zend_string,
                     &raw mut executor_globals.uninitialized_zval,
                 ) as *mut zval;
-            } else if type_0 == BP_VAR_IS || type_0 == BP_VAR_UNSET {
+            } else if crate::zend_type_core::bp_var_is_is(type_0) || crate::zend_type_core::bp_var_is_unset(type_0) {
                 retval = &raw mut executor_globals.uninitialized_zval;
             } else {
                 if IS_CV == IS_CV {
@@ -156677,7 +156677,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
                     },
                     name,
                 );
-                if type_0 == BP_VAR_RW && executor_globals.exception.is_null() {
+                if crate::zend_type_core::bp_var_is_rw(type_0) && executor_globals.exception.is_null() {
                     retval = zend_hash_update(
                         target_symbol_table,
                         name as *mut zend_string,
@@ -156703,9 +156703,9 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
             {
                 current_block_73 = 3051133519419035357;
             } else {
-                if type_0 == BP_VAR_W {
+                if crate::zend_type_core::bp_var_is_w(type_0) {
                     (*retval).u1.type_info = IS_NULL as uint32_t;
-                } else if type_0 == BP_VAR_IS || type_0 == BP_VAR_UNSET {
+                } else if crate::zend_type_core::bp_var_is_is(type_0) || crate::zend_type_core::bp_var_is_unset(type_0) {
                     retval = &raw mut executor_globals.uninitialized_zval;
                 } else {
                     zend_error_unchecked(
@@ -156718,7 +156718,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
                         },
                         name,
                     );
-                    if type_0 == BP_VAR_RW && executor_globals.exception.is_null() {
+                    if crate::zend_type_core::bp_var_is_rw(type_0) && executor_globals.exception.is_null() {
                         (*retval).u1.type_info = IS_NULL as uint32_t;
                     } else {
                         retval = &raw mut executor_globals.uninitialized_zval;
@@ -156749,7 +156749,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
     if IS_CV != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
-    if type_0 == BP_VAR_R || type_0 == BP_VAR_IS {
+    if crate::zend_type_core::bp_var_is_r(type_0) || crate::zend_type_core::bp_var_is_is(type_0) {
         let mut _z3: *mut zval = retval;
         if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
