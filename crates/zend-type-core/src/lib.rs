@@ -6234,6 +6234,21 @@ pub fn zval_type_not_string_i32(t: i32) -> bool { t != 6 }
 pub fn zval_type_is_constant_ast(t: i32) -> bool { t == 11 }
 /// Zval type is _IS_ERROR (15).
 pub fn zval_type_is_error(t: i32) -> bool { t == 15 }
+
+/// Operand type is IS_CV (1<<3).
+pub fn operand_type_is_cv(t: i32) -> bool { t == 8 }
+/// Operand type is IS_UNUSED (0).
+pub fn operand_type_is_unused(t: i32) -> bool { t == 0 }
+/// Operand type is IS_VAR (1<<2).
+pub fn operand_type_is_var(t: i32) -> bool { t == 4 }
+/// Operand type is not IS_CONST (1<<0).
+pub fn operand_type_not_const(t: i32) -> bool { t != 1 }
+/// Operand type is not IS_UNUSED (0).
+pub fn operand_type_not_unused(t: i32) -> bool { t != 0 }
+/// Result type is IS_SMART_BRANCH_JMPZ|IS_TMP_VAR ((1<<4)|(1<<1)).
+pub fn result_type_is_smart_jmpz_tmp(t: i32) -> bool { t == 18 }
+/// Result type is IS_SMART_BRANCH_JMPNZ|IS_TMP_VAR ((1<<5)|(1<<1)).
+pub fn result_type_is_smart_jmpnz_tmp(t: i32) -> bool { t == 34 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9765,5 +9780,16 @@ mod tests {
         assert!(!crate::zval_type_is_constant_ast(7));
         assert!(crate::zval_type_is_error(15));
         assert!(!crate::zval_type_is_error(0));
+    }
+
+    #[test]
+    fn operand_type_cases() {
+        assert!(crate::operand_type_is_cv(8)); assert!(!crate::operand_type_is_cv(4));
+        assert!(crate::operand_type_is_unused(0)); assert!(!crate::operand_type_is_unused(1));
+        assert!(crate::operand_type_is_var(4)); assert!(!crate::operand_type_is_var(2));
+        assert!(crate::operand_type_not_const(8)); assert!(!crate::operand_type_not_const(1));
+        assert!(crate::operand_type_not_unused(2)); assert!(!crate::operand_type_not_unused(0));
+        assert!(crate::result_type_is_smart_jmpz_tmp(18)); assert!(!crate::result_type_is_smart_jmpz_tmp(34));
+        assert!(crate::result_type_is_smart_jmpnz_tmp(34)); assert!(!crate::result_type_is_smart_jmpnz_tmp(18));
     }
 }

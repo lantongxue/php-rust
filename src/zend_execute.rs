@@ -12304,7 +12304,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 | ZEND_SEND_VAR_NO_REF_EX
                 | ZEND_SEND_USER => {
                     if crate::zend_type_core::level_is_zero(level) {
-                        if (*opline).op2_type as ::core::ffi::c_int != IS_CONST {
+                        if crate::zend_type_core::operand_type_not_const((*opline).op2_type as ::core::ffi::c_int) {
                             num_args = (*opline).op2.num;
                         }
                         do_exit = 1 as ::core::ffi::c_int;
@@ -12476,7 +12476,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                     | ZEND_SEND_VAR_NO_REF_EX
                     | ZEND_SEND_USER => {
                         if crate::zend_type_core::level_is_zero(level) {
-                            if (*opline).op2_type as ::core::ffi::c_int != IS_CONST {
+                            if crate::zend_type_core::operand_type_not_const((*opline).op2_type as ::core::ffi::c_int) {
                                 (*call).This.u2.num_args = (*opline).op2.num;
                             }
                             do_exit = 1 as ::core::ffi::c_int;
@@ -19770,7 +19770,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
         {
             args = &raw mut (*(*args).value.ref_0).val as *mut zval;
         } else {
-            if (*opline).op1_type as ::core::ffi::c_int == IS_CV
+            if crate::zend_type_core::operand_type_is_cv((*opline).op1_type as ::core::ffi::c_int)
                 && (crate::zend_type_core::ztype_is_undef(zval_get_type(args) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
@@ -19866,7 +19866,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
         param = ::core::ptr::null_mut::<zval>();
     }
     ht = (*args).value.arr as *mut HashTable;
-    if (*opline).op2_type as ::core::ffi::c_int != IS_UNUSED {
+    if crate::zend_type_core::operand_type_not_unused((*opline).op2_type as ::core::ffi::c_int) {
         let mut op2: *mut zval = _get_zval_ptr_deref(
             (*opline).op2_type as ::core::ffi::c_int,
             (*opline).op2,
@@ -20912,7 +20912,7 @@ unsafe extern "C" fn ZEND_UNSET_STATIC_PROP_SPEC_HANDLER(
                 return opline;
             }
         }
-    } else if (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED {
+    } else if crate::zend_type_core::operand_type_is_unused((*opline).op2_type as ::core::ffi::c_int) {
         ce = zend_fetch_class(::core::ptr::null_mut::<zend_string>(), (*opline).op2.num);
         if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
             if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
@@ -20946,7 +20946,7 @@ unsafe extern "C" fn ZEND_UNSET_STATIC_PROP_SPEC_HANDLER(
     {
         name = (*varname).value.str_0 as *mut zend_string;
     } else {
-        if (*opline).op1_type as ::core::ffi::c_int == IS_CV
+        if crate::zend_type_core::operand_type_is_cv((*opline).op1_type as ::core::ffi::c_int)
             && (crate::zend_type_core::ztype_is_undef(zval_get_type(varname) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -24758,7 +24758,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
     if return_value.is_null() {
         return_value = &raw mut observer_retval;
     }
-    if (*opline).op1_type as ::core::ffi::c_int == IS_CV
+    if crate::zend_type_core::operand_type_is_cv((*opline).op1_type as ::core::ffi::c_int)
         && (crate::zend_type_core::type_info_is_zero((*retval_ptr).u1.type_info)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -24792,7 +24792,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
                 zval_addref_p(return_value as *mut zval);
             }
         }
-    } else if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
+    } else if crate::zend_type_core::operand_type_is_cv((*opline).op1_type as ::core::ffi::c_int) {
         let mut current_block_58: u64;
         if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             if !(crate::zend_type_core::type_info_is_reference((*retval_ptr).u1.type_info))
@@ -25381,7 +25381,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
     }
     let mut current_block_88: u64;
     if crate::zend_type_core::operand_is_const_or_tmp((*opline).op1_type as ::core::ffi::c_int)
-        || (*opline).op1_type as ::core::ffi::c_int == IS_VAR
+        || crate::zend_type_core::operand_type_is_var((*opline).op1_type as ::core::ffi::c_int)
             && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
@@ -25404,7 +25404,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
                         as *mut zval,
                 );
             }
-        } else if (*opline).op1_type as ::core::ffi::c_int == IS_VAR
+        } else if crate::zend_type_core::operand_type_is_var((*opline).op1_type as ::core::ffi::c_int)
             && (crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -25512,7 +25512,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
             1 as ::core::ffi::c_int,
             execute_data,
         );
-        if (*opline).op1_type as ::core::ffi::c_int == IS_VAR {
+        if crate::zend_type_core::operand_type_is_var((*opline).op1_type as ::core::ffi::c_int) {
             if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                 && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
             {
@@ -25992,7 +25992,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
                 zval_addref_p(&raw mut (*generator).retval);
             }
         }
-    } else if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
+    } else if crate::zend_type_core::operand_type_is_cv((*opline).op1_type as ::core::ffi::c_int) {
         let mut _z3: *mut zval = retval;
         if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
             if (crate::zend_type_core::type_info_is_reference((*_z3).u1.type_info)) as ::core::ffi::c_int
@@ -132610,7 +132610,7 @@ unsafe extern "C" fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
             }) as *mut zend_reference;
             zend_gc_set_refcount(&raw mut (*ref_0).gc, 2 as uint32_t);
             (*ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
-            if (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED {
+            if crate::zend_type_core::operand_type_is_unused((*opline).op2_type as ::core::ffi::c_int) {
                 let mut _z1: *mut zval = &raw mut (*ref_0).val;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -132654,7 +132654,7 @@ unsafe extern "C" fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
             let mut __z_0: *mut zval = variable_ptr;
             (*__z_0).value.ref_0 = (*value).value.ref_0;
             (*__z_0).u1.type_info = IS_REFERENCE_EX as uint32_t;
-            if (*opline).op2_type as ::core::ffi::c_int != IS_UNUSED {
+            if crate::zend_type_core::operand_type_not_unused((*opline).op2_type as ::core::ffi::c_int) {
                 if crate::zend_type_core::operand_is_tmp_or_var((*opline).op2_type as ::core::ffi::c_int) {
                     zval_ptr_dtor_nogc(
                         (execute_data as *mut ::core::ffi::c_char)
@@ -196628,7 +196628,7 @@ unsafe extern "C" fn zend_vm_get_opcode_handler_idx(
     if spec & SPEC_EXTRA_MASK as uint32_t != 0 {
         if spec & SPEC_RULE_RETVAL as uint32_t != 0 {
             offset = offset.wrapping_mul(2 as uint32_t).wrapping_add(
-                ((*op).result_type as ::core::ffi::c_int != IS_UNUSED) as ::core::ffi::c_int
+                (crate::zend_type_core::operand_type_not_unused((*op).result_type as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as uint32_t,
             );
             if spec & SPEC_RULE_OBSERVER as uint32_t != 0
@@ -196651,9 +196651,9 @@ unsafe extern "C" fn zend_vm_get_opcode_handler_idx(
                 .wrapping_add((*op).extended_value & ZEND_ISEMPTY as uint32_t);
         } else if spec & SPEC_RULE_SMART_BRANCH as uint32_t != 0 {
             offset = offset.wrapping_mul(3 as uint32_t);
-            if (*op).result_type as ::core::ffi::c_int == IS_SMART_BRANCH_JMPZ | IS_TMP_VAR {
+            if crate::zend_type_core::result_type_is_smart_jmpz_tmp((*op).result_type as ::core::ffi::c_int) {
                 offset = offset.wrapping_add(1 as uint32_t);
-            } else if (*op).result_type as ::core::ffi::c_int == IS_SMART_BRANCH_JMPNZ | IS_TMP_VAR
+            } else if crate::zend_type_core::result_type_is_smart_jmpnz_tmp((*op).result_type as ::core::ffi::c_int)
             {
                 offset = offset.wrapping_add(2 as uint32_t);
             }
@@ -196852,7 +196852,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                         | SPEC_RULE_SMART_BRANCH
                         | SPEC_RULE_COMMUTATIVE) as uint32_t;
                 }
-            } else if (*op).op1_type as ::core::ffi::c_int == IS_CV
+            } else if crate::zend_type_core::operand_type_is_cv((*op).op1_type as ::core::ffi::c_int)
                 && (*op).op2_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0
                 && op1_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
                 && op2_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
@@ -196908,7 +196908,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                         | SPEC_RULE_SMART_BRANCH
                         | SPEC_RULE_COMMUTATIVE) as uint32_t;
                 }
-            } else if (*op).op1_type as ::core::ffi::c_int == IS_CV
+            } else if crate::zend_type_core::operand_type_is_cv((*op).op1_type as ::core::ffi::c_int)
                 && (*op).op2_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0
                 && op1_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
                 && op2_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
@@ -197093,7 +197093,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_SEND_VAL => {
             if crate::zend_type_core::op_is_const_i32((*op).op1_type as ::core::ffi::c_int)
-                && (*op).op2_type as ::core::ffi::c_int == IS_UNUSED
+                && crate::zend_type_core::operand_type_is_unused((*op).op2_type as ::core::ffi::c_int)
                 && !((*((op as *mut ::core::ffi::c_char)
                     .offset((*op).op1.constant as int32_t as isize)
                     as *mut zval))
@@ -197106,7 +197106,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_SEND_VAR_EX => {
-            if (*op).op2_type as ::core::ffi::c_int == IS_UNUSED
+            if crate::zend_type_core::operand_type_is_unused((*op).op2_type as ::core::ffi::c_int)
                 && (*op).op2.num <= MAX_ARG_FLAG_NUM as uint32_t
                 && op1_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0 as uint32_t
             {
@@ -197114,7 +197114,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_FE_FETCH_R => {
-            if (*op).op2_type as ::core::ffi::c_int == IS_CV
+            if crate::zend_type_core::operand_type_is_cv((*op).op2_type as ::core::ffi::c_int)
                 && op1_info & (MAY_BE_ANY | MAY_BE_REF) as uint32_t == MAY_BE_ARRAY as uint32_t
             {
                 spec = (3491 as ::core::ffi::c_int | SPEC_RULE_RETVAL) as uint32_t;
@@ -197139,7 +197139,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_SEND_VAL_EX => {
-            if (*op).op2_type as ::core::ffi::c_int == IS_UNUSED
+            if crate::zend_type_core::operand_type_is_unused((*op).op2_type as ::core::ffi::c_int)
                 && (*op).op2.num <= MAX_ARG_FLAG_NUM as uint32_t
                 && crate::zend_type_core::op_is_const_i32((*op).op1_type as ::core::ffi::c_int)
                 && !((*((op as *mut ::core::ffi::c_char)
@@ -197154,14 +197154,14 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_SEND_VAR => {
-            if (*op).op2_type as ::core::ffi::c_int == IS_UNUSED
+            if crate::zend_type_core::operand_type_is_unused((*op).op2_type as ::core::ffi::c_int)
                 && op1_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0 as uint32_t
             {
                 spec = (3479 as ::core::ffi::c_int | SPEC_RULE_OP1) as uint32_t;
             }
         }
         ZEND_COUNT => {
-            if (*op).op1_type as ::core::ffi::c_int != IS_CONST
+            if crate::zend_type_core::operand_type_not_const((*op).op1_type as ::core::ffi::c_int)
                 && op1_info & (MAY_BE_ANY | MAY_BE_UNDEF | MAY_BE_REF) as uint32_t
                     == MAY_BE_ARRAY as uint32_t
             {
