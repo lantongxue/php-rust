@@ -6109,6 +6109,16 @@ pub fn extended_value_nonzero(extended_value: u32) -> bool { extended_value != 0
 
 /// Nesting/error level is zero.
 pub fn level_is_zero(level: i32) -> bool { level == 0 }
+
+/// do_exit flag is clear.
+pub fn do_exit_is_zero(do_exit: i32) -> bool { do_exit == 0 }
+/// no_discard flag is set.
+pub fn fn_flags_has_no_discard(fn_flags: u32, no_discard: u32) -> bool { fn_flags & no_discard != 0 }
+
+/// Original value type word is zero.
+pub fn orig_val_type_is_zero(orig_val_type: u32) -> bool { orig_val_type == 0 }
+/// Short-circuiting type word is zero.
+pub fn short_circuiting_type_is_zero(t: u32) -> bool { t == 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9467,5 +9477,21 @@ mod tests {
     fn level_is_zero_cases() {
         assert!(crate::level_is_zero(0));
         assert!(!crate::level_is_zero(2));
+    }
+
+    #[test]
+    fn do_exit_no_discard_cases() {
+        assert!(crate::do_exit_is_zero(0));
+        assert!(!crate::do_exit_is_zero(1));
+        assert!(crate::fn_flags_has_no_discard(8, 8));
+        assert!(!crate::fn_flags_has_no_discard(0, 8));
+    }
+
+    #[test]
+    fn orig_val_short_circuit_cases() {
+        assert!(crate::orig_val_type_is_zero(0));
+        assert!(!crate::orig_val_type_is_zero(6));
+        assert!(crate::short_circuiting_type_is_zero(0));
+        assert!(!crate::short_circuiting_type_is_zero(2));
     }
 }

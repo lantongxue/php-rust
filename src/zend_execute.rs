@@ -12322,10 +12322,10 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 }
                 _ => {}
             }
-            if do_exit == 0 {
+            if crate::zend_type_core::do_exit_is_zero(do_exit) {
                 opline = opline.offset(-1);
             }
-            if !(do_exit == 0) {
+            if !(crate::zend_type_core::do_exit_is_zero(do_exit)) {
                 break;
             }
         }
@@ -12357,7 +12357,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                     _ => {}
                 }
                 opline = opline.offset(-1);
-                if !(do_exit == 0) {
+                if !(crate::zend_type_core::do_exit_is_zero(do_exit)) {
                     break;
                 }
             }
@@ -12494,10 +12494,10 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                     }
                     _ => {}
                 }
-                if do_exit == 0 {
+                if crate::zend_type_core::do_exit_is_zero(do_exit) {
                     opline = opline.offset(-1);
                 }
-                if !(do_exit == 0) {
+                if !(crate::zend_type_core::do_exit_is_zero(do_exit)) {
                     break;
                 }
             }
@@ -12530,7 +12530,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                         _ => {}
                     }
                     opline = opline.offset(-1);
-                    if !(do_exit == 0) {
+                    if !(crate::zend_type_core::do_exit_is_zero(do_exit)) {
                         break;
                     }
                 }
@@ -17544,7 +17544,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
         if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
-        if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
+        if crate::zend_type_core::fn_flags_has_no_discard((*fbc).common.fn_flags, no_discard) && executor_globals.exception.is_null() {
             zend_nodiscard_function(fbc);
         }
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -17667,7 +17667,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
         if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
-        if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
+        if crate::zend_type_core::fn_flags_has_no_discard((*fbc).common.fn_flags, no_discard) && executor_globals.exception.is_null() {
             zend_nodiscard_function(fbc);
         }
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -17793,7 +17793,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
         if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
-        if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
+        if crate::zend_type_core::fn_flags_has_no_discard((*fbc).common.fn_flags, no_discard) && executor_globals.exception.is_null() {
             zend_nodiscard_function(fbc);
         }
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -17933,7 +17933,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
         if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
-        if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
+        if crate::zend_type_core::fn_flags_has_no_discard((*fbc).common.fn_flags, no_discard) && executor_globals.exception.is_null() {
             zend_nodiscard_function(fbc);
         }
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -18094,7 +18094,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
         if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
-        if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
+        if crate::zend_type_core::fn_flags_has_no_discard((*fbc).common.fn_flags, no_discard) && executor_globals.exception.is_null() {
             zend_nodiscard_function(fbc);
         }
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -18258,7 +18258,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
         if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
-        if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
+        if crate::zend_type_core::fn_flags_has_no_discard((*fbc).common.fn_flags, no_discard) && executor_globals.exception.is_null() {
             zend_nodiscard_function(fbc);
         }
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -24160,7 +24160,7 @@ unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_CONST_HANDLER(
             .u1
             .type_info = IS_TRUE as uint32_t;
         if IS_CONST == IS_CV
-            && (orig_val_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::orig_val_type_is_zero(orig_val_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -26458,7 +26458,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_CONST_HANDLER(
             .u1
             .type_info = IS_FALSE as uint32_t;
         if IS_CONST == IS_CV
-            && (orig_val_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::orig_val_type_is_zero(orig_val_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -28542,7 +28542,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CONST_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
         crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
-    if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::short_circuiting_type_is_zero(short_circuiting_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_CONST == IS_CV
             && (crate::zend_type_core::ztype_is_undef(zval_get_type(val) as ::core::ffi::c_int))
@@ -51984,7 +51984,7 @@ unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_TMPVAR_HANDLER(
             .u1
             .type_info = IS_TRUE as uint32_t;
         if IS_TMP_VAR | IS_VAR == IS_CV
-            && (orig_val_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::orig_val_type_is_zero(orig_val_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -52521,7 +52521,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_TMPVAR_HANDLER(
             .u1
             .type_info = IS_FALSE as uint32_t;
         if IS_TMP_VAR | IS_VAR == IS_CV
-            && (orig_val_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::orig_val_type_is_zero(orig_val_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -67042,7 +67042,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
         crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
-    if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::short_circuiting_type_is_zero(short_circuiting_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_TMP_VAR == IS_CV
             && (crate::zend_type_core::ztype_is_undef(zval_get_type(val) as ::core::ffi::c_int))
@@ -76360,7 +76360,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
         crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
-    if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::short_circuiting_type_is_zero(short_circuiting_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_VAR == IS_CV
             && (crate::zend_type_core::ztype_is_undef(zval_get_type(val) as ::core::ffi::c_int))
@@ -128348,7 +128348,7 @@ unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_CV_HANDLER(
             .u1
             .type_info = IS_TRUE as uint32_t;
         if IS_CV == IS_CV
-            && (orig_val_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::orig_val_type_is_zero(orig_val_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -130097,7 +130097,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_CV_HANDLER(
             .u1
             .type_info = IS_FALSE as uint32_t;
         if IS_CV == IS_CV
-            && (orig_val_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::orig_val_type_is_zero(orig_val_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -131776,7 +131776,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CV_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
         crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
-    if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::short_circuiting_type_is_zero(short_circuiting_type)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_CV == IS_CV
             && (crate::zend_type_core::ztype_is_undef(zval_get_type(val) as ::core::ffi::c_int))
