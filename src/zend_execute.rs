@@ -12864,7 +12864,7 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
             i_0 = i_0.wrapping_add(1);
         }
     }
-    if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+    if crate::zend_type_core::call_has_symbol_table((*execute_data).This.u1.type_info) {
         return (*execute_data).symbol_table as *mut HashTable;
     } else {
         return ::core::ptr::null_mut::<HashTable>();
@@ -17544,7 +17544,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
         (*fbc).common.fn_flags,
         no_discard,
     ) {
-        if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
         if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
@@ -17667,7 +17667,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
         (*fbc).common.fn_flags,
         no_discard,
     ) {
-        if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
         if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
@@ -17793,7 +17793,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
         (*fbc).common.fn_flags,
         no_discard,
     ) {
-        if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
         if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
@@ -17933,7 +17933,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
         (*fbc).common.fn_flags,
         no_discard,
     ) {
-        if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
         if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
@@ -18094,7 +18094,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
         (*fbc).common.fn_flags,
         no_discard,
     ) {
-        if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
         if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
@@ -18258,7 +18258,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
         (*fbc).common.fn_flags,
         no_discard,
     ) {
-        if (*fbc).common.fn_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_deprecated((*fbc).common.fn_flags) {
             zend_deprecated_function(fbc);
         }
         if (*fbc).common.fn_flags & no_discard != 0 && executor_globals.exception.is_null() {
@@ -26933,7 +26933,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
             0 as uint32_t,
             (*execute_data).This.value.ptr,
         ) as *mut zend_execute_data;
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+        if crate::zend_type_core::call_has_symbol_table((*execute_data).This.u1.type_info) {
             (*call).symbol_table = (*execute_data).symbol_table;
         } else {
             (*call).symbol_table = zend_rebuild_symbol_table();
@@ -27308,7 +27308,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
             0 as uint32_t,
             (*execute_data).This.value.ptr,
         ) as *mut zend_execute_data;
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+        if crate::zend_type_core::call_has_symbol_table((*execute_data).This.u1.type_info) {
             (*call).symbol_table = (*execute_data).symbol_table;
         } else {
             (*call).symbol_table = zend_rebuild_symbol_table();
@@ -33317,7 +33317,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     }
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if crate::zend_type_core::ce_is_trait((*ce).ce_flags) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Cannot access trait constant %s::%s directly\0" as *const u8
@@ -33356,7 +33356,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                         }
                     }
                     value = &raw mut (*c).value;
-                    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+                    if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
                         && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
@@ -36845,7 +36845,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     }
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if crate::zend_type_core::ce_is_trait((*ce).ce_flags) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Cannot access trait constant %s::%s directly\0" as *const u8
@@ -36899,7 +36899,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                         }
                     }
                     value = &raw mut (*c).value;
-                    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+                    if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
                         && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
@@ -52983,7 +52983,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
             0 as uint32_t,
             (*execute_data).This.value.ptr,
         ) as *mut zend_execute_data;
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+        if crate::zend_type_core::call_has_symbol_table((*execute_data).This.u1.type_info) {
             (*call).symbol_table = (*execute_data).symbol_table;
         } else {
             (*call).symbol_table = zend_rebuild_symbol_table();
@@ -84608,7 +84608,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     }
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if crate::zend_type_core::ce_is_trait((*ce).ce_flags) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Cannot access trait constant %s::%s directly\0" as *const u8
@@ -84647,7 +84647,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                         }
                     }
                     value = &raw mut (*c).value;
-                    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+                    if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
                         && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
@@ -86684,7 +86684,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     }
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if crate::zend_type_core::ce_is_trait((*ce).ce_flags) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Cannot access trait constant %s::%s directly\0" as *const u8
@@ -86738,7 +86738,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                         }
                     }
                     value = &raw mut (*c).value;
-                    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+                    if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
                         && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
@@ -114064,7 +114064,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     }
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if crate::zend_type_core::ce_is_trait((*ce).ce_flags) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Cannot access trait constant %s::%s directly\0" as *const u8
@@ -114103,7 +114103,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                         }
                     }
                     value = &raw mut (*c).value;
-                    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+                    if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
                         && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
@@ -114998,7 +114998,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     }
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if crate::zend_type_core::ce_is_trait((*ce).ce_flags) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Cannot access trait constant %s::%s directly\0" as *const u8
@@ -115052,7 +115052,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                         }
                     }
                     value = &raw mut (*c).value;
-                    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+                    if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
                         && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
@@ -130792,7 +130792,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
             0 as uint32_t,
             (*execute_data).This.value.ptr,
         ) as *mut zend_execute_data;
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+        if crate::zend_type_core::call_has_symbol_table((*execute_data).This.u1.type_info) {
             (*call).symbol_table = (*execute_data).symbol_table;
         } else {
             (*call).symbol_table = zend_rebuild_symbol_table();
