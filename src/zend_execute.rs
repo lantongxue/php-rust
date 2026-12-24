@@ -7938,7 +7938,7 @@ pub unsafe extern "C" fn zend_undefined_offset_write(
     )
         && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
     {
-        if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
+        if crate::zend_type_core::gc_refcount_is_zero(zend_gc_refcount(&raw mut (*ht).gc)) {
             zend_array_destroy(ht);
         }
         return ::core::ptr::null_mut::<zval>();
@@ -7970,7 +7970,7 @@ pub unsafe extern "C" fn zend_undefined_index_write(
     )
         && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
     {
-        if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
+        if crate::zend_type_core::gc_refcount_is_zero(zend_gc_refcount(&raw mut (*ht).gc)) {
             zend_array_destroy(ht);
         }
         retval = ::core::ptr::null_mut::<zval>();
@@ -8148,7 +8148,7 @@ unsafe extern "C" fn slow_index_convert(
             if crate::zend_type_core::array_not_immutable(
                 zval_gc_flags((*ht).gc.u.type_info),
             )
-                && zend_gc_delref(&raw mut (*ht).gc) == 0
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
             {
                 zend_array_destroy(ht);
                 return IS_NULL as uint8_t;
@@ -8168,7 +8168,7 @@ unsafe extern "C" fn slow_index_convert(
             if crate::zend_type_core::array_not_immutable(
                 zval_gc_flags((*ht).gc.u.type_info),
             )
-                && zend_gc_delref(&raw mut (*ht).gc) == 0
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
             {
                 zend_array_destroy(ht);
                 return IS_NULL as uint8_t;
@@ -8188,7 +8188,7 @@ unsafe extern "C" fn slow_index_convert(
             if crate::zend_type_core::array_not_immutable(
                 zval_gc_flags((*ht).gc.u.type_info),
             )
-                && zend_gc_delref(&raw mut (*ht).gc) == 0
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
             {
                 zend_array_destroy(ht);
                 return IS_NULL as uint8_t;
@@ -8219,7 +8219,7 @@ unsafe extern "C" fn slow_index_convert(
             as *const ::core::ffi::c_char,
     );
     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-        && zend_gc_delref(&raw mut (*ht).gc) == 0
+        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
     {
         zend_array_destroy(ht);
         return IS_NULL as uint8_t;
@@ -8252,7 +8252,7 @@ unsafe extern "C" fn slow_index_convert_w(
             )
                 && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
             {
-                if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
+                if crate::zend_type_core::gc_refcount_is_zero(zend_gc_refcount(&raw mut (*ht).gc)) {
                     zend_array_destroy(ht);
                 }
                 return IS_NULL as uint8_t;
@@ -8274,7 +8274,7 @@ unsafe extern "C" fn slow_index_convert_w(
             )
                 && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
             {
-                if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
+                if crate::zend_type_core::gc_refcount_is_zero(zend_gc_refcount(&raw mut (*ht).gc)) {
                     zend_array_destroy(ht);
                 }
                 return IS_NULL as uint8_t;
@@ -8296,7 +8296,7 @@ unsafe extern "C" fn slow_index_convert_w(
             )
                 && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
             {
-                if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
+                if crate::zend_type_core::gc_refcount_is_zero(zend_gc_refcount(&raw mut (*ht).gc)) {
                     zend_array_destroy(ht);
                 }
                 return IS_NULL as uint8_t;
@@ -8329,7 +8329,7 @@ unsafe extern "C" fn slow_index_convert_w(
     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
         && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
     {
-        if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
+        if crate::zend_type_core::gc_refcount_is_zero(zend_gc_refcount(&raw mut (*ht).gc)) {
             zend_array_destroy(ht);
         }
         return IS_NULL as uint8_t;
@@ -8931,7 +8931,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                             } else {
                                 (*result).u1.type_info = IS_UNDEF as uint32_t;
                             }
-                            if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -8972,7 +8972,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                 ) {
                                     zend_gc_addref(&raw mut (*ht).gc);
                                     zend_false_to_array_deprecated();
-                                    if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -9254,7 +9254,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                         zval_gc_flags((*str).gc.u.type_info),
                         IS_STR_INTERNED as uint32_t,
                     )
-                            && (zend_gc_delref(&raw mut (*str).gc) == 0 as uint32_t)
+                            && (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*str).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -9311,7 +9311,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                         zval_gc_flags((*str).gc.u.type_info),
                         IS_STR_INTERNED as uint32_t,
                     )
-                        && (zend_gc_delref(&raw mut (*str).gc) == 0 as uint32_t)
+                        && (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*str).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                     {
@@ -9346,7 +9346,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                         zval_gc_flags((*str).gc.u.type_info),
                         IS_STR_INTERNED as uint32_t,
                     )
-                        && (zend_gc_delref(&raw mut (*str).gc) == 0 as uint32_t)
+                        && (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*str).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                     {
@@ -9444,7 +9444,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         } else {
             (*result).u1.type_info = IS_NULL as uint32_t;
         }
-        if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -9606,7 +9606,7 @@ unsafe extern "C" fn zend_find_array_dim_slow(
         zend_gc_try_addref(&raw mut (*ht).gc);
         hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
         if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-            && zend_gc_delref(&raw mut (*ht).gc) == 0
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
         {
             zend_array_destroy(ht);
             return ::core::ptr::null_mut::<zval>();
@@ -9646,7 +9646,7 @@ unsafe extern "C" fn zend_find_array_dim_slow(
                         as *const u8 as *const ::core::ffi::c_char,
                 );
                 if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                    && zend_gc_delref(&raw mut (*ht).gc) == 0
+                    && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                 {
                     zend_array_destroy(ht);
                     return ::core::ptr::null_mut::<zval>();
@@ -9887,7 +9887,7 @@ unsafe extern "C" fn zend_array_key_exists_fast(
             zend_gc_try_addref(&raw mut (*ht).gc);
             hval = zend_dval_to_lval_safe((*key).value.dval) as zend_ulong;
             if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                && zend_gc_delref(&raw mut (*ht).gc) == 0
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
             {
                 zend_array_destroy(ht);
                 return crate::zend_type_core::c_bool_is_true(false_0);
@@ -11209,7 +11209,7 @@ pub unsafe extern "C" fn zend_assign_to_typed_ref_ex(
     }
     if crate::zend_type_core::operand_is_tmp_or_var(value_type as ::core::ffi::c_int) {
         if !ref_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -14679,7 +14679,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
     if !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
+        if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*s).gc)) {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                 != 0
@@ -14694,7 +14694,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
     if !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
+        if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*s).gc)) {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
             } else {
@@ -24642,7 +24642,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
         let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
-        if (zend_gc_delref(&raw mut (*ref_1).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_1).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -24860,7 +24860,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
         let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
-        if (zend_gc_delref(&raw mut (*ref_1).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_1).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -25866,7 +25866,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -26025,7 +26025,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -28166,7 +28166,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if IS_CONST == IS_VAR && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -28311,7 +28311,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if crate::zend_type_core::operand_has_var_bit(IS_CONST) && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -28415,7 +28415,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
         return opline;
     }
     if crate::zend_type_core::operand_has_var_bit(IS_CONST) && !ref_0.is_null() {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -32294,7 +32294,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -32517,7 +32517,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if crate::zend_type_core::operand_is_tmp_or_var(IS_CONST)
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -32541,7 +32541,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -32565,7 +32565,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
     if crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if crate::zend_type_core::operand_is_tmp_or_var(IS_CONST)
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -33533,7 +33533,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -39193,7 +39193,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -39428,7 +39428,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                     as *mut zval,
             );
             if crate::zend_type_core::operand_is_tmp_or_var(IS_CONST)
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -39452,7 +39452,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -39481,7 +39481,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
     if crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if crate::zend_type_core::operand_is_tmp_or_var(IS_CONST)
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -40053,7 +40053,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -42513,7 +42513,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -45401,7 +45401,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -45624,7 +45624,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if crate::zend_type_core::operand_is_tmp_or_var(IS_CONST)
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -45653,7 +45653,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -45682,7 +45682,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
         != 0
     {
         if crate::zend_type_core::operand_is_tmp_or_var(IS_CONST)
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -46232,7 +46232,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -56126,7 +56126,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if (IS_TMP_VAR | IS_VAR) & IS_VAR != 0 {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -56354,7 +56354,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -56383,7 +56383,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -56412,7 +56412,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
         != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -60143,7 +60143,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if (IS_TMP_VAR | IS_VAR) & IS_VAR != 0 {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -60383,7 +60383,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                     as *mut zval,
             );
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -60412,7 +60412,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -60446,7 +60446,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
         != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -62108,7 +62108,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_TMPVAR_UNUSED_HANDLER(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     if (IS_TMP_VAR | IS_VAR) & (IS_TMP_VAR | IS_VAR) != 0
         && crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-        && zend_gc_delref(&raw mut (*ht).gc) == 0
+        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
     {
         (*execute_data).opline = opline as *const zend_op;
         zend_array_destroy(ht as *mut HashTable);
@@ -63823,7 +63823,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if (IS_TMP_VAR | IS_VAR) & IS_VAR != 0 {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -64051,7 +64051,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -64080,7 +64080,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -64109,7 +64109,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
         != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -64975,7 +64975,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
         let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
-        if (zend_gc_delref(&raw mut (*ref_1).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_1).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -65543,7 +65543,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -66622,7 +66622,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if IS_TMP_VAR == IS_VAR && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -66770,7 +66770,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if crate::zend_type_core::operand_has_var_bit(IS_TMP_VAR) && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -66874,7 +66874,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
         return opline;
     }
     if crate::zend_type_core::operand_has_var_bit(IS_TMP_VAR) && !ref_0.is_null() {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -67838,7 +67838,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -69459,7 +69459,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -70976,7 +70976,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -72059,7 +72059,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -73347,7 +73347,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
         let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
-        if (zend_gc_delref(&raw mut (*ref_1).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_1).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -73915,7 +73915,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -75932,7 +75932,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if IS_VAR == IS_VAR && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -76079,7 +76079,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if crate::zend_type_core::operand_has_var_bit(IS_VAR) && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -76183,7 +76183,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
         return opline;
     }
     if crate::zend_type_core::operand_has_var_bit(IS_VAR) && !ref_0.is_null() {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -77065,7 +77065,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -77601,7 +77601,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -77655,7 +77655,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -77727,7 +77727,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -77798,7 +77798,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -77869,7 +77869,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -77955,7 +77955,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -80984,7 +80984,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -81061,7 +81061,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -81121,7 +81121,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 10413807813014556124;
@@ -81367,7 +81367,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -81453,7 +81453,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -81510,7 +81510,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 3587421696540402926;
@@ -81757,7 +81757,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -81843,7 +81843,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -81900,7 +81900,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 7435431898948507531;
@@ -82143,7 +82143,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -82217,7 +82217,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -82274,7 +82274,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12090079499644623751;
@@ -83024,7 +83024,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -83365,7 +83365,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -83912,7 +83912,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -84155,7 +84155,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -84698,7 +84698,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -85196,7 +85196,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 129780949503461575;
@@ -86989,7 +86989,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -87538,7 +87538,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -87595,7 +87595,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -87670,7 +87670,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -87744,7 +87744,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -87818,7 +87818,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -87907,7 +87907,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -90927,7 +90927,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -91000,7 +91000,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -91058,7 +91058,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 14704730846060718931;
@@ -91305,7 +91305,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -91387,7 +91387,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -91442,7 +91442,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 297055160812866022;
@@ -91690,7 +91690,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -91772,7 +91772,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -91827,7 +91827,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12282130855414139566;
@@ -92071,7 +92071,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -92141,7 +92141,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -92196,7 +92196,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 13587297069866882902;
@@ -92913,7 +92913,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -93412,7 +93412,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 129780949503461575;
@@ -94744,7 +94744,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -94932,7 +94932,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_UNUSED_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -94985,7 +94985,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_UNUSED_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -95115,7 +95115,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -95188,7 +95188,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -95246,7 +95246,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12330825547517931160;
@@ -95488,7 +95488,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -95570,7 +95570,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -95625,7 +95625,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 6941884652539520915;
@@ -95868,7 +95868,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -95950,7 +95950,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -96005,7 +96005,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 1150311530960368880;
@@ -96244,7 +96244,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -96314,7 +96314,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -96369,7 +96369,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 18016169726729513294;
@@ -97116,7 +97116,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -97457,7 +97457,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -97775,7 +97775,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -98322,7 +98322,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -98623,7 +98623,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -98866,7 +98866,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -99221,7 +99221,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -100727,7 +100727,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -101259,7 +101259,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -101313,7 +101313,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -101385,7 +101385,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -101455,7 +101455,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -101525,7 +101525,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -101610,7 +101610,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -104605,7 +104605,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -104680,7 +104680,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -104738,7 +104738,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12250613526112973057;
@@ -104982,7 +104982,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -105066,7 +105066,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -105121,7 +105121,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 18189523248650546778;
@@ -105366,7 +105366,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -105450,7 +105450,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -105505,7 +105505,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 176514154645713159;
@@ -105746,7 +105746,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -105818,7 +105818,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -105873,7 +105873,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 5026588698783262638;
@@ -106744,7 +106744,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -107241,7 +107241,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 129780949503461575;
@@ -109107,7 +109107,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -109178,7 +109178,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -109640,7 +109640,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -112886,7 +112886,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if IS_UNUSED & IS_VAR != 0 {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -113109,7 +113109,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -113138,7 +113138,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -113167,7 +113167,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
         != 0
     {
         if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -115856,7 +115856,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -115930,7 +115930,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -116393,7 +116393,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -119636,7 +119636,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if IS_UNUSED & IS_VAR != 0 {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -119871,7 +119871,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                     as *mut zval,
             );
             if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -119900,7 +119900,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -119934,7 +119934,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
         != 0
     {
         if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -123292,7 +123292,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -123362,7 +123362,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -123817,7 +123817,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -127029,7 +127029,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if IS_UNUSED & IS_VAR != 0 {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -127252,7 +127252,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -127281,7 +127281,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -127310,7 +127310,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
         != 0
     {
         if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
-            && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+            && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -129105,7 +129105,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
         let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
-        if (zend_gc_delref(&raw mut (*ref_1).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_1).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -129658,7 +129658,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -131282,7 +131282,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CV_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if IS_CV == IS_VAR && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -131424,7 +131424,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
                 zval_addref_p(result as *mut zval);
             }
         } else if crate::zend_type_core::operand_has_var_bit(IS_CV) && !ref_0.is_null() {
-            if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -131528,7 +131528,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
         return opline;
     }
     if crate::zend_type_core::operand_has_var_bit(IS_CV) && !ref_0.is_null() {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -134490,7 +134490,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -135102,7 +135102,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -135157,7 +135157,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -135251,7 +135251,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -135763,7 +135763,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -135835,7 +135835,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -136296,7 +136296,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -139280,7 +139280,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -139357,7 +139357,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -139417,7 +139417,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 1807810632735964282;
@@ -139660,7 +139660,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -139746,7 +139746,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -139803,7 +139803,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12127755985189141024;
@@ -140047,7 +140047,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -140133,7 +140133,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -140190,7 +140190,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 7576942068078376708;
@@ -140430,7 +140430,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -140504,7 +140504,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -140561,7 +140561,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 9404612272707896591;
@@ -141325,7 +141325,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if crate::zend_type_core::operand_has_var_bit(IS_CV) {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -141548,7 +141548,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if IS_CV & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -141577,7 +141577,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -141605,7 +141605,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
     if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+        if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -141711,7 +141711,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_CONST_HANDLER(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -142124,7 +142124,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -142347,7 +142347,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -142846,7 +142846,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 129780949503461575;
@@ -144177,7 +144177,7 @@ unsafe extern "C" fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
             (*__z).value.ref_0 = ref_0;
             (*__z).u1.type_info = IS_REFERENCE_EX as uint32_t;
             (*execute_data).opline = opline as *const zend_op;
-            if zend_gc_delref(&raw mut (*garbage).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*garbage).gc)) {
                 rc_dtor_func(garbage);
                 if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
@@ -146624,7 +146624,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -147260,7 +147260,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -147318,7 +147318,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -147418,7 +147418,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -147922,7 +147922,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -147997,7 +147997,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -148459,7 +148459,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_TMPVAR_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -151425,7 +151425,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -151498,7 +151498,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -151556,7 +151556,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 18301963728331846292;
@@ -151800,7 +151800,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -151882,7 +151882,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -151937,7 +151937,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 8057618421938679667;
@@ -152182,7 +152182,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -152264,7 +152264,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -152319,7 +152319,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 17666506196600844403;
@@ -152560,7 +152560,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -152630,7 +152630,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -152685,7 +152685,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 9448033799063570050;
@@ -153352,7 +153352,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if crate::zend_type_core::operand_has_var_bit(IS_CV) {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -153587,7 +153587,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                     as *mut zval,
             );
             if IS_CV & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -153616,7 +153616,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -153649,7 +153649,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
     if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+        if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -153807,7 +153807,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -154307,7 +154307,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 129780949503461575;
@@ -156143,7 +156143,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -156586,7 +156586,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_UNUSED_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -156640,7 +156640,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_UNUSED_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -156771,7 +156771,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -156844,7 +156844,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -156902,7 +156902,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 2945399158889345585;
@@ -157141,7 +157141,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -157223,7 +157223,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -157278,7 +157278,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 4881670342260624300;
@@ -157518,7 +157518,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -157600,7 +157600,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -157655,7 +157655,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 8806670307751611374;
@@ -157891,7 +157891,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -157961,7 +157961,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -158016,7 +158016,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 505587328787715642;
@@ -158486,7 +158486,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_UNUSED_HANDLER(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -158899,7 +158899,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -159191,7 +159191,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -159414,7 +159414,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -161103,7 +161103,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_CV_UNUSED_HANDLER(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     if crate::zend_type_core::operand_is_tmp_or_var(IS_CV)
         && crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-        && zend_gc_delref(&raw mut (*ht).gc) == 0
+        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
     {
         (*execute_data).opline = opline as *const zend_op;
         zend_array_destroy(ht as *mut HashTable);
@@ -162783,7 +162783,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
                     {
                         zend_gc_addref(&raw mut (*ht).gc);
                         zend_false_to_array_deprecated();
-                        if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -163391,7 +163391,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -163446,7 +163446,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -163540,7 +163540,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -164036,7 +164036,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -164107,7 +164107,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -164561,7 +164561,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CV_HANDLER(
             != 0
         {
             let mut __ref: *mut zend_refcounted = (*__container_to_free).value.counted;
-            if (zend_gc_delref(&raw mut (*__ref).gc) == 0) as ::core::ffi::c_int
+            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*__ref).gc))) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -167511,7 +167511,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -167586,7 +167586,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -167644,7 +167644,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12924394127655546968;
@@ -167885,7 +167885,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -167969,7 +167969,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -168024,7 +168024,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 8579898062266820312;
@@ -168266,7 +168266,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                             as ::core::ffi::c_int as isize,
                     ) as *mut zval);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -168350,7 +168350,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -168405,7 +168405,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 12312917073683994168;
@@ -168643,7 +168643,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         }
                     }
                     zend_assign_to_object_dim(obj, dim, value, opline, execute_data);
-                    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -168715,7 +168715,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         {
                             zend_gc_addref(&raw mut (*ht_0).gc);
                             zend_false_to_array_deprecated();
-                            if (zend_gc_delref(&raw mut (*ht_0).gc) == 0 as uint32_t)
+                            if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht_0).gc)))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -168770,7 +168770,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         execute_data,
                     );
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 11423611321672667174;
@@ -169600,7 +169600,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
                 {
                     obj = (*object).value.obj as *mut zend_object;
                     if crate::zend_type_core::operand_has_var_bit(IS_CV) {
-                        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
+                        if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -169823,7 +169823,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
                 zend_undefined_method((*orig_obj).ce, (*function_name).value.str_0);
             }
             if IS_CV & (IS_VAR | IS_TMP_VAR) != 0
-                && zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t
+                && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc))
             {
                 zend_objects_store_del(orig_obj);
             }
@@ -169852,7 +169852,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
             && (obj != orig_obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_gc_addref(&raw mut (*obj).gc);
-            if zend_gc_delref(&raw mut (*orig_obj).gc) == 0 as uint32_t {
+            if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*orig_obj).gc)) {
                 zend_objects_store_del(orig_obj);
             }
         }
@@ -169880,7 +169880,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
     if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
+        if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*obj).gc))
         {
             zend_objects_store_del(obj);
             if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -170038,7 +170038,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
             {
                 let mut ref_0: *mut zend_refcounted = (*expr_ptr).value.counted;
                 expr_ptr = &raw mut (*(*expr_ptr).value.ref_0).val as *mut zval;
-                if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc))) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -170536,7 +170536,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
-                        && zend_gc_delref(&raw mut (*ht).gc) == 0
+                        && crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ht).gc))
                     {
                         zend_array_destroy(ht);
                         current_block = 129780949503461575;
@@ -197328,7 +197328,7 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::zval_type_flags_present((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
+        if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)) {
             rc_dtor_func(ref_0);
         } else {
             gc_check_possible_root(ref_0);
@@ -197372,7 +197372,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
     if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
-        if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
+        if crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*array).gc)) {
             zend_array_destroy(array as *mut HashTable);
         }
     }
