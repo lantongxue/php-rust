@@ -6023,6 +6023,13 @@ pub fn concat_copyable_properties(flags1: u32, flags2: u32) -> u32 {
 /// Class/function/call flag tests.
 pub fn ce_is_enum(ce_flags: u32) -> bool { ce_flags & (1 << 28) != 0 }
 pub fn fn_is_deprecated(fn_flags: u32) -> bool { fn_flags & (1 << 11) != 0 }
+
+/// Fetch-global / acc flag tests.
+pub fn fetch_global_flag(extended_value: u32) -> bool { extended_value & (1 << 1) != 0 }
+pub fn fetch_global_lock_flag(extended_value: u32) -> bool { extended_value & (1 << 3) != 0 }
+pub fn ce_constants_updated(ce_flags: u32) -> bool { ce_flags & (1 << 12) != 0 }
+pub fn acc_is_public(flags: u32) -> bool { flags & 1 != 0 }
+pub fn fn_call_via_trampoline(fn_flags: u32) -> bool { fn_flags & (1 << 18) != 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9233,5 +9240,17 @@ mod tests {
         assert!(!crate::fn_is_deprecated(0));
         assert!(crate::call_has_symbol_table(1 << 20));
         assert!(!crate::call_has_symbol_table(0));
+    }
+
+    #[test]
+    fn fetch_global_flag_cases() {
+        assert!(crate::fetch_global_flag(1 << 1));
+        assert!(!crate::fetch_global_flag(1 << 3));
+        assert!(crate::fetch_global_lock_flag(1 << 3));
+        assert!(crate::ce_constants_updated(1 << 12));
+        assert!(!crate::ce_constants_updated(0));
+        assert!(crate::acc_is_public(1));
+        assert!(!crate::acc_is_public(2));
+        assert!(crate::fn_call_via_trampoline(1 << 18));
     }
 }

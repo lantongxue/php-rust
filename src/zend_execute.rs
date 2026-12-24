@@ -23227,7 +23227,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
     if IS_CONST & (IS_VAR | IS_TMP_VAR) != 0 {
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if !call.is_null() {
-                if (*(*call).func).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+                if crate::zend_type_core::fn_call_via_trampoline((*(*call).func).common.fn_flags) {
                     zend_string_release_ex(
                         (*(*call).func).common.function_name as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
@@ -23603,7 +23603,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
         );
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if !call.is_null() {
-                if (*(*call).func).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+                if crate::zend_type_core::fn_call_via_trampoline((*(*call).func).common.fn_flags) {
                     zend_string_release_ex(
                         (*(*call).func).common.function_name as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
@@ -24096,7 +24096,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
     if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 {
         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if !call.is_null() {
-                if (*(*call).func).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+                if crate::zend_type_core::fn_call_via_trampoline((*(*call).func).common.fn_flags) {
                     zend_string_release_ex(
                         (*(*call).func).common.function_name as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
@@ -26579,7 +26579,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_CONST_HANDLER(
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    if !clone.is_null() && (*clone).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0 {
+    if !clone.is_null() && !crate::zend_type_core::acc_is_public((*clone).common.fn_flags) {
         scope = (*(*execute_data).func).op_array.scope;
         if !zend_check_method_accessible(clone, scope) {
             zend_bad_method_call(clone, (*clone).common.function_name, scope);
@@ -33359,7 +33359,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-                        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                        && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int)
@@ -36902,7 +36902,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-                        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                        && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int)
@@ -41356,7 +41356,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         }
         name = zval_try_get_tmp_string(varname as *mut zval, &raw mut tmp_name);
         if crate::zend_type_core::ptr_is_absent(name.is_null()) {
-            (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t == 0;
+            !crate::zend_type_core::fetch_global_lock_flag((*opline).extended_value);
             (*((execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
@@ -41398,7 +41398,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
                 zend_error_unchecked(
                     E_WARNING,
                     b"Undefined %svariable $%S\0" as *const u8 as *const ::core::ffi::c_char,
-                    if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+                    if crate::zend_type_core::fetch_global_flag((*opline).extended_value) {
                         b"global \0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -41439,7 +41439,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
                     zend_error_unchecked(
                         E_WARNING,
                         b"Undefined %svariable $%S\0" as *const u8 as *const ::core::ffi::c_char,
-                        if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+                        if crate::zend_type_core::fetch_global_flag((*opline).extended_value) {
                             b"global \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -41473,7 +41473,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
             return opline;
         }
     }
-    (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t == 0;
+    !crate::zend_type_core::fetch_global_lock_flag((*opline).extended_value);
     if IS_CONST != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
@@ -52692,7 +52692,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_TMPVAR_HANDLER(
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    if !clone.is_null() && (*clone).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0 {
+    if !clone.is_null() && !crate::zend_type_core::acc_is_public((*clone).common.fn_flags) {
         scope = (*(*execute_data).func).op_array.scope;
         if !zend_check_method_accessible(clone, scope) {
             zend_bad_method_call(clone, (*clone).common.function_name, scope);
@@ -61516,7 +61516,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         }
         name = zval_try_get_tmp_string(varname as *mut zval, &raw mut tmp_name);
         if crate::zend_type_core::ptr_is_absent(name.is_null()) {
-            if (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t == 0 {
+            if !crate::zend_type_core::fetch_global_lock_flag((*opline).extended_value) {
                 zval_ptr_dtor_nogc(
                     (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).op1.var as ::core::ffi::c_int as isize)
@@ -61564,7 +61564,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
                 zend_error_unchecked(
                     E_WARNING,
                     b"Undefined %svariable $%S\0" as *const u8 as *const ::core::ffi::c_char,
-                    if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+                    if crate::zend_type_core::fetch_global_flag((*opline).extended_value) {
                         b"global \0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -61605,7 +61605,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
                     zend_error_unchecked(
                         E_WARNING,
                         b"Undefined %svariable $%S\0" as *const u8 as *const ::core::ffi::c_char,
-                        if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+                        if crate::zend_type_core::fetch_global_flag((*opline).extended_value) {
                             b"global \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -61639,7 +61639,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
             return opline;
         }
     }
-    if (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t == 0 {
+    if !crate::zend_type_core::fetch_global_lock_flag((*opline).extended_value) {
         zval_ptr_dtor_nogc(
             (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -84650,7 +84650,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-                        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                        && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int)
@@ -86741,7 +86741,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-                        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                        && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int)
@@ -108208,7 +108208,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_UNUSED_HANDLER(
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    if !clone.is_null() && (*clone).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0 {
+    if !clone.is_null() && !crate::zend_type_core::acc_is_public((*clone).common.fn_flags) {
         scope = (*(*execute_data).func).op_array.scope;
         if !zend_check_method_accessible(clone, scope) {
             zend_bad_method_call(clone, (*clone).common.function_name, scope);
@@ -114106,7 +114106,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-                        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                        && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int)
@@ -115055,7 +115055,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
                         && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-                        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                        && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int)
@@ -130440,7 +130440,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_CV_HANDLER(
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    if !clone.is_null() && (*clone).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0 {
+    if !clone.is_null() && !crate::zend_type_core::acc_is_public((*clone).common.fn_flags) {
         scope = (*(*execute_data).func).op_array.scope;
         if !zend_check_method_accessible(clone, scope) {
             zend_bad_method_call(clone, (*clone).common.function_name, scope);
@@ -156797,7 +156797,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         }
         name = zval_try_get_tmp_string(varname as *mut zval, &raw mut tmp_name);
         if crate::zend_type_core::ptr_is_absent(name.is_null()) {
-            (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t == 0;
+            !crate::zend_type_core::fetch_global_lock_flag((*opline).extended_value);
             (*((execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
@@ -156839,7 +156839,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
                 zend_error_unchecked(
                     E_WARNING,
                     b"Undefined %svariable $%S\0" as *const u8 as *const ::core::ffi::c_char,
-                    if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+                    if crate::zend_type_core::fetch_global_flag((*opline).extended_value) {
                         b"global \0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -156880,7 +156880,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
                     zend_error_unchecked(
                         E_WARNING,
                         b"Undefined %svariable $%S\0" as *const u8 as *const ::core::ffi::c_char,
-                        if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+                        if crate::zend_type_core::fetch_global_flag((*opline).extended_value) {
                             b"global \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -156914,7 +156914,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
             return opline;
         }
     }
-    (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t == 0;
+    !crate::zend_type_core::fetch_global_lock_flag((*opline).extended_value);
     if IS_CV != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
