@@ -4205,6 +4205,66 @@ pub fn set_local_var_name_match(hash_equal: bool,
     hash_equal && content_equal
 }
 
+
+/// zend_execute_API.c called-scope/eval/timeout
+/// decisions: the scope walk returns the object ce for
+/// an object This (8), the stored ce next, null at a
+/// user or scoped frame, else walks; eval wraps code in
+/// "return ...;" only when a retval is wanted and
+/// handles exceptions only when asked and pending;
+/// timeout wording pluralises except at one second.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CalledScopePick { ObjectCe, Ce, Null, Walk }
+pub fn called_scope_decision(this_type: i32, has_ce: bool,
+    func_is_null: bool, func_type: i32, has_scope: bool)
+    -> CalledScopePick {
+    if this_type == 8 {
+        CalledScopePick::ObjectCe
+    } else if has_ce {
+        CalledScopePick::Ce
+    } else if !func_is_null
+        && (func_type != 1 || has_scope) {
+        CalledScopePick::Null
+    } else {
+        CalledScopePick::Walk
+    }
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ThisObjectPick { Object, Null, Walk }
+pub fn this_object_decision(this_type: i32,
+    func_is_null: bool, func_type: i32, has_scope: bool)
+    -> ThisObjectPick {
+    if this_type == 8 {
+        ThisObjectPick::Object
+    } else if !func_is_null
+        && (func_type != 1 || has_scope) {
+        ThisObjectPick::Null
+    } else {
+        ThisObjectPick::Walk
+    }
+}
+pub fn eval_wrap_return(retval_is_null: bool) -> bool {
+    !retval_is_null
+}
+pub fn eval_return_prefix() -> &'static [u8] {
+    b"return \0"
+}
+pub fn eval_return_suffix() -> &'static [u8] { b";\0" }
+pub fn eval_handle_exception(handle: bool,
+    has_exception: bool) -> bool {
+    handle && has_exception
+}
+pub fn timeout_format() -> &'static [u8] {
+    b"Maximum execution time of %ld second%s exceeded\0"
+}
+pub fn timeout_plural_literal(seconds: i64)
+    -> &'static [u8] {
+    if seconds == 1 { b"\0" } else { b"s\0" }
+}
+pub fn timeout_unknown_literal() -> &'static [u8] {
+    b"Unknown\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6273,5 +6333,34 @@ mod tests {
         assert_eq!(sl(true, false, false), SL::Scan);
         assert!(nm(true, true) && !nm(true, false));
         assert!(!nm(false, true));
+    }
+
+    #[test]
+    fn called_scope_eval_vectors() {
+        use super::{called_scope_decision as cs,
+            CalledScopePick as CS, this_object_decision as to,
+            ThisObjectPick as TO, eval_wrap_return as ew,
+            eval_return_prefix as rp, eval_return_suffix as rs,
+            eval_handle_exception as eh,
+            timeout_format as tf, timeout_plural_literal as tp,
+            timeout_unknown_literal as tu};
+        assert_eq!(cs(8, false, true, 0, false), CS::ObjectCe);
+        assert_eq!(cs(0, true, true, 0, false), CS::Ce);
+        assert_eq!(cs(0, false, false, 2, false), CS::Null);
+        assert_eq!(cs(0, false, false, 1, true), CS::Null);
+        assert_eq!(cs(0, false, false, 1, false), CS::Walk);
+        assert_eq!(cs(0, false, true, 0, false), CS::Walk);
+        assert_eq!(to(8, true, 0, false), TO::Object);
+        assert_eq!(to(0, false, 2, false), TO::Null);
+        assert_eq!(to(0, false, 1, false), TO::Walk);
+        assert!(ew(false) && !ew(true));
+        assert_eq!(rp(), b"return \0");
+        assert_eq!(rs(), b";\0");
+        assert!(eh(true, true) && !eh(false, true));
+        assert!(!eh(true, false));
+        assert!(tf().starts_with(b"Maximum execution"));
+        assert_eq!(tp(1), b"\0");
+        assert_eq!(tp(2), b"s\0");
+        assert_eq!(tu(), b"Unknown\0");
     }
 }

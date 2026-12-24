@@ -5528,16 +5528,28 @@ pub unsafe extern "C" fn zend_get_called_scope(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_class_entry {
     while !ex.is_null() {
-        if zval_get_type(&raw mut (*ex).This) as ::core::ffi::c_int == IS_OBJECT {
-            return (*(*ex).This.value.obj).ce as *mut zend_class_entry;
-        } else if !(*ex).This.value.ce.is_null() {
-            return (*ex).This.value.ce as *mut zend_class_entry;
-        } else if !(*ex).func.is_null() {
-            if (*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-                || !(*(*ex).func).common.scope.is_null()
-            {
+        match crate::zend_type_core::called_scope_decision(
+            zval_get_type(&raw mut (*ex).This) as ::core::ffi::c_int,
+            !(*ex).This.value.ce.is_null(),
+            (*ex).func.is_null(),
+            if (*ex).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*ex).func).type_0 as ::core::ffi::c_int
+            },
+            !(*ex).func.is_null()
+                && !(*(*ex).func).common.scope.is_null(),
+        ) {
+            crate::zend_type_core::CalledScopePick::ObjectCe => {
+                return (*(*ex).This.value.obj).ce as *mut zend_class_entry;
+            }
+            crate::zend_type_core::CalledScopePick::Ce => {
+                return (*ex).This.value.ce as *mut zend_class_entry;
+            }
+            crate::zend_type_core::CalledScopePick::Null => {
                 return ::core::ptr::null_mut::<zend_class_entry>();
             }
+            crate::zend_type_core::CalledScopePick::Walk => {}
         }
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
@@ -5546,14 +5558,24 @@ pub unsafe extern "C" fn zend_get_called_scope(
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_this_object(mut ex: *mut zend_execute_data) -> *mut zend_object {
     while !ex.is_null() {
-        if zval_get_type(&raw mut (*ex).This) as ::core::ffi::c_int == IS_OBJECT {
-            return (*ex).This.value.obj as *mut zend_object;
-        } else if !(*ex).func.is_null() {
-            if (*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-                || !(*(*ex).func).common.scope.is_null()
-            {
+        match crate::zend_type_core::this_object_decision(
+            zval_get_type(&raw mut (*ex).This) as ::core::ffi::c_int,
+            (*ex).func.is_null(),
+            if (*ex).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*ex).func).type_0 as ::core::ffi::c_int
+            },
+            !(*ex).func.is_null()
+                && !(*(*ex).func).common.scope.is_null(),
+        ) {
+            crate::zend_type_core::ThisObjectPick::Object => {
+                return (*ex).This.value.obj as *mut zend_object;
+            }
+            crate::zend_type_core::ThisObjectPick::Null => {
                 return ::core::ptr::null_mut::<zend_object>();
             }
+            crate::zend_type_core::ThisObjectPick::Walk => {}
         }
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
@@ -5570,15 +5592,19 @@ pub unsafe extern "C" fn zend_eval_stringl(
     let mut original_compiler_options: uint32_t = 0;
     let mut retval: zend_result = SUCCESS;
     let mut code_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !retval_ptr.is_null() {
+    if crate::zend_type_core::eval_wrap_return(
+        retval_ptr.is_null(),
+    ) {
         code_str = zend_string_concat3(
-            b"return \0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+            crate::zend_type_core::eval_return_prefix().as_ptr()
+                as *const ::core::ffi::c_char,
+            (crate::zend_type_core::eval_return_prefix().len() as size_t)
                 .wrapping_sub(1 as size_t),
             str,
             str_len,
-            b";\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
+            crate::zend_type_core::eval_return_suffix().as_ptr()
+                as *const ::core::ffi::c_char,
+            (crate::zend_type_core::eval_return_suffix().len() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_string;
     } else {
@@ -5817,7 +5843,10 @@ pub unsafe extern "C" fn zend_eval_stringl_ex(
 ) -> zend_result {
     let mut result: zend_result = SUCCESS;
     result = zend_eval_stringl(str, str_len, retval_ptr, string_name);
-    if handle_exceptions as ::core::ffi::c_int != 0 && !executor_globals.exception.is_null() {
+    if crate::zend_type_core::eval_handle_exception(
+        handle_exceptions,
+        !executor_globals.exception.is_null(),
+    ) {
         result = zend_exception_error(executor_globals.exception, E_ERROR);
     }
     return result;
@@ -5837,14 +5866,13 @@ pub unsafe extern "C" fn zend_timeout() -> ! {
     zend_set_timeout_ex(0 as zend_long, 1 as ::core::ffi::c_int != 0);
     zend_error_noreturn(
         E_ERROR,
-        b"Maximum execution time of %ld second%s exceeded\0" as *const u8
+        crate::zend_type_core::timeout_format().as_ptr()
             as *const ::core::ffi::c_char,
         executor_globals.timeout_seconds,
-        if executor_globals.timeout_seconds == 1 as zend_long {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"s\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::timeout_plural_literal(
+            executor_globals.timeout_seconds,
+        )
+        .as_ptr() as *const ::core::ffi::c_char,
     );
 }
 unsafe extern "C" fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
@@ -5872,7 +5900,8 @@ unsafe extern "C" fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
             }
         }
         if error_filename.is_null() {
-            error_filename = b"Unknown\0" as *const u8 as *const ::core::ffi::c_char;
+            error_filename = crate::zend_type_core::timeout_unknown_literal()
+                .as_ptr() as *const ::core::ffi::c_char;
         }
         output_len = snprintf(
             &raw mut log_buffer as *mut ::core::ffi::c_char,
