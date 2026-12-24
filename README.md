@@ -10,69 +10,54 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 593 轮）
+## 当前状态（2026-12-25，第 596 轮）
 
-- 第 593 轮完成：**OPcache JIT——
-  zend_jit_ir chunk 13，zend_jit_ir.c
-  全文件收尾**（JIT 本身仍降级禁用，
-  不假装启用）。zend_jit_ir.c
-  15238-18205 行（2,968 行 C）忠实翻译进
+- 第 596 轮完成：**OPcache JIT——
+  zend_jit_trace chunk 3**（JIT 本身仍
+  降级禁用，不假装启用）。
+  zend_jit_trace.c 2829-4122 行（1,294 行 C）
+  忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 35,592 行）：assign_obj_op、
-  incdec_obj、fetch_static_prop、
-  switch/match、zend_jit_start/finish、
-  type/scalar/noref/trace_opline guards、
-  guard/fetch_reference、fetch_indirect_var、
-  trace_handler、deoptimizer/trace start、
-  preserve_parent_regs、trace begin/end
-  loop、trace_gen_phi、trace_return、
-  link_side_trace、trace_link_to_root、
-  opline/var/may_be_in_reg 寄存器支持、
-  frameless observer/interrupt/icall0-3，
-  另 zend_jit_supported_binary_op 自
-  zend_jit.c 提前。延后并明记响亮
-  abort stub：typed-prop 与 obj
-  assign/incdec helpers、
-  uninit_static_prop、
-  handle_fetch_obj_flags、
-  zend_jit_func_name（zend_jit.c）、
-  trace_add_code/may_exit
-  （zend_jit_trace.c）。单元探针扩
-  jitir13a 100 + 13b 56 + 13c 49 +
-  13d 155 场景，与 C 版逐字节一致
-  （86,733 行；hot-trace guard 与
-  exit-point 路径、switch trace 形状、
-  finish debug 路径未跑，NOTES 明记）。
+  （现 45,228 行）：use_var/
+  allocate_registers、cleanup_stack、
+  deoptimization 家族、range 更新、
+  may_skip_comparison、find_ssa_var、
+  may_throw；dominates/is_last_use 与
+  hot_counters 自 zend_jit.c 提前真身，
+  本块无延后 stub（dump_trace 仍延后）。
+  单元探针扩 trace3 227 场景，与 C 版
+  逐字节一致（89,095 行；未跑路径
+  NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 96 秒，本地测试
-  首跑 1,222/1,224（A 794/796、
-  B 339/339、小目标 89/89；2 个失败为
+  增量四二进制构建 93 秒，本地测试
+  首跑 1,224/1,227（A 796/799、
+  B 339/339、小目标 89/89；失败为
   cli-server 坏地址文案、enchant
-  provider 顺序两个已知环境差异）。
-  VPS 盘剩 20G/39G（target 1.9G）。
+  provider 顺序两个已知环境差异 +
+  已知 R65 服务器抖动）。
+  VPS 盘剩 19G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,184 秒）：C 版 20,237 过 / 295 失败 /
+  1,130 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-592 轮
+  Rust 独有失败首跑 **7**（第 567-595 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_trace.c 9,081 行起
-  继续（其后 zend_jit.c 4,139、
+- 下一步：zend_jit_trace.c 余约 4,959 行
+  继续（zend_jit_trace 主函数起；其后
+  zend_jit.c 4,139、
   zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
   ABI + tls/protect 生命周期，仍在降级
   禁用之后，真启用验收在其后；phpinfo
   Rust 标识与 H11 退出码在 JIT 完成后
   紧接着做，其后 Xdebug、event 扩展。
-  框架路线 Composer → Laravel → Symfony →
-  WordPress 已走完，WordPress 剩余组亦已
-  收尾。
+  php-test 更新已按用户决定取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -82,7 +67,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-25 已合并主线至 R593（`b6ece11`），与主线零落后；
+2026-12-25 已合并主线至 R596（`d4142d4`），与主线零落后；
 unsafe 出现约 102,243 处（合并后实测，主线 JIT 新代码带入为主），
 forbid(unsafe_code) safe crate 11 个，crate 总数 86
 （扩展已逐个拆独立 crate，crates/ext 与 src/ 的 ext_*
