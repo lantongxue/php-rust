@@ -2772,3 +2772,41 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   R597+；zend_execute 剩余判定（flags receiver
   类型、flag 测试族）、或 zend 类型层 safe 化
   设计（单独成轮）。standard offset 下一片 1520。
+- 第 57 轮（2026-12-25 03:40–05:09 CST）：24 批 + 合并 +
+  台账，每批一验证一推送，只推 refactor/pure-rust。
+  zend_execute flag/operand/type 判定入 forbid
+  zend-type-core（单测 215→230）：flags receiver
+  7ce43c3（u32 三处接 flags_word、i32 一处新内核，
+  flags receiver 类型问题闭合）、type-flags present
+  94 处 3347eb9、type-info reference 103 处 4fce565、
+  call-info bit 956094d、call-info clear cc87657、
+  fn-flag/type-mask bit 7d78fe1（首跑正则 receiver
+  吞括号致 tuple 参数构建失败，修正重验）、operand
+  tmp-var 571b80e、specialized tmp-var 132 处
+  e49b8e9（首跑尾随 as c_int 构建失败修正）、operand
+  const-tmp 52b84e1、prop-offset sign/slot/magic
+  24dd5f0/d044cf4/be7b493、sign 2a45320（last_var
+  receiver 正则错位构建失败修正）、ce/prop/extended
+  e7e8649、arg-num/opcode 5552703、operand const
+  89f9496、type-info flags b64377a（括号错位修正）、
+  generator flags 16783e1、operand bit 50ad456、
+  top-bit/gc 3708100、exact type-info 230 处
+  eb24381、zval type 62f7215、type-not 824436b、
+  ast/error e256bf8。约 05:05 双亲合并主线 R597
+  cb27a98（7d169a3，push_merge 全 sha，零冲突，
+  JIT ir rename 落入 crates/opcache，仍降级禁用），
+  零落后、领先 559。构建 53–65 秒；等锁 b16
+  1419 秒，其余 0，未并发；sccache 不开，VPS 剩
+  21G、target 1.1G。插曲：b9 验证中服务重启丢锁，
+  树完好、重拿 HELD 后 finish-batch 重验；各批
+  standard offset1560–2520 步进 40 双边一致
+  （双边同失败若干为切片环境，Rust 独有 0），
+  冒烟逐字节一致，php -m Rust 71 模块差仅 oracle
+  缺 apcu/imagick/redis。度量：unsafe
+  102,348→102,378、extern "C" 99,731→99,733、
+  *mut 537,082→537,198（上升为合并 R597 JIT
+  带入，改造本身持平）；forbid crate 11 个，
+  crate 总数 86。下一步：约 07:05 CST 检查点合并
+  R598+；zend_execute 剩余判定、或 zend 类型层
+  safe 化设计（单独成轮）。standard offset 下一片
+  2560。
