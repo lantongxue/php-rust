@@ -17306,13 +17306,11 @@ unsafe extern "C" fn ZEND_DO_ICALL_SPEC_RETVAL_UNUSED_HANDLER(
     executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
     zend_vm_stack_free_args(call as *mut zend_execute_data);
     let mut call_info: uint32_t = (*call).This.u1.type_info;
-    if (call_info
-        & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int
-            | (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+    if crate::zend_type_core::call_frame_needs_free_ex(call_info) {
+        if crate::zend_type_core::call_info_bit_set(
+            call_info,
+            ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+        ) {
             zend_free_extra_named_params((*call).extra_named_params);
         }
         zend_vm_stack_free_call_frame_ex(call_info, call as *mut zend_execute_data);
@@ -17366,13 +17364,11 @@ unsafe extern "C" fn ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER(
     executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
     zend_vm_stack_free_args(call as *mut zend_execute_data);
     let mut call_info: uint32_t = (*call).This.u1.type_info;
-    if (call_info
-        & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int
-            | (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+    if crate::zend_type_core::call_frame_needs_free_ex(call_info) {
+        if crate::zend_type_core::call_info_bit_set(
+            call_info,
+            ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+        ) {
             zend_free_extra_named_params((*call).extra_named_params);
         }
         zend_vm_stack_free_call_frame_ex(call_info, call as *mut zend_execute_data);
@@ -17435,13 +17431,11 @@ unsafe extern "C" fn ZEND_DO_ICALL_SPEC_OBSERVER_HANDLER(
     executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
     zend_vm_stack_free_args(call as *mut zend_execute_data);
     let mut call_info: uint32_t = (*call).This.u1.type_info;
-    if (call_info
-        & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int
-            | (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+    if crate::zend_type_core::call_frame_needs_free_ex(call_info) {
+        if crate::zend_type_core::call_info_bit_set(
+            call_info,
+            ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+        ) {
             zend_free_extra_named_params((*call).extra_named_params);
         }
         zend_vm_stack_free_call_frame_ex(call_info, call as *mut zend_execute_data);
@@ -17478,7 +17472,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_UNUSED_HANDLER(
         execute_data,
     );
     opline = (*execute_data).opline as *const zend_op;
-    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+    return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
 }
 unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
@@ -17501,7 +17495,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
         execute_data,
     );
     opline = (*execute_data).opline as *const zend_op;
-    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+    return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
 }
 unsafe extern "C" fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
@@ -17528,7 +17522,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     (*execute_data).opline = opline as *const zend_op;
     zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
-    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+    return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
 }
 unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,

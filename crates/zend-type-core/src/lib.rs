@@ -5680,6 +5680,23 @@ pub fn result_is_failure(ret: i32,
     ret == failure
 }
 
+
+/// zend_execute.c VM call-handler decisions: frames
+/// with HAS_EXTRA_NAMED_PARAMS (1<<27) or
+/// ALLOCATED (1<<18) free via the ex path; user-call
+/// handlers return opline with the VM enter bit set;
+/// observer handlers branch on result_type unused.
+pub fn call_frame_needs_free_ex(call_info: u32) -> bool {
+    call_info & ((1 << 27) | (1 << 18)) != 0
+}
+pub fn vm_set_enter_bit(ptr: usize) -> usize {
+    ptr | 1
+}
+pub fn result_type_is_used(result_type: i32,
+    unused: i32) -> bool {
+    result_type != unused
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8541,5 +8558,17 @@ mod tests {
         assert!(!ca(0x16, 0xf, 0xf));
         assert!(ur(0, 1) && !ur(1, 1));
         assert!(rf(-1, -1) && !rf(0, -1));
+    }
+
+    #[test]
+    fn vm_call_handler_vectors() {
+        use super::{call_frame_needs_free_ex as fe,
+            vm_set_enter_bit as se,
+            result_type_is_used as ru};
+        assert!(fe(1 << 27) && fe(1 << 18));
+        assert!(!fe(1 << 16) && !fe(0));
+        assert_eq!(se(0x100), 0x101);
+        assert_eq!(se(0x101), 0x101);
+        assert!(ru(2, 0) && !ru(0, 0));
     }
 }
