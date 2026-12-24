@@ -4822,6 +4822,61 @@ pub fn asymmetric_scope_literal(scope_present: bool)
     }
 }
 
+
+/// zend_execute.c class-type check decisions: type
+/// mask kind bits list 1<<22, literal name 1<<23,
+/// name 1<<24, intersection 1<<19; may-be mask is
+/// the low 18 bits, static is 1<<15; a property type
+/// matches directly when the value type bit is set,
+/// class types only for objects (8); intersection
+/// members must all match, union members any.
+pub fn type_mask_is_list(mask: u32) -> bool {
+    mask & (1 << 22) != 0
+}
+pub fn type_mask_is_intersection(mask: u32) -> bool {
+    mask & (1 << 19) != 0
+}
+pub fn type_mask_is_name(mask: u32) -> bool {
+    mask & (1 << 24) != 0
+}
+pub fn type_mask_has_kind(mask: u32) -> bool {
+    mask & ((1 << 22) | (1 << 24) | (1 << 23)) != 0
+}
+pub fn type_mask_may_be_static(mask: u32) -> bool {
+    mask & ((1 << 18) - 1) & (1 << 15) != 0
+}
+pub fn type_mask_direct_match(mask: u32, ztype: i32)
+    -> bool {
+    mask & (1u32 << ztype) != 0
+}
+pub fn class_type_check_applies(mask: u32, ztype: i32)
+    -> bool {
+    type_mask_has_kind(mask) && ztype == 8
+}
+pub fn intersection_member_ok(ce_present: bool,
+    instanceof: bool) -> bool {
+    ce_present && instanceof
+}
+pub fn union_member_ok(ce_present: bool,
+    instanceof: bool) -> bool {
+    ce_present && instanceof
+}
+pub fn static_type_match(mask: u32, same_scope: bool)
+    -> bool {
+    type_mask_may_be_static(mask) && same_scope
+}
+pub fn resolve_class_name_kind(len_eq_self: bool,
+    eq_self: bool, len_eq_parent: bool,
+    eq_parent: bool) -> u8 {
+    if len_eq_self && eq_self {
+        0
+    } else if len_eq_parent && eq_parent {
+        1
+    } else {
+        2
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7217,5 +7272,34 @@ mod tests {
         assert_eq!(av(0), &b"protected(set)\0"[..]);
         assert_eq!(asl(true), &b"scope \0"[..]);
         assert_eq!(asl(false), &b"global scope\0"[..]);
+    }
+
+    #[test]
+    fn class_type_check_vectors() {
+        use super::{type_mask_is_list as li,
+            type_mask_is_intersection as ii,
+            type_mask_is_name as nm,
+            type_mask_has_kind as hk,
+            type_mask_may_be_static as ms,
+            type_mask_direct_match as dm,
+            class_type_check_applies as ca,
+            intersection_member_ok as io,
+            union_member_ok as uo,
+            static_type_match as sm,
+            resolve_class_name_kind as rk};
+        assert!(li(1 << 22) && !li(1 << 24));
+        assert!(ii(1 << 19) && !ii(1 << 22));
+        assert!(nm(1 << 24) && !nm(1 << 23));
+        assert!(hk(1 << 23) && !hk(16));
+        assert!(ms(1 << 15) && !ms(1 << 16));
+        assert!(dm(16, 4) && !dm(16, 5));
+        assert!(ca(1 << 24, 8) && !ca(1 << 24, 7));
+        assert!(io(true, true) && !io(false, true));
+        assert!(uo(true, true) && !uo(true, false));
+        assert!(sm(1 << 15, true));
+        assert!(!sm(1 << 15, false));
+        assert_eq!(rk(true, true, false, false), 0);
+        assert_eq!(rk(false, false, true, true), 1);
+        assert_eq!(rk(true, false, true, false), 2);
     }
 }

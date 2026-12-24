@@ -5306,35 +5306,58 @@ unsafe extern "C" fn resolve_single_class_type(
     mut name: *mut zend_string,
     mut self_ce: *const zend_class_entry,
 ) -> *const zend_class_entry {
-    if (*name).len
-        == (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
-        && zend_binary_strcasecmp(
-            &raw mut (*name).val as *mut ::core::ffi::c_char,
-            (*name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
-                as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
-        ) == 0
-    {
-        return self_ce;
-    } else if (*name).len
-        == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
-        && zend_binary_strcasecmp(
-            &raw mut (*name).val as *mut ::core::ffi::c_char,
-            (*name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+    match crate::zend_type_core::resolve_class_name_kind(
+        (*name).len
+            == (**zend_known_strings
+                .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
+            .len,
+        (*name).len
+            == (**zend_known_strings
+                .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
+            .len
+            && zend_binary_strcasecmp(
+                &raw mut (*name).val as *mut ::core::ffi::c_char,
+                (*name).len,
+                &raw mut (**zend_known_strings
+                    .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
-        ) == 0
-    {
-        return (*self_ce).c2rust_unnamed.parent;
-    } else {
-        return zend_lookup_class_ex(
-            name,
-            ::core::ptr::null_mut::<zend_string>(),
-            ZEND_FETCH_CLASS_NO_AUTOLOAD as uint32_t,
-        );
-    };
+                (**zend_known_strings
+                    .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
+                .len,
+            ) == 0,
+        (*name).len
+            == (**zend_known_strings
+                .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+            .len,
+        (*name).len
+            == (**zend_known_strings
+                .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+            .len
+            && zend_binary_strcasecmp(
+                &raw mut (*name).val as *mut ::core::ffi::c_char,
+                (*name).len,
+                &raw mut (**zend_known_strings
+                    .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+                .val as *mut ::core::ffi::c_char,
+                (**zend_known_strings
+                    .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+                .len,
+            ) == 0,
+    ) {
+        0 => {
+            return self_ce;
+        }
+        1 => {
+            return (*self_ce).c2rust_unnamed.parent;
+        }
+        _ => {
+            return zend_lookup_class_ex(
+                name,
+                ::core::ptr::null_mut::<zend_string>(),
+                ZEND_FETCH_CLASS_NO_AUTOLOAD as uint32_t,
+            );
+        }
+    }
 }
 #[inline(always)]
 unsafe extern "C" fn zend_ce_from_type(
@@ -5379,7 +5402,10 @@ unsafe extern "C" fn zend_check_intersection_for_property_or_class_constant_clas
     while _list < _end {
         list_type = _list;
         let mut ce: *const zend_class_entry = zend_ce_from_type(scope, list_type);
-        if ce.is_null() || !instanceof_function(value_ce, ce) {
+        if !crate::zend_type_core::intersection_member_ok(
+            !ce.is_null(),
+            !ce.is_null() && instanceof_function(value_ce, ce),
+        ) {
             return false_0 != 0;
         }
         _list = _list.offset(1);
@@ -5391,8 +5417,12 @@ unsafe extern "C" fn zend_check_and_resolve_property_or_class_constant_class_typ
     member_type: zend_type,
     mut value_ce: *const zend_class_entry,
 ) -> bool {
-    if member_type.type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
-        if member_type.type_mask & _ZEND_TYPE_INTERSECTION_BIT as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::type_mask_is_list(
+        member_type.type_mask,
+    ) {
+        if crate::zend_type_core::type_mask_is_intersection(
+            member_type.type_mask,
+        ) {
             return zend_check_intersection_for_property_or_class_constant_class_type(
                 scope,
                 member_type.ptr as *mut zend_type_list,
@@ -5406,8 +5436,9 @@ unsafe extern "C" fn zend_check_and_resolve_property_or_class_constant_class_typ
                 _list.offset((*(member_type.ptr as *mut zend_type_list)).num_types as isize);
             while _list < _end {
                 list_type = _list;
-                if (*list_type).type_mask & _ZEND_TYPE_INTERSECTION_BIT as uint32_t != 0 as uint32_t
-                {
+                if crate::zend_type_core::type_mask_is_intersection(
+                    (*list_type).type_mask,
+                ) {
                     if zend_check_intersection_for_property_or_class_constant_class_type(
                         scope,
                         (*list_type).ptr as *mut zend_type_list,
@@ -5417,30 +5448,37 @@ unsafe extern "C" fn zend_check_and_resolve_property_or_class_constant_class_typ
                     }
                 } else {
                     let mut ce: *const zend_class_entry = zend_ce_from_type(scope, list_type);
-                    if !ce.is_null() && instanceof_function(value_ce, ce) as ::core::ffi::c_int != 0
-                    {
+                    if crate::zend_type_core::union_member_ok(
+                        !ce.is_null(),
+                        !ce.is_null()
+                            && instanceof_function(value_ce, ce),
+                    ) {
                         return true_0 != 0;
                     }
                 }
                 _list = _list.offset(1);
             }
-            if member_type.type_mask
-                & _ZEND_TYPE_MAY_BE_MASK as uint32_t
-                & MAY_BE_STATIC as uint32_t
-                != 0
-            {
+            if crate::zend_type_core::type_mask_may_be_static(
+                member_type.type_mask,
+            ) {
                 return value_ce == scope;
             }
             return false_0 != 0;
         }
-    } else if member_type.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t & MAY_BE_STATIC as uint32_t
-        != 0
-        && value_ce == scope
-    {
+    } else if crate::zend_type_core::static_type_match(
+        member_type.type_mask,
+        value_ce == scope,
+    ) {
         return true_0 != 0;
-    } else if member_type.type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
+    } else if crate::zend_type_core::type_mask_is_name(
+        member_type.type_mask,
+    ) {
         let mut ce_0: *const zend_class_entry = zend_ce_from_type(scope, &raw const member_type);
-        return !ce_0.is_null() && instanceof_function(value_ce, ce_0) as ::core::ffi::c_int != 0;
+        return crate::zend_type_core::union_member_ok(
+            !ce_0.is_null(),
+            !ce_0.is_null()
+                && instanceof_function(value_ce, ce_0),
+        );
     }
     return false_0 != 0;
 }
@@ -5450,15 +5488,16 @@ unsafe extern "C" fn i_zend_check_property_type(
     mut property: *mut zval,
     mut strict: bool,
 ) -> bool {
-    if ((*info).type_0.type_mask & (1 as uint32_t) << zval_get_type(property) as ::core::ffi::c_int
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::type_mask_direct_match(
+        (*info).type_0.type_mask,
+        zval_get_type(property) as ::core::ffi::c_int,
+    ) {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*info).type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
-        && zval_get_type(property) as ::core::ffi::c_int == IS_OBJECT
-        && zend_check_and_resolve_property_or_class_constant_class_type(
+    if crate::zend_type_core::class_type_check_applies(
+        (*info).type_0.type_mask,
+        zval_get_type(property) as ::core::ffi::c_int,
+    ) && zend_check_and_resolve_property_or_class_constant_class_type(
             (*info).ce,
             (*info).type_0,
             (*(*property).value.obj).ce,
