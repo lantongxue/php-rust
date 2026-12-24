@@ -8962,4 +8962,12 @@ mod tests {
         assert!(vc(4) && vc(8) && vc(12));
         assert!(!vc(0) && !vc(1) && !vc(2));
     }
+
+    #[test]
+    fn type_info_has_flags_cases() {
+        assert!(!crate::type_info_has_flags(0));
+        assert!(!crate::type_info_has_flags(0x00ff));
+        assert!(crate::type_info_has_flags(0xff00));
+        assert!(crate::type_info_has_flags(0x0107));
+    }
 }
