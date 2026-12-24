@@ -21142,3 +21142,249 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+Round 584: OPcache JIT zend_jit_ir chunk 4.
+zend_jit_ir.c:3290-4676 (1,387 C lines)
+faithfully translated into
+ext_opcache_jit_zend_jit_ir.rs (now 6,311
+lines): hybrid sp_adj block
+(zend_jit_hybrid_vm_sp_adj,
+zend_jit_unwind_cb over _Unwind_Backtrace/
+_Unwind_GetCFA, zend_jit_touch_vm_stack_data,
+zend_jit_set_sp_adj_vm swapping
+zend_touch_vm_stack_data and calling
+execute_ex(NULL); _WIN64 unwinder block not
+compiled in this build, not translated),
+zend_jit_setup (SSE2 check compiled out on
+x86_64, AVX/cldemote CPU flags via
+zend_cpu_supports/__cpuid_count, hybrid
+sp_adj, setup_disasm, perf jitdump open,
+debug mask save/clear/restore,
+calc_trace_prologue_size, setup_stubs when
+not reattached), zend_jit_shutdown_ir
+(perf jitdump close, ir_gdb_unregister_all),
+jit_IF_ex/jit_IF_TRUE_FALSE_ex,
+_zend_jit_add_predecessor_ref,
+_zend_jit_merge_smart_branch_inputs,
+_zend_jit_fix_merges (dead predecessor
+phi/pi input removal, insn->ops+1 is &op1),
+zend_jit_case_start (packed and bucket
+HashTable iteration by measured offsets,
+IS_UNDEF skipped, default op3 list
+splicing), zend_jit_bb_start/bb_end
+(pred_refs on heap instead of do_alloca,
+same lifetime), jit_CMP_IP,
+zend_jit_jmp_frameless, zend_jit_cond_jmp,
+zend_jit_set_cond,
+zend_jit_check_exception and
+zend_jit_check_exception_undef_result,
+zend_jit_type_check_undef,
+zend_jit_zval_check_undef,
+zend_jit_recv_entry/osr_entry/
+continue_entry, zend_jit_handler
+(GCC_GLOBAL_REGS path compiled),
+zend_jit_tail_handler (HYBRID path
+compiled, fake UNREACHABLE-to-ENTRY edge
+preserved), zend_jit_call, and the
+spill/load/store var family:
+zend_jit_spill_store, spill_store_inv,
+load_reg, store_var, store_ref,
+deopt_rload, deopt_rload_spilled,
+store_const_long/double, store_type,
+store_reg, store_spill_slot,
+store_var_type, zval_try_addref,
+store_var_if_necessary(_ex), load_var,
+invalidate_var_if_necessary, update_regs.
+zend_basic_block view corrected:
+successors is a pointer (successors_storage
+at offset 48), not an inline array.
+Deferred and recorded:
+zend_jit_jmp_frameless_helper and
+zend_jit_undefined_op_helper (helpers
+chunk) are loud abort stubs; builders only
+take their addresses, so frameless and
+undef-check code is translated but cannot
+run yet; zend_jit_setup is translated but
+not callable end-to-end until
+zend_jit_assign_to_variable (line 6526)
+lands. JIT still degraded-disabled, no
+fake enable. Probe: 50 new jitir4
+scenarios (offsets/constants/opcodes, cpu
+supports, shutdown_ir, touch sp_adj,
+if_true/if_false, bb_start/bb_end variants
+incl. recursive/recv/merge/dead-fix/
+loop-header/smart-branch, case_start
+packed and bucket+default, cmp_ip,
+cond_jmp, set_cond, frameless exit/bb,
+check_exception, type/zval undef checks,
+recv/osr/continue entries, handler,
+tail_handler fcall/return/fast_call/other,
+spill/load/store/deopt/update_regs family,
+frame mem_type), C/Rust output 41,690
+lines byte-identical. Probe incidents
+recorded: gcc right-to-left argument
+evaluation in nested builder macros matched
+in set_cond const, frameless call/guard
+consts, check_exception stub addr,
+type/zval undef call const; probe printf
+argument evaluation order fixed on the C
+side (cond_jmp/handler/tail); classify
+guards for U32 opline addresses, double
+const bits and handler addresses; probe
+ssa vars/current_op_array/last_var had to
+be populated for def_reg/store_reg.
+VPS validate-main full (label r584,
+LOCK_WAIT_SECS=0): incremental
+four-binary build 167s, cdylib 0s, local
+tests first run 1,212/1,215 (A 784/787
+incl. new e2e round584_jit_zend_jit_ir_
+chunk4 passing, B 339/339, small 89/89;
+3 failures are the two known environment
+diffs, cli-server bad-address wording and
+enchant provider order, plus the known R65
+cli-server head-size flake, recorded as
+first run, not replaced), .phpt 19 chunks
+1,647s, merge assertion 22,765/22,804
+(uncovered 39 com_dotnet only, explicitly
+not doing): oracle 20,235/297/2,233,
+rust 20,234/298, rust-only 7 (same list
+as rounds 567-583: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 6 (in vs prev:
+Zend/tests/new_oom.phpt and
+sapi/cli/tests/gh23425.phpt, oracle-side
+flakes; rust-only in/out empty,
+both-fail 291 unchanged). VPS disk 23G
+free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=2,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+from the local-test failures above.
+
+Next: zend_jit_ir chunk 5 from line 4677
+(zend_jit_ir.c remaining ~13,529 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
+
+Round 585 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 5. Translated
+zend_jit_ir.c:4677-6290 (1,614 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 9,272 lines): jit_observer_fcall_
+is_unobserved_start/end (incl. the
+jit_observer_fcall_is_unobserved_data
+struct at 4672-4675), jit_observer_fcall_
+begin/end, zend_jit_inc_dec,
+zend_jit_math_long_long/long_double/
+double_long/double_double,
+zend_jit_math_helper, zend_jit_math,
+zend_jit_add_arrays,
+zend_jit_long_math_helper/long_math,
+zend_jit_concat_helper/concat,
+zend_jit_assign_op. New measured offsets:
+CG map_ptr_base 512 (compiler_globals
+sizeof 616), EG current_observed_frame
+536, func type 0 / fn_flags 4 /
+run_time_cache__ptr 56, zend_reference
+val 8; zend_ssa_range repr(C) sizeof 24.
+Deferred loud abort stubs, recorded:
+zend_jit_trace_get_exit_point (body in
+zend_jit_trace.c; called at JIT-compile
+time, so inc_dec/math MAY_BE_GUARD
+overflow paths cannot run until the trace
+chunk) and zend_jit_pre_inc/pre_dec/
+pre_inc_typed_ref/pre_dec_typed_ref/
+post_inc_typed_ref/post_dec_typed_ref,
+zend_jit_add_arrays_helper,
+zend_jit_fast_assign_concat_helper,
+zend_jit_fast_concat_helper,
+zend_jit_fast_concat_tmp_helper,
+zend_jit_assign_op_to_typed_ref(_tmp)
+(helpers chunk; builders only take their
+addresses). No plain zend_jit_post_inc/
+post_dec helpers exist upstream (an early
+draft stub pair was removed). Upstream
+zend_jit_math_long_long has
+ZEND_UNREACHABLE for ZEND_DIV yet DIV
+reaches it from zend_jit_math_helper
+(assign_op/assign_dim_op): latent UB,
+gcc measured emitting IR_MUL with swapped
+operands in the probe; Rust uses sane
+IR_DIV with a comment instead of encoding
+the UB accident, and the div long/long
+probe scenario was dropped as unreachable
+upstream. JIT still degraded-disabled, no
+fake enable. Probe: 34 new jitir5
+scenarios (observer null/internal/
+closure/map-ptr, inc_dec pre/post long/
+double/any/ref, math add/sub/mul/div
+long/double mixes + any + overflow,
+add_arrays, long_math bw/shift/mod +
+const shift/mod + range, concat
+string/any/self, assign_op add/concat/
+bw_and/ref/mod), C/Rust output 42,796
+lines byte-identical (md5
+5dcdb18f1e334b6fa9958bd525eb1a14 both).
+Probe incidents recorded: Rust scenario
+held a stale JJ pointer across j4_fresh
+(jj_new reallocates; C jj is a static
+struct) corrupting the first dump, fixed
+by re-reading JJ after each fresh;
+observer extension probe stubs were
+function symbols, changed to int globals
+5/7 both sides; get_binary_op probe stub
+returns add_function both sides; CG/EG
+classify overlap resolved by bounding CG
+to its 616-byte struct. VPS
+validate-main full (label r585,
+LOCK_WAIT_SECS=0; sync first refused
+while pure line cargo ran, retried after
+it finished): incremental four-binary
+build 123s, cdylib 0s, local tests first
+run 1,214/1,216 (A 786/788 incl. new e2e
+round585_jit_zend_jit_ir_chunk5 passing,
+B 339/339, small 89/89; 2 failures are
+the two known environment diffs,
+cli-server bad-address wording and
+enchant provider order, named in the VPS
+local-tests log; R65 head-size flake
+passed this round), .phpt 19 chunks
+1,309s, merge assertion 22,765/22,804
+(uncovered 39 com_dotnet only, explicitly
+not doing): oracle 20,237/295/2,233,
+rust 20,234/298, rust-only 7 (same list
+as rounds 567-584: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291;
+rust-only in/out vs prev merged empty,
+oracle-only out new_oom/gh23425 (oracle
+flakes from r584). VPS disk 22G free of
+39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+from the local-test environment diffs.
+
+Next: zend_jit_ir chunk 6 from line 6291
+(zend_jit_ir.c remaining ~11,915 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
