@@ -34608,7 +34608,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CONST == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -34812,7 +34812,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -40983,7 +40983,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CONST == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -41187,7 +41187,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -43027,7 +43027,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CONST == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -43231,7 +43231,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -47146,7 +47146,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CONST == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -47350,7 +47350,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -68208,7 +68208,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_TMP_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -68415,7 +68415,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -69831,7 +69831,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_TMP_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -70038,7 +70038,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -71347,7 +71347,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_TMP_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -71554,7 +71554,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -72433,7 +72433,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_TMP_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -72640,7 +72640,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -85376,7 +85376,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -85584,7 +85584,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -93601,7 +93601,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -93809,7 +93809,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -99706,7 +99706,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -99914,7 +99914,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -107426,7 +107426,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_VAR == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -107634,7 +107634,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -114224,7 +114224,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_UNUSED == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -114426,7 +114426,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -120591,7 +120591,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_UNUSED == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -120793,7 +120793,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -121619,7 +121619,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_UNUSED == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -121821,7 +121821,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -127936,7 +127936,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_UNUSED == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -128138,7 +128138,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -143719,7 +143719,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CV == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -143922,7 +143922,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -155064,7 +155064,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CV == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -155267,7 +155267,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -160431,7 +160431,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CV == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -160634,7 +160634,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -171270,7 +171270,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CV == IS_CONST {
-                    if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -171473,7 +171473,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if ((*generator).value.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if crate::zend_type_core::type_info_has_flags((*generator).value.u1.type_info)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
