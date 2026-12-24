@@ -6213,6 +6213,11 @@ pub fn operand_has_const_bit(op_type: i32) -> bool { op_type & (1 << 0) != 0 }
 pub fn type_info_top_bit_set(type_info: u32) -> bool { type_info & (1 << 31) != 0 }
 /// GC type-info is not immutable.
 pub fn gc_type_not_immutable(type_info: u32) -> bool { type_info & (1 << 6) == 0 }
+
+/// Type-info is exactly IS_LONG (4, no flags).
+pub fn type_info_is_exact_long(type_info: u32) -> bool { type_info == 4 }
+/// Type-info is exactly IS_DOUBLE (5, no flags).
+pub fn type_info_is_exact_double(type_info: u32) -> bool { type_info == 5 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9718,5 +9723,13 @@ mod tests {
         assert!(!crate::type_info_top_bit_set(8));
         assert!(crate::gc_type_not_immutable(0));
         assert!(!crate::gc_type_not_immutable(1 << 6));
+    }
+
+    #[test]
+    fn type_info_exact_cases() {
+        assert!(crate::type_info_is_exact_long(4));
+        assert!(!crate::type_info_is_exact_long(4 | 0x100));
+        assert!(crate::type_info_is_exact_double(5));
+        assert!(!crate::type_info_is_exact_double(4));
     }
 }

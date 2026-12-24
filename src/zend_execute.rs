@@ -24111,7 +24111,7 @@ unsafe extern "C" fn ZEND_BW_NOT_SPEC_CONST_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval;
@@ -29583,9 +29583,9 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -29594,7 +29594,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_CONST_HANDLER(
                 fast_long_add_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -29604,17 +29604,17 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_CONST_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 3670439398223918288;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -29658,9 +29658,9 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -29669,7 +29669,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_CONST_HANDLER(
                 fast_long_sub_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -29679,17 +29679,17 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_CONST_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 5316187266347868962;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -29733,9 +29733,9 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 let mut overflow: zend_long = 0;
@@ -29757,7 +29757,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
                     (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -29767,17 +29767,17 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
             } else {
                 current_block = 14832935472441733737;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 12570957037327093552;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -29840,9 +29840,9 @@ unsafe extern "C" fn ZEND_MOD_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -29883,8 +29883,8 @@ unsafe extern "C" fn ZEND_SL_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -29914,8 +29914,8 @@ unsafe extern "C" fn ZEND_SR_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -30503,9 +30503,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -30516,7 +30516,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_CONST_HANDLER(
                 } else {
                     current_block = 16126626168932160535;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -30526,17 +30526,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_CONST_HANDLER(
             } else {
                 current_block = 7018308795614528254;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 4072469299423025291;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -30665,9 +30665,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -30678,7 +30678,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_CONST_HANDLER(
                 } else {
                     current_block = 6433250777487297417;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -30688,17 +30688,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_CONST_HANDLER(
             } else {
                 current_block = 18038362259723567392;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 17156578467649221439;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -30846,8 +30846,8 @@ unsafe extern "C" fn ZEND_BW_OR_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -30872,8 +30872,8 @@ unsafe extern "C" fn ZEND_BW_AND_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -30898,8 +30898,8 @@ unsafe extern "C" fn ZEND_BW_XOR_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -35708,9 +35708,9 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -35719,7 +35719,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_TMPVARCV_HANDLER(
                 fast_long_add_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -35729,17 +35729,17 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_TMPVARCV_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15142341704013378845;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -35786,9 +35786,9 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -35797,7 +35797,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_TMPVARCV_HANDLER(
                 fast_long_sub_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -35807,17 +35807,17 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_TMPVARCV_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15491869738887517173;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -35861,9 +35861,9 @@ unsafe extern "C" fn ZEND_MOD_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -35907,8 +35907,8 @@ unsafe extern "C" fn ZEND_SL_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -35941,8 +35941,8 @@ unsafe extern "C" fn ZEND_SR_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -35977,9 +35977,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -35990,7 +35990,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_HANDLER(
                 } else {
                     current_block = 828679340082264874;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36000,17 +36000,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_HANDLER(
             } else {
                 current_block = 980989089337379490;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 25360188892114936;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36078,9 +36078,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -36091,7 +36091,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
                 } else {
                     current_block = 11444705803473754881;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36101,17 +36101,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
             } else {
                 current_block = 15897653523371991391;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 14319721366242824367;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36182,9 +36182,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -36195,7 +36195,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
                 } else {
                     current_block = 10747794514732609803;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36205,17 +36205,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
             } else {
                 current_block = 15897653523371991391;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 4167299709664828297;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36286,9 +36286,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -36299,7 +36299,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_HANDLER(
                 } else {
                     current_block = 9305987971196568177;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36309,17 +36309,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_HANDLER(
             } else {
                 current_block = 9353995356876505083;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 17771861518619400470;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36387,9 +36387,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -36400,7 +36400,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
                 } else {
                     current_block = 4783489533521282107;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36410,17 +36410,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
             } else {
                 current_block = 10399321362245223758;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7298354416796696752;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36491,9 +36491,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
         && IS_CONST == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -36504,7 +36504,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
                 } else {
                     current_block = 12953363957220384061;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -36514,17 +36514,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
             } else {
                 current_block = 10399321362245223758;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 12363825678965243080;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47428,7 +47428,7 @@ unsafe extern "C" fn ZEND_BW_NOT_SPEC_TMPVARCV_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval;
@@ -47505,9 +47505,9 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -47516,7 +47516,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_CONST_HANDLER(
                 fast_long_add_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47526,17 +47526,17 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_CONST_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 6133149810601429308;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47583,9 +47583,9 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -47594,7 +47594,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_CONST_HANDLER(
                 fast_long_sub_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47604,17 +47604,17 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_CONST_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 5248091959442029439;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47661,9 +47661,9 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 let mut overflow: zend_long = 0;
@@ -47685,7 +47685,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
                     (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47695,17 +47695,17 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
             } else {
                 current_block = 14832935472441733737;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 14486312204974814338;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47749,9 +47749,9 @@ unsafe extern "C" fn ZEND_MOD_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -47795,8 +47795,8 @@ unsafe extern "C" fn ZEND_SL_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -47829,8 +47829,8 @@ unsafe extern "C" fn ZEND_SR_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -47865,9 +47865,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -47878,7 +47878,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_HANDLER(
                 } else {
                     current_block = 2894022636726072738;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47888,17 +47888,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_HANDLER(
             } else {
                 current_block = 980989089337379490;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 9390076420981485654;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47966,9 +47966,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -47979,7 +47979,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
                 } else {
                     current_block = 13441855467695099524;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -47989,17 +47989,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
             } else {
                 current_block = 15897653523371991391;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 11006217893957622609;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48070,9 +48070,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -48083,7 +48083,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
                 } else {
                     current_block = 4329510222572711850;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48093,17 +48093,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
             } else {
                 current_block = 15897653523371991391;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 2866041261911865201;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48174,9 +48174,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -48187,7 +48187,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_HANDLER(
                 } else {
                     current_block = 731085256621981162;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48197,17 +48197,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_HANDLER(
             } else {
                 current_block = 9353995356876505083;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 9332017168419403444;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48275,9 +48275,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -48288,7 +48288,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
                 } else {
                     current_block = 10538028804715178749;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48298,17 +48298,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
             } else {
                 current_block = 10399321362245223758;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15373869919531893164;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48379,9 +48379,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -48392,7 +48392,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
                 } else {
                     current_block = 1076258989825285216;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48402,17 +48402,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
             } else {
                 current_block = 10399321362245223758;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 5641019433016262192;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -48480,8 +48480,8 @@ unsafe extern "C" fn ZEND_BW_OR_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -48509,8 +48509,8 @@ unsafe extern "C" fn ZEND_BW_AND_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -48538,8 +48538,8 @@ unsafe extern "C" fn ZEND_BW_XOR_SPEC_TMPVARCV_CONST_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_CONST == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -49916,9 +49916,9 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -49927,7 +49927,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                 fast_long_add_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -49937,17 +49937,17 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 11829016762036959476;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -49994,9 +49994,9 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -50005,7 +50005,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                 fast_long_sub_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50015,17 +50015,17 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_TMPVARCV_HANDLER(
             } else {
                 current_block = 5494826135382683477;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15307197924174169518;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50072,9 +50072,9 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 let mut overflow: zend_long = 0;
@@ -50096,7 +50096,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                     (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50106,17 +50106,17 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
             } else {
                 current_block = 14832935472441733737;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 14124428985060866627;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50160,9 +50160,9 @@ unsafe extern "C" fn ZEND_MOD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 result = (execute_data as *mut ::core::ffi::c_char)
@@ -50206,8 +50206,8 @@ unsafe extern "C" fn ZEND_SL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -50240,8 +50240,8 @@ unsafe extern "C" fn ZEND_SR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             && (((*op2).value.lval as zend_ulong)
                 < (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -50276,9 +50276,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -50289,7 +50289,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                 } else {
                     current_block = 2134442873988093960;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50299,17 +50299,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_HANDLER(
             } else {
                 current_block = 980989089337379490;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 10671623160012748186;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50377,9 +50377,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -50390,7 +50390,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
                 } else {
                     current_block = 17525493130288672900;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50400,17 +50400,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
             } else {
                 current_block = 15897653523371991391;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 14869441613082907840;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50481,9 +50481,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval < (*op2).value.lval) as ::core::ffi::c_int
@@ -50494,7 +50494,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
                 } else {
                     current_block = 6011543047292087292;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50504,17 +50504,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
             } else {
                 current_block = 15897653523371991391;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15893690012598149017;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50585,9 +50585,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -50598,7 +50598,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                 } else {
                     current_block = 3920409969788461135;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50608,17 +50608,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
             } else {
                 current_block = 9353995356876505083;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 6902713928549048498;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50686,9 +50686,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLE
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -50699,7 +50699,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLE
                 } else {
                     current_block = 3183149599715051276;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50709,17 +50709,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLE
             } else {
                 current_block = 10399321362245223758;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 1205234778292901173;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50790,9 +50790,9 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDL
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if ((*op1).value.lval <= (*op2).value.lval) as ::core::ffi::c_int
@@ -50803,7 +50803,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDL
                 } else {
                     current_block = 17308461194990804336;
                 }
-            } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50813,17 +50813,17 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDL
             } else {
                 current_block = 10399321362245223758;
             }
-        } else if ((*op1).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
+        } else if crate::zend_type_core::type_info_is_exact_double((*op1).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::type_info_is_exact_double((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15627985687397334553;
-            } else if ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int
+            } else if crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -50891,8 +50891,8 @@ unsafe extern "C" fn ZEND_BW_OR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -50920,8 +50920,8 @@ unsafe extern "C" fn ZEND_BW_AND_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -50949,8 +50949,8 @@ unsafe extern "C" fn ZEND_BW_XOR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
         && IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST)
     {
-        if ((*op1).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && ((*op2).u1.type_info == 4 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_is_exact_long((*op1).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && crate::zend_type_core::type_info_is_exact_long((*op2).u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
