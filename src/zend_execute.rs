@@ -4655,10 +4655,9 @@ unsafe extern "C" fn zend_assign_to_variable_reference(
     mut garbage_ptr: *mut *mut zend_refcounted,
 ) {
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
-    if !(zval_get_type(value_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::assign_ref_create(
+        zval_get_type(value_ptr) as ::core::ffi::c_int,
+    ) {
         let mut _ref: *mut zend_reference = (if 0 != 0 {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -4739,12 +4738,16 @@ unsafe extern "C" fn zend_assign_to_variable_reference(
         (*_ref).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
         (*value_ptr).value.ref_0 = _ref;
         (*value_ptr).u1.type_info = IS_REFERENCE_EX as uint32_t;
-    } else if (variable_ptr == value_ptr) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if crate::zend_type_core::assign_ref_self(
+        variable_ptr == value_ptr,
+    ) {
         return;
     }
     ref_0 = (*value_ptr).value.ref_0;
     zend_gc_addref(&raw mut (*ref_0).gc);
-    if (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::assign_has_type_flags(
+        (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int,
+    ) {
         *garbage_ptr = (*variable_ptr).value.counted;
     }
     let mut __z: *mut zval = variable_ptr;
@@ -4762,12 +4765,15 @@ unsafe extern "C" fn zend_assign_to_typed_property_reference(
     if !zend_verify_prop_assignable_by_ref(
         prop_info,
         value_ptr,
-        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t,
+        crate::zend_type_core::strict_types_flag(
+            (*(*execute_data).func).common.fn_flags,
+        ),
     ) {
         return &raw mut executor_globals.uninitialized_zval;
     }
-    if zval_get_type(prop) as ::core::ffi::c_int == IS_REFERENCE {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(prop) as ::core::ffi::c_int,
+    ) {
         zend_ref_del_type_source(&raw mut (*(*prop).value.ref_0).sources, prop_info);
     }
     zend_assign_to_variable_reference(prop, value_ptr, garbage_ptr);
@@ -4787,19 +4793,24 @@ unsafe extern "C" fn zend_wrong_assign_to_variable_reference(
         b"Only variables should be assigned by reference\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::wrong_assign_exception_pending(
+        !executor_globals.exception.is_null(),
+    ) {
         return &raw mut executor_globals.uninitialized_zval;
     }
     let mut _pz: *mut zval = value_ptr;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::assign_has_type_flags(
+        (*_pz).u1.v.type_flags as ::core::ffi::c_int,
+    ) {
         zval_addref_p(_pz as *mut zval);
     }
     return zend_assign_to_variable_ex(
         variable_ptr,
         value_ptr,
         IS_TMP_VAR as zend_uchar,
-        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t,
+        crate::zend_type_core::strict_types_flag(
+            (*(*execute_data).func).common.fn_flags,
+        ),
         garbage_ptr,
     );
 }
@@ -4815,21 +4826,19 @@ pub unsafe extern "C" fn zend_cannot_pass_by_reference(mut arg_num: uint32_t) {
             as *const ::core::ffi::c_char,
         &raw mut (*func_name).val as *mut ::core::ffi::c_char,
         arg_num,
-        if !param_name.is_null() {
-            b" ($\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::cannot_pass_fragments(
+            !param_name.is_null(),
+        )
+        .0 as *const u8 as *const ::core::ffi::c_char,
         if !param_name.is_null() {
             param_name
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if !param_name.is_null() {
-            b")\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::cannot_pass_fragments(
+            !param_name.is_null(),
+        )
+        .1 as *const u8 as *const ::core::ffi::c_char,
     );
     zend_string_release(func_name as *mut zend_string);
 }
@@ -4879,10 +4888,9 @@ unsafe extern "C" fn zend_throw_non_object_error(
     let mut tmp_property_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut property_name: *mut zend_string =
         zval_get_tmp_string(property as *mut zval, &raw mut tmp_property_name);
-    if (*opline).opcode as ::core::ffi::c_int == ZEND_PRE_INC_OBJ
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_PRE_DEC_OBJ
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_POST_INC_OBJ
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_POST_DEC_OBJ
+    if crate::zend_type_core::non_object_error_kind(
+        (*opline).opcode as ::core::ffi::c_int,
+    ) == crate::zend_type_core::NonObjectError::IncDec
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4891,10 +4899,9 @@ unsafe extern "C" fn zend_throw_non_object_error(
             &raw mut (*property_name).val as *mut ::core::ffi::c_char,
             zend_zval_value_name(object),
         );
-    } else if (*opline).opcode as ::core::ffi::c_int == ZEND_FETCH_OBJ_W
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_FETCH_OBJ_RW
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_FETCH_OBJ_FUNC_ARG
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN_OBJ_REF
+    } else if crate::zend_type_core::non_object_error_kind(
+        (*opline).opcode as ::core::ffi::c_int,
+    ) == crate::zend_type_core::NonObjectError::Modify
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4911,10 +4918,9 @@ unsafe extern "C" fn zend_throw_non_object_error(
         );
     }
     zend_tmp_string_release(tmp_property_name);
-    if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::non_object_result_null(
+        (*opline).result_type as ::core::ffi::c_int,
+    ) {
         (*((execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
@@ -4933,7 +4939,9 @@ unsafe extern "C" fn zend_verify_type_error_common(
     mut given_kind: *mut *const ::core::ffi::c_char,
 ) {
     *fname = &raw mut (*(*zf).common.function_name).val as *mut ::core::ffi::c_char;
-    if !(*zf).common.scope.is_null() {
+    if crate::zend_type_core::verify_error_has_scope(
+        !(*zf).common.scope.is_null(),
+    ) {
         *fsep = b"::\0" as *const u8 as *const ::core::ffi::c_char;
         *fclass = &raw mut (*(*(*zf).common.scope).name).val as *mut ::core::ffi::c_char;
     } else {
@@ -4941,7 +4949,9 @@ unsafe extern "C" fn zend_verify_type_error_common(
         *fclass = b"\0" as *const u8 as *const ::core::ffi::c_char;
     }
     *need_msg = zend_type_to_string_resolved((*arg_info).type_0, (*zf).common.scope);
-    if !value.is_null() {
+    if !crate::zend_type_core::verify_error_given_none(
+        !value.is_null(),
+    ) {
         *given_kind = zend_zval_value_name(value);
     } else {
         *given_kind = b"none\0" as *const u8 as *const ::core::ffi::c_char;
@@ -4971,10 +4981,15 @@ pub unsafe extern "C" fn zend_verify_arg_error(
         &raw mut need_msg,
         &raw mut given_msg,
     );
-    if !ptr.is_null()
-        && !(*ptr).func.is_null()
-        && (*(*ptr).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-    {
+    if crate::zend_type_core::verify_arg_caller_user(
+        !ptr.is_null(),
+        !ptr.is_null() && !(*ptr).func.is_null(),
+        if !ptr.is_null() && !(*ptr).func.is_null() {
+            (*(*ptr).func).common.type_0 as ::core::ffi::c_int
+        } else {
+            1
+        },
+    ) {
         zend_argument_type_error(
             arg_num,
             b"must be of type %s, %s given, called in %s on line %d\0" as *const u8

@@ -4682,6 +4682,69 @@ pub fn operand_is_cv(op_type: i32) -> bool {
     op_type == 8
 }
 
+
+/// zend_execute.c reference-assign/error decisions:
+/// a fresh reference wraps non-reference values (type
+/// 10), self-assign of a reference is a no-op; strict
+/// types is fn flag 1<<31; cannot-pass-by-reference
+/// names the parameter in parentheses when known;
+/// non-object property errors split by opcode
+/// (inc/dec obj 132-135, fetch-obj-w/rw/func-arg
+/// and assign-obj-ref 85/88/94/32, else assign) and
+/// null the result slot when result_type is set; arg
+/// type errors add the caller location for user
+/// callers (func type != 1).
+pub fn assign_ref_create(ztype: i32) -> bool {
+    ztype != 10
+}
+pub fn assign_ref_self(same_ptr: bool) -> bool {
+    same_ptr
+}
+pub fn strict_types_flag(fn_flags: u32) -> bool {
+    fn_flags & (1 << 31) != 0
+}
+pub fn wrong_assign_exception_pending(present: bool) -> bool {
+    present
+}
+pub fn cannot_pass_fragments(param_present: bool)
+    -> (&'static [u8], &'static [u8]) {
+    if param_present {
+        (b" ($\0", b")\0")
+    } else {
+        (b"\0", b"\0")
+    }
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum NonObjectError {
+    IncDec,
+    Modify,
+    Assign,
+}
+pub fn non_object_error_kind(opcode: i32)
+    -> NonObjectError {
+    match opcode {
+        132 | 133 | 134 | 135 => NonObjectError::IncDec,
+        85 | 88 | 94 | 32 => NonObjectError::Modify,
+        _ => NonObjectError::Assign,
+    }
+}
+pub fn non_object_result_null(result_type: i32)
+    -> bool {
+    result_type != 0
+}
+pub fn verify_arg_caller_user(ptr_present: bool,
+    func_present: bool, func_type: i32) -> bool {
+    ptr_present && func_present && func_type != 1
+}
+pub fn verify_error_has_scope(scope_present: bool)
+    -> bool {
+    scope_present
+}
+pub fn verify_error_given_none(value_present: bool)
+    -> bool {
+    !value_present
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7008,5 +7071,36 @@ mod tests {
         assert_eq!(of(8, false), OperandFetch::Cv);
         assert_eq!(of(0, false), OperandFetch::Null);
         assert!(ic(8) && !ic(4));
+    }
+
+    #[test]
+    fn assign_ref_error_vectors() {
+        use super::{assign_ref_create as cr,
+            assign_ref_self as sf,
+            strict_types_flag as st,
+            wrong_assign_exception_pending as ep,
+            cannot_pass_fragments as cf,
+            non_object_error_kind as nk, NonObjectError,
+            non_object_result_null as rn,
+            verify_arg_caller_user as cu,
+            verify_error_has_scope as hs,
+            verify_error_given_none as gn};
+        assert!(cr(7) && !cr(10));
+        assert!(sf(true) && !sf(false));
+        assert!(st(1 << 31) && !st(1));
+        assert!(ep(true) && !ep(false));
+        assert_eq!(cf(true), (&b" ($\0"[..], &b")\0"[..]));
+        assert_eq!(cf(false), (&b"\0"[..], &b"\0"[..]));
+        assert_eq!(nk(132), NonObjectError::IncDec);
+        assert_eq!(nk(85), NonObjectError::Modify);
+        assert_eq!(nk(135), NonObjectError::IncDec);
+        assert_eq!(nk(32), NonObjectError::Modify);
+        assert_eq!(nk(86), NonObjectError::Assign);
+        assert!(rn(2) && !rn(0));
+        assert!(cu(true, true, 2));
+        assert!(!cu(true, true, 1));
+        assert!(!cu(false, true, 2));
+        assert!(hs(true) && !hs(false));
+        assert!(gn(false) && !gn(true));
     }
 }
