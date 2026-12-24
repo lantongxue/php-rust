@@ -4950,7 +4950,7 @@ unsafe extern "C" fn zend_verify_type_error_common(
     }
     *need_msg = zend_type_to_string_resolved((*arg_info).type_0, (*zf).common.scope);
     if !crate::zend_type_core::verify_error_given_none(
-        !value.is_null(),
+        crate::zend_type_core::ptr_is_present(value.is_null()),
     ) {
         *given_kind = zend_zval_value_name(value);
     } else {
@@ -7458,7 +7458,7 @@ unsafe extern "C" fn zend_pre_incdec_property_zval(
         if (zval_get_type(prop) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
-            && !prop_info.is_null()
+            && crate::zend_type_core::ptr_is_present(prop_info.is_null())
             && (*prop_info).type_0.type_mask & MAY_BE_DOUBLE as uint32_t == 0
         {
             let mut val: zend_long = zend_throw_incdec_prop_error(prop_info, opline);
@@ -7482,7 +7482,7 @@ unsafe extern "C" fn zend_pre_incdec_property_zval(
         }
         match current_block_21 {
             12039483399334584727 => {
-                if !prop_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     zend_incdec_typed_prop(
                         prop_info,
                         prop,
@@ -7542,7 +7542,7 @@ unsafe extern "C" fn zend_post_incdec_property_zval(
         if (zval_get_type(prop) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
-            && !prop_info.is_null()
+            && crate::zend_type_core::ptr_is_present(prop_info.is_null())
             && (*prop_info).type_0.type_mask & MAY_BE_DOUBLE as uint32_t == 0
         {
             let mut val: zend_long = zend_throw_incdec_prop_error(prop_info, opline);
@@ -7566,7 +7566,7 @@ unsafe extern "C" fn zend_post_incdec_property_zval(
                 return;
             }
         }
-        if !prop_info.is_null() {
+        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
             zend_incdec_typed_prop(
                 prop_info,
                 prop,
@@ -9985,7 +9985,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
     match flags {
         2 => {
             if promotes_to_array(ptr) {
-                if !prop_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     if !check_type_array_assignable((*prop_info).type_0) {
                         zend_throw_auto_init_in_prop_error(prop_info);
                         if crate::zend_type_core::ptr_is_present(result.is_null()) {
@@ -9998,7 +9998,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
         }
         1 => {
             if zval_get_type(ptr) as ::core::ffi::c_int != IS_REFERENCE {
-                if !prop_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     if zval_get_type(ptr) as ::core::ffi::c_int == IS_UNDEF {
                         if !((*prop_info).type_0.type_mask & _ZEND_TYPE_NULLABLE_BIT as uint32_t
                             != 0 as uint32_t)
@@ -10208,7 +10208,7 @@ unsafe extern "C" fn zend_fetch_property_address(
                     .offset(2 as ::core::ffi::c_int as isize)
                     .offset(0 as ::core::ffi::c_int as isize)
                     as *mut zend_property_info;
-                if !prop_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     if crate::zend_type_core::prop_flags_guarded((*prop_info).flags)
                         && (crate::zend_type_core::prop_flags_readonly((*prop_info).flags)
                             || !zend_asymmetric_property_has_set_access(prop_info))
@@ -10505,7 +10505,7 @@ unsafe extern "C" fn zend_assign_to_property_reference(
                 opline,
                 execute_data,
             );
-        } else if !prop_info.is_null()
+        } else if crate::zend_type_core::ptr_is_present(prop_info.is_null())
             && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
         {
             variable_ptr = zend_assign_to_typed_property_reference(
@@ -10878,7 +10878,7 @@ unsafe extern "C" fn zend_fetch_static_property_address(
             flags as uint32_t,
         );
     }
-    if !prop_info.is_null() {
+    if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
         *prop_info = property_info;
     }
     return result;
@@ -21309,7 +21309,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
         execute_data,
     );
     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-        result = !value.is_null()
+        result = crate::zend_type_core::ptr_is_present(value.is_null())
             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                 || zval_get_type(&raw mut (*(*value).value.ref_0).val) as ::core::ffi::c_int
@@ -34050,7 +34050,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -40598,7 +40598,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -46807,7 +46807,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -56937,7 +56937,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -60946,7 +60946,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -64625,7 +64625,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -75467,7 +75467,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                                             (*array).value.obj as *mut zend_object,
                                             value,
                                         );
-                                    if !prop_info.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                         if ((*prop_info).flags
                                             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int)
                                                 as uint32_t
@@ -77103,7 +77103,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -77596,7 +77596,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -77736,7 +77736,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -78359,7 +78359,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 5706756074976664429;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -78769,7 +78769,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -78900,7 +78900,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -79085,7 +79085,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 10039040677092069627;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -79495,7 +79495,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -79630,7 +79630,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -79819,7 +79819,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 7733190310342277386;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -80229,7 +80229,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -80364,7 +80364,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -80553,7 +80553,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 43504605087654633;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -80963,7 +80963,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -81094,7 +81094,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -87092,7 +87092,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -87592,7 +87592,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -87735,7 +87735,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -88385,7 +88385,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 3389376353282638026;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -88795,7 +88795,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -88922,7 +88922,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -89107,7 +89107,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 5224487792864838618;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -89517,7 +89517,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -89648,7 +89648,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -89837,7 +89837,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 14807216851948096519;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -90247,7 +90247,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -90378,7 +90378,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -90567,7 +90567,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 8586458486126453671;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -90977,7 +90977,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -91104,7 +91104,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -100925,7 +100925,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -101415,7 +101415,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -101554,7 +101554,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -102170,7 +102170,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 3051118359556334663;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -102580,7 +102580,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -102707,7 +102707,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -102888,7 +102888,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 5649744855441165893;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -103298,7 +103298,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -103429,7 +103429,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -103614,7 +103614,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 6441587744484162986;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -104024,7 +104024,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -104155,7 +104155,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -104340,7 +104340,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 2400207877537245647;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -104750,7 +104750,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -104877,7 +104877,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -108701,7 +108701,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -108881,7 +108881,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -109017,7 +109017,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -110252,7 +110252,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 18027772792727332854;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -110662,7 +110662,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -110793,7 +110793,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -110974,7 +110974,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 16297944237160268560;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -111384,7 +111384,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -111519,7 +111519,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -111704,7 +111704,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 14564683344744521634;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -112114,7 +112114,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -112249,7 +112249,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -112434,7 +112434,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 15226321247362825295;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -112844,7 +112844,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -112975,7 +112975,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -115513,7 +115513,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -115696,7 +115696,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -115835,7 +115835,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -117066,7 +117066,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 885684841883064748;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -117476,7 +117476,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -117603,7 +117603,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -117784,7 +117784,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 14787648730389107147;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -118194,7 +118194,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -118325,7 +118325,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -118510,7 +118510,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 6771974861070613076;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -118920,7 +118920,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -119051,7 +119051,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -119236,7 +119236,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 890470364530770654;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -119646,7 +119646,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -119773,7 +119773,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -123037,7 +123037,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -123216,7 +123216,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -123351,7 +123351,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -124558,7 +124558,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 14879792004485976057;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -124968,7 +124968,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -125095,7 +125095,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -125272,7 +125272,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 13627895813325243120;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -125682,7 +125682,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -125813,7 +125813,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -125994,7 +125994,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 16060117088040293266;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -126404,7 +126404,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -126535,7 +126535,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -126716,7 +126716,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 5623637730695201635;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -127126,7 +127126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -127253,7 +127253,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -134961,7 +134961,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -135444,7 +135444,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -135581,7 +135581,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -137111,7 +137111,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 438781388130864122;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -137521,7 +137521,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -137652,7 +137652,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -137834,7 +137834,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 6270916670822818569;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -138244,7 +138244,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -138379,7 +138379,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -138565,7 +138565,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 2241438892832871160;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -138975,7 +138975,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -139110,7 +139110,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -139296,7 +139296,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 10648867156674827383;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -139706,7 +139706,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -139837,7 +139837,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -143811,7 +143811,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -147177,7 +147177,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -147667,7 +147667,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -147807,7 +147807,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -149356,7 +149356,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 8007263492134690966;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -149766,7 +149766,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -149893,7 +149893,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -150075,7 +150075,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 13070577929318793675;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -150485,7 +150485,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -150616,7 +150616,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -150802,7 +150802,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 14543967631423357910;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -151212,7 +151212,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -151343,7 +151343,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -151529,7 +151529,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 3368184622625719082;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -151939,7 +151939,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -152066,7 +152066,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -155362,7 +155362,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
@@ -163445,7 +163445,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
                                         .offset(2 as ::core::ffi::c_int as isize)
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         as *mut zend_property_info;
-                                    if !prop_info.is_null()
+                                    if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                         && (*prop_info).type_0.type_mask
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
@@ -163925,7 +163925,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
                                 as *mut zend_property_info;
                             zend_pre_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -164061,7 +164061,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
                                 as *mut zend_property_info;
                             zend_post_incdec_property_zval(
                                 zptr,
-                                if !prop_info.is_null()
+                                if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                                     && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
                                         != 0 as uint32_t
                                 {
@@ -165563,7 +165563,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 6568629147061780757;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -165973,7 +165973,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -166100,7 +166100,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -166278,7 +166278,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 13735661713975453700;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -166688,7 +166688,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -166819,7 +166819,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -167001,7 +167001,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 8125751086800698503;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -167411,7 +167411,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -167542,7 +167542,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -167724,7 +167724,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                     property_val =
                                         zend_hash_find_known_hash((*zobj).properties, name)
                                             as *mut zval;
-                                    if !property_val.is_null() {
+                                    if crate::zend_type_core::ptr_is_present(property_val.is_null()) {
                                         current_block = 15266318417724179305;
                                     } else {
                                         current_block = 3160140712158701372;
@@ -168134,7 +168134,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                         as *mut zval;
                                     if zval_get_type(property_val) as ::core::ffi::c_int != IS_UNDEF
                                     {
-                                        if !prop_info.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                                             value = zend_assign_to_typed_prop(
                                                 prop_info,
                                                 property_val,
@@ -168261,7 +168261,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
             if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && !value.is_null()
+                && crate::zend_type_core::ptr_is_present(value.is_null())
             {
                 let mut _z3: *mut zval = value;
                 if crate::zend_type_core::type_info_has_flags((*_z3).u1.type_info) {
@@ -171689,7 +171689,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
                         _ => {}
                     }
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
-                        result = !value.is_null()
+                        result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
