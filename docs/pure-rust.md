@@ -2523,3 +2523,63 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   新内核补 shim re-export；每批边界复核锁
   HELD；validate 查 BUILD_EXIT=0；推送确认
   成功前不 reset；内核注意 usize/u64 cast。
+- 第 52 轮（2026-12-24 17:16–19:03 CST）：
+  zend_execute VM handler 判定 18 批入 forbid
+  zend-type-core（单测 145→162），每批 oracle
+  冒烟逐字节一致、standard 40 个 .phpt
+  双边一致、php -m Rust 71 模块（差仅 oracle
+  缺 apcu/imagick/redis）：DO_FCALL_BY_NAME
+  a478fb9（offset1480 29/0/11 跳）、DO_FCALL
+  a106c92（1520 25/0/15 跳）、INIT_FCALL
+  0003931（1560 23/0/17 跳，等锁 1559 秒）、
+  INIT_DYNAMIC_CALL 7fa4033（1600 34/0/6 跳）、
+  INIT_METHOD_CALL d5766d0（1640 27/0/13 跳；
+  验证中运行时重启丢锁、树完整、重拿锁
+  HELD 后 finish-batch 重验）、
+  INIT_STATIC_METHOD_CALL 89edf1a（1680
+  23/0/17 跳）、INIT_USER_CALL df7e628（1720
+  26/0/14 跳）、SEND_VAL 4025d94（1760
+  21/1 双边同失败/18 跳）、INIT_ARRAY
+  555aa0c（1800 18/0/22 跳，20 处接线）、
+  ISSET_ISEMPTY 4354d50（1840 0/3 双边同
+  失败/37 跳）、YIELD 95db07d（1880 0/8
+  双边同失败/32 跳，23+20 处接线）、
+  FETCH_CLASS_CONSTANT c9118b1（1920
+  28/0/12 跳）、ADD_ARRAY_ELEMENT 4807220
+  （1960 40/0/0，16 处）、DECLARE_ANON_CLASS/
+  TICKS dd5c272（2000 37/2 双边同失败/1 跳）、
+  RECV afb4168（2040 37/0/3 跳，等锁
+  1133 秒；首版 count 断言失败、内核已加、
+  修正后重跑）、operand tmp/var 82b0796
+  （2080 32/0/8 跳，58 处）、op2 operand
+  eddec86（2120 21/8 双边同失败/11 跳，
+  等锁 322 秒，63+3 处）、result operand
+  cd8be69（2160 32/0/8 跳，174 处）。
+  合并：约 19:00 检查点双亲合并主线
+  R586+R587（205312d+e2e2898，JIT
+  zend_jit_ir chunk6-7、仍降级），零冲突
+  （rename 落入 crates/opcache），合并验证
+  冒烟 2 行、offset2200 40 个（39/0/1 跳）、
+  构建 68 秒、等锁 0，push_merge 全 sha
+  推送 c4eab37，零落后、领先 453。
+  构建 62–70 秒；共享锁等锁 b3 1559 秒、
+  b15 1133 秒、b17 322 秒、b16 6 秒，其余
+  0，未并发；sccache 不开，VPS 剩 24G、
+  target 1.1G。
+  度量：unsafe 102,061→102,096、extern "C"
+  99,680→99,687、*mut 536,099→536,161（上升
+  为合并 R586–R587 JIT 带入，改造本身持平）；
+  forbid crate grep lib.rs 命中 12 个，crate
+  总数 86。
+  下一步：约 21:00 CST 检查点合并 R588+
+  （双亲 push_merge 全 sha，新 src/ext_*
+  迁入已拆 crate）；VPS 统一脚本验证走共享
+  锁排队、sccache 不开、留意 target 清理
+  （VPS 剩 24G）；zend_execute VM handler
+  剩余判定（FETCH_*/SEND_* 变体、RETURN/
+  JMP handler）或 zend 类型层 safe 化设计
+  （单独成轮）。正则限定函数区间并核对
+  opcode/错误串；新内核补 shim re-export；
+  每批边界复核锁 HELD；validate 查
+  BUILD_EXIT=0；推送确认成功前不 reset；
+  内核注意 usize/u64 cast。
