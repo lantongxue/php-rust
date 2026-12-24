@@ -5981,39 +5981,30 @@ unsafe extern "C" fn report_class_fetch_error(
     mut class_name: *mut zend_string,
     mut fetch_type: uint32_t,
 ) {
-    if fetch_type & ZEND_FETCH_CLASS_SILENT as uint32_t != 0 {
-        return;
-    }
-    if !executor_globals.exception.is_null() {
-        if fetch_type & ZEND_FETCH_CLASS_EXCEPTION as uint32_t == 0 {
-            zend_exception_uncaught_error(
-                b"During class fetch\0" as *const u8 as *const ::core::ffi::c_char,
-            );
+    match crate::zend_type_core::fetch_error_report(
+        fetch_type,
+        !executor_globals.exception.is_null(),
+    ) {
+        crate::zend_type_core::FetchErrorReport::Silent
+        | crate::zend_type_core::FetchErrorReport::Pending => {
+            return;
         }
-        return;
+        crate::zend_type_core::FetchErrorReport::Uncaught => {
+            zend_exception_uncaught_error(
+                crate::zend_type_core::fetch_during_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        crate::zend_type_core::FetchErrorReport::Throw => {}
     }
-    if fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t == ZEND_FETCH_CLASS_INTERFACE as uint32_t {
-        zend_throw_or_error(
-            fetch_type as ::core::ffi::c_int,
-            ::core::ptr::null_mut::<zend_class_entry>(),
-            b"Interface \"%s\" not found\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-        );
-    } else if fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t == ZEND_FETCH_CLASS_TRAIT as uint32_t {
-        zend_throw_or_error(
-            fetch_type as ::core::ffi::c_int,
-            ::core::ptr::null_mut::<zend_class_entry>(),
-            b"Trait \"%s\" not found\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-        );
-    } else {
-        zend_throw_or_error(
-            fetch_type as ::core::ffi::c_int,
-            ::core::ptr::null_mut::<zend_class_entry>(),
-            b"Class \"%s\" not found\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-        );
-    };
+    zend_throw_or_error(
+        fetch_type as ::core::ffi::c_int,
+        ::core::ptr::null_mut::<zend_class_entry>(),
+        crate::zend_type_core::fetch_not_found_format(fetch_type)
+            .as_ptr() as *const ::core::ffi::c_char,
+        &raw mut (*class_name).val as *mut ::core::ffi::c_char,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_fetch_class(
@@ -6022,7 +6013,8 @@ pub unsafe extern "C" fn zend_fetch_class(
 ) -> *mut zend_class_entry {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    let mut fetch_sub_type: uint32_t = fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t;
+    let mut fetch_sub_type: uint32_t =
+        crate::zend_type_core::fetch_class_sub_type(fetch_type);
     loop {
         match fetch_sub_type {
             1 => {
@@ -6031,7 +6023,7 @@ pub unsafe extern "C" fn zend_fetch_class(
                     zend_throw_or_error(
                         fetch_type as ::core::ffi::c_int,
                         ::core::ptr::null_mut::<zend_class_entry>(),
-                        b"Cannot access \"self\" when no class scope is active\0" as *const u8
+                        crate::zend_type_core::fetch_self_no_scope_literal().as_ptr()
                             as *const ::core::ffi::c_char,
                     );
                 }
@@ -6043,7 +6035,7 @@ pub unsafe extern "C" fn zend_fetch_class(
                     zend_throw_or_error(
                         fetch_type as ::core::ffi::c_int,
                         ::core::ptr::null_mut::<zend_class_entry>(),
-                        b"Cannot access \"parent\" when no class scope is active\0" as *const u8
+                        crate::zend_type_core::fetch_parent_no_scope_literal().as_ptr()
                             as *const ::core::ffi::c_char,
                     );
                     return ::core::ptr::null_mut::<zend_class_entry>();
@@ -6055,7 +6047,7 @@ pub unsafe extern "C" fn zend_fetch_class(
                     zend_throw_or_error(
                         fetch_type as ::core::ffi::c_int,
                         ::core::ptr::null_mut::<zend_class_entry>(),
-                        b"Cannot access \"parent\" when current class scope has no parent\0"
+                        crate::zend_type_core::fetch_parent_no_parent_literal().as_ptr()
                             as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
@@ -6069,7 +6061,7 @@ pub unsafe extern "C" fn zend_fetch_class(
                     zend_throw_or_error(
                         fetch_type as ::core::ffi::c_int,
                         ::core::ptr::null_mut::<zend_class_entry>(),
-                        b"Cannot access \"static\" when no class scope is active\0" as *const u8
+                        crate::zend_type_core::fetch_static_no_scope_literal().as_ptr()
                             as *const ::core::ffi::c_char,
                     );
                     return ::core::ptr::null_mut::<zend_class_entry>();
@@ -6107,13 +6099,13 @@ pub unsafe extern "C" fn zend_fetch_class_with_scope(
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    match fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t {
+    match crate::zend_type_core::fetch_class_sub_type(fetch_type) {
         1 => {
             if scope.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_or_error(
                     fetch_type as ::core::ffi::c_int,
                     ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Cannot access \"self\" when no class scope is active\0" as *const u8
+                    crate::zend_type_core::fetch_self_no_scope_literal().as_ptr()
                         as *const ::core::ffi::c_char,
                 );
             }
@@ -6124,7 +6116,7 @@ pub unsafe extern "C" fn zend_fetch_class_with_scope(
                 zend_throw_or_error(
                     fetch_type as ::core::ffi::c_int,
                     ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Cannot access \"parent\" when no class scope is active\0" as *const u8
+                    crate::zend_type_core::fetch_parent_no_scope_literal().as_ptr()
                         as *const ::core::ffi::c_char,
                 );
                 return ::core::ptr::null_mut::<zend_class_entry>();
@@ -6135,7 +6127,7 @@ pub unsafe extern "C" fn zend_fetch_class_with_scope(
                 zend_throw_or_error(
                     fetch_type as ::core::ffi::c_int,
                     ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Cannot access \"parent\" when current class scope has no parent\0"
+                    crate::zend_type_core::fetch_parent_no_parent_literal().as_ptr()
                         as *const u8 as *const ::core::ffi::c_char,
                 );
             }

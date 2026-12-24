@@ -4103,6 +4103,57 @@ pub fn lookup_invalid_name_rejected(has_key: bool,
     !has_key && !has_cache && !valid
 }
 
+
+/// zend_execute_API.c class fetch decisions: sub-type is
+/// the low nibble; silent fetch (0x100) reports nothing;
+/// a pending exception reports uncaught only without
+/// the exception flag (0x200); not-found wording picks
+/// interface (5), trait (6) or class.
+pub fn fetch_class_sub_type(fetch_type: u32) -> u32 {
+    fetch_type & 0xf
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FetchErrorReport {
+    Silent, Uncaught, Pending, Throw,
+}
+pub fn fetch_error_report(fetch_type: u32,
+    has_exception: bool) -> FetchErrorReport {
+    if fetch_type & 0x100 != 0 {
+        FetchErrorReport::Silent
+    } else if has_exception {
+        if fetch_type & 0x200 == 0 {
+            FetchErrorReport::Uncaught
+        } else {
+            FetchErrorReport::Pending
+        }
+    } else {
+        FetchErrorReport::Throw
+    }
+}
+pub fn fetch_not_found_format(fetch_type: u32)
+    -> &'static [u8] {
+    match fetch_type & 0xf {
+        5 => b"Interface \"%s\" not found\0",
+        6 => b"Trait \"%s\" not found\0",
+        _ => b"Class \"%s\" not found\0",
+    }
+}
+pub fn fetch_during_literal() -> &'static [u8] {
+    b"During class fetch\0"
+}
+pub fn fetch_self_no_scope_literal() -> &'static [u8] {
+    b"Cannot access \"self\" when no class scope is active\0"
+}
+pub fn fetch_parent_no_scope_literal() -> &'static [u8] {
+    b"Cannot access \"parent\" when no class scope is active\0"
+}
+pub fn fetch_parent_no_parent_literal() -> &'static [u8] {
+    b"Cannot access \"parent\" when current class scope has no parent\0"
+}
+pub fn fetch_static_no_scope_literal() -> &'static [u8] {
+    b"Cannot access \"static\" when no class scope is active\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6120,5 +6171,31 @@ mod tests {
         assert!(!ir(true, false, false));
         assert!(!ir(false, true, false));
         assert!(!ir(false, false, true));
+    }
+
+    #[test]
+    fn class_fetch_vectors() {
+        use super::{fetch_class_sub_type as st,
+            fetch_error_report as er, FetchErrorReport as FR,
+            fetch_not_found_format as nf,
+            fetch_during_literal as du,
+            fetch_self_no_scope_literal as se,
+            fetch_parent_no_scope_literal as pa,
+            fetch_parent_no_parent_literal as pp,
+            fetch_static_no_scope_literal as sa};
+        assert_eq!(st(0x105), 5);
+        assert_eq!(st(0), 0);
+        assert_eq!(er(0x100, true), FR::Silent);
+        assert_eq!(er(0, true), FR::Uncaught);
+        assert_eq!(er(0x200, true), FR::Pending);
+        assert_eq!(er(0x200, false), FR::Throw);
+        assert!(nf(5).starts_with(b"Interface"));
+        assert!(nf(0x106).starts_with(b"Trait"));
+        assert!(nf(0).starts_with(b"Class"));
+        assert_eq!(du(), b"During class fetch\0");
+        assert!(se().starts_with(b"Cannot access \"self\""));
+        assert!(pa().starts_with(b"Cannot access \"parent\""));
+        assert!(pp().ends_with(b"has no parent\0"));
+        assert!(sa().starts_with(b"Cannot access \"static\""));
     }
 }
