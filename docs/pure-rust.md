@@ -2741,3 +2741,34 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   zend_execute 剩余 !=0 判定（约 503 处，
   先看 receiver 语义）、flag 测试族，
   或 zend 类型层 safe 化设计（单独成轮）。
+- 第 56 轮（2026-12-25 01:13–03:40 CST）：15 批 + 合并 +
+  台账，每批一验证一推送，只推 refactor/pure-rust。
+  zend_execute !=0/==0 receiver 判定入 forbid
+  zend-type-core（单测 200→215）：c bool flag 56 处
+  8f809ff、len zero 52 处 0dd33b8、type_info zero 64 处
+  e5634a7、type_info nonzero 16 处 84f1216、operand
+  tmp/var 9 处 1b7d037、result zero + value_type
+  07390e9、extended_value + level 6dbc321、do_exit +
+  fn_flags no_discard + orig_val/short_circuiting
+  440276f、overflow(i64) + count(u32) feea0b5、
+  num_args 71128ed（flags_word 内核已加未接线，
+  一处 receiver 类型不同待查）、ret zero b640c6b、
+  arg_num + passed_args 836ad7b。约 03:32 检查点双亲
+  合并主线 R594–R596（a453ab6，push_merge 全 sha，
+  零冲突，JIT trace 落入 crates/opcache，仍降级
+  禁用），零落后、领先 533。构建 60–67 秒；等锁
+  b3 1549 秒、b10 1823 秒，其余 0，未并发；
+  sccache 不开，VPS 剩 21G、target 1.1G。插曲：
+  b5 正则误吞 if 前缀构建失败修正重验；b6/b7、
+  b8/b9、b10/b11 因链式脚本叠加合并推送（均已
+  验证）；服务重启丢锁一次，重拿 HELD 后
+  finish-batch；count/overflow/flags receiver 类型
+  多次试错后按实测修正，一处 count 与 flags
+  接线回退保留原判定。度量：unsafe
+  102,243→102,348、extern "C" 99,716→99,731、
+  *mut 536,716→537,082（上升为合并 R594–R596
+  JIT 带入，改造本身持平）；forbid crate 11 个，
+  crate 总数 86。下一步：约 05:32 CST 检查点合并
+  R597+；zend_execute 剩余判定（flags receiver
+  类型、flag 测试族）、或 zend 类型层 safe 化
+  设计（单独成轮）。standard offset 下一片 1520。
