@@ -30995,7 +30995,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_CONST_HANDLER(
             match current_block_26 {
                 6052383035377296866 => {}
                 _ => {
-                    if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -33329,11 +33329,11 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                     if crate::zend_type_core::class_const_deprecated_warn(
                         (*c).value.u2.constant_flags,
                     ) {
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
                         zend_deprecated_class_constant(c, constant_name);
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                         }
                         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -33349,7 +33349,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                     value = &raw mut (*c).value;
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
-                        && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
+                        && crate::zend_type_core::ce_is_user_class((*ce).type_0 as ::core::ffi::c_int)
                         && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
@@ -33938,7 +33938,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
         match current_block {
             794724210575735980 => {}
             _ => {
-                if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                     offset = offset.offset(1);
                 }
                 if crate::zend_type_core::isset_mode((*opline).extended_value) {
@@ -36864,11 +36864,11 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                     if crate::zend_type_core::class_const_deprecated_warn(
                         (*c).value.u2.constant_flags,
                     ) {
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
                         zend_deprecated_class_constant(c, constant_name);
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                         }
                         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -36892,7 +36892,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                     value = &raw mut (*c).value;
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
-                        && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
+                        && crate::zend_type_core::ce_is_user_class((*ce).type_0 as ::core::ffi::c_int)
                         && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
@@ -37466,7 +37466,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CONST_TMPVARCV_HANDLER(
             _ => {
                 (*execute_data).opline = opline as *const zend_op;
                 if IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
-                    && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                    && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                 {
                     dim = dim.offset(1);
                 }
@@ -37887,7 +37887,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_TMPVAR_HANDLER(
                 2314092941287002197 => {}
                 _ => {
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -40468,7 +40468,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
             11909623296116110828 => {}
             _ => {
                 if IS_TMP_VAR | IS_VAR == IS_CONST
-                    && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                    && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra)
                 {
                     offset = offset.offset(1);
                 }
@@ -44140,7 +44140,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_CV_HANDLER(
             match current_block_26 {
                 168218464681690357 => {}
                 _ => {
-                    if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -46661,7 +46661,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
         match current_block {
             11228983624946730487 => {}
             _ => {
-                if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                     offset = offset.offset(1);
                 }
                 if crate::zend_type_core::isset_mode((*opline).extended_value) {
@@ -54891,7 +54891,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(
             match current_block_26 {
                 14053760645633611327 => {}
                 _ => {
-                    if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -56773,7 +56773,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
         match current_block {
             6711480195991671170 => {}
             _ => {
-                if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                     offset = offset.offset(1);
                 }
                 if crate::zend_type_core::isset_mode((*opline).extended_value) {
@@ -57473,7 +57473,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_CONST_HANDLER(
             13053436004028212346 => {}
             _ => {
                 (*execute_data).opline = opline as *const zend_op;
-                if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                     dim = dim.offset(1);
                 }
                 zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -57636,7 +57636,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_TMPVARCV_HANDLER(
             _ => {
                 (*execute_data).opline = opline as *const zend_op;
                 if IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
-                    && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                    && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                 {
                     dim = dim.offset(1);
                 }
@@ -58901,7 +58901,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                 14637199033444709405 => {}
                 _ => {
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -60766,7 +60766,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
             1975012822391477303 => {}
             _ => {
                 if IS_TMP_VAR | IS_VAR == IS_CONST
-                    && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                    && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra)
                 {
                     offset = offset.offset(1);
                 }
@@ -62617,7 +62617,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(
             match current_block_26 {
                 612193908292183730 => {}
                 _ => {
-                    if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -64433,7 +64433,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
         match current_block {
             13339426857214074029 => {}
             _ => {
-                if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                     offset = offset.offset(1);
                 }
                 if crate::zend_type_core::isset_mode((*opline).extended_value) {
@@ -77115,7 +77115,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
                     dim = (opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.constant as int32_t as isize)
                         as *mut zval;
-                    if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_binary_assign_op_obj_dim(obj, dim, opline, execute_data);
@@ -81054,7 +81054,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -81438,7 +81438,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -81830,7 +81830,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -82222,7 +82222,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -84570,11 +84570,11 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                     if crate::zend_type_core::class_const_deprecated_warn(
                         (*c).value.u2.constant_flags,
                     ) {
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
                         zend_deprecated_class_constant(c, constant_name);
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                         }
                         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -84590,7 +84590,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                     value = &raw mut (*c).value;
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
-                        && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
+                        && crate::zend_type_core::ce_is_user_class((*ce).type_0 as ::core::ffi::c_int)
                         && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
@@ -85191,7 +85191,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                         offset = offset.offset(1);
                     }
                     (*(*(*container).value.obj).handlers)
@@ -86653,11 +86653,11 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                     if crate::zend_type_core::class_const_deprecated_warn(
                         (*c).value.u2.constant_flags,
                     ) {
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
                         zend_deprecated_class_constant(c, constant_name);
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                         }
                         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -86681,7 +86681,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                     value = &raw mut (*c).value;
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
-                        && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
+                        && crate::zend_type_core::ce_is_user_class((*ce).type_0 as ::core::ffi::c_int)
                         && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
@@ -87063,7 +87063,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                     let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
                     dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -91022,7 +91022,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -91401,7 +91401,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -91788,7 +91788,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -92175,7 +92175,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -93430,7 +93430,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                     != 0
                 {
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra)
                     {
                         offset = offset.offset(1);
                     }
@@ -94842,7 +94842,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
                     dim = ::core::ptr::null_mut::<zval>();
-                    if IS_UNUSED == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_UNUSED == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_binary_assign_op_obj_dim(obj, dim, opline, execute_data);
@@ -95224,7 +95224,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -95598,7 +95598,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -95980,7 +95980,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -96362,7 +96362,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -100839,7 +100839,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
                     dim = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.var as ::core::ffi::c_int as isize)
                         as *mut zval;
-                    if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_binary_assign_op_obj_dim(obj, dim, opline, execute_data);
@@ -104738,7 +104738,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -105116,7 +105116,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = _get_zval_ptr_tmp(
@@ -105502,7 +105502,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = _get_zval_ptr_var(
@@ -105888,7 +105888,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = (execute_data as *mut ::core::ffi::c_char).offset(
@@ -107297,7 +107297,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                         offset = offset.offset(1);
                     }
                     (*(*(*container).value.obj).handlers)
@@ -113988,11 +113988,11 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                     if crate::zend_type_core::class_const_deprecated_warn(
                         (*c).value.u2.constant_flags,
                     ) {
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
                         zend_deprecated_class_constant(c, constant_name);
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                         }
                         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -114008,7 +114008,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                     value = &raw mut (*c).value;
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
-                        && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
+                        && crate::zend_type_core::ce_is_user_class((*ce).type_0 as ::core::ffi::c_int)
                         && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
@@ -114929,11 +114929,11 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                     if crate::zend_type_core::class_const_deprecated_warn(
                         (*c).value.u2.constant_flags,
                     ) {
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
                         zend_deprecated_class_constant(c, constant_name);
-                        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                        if crate::zend_type_core::ce_is_user_class((*(*c).ce).type_0 as ::core::ffi::c_int) {
                             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                         }
                         if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -114957,7 +114957,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                     value = &raw mut (*c).value;
                     if crate::zend_type_core::ce_is_enum((*ce).ce_flags)
                         && (*ce).enum_backing_type != IS_UNDEF as uint32_t
-                        && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
+                        && crate::zend_type_core::ce_is_user_class((*ce).type_0 as ::core::ffi::c_int)
                         && !crate::zend_type_core::ce_constants_updated((*ce).ce_flags)
                     {
                         if (zend_update_class_constants(ce) as ::core::ffi::c_int
@@ -134686,7 +134686,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
                     dim = (opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.constant as int32_t as isize)
                         as *mut zval;
-                    if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_binary_assign_op_obj_dim(obj, dim, opline, execute_data);
@@ -135262,7 +135262,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_CONST_HANDLER(
             match current_block_26 {
                 13695330546028306925 => {}
                 _ => {
-                    if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -139502,7 +139502,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -139883,7 +139883,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -140272,7 +140272,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -140661,7 +140661,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_CONST == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -142991,7 +142991,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                         offset = offset.offset(1);
                     }
                     (*(*(*container).value.obj).handlers)
@@ -143277,7 +143277,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
         match current_block {
             15524686540182555402 => {}
             _ => {
-                if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                     offset = offset.offset(1);
                 }
                 if crate::zend_type_core::isset_mode((*opline).extended_value) {
@@ -145261,7 +145261,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_CONST_HANDLER(
             10296328566419136329 => {}
             _ => {
                 (*execute_data).opline = opline as *const zend_op;
-                if IS_CONST == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CONST == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                     dim = dim.offset(1);
                 }
                 zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -145406,7 +145406,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_TMPVARCV_HANDLER(
             _ => {
                 (*execute_data).opline = opline as *const zend_op;
                 if IS_TMP_VAR | IS_VAR | IS_CV == IS_CONST
-                    && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                    && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                 {
                     dim = dim.offset(1);
                 }
@@ -146848,7 +146848,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                     let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
                     dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -147435,7 +147435,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_TMPVAR_HANDLER(
                 2655311244486869473 => {}
                 _ => {
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -151676,7 +151676,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -152052,7 +152052,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -152436,7 +152436,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -152820,7 +152820,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -154480,7 +154480,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                     != 0
                 {
                     if IS_TMP_VAR | IS_VAR == IS_CONST
-                        && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra)
                     {
                         offset = offset.offset(1);
                     }
@@ -154774,7 +154774,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
             5359430243606628180 => {}
             _ => {
                 if IS_TMP_VAR | IS_VAR == IS_CONST
-                    && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                    && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra)
                 {
                     offset = offset.offset(1);
                 }
@@ -156396,7 +156396,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
                     dim = ::core::ptr::null_mut::<zval>();
-                    if IS_UNUSED == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_UNUSED == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_binary_assign_op_obj_dim(obj, dim, opline, execute_data);
@@ -157036,7 +157036,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -157407,7 +157407,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -157786,7 +157786,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -158165,7 +158165,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                     {
                         dim = _zval_undefined_op2(execute_data);
                     } else if IS_UNUSED == IS_CONST
-                        && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t
+                        && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
                         dim = dim.offset(1);
                     }
@@ -163048,7 +163048,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
                     dim = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.var as ::core::ffi::c_int as isize)
                         as *mut zval;
-                    if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_binary_assign_op_obj_dim(obj, dim, opline, execute_data);
@@ -163620,7 +163620,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_CV_HANDLER(
             match current_block_26 {
                 17924368683990827019 => {}
                 _ => {
-                    if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     zend_fetch_dimension_address_read_R_slow(container, dim, opline, execute_data);
@@ -167803,7 +167803,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -168178,7 +168178,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = _get_zval_ptr_tmp(
@@ -168561,7 +168561,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = _get_zval_ptr_var(
@@ -168944,7 +168944,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                             != 0
                     {
                         dim = _zval_undefined_op2(execute_data);
-                    } else if IS_CV == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
                     value = (execute_data as *mut ::core::ffi::c_char).offset(
@@ -170750,7 +170750,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                    if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                         offset = offset.offset(1);
                     }
                     (*(*(*container).value.obj).handlers)
@@ -171035,7 +171035,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
         match current_block {
             10820344299554786110 => {}
             _ => {
-                if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+                if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*offset).u2.extra) {
                     offset = offset.offset(1);
                 }
                 if crate::zend_type_core::isset_mode((*opline).extended_value) {
