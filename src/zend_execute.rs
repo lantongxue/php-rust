@@ -15587,7 +15587,7 @@ unsafe extern "C" fn zend_is_equal_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if ret == 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::ret_is_zero(ret) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -15609,7 +15609,7 @@ unsafe extern "C" fn zend_is_equal_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if !(ret == 0 as ::core::ffi::c_int) {
+        if !(crate::zend_type_core::ret_is_zero(ret)) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -15630,7 +15630,7 @@ unsafe extern "C" fn zend_is_equal_helper_SPEC(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if ret == 0 as ::core::ffi::c_int {
+            .type_info = (if crate::zend_type_core::ret_is_zero(ret) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -15671,7 +15671,7 @@ unsafe extern "C" fn zend_is_not_equal_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if ret != 0 as ::core::ffi::c_int {
+        if !crate::zend_type_core::ret_is_zero(ret) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -15693,7 +15693,7 @@ unsafe extern "C" fn zend_is_not_equal_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if !(ret != 0 as ::core::ffi::c_int) {
+        if !(!crate::zend_type_core::ret_is_zero(ret)) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -15714,7 +15714,7 @@ unsafe extern "C" fn zend_is_not_equal_helper_SPEC(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if ret != 0 as ::core::ffi::c_int {
+            .type_info = (if !crate::zend_type_core::ret_is_zero(ret) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -20490,7 +20490,7 @@ unsafe extern "C" fn zend_case_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if ret == 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::ret_is_zero(ret) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -20512,7 +20512,7 @@ unsafe extern "C" fn zend_case_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if !(ret == 0 as ::core::ffi::c_int) {
+        if !(crate::zend_type_core::ret_is_zero(ret)) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -20533,7 +20533,7 @@ unsafe extern "C" fn zend_case_helper_SPEC(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if ret == 0 as ::core::ffi::c_int {
+            .type_info = (if crate::zend_type_core::ret_is_zero(ret) {
             IS_TRUE
         } else {
             IS_FALSE
