@@ -5782,6 +5782,17 @@ pub fn fn_is_static(fn_flags: u32) -> bool {
     fn_flags & (1 << 4) != 0
 }
 
+
+/// zend_execute.c INIT_STATIC_METHOD_CALL handler
+/// decisions: the resolved method is cached only
+/// when it is not trampoline/handler-called and its
+/// scope is not a trait (ce_flags 1<<1).
+pub fn static_method_cacheable(fn_flags: u32,
+    scope_ce_flags: u32) -> bool {
+    method_call_cacheable(fn_flags)
+        && scope_ce_flags & (1 << 1) == 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8706,5 +8717,12 @@ mod tests {
         assert!(mc(0) && mc(1 << 4));
         assert!(!mc(1 << 18) && !mc(1 << 19));
         assert!(st(1 << 4) && !st(1 << 5) && !st(0));
+    }
+
+    #[test]
+    fn init_static_method_call_vectors() {
+        use super::static_method_cacheable as sc;
+        assert!(sc(0, 0) && sc(1 << 4, 1 << 2));
+        assert!(!sc(1 << 18, 0) && !sc(0, 1 << 1));
     }
 }

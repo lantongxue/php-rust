@@ -32797,16 +32797,10 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 return opline;
             }
             if IS_CONST == IS_CONST
-                && ((*fbc).common.fn_flags
-                    & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 19 as ::core::ffi::c_int)
-                        as uint32_t
-                    == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                && ((*(*fbc).common.scope).ce_flags
-                    & ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint32_t
-                    == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                && crate::zend_type_core::static_method_cacheable(
+                    (*fbc).common.fn_flags,
+                    (*(*fbc).common.scope).ce_flags,
+                )
             {
                 let mut slot: *mut *mut ::core::ffi::c_void = ((*execute_data).run_time_cache
                     as *mut ::core::ffi::c_char)
@@ -32817,22 +32811,19 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 let ref mut fresh91 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh91 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-                && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                    & 1 as ::core::ffi::c_long as uintptr_t
-                    != 0
-                {
+            if crate::zend_type_core::init_fcall_needs_rtc(
+                (*fbc).type_0 as ::core::ffi::c_int,
+                (if crate::zend_type_core::ptr_is_map_tagged(
+                    (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+                ) {
                     *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
                     (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
                 })
-                .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-            {
+                .is_null(),
+            ) {
                 init_func_run_time_cache(&raw mut (*fbc).op_array);
             }
             IS_CONST != IS_CONST;
@@ -32859,22 +32850,19 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-                && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                    & 1 as ::core::ffi::c_long as uintptr_t
-                    != 0
-                {
+            if crate::zend_type_core::init_fcall_needs_rtc(
+                (*fbc).type_0 as ::core::ffi::c_int,
+                (if crate::zend_type_core::ptr_is_map_tagged(
+                    (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+                ) {
                     *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
                     (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
                 })
-                .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-            {
+                .is_null(),
+            ) {
                 init_func_run_time_cache(&raw mut (*fbc).op_array);
             }
         }
@@ -39793,16 +39781,10 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 return opline;
             }
             if IS_TMP_VAR | IS_VAR == IS_CONST
-                && ((*fbc).common.fn_flags
-                    & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
-                        | (1 as ::core::ffi::c_int) << 19 as ::core::ffi::c_int)
-                        as uint32_t
-                    == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                && ((*(*fbc).common.scope).ce_flags
-                    & ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint32_t
-                    == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                && crate::zend_type_core::static_method_cacheable(
+                    (*fbc).common.fn_flags,
+                    (*(*fbc).common.scope).ce_flags,
+                )
             {
                 let mut slot: *mut *mut ::core::ffi::c_void = ((*execute_data).run_time_cache
                     as *mut ::core::ffi::c_char)
@@ -39813,22 +39795,19 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 let ref mut fresh88 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh88 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-                && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                    & 1 as ::core::ffi::c_long as uintptr_t
-                    != 0
-                {
+            if crate::zend_type_core::init_fcall_needs_rtc(
+                (*fbc).type_0 as ::core::ffi::c_int,
+                (if crate::zend_type_core::ptr_is_map_tagged(
+                    (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+                ) {
                     *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
                     (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
                 })
-                .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-            {
+                .is_null(),
+            ) {
                 init_func_run_time_cache(&raw mut (*fbc).op_array);
             }
             if IS_TMP_VAR | IS_VAR != IS_CONST {
@@ -39861,22 +39840,19 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-                && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                    & 1 as ::core::ffi::c_long as uintptr_t
-                    != 0
-                {
+            if crate::zend_type_core::init_fcall_needs_rtc(
+                (*fbc).type_0 as ::core::ffi::c_int,
+                (if crate::zend_type_core::ptr_is_map_tagged(
+                    (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+                ) {
                     *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
                     (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
                 })
-                .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-            {
+                .is_null(),
+            ) {
                 init_func_run_time_cache(&raw mut (*fbc).op_array);
             }
         }
