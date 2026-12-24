@@ -4530,6 +4530,52 @@ pub fn assign_typed_ref_applies(sources_present: bool)
     sources_present
 }
 
+
+/// zend_execute.c cast decisions: (object) takes the
+/// array path for IS_ARRAY (7), scalar path otherwise
+/// except IS_NULL (1), warning on NaN double (5);
+/// immutable arrays (flag 1<<6) duplicate; (array)
+/// takes the scalar wrap for const operands,
+/// non-objects and Closures, empty array for null,
+/// the std-properties fast path when the handler set
+/// is the standard one and lazy state allows, else
+/// get_properties_for with the symtable conversion
+/// flag from defaults/handlers/flag 1<<5.
+pub fn cast_object_array_path(ztype: i32) -> bool {
+    ztype == 7
+}
+pub fn cast_scalar_path(ztype: i32) -> bool {
+    ztype != 1
+}
+pub fn cast_nan_warning(ztype: i32, is_nan: bool)
+    -> bool {
+    ztype == 5 && is_nan
+}
+pub fn cast_array_immutable_dup(gc_flags: u32) -> bool {
+    gc_flags & (1 << 6) != 0
+}
+pub fn cast_array_wrap_path(op1_type: i32, ztype: i32,
+    is_closure: bool) -> bool {
+    op1_type == 1 || ztype != 8 || is_closure
+}
+pub fn cast_array_std_fast(properties_present: bool,
+    has_get_properties_for: bool,
+    std_get_properties: bool, lazy_proxy: bool,
+    lazy_initialized: bool) -> bool {
+    !properties_present && !has_get_properties_for
+        && std_get_properties
+        && (!lazy_proxy || !lazy_initialized)
+}
+pub fn cast_array_symtable_convert(
+    default_properties: bool, non_std_handlers: bool,
+    gc_flags: u32) -> bool {
+    default_properties || non_std_handlers
+        || gc_flags & (1 << 5) != 0
+}
+pub fn cast_addref_const(op1_type: i32) -> bool {
+    op1_type == 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6782,5 +6828,32 @@ mod tests {
         assert!(rz(0) && !rz(1));
         assert!(af(1) && !af(0));
         assert!(at(true) && !at(false));
+    }
+
+    #[test]
+    fn cast_vectors() {
+        use super::{cast_object_array_path as oa,
+            cast_scalar_path as sp,
+            cast_nan_warning as nw,
+            cast_array_immutable_dup as id,
+            cast_array_wrap_path as wp,
+            cast_array_std_fast as sf,
+            cast_array_symtable_convert as sc,
+            cast_addref_const as ac};
+        assert!(oa(7) && !oa(8));
+        assert!(sp(5) && !sp(1));
+        assert!(nw(5, true) && !nw(5, false)
+            && !nw(4, true));
+        assert!(id(1 << 6) && !id(0));
+        assert!(wp(1, 8, false) && wp(8, 7, false)
+            && wp(8, 8, true) && !wp(8, 8, false));
+        assert!(sf(false, false, true, false, false));
+        assert!(sf(false, false, true, true, false));
+        assert!(!sf(false, false, true, true, true));
+        assert!(!sf(true, false, true, false, false));
+        assert!(sc(true, false, 0) && sc(false, true, 0)
+            && sc(false, false, 1 << 5)
+            && !sc(false, false, 0));
+        assert!(ac(1) && !ac(8));
     }
 }

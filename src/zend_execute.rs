@@ -3583,18 +3583,23 @@ unsafe extern "C" fn zend_cast_zval_to_object(
     (*__z).value.obj =
         zend_objects_new(zend_standard_class_def as *mut zend_class_entry) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    if zval_get_type(expr) as ::core::ffi::c_int == IS_ARRAY {
+    if crate::zend_type_core::cast_object_array_path(
+        zval_get_type(expr) as ::core::ffi::c_int,
+    ) {
         ht = zend_symtable_to_proptable((*expr).value.arr as *mut HashTable);
-        if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t != 0 {
+        if crate::zend_type_core::cast_array_immutable_dup(
+            zval_gc_flags((*ht).gc.u.type_info),
+        ) {
             ht = zend_array_dup(ht);
         }
         (*(*result).value.obj).properties = ht;
-    } else if zval_get_type(expr) as ::core::ffi::c_int != IS_NULL {
-        if (zval_get_type(expr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-            && (*expr).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+    } else if crate::zend_type_core::cast_scalar_path(
+        zval_get_type(expr) as ::core::ffi::c_int,
+    ) {
+        if crate::zend_type_core::cast_nan_warning(
+            zval_get_type(expr) as ::core::ffi::c_int,
+            (*expr).value.dval.is_nan(),
+        ) {
             zend_nan_coerced_to_type_warning(IS_OBJECT as uint8_t);
         }
         ht = if 0 != 0 {
@@ -3612,14 +3617,17 @@ unsafe extern "C" fn zend_cast_zval_to_object(
             *zend_known_strings.offset(ZEND_STR_SCALAR as ::core::ffi::c_int as isize),
             expr as *mut zval,
         ) as *mut zval;
-        if op1_type as ::core::ffi::c_int == IS_CONST {
-            if ((*expr).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+        if crate::zend_type_core::cast_addref_const(
+            op1_type as ::core::ffi::c_int,
+        ) {
+            if crate::zend_type_core::type_info_has_flags(
+                (*expr).u1.type_info,
+            ) {
                 zval_addref_p(expr as *mut zval);
             }
-        } else if (*expr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags(
+            (*expr).u1.type_info,
+        ) {
             zval_addref_p(expr as *mut zval);
         }
     }
@@ -3633,16 +3641,20 @@ unsafe extern "C" fn zend_cast_zval_to_array(
     extern "C" {
         static mut zend_ce_closure: *mut zend_class_entry;
     }
-    if op1_type as ::core::ffi::c_int == IS_CONST
-        || zval_get_type(expr) as ::core::ffi::c_int != IS_OBJECT
-        || (*(*expr).value.obj).ce == zend_ce_closure
-    {
-        if zval_get_type(expr) as ::core::ffi::c_int != IS_NULL {
-            if (zval_get_type(expr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-                && (*expr).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+    if crate::zend_type_core::cast_array_wrap_path(
+        op1_type as ::core::ffi::c_int,
+        zval_get_type(expr) as ::core::ffi::c_int,
+        zval_get_type(expr) as ::core::ffi::c_int
+            == IS_OBJECT
+            && (*(*expr).value.obj).ce == zend_ce_closure,
+    ) {
+        if crate::zend_type_core::cast_scalar_path(
+            zval_get_type(expr) as ::core::ffi::c_int,
+        ) {
+            if crate::zend_type_core::cast_nan_warning(
+                zval_get_type(expr) as ::core::ffi::c_int,
+                (*expr).value.dval.is_nan(),
+            ) {
                 zend_nan_coerced_to_type_warning(IS_ARRAY as uint8_t);
             }
             let mut __arr: *mut zend_array = if 0 != 0 {
@@ -3662,14 +3674,17 @@ unsafe extern "C" fn zend_cast_zval_to_array(
                 0 as zend_ulong,
                 expr as *mut zval,
             ) as *mut zval;
-            if op1_type as ::core::ffi::c_int == IS_CONST {
-                if ((*expr).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                {
+            if crate::zend_type_core::cast_addref_const(
+                op1_type as ::core::ffi::c_int,
+            ) {
+                if crate::zend_type_core::type_info_has_flags(
+                    (*expr).u1.type_info,
+                ) {
                     zval_addref_p(expr as *mut zval);
                 }
-            } else if (*expr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            } else if crate::zend_type_core::type_info_has_flags(
+                (*expr).u1.type_info,
+            ) {
                 zval_addref_p(expr as *mut zval);
             }
         } else {
@@ -3677,17 +3692,18 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             (*__z_0).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
             (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         }
-    } else if (*(*expr).value.obj).properties.is_null()
-        && (*(*(*expr).value.obj).handlers)
+    } else if crate::zend_type_core::cast_array_std_fast(
+        !(*(*expr).value.obj).properties.is_null(),
+        (*(*(*expr).value.obj).handlers)
             .get_properties_for
-            .is_none()
-        && (*(*(*expr).value.obj).handlers).get_properties
+            .is_some(),
+        (*(*(*expr).value.obj).handlers).get_properties
             == Some(
                 zend_std_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-            )
-        && (!zend_object_is_lazy_proxy((*expr).value.obj)
-            || !zend_lazy_object_initialized((*expr).value.obj))
-    {
+            ),
+        zend_object_is_lazy_proxy((*expr).value.obj),
+        zend_lazy_object_initialized((*expr).value.obj),
+    ) {
         let mut __arr_0: *mut zend_array =
             zend_std_build_object_properties_array((*expr).value.obj as *mut zend_object)
                 as *mut zend_array;
@@ -3700,11 +3716,14 @@ unsafe extern "C" fn zend_cast_zval_to_array(
         if !obj_ht.is_null() {
             let mut __arr_1: *mut zend_array = zend_proptable_to_symtable(
                 obj_ht,
-                (*(*(*expr).value.obj).ce).default_properties_count != 0
-                    || (*(*expr).value.obj).handlers != &raw const std_object_handlers
-                    || zval_gc_flags((*obj_ht).gc.u.type_info)
-                        & ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as uint32_t
+                crate::zend_type_core::cast_array_symtable_convert(
+                    (*(*(*expr).value.obj).ce)
+                        .default_properties_count
                         != 0,
+                    (*(*expr).value.obj).handlers
+                        != &raw const std_object_handlers,
+                    zval_gc_flags((*obj_ht).gc.u.type_info),
+                ),
             ) as *mut zend_array;
             let mut __z_2: *mut zval = result;
             (*__z_2).value.arr = __arr_1 as *mut zend_array;
