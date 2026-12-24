@@ -2339,7 +2339,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2477,7 +2477,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3195,7 +3195,7 @@ unsafe extern "C" fn ct_eval_fetch_dim(
         let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
         if fetch_array_elem(&raw mut value, op1, op2) as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int
-            && !value.is_null()
+            && crate::zend_type_core::ptr_is_present(value.is_null())
             && !(zval_get_type(value) as ::core::ffi::c_int == BOT as ::core::ffi::c_int)
         {
             let mut _z1: *mut zval = result;
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn ct_eval_isset_isempty(
         u2: C2RustUnnamed { next: 0 },
     };
     if extended_value & ZEND_ISEMPTY as uint32_t == 0 {
-        (*result).u1.type_info = (if !op1.is_null()
+        (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(op1.is_null())
             && zval_get_type(op1) as ::core::ffi::c_int != 1 as ::core::ffi::c_int
         {
             IS_TRUE
@@ -3256,7 +3256,7 @@ unsafe extern "C" fn ct_eval_isset_isempty(
             IS_FALSE
         }) as uint32_t;
         return SUCCESS;
-    } else if op1.is_null() {
+    } else if crate::zend_type_core::ptr_is_absent(op1.is_null()) {
         (*result).u1.type_info = IS_TRUE as uint32_t;
         return SUCCESS;
     } else if ct_eval_bool_cast(&raw mut zv, op1) as ::core::ffi::c_int
@@ -3292,7 +3292,7 @@ unsafe extern "C" fn ct_eval_isset_dim(
         }
         if zval_get_type(op1) as ::core::ffi::c_int
             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
-            && (value.is_null()
+            && (crate::zend_type_core::ptr_is_absent(value.is_null())
                 || zval_get_type(value) as ::core::ffi::c_int == BOT as ::core::ffi::c_int)
         {
             return FAILURE;
@@ -3360,7 +3360,7 @@ unsafe extern "C" fn ct_eval_add_array_elem(
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
-    if key.is_null() {
+    if crate::zend_type_core::ptr_is_absent(key.is_null()) {
         let mut __zv: *mut zval = result;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
         if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
@@ -3376,7 +3376,7 @@ unsafe extern "C" fn ct_eval_add_array_elem(
         value =
             zend_hash_next_index_insert((*result).value.arr as *mut HashTable, value as *mut zval)
                 as *mut zval;
-        if !value.is_null() {
+        if crate::zend_type_core::ptr_is_present(value.is_null()) {
             let mut _pz: *mut zval = value;
             if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
                 zval_addref_p(_pz as *mut zval);
@@ -3573,7 +3573,7 @@ unsafe extern "C" fn ct_eval_add_array_unpack(
         {
             key = __key;
             value = _z;
-            if !key.is_null() {
+            if crate::zend_type_core::ptr_is_present(key.is_null()) {
                 value = zend_hash_update(
                     (*result).value.arr as *mut HashTable,
                     key as *mut zend_string,
@@ -3594,7 +3594,7 @@ unsafe extern "C" fn ct_eval_add_array_unpack(
             match current_block_41 {
                 8831408221741692167 => {}
                 _ => {
-                    if value.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(value.is_null()) {
                         return FAILURE;
                     }
                     let mut _pz: *mut zval = value;
@@ -3660,7 +3660,7 @@ unsafe extern "C" fn ct_eval_fetch_obj(
         let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
         if fetch_obj_prop(&raw mut value, op1, op2) as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int
-            && !value.is_null()
+            && crate::zend_type_core::ptr_is_present(value.is_null())
             && !(zval_get_type(value) as ::core::ffi::c_int == BOT as ::core::ffi::c_int)
         {
             let mut _z1: *mut zval = result;
@@ -3691,7 +3691,7 @@ unsafe extern "C" fn ct_eval_isset_obj(
         {
             return FAILURE;
         }
-        if value.is_null()
+        if crate::zend_type_core::ptr_is_absent(value.is_null())
             || zval_get_type(value) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
         {
             return FAILURE;
@@ -3923,12 +3923,12 @@ unsafe extern "C" fn ct_eval_array_key_exists(
         return FAILURE;
     }
     if zval_get_type(op2) as ::core::ffi::c_int == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
-        && (value.is_null()
+        && (crate::zend_type_core::ptr_is_absent(value.is_null())
             || zval_get_type(value) as ::core::ffi::c_int == BOT as ::core::ffi::c_int)
     {
         return FAILURE;
     }
-    (*result).u1.type_info = (if !value.is_null() { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(value.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     return SUCCESS;
 }
 unsafe extern "C" fn can_ct_eval_func_call(
@@ -4122,7 +4122,7 @@ unsafe extern "C" fn ct_eval_func_call_ex(
         i = i.wrapping_add(1);
     }
     let mut retval: zend_result = SUCCESS;
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zval_ptr_dtor(result as *mut zval);
         zend_clear_exception();
         retval = FAILURE;
@@ -4146,7 +4146,7 @@ unsafe extern "C" fn ct_eval_func_call(
     let mut func: *mut zend_function =
         zend_hash_find_ptr(compiler_globals.function_table, name as *mut zend_string)
             as *mut zend_function;
-    if func.is_null() || (*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
+    if crate::zend_type_core::ptr_is_absent(func.is_null()) || (*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
         return FAILURE;
     }
     return ct_eval_func_call_ex(op_array, result, func, num_args, args);
@@ -4222,12 +4222,12 @@ unsafe extern "C" fn sccp_visit_instr(
             if zval_get_type(data) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                 return;
             }
-            if !op2.is_null() {
+            if crate::zend_type_core::ptr_is_present(op2.is_null()) {
                 if zval_get_type(op2) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
             }
-            if !op2.is_null()
+            if crate::zend_type_core::ptr_is_present(op2.is_null())
                 && zval_get_type(op2) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
             {
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
@@ -4262,7 +4262,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     } else {
                         dup_partial_array(&raw mut zv, op1);
                     }
-                    if op2.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(op2.is_null()) {
                         if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
                             set_value(scdf, ctx, (*ssa_op).op1_def, &raw mut zv);
                         }
@@ -4295,7 +4295,7 @@ unsafe extern "C" fn sccp_visit_instr(
                         zend_gc_addref(&raw mut (*_gc).gc);
                     }
                 }
-                if op2.is_null()
+                if crate::zend_type_core::ptr_is_absent(op2.is_null())
                     && zval_get_type(&raw mut zv) as ::core::ffi::c_int
                         == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
                 {
@@ -4350,7 +4350,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     .var_info
                     .offset((*ssa_op).op1_use as isize)
                     as *mut zend_ssa_var_info;
-                if (*var_info).ce.is_null()
+                if crate::zend_type_core::ptr_is_absent((*var_info).ce.is_null())
                     || (*(*var_info).ce).ce_flags & ZEND_ACC_HAS_TYPE_HINTS as uint32_t != 0
                     || (*(*var_info).ce).ce_flags & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
                         == 0
@@ -4468,7 +4468,7 @@ unsafe extern "C" fn sccp_visit_instr(
         }
         ZEND_SEND_VAL | ZEND_SEND_VAR => {
             let mut call: *mut zend_call_info = ::core::ptr::null_mut::<zend_call_info>();
-            if (*ctx).call_map.is_null() {
+            if crate::zend_type_core::ptr_is_absent((*ctx).call_map.is_null()) {
                 return;
             }
             call =
@@ -4477,8 +4477,8 @@ unsafe extern "C" fn sccp_visit_instr(
                     .offset(opline.offset_from((*(*ctx).scdf.op_array).opcodes)
                         as ::core::ffi::c_long as isize);
             if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int
-                || call.is_null()
-                || (*call).caller_call_opline.is_null()
+                || crate::zend_type_core::ptr_is_absent(call.is_null())
+                || crate::zend_type_core::ptr_is_absent((*call).caller_call_opline.is_null())
                 || (*(*call).caller_call_opline).opcode as ::core::ffi::c_int != ZEND_DO_ICALL
             {
                 return;
@@ -4507,12 +4507,12 @@ unsafe extern "C" fn sccp_visit_instr(
                     return;
                 }
             }
-            if !op1.is_null() {
+            if crate::zend_type_core::ptr_is_present(op1.is_null()) {
                 if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
             }
-            if !op2.is_null() {
+            if crate::zend_type_core::ptr_is_present(op2.is_null()) {
                 if zval_get_type(op2) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
@@ -4523,13 +4523,13 @@ unsafe extern "C" fn sccp_visit_instr(
                     return;
                 }
             }
-            if !result.is_null() && zval_get_type(result) as ::core::ffi::c_int == IS_NULL {
+            if crate::zend_type_core::ptr_is_present(result.is_null()) && zval_get_type(result) as ::core::ffi::c_int == IS_NULL {
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
                     set_value(scdf, ctx, (*ssa_op).result_def, &raw mut (*ctx).bot);
                 }
                 return;
             }
-            if !op2.is_null()
+            if crate::zend_type_core::ptr_is_present(op2.is_null())
                 && zval_get_type(op2) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
             {
                 if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
@@ -4546,7 +4546,7 @@ unsafe extern "C" fn sccp_visit_instr(
                 }
                 return;
             }
-            if !op1.is_null()
+            if crate::zend_type_core::ptr_is_present(op1.is_null())
                 && zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
                 || (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t != 0
             {
@@ -4554,7 +4554,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     set_value(scdf, ctx, (*ssa_op).op1_def, &raw mut (*ctx).bot);
                 }
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
-                    if result.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
                         empty_partial_array(&raw mut zv);
                     } else {
                         (*result).u1.type_info = (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
@@ -4568,7 +4568,7 @@ unsafe extern "C" fn sccp_visit_instr(
                         (*_z1_1).u1.type_info = _t_1;
                         (*result).u1.type_info = IS_NULL as uint32_t;
                     }
-                    if op2.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(op2.is_null()) {
                         if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
                             set_value(scdf, ctx, (*ssa_op).result_def, &raw mut zv);
                         }
@@ -4586,7 +4586,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     set_value(scdf, ctx, (*ssa_op).result_def, &raw mut (*ctx).bot);
                 }
             } else {
-                if !result.is_null() {
+                if crate::zend_type_core::ptr_is_present(result.is_null()) {
                     let mut _z1_2: *mut zval = &raw mut zv;
                     let mut _z2_2: *const zval = result;
                     let mut _gc_2: *mut zend_refcounted = (*_z2_2).value.counted;
@@ -4608,8 +4608,8 @@ unsafe extern "C" fn sccp_visit_instr(
                     (*__z).value.arr = __arr as *mut zend_array;
                     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
                 }
-                if !op1.is_null() {
-                    if op2.is_null()
+                if crate::zend_type_core::ptr_is_present(op1.is_null()) {
+                    if crate::zend_type_core::ptr_is_absent(op2.is_null())
                         && zval_get_type(&raw mut zv) as ::core::ffi::c_int
                             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
                     {
@@ -4719,8 +4719,8 @@ unsafe extern "C" fn sccp_visit_instr(
         }
         _ => {}
     }
-    if !op1.is_null() && zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
-        || !op2.is_null() && zval_get_type(op2) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
+    if crate::zend_type_core::ptr_is_present(op1.is_null()) && zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
+        || crate::zend_type_core::ptr_is_present(op2.is_null()) && zval_get_type(op2) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
     {
         if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
             set_value(scdf, ctx, (*ssa_op).result_def, &raw mut (*ctx).bot);
@@ -4775,12 +4775,12 @@ unsafe extern "C" fn sccp_visit_instr(
             }
         }
         ZEND_ASSIGN_OP | ZEND_ASSIGN_DIM_OP | ZEND_ASSIGN_OBJ_OP | ZEND_ASSIGN_STATIC_PROP_OP => {
-            if !op1.is_null() {
+            if crate::zend_type_core::ptr_is_present(op1.is_null()) {
                 if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
             }
-            if !op2.is_null() {
+            if crate::zend_type_core::ptr_is_present(op2.is_null()) {
                 if zval_get_type(op2) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
@@ -4806,7 +4806,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
                     || zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY)
                     && (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-                    && !op2.is_null()
+                    && crate::zend_type_core::ptr_is_present(op2.is_null())
                 {
                     let mut tmp: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
@@ -4896,7 +4896,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     current_block_1219 = 12780156703094162358;
                 }
             } else if (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN_OBJ_OP {
-                if !op1.is_null()
+                if crate::zend_type_core::ptr_is_present(op1.is_null())
                     && zval_get_type(op1) as ::core::ffi::c_int
                         == PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
                     && (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
@@ -4992,7 +4992,7 @@ unsafe extern "C" fn sccp_visit_instr(
             }
         }
         ZEND_PRE_INC_OBJ | ZEND_PRE_DEC_OBJ | ZEND_POST_INC_OBJ | ZEND_POST_DEC_OBJ => {
-            if !op1.is_null() {
+            if crate::zend_type_core::ptr_is_present(op1.is_null()) {
                 if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
@@ -5292,7 +5292,7 @@ unsafe extern "C" fn sccp_visit_instr(
             }
         }
         ZEND_FETCH_OBJ_R | ZEND_FETCH_OBJ_IS => {
-            if !op1.is_null() {
+            if crate::zend_type_core::ptr_is_present(op1.is_null()) {
                 if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
@@ -5323,7 +5323,7 @@ unsafe extern "C" fn sccp_visit_instr(
             }
         }
         ZEND_ISSET_ISEMPTY_PROP_OBJ => {
-            if !op1.is_null() {
+            if crate::zend_type_core::ptr_is_present(op1.is_null()) {
                 if zval_get_type(op1) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
                     return;
                 }
@@ -5468,7 +5468,7 @@ unsafe extern "C" fn sccp_visit_instr(
                 ::core::ptr::null_mut::<zval>(),
             ];
             let mut i: ::core::ffi::c_int = 0;
-            if (*ctx).call_map.is_null() {
+            if crate::zend_type_core::ptr_is_absent((*ctx).call_map.is_null()) {
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
                     set_value(scdf, ctx, (*ssa_op).result_def, &raw mut (*ctx).bot);
                 }
@@ -5799,7 +5799,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
     if zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int {
         op1 = value_from_type_and_range(ctx, (*ssa_op).op1_use, &raw mut zv);
     }
-    if op1.is_null() || zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_absent(op1.is_null()) || zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int {
         s = 0 as ::core::ffi::c_int;
         while s < (*block).successors_count {
             scdf_mark_edge_feasible(scdf, block_num, *(*block).successors.offset(s as isize));
@@ -5897,7 +5897,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
                     zend_hash_find(jmptable, (*op1).value.str_0 as *mut zend_string) as *mut zval
                 };
                 let mut target: ::core::ffi::c_int = 0;
-                if !jmp_zv.is_null() {
+                if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                     target = *(*ssa).cfg.map.offset(
                         ((opline as *mut ::core::ffi::c_char)
                             .offset((*jmp_zv).value.lval as ::core::ffi::c_int as isize)
@@ -6023,18 +6023,18 @@ unsafe extern "C" fn join_hash_tables(
             index = __h;
             key = __key;
             val1 = _z;
-            if !key.is_null() {
+            if crate::zend_type_core::ptr_is_present(key.is_null()) {
                 val2 = zend_hash_find(ht2, key as *mut zend_string) as *mut zval;
             } else {
                 val2 = zend_hash_index_find(ht2, index) as *mut zval;
             }
-            if !val2.is_null()
+            if crate::zend_type_core::ptr_is_present(val2.is_null())
                 && sccp_values_differ(
                     val1 as *const ::core::ffi::c_void,
                     val2 as *const ::core::ffi::c_void,
                 ) == 0
             {
-                if !key.is_null() {
+                if crate::zend_type_core::ptr_is_present(key.is_null()) {
                     val1 = zend_hash_add_new(ret, key as *mut zend_string, val1 as *mut zval)
                         as *mut zval;
                 } else {
@@ -6268,7 +6268,7 @@ unsafe extern "C" fn try_remove_definition(
             (*ssa).ops.offset((*var).definition as isize) as *mut zend_ssa_op;
         if (*ssa_op).result_def == var_num {
             if (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN {
-                if (*var).use_chain < 0 as ::core::ffi::c_int && (*var).phi_use_chain.is_null() {
+                if (*var).use_chain < 0 as ::core::ffi::c_int && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null()) {
                     (*opline).result_type = IS_UNUSED as uint8_t;
                     zend_ssa_remove_result_def(ssa, ssa_op);
                 }
@@ -6277,7 +6277,7 @@ unsafe extern "C" fn try_remove_definition(
             if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
                 || (*ssa_op).op2_def >= 0 as ::core::ffi::c_int
             {
-                if (*var).use_chain < 0 as ::core::ffi::c_int && (*var).phi_use_chain.is_null() {
+                if (*var).use_chain < 0 as ::core::ffi::c_int && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null()) {
                     match (*opline).opcode as ::core::ffi::c_int {
                         ZEND_ASSIGN
                         | ZEND_ASSIGN_REF
@@ -6321,9 +6321,9 @@ unsafe extern "C" fn try_remove_definition(
                 || (*opline).opcode as ::core::ffi::c_int == ZEND_NEW
             {
                 return 0 as ::core::ffi::c_int;
-            } else if (*var).use_chain >= 0 as ::core::ffi::c_int || !(*var).phi_use_chain.is_null()
+            } else if (*var).use_chain >= 0 as ::core::ffi::c_int || crate::zend_type_core::ptr_is_present((*var).phi_use_chain.is_null())
             {
-                if !value.is_null()
+                if crate::zend_type_core::ptr_is_present(value.is_null())
                     && (*opline).result_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0
                     && (*opline).opcode as ::core::ffi::c_int != ZEND_QM_ASSIGN
                     && (*opline).opcode as ::core::ffi::c_int != ZEND_FETCH_CLASS
@@ -6415,7 +6415,7 @@ unsafe extern "C" fn try_remove_definition(
             if (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN {
                 return 0 as ::core::ffi::c_int;
             }
-            if value.is_null() {
+            if crate::zend_type_core::ptr_is_absent(value.is_null()) {
                 let mut current_block_84: u64;
                 match (*opline).opcode as ::core::ffi::c_int {
                     ZEND_ASSIGN_DIM
@@ -6516,7 +6516,7 @@ unsafe extern "C" fn try_remove_definition(
                 }
                 _ => {}
             }
-            if !value.is_null() {
+            if crate::zend_type_core::ptr_is_present(value.is_null()) {
                 (*opline).opcode = ZEND_ASSIGN as uint8_t;
                 (*opline).op2_type = IS_CONST as uint8_t;
                 (*opline).op2.constant = zend_optimizer_add_literal(op_array, value) as uint32_t;
@@ -6526,7 +6526,7 @@ unsafe extern "C" fn try_remove_definition(
                 }
             } else {
                 removed_ops += 1;
-                if (*var).use_chain >= 0 as ::core::ffi::c_int || !(*var).phi_use_chain.is_null() {
+                if (*var).use_chain >= 0 as ::core::ffi::c_int || crate::zend_type_core::ptr_is_present((*var).phi_use_chain.is_null()) {
                     zend_ssa_rename_var_uses(
                         ssa,
                         (*ssa_op).op1_def,
@@ -6538,9 +6538,9 @@ unsafe extern "C" fn try_remove_definition(
                 zend_ssa_remove_instr(ssa, opline, ssa_op);
             }
         }
-    } else if !(*var).definition_phi.is_null()
+    } else if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null())
         && (*var).use_chain < 0 as ::core::ffi::c_int
-        && (*var).phi_use_chain.is_null()
+        && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
     {
         zend_ssa_remove_phi(ssa, (*var).definition_phi);
     }
@@ -6571,7 +6571,7 @@ unsafe extern "C" fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core
                 zend_array_destroy((*(*ctx).values.offset(i as isize)).value.arr as *mut HashTable);
             }
             (*(*ctx).values.offset(i as isize)).u1.type_info = BOT as uint32_t;
-            if (*var).use_chain < 0 as ::core::ffi::c_int && (*var).phi_use_chain.is_null()
+            if (*var).use_chain < 0 as ::core::ffi::c_int && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                 || (*var).no_val() as ::core::ffi::c_int != 0
             {
                 removed_ops += try_remove_definition(ctx, i, var, ::core::ptr::null_mut::<zval>());
@@ -6582,7 +6582,7 @@ unsafe extern "C" fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core
                 current_block_41 = 5143058163439228106;
             } else {
                 value = value_from_type_and_range(ctx, i, &raw mut tmp);
-                if value.is_null() {
+                if crate::zend_type_core::ptr_is_absent(value.is_null()) {
                     current_block_41 = 14916268686031723178;
                 } else {
                     current_block_41 = 5143058163439228106;
@@ -6810,7 +6810,7 @@ unsafe extern "C" fn scdf_add_to_worklist(
         var.offset_from((*ssa).vars) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut next_phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     phi = (*var).phi_use_chain;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         next_phi = zend_ssa_next_use_phi(ssa, _var_num_0, phi);
         zend_bitset_incl((*scdf).phi_var_worklist, (*phi).ssa_var as uint32_t);
         phi = next_phi;
