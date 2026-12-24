@@ -2135,25 +2135,11 @@ pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
     -1 // FAILURE: no JIT in this build
 }
 
-// Round 580: wiring ext_opcache_jit_ir_emit into lib.rs
-// (ir_emit_code/thunk/exitgroup landed) makes its
-// zend_jit_snapshot_handler extern (zend_jit_ir.c:797,
-// not yet translated) link-required. Same loud abort
-// stub as the gen-shim zend_jit_op_array/script/
-// blacklist_function: reaching it would mean the JIT
-// compiler ran while zend_jit_check_support reports
-// FAILURE, which must stay loud. Replaced when the
-// zend_jit TU lands.
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_snapshot_handler(
-    _ctx: *mut ::core::ffi::c_void,
-    _snapshot_ref: ::core::ffi::c_int,
-    _snapshot: *mut ::core::ffi::c_void,
-    _addr: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    eprintln!("php-c2rust shim: zend_jit_snapshot_handler called but zend_jit_ir.c is not translated yet");
-    ::std::process::abort();
-}
+// Round 581: the round-580 loud abort stub for
+// zend_jit_snapshot_handler is replaced by the real
+// definition in ext_opcache_jit_zend_jit_ir.rs
+// (zend_jit_ir.c:797-906, chunk 1). JIT stays degraded
+// behind zend_jit_check_support FAILURE above.
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {

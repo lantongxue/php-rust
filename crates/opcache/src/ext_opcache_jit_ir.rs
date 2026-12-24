@@ -694,6 +694,10 @@ impl ir_insn {
     pub fn proto(&self) -> u16 {
         self.inputs_count
     }
+    /// insn->opt (ir.h:503): op | type<<8.
+    pub fn opt(&self) -> u16 {
+        (self.op as u16) | ((self.type_ as u16) << 8)
+    }
     /// insn->optx (ir.h:504): op | type<<8 | inputs_count<<16.
     pub fn optx(&self) -> u32 {
         (self.op as u32)
