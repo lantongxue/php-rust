@@ -5697,6 +5697,26 @@ pub fn result_type_is_used(result_type: i32,
     result_type != unused
 }
 
+
+/// zend_execute.c DO_FCALL_BY_NAME handler decisions:
+/// the deprecated/nodiscard warning block runs when
+/// fn_flags carries DEPRECATED (1<<11) or the
+/// handler's no_discard mask; the exception path
+/// undefs the result slot only for VAR/TMP_VAR
+/// results; type 2 functions enter the VM as user
+/// code, others run as internal handlers.
+pub fn do_fcall_warn_needed(fn_flags: u32,
+    no_discard: u32) -> bool {
+    fn_flags & ((1 << 11) | no_discard) != 0
+}
+pub fn result_type_is_var_tmp(result_type: i32,
+    is_var: i32, is_tmp_var: i32) -> bool {
+    result_type & (is_var | is_tmp_var) != 0
+}
+pub fn func_type_is_user(func_type: i32) -> bool {
+    func_type == 2
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8570,5 +8590,17 @@ mod tests {
         assert_eq!(se(0x100), 0x101);
         assert_eq!(se(0x101), 0x101);
         assert!(ru(2, 0) && !ru(0, 0));
+    }
+
+    #[test]
+    fn do_fcall_by_name_vectors() {
+        use super::{do_fcall_warn_needed as wn,
+            result_type_is_var_tmp as vt,
+            func_type_is_user as fu};
+        assert!(wn(1 << 11, 0) && wn(1 << 29, 1 << 29));
+        assert!(!wn(1 << 29, 0) && !wn(0, 1 << 29));
+        assert!(vt(4, 4, 8) && vt(8, 4, 8));
+        assert!(!vt(2, 4, 8) && !vt(0, 4, 8));
+        assert!(fu(2) && !fu(1) && !fu(3));
     }
 }
