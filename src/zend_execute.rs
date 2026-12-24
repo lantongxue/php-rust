@@ -2867,7 +2867,7 @@ unsafe extern "C" fn zend_memrchr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    return if (crate::zend_type_core::zval_type_is_long(zval_get_type(op) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -2878,7 +2878,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_long_ex(mut op: *const zval, mut is_strict: bool) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    return if (crate::zend_type_core::zval_type_is_long(zval_get_type(op) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -9693,7 +9693,7 @@ unsafe extern "C" fn zend_isset_dim_slow(
         != 0
     {
         let mut lval: zend_long = 0;
-        if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -9763,7 +9763,7 @@ unsafe extern "C" fn zend_isempty_dim_slow(
         != 0
     {
         let mut lval: zend_long = 0;
-        if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -9834,7 +9834,7 @@ unsafe extern "C" fn zend_array_key_exists_fast(
                 current_block = 15546355560301901144;
                 break;
             }
-        } else if (zval_get_type(key) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(key) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -19895,7 +19895,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
         let mut skip: uint32_t = (*opline).extended_value;
         let mut count: uint32_t = zend_hash_num_elements(ht);
         let mut len: zend_long = 0;
-        if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -30140,11 +30140,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -30177,7 +30177,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CONST_CONST_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7784417982263757214;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -30332,11 +30332,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CONST_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CONST == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -30369,7 +30369,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CONST_CONST_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 14690813862922288038;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -33698,7 +33698,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     current_block = 13941810949617834506;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -33966,7 +33966,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -35196,7 +35196,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
         return opline;
     }
     if (*opline).extended_value != 0 {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -35339,7 +35339,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
-            } else if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -37479,7 +37479,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CONST_TMPVARCV_HANDLER(
             }
         }
     }
-    if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(dim) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -40226,7 +40226,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     current_block = 9534798100033679945;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -40497,7 +40497,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -42690,7 +42690,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     current_block = 10672967238817181789;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -46422,7 +46422,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     current_block = 4735373160940555976;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -46689,7 +46689,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -54042,11 +54042,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54079,7 +54079,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 5205164633224303864;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54169,11 +54169,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54206,7 +54206,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 10697980392424206324;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54299,11 +54299,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54336,7 +54336,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 10175158832582431662;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54429,11 +54429,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54466,7 +54466,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7932285762794803869;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54556,11 +54556,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54593,7 +54593,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7336474477539575590;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54686,11 +54686,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -54723,7 +54723,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 8229635726215019945;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -56569,11 +56569,11 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CONST_HANDLER(
     op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
-    if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
-        if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -56605,7 +56605,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CONST_HANDLER(
             d1 = (*op1).value.dval;
             d2 = (*op2).value.dval;
             current_block = 7915534030806745123;
-        } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -56801,7 +56801,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -57490,7 +57490,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_CONST_HANDLER(
             }
         }
     }
-    if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(dim) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -57654,7 +57654,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_TMPVARCV_HANDLER(
             }
         }
     }
-    if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(dim) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -58036,11 +58036,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58073,7 +58073,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 10213612174762484057;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58165,11 +58165,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58202,7 +58202,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 17603003677253747434;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58297,11 +58297,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58334,7 +58334,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 6104295838679372801;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58429,11 +58429,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58466,7 +58466,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 11319794790778279214;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58558,11 +58558,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58595,7 +58595,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 495369282782632892;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58690,11 +58690,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -58727,7 +58727,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 1780229823393623908;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -60557,11 +60557,11 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
-    if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
-        if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -60593,7 +60593,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_TMPVAR_HANDLER(
             d1 = (*op1).value.dval;
             d2 = (*op2).value.dval;
             current_block = 194485500319017747;
-        } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -60795,7 +60795,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -64229,11 +64229,11 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CV_HANDLER(
     op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
-        if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -64265,7 +64265,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CV_HANDLER(
             d1 = (*op1).value.dval;
             d2 = (*op2).value.dval;
             current_block = 2740025195138886897;
-        } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -64461,7 +64461,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -68052,7 +68052,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     current_block = 1271900350166190488;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -68651,7 +68651,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
         return opline;
     }
     if (*opline).extended_value != 0 {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -68799,7 +68799,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
-            } else if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -69673,7 +69673,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     current_block = 14531224000931719432;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -71191,7 +71191,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     current_block = 5648493149827969307;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -72278,7 +72278,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     current_block = 15171821452157116620;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -72989,7 +72989,7 @@ unsafe extern "C" fn ZEND_PRE_INC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -73015,7 +73015,7 @@ unsafe extern "C" fn ZEND_PRE_INC_SPEC_VAR_RETVAL_USED_HANDLER(
 ) -> *const zend_op {
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -73104,7 +73104,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -73130,7 +73130,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_USED_HANDLER(
 ) -> *const zend_op {
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -73221,7 +73221,7 @@ unsafe extern "C" fn ZEND_POST_INC_SPEC_VAR_HANDLER(
 ) -> *const zend_op {
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -73307,7 +73307,7 @@ unsafe extern "C" fn ZEND_POST_DEC_SPEC_VAR_HANDLER(
 ) -> *const zend_op {
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -84942,7 +84942,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     current_block = 14593082211310688222;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -85257,7 +85257,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                         current_block = 11584701595673473500;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -85849,7 +85849,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
         return opline;
     }
     if (*opline).extended_value != 0 {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -85997,7 +85997,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
-            } else if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -93179,7 +93179,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     current_block = 18168068393495198730;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -93497,7 +93497,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                         current_block = 11584701595673473500;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -99502,7 +99502,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     current_block = 10976747711155876374;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -107049,7 +107049,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     current_block = 17661860641467146449;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -107363,7 +107363,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                         current_block = 11584701595673473500;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -128540,7 +128540,7 @@ unsafe extern "C" fn ZEND_PRE_INC_SPEC_CV_RETVAL_UNUSED_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -128567,7 +128567,7 @@ unsafe extern "C" fn ZEND_PRE_INC_SPEC_CV_RETVAL_USED_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -128654,7 +128654,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_SPEC_CV_RETVAL_UNUSED_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -128681,7 +128681,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_SPEC_CV_RETVAL_USED_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -128770,7 +128770,7 @@ unsafe extern "C" fn ZEND_POST_INC_SPEC_CV_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -128854,7 +128854,7 @@ unsafe extern "C" fn ZEND_POST_DEC_SPEC_CV_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     var_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(var_ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -133615,11 +133615,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -133652,7 +133652,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 9585692465225535338;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -133743,11 +133743,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -133780,7 +133780,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 15352466476985245672;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -133874,11 +133874,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -133911,7 +133911,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 3855218123408154822;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -134005,11 +134005,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -134042,7 +134042,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 12568322641242106014;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -134133,11 +134133,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -134170,7 +134170,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 11356680184803536268;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -134264,11 +134264,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CONST == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -134301,7 +134301,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 14676103771387121729;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -142741,7 +142741,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     current_block = 5605399584290010534;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -143057,7 +143057,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                         current_block = 11584701595673473500;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -143305,7 +143305,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -144555,7 +144555,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
         return opline;
     }
     if (*opline).extended_value != 0 {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -144697,7 +144697,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                     opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 }
                 return opline;
-            } else if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -145273,7 +145273,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_CONST_HANDLER(
             }
         }
     }
-    if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(dim) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -145419,7 +145419,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_TMPVARCV_HANDLER(
             }
         }
     }
-    if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::zval_type_is_long(zval_get_type(dim) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -145774,11 +145774,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -145811,7 +145811,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 8889978107500984015;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -145901,11 +145901,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -145938,7 +145938,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 3648751945219037757;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146031,11 +146031,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146068,7 +146068,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 9705659550704261432;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146161,11 +146161,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146198,7 +146198,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 17501220583917212191;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146288,11 +146288,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146325,7 +146325,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7912318760926943488;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146418,11 +146418,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -146455,7 +146455,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 1262943737893177789;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -154228,7 +154228,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     current_block = 3910901202470563851;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -154547,7 +154547,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                         current_block = 11584701595673473500;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -154803,7 +154803,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -159848,7 +159848,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     current_block = 4215628212622938421;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -161980,11 +161980,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_HANDLER(
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CV == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162017,7 +162017,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 16106815858283854850;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162108,11 +162108,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CV == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162145,7 +162145,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7207341289844540260;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162239,11 +162239,11 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CV == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162276,7 +162276,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 3572776547427062255;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162370,11 +162370,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_HANDLER(
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CV == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162407,7 +162407,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7641088032775353237;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162498,11 +162498,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CV == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162535,7 +162535,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 10305885750296127475;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162629,11 +162629,11 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !(1 as ::core::ffi::c_int != 0 && IS_CV == IS_CONST && IS_CV == IS_CONST) {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+        if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -162666,7 +162666,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
                 d1 = (*op1).value.dval;
                 d2 = (*op2).value.dval;
                 current_block = 7759984693925372333;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(op2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -170501,7 +170501,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     current_block = 8790404448573680477;
                     break;
                 }
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -170816,7 +170816,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                         current_block = 11584701595673473500;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -171063,7 +171063,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
                         current_block = 13109137661213826276;
                         break;
                     }
-                } else if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
+                } else if (crate::zend_type_core::zval_type_is_long(zval_get_type(offset) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
