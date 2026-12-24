@@ -54,11 +54,8 @@ pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_m
 #[no_mangle]
 pub static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut();
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_blacklist_function(op_array: *mut zend_op_array) {
-    eprintln!("php-c2rust shim: zend_jit_blacklist_function called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
+// zend_jit_blacklist_function real body: round 598 part A
+// (ext_opcache_jit_zend_jit_ir.rs).
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_op_array(op_array: *mut zend_op_array, script: *mut zend_script,) -> ::core::ffi::c_int {
