@@ -22818,3 +22818,125 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 597 (2026-12-25): OPcache JIT zend_jit_trace
+main function chunk — zend_jit_trace.c:4123-7439
+(3,317 lines C, the whole zend_jit_trace function)
+translated into ext_opcache_jit_zend_jit_ir.rs
+(now 57,088 lines), three parallel parts
+(4123-5145 / 5146-6230 / 6231-7439) integrated:
+declarations, current_trace, reset dirty func
+infos, arena checkpoint, build_tssa (NULL ->
+jit_cleanup), trace name/start, register
+allocation, root frame init, stack seeding,
+last-valid-opline, INLINE prelude (guards,
+packed guard, deoptimization, RA seeding),
+trace-loop begin + phi passes, main loop with
+VM record handling and the full INLINE switch
+(all arms PRE_INC through default, four
+fallthroughs merged with entry guards),
+handler fallback (not inside INLINE if, goto
+done skips it), done section, ENTER/BACK/END/
+INIT_CALL/DO_ICALL records, finish segment,
+jit_failure/jit_cleanup, zend_catch bailout
+cleanup, return handler. Labelled blocks:
+'done wraps INLINE-if + match + fallback,
+'switch wraps match, case break per arm;
+sigsetjmp skeleton with EG bailout offset 416
+(probed). Pulled forward real bodies from
+zend_jit.c: zend_ssa_cv_info (473-509),
+zend_may_overflow (915-1080),
+zend_jit_reset_dirty_func_infos (3037-3046);
+new helpers trace_rec_start, jit_op_addr,
+jit_op_reg_addr, jit_op_range, op_jmp_addr,
+trace_check_op_type, var_info bit accessors,
+ce_create_object, op_array_num_args,
+zend_jit_may_be_polymorphic_call (static
+inline verbatim), zend_add/sub_will_overflow,
+ssa_op1/2_has_range; constants probed with a
+small C program including php-src headers
+(ZEND_FETCH_THIS=184, FRAMELESS_ICALL_0/1/2=
+204/205/206, STOP_*=0..4, TRACE_FRAME_*,
+ZEND_LIVE_MASK=7, RETURN_VALUE_USED=0x100).
+No deferred stubs in chunk; dump_trace loud
+abort stub still deferred to the file-tail
+chunk. Upstream quirks/UB preserved and
+recorded in tmp/r597 part notes (unguarded
+alias reads, PACKED_GUARD unguarded write,
+computed-unused infos, fallback at
+opt<INLINE, polymorphic_side_trace cleared
+unconditionally in done:, FE_FETCH_R
+unreachable arm, live-range scan cursor
+clobber, ENTER current_frame restore skipped
+on failure path, bailout skips free_ctx/name
+release, send_type arg_num=0 shape).
+JIT still degraded-disabled, no fake enable.
+Probe: trace4 4 scenarios (opt0_simple,
+opt1_simple, opt2_loop, opt1_enter_back;
+handler set/set/set/null, opt2_loop
+exit_count=4 stack_map_size=7 flags=00000007),
+C/Rust byte-identical 89,104 lines (same md5
+27202649c8202b3505c0a920b5a451e7; baseline
+89,095 reproduced before scenarios).
+Fixture fixes recorded: smart_str stub GC
+header refcount=1/GC_STRING both sides
+(copy/release balance; was heap UAF),
+dasm buffer reset per scenario, traces[0].id=1
+next-trace-num + traces[1].exit_info[512],
+zend_jit_exit_groups array, trace extension
+op_array@152 + offset@160 with orig_handler
+dummies (ext enlarged 4096), SEND result var
+encoding, jit_globals memset per scenario.
+NOT run: opt2 RETURN-stop simple and opt2
+ENTER/BACK (jit_FP control-chain cycle in
+probe fixture shape, recorded not encoded),
+SIDE start with parent trace (needs parent
+exit_info/stack_map fixture), build_tssa NULL
+path, stop LINK/RECURSIVE_CALL/RECURSIVE_RET
+shapes, guard/failure arms beyond the four
+scenarios, debug dump paths. Scanner A e2e
+round597 added (A 800 tests, B 339 unchanged).
+VPS validation (validate-main r597,
+LOCK_WAIT_SECS=65, first run): incremental
+four-binary build 93s, cdylib 0s, local tests
+first run 1,226/1,228 (A 798/800 incl. new
+e2e round597 passing, B 339/339, small 89/89;
+failures named in local-tests.log: cli-server
+bad-address wording and enchant provider
+order, the two known environment diffs).
+.phpt 19 chunks 1,098s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet only,
+explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298, rust-only 7
+first run (the rounds 567-596 list: 6 mysqli
+ghsa fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291; vs
+prev merged (r596) in/out all empty. VPS disk
+19G free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_trace.c tail 7440-9081
+(~1,642 lines: escape_name, exit_to_vm,
+compile_root_trace, stop/blacklist helpers,
+dump_trace replacing abort stub,
+dump_ref_snapshot/exit_info, trace_hot_root,
+blacklist_trace_exit, exit_is_bad/hot,
+compile_side_trace, trace_hot_side,
+trace_exit, trace_supported,
+restart/setup_hot_trace_counters,
+init/reset/free/restart caches), then
+zend_jit.c 4,139, zend_jit_vm_helpers.c
+1,427, zend_jit_helpers.c 3,498 + vm_helpers
+ABI + tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606
+jit .phpt execution parity; phpinfo Rust
+identifier + H11 right after JIT completion,
+then Xdebug and the event extension (user
+queue 2026-12-23). php-test refresh cancelled
+by user 2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.

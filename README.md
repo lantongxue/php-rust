@@ -10,49 +10,52 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 596 轮）
+## 当前状态（2026-12-25，第 597 轮）
 
-- 第 596 轮完成：**OPcache JIT——
-  zend_jit_trace chunk 3**（JIT 本身仍
+- 第 597 轮完成：**OPcache JIT——
+  zend_jit_trace 主函数 chunk**（JIT 本身仍
   降级禁用，不假装启用）。
-  zend_jit_trace.c 2829-4122 行（1,294 行 C）
-  忠实翻译进
+  zend_jit_trace.c 4123-7439 行（3,317 行 C，
+  整个 zend_jit_trace 函数）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 45,228 行）：use_var/
-  allocate_registers、cleanup_stack、
-  deoptimization 家族、range 更新、
-  may_skip_comparison、find_ssa_var、
-  may_throw；dominates/is_last_use 与
-  hot_counters 自 zend_jit.c 提前真身，
-  本块无延后 stub（dump_trace 仍延后）。
-  单元探针扩 trace3 227 场景，与 C 版
-  逐字节一致（89,095 行；未跑路径
+  （现 57,088 行）：prologue、build_tssa
+  接入、trace name/start、寄存器分配与
+  frame 初始化、INLINE 前置段与主循环
+  switch 全部 arm、handler fallback、
+  done 段、ENTER/BACK/END/INIT_CALL/
+  DO_ICALL 记录、finish 段、
+  jit_failure/jit_cleanup 与 bailout
+  清理；zend_ssa_cv_info、zend_may_overflow、
+  zend_jit_reset_dirty_func_infos 自
+  zend_jit.c 提前真身，本块无延后 stub
+  （dump_trace 仍延后到文件尾段）。
+  单元探针扩 trace4 4 场景，与 C 版
+  逐字节一致（89,104 行；未跑路径
   NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
   增量四二进制构建 93 秒，本地测试
-  首跑 1,224/1,227（A 796/799、
+  首跑 1,226/1,228（A 798/800、
   B 339/339、小目标 89/89；失败为
   cli-server 坏地址文案、enchant
-  provider 顺序两个已知环境差异 +
-  已知 R65 服务器抖动）。
+  provider 顺序两个已知环境差异）。
   VPS 盘剩 19G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,130 秒）：C 版 20,237 过 / 295 失败 /
+  1,098 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-595 轮
+  Rust 独有失败首跑 **7**（第 567-596 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_trace.c 余约 4,959 行
-  继续（zend_jit_trace 主函数起；其后
-  zend_jit.c 4,139、
+- 下一步：zend_jit_trace.c 尾段约 1,642 行
+  （7440-9081，含 dump_trace 真身替换
+  abort stub）；其后 zend_jit.c 4,139、
   zend_jit_vm_helpers.c 1,427、
-  zend_jit_helpers.c 3,498）+ vm_helpers
+  zend_jit_helpers.c 3,498 + vm_helpers
   ABI + tls/protect 生命周期，仍在降级
   禁用之后，真启用验收在其后；phpinfo
   Rust 标识与 H11 退出码在 JIT 完成后
@@ -67,7 +70,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-25 已合并主线至 R596（`d4142d4`），与主线零落后；
+2026-12-25 已合并主线至 R597（`cb27a98`），与主线零落后；
 unsafe 出现约 102,243 处（合并后实测，主线 JIT 新代码带入为主），
 forbid(unsafe_code) safe crate 11 个，crate 总数 86
 （扩展已逐个拆独立 crate，crates/ext 与 src/ 的 ext_*
