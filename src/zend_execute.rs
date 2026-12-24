@@ -17625,7 +17625,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+        if crate::zend_type_core::call_info_has_extra_named(call_info) {
             zend_free_extra_named_params((*call).extra_named_params);
         }
         zend_vm_stack_free_call_frame_ex(call_info, call as *mut zend_execute_data);
@@ -17751,7 +17751,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+        if crate::zend_type_core::call_info_has_extra_named(call_info) {
             zend_free_extra_named_params((*call).extra_named_params);
         }
         zend_vm_stack_free_call_frame_ex(call_info, call as *mut zend_execute_data);
@@ -17891,7 +17891,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+        if crate::zend_type_core::call_info_has_extra_named(call_info) {
             zend_free_extra_named_params((*call).extra_named_params);
         }
         zend_vm_stack_free_call_frame_ex(call_info, call as *mut zend_execute_data);
@@ -28547,14 +28547,14 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CONST_HANDLER(
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
-        (*opline).extended_value & ZEND_SHORT_CIRCUITING_CHAIN_MASK as uint32_t;
+        crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
     if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_CONST == IS_CV
             && (zval_get_type(val) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-            && (*opline).extended_value & ZEND_JMP_NULL_BP_VAR_IS as uint32_t == 0 as uint32_t
+            && !crate::zend_type_core::jmp_null_bp_var_is_flag((*opline).extended_value)
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -32949,13 +32949,13 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
-            if call_info & ZEND_CALL_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::call_info_is_closure(call_info) {
                 zend_object_release(
                     (func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
-            } else if call_info & ZEND_CALL_RELEASE_THIS as uint32_t != 0 {
+            } else if crate::zend_type_core::call_info_release_this_flag(call_info) {
                 zend_object_release(fcc.object);
             }
             opline = (*execute_data).opline as *const zend_op;
@@ -39907,13 +39907,13 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
-            if call_info & ZEND_CALL_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::call_info_is_closure(call_info) {
                 zend_object_release(
                     (func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
-            } else if call_info & ZEND_CALL_RELEASE_THIS as uint32_t != 0 {
+            } else if crate::zend_type_core::call_info_release_this_flag(call_info) {
                 zend_object_release(fcc.object);
             }
             opline = (*execute_data).opline as *const zend_op;
@@ -46102,13 +46102,13 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
-            if call_info & ZEND_CALL_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::call_info_is_closure(call_info) {
                 zend_object_release(
                     (func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
-            } else if call_info & ZEND_CALL_RELEASE_THIS as uint32_t != 0 {
+            } else if crate::zend_type_core::call_info_release_this_flag(call_info) {
                 zend_object_release(fcc.object);
             }
             opline = (*execute_data).opline as *const zend_op;
@@ -67067,14 +67067,14 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
-        (*opline).extended_value & ZEND_SHORT_CIRCUITING_CHAIN_MASK as uint32_t;
+        crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
     if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_TMP_VAR == IS_CV
             && (zval_get_type(val) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-            && (*opline).extended_value & ZEND_JMP_NULL_BP_VAR_IS as uint32_t == 0 as uint32_t
+            && !crate::zend_type_core::jmp_null_bp_var_is_flag((*opline).extended_value)
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -76385,14 +76385,14 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
-        (*opline).extended_value & ZEND_SHORT_CIRCUITING_CHAIN_MASK as uint32_t;
+        crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
     if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_VAR == IS_CV
             && (zval_get_type(val) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-            && (*opline).extended_value & ZEND_JMP_NULL_BP_VAR_IS as uint32_t == 0 as uint32_t
+            && !crate::zend_type_core::jmp_null_bp_var_is_flag((*opline).extended_value)
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);
@@ -131872,14 +131872,14 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CV_HANDLER(
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut short_circuiting_type: uint32_t =
-        (*opline).extended_value & ZEND_SHORT_CIRCUITING_CHAIN_MASK as uint32_t;
+        crate::zend_type_core::short_circuiting_chain_value((*opline).extended_value);
     if (short_circuiting_type == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*result).u1.type_info = IS_NULL as uint32_t;
         if IS_CV == IS_CV
             && (zval_get_type(val) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-            && (*opline).extended_value & ZEND_JMP_NULL_BP_VAR_IS as uint32_t == 0 as uint32_t
+            && !crate::zend_type_core::jmp_null_bp_var_is_flag((*opline).extended_value)
         {
             (*execute_data).opline = opline as *const zend_op;
             _zval_undefined_op1(execute_data);

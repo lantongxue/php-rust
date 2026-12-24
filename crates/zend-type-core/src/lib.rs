@@ -6048,6 +6048,13 @@ pub fn type_info_flags_nonzero(type_info: u32) -> bool {
 pub fn prop_type_mask_has_type(type_mask: u32) -> bool {
     type_mask & ((1 << 25) - 1) != 0
 }
+
+/// Call-info / extended_value flag tests.
+pub fn call_info_release_this_flag(call_info: u32) -> bool { call_info & (1 << 21) != 0 }
+pub fn call_info_is_closure(call_info: u32) -> bool { call_info & (1 << 22) != 0 }
+pub fn call_info_has_extra_named(call_info: u32) -> bool { call_info & (1 << 27) != 0 }
+pub fn jmp_null_bp_var_is_flag(extended_value: u32) -> bool { extended_value & 4 != 0 }
+pub fn short_circuiting_chain_value(extended_value: u32) -> u32 { extended_value & 3 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9301,5 +9308,17 @@ mod tests {
         assert!(crate::prop_type_mask_has_type(1 << 4));
         assert!(!crate::prop_type_mask_has_type(0));
         assert!(!crate::prop_type_mask_has_type(1 << 25));
+    }
+
+    #[test]
+    fn call_info_flag_cases() {
+        assert!(crate::call_info_release_this_flag(1 << 21));
+        assert!(crate::call_info_is_closure(1 << 22));
+        assert!(crate::call_info_has_extra_named(1 << 27));
+        assert!(!crate::call_info_is_closure(0));
+        assert!(crate::jmp_null_bp_var_is_flag(4));
+        assert!(!crate::jmp_null_bp_var_is_flag(3));
+        assert_eq!(crate::short_circuiting_chain_value(7), 3);
+        assert_eq!(crate::short_circuiting_chain_value(4), 0);
     }
 }
