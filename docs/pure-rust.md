@@ -2372,3 +2372,56 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   错误串；新内核记得补 shim re-export；锁
   holder 可能被服务重启杀掉，每批边界复核
   HELD。
+
+- 第 49 轮（2026-12-24 10:39–13:12 CST）：18 批
+  zend_execute.c 判定试点入 forbid zend-type-core
+  （单测 114→132，该文件接线 6→373 处），每批
+  oracle 冒烟逐字节一致、standard 40 个 .phpt
+  双边一致（offset120–840 步进 40）、php -m
+  Rust 71 模块（oracle 缺 apcu/imagick/redis
+  三行差）。批次：copy/assign cef0004、cast
+  object/array ee19024、vm stack/access 7704ce6
+  （等锁 1645 秒）、operand fetch 0293594、
+  reference assign/error 6f56c1c+修复 89c5dc8
+  （首版构建失败 E0606 却报 VALIDATE_OK、冒烟
+  跑旧二进制，已作废重验，validate.sh 加
+  BUILD_EXIT 守卫）、scalar hint/match fb4cacc、
+  class type check 05a0da1、typed prop/check
+  type 8819658（12:06 运行时重启杀 holder+
+  等锁，树完整、重拿锁只 finish-batch 重验）、
+  missing arg/class const b2e36fe、dim/frameless
+  7e28c95（首推 HTTP 400 且 reset 抹掉已验证批，
+  重建重验手动推）、string offset 2ee2b6d、
+  deprecation/nodiscard b85e3be、assign string
+  offset 0b71113、incdec property ad9cfa0、
+  overloaded property ed50df1、undefined access
+  ecedf38、slow index d0236b4、fetch dimension
+  dbaf93f。构建 68–76 秒，等锁除 b3/b8/合并外
+  为 0，sccache 不开，VPS 剩 26G、target 1.1G。
+  合并：约 12:35 检查点双亲合并主线 R579–R580
+  （594b4c1+6b71750，JIT per-op emit 收尾+emit
+  接线、仍降级），冲突仅 src/lib.rs（保留 pure
+  re-export，dasm/emit 迁入 crates/opcache 并
+  接线），合并验证冒烟 4 行、offset720 40 个
+  （40/0/0）、构建 74 秒、等锁 1621 秒；首推
+  push_merge 因短 sha 拒绝、reset 抹本地合并
+  提交 dacb6b7，恢复后全 sha 推送 7a7a436，
+  零落后、领先 416（轮末）。
+  度量：unsafe 101,759→101,777、extern "C"
+  99,638→99,646、*mut 535,477→535,647（上升
+  为合并 R579–R580 JIT 带入，改造本身持平）；
+  forbid crate grep lib.rs 命中 12 个，crate
+  总数 86。
+  下一步：约 14:35 CST 检查点合并 R581+
+  （双亲，新 src/ext_* 迁入已拆 crate；push_merge
+  必须传全 sha）；VPS 统一脚本验证走共享锁
+  排队、sccache 不开、留意 target 清理（VPS
+  剩 26G）；zend_execute 剩余判定试点
+  （fetch_dimension_address 后段、fetch property/
+  object、execute_ex handler），或 zend 类型层
+  safe 化设计（单独成轮）。正则替换必须限定
+  函数区间并核对 opcode/错误串、锚定子串碰撞；
+  新内核记得补 shim re-export；锁 holder 可能
+  被服务重启杀掉，每批边界复核 HELD，提前排
+  renewer；推送确认成功前不 reset（b10 教训）；
+  validate 必须查 BUILD_EXIT=0（b5 教训）。
