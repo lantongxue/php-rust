@@ -23168,7 +23168,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
         .offset((*opline).op2.constant as int32_t as isize) as *mut zval;
     loop {
         if IS_CONST != IS_CONST
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::String)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -23178,7 +23178,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
             );
             break;
         } else if IS_CONST != IS_CONST
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Object)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -23187,7 +23187,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
                 (*opline).extended_value,
             );
             break;
-        } else if (zval_get_type(function_name) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Array)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -23197,14 +23197,14 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
             );
             break;
         } else if IS_CONST & (IS_VAR | IS_CV) != 0
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Reference)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
         } else {
             if IS_CONST == IS_CV
-                && (zval_get_type(function_name) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Undef)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
             {
@@ -23537,7 +23537,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
     function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
     loop {
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::String)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -23547,7 +23547,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
             );
             break;
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Object)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -23556,7 +23556,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
                 (*opline).extended_value,
             );
             break;
-        } else if (zval_get_type(function_name) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Array)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -23566,14 +23566,14 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
             );
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Reference)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
         } else {
             if IS_TMP_VAR | IS_VAR == IS_CV
-                && (zval_get_type(function_name) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Undef)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
             {
@@ -24033,7 +24033,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     loop {
         if IS_CV != IS_CONST
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::String)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -24043,7 +24043,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
             );
             break;
         } else if IS_CV != IS_CONST
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Object)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -24052,7 +24052,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
                 (*opline).extended_value,
             );
             break;
-        } else if (zval_get_type(function_name) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
+        } else if (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Array)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -24062,14 +24062,14 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
             );
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
-            && (zval_get_type(function_name) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+            && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Reference)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
             function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
         } else {
             if IS_CV == IS_CV
-                && (zval_get_type(function_name) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::Undef)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
             {

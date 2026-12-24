@@ -5741,6 +5741,33 @@ pub fn ptr_is_map_tagged(ptr: usize) -> bool {
     ptr & 1 != 0
 }
 
+
+/// zend_execute.c INIT_DYNAMIC_CALL handler dispatch:
+/// the callable zval type selects the init path --
+/// string (6), object (8), array (7), reference (10,
+/// unwrap and retry) or undef (0, CV only); anything
+/// else is not callable.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DynamicCallKind {
+    String,
+    Object,
+    Array,
+    Reference,
+    Undef,
+    NotCallable,
+}
+pub fn dynamic_call_kind(zval_type: i32)
+    -> DynamicCallKind {
+    match zval_type {
+        6 => DynamicCallKind::String,
+        8 => DynamicCallKind::Object,
+        7 => DynamicCallKind::Array,
+        10 => DynamicCallKind::Reference,
+        0 => DynamicCallKind::Undef,
+        _ => DynamicCallKind::NotCallable,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8643,5 +8670,18 @@ mod tests {
         assert!(!nr(2, false) && !nr(1, true));
         assert!(mt(1) && mt(0x101));
         assert!(!mt(0) && !mt(0x100));
+    }
+
+    #[test]
+    fn init_dynamic_call_vectors() {
+        use super::{dynamic_call_kind as dk,
+            DynamicCallKind as K};
+        assert_eq!(dk(6), K::String);
+        assert_eq!(dk(8), K::Object);
+        assert_eq!(dk(7), K::Array);
+        assert_eq!(dk(10), K::Reference);
+        assert_eq!(dk(0), K::Undef);
+        assert_eq!(dk(4), K::NotCallable);
+        assert_eq!(dk(1), K::NotCallable);
     }
 }
