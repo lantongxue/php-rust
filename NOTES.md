@@ -20512,3 +20512,113 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 README, NOTES.
+Round 579 (2026-12-24): OPcache JIT stage 8b
+per-op emit chunk 10, per-op emit complete.
+Generated header ir_emit_x86.h:29328-30201
+(874 lines C) hand-translated into
+src/ext_opcache_jit_ir_emit.rs (29,865 ->
+30,764 lines, 10 functions): ir_emit_lea,
+ir_emit_tls, ir_emit_sse_sqrt,
+ir_emit_sse_round, ir_emit_exitcall,
+ir_emit_param_move, ir_emit_load_params,
+ir_get_free_reg, ir_fix_dessa_tmps,
+ir_allocate_unique_spill_slots; plus the
+IR_HAS_FP_RET_SLOT constant and ra imports
+(ir_allocate_spill_slot,
+ir_call_conv_x86_64_sysv as
+ir_call_conv_default on Linux x86_64,
+ir_fix_stack_frame, ir_gen_dessa_moves,
+ir_get_target_constraints, ir_regset_first,
+ir_regset_of, ir_scratch_regset,
+ir_target_constraints, ir_use_flags,
+IR_DEF_REUSES_OP1_REG,
+IR_LIVE_INTERVAL_MEM_PARAM,
+IR_NO_STACK_COMBINE, IR_REG_XMM0). The
+ir_fix_param_spills inside the range and
+ir_preallocate_call_stack / ir_fix_stack_frame
+just after it already live in
+ext_opcache_jit_ir_ra (round 565 dependency
+closure), not duplicated. Per-op emit is now
+complete; what remains of the generated
+header is ir_emit_x86.h:30292-31209:
+_ir_next_block, ir_emit_code (763 lines),
+ir_emit_exitgroup, ir_needs_thunk,
+ir_emit_thunk, ir_fix_thunk. Emit module
+still unwired, JIT still degraded-disabled,
+no fake enable, gen-shim still 3 zend_jit_*
+stubs. Probe: 110 new perop10 scenarios
+(lea ob/si/sib/ib/complex forms x type x
+def-reg aliasing x spill; tls dead/null/
+op3/spill; sse sqrt/round double/float x
+AVX on/off x round_op x spill; exitcall
+near/signed32/far addr x def reg x spill;
+param_move int/fp x reg/store/load x frame
+pointer; load_params sysv/ms shadow, stack
+params, fp params, mixed, spilled dst, no
+vreg, frame pointer, value-param align;
+get_free_reg; fix_dessa_tmps int/fp x
+to/from/preset/noop with regs dump;
+allocate_unique_spill_slots basic/rules/
+fp-ret-slot flag/ret double/call fp/var
+vload-vstore/mul-div/two blocks with regs
+and live-interval dump), real dasm
+link/encode machine bytes; C/Rust 39,439
+lines byte-identical (same md5), exit 0;
+baseline before scenarios reproduced round
+578's 39,251 identical. Incidents recorded:
+the IR_TARGET_X86-only ret_slot blocks in
+ir_allocate_unique_spill_slots do not exist
+on x86_64 and were dropped from the
+translation (first probe build caught the
+missing C field); probe harness bugs fixed
+in the harness, not shipped code (fp
+param_move with GP register numbers
+segfaulted both sides identically;
+load_params scenarios read value_params
+out of bounds until set NULL except the
+value-align case; allocate scenarios need
+rules set or ir_get_target_constraints
+segfaults both sides). VPS validate-main
+full (label r579, lock wait 0s): incremental
+build 102s, cdylib 0s, small targets 9s,
+scanner A build 117s, B 83s; local tests
+1,207/1,210 first run (A 779/782 incl. new
+e2e round579_jit_stage8b_perop_chunk10,
+B 339/339, small 89/89; 3 failures verified
+by name in the VPS local-tests log:
+end_to_end_cli_server_listen_failure_round58
+bad-address wording, round540_enchant_
+landing provider order -- the two
+environment diffs -- plus the known R65
+head-size server flake
+end_to_end_cli_server_head_size_round65,
+none per-op-related). .phpt 19 chunks
+1,310s, merge assertion 22,765/22,804
+(uncovered 39 com_dotnet only, explicitly
+not doing): oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 (same list as
+rounds 567-578: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs previous
+merged in/out all empty.
+LEFTOVER_DAEMONS_KILLED=2,
+BIG_TMP_FILES_DELETED=1. VPS disk after:
+24G free of 39G. VALIDATE_EXIT=1 solely
+from the local-tests diffs above.
+
+Next: JIT stage 8b tail ir_emit_code,
+ir_emit_exitgroup, ir_needs_thunk,
+ir_emit_thunk, ir_fix_thunk
+(ir_emit_x86.h:30292-31209), then wire
+ext_opcache_jit_ir_emit into lib.rs; then
+ir_gdb.c, zend_jit TU + vm_helpers ABI +
+tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606
+jit .phpt execution parity; phpinfo Rust
+identifier + H11 right after JIT completion,
+then Xdebug and the event extension (user
+queue 2026-12-23). Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+README, NOTES.
