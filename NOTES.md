@@ -22624,3 +22624,86 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 595 (2026-12-25): OPcache JIT zend_jit_trace
+chunk 2. zend_jit_trace.c:1330-2816 translated into
+src/ext_opcache_jit_zend_jit_ir.rs (now 42,041
+lines): zend_jit_trace_build_tssa whole function in
+three parts (A 1330-1807 counting/indirect-var
+flagging/TSSA construction/rename/use-def chains/
+type-inference prologue; B 1808-2350 main loop VM
+branch, guard switch 80 live cases in 27 match
+arms, goto propagate_arg as labelled block;
+C 2351-2816 VM tail, ENTER/BACK/INIT_CALL/
+DO_ICALL arms, used_stack, phi guard propagation,
+debug dump block, return). zend_jit_build_cfg
+(zend_jit.c:1082-1106) pulled forward, real body
+replacing the loud abort stub, so the
+ZEND_JIT_LEVEL_INLINE (opt_level=2) build_ssa/
+build_tssa path runs; zend_jit_dump_trace
+(zend_jit_trace.c:7832) loud abort stub deferred
+to the file-tail chunk. JIT stays
+degraded-disabled, no fake enable. Probe: trace2
+44 scenarios, C/Rust byte-identical 88,214 lines
+(same md5 7ded3368d2e4ec16c92a776e87d1b7d5;
+baseline 87,117 reproduced before scenarios).
+Coverage: opt 0/1 early-return bare tssa for five
+stop kinds, phase-1 indirect-var flagging matrix,
+opt2 simple/zero-VM/loop/recursive-call/
+recursive-ret phi paths, START_ENTER three
+variants, parent-trace seeding two variants, guard
+switch batches, packed guards, RECV_INIT,
+ENTER/BACK/INIT_CALL/DO_ICALL chains,
+INIT_DYNAMIC_CALL closure, CHECK_FUNC_ARG,
+MAX_FUNCS boundary (31 ENTERs, NULL at 30,
+num_op_arrays=30). NOT run: opt>=3 analyze1/2
+(loud abort stubs), debug dump (dump_trace abort
+stub), MAX_SSA_VAR (~8M vars),
+update_type_info FAILURE assert arm, unguarded
+-1-use reads (upstream UB, preserved not
+encoded), arena exhaustion. Probe incidents,
+recorded honestly: first full diff had 78 range
+overflow bytes from a jitlib stub bitwise-not
+scaffold bug, fixed and rerun identical; no
+suspected translation bug. Functional probe stubs
+mirrored both sides: zend_build_cfg family
+(single-block cfg, flag ORs proving wrapper call
+order), zend_ssa_rename_op subset,
+zend_update_type_info, zend_fetch_arg_info_type,
+zend_inference_propagate_range, zend_pass_function
+storage. VPS validation (validate-main r595,
+LOCK_WAIT_SECS=0, first run; sync first refused
+while pure line built, retried after): incremental
+four-binary build 94s, cdylib 0s, local tests
+first run 1,224/1,226 (A 796/798 incl. new e2e
+round595 passing, B 339/339, small 89/89; the
+2 failures are the two known environment diffs,
+cli-server bad-address wording and enchant
+provider order, named in local-tests.log).
+.phpt 19 chunks 1,175s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet only,
+explicitly not doing): oracle 20,237/295/2,233,
+rust 20,234/298, rust-only 7 first run (the
+rounds 567-594 list: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev merged
+(r594) in/out all empty. VPS disk 19G free of
+39G (target 1.9G); LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_trace.c remaining ~6,265 lines
+(use_var/allocate_registers 2829-3396 next),
+then zend_jit.c 4,139, zend_jit_vm_helpers.c
+1,427, zend_jit_helpers.c 3,498 + vm_helpers
+ABI + tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606 jit
+.phpt execution parity; phpinfo Rust identifier
++ H11 right after JIT completion, then Xdebug
+and the event extension (user queue
+2026-12-23). php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
