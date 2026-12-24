@@ -23825,7 +23825,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
                         return opline;
                     }
                     let mut _pz: *mut zval = param_0;
-                    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz as *mut zval);
                     }
                     zend_hash_add_new(
@@ -25103,7 +25103,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
                 (*return_value).u1.type_info = IS_REFERENCE_EX as uint32_t;
                 if IS_CONST == IS_CONST {
                     let mut _pz: *mut zval = retval_ptr;
-                    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz as *mut zval);
                     }
                 }
@@ -25528,7 +25528,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
             (*return_value).u1.type_info = IS_REFERENCE_EX as uint32_t;
             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
                 let mut _pz: *mut zval = retval_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
@@ -26211,7 +26211,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_CONST_HANDLER(
     }
     zend_exception_save();
     let mut _pz: *mut zval = value;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     zend_throw_exception_object(value);
@@ -26349,7 +26349,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CONST_HANDLER(
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         let mut _ref: *mut zend_reference = (if 0 != 0 {
@@ -33566,7 +33566,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
         if !(IS_CONST == IS_TMP_VAR) {
             if IS_CONST == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CONST == IS_CV {
@@ -40113,7 +40113,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
         if !(IS_CONST == IS_TMP_VAR) {
             if IS_CONST == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CONST == IS_CV {
@@ -42580,7 +42580,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
         if !(IS_CONST == IS_TMP_VAR) {
             if IS_CONST == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CONST == IS_CV {
@@ -46326,7 +46326,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
         if !(IS_CONST == IS_TMP_VAR) {
             if IS_CONST == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CONST == IS_CV {
@@ -52566,7 +52566,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_TMPVAR_HANDLER(
     }
     zend_exception_save();
     let mut _pz: *mut zval = value;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     zend_throw_exception_object(value);
@@ -65372,7 +65372,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
             (*return_value).u1.type_info = IS_REFERENCE_EX as uint32_t;
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = retval_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
@@ -65842,7 +65842,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         let mut _ref: *mut zend_reference = (if 0 != 0 {
@@ -68003,7 +68003,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_TMP_VAR == IS_CV {
@@ -69626,7 +69626,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_TMP_VAR == IS_CV {
@@ -71144,7 +71144,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_TMP_VAR == IS_CV {
@@ -72229,7 +72229,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_TMP_VAR == IS_CV {
@@ -73013,7 +73013,7 @@ unsafe extern "C" fn ZEND_BIND_LEXICAL_SPEC_TMP_CV_HANDLER(
             var = &raw mut (*(*var).value.ref_0).val as *mut zval;
         }
         let mut _pz: *mut zval = var;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
     }
@@ -73751,7 +73751,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
             (*return_value).u1.type_info = IS_REFERENCE_EX as uint32_t;
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = retval_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
@@ -74221,7 +74221,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         let mut _ref: *mut zend_reference = (if 0 != 0 {
@@ -84938,7 +84938,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_VAR == IS_CV {
@@ -93217,7 +93217,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_VAR == IS_CV {
@@ -99554,7 +99554,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_VAR == IS_CV {
@@ -107143,7 +107143,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_VAR == IS_CV {
@@ -129934,7 +129934,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
                 (*return_value).u1.type_info = IS_REFERENCE_EX as uint32_t;
                 if IS_CV == IS_CONST {
                     let mut _pz: *mut zval = retval_ptr;
-                    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz as *mut zval);
                     }
                 }
@@ -130432,7 +130432,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_CV_HANDLER(
     }
     zend_exception_save();
     let mut _pz: *mut zval = value;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     zend_throw_exception_object(value);
@@ -130459,7 +130459,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CV_HANDLER(
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         let mut _ref: *mut zend_reference = (if 0 != 0 {
@@ -143031,7 +143031,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
         if !(IS_CV == IS_TMP_VAR) {
             if IS_CV == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CV == IS_CV {
@@ -154573,7 +154573,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
         if !(IS_CV == IS_TMP_VAR) {
             if IS_CV == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CV == IS_CV {
@@ -160206,7 +160206,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
         if !(IS_CV == IS_TMP_VAR) {
             if IS_CV == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CV == IS_CV {
@@ -170913,7 +170913,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
         if !(IS_CV == IS_TMP_VAR) {
             if IS_CV == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if IS_CV == IS_CV {
