@@ -7459,7 +7459,7 @@ unsafe extern "C" fn zend_pre_incdec_property_zval(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
             && crate::zend_type_core::ptr_is_present(prop_info.is_null())
-            && (*prop_info).type_0.type_mask & MAY_BE_DOUBLE as uint32_t == 0
+            && crate::zend_type_core::type_mask_bit_clear((*prop_info).type_0.type_mask, MAY_BE_DOUBLE as uint32_t)
         {
             let mut val: zend_long = zend_throw_incdec_prop_error(prop_info, opline);
             let mut __z: *mut zval = prop;
@@ -7543,7 +7543,7 @@ unsafe extern "C" fn zend_post_incdec_property_zval(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
             && crate::zend_type_core::ptr_is_present(prop_info.is_null())
-            && (*prop_info).type_0.type_mask & MAY_BE_DOUBLE as uint32_t == 0
+            && crate::zend_type_core::type_mask_bit_clear((*prop_info).type_0.type_mask, MAY_BE_DOUBLE as uint32_t)
         {
             let mut val: zend_long = zend_throw_incdec_prop_error(prop_info, opline);
             let mut __z_0: *mut zval = prop;
@@ -9935,10 +9935,10 @@ unsafe extern "C" fn promotes_to_array(mut val: *mut zval) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn check_type_array_assignable(mut type_0: zend_type) -> bool {
-    if !(type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t) {
+    if !crate::zend_type_core::type_mask_bit_set(type_0.type_mask, _ZEND_TYPE_MASK as uint32_t) {
         return 1 as ::core::ffi::c_int != 0;
     }
-    return type_0.type_mask & MAY_BE_ARRAY as uint32_t != 0 as uint32_t;
+    return crate::zend_type_core::type_mask_bit_set(type_0.type_mask, MAY_BE_ARRAY as uint32_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_verify_ref_array_assignable(mut ref_0: *mut zend_reference) -> bool {
@@ -9998,8 +9998,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
             if zval_get_type(ptr) as ::core::ffi::c_int != IS_REFERENCE {
                 if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     if zval_get_type(ptr) as ::core::ffi::c_int == IS_UNDEF {
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_NULLABLE_BIT as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::type_mask_bit_set((*prop_info).type_0.type_mask, _ZEND_TYPE_NULLABLE_BIT as uint32_t)
                         {
                             zend_throw_access_uninit_prop_by_ref_error(prop_info);
                             if crate::zend_type_core::ptr_is_present(result.is_null()) {
@@ -10420,8 +10419,7 @@ unsafe extern "C" fn zend_fetch_property_address(
                     .offset(0 as ::core::ffi::c_int as isize)
                     as *mut zend_property_info;
                 if !prop_info_0.is_null()
-                    && (*prop_info_0).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                        != 0 as uint32_t
+                    && crate::zend_type_core::type_mask_bit_set((*prop_info_0).type_0.type_mask, _ZEND_TYPE_MASK as uint32_t)
                 {
                     !zend_handle_fetch_obj_flags(
                         result,
@@ -10998,7 +10996,7 @@ unsafe extern "C" fn i_zend_verify_type_assignable_zval(
     {
         return 1 as ::core::ffi::c_int;
     }
-    if type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
+    if crate::zend_type_core::type_mask_bit_set(type_0.type_mask, _ZEND_TYPE_KIND_MASK as uint32_t)
         && zv_type as ::core::ffi::c_int == IS_OBJECT
         && zend_check_and_resolve_property_or_class_constant_class_type(
             (*info).ce,
@@ -12557,8 +12555,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                         as *mut zend_object,
                 );
-            } else if (*(*call).func).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t
-                != 0
+            } else if crate::zend_type_core::fn_flag_bit_set((*(*call).func).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
             {
                 zend_string_release_ex(
                     (*(*call).func).common.function_name as *mut zend_string,
@@ -13263,7 +13260,7 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
                 }
                 return ::core::ptr::null_mut::<zend_execute_data>();
             }
-            if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, ZEND_ACC_STATIC as uint32_t) {
                 object_or_called_scope = (*object).ce as *mut ::core::ffi::c_void;
             } else {
                 call_info |= (ZEND_CALL_RELEASE_THIS | ZEND_CALL_HAS_THIS) as uint32_t;
@@ -13700,9 +13697,9 @@ unsafe extern "C" fn zend_get_arg_offset_by_name(
     ) {
         if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
             && ((*fbc).op_array.refcount.is_null()
-                || (*fbc).op_array.fn_flags & ZEND_ACC_CLOSURE as uint32_t == 0)
+                || crate::zend_type_core::fn_flag_mask_clear((*fbc).op_array.fn_flags, ZEND_ACC_CLOSURE as uint32_t))
             || (*fbc).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
-                && (*fbc).common.fn_flags & ZEND_ACC_USER_ARG_INFO as uint32_t == 0
+                && crate::zend_type_core::fn_flag_mask_clear((*fbc).common.fn_flags, ZEND_ACC_USER_ARG_INFO as uint32_t)
         {
             *cache_slot = unique_id;
             *(cache_slot.offset(1 as ::core::ffi::c_int as isize) as *mut uintptr_t) =
@@ -22175,7 +22172,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
     execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
-    (*call).func = (if (*fbc).op_array.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
+    (*call).func = (if crate::zend_type_core::fn_flag_bit_set((*fbc).op_array.fn_flags, ZEND_ACC_STATIC as uint32_t) {
         (*(*fbc).op_array.scope).__callstatic
     } else {
         (*(*fbc).op_array.scope).__call
@@ -22411,7 +22408,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
     execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
-    (*call).func = (if (*fbc).op_array.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
+    (*call).func = (if crate::zend_type_core::fn_flag_bit_set((*fbc).op_array.fn_flags, ZEND_ACC_STATIC as uint32_t) {
         (*(*fbc).op_array.scope).__callstatic
     } else {
         (*(*fbc).op_array.scope).__call
@@ -23488,8 +23485,7 @@ unsafe extern "C" fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
         }
         match current_block_55 {
             14642546203379309143 => {
-                if (*(*execute_data).func).op_array.fn_flags & ZEND_ACC_HAS_TYPE_HINTS as uint32_t
-                    != 0 as uint32_t
+                if crate::zend_type_core::fn_flag_bit_set((*(*execute_data).func).op_array.fn_flags, ZEND_ACC_HAS_TYPE_HINTS as uint32_t)
                 {
                     (*execute_data).opline = opline as *const zend_op;
                     if !zend_verify_recv_arg_type((*execute_data).func, arg_num, param)
@@ -23685,7 +23681,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
                     .wrapping_add((*(*execute_data).func).op_array.T)
                     as ::core::ffi::c_int) as isize,
         );
-        if (*arg_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_mask_bit_set((*arg_info).type_0.type_mask, _ZEND_TYPE_MASK as uint32_t) {
             (*execute_data).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 19 as ::core::ffi::c_int) as uint32_t;
             loop {
@@ -23758,7 +23754,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
             .arg_info
             .offset((*(*execute_data).func).common.num_args as isize)
             as *mut zend_arg_info;
-        if (*arg_info_0).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_mask_bit_set((*arg_info_0).type_0.type_mask, _ZEND_TYPE_MASK as uint32_t) {
             let mut __zv: *mut zval = params;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
             if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
@@ -41914,7 +41910,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CONST_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if (*ret_info).type_0.type_mask & MAY_BE_NULL as uint32_t != 0 {
+            if crate::zend_type_core::type_mask_bit_set((*ret_info).type_0.type_mask, MAY_BE_NULL as uint32_t) {
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             }
@@ -45706,8 +45702,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
     }
     IS_CV != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_CONST & (IS_VAR | IS_TMP_VAR) != 0
@@ -46051,7 +46046,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
         }
         func = fcc.function_handler;
         object_or_called_scope = fcc.called_scope as *mut ::core::ffi::c_void;
-        if (*func).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+        if crate::zend_type_core::fn_flag_bit_set((*func).common.fn_flags, ZEND_ACC_CLOSURE as uint32_t) {
             zend_gc_addref(
                 &raw mut (*((func as *mut ::core::ffi::c_char)
                     .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
@@ -46059,7 +46054,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
                     .gc,
             );
             call_info |= ZEND_CALL_CLOSURE as uint32_t;
-            if (*func).common.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::fn_flag_bit_set((*func).common.fn_flags, ZEND_ACC_FAKE_CLOSURE as uint32_t) {
                 call_info |= ZEND_CALL_FAKE_CLOSURE as uint32_t;
             }
             if !fcc.object.is_null() {
@@ -56441,8 +56436,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
     }
     IS_CONST != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
@@ -60480,8 +60474,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
         );
     }
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
@@ -64149,8 +64142,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
     }
     IS_CV != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_TMP_VAR) != 0
@@ -70570,7 +70562,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if (*ret_info).type_0.type_mask & MAY_BE_NULL as uint32_t != 0 {
+            if crate::zend_type_core::type_mask_bit_set((*ret_info).type_0.type_mask, MAY_BE_NULL as uint32_t) {
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             }
@@ -96950,7 +96942,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if (*ret_info).type_0.type_mask & MAY_BE_NULL as uint32_t != 0 {
+            if crate::zend_type_core::type_mask_bit_set((*ret_info).type_0.type_mask, MAY_BE_NULL as uint32_t) {
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             }
@@ -113263,8 +113255,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
     }
     IS_CONST != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
@@ -120044,8 +120035,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
         );
     }
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
@@ -127434,8 +127424,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     }
     IS_CV != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_UNUSED & (IS_VAR | IS_TMP_VAR) != 0
@@ -141745,8 +141734,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
     }
     IS_CONST != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
@@ -153804,8 +153792,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
         );
     }
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t
@@ -158409,7 +158396,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CV_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if (*ret_info).type_0.type_mask & MAY_BE_NULL as uint32_t != 0 {
+            if crate::zend_type_core::type_mask_bit_set((*ret_info).type_0.type_mask, MAY_BE_NULL as uint32_t) {
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             }
@@ -170052,8 +170039,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
     }
     IS_CV != IS_CONST;
     call_info = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-    if ((*fbc).common.fn_flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::fn_flag_bit_set((*fbc).common.fn_flags, (1 as uint32_t) << 4) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_CV & (IS_VAR | IS_TMP_VAR) != 0 && zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t

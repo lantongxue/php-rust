@@ -6148,6 +6148,13 @@ pub fn zval_type_flags_present(type_flags: i32) -> bool { type_flags != 0 }
 pub fn call_info_bit_clear(call_info: u32, bit: u32) -> bool { call_info & bit == 0 }
 /// Call-info type mask is IS_OBJECT (8).
 pub fn call_info_type_is_object(call_info: u32, type_mask: u32) -> bool { call_info & type_mask == 8 }
+
+/// Fn-flags bit is clear.
+pub fn fn_flag_mask_clear(fn_flags: u32, bit: u32) -> bool { fn_flags & bit == 0 }
+/// Type-mask bit is set.
+pub fn type_mask_bit_set(type_mask: u32, bit: u32) -> bool { type_mask & bit != 0 }
+/// Type-mask bit is clear.
+pub fn type_mask_bit_clear(type_mask: u32, bit: u32) -> bool { type_mask & bit == 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9572,5 +9579,13 @@ mod tests {
         assert!(!crate::call_info_bit_clear(1 << 17, 1 << 17));
         assert!(crate::call_info_type_is_object(8, 0xff));
         assert!(!crate::call_info_type_is_object(6, 0xff));
+    }
+
+    #[test]
+    fn fn_flag_type_mask_bit_cases() {
+        assert!(crate::fn_flag_mask_clear(0, 4));
+        assert!(!crate::fn_flag_mask_clear(4, 4));
+        assert!(crate::type_mask_bit_set(8, 8));
+        assert!(crate::type_mask_bit_clear(0, 8));
     }
 }
