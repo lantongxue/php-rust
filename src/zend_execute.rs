@@ -23062,7 +23062,7 @@ unsafe extern "C" fn zend_interrupt_helper_SPEC(
             let mut throw_op: *const zend_op =
                 executor_globals.opline_before_exception as *const zend_op;
             if !throw_op.is_null()
-                && (*throw_op).result_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0
+                && crate::zend_type_core::operand_is_tmp_or_var((*throw_op).result_type as ::core::ffi::c_int)
                 && (*throw_op).opcode as ::core::ffi::c_int != ZEND_ADD_ARRAY_ELEMENT
                 && (*throw_op).opcode as ::core::ffi::c_int != ZEND_ADD_ARRAY_UNPACK
                 && (*throw_op).opcode as ::core::ffi::c_int != ZEND_ROPE_INIT
@@ -24268,7 +24268,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_CONST_HANDLER(
             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
             as *mut zend_op;
     }
-    if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+    if crate::zend_type_core::operand_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(val as *mut zval);
     }
     if 1 as ::core::ffi::c_int != 0
@@ -24340,7 +24340,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_CONST_HANDLER(
     } else {
         opline = opline.offset(1);
     }
-    if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+    if crate::zend_type_core::operand_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(val as *mut zval);
     }
     if 1 as ::core::ffi::c_int != 0
@@ -52097,7 +52097,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_TMPVAR_HANDLER(
             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
             as *mut zend_op;
     }
-    if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+    if crate::zend_type_core::operand_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(val as *mut zval);
     }
     if 1 as ::core::ffi::c_int != 0
@@ -52168,7 +52168,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_TMPVAR_HANDLER(
     } else {
         opline = opline.offset(1);
     }
-    if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+    if crate::zend_type_core::operand_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(val as *mut zval);
     }
     if 1 as ::core::ffi::c_int != 0
@@ -75675,8 +75675,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                             as ::core::ffi::c_long
                             != 0
                         {
-                            if (*opline).result_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR)
-                                != 0
+                            if crate::zend_type_core::operand_is_tmp_or_var((*opline).result_type as ::core::ffi::c_int)
                             {
                                 (*((execute_data as *mut ::core::ffi::c_char)
                                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -75706,8 +75705,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                             as ::core::ffi::c_long
                             != 0
                         {
-                            if (*opline).result_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR)
-                                != 0
+                            if crate::zend_type_core::operand_is_tmp_or_var((*opline).result_type as ::core::ffi::c_int)
                             {
                                 (*((execute_data as *mut ::core::ffi::c_char)
                                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -128845,7 +128843,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_CV_HANDLER(
             .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
             as *mut zend_op;
     }
-    if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+    if crate::zend_type_core::operand_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(val as *mut zval);
     }
     if 1 as ::core::ffi::c_int != 0
@@ -128917,7 +128915,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_CV_HANDLER(
     } else {
         opline = opline.offset(1);
     }
-    if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+    if crate::zend_type_core::operand_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(val as *mut zval);
     }
     if 1 as ::core::ffi::c_int != 0
