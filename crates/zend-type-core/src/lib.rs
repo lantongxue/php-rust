@@ -4877,6 +4877,59 @@ pub fn resolve_class_name_kind(len_eq_self: bool,
     }
 }
 
+
+/// zend_execute.c typed-prop/check-type decisions:
+/// the assign guard covers readonly 1<<7 and the
+/// set-visibility mask 1<<10|1<<11|1<<12; readonly
+/// denies unless reinitable (extra bit 1<<1), which
+/// a successful assign clears; callable is mask bit
+/// 1<<12 with suppress-deprecations flag 1<<1 for
+/// internal calls; static hint is bit 1<<15; typed
+/// reference sources and internal return types reject
+/// the scalar fallback; recv args check when the low
+/// 25 mask bits are set.
+pub fn typed_prop_guard(flags: u32) -> bool {
+    flags & ((1 << 7) | (1 << 10) | (1 << 11)
+        | (1 << 12)) != 0
+}
+pub fn readonly_assign_denied(flags: u32, extra: u32)
+    -> bool {
+    flags & (1 << 7) != 0 && extra & (1 << 1) == 0
+}
+pub fn ppp_set_denied(flags: u32, has_access: bool)
+    -> bool {
+    flags & ((1 << 10) | (1 << 11) | (1 << 12)) != 0
+        && !has_access
+}
+pub fn prop_reinitable_clear(extra: u32) -> u32 {
+    extra & !(1 << 1)
+}
+pub fn instanceof_static_applies(ztype: i32,
+    scope_present: bool) -> bool {
+    ztype == 8 && scope_present
+}
+pub fn callable_hint(mask: u32) -> bool {
+    mask & (1 << 12) != 0
+}
+pub fn callable_suppress_flags(is_internal: bool)
+    -> u32 {
+    if is_internal { 1 << 1 } else { 0 }
+}
+pub fn static_hint(mask: u32) -> bool {
+    mask & (1 << 15) != 0
+}
+pub fn ref_typed_sources_reject(ref_present: bool,
+    sources_present: bool) -> bool {
+    ref_present && sources_present
+}
+pub fn internal_return_reject(is_internal: bool,
+    is_return: bool) -> bool {
+    is_internal && is_return
+}
+pub fn recv_arg_type_check(mask: u32) -> bool {
+    mask & ((1 << 25) - 1) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7301,5 +7354,32 @@ mod tests {
         assert_eq!(rk(true, true, false, false), 0);
         assert_eq!(rk(false, false, true, true), 1);
         assert_eq!(rk(true, false, true, false), 2);
+    }
+
+    #[test]
+    fn typed_prop_check_vectors() {
+        use super::{typed_prop_guard as tg,
+            readonly_assign_denied as rd,
+            ppp_set_denied as pd,
+            prop_reinitable_clear as pc,
+            instanceof_static_applies as ia,
+            callable_hint as ch,
+            callable_suppress_flags as cf,
+            static_hint as sh,
+            ref_typed_sources_reject as rr,
+            internal_return_reject as ir,
+            recv_arg_type_check as rc};
+        assert!(tg(1 << 7) && tg(1 << 11) && !tg(1));
+        assert!(rd(1 << 7, 0) && !rd(1 << 7, 2));
+        assert!(pd(1 << 12, false) && !pd(1 << 12, true));
+        assert_eq!(pc(7), 5);
+        assert!(ia(8, true) && !ia(7, true));
+        assert!(ch(1 << 12) && !ch(1 << 15));
+        assert_eq!(cf(true), 2);
+        assert_eq!(cf(false), 0);
+        assert!(sh(1 << 15) && !sh(1 << 12));
+        assert!(rr(true, true) && !rr(true, false));
+        assert!(ir(true, true) && !ir(true, false));
+        assert!(rc(16) && !rc(1 << 25));
     }
 }

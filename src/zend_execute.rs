@@ -5543,23 +5543,24 @@ unsafe extern "C" fn zend_assign_to_typed_prop(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*info).flags
-        & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
-            | ((1 as ::core::ffi::c_int) << 10 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int)) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if (*info).flags & ZEND_ACC_READONLY as uint32_t != 0
-            && (*property_val).u2.extra & IS_PROP_REINITABLE as uint32_t == 0
-        {
+    if crate::zend_type_core::typed_prop_guard(
+        (*info).flags,
+    ) {
+        if crate::zend_type_core::readonly_assign_denied(
+            (*info).flags,
+            (*property_val).u2.extra,
+        ) {
             zend_readonly_property_modification_error(info);
             return &raw mut executor_globals.uninitialized_zval;
         }
-        if (*info).flags & ZEND_ACC_PPP_SET_MASK as uint32_t != 0
-            && !zend_asymmetric_property_has_set_access(info as *const zend_property_info)
-        {
+        if crate::zend_type_core::ppp_set_denied(
+            (*info).flags,
+            (*info).flags & ZEND_ACC_PPP_SET_MASK as uint32_t
+                == 0
+                || zend_asymmetric_property_has_set_access(
+                    info as *const zend_property_info,
+                ),
+        ) {
             zend_asymmetric_visibility_property_modification_error(
                 info,
                 b"modify\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5567,10 +5568,9 @@ unsafe extern "C" fn zend_assign_to_typed_prop(
             return &raw mut executor_globals.uninitialized_zval;
         }
     }
-    if (zval_get_type(value) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(value) as ::core::ffi::c_int,
+    ) {
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
     }
     let mut _z1: *mut zval = &raw mut tmp;
@@ -5579,27 +5579,32 @@ unsafe extern "C" fn zend_assign_to_typed_prop(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::type_info_has_flags(_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     if !i_zend_verify_property_type(
         info,
         &raw mut tmp,
-        (*(*execute_data).func).common.fn_flags & (1 as uint32_t) << 31 as ::core::ffi::c_int
-            != 0 as uint32_t,
+        crate::zend_type_core::strict_types_flag(
+            (*(*execute_data).func).common.fn_flags,
+        ),
     ) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         zval_ptr_dtor(&raw mut tmp);
         return &raw mut executor_globals.uninitialized_zval;
     }
-    (*property_val).u2.extra &= !IS_PROP_REINITABLE as uint32_t;
+    (*property_val).u2.extra =
+        crate::zend_type_core::prop_reinitable_clear(
+            (*property_val).u2.extra,
+        );
     return zend_assign_to_variable_ex(
         property_val,
         &raw mut tmp,
         IS_TMP_VAR as zend_uchar,
-        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t,
+        crate::zend_type_core::strict_types_flag(
+            (*(*execute_data).func).common.fn_flags,
+        ),
         garbage_ptr,
     );
 }
@@ -5684,17 +5689,17 @@ unsafe extern "C" fn zend_check_type_slow(
     mut is_return_type: bool,
     mut is_internal: bool,
 ) -> bool {
-    if (*type_0).type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
-        && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
+    if crate::zend_type_core::class_type_check_applies(
+        (*type_0).type_mask,
+        zval_get_type(arg) as ::core::ffi::c_int,
+    ) {
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-        if ((*type_0).type_mask & (1 as uint32_t) << 22 as ::core::ffi::c_int != 0 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
-            if (*type_0).type_mask & _ZEND_TYPE_INTERSECTION_BIT as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_mask_is_list(
+            (*type_0).type_mask,
+        ) {
+            if crate::zend_type_core::type_mask_is_intersection(
+                (*type_0).type_mask,
+            ) {
                 return zend_check_intersection_type_from_list(
                     (*type_0).ptr as *mut zend_type_list,
                     (*(*arg).value.obj).ce as *mut zend_class_entry,
@@ -5707,9 +5712,9 @@ unsafe extern "C" fn zend_check_type_slow(
                     _list.offset((*((*type_0).ptr as *mut zend_type_list)).num_types as isize);
                 while _list < _end {
                     list_type = _list;
-                    if (*list_type).type_mask & _ZEND_TYPE_INTERSECTION_BIT as uint32_t
-                        != 0 as uint32_t
-                    {
+                    if crate::zend_type_core::type_mask_is_intersection(
+                        (*list_type).type_mask,
+                    ) {
                         if zend_check_intersection_type_from_list(
                             (*list_type).ptr as *mut zend_type_list,
                             (*(*arg).value.obj).ce as *mut zend_class_entry,
@@ -5718,10 +5723,14 @@ unsafe extern "C" fn zend_check_type_slow(
                         }
                     } else {
                         ce = zend_fetch_ce_from_type(list_type);
-                        if !ce.is_null()
-                            && instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                                != 0
-                        {
+                        if crate::zend_type_core::union_member_ok(
+                            !ce.is_null(),
+                            !ce.is_null()
+                                && instanceof_function(
+                                    (*(*arg).value.obj).ce,
+                                    ce,
+                                ),
+                        ) {
                             return true_0 != 0;
                         }
                     }
@@ -5730,37 +5739,46 @@ unsafe extern "C" fn zend_check_type_slow(
             }
         } else {
             ce = zend_fetch_ce_from_type(type_0);
-            if !ce.is_null()
-                && instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int != 0
-            {
+            if crate::zend_type_core::union_member_ok(
+                !ce.is_null(),
+                !ce.is_null()
+                    && instanceof_function(
+                        (*(*arg).value.obj).ce,
+                        ce,
+                    ),
+            ) {
                 return true_0 != 0;
             }
         }
     }
     let type_mask: uint32_t = (*type_0).type_mask;
-    if type_mask & MAY_BE_CALLABLE as uint32_t != 0
+    if crate::zend_type_core::callable_hint(type_mask)
         && zend_is_callable(
             arg,
-            (if is_internal as ::core::ffi::c_int != 0 {
-                IS_CALLABLE_SUPPRESS_DEPRECATIONS
-            } else {
-                0 as ::core::ffi::c_int
-            }) as uint32_t,
+            crate::zend_type_core::callable_suppress_flags(
+                is_internal,
+            ),
             ::core::ptr::null_mut::<*mut zend_string>(),
         ) as ::core::ffi::c_int
             != 0
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if type_mask & MAY_BE_STATIC as uint32_t != 0
+    if crate::zend_type_core::static_hint(type_mask)
         && zend_value_instanceof_static(arg) as ::core::ffi::c_int != 0
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if !ref_0.is_null() && !(*ref_0).sources.ptr.is_null() {
+    if crate::zend_type_core::ref_typed_sources_reject(
+        !ref_0.is_null(),
+        !ref_0.is_null() && !(*ref_0).sources.ptr.is_null(),
+    ) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if is_internal as ::core::ffi::c_int != 0 && is_return_type as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::internal_return_reject(
+        is_internal,
+        is_return_type,
+    ) {
         return 0 as ::core::ffi::c_int != 0;
     }
     return zend_verify_scalar_type_hint(
@@ -5797,17 +5815,16 @@ unsafe extern "C" fn zend_check_type(
     mut is_internal: bool,
 ) -> bool {
     let mut ref_0: *const zend_reference = ::core::ptr::null::<zend_reference>();
-    if (zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(arg) as ::core::ffi::c_int,
+    ) {
         ref_0 = (*arg).value.ref_0;
         arg = &raw mut (*(*arg).value.ref_0).val as *mut zval;
     }
-    if ((*type_0).type_mask & (1 as uint32_t) << zval_get_type(arg) as ::core::ffi::c_int
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::type_mask_direct_match(
+        (*type_0).type_mask,
+        zval_get_type(arg) as ::core::ffi::c_int,
+    ) {
         return 1 as ::core::ffi::c_int != 0;
     }
     return zend_check_type_slow(type_0, arg, ref_0, is_return_type, is_internal);
@@ -5833,7 +5850,9 @@ unsafe extern "C" fn zend_verify_recv_arg_type(
         .arg_info
         .offset(arg_num.wrapping_sub(1 as uint32_t) as isize)
         as *mut zend_arg_info;
-    if (*cur_arg_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+    if crate::zend_type_core::recv_arg_type_check(
+        (*cur_arg_info).type_0.type_mask,
+    )
         && !zend_check_type(
             &raw const (*cur_arg_info).type_0,
             arg,
