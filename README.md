@@ -10,48 +10,55 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 586 轮）
+## 当前状态（2026-12-24，第 587 轮）
 
-- 第 586 轮完成：**OPcache JIT——
-  zend_jit_ir chunk 6**（JIT 本身仍降级
+- 第 587 轮完成：**OPcache JIT——
+  zend_jit_ir chunk 7**（JIT 本身仍降级
   禁用，不假装启用）。zend_jit_ir.c
-  6289-7602 行（1,314 行 C）忠实翻译进
+  7603-8860 行（1,258 行 C）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 11,275 行）：zval deref/indirect-
-  deref 辅助、zend_jit_simple_assign、
-  assign_to_variable_call、
-  assign_to_variable（真身替换第 582 轮
-  响亮 abort stub）、qm_assign、assign、
-  cmp_op、cmp_long_long/long_double/
-  double_long/double_double/slow、cmp、
-  identical；zend_jit_is_constant_cmp_
-  long_long（zend_jit.c:175-247）随本轮
-  一并翻译。延后并明记响亮 abort stub：
-  八个 zend_jit_assign_*_to_typed_ref(2)
-  helpers（helpers chunk，构建器只取
-  地址）。单元探针扩 51 个 jitir6 场景，
-  与 C 版逐字节一致（44,753 行）。
+  （现 13,732 行）：bool_jmpznz、defined、
+  escape_if_undef、restore_zval、
+  guard_fetch_result_type、fetch_constant、
+  type_check、isset_isempty_cv、
+  stack_check、free_trampoline、
+  push_call_frame、func_guard、
+  init_fcall_guard；get_ssa_var_info 与
+  zend_vm_calc_used_stack 随本轮一并翻译。
+  延后并明记响亮 abort stub：
+  nan_coerced_to_type_warning、
+  check_constant、get_constant、
+  free_trampoline/extend_stack/
+  int_extend_stack/init_func_run_time_
+  cache helpers 与带签名的
+  is_persistent_constant。ir_CONST_ADDR
+  按上游宏统一为去重的 jit_CONST_ADDR
+  （含第 586 轮 8 处 exit 地址修正）。
+  单元探针扩 56 个 jitir7 场景，与 C 版
+  逐字节一致（46,433 行）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 111 秒，本地测试
-  1,215/1,217 首跑（A 787/789 含新 e2e
+  增量四二进制构建 98 秒，本地测试
+  1,216/1,218 首跑（A 788/790 含新 e2e
   通过、B 339/339、小目标 89/89；2 个
   失败为 cli-server 坏地址文案、enchant
-  provider 顺序两个环境差异）。VPS 盘
-  剩 22G/39G。
+  provider 顺序两个环境差异；首跑
+  scanner 构建因 e2e 拼接转义错误失败，
+  修正后单独补跑本地测试，.phpt 数字
+  取首跑）。VPS 盘剩 22G/39G。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,198 秒）：C 版 20,237 过 / 295 失败 /
+  1,184 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败 **7**（与第 567-585 轮同一
+  Rust 独有失败 **7**（与第 567-586 轮同一
   名单：6 个 mysqli ghsa 假服务器已知抖动
   类 + 1 个 cli-server IPv4 错误文案环境
   差异），oracle 独有 4，双边同失败 291；
   rust-only 与上一轮 merged 相比进出
   名单全空。
-- 下一步：zend_jit_ir chunk 7 起继续
-  （zend_jit_ir.c 余约 10,603 行、
+- 下一步：zend_jit_ir chunk 8 起继续
+  （zend_jit_ir.c 余约 9,345 行、
   zend_jit_trace.c 9,081、zend_jit.c 4,139、
   zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
