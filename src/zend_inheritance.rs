@@ -2754,7 +2754,7 @@ unsafe extern "C" fn zend_duplicate_internal_function(
         );
         (*new_function).common.fn_flags |= ZEND_ACC_ARENA_ALLOCATED as uint32_t;
     }
-    if !(*new_function).common.function_name.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::ptr_is_present((*new_function).common.function_name.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         zend_string_addref((*new_function).common.function_name as *mut zend_string);
@@ -2772,10 +2772,10 @@ unsafe extern "C" fn zend_duplicate_function(
     {
         return zend_duplicate_internal_function(func, ce);
     } else {
-        if !(*func).op_array.refcount.is_null() {
+        if crate::zend_type_core::ptr_is_present((*func).op_array.refcount.is_null()) {
             *(*func).op_array.refcount = (*(*func).op_array.refcount).wrapping_add(1);
         }
-        if !(*func).op_array.function_name.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::ptr_is_present((*func).op_array.function_name.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_string_addref((*func).op_array.function_name as *mut zend_string);
@@ -2891,7 +2891,7 @@ unsafe extern "C" fn resolve_class_name(
                 .val as *mut ::core::ffi::c_char,
             (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
         ) == 0
-        && !(*scope).c2rust_unnamed.parent.is_null()
+        && crate::zend_type_core::ptr_is_present((*scope).c2rust_unnamed.parent.is_null())
     {
         if (*scope).ce_flags & ZEND_ACC_RESOLVED_PARENT as uint32_t != 0 {
             return (*(*scope).c2rust_unnamed.parent).name;
@@ -2924,7 +2924,7 @@ unsafe extern "C" fn class_visible(mut ce: *const zend_class_entry) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn register_unresolved_class(mut name: *mut zend_string) {
-    if compiler_globals.delayed_autoloads.is_null() {
+    if crate::zend_type_core::ptr_is_absent(compiler_globals.delayed_autoloads.is_null()) {
         compiler_globals.delayed_autoloads = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -3071,7 +3071,7 @@ unsafe extern "C" fn unlinked_instanceof(
     if (*ce1).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
         return instanceof_function(ce1, ce2);
     }
-    if !(*ce1).c2rust_unnamed.parent.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce1).c2rust_unnamed.parent.is_null()) {
         let mut parent_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         if (*ce1).ce_flags & ZEND_ACC_RESOLVED_PARENT as uint32_t != 0 {
             parent_ce = (*ce1).c2rust_unnamed.parent as *mut zend_class_entry;
@@ -3158,7 +3158,7 @@ unsafe extern "C" fn track_class_dependency(
     mut class_name: *mut zend_string,
 ) {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if compiler_globals.current_linking_class.is_null()
+    if crate::zend_type_core::ptr_is_absent(compiler_globals.current_linking_class.is_null())
         || ce == compiler_globals.current_linking_class
     {
         return;
@@ -3875,7 +3875,7 @@ unsafe extern "C" fn zend_get_function_declaration(
             b"& \0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*fptr).common.scope.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fptr).common.scope.is_null()) {
         if (*(*fptr).common.scope).ce_flags & ZEND_ACC_ANON_CLASS as uint32_t != 0 {
             smart_str_appends(
                 &raw mut str,
@@ -3895,7 +3895,7 @@ unsafe extern "C" fn zend_get_function_declaration(
     }
     smart_str_append(&raw mut str, (*fptr).common.function_name);
     smart_str_appendc(&raw mut str, '(' as i32 as ::core::ffi::c_char);
-    if !(*fptr).common.arg_info.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fptr).common.arg_info.is_null()) {
         let mut num_args: uint32_t = 0;
         let mut required: uint32_t = 0;
         let mut arg_info: *mut zend_arg_info = (*fptr).common.arg_info;
@@ -4293,7 +4293,7 @@ unsafe extern "C" fn do_inheritance_check_on_method(
             func_filename(child),
             func_lineno(child),
             b"Cannot override final method %s::%s()\0" as *const u8 as *const ::core::ffi::c_char,
-            if crate::zend_type_core::ptr_is_present(parent.is_null()) && !(*parent).common.scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(parent.is_null()) && crate::zend_type_core::ptr_is_present((*parent).common.scope.is_null()) {
                 &raw mut (*(*(*parent).common.scope).name).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -4319,14 +4319,14 @@ unsafe extern "C" fn do_inheritance_check_on_method(
                 func_lineno(child),
                 b"Cannot make non static method %s::%s() static in class %s\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if crate::zend_type_core::ptr_is_present(parent.is_null()) && !(*parent).common.scope.is_null() {
+                if crate::zend_type_core::ptr_is_present(parent.is_null()) && crate::zend_type_core::ptr_is_present((*parent).common.scope.is_null()) {
                     &raw mut (*(*(*parent).common.scope).name).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
                 &raw mut (*(*child).common.function_name).val as *mut ::core::ffi::c_char,
-                if crate::zend_type_core::ptr_is_present(child.is_null()) && !(*child).common.scope.is_null() {
+                if crate::zend_type_core::ptr_is_present(child.is_null()) && crate::zend_type_core::ptr_is_present((*child).common.scope.is_null()) {
                     &raw mut (*(*(*child).common.scope).name).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
@@ -4340,14 +4340,14 @@ unsafe extern "C" fn do_inheritance_check_on_method(
                 func_lineno(child),
                 b"Cannot make static method %s::%s() non static in class %s\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if crate::zend_type_core::ptr_is_present(parent.is_null()) && !(*parent).common.scope.is_null() {
+                if crate::zend_type_core::ptr_is_present(parent.is_null()) && crate::zend_type_core::ptr_is_present((*parent).common.scope.is_null()) {
                     &raw mut (*(*(*parent).common.scope).name).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
                 &raw mut (*(*child).common.function_name).val as *mut ::core::ffi::c_char,
-                if crate::zend_type_core::ptr_is_present(child.is_null()) && !(*child).common.scope.is_null() {
+                if crate::zend_type_core::ptr_is_present(child.is_null()) && crate::zend_type_core::ptr_is_present((*child).common.scope.is_null()) {
                     &raw mut (*(*(*child).common.scope).name).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
@@ -4371,14 +4371,14 @@ unsafe extern "C" fn do_inheritance_check_on_method(
             func_lineno(child),
             b"Cannot make non abstract method %s::%s() abstract in class %s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            if crate::zend_type_core::ptr_is_present(parent.is_null()) && !(*parent).common.scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(parent.is_null()) && crate::zend_type_core::ptr_is_present((*parent).common.scope.is_null()) {
                 &raw mut (*(*(*parent).common.scope).name).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
             &raw mut (*(*child).common.function_name).val as *mut ::core::ffi::c_char,
-            if crate::zend_type_core::ptr_is_present(child.is_null()) && !(*child).common.scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(child.is_null()) && crate::zend_type_core::ptr_is_present((*child).common.scope.is_null()) {
                 &raw mut (*(*(*child).common.scope).name).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -4409,7 +4409,7 @@ unsafe extern "C" fn do_inheritance_check_on_method(
         }
         (*child).common.fn_flags |= ZEND_ACC_CHANGED as uint32_t;
     }
-    proto = if !(*parent).common.prototype.is_null() {
+    proto = if crate::zend_type_core::ptr_is_present((*parent).common.prototype.is_null()) {
         (*parent).common.prototype
     } else {
         parent
@@ -4456,7 +4456,7 @@ unsafe extern "C" fn do_inheritance_check_on_method(
             func_lineno(child),
             b"Access level to %s::%s() must be %s (as in class %s)%s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            if crate::zend_type_core::ptr_is_present(child.is_null()) && !(*child).common.scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(child.is_null()) && crate::zend_type_core::ptr_is_present((*child).common.scope.is_null()) {
                 &raw mut (*(*(*child).common.scope).name).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -4464,7 +4464,7 @@ unsafe extern "C" fn do_inheritance_check_on_method(
             },
             &raw mut (*(*child).common.function_name).val as *mut ::core::ffi::c_char,
             zend_visibility_string(parent_flags),
-            if crate::zend_type_core::ptr_is_present(parent.is_null()) && !(*parent).common.scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(parent.is_null()) && crate::zend_type_core::ptr_is_present((*parent).common.scope.is_null()) {
                 &raw mut (*(*(*parent).common.scope).name).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -4775,7 +4775,7 @@ unsafe extern "C" fn inherit_property_hook(
         *fresh7 = zend_duplicate_function(parent, ce);
         return;
     }
-    (*child).common.prototype = if !(*parent).common.prototype.is_null() {
+    (*child).common.prototype = if crate::zend_type_core::ptr_is_present((*parent).common.prototype.is_null()) {
         (*parent).common.prototype
     } else {
         parent
@@ -5451,7 +5451,7 @@ pub unsafe extern "C" fn zend_build_properties_info_table(mut ce: *mut zend_clas
         0 as ::core::ffi::c_int,
         size,
     );
-    if !(*ce).c2rust_unnamed.parent.is_null()
+    if crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null())
         && (*(*ce).c2rust_unnamed.parent).default_properties_count != 0 as ::core::ffi::c_int
     {
         let mut parent_table: *mut *mut zend_property_info =
@@ -5797,7 +5797,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             &raw mut (*(*parent_ce).name).val as *mut ::core::ffi::c_char,
         );
     }
-    if !(*ce).c2rust_unnamed.parent_name.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null()) {
         zend_string_release_ex(
             (*ce).c2rust_unnamed.parent_name as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
@@ -7323,7 +7323,7 @@ pub unsafe extern "C" fn zend_do_implement_interface(
 ) {
     let mut ignore: bool = false_0 != 0;
     let mut current_iface_num: uint32_t = (*ce).num_interfaces;
-    let mut parent_iface_num: uint32_t = if !(*ce).c2rust_unnamed.parent.is_null() {
+    let mut parent_iface_num: uint32_t = if crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
         (*(*ce).c2rust_unnamed.parent).num_interfaces
     } else {
         0 as uint32_t
@@ -7419,7 +7419,7 @@ unsafe extern "C" fn zend_do_implement_interfaces(
     mut ce: *mut zend_class_entry,
     mut interfaces: *mut *mut zend_class_entry,
 ) {
-    let mut num_parent_interfaces: uint32_t = if !(*ce).c2rust_unnamed.parent.is_null() {
+    let mut num_parent_interfaces: uint32_t = if crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
         (*(*ce).c2rust_unnamed.parent).num_interfaces
     } else {
         0 as uint32_t
@@ -7568,7 +7568,7 @@ pub unsafe extern "C" fn zend_inheritance_check_override(mut ce: *const zend_cla
                     (*f).op_array.line_start,
                     b"%s::%s() has #[\\Override] attribute, but no matching parent method exists\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    if !f.is_null() && !(*f).common.scope.is_null() {
+                    if !f.is_null() && crate::zend_type_core::ptr_is_present((*f).common.scope.is_null()) {
                         &raw mut (*(*(*f).common.scope).name).val as *mut ::core::ffi::c_char
                             as *const ::core::ffi::c_char
                     } else {
@@ -7621,7 +7621,7 @@ pub unsafe extern "C" fn zend_inheritance_check_override(mut ce: *const zend_cla
                             (*f_0).op_array.line_start,
                             b"%s::%s() has #[\\Override] attribute, but no matching parent method exists\0"
                                 as *const u8 as *const ::core::ffi::c_char,
-                            if !f_0.is_null() && !(*f_0).common.scope.is_null() {
+                            if !f_0.is_null() && crate::zend_type_core::ptr_is_present((*f_0).common.scope.is_null()) {
                                 &raw mut (*(*(*f_0).common.scope).name).val
                                     as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
                             } else {
@@ -7749,7 +7749,7 @@ unsafe extern "C" fn zend_fixup_trait_method(
             (*ce).ce_flags |= ZEND_ACC_IMPLICIT_ABSTRACT_CLASS as uint32_t;
         }
         if (*fn_0).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-            && !(*fn_0).op_array.static_variables.is_null()
+            && crate::zend_type_core::ptr_is_present((*fn_0).op_array.static_variables.is_null())
         {
             (*ce).ce_flags |= ZEND_HAS_STATIC_IN_METHODS as uint32_t;
         }
@@ -9564,7 +9564,7 @@ unsafe extern "C" fn get_or_init_obligations_for_class(
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: zend_ulong = 0;
-    if compiler_globals.delayed_variance_obligations.is_null() {
+    if crate::zend_type_core::ptr_is_absent(compiler_globals.delayed_variance_obligations.is_null()) {
         compiler_globals.delayed_variance_obligations = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -10258,7 +10258,7 @@ unsafe extern "C" fn load_delayed_classes(mut ce: *const zend_class_entry) {
         zend_hash_del(delayed_autoloads, name as *mut zend_string);
         zend_lookup_class(name);
         zend_string_release(name as *mut zend_string);
-        if !executor_globals.exception.is_null() {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_exception_uncaught_error(
                 b"During inheritance of %s, while autoloading %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10301,7 +10301,7 @@ unsafe extern "C" fn resolve_delayed_variance_obligations(mut ce: *mut zend_clas
     zend_hash_index_del(all_obligations, num_key);
 }
 unsafe extern "C" fn check_unrecoverable_load_failure(mut ce: *const zend_class_entry) {
-    if !compiler_globals.unlinked_uses.is_null()
+    if crate::zend_type_core::ptr_is_present(compiler_globals.unlinked_uses.is_null())
         && zend_hash_index_del(
             compiler_globals.unlinked_uses,
             ce as uintptr_t as zend_long as zend_ulong,
@@ -11842,7 +11842,7 @@ pub unsafe extern "C" fn zend_do_link_class(
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut use_heap: bool = false;
     use_heap = true_0 != 0;
-    if !(*ce).c2rust_unnamed.parent_name.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null()) {
         parent = zend_fetch_class_by_name(
             (*ce).c2rust_unnamed.parent_name,
             lc_parent_name,
@@ -12083,7 +12083,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 != 0
             {
                 zend_use_of_deprecated_trait(trait_0, (*ce).name);
-                if !executor_globals.exception.is_null() as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -12195,7 +12195,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 as *mut zval;
             (*zv).value.ce = ce as *mut zend_class_entry;
         }
-        if !compiler_globals.unlinked_uses.is_null() {
+        if crate::zend_type_core::ptr_is_present(compiler_globals.unlinked_uses.is_null()) {
             zend_hash_index_del(
                 compiler_globals.unlinked_uses,
                 ce as uintptr_t as zend_long as zend_ulong,
@@ -12803,14 +12803,14 @@ pub unsafe extern "C" fn zend_do_link_class(
         (*ce).ce_flags |= ZEND_ACC_LINKED as uint32_t;
     } else {
         (*ce).ce_flags |= ZEND_ACC_NEARLY_LINKED as uint32_t;
-        if !compiler_globals.current_linking_class.is_null() {
+        if crate::zend_type_core::ptr_is_present(compiler_globals.current_linking_class.is_null()) {
             (*ce).ce_flags |= ZEND_ACC_CACHEABLE as uint32_t;
         }
         load_delayed_classes(ce);
         if (*ce).ce_flags & ZEND_ACC_UNRESOLVED_VARIANCE as uint32_t != 0 {
             resolve_delayed_variance_obligations(ce);
         }
-        if !compiler_globals.unlinked_uses.is_null()
+        if crate::zend_type_core::ptr_is_present(compiler_globals.unlinked_uses.is_null())
             && zend_hash_index_exists(
                 compiler_globals.unlinked_uses,
                 ce as uintptr_t as zend_long as zend_ulong,
@@ -12826,7 +12826,7 @@ pub unsafe extern "C" fn zend_do_link_class(
         }
     }
     let mut was_cacheable: bool = is_cacheable != 0;
-    if compiler_globals.current_linking_class.is_null() {
+    if crate::zend_type_core::ptr_is_absent(compiler_globals.current_linking_class.is_null()) {
         is_cacheable = 0 as uint32_t;
     }
     compiler_globals.current_linking_class = orig_linking_class;
