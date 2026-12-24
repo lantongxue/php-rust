@@ -27025,7 +27025,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
             return opline;
         }
     }
-    if IS_CONST & IS_CONST != 0 {
+    if crate::zend_type_core::operand_has_const_bit(IS_CONST) {
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     } else {
@@ -27421,7 +27421,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     }
-    if (*opline).op1_type as ::core::ffi::c_int & IS_CONST != 0 {
+    if crate::zend_type_core::operand_has_const_bit((*opline).op1_type as ::core::ffi::c_int) {
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     } else {
@@ -28287,7 +28287,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
     if IS_CONST & (IS_VAR | IS_CV) != 0
         && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
     {
-        if IS_CONST & IS_VAR != 0 {
+        if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
             ref_0 = (*value).value.ref_0;
         }
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
@@ -28313,7 +28313,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
             if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) {
                 zval_addref_p(result as *mut zval);
             }
-        } else if IS_CONST & IS_VAR != 0 && !ref_0.is_null() {
+        } else if crate::zend_type_core::operand_has_var_bit(IS_CONST) && !ref_0.is_null() {
             if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -28417,7 +28417,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
         }
         return opline;
     }
-    if IS_CONST & IS_VAR != 0 && !ref_0.is_null() {
+    if crate::zend_type_core::operand_has_var_bit(IS_CONST) && !ref_0.is_null() {
         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -31176,7 +31176,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if IS_CONST & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_CONST) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if IS_CONST & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -32298,7 +32298,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if IS_CONST & IS_VAR != 0 {
+                    if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
                         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -38072,7 +38072,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if IS_CONST & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_CONST) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if IS_CONST & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -39199,7 +39199,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if IS_CONST & IS_VAR != 0 {
+                    if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
                         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -44301,7 +44301,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if IS_CONST & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_CONST) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if IS_CONST & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -45411,7 +45411,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if IS_CONST & IS_VAR != 0 {
+                    if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
                         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -53038,7 +53038,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
     );
-    if (IS_TMP_VAR | IS_VAR) & IS_CONST != 0 {
+    if crate::zend_type_core::operand_has_const_bit(IS_TMP_VAR | IS_VAR) {
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     } else {
@@ -55032,7 +55032,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if (IS_TMP_VAR | IS_VAR) & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_TMP_VAR | IS_VAR) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -59047,7 +59047,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if (IS_TMP_VAR | IS_VAR) & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_TMP_VAR | IS_VAR) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -62742,7 +62742,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if (IS_TMP_VAR | IS_VAR) & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_TMP_VAR | IS_VAR) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -66755,7 +66755,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
     if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
         && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
     {
-        if IS_TMP_VAR & IS_VAR != 0 {
+        if crate::zend_type_core::operand_has_var_bit(IS_TMP_VAR) {
             ref_0 = (*value).value.ref_0;
         }
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
@@ -66781,7 +66781,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
             if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) {
                 zval_addref_p(result as *mut zval);
             }
-        } else if IS_TMP_VAR & IS_VAR != 0 && !ref_0.is_null() {
+        } else if crate::zend_type_core::operand_has_var_bit(IS_TMP_VAR) && !ref_0.is_null() {
             if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -66885,7 +66885,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
         }
         return opline;
     }
-    if IS_TMP_VAR & IS_VAR != 0 && !ref_0.is_null() {
+    if crate::zend_type_core::operand_has_var_bit(IS_TMP_VAR) && !ref_0.is_null() {
         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -76071,7 +76071,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
     value = _get_zval_ptr_var((*opline).op1.var, execute_data);
     if IS_VAR & (IS_VAR | IS_CV) != 0 && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
     {
-        if IS_VAR & IS_VAR != 0 {
+        if crate::zend_type_core::operand_has_var_bit(IS_VAR) {
             ref_0 = (*value).value.ref_0;
         }
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
@@ -76097,7 +76097,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
             if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) {
                 zval_addref_p(result as *mut zval);
             }
-        } else if IS_VAR & IS_VAR != 0 && !ref_0.is_null() {
+        } else if crate::zend_type_core::operand_has_var_bit(IS_VAR) && !ref_0.is_null() {
             if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -76201,7 +76201,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
         }
         return opline;
     }
-    if IS_VAR & IS_VAR != 0 && !ref_0.is_null() {
+    if crate::zend_type_core::operand_has_var_bit(IS_VAR) && !ref_0.is_null() {
         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -130568,7 +130568,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
             return opline;
         }
     }
-    if IS_CV & IS_CONST != 0 {
+    if crate::zend_type_core::operand_has_const_bit(IS_CV) {
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     } else {
@@ -131428,7 +131428,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
     if IS_CV & (IS_VAR | IS_CV) != 0 && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
-        if IS_CV & IS_VAR != 0 {
+        if crate::zend_type_core::operand_has_var_bit(IS_CV) {
             ref_0 = (*value).value.ref_0;
         }
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
@@ -131454,7 +131454,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
             if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) {
                 zval_addref_p(result as *mut zval);
             }
-        } else if IS_CV & IS_VAR != 0 && !ref_0.is_null() {
+        } else if crate::zend_type_core::operand_has_var_bit(IS_CV) && !ref_0.is_null() {
             if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -131558,7 +131558,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
         }
         return opline;
     }
-    if IS_CV & IS_VAR != 0 && !ref_0.is_null() {
+    if crate::zend_type_core::operand_has_var_bit(IS_CV) && !ref_0.is_null() {
         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -135423,7 +135423,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if IS_CV & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_CV) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if IS_CV & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -141357,7 +141357,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if IS_CV & IS_VAR != 0 {
+                    if crate::zend_type_core::operand_has_var_bit(IS_CV) {
                         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -147589,7 +147589,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if IS_CV & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_CV) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if IS_CV & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -153386,7 +153386,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if IS_CV & IS_VAR != 0 {
+                    if crate::zend_type_core::operand_has_var_bit(IS_CV) {
                         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -163715,7 +163715,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                     .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
                                 let mut call_info: uint32_t =
                                     (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_HAS_THIS) as uint32_t;
-                                if IS_CV & IS_CV != 0 {
+                                if crate::zend_type_core::operand_has_cv_bit(IS_CV) {
                                     zend_gc_addref(&raw mut (*zobj).gc);
                                 }
                                 if IS_CV & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
@@ -169638,7 +169638,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if IS_CV & IS_VAR != 0 {
+                    if crate::zend_type_core::operand_has_var_bit(IS_CV) {
                         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
