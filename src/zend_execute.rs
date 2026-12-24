@@ -6716,21 +6716,20 @@ unsafe extern "C" fn get_deprecation_suffix_from_attribute(
 #[no_mangle]
 pub unsafe extern "C" fn zend_deprecated_function(mut fbc: *const zend_function) {
     let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
-    if get_deprecation_suffix_from_attribute(
-        (*fbc).common.attributes,
-        (*fbc).common.scope,
-        &raw mut message_suffix,
-    ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::suffix_lookup_failed(
+        get_deprecation_suffix_from_attribute(
+            (*fbc).common.attributes,
+            (*fbc).common.scope,
+            &raw mut message_suffix,
+        ) as ::core::ffi::c_int,
+    ) {
         return;
     }
     let mut code: ::core::ffi::c_int =
-        if (*fbc).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
-            E_DEPRECATED
-        } else {
-            E_USER_DEPRECATED
-        };
+        crate::zend_type_core::deprecated_error_code(
+            (*fbc).type_0 as ::core::ffi::c_int
+                == ZEND_INTERNAL_FUNCTION,
+        );
     if !(*fbc).common.scope.is_null() {
         zend_error_unchecked(
             code,
@@ -6755,7 +6754,11 @@ unsafe extern "C" fn get_nodiscard_suffix_from_attribute(
     mut message_suffix: *mut *mut zend_string,
 ) -> zend_result {
     *message_suffix = zend_empty_string as *mut zend_string;
-    if attributes.is_null() {
+    if !crate::zend_type_core::attribute_suffix_applies(
+        !attributes.is_null(),
+        true,
+        1,
+    ) {
         return SUCCESS;
     }
     let mut nodiscard: *mut zend_attribute = zend_get_attribute_str(
@@ -6763,10 +6766,15 @@ unsafe extern "C" fn get_nodiscard_suffix_from_attribute(
         b"nodiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
     );
-    if nodiscard.is_null() {
-        return SUCCESS;
-    }
-    if (*nodiscard).argc == 0 as uint32_t {
+    if !crate::zend_type_core::attribute_suffix_applies(
+        true,
+        !nodiscard.is_null(),
+        if nodiscard.is_null() {
+            0
+        } else {
+            (*nodiscard).argc
+        },
+    ) {
         return SUCCESS;
     }
     let mut result: zend_result = FAILURE;
@@ -6801,11 +6809,11 @@ unsafe extern "C" fn get_nodiscard_suffix_from_attribute(
         *message_suffix = zend_strpprintf_unchecked(
             0 as size_t,
             b"%s%S\0" as *const u8 as *const ::core::ffi::c_char,
-            if (*message).len > 0 as size_t {
-                b", \0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::deprecation_suffix_fragments(
+                0,
+                (*message).len,
+            )
+            .1.as_ptr() as *const ::core::ffi::c_char,
             message,
         );
         result = SUCCESS;
@@ -6816,21 +6824,20 @@ unsafe extern "C" fn get_nodiscard_suffix_from_attribute(
 #[no_mangle]
 pub unsafe extern "C" fn zend_nodiscard_function(mut fbc: *const zend_function) {
     let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
-    if get_nodiscard_suffix_from_attribute(
-        (*fbc).common.attributes,
-        (*fbc).common.scope,
-        &raw mut message_suffix,
-    ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::suffix_lookup_failed(
+        get_nodiscard_suffix_from_attribute(
+            (*fbc).common.attributes,
+            (*fbc).common.scope,
+            &raw mut message_suffix,
+        ) as ::core::ffi::c_int,
+    ) {
         return;
     }
     let mut code: ::core::ffi::c_int =
-        if (*fbc).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
-            E_WARNING
-        } else {
-            E_USER_WARNING
-        };
+        crate::zend_type_core::nodiscard_error_code(
+            (*fbc).type_0 as ::core::ffi::c_int
+                == ZEND_INTERNAL_FUNCTION,
+        );
     if !(*fbc).common.scope.is_null() {
         zend_error_unchecked(
             code,
@@ -6857,24 +6864,25 @@ pub unsafe extern "C" fn zend_deprecated_class_constant(
     mut constant_name: *const zend_string,
 ) {
     let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
-    if get_deprecation_suffix_from_attribute((*c).attributes, (*c).ce, &raw mut message_suffix)
-        as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::suffix_lookup_failed(
+        get_deprecation_suffix_from_attribute(
+            (*c).attributes,
+            (*c).ce,
+            &raw mut message_suffix,
+        ) as ::core::ffi::c_int,
+    ) {
         return;
     }
     let mut code: ::core::ffi::c_int =
-        if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
-            E_DEPRECATED
-        } else {
-            E_USER_DEPRECATED
-        };
+        crate::zend_type_core::deprecated_error_code(
+            (*(*c).ce).type_0 as ::core::ffi::c_int
+                == ZEND_INTERNAL_CLASS,
+        );
     let mut type_0: *mut ::core::ffi::c_char =
-        (if (*c).value.u2.constant_flags & ZEND_CLASS_CONST_IS_CASE as uint32_t != 0 {
-            b"Enum case\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"Constant\0" as *const u8 as *const ::core::ffi::c_char
-        }) as *mut ::core::ffi::c_char;
+        crate::zend_type_core::deprecated_const_kind_literal(
+            (*c).value.u2.constant_flags,
+        )
+        .as_ptr() as *mut ::core::ffi::c_char;
     zend_error_unchecked(
         code,
         b"%s %s::%s is deprecated%S\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6891,22 +6899,21 @@ pub unsafe extern "C" fn zend_deprecated_constant(
     mut constant_name: *const zend_string,
 ) {
     let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
-    if get_deprecation_suffix_from_attribute(
-        (*c).attributes,
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        &raw mut message_suffix,
-    ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::suffix_lookup_failed(
+        get_deprecation_suffix_from_attribute(
+            (*c).attributes,
+            ::core::ptr::null_mut::<zend_class_entry>(),
+            &raw mut message_suffix,
+        ) as ::core::ffi::c_int,
+    ) {
         return;
     }
-    let mut code: ::core::ffi::c_int = if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        E_USER_DEPRECATED
-    } else {
-        E_DEPRECATED
-    };
+    let mut code: ::core::ffi::c_int =
+        crate::zend_type_core::deprecated_error_code(
+            !crate::zend_type_core::user_constant_deprecated(
+                (*c).value.u2.constant_flags,
+            ),
+        );
     zend_error_unchecked(
         code,
         b"Constant %s is deprecated%S\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6921,21 +6928,20 @@ pub unsafe extern "C" fn zend_use_of_deprecated_trait(
     mut used_by: *const zend_string,
 ) {
     let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
-    if get_deprecation_suffix_from_attribute(
-        (*trait_0).attributes,
-        trait_0,
-        &raw mut message_suffix,
-    ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::suffix_lookup_failed(
+        get_deprecation_suffix_from_attribute(
+            (*trait_0).attributes,
+            trait_0,
+            &raw mut message_suffix,
+        ) as ::core::ffi::c_int,
+    ) {
         return;
     }
     let mut code: ::core::ffi::c_int =
-        if (*trait_0).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
-            E_DEPRECATED
-        } else {
-            E_USER_DEPRECATED
-        };
+        crate::zend_type_core::deprecated_error_code(
+            (*trait_0).type_0 as ::core::ffi::c_int
+                == ZEND_INTERNAL_CLASS,
+        );
     zend_error_unchecked(
         code,
         b"Trait %s used by %s is deprecated%S\0" as *const u8 as *const ::core::ffi::c_char,

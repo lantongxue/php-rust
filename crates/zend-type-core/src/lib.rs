@@ -5046,6 +5046,34 @@ pub fn attribute_suffix_applies(attributes_present: bool,
     attributes_present && attribute_present && argc > 0
 }
 
+
+/// zend_execute.c deprecation/nodiscard decisions:
+/// internal code reports E_DEPRECATED (1<<13) /
+/// E_WARNING (1<<1), user code the E_USER_ variants
+/// (1<<14 / 1<<9); suffix lookup failure (-1) aborts;
+/// class-constant wording splits enum cases (flag
+/// 1<<6); user constants carry 0x7fffff above byte 1.
+pub fn deprecated_error_code(internal: bool) -> i32 {
+    if internal { 1 << 13 } else { 1 << 14 }
+}
+pub fn nodiscard_error_code(internal: bool) -> i32 {
+    if internal { 1 << 1 } else { 1 << 9 }
+}
+pub fn suffix_lookup_failed(result: i32) -> bool {
+    result == -1
+}
+pub fn deprecated_const_kind_literal(flags: u32)
+    -> &'static [u8] {
+    if flags & (1 << 6) != 0 {
+        b"Enum case\0"
+    } else {
+        b"Constant\0"
+    }
+}
+pub fn user_constant_deprecated(flags: u32) -> bool {
+    flags >> 8 == 0x7fffff
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7559,5 +7587,23 @@ mod tests {
         assert_eq!(df(0, 0), (&b"\0"[..], &b"\0"[..]));
         assert!(aa(true, true, 1));
         assert!(!aa(true, true, 0) && !aa(false, true, 1));
+    }
+
+    #[test]
+    fn deprecation_code_vectors() {
+        use super::{deprecated_error_code as dc,
+            nodiscard_error_code as nc,
+            suffix_lookup_failed as sf,
+            deprecated_const_kind_literal as dk,
+            user_constant_deprecated as uc};
+        assert_eq!(dc(true), 8192);
+        assert_eq!(dc(false), 16384);
+        assert_eq!(nc(true), 2);
+        assert_eq!(nc(false), 512);
+        assert!(sf(-1) && !sf(0));
+        assert_eq!(dk(1 << 6), &b"Enum case\0"[..]);
+        assert_eq!(dk(0), &b"Constant\0"[..]);
+        assert!(uc(0x7fffff << 8));
+        assert!(!uc(0));
     }
 }
