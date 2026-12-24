@@ -21609,7 +21609,7 @@ unsafe extern "C" fn ZEND_DECLARE_ANON_CLASS_SPEC_HANDLER(
             .str_0 as *mut zend_string;
         zv = zend_hash_find_known_hash(executor_globals.class_table, rtd_key) as *mut zval;
         ce = (*zv).value.ce as *mut zend_class_entry;
-        if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0 {
+        if crate::zend_type_core::ce_needs_link((*ce).ce_flags) {
             (*execute_data).opline = opline as *const zend_op;
             ce = zend_do_link_class(
                 ce,
@@ -21669,7 +21669,10 @@ unsafe extern "C" fn ZEND_TICKS_SPEC_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     executor_globals.ticks_count += 1;
-    if executor_globals.ticks_count as uint32_t >= (*opline).extended_value {
+    if crate::zend_type_core::ticks_due(
+        executor_globals.ticks_count as uint32_t,
+        (*opline).extended_value,
+    ) {
         executor_globals.ticks_count = 0 as ::core::ffi::c_int;
         if zend_ticks_function.is_some() {
             (*execute_data).opline = opline as *const zend_op;
