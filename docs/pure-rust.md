@@ -2219,3 +2219,67 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   必须限定函数区间并核对 opcode/错误串；
   新内核记得补 shim re-export；锁 holder
   可能被服务重启杀掉，每批边界复核 HELD。
+- 第 47 轮（2026-12-24 06:33–08:30 CST）：8 批 +
+  合并 + 台账，每批一验证一推送，只推
+  refactor/pure-rust。锁开工验证 HELD；批次 8
+  验证中服务重启丢锁与验证进程，树完好、重拿
+  验证 HELD 后重跑（构建 7 秒增量，VPS 树重启
+  前已同步）。主线 R573–R575 轮中推送，08:24
+  检查点后双亲合并 259a6ad（父 cf78781+66e6e3c，
+  零冲突，emit 改动经 rename 落入
+  crates/opcache，README 纯 Rust 状态更新 R575）；
+  合并验证构建 71 秒、等锁 0、冒烟 8 行一致、
+  offset3480 40 个双边一致（35/2 双边同失败/
+  3 跳）。合并后零落后、领先 380；下个检查点
+  约 10:30 合并 R576+。VPS 构建 70–72 秒；
+  等锁批次 1 为 1607 秒（主线 r573）、批次 5
+  为 1659 秒、批次 8 为 1719 秒，其余 0，未
+  并发。VPS 剩 27G（每日清理后）、target
+  1.1G；sccache 不开。php -m 差仅 oracle 缺
+  apcu/imagick/redis，Rust 侧 71 模块。
+  zend-type-core 单测 93→101。本轮转入此前零
+  接线的 src/zend.rs 错误处理判定。
+  批次 1：error type mask/fatal/recorded flush
+  与 return（93→94；dont-bail 检查在已 mask 的
+  type 上恒假的既有形态保留）。冒烟 8 行、
+  offset3160 40 个（39/0/1 跳）。9f59f14。
+  批次 2：pending exception/fatal backtrace/
+  ignore-args options（94→95）。冒烟 3 行、
+  offset3200 40 个（39/0/1 跳）。b90e915。
+  批次 3：user handler dispatch 与 bypass 类型
+  （95→96）。冒烟 7 行、offset3240 40 个
+  （38/0/2 跳）。e22b213。
+  批次 4：handler outcome/restore/parse exit 与
+  in-eval 判定（96→97）。冒烟 6 行、offset3280
+  40 个（38/0/2 跳）。39ef541。
+  批次 5：error location/label/display gate
+  （97→98）。冒烟 5 行、offset3320 首跑 Rust
+  独有失败 1 个为 crypt_blowfish 计时抖动
+  （已知名单，复跑同败、与本批无关，如实记录
+  不替换；其余 34/0/5 跳）。6c04b55。
+  批次 6：throw_error dispatch 与 illegal
+  container offset 判定/字面量（98→99）。冒烟
+  5 行、offset3360 40 个（34/0/6 跳）。fc98953。
+  批次 7：user exception handler 与 execute
+  script 判定（99→100）。冒烟 1 行、offset3400
+  40 个（38/0/2 跳）。4bcb711。
+  批次 8：zenderror/bailout/version-info/
+  activate 生命周期判定（100→101）。冒烟 3 行
+  仅 zend_version oracle 4.5.15-dev 与 Rust
+  4.5.14-dev 已知版本差、stderr 一致；
+  offset3440 40 个（39/0/1 跳）。cf78781。
+  度量：unsafe 101,680→101,709、extern "C"
+  99,638 不变、*mut 535,025→535,152（上升为
+  合并 R573–R575 JIT emit 带入，改造本身持平）；
+  forbid crate 11 个，crate 总数 86。收益在
+  zend.c 错误处理判定整批移入零 unsafe 核心。
+  下一步：约 10:30 CST 检查点合并 R576+
+  （双亲，新 src/ext_* 迁入已拆 crate）；VPS
+  统一脚本验证走共享锁排队、sccache 不开、
+  留意 target 清理（VPS 剩 27G）；zend 剩余
+  试点（zend_execute_API/zend_execute 判定、
+  zend_exceptions arginfo），或 zend 类型层
+  safe 化设计（单独成轮）。正则替换必须限定
+  函数区间并核对 opcode/错误串；新内核记得补
+  shim re-export；锁 holder 可能被服务重启
+  杀掉，每批边界复核 HELD。
