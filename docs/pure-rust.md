@@ -2425,3 +2425,56 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   被服务重启杀掉，每批边界复核 HELD，提前排
   renewer；推送确认成功前不 reset（b10 教训）；
   validate 必须查 BUILD_EXIT=0（b5 教训）。
+
+- 第 50 轮（2026-12-24 13:13–16:14 CST）：
+  zend_execute fetch/execute 判定 6 批入 forbid
+  zend-type-core（单测 132→138），每批 oracle
+  冒烟逐字节一致、standard .phpt 40 个双边
+  一致、php -m Rust 71 模块（差仅 oracle 缺
+  apcu/imagick/redis）：fetch dimension container
+  6749c1d（offset880 40/0/0）、fetch dimension
+  read d75aca1（offset920 27/0/13 跳；首版
+  len usize/u64 类型错误构建失败 BUILD_EXIT
+  守卫拦下、旧二进制结果作废，修复重验；
+  验证等待中运行时重启杀 holder+轮询，树
+  完整、重拿锁验证 HELD 后 finish-batch
+  重验，不重跑脚本）、fetch property 69238fb
+  （offset1000 22/0/18 跳）、fetch static
+  property 65be72b（offset1040 29/0/11 跳，
+  冒烟双边同 rc255）、fetch this/frame setup
+  23f3454（offset1080 35/0/5 跳）、execute_ex
+  entry 0941b62（offset1120 35/0/5 跳）。
+  合并：约 15:10 检查点双亲合并主线
+  R581–R583（b0301cc+2ef1810+a381c4e，JIT
+  ir_gdb+zend_jit_ir chunk1-3、仍降级），
+  冲突仅 src/lib.rs（保留 pure re-export，
+  新文件 ext_opcache_jit_ir_gdb/
+  ext_opcache_jit_zend_jit_ir 迁入
+  crates/opcache 并接线），合并验证冒烟
+  27 行、offset960 40 个（21/0/19 跳）、
+  构建 84 秒、等锁 0，push_merge 全 sha
+  推送 07e7692。构建 68–102 秒；共享锁
+  等锁 b2 约 65 分钟（主线连续全量验证+
+  重启）、b6 2159 秒，其余 0，未并发；
+  sccache 不开，VPS 剩 25G、target 1.1G。
+  wait-validate 本地副本加 BUILD_FAILED
+  即停（不再重试 60 次）；推送确认成功前
+  不 reset。轮末主线已推 R584 470731c，
+  落后 1、领先 424，下个检查点约 17:10
+  CST 合并 R584+。
+  度量：unsafe 101,777→101,981、extern "C"
+  99,646→99,667、*mut 535,647→535,958（上升
+  为合并 R581–R583 JIT 带入，改造本身持平）；
+  forbid crate grep lib.rs 命中 12 个，crate
+  总数 86。
+  下一步：约 17:10 CST 检查点合并 R584+
+  （双亲 push_merge 全 sha，新 src/ext_*
+  迁入已拆 crate）；VPS 统一脚本验证走共享
+  锁排队、sccache 不开、留意 target 清理
+  （VPS 剩 25G）；zend_execute 剩余判定
+  （fetch_function/init_code、VM handler
+  判定）或 zend 类型层 safe 化设计（单独
+  成轮）。正则限定函数区间并核对 opcode/
+  错误串；新内核补 shim re-export；每批
+  边界复核锁 HELD；validate 查 BUILD_EXIT=0；
+  推送确认成功前不 reset。
