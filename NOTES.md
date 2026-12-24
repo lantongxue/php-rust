@@ -21646,3 +21646,310 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 588 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 8. Translated
+zend_jit_ir.c:8862-10088 (1,227 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 17,572 lines): zend_jit_init_fcall,
+zend_jit_init_method_call,
+zend_jit_init_static_method_call,
+zend_jit_init_closure_call,
+zend_jit_send_val, zend_jit_send_ref,
+zend_jit_send_var, zend_jit_check_func_arg,
+zend_jit_check_undef_args. Pulled forward
+since the builders call them at compile
+time: zend_jit_needs_call_chain
+(zend_jit.c:259-444) and
+zend_jit_trace_op_len
+(zend_jit_trace.c:599-660),
+zend_get_known_class (zend_jit.c:568-609),
+zend_jit_class_may_be_modified
+(712-761), zend_jit_may_be_modified
+(762-782), zend_jit_status (835-853, no
+#[no_mangle] yet; export is the zend_jit.c
+chunk wiring decision), and the static
+inline zend_check_arg_send_type
+(zend_compile.h). OP_RANGE macro
+(zend_jit.c:784-833) not translated: the
+zend_ssa_var_info view has no has_range/
+range fields and chunk 8 has no caller;
+recorded. New constants: INIT_FCALL_BY_
+NAME/NS_FCALL_BY_NAME and SEND_* opcodes,
+ACC_PUBLIC/PROTECTED/LINKED/STATIC/
+TRAIT/PRELOADED/TRAIT_CLONE/VARIADIC,
+FETCH_CLASS_SELF/PARENT/MASK/TRAIT/
+NO_AUTOLOAD/SILENT, INTERNAL/USER_CLASS,
+SEND_BY_REF/PREFER_REF, MAX_ARG_FLAG_NUM,
+CALL_SEND_ARG_BY_REF/CALL_MAY_HAVE_UNDEF,
+MAY_BE_CLASS_GUARD, IS_REFERENCE_EX,
+GC_REFERENCE, TRACE_FRAME_MASK_LAST_
+SEND_BY_REF/BY_VAL, BP_JIT_IS,
+PROFITABILITY_CHECKS, trace-op VM/
+INIT_CALL/ENTER/BACK/END; measured
+offsets for zend_call_info/zend_func_info/
+zend_jit_trace_rec/zend_class_entry/
+zend_arg_info/zend_reference/zend_object/
+zend_ssa_var_info/op_array scope+last;
+imports _ir_alloca/_ir_afree/
+_ir_end_phi_list/_ir_phi_list added.
+Deferred loud abort stubs, recorded:
+zend_jit_find_func_helper,
+zend_jit_find_ns_func_helper,
+zend_jit_invalid_method_call(_tmp),
+zend_jit_unref_helper,
+zend_jit_find_method_helper(_tmp),
+zend_jit_find_class_helper,
+zend_jit_find_static_method_helper,
+zend_jit_push_this_method_call_frame,
+zend_jit_push_static_method_call_
+frame(_tmp), zend_jit_only_vars_by_
+reference (helpers chunk; builders only
+take their addresses). Real externs:
+zend_hash_find, instanceof_function_slow,
+zend_ce_closure, zend_handle_undef_args,
+zend_may_throw, zend_lookup_class_ex,
+zend_fetch_class_by_name. Preserved
+upstream quirks: needs_call_chain trace
+branch passes the unadvanced opline to
+zend_may_throw/trace_op_len;
+init_closure_call dereferences
+ssa->var_info[op2_use] unconditionally;
+send_ref cold parameter unused; send_var
+hot NO_REF_EX emits ZVAL_COPY before a
+check that can return 0 and compares a
+U8 load against ir_CONST_U32; delayed_
+call_chain/level assignment order differs
+across the three init builders;
+check_func_arg trace path emits nothing
+when the send mode already matches;
+check_undef_args tests only the top byte
+of type_info; SELF known-class path has
+no internal/filename check; filename
+pointer-equality compares. JIT still
+degraded-disabled, no fake enable.
+Probe: 164 new jitir8 scenarios
+(init_fcall/method/static/closure, send
+val/ref/var, check_func_arg/undef_args,
+needs_call_chain trace and non-trace,
+trace_op_len, get_known_class,
+may_be_modified/class_may_be_modified;
+hot-trace exit_point paths, static by
+class name, function_table hit path,
+linked traits and zend_jit_status not
+run, compile-time abort-stub helpers;
+probe stub semantics both sides:
+zend_may_throw only for ZEND_ECHO,
+zend_hash_find always NULL,
+instanceof_function_slow pointer
+equality, zend_lookup_class_ex NULL),
+C/Rust output 53,582 lines byte-identical
+(md5 4e8dcc071b60b22fd47a667ee818ef6a
+both), first probe run. Splice fixes
+recorded: three compile errors (repr(C)
+on extern block, wrapping_add vs
+wrapping_offset, deref precedence) and
+two missing probe shims
+(zend_lookup_class_ex,
+zend_fetch_class_by_name).
+VPS validate-main full (label r588,
+LOCK_WAIT_SECS=61; sync first refused
+while the php-test refresh build held
+the shared lock, waited; local validate
+polling process was killed by a runtime
+restart mid-run, the remote validate ran
+to completion and numbers were read from
+the VPS log): incremental four-binary
+build 96s, cdylib 0s, local tests first
+run 1,217/1,219 (A 789/791 incl. new e2e
+round588_jit_zend_jit_ir_chunk8 passing,
+B 339/339, small 89/89; the 2 failures
+named in the VPS local-tests log are the
+two known environment diffs, cli-server
+bad-address wording and enchant provider
+order), .phpt 19 chunks 1,247s, merge
+assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,233/299, rust-only 8 first run (the
+rounds 567-587 list of 7: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording; plus new ext/curl/tests/
+bug78775.phpt, confirmed parallel flake
+by a curl-chunk rerun passing both sides,
+first-run number kept), oracle-only 4,
+both-fail 291; rust-only vs prev merged
+in=[bug78775] out=[], oracle-only and
+both-fail in/out all empty. VPS disk 21G
+free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_ir chunk 9 from line 10089
+(zend_jit_ir.c remaining ~8,118 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
+
+Round 589 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 9. Translated
+zend_jit_ir.c:10089-11497 (1,409 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 21,110 lines): zend_jit_do_fcall,
+zend_jit_constructor,
+zend_jit_verify_arg_type, zend_jit_recv,
+zend_jit_recv_init,
+zend_jit_verify_return_type,
+zend_jit_leave_frame, zend_jit_free_cvs,
+zend_jit_free_cv, zend_jit_free_op,
+zend_jit_leave_func, zend_jit_common_return,
+zend_jit_return. Pulled forward since the
+builders call them at compile time:
+skip_valid_arguments (zend_jit.c:446-468),
+zend_jit_needs_arg_dtor
+(zend_jit_trace.c:490-531) and the
+_ssa_op1_info/_const_op_type inline helpers
+(zend_inference.h:154-188; get_ssa_var_info
+already landed in chunk 6). New constants:
+EXT_FCALL_BEGIN/TICKS/CHECK_UNDEF_ARGS/RECV
+opcodes, TRACE_DO_ICALL, JIT_LEVEL_INLINE,
+EVAL_CODE, IS_CONSTANT_AST,
+FCALL_MAY_HAVE_EXTRA_NAMED_PARAMS,
+ACC_HAS_TYPE_HINTS/DEPRECATED/NODISCARD,
+CALL_ALLOCATED/FREE_EXTRA_ARGS/
+HAS_SYMBOL_TABLE/FAKE_CLOSURE/
+HAS_EXTRA_NAMED_PARAMS, _ZEND_TYPE_MASK/
+MAY_BE_MASK, SEND_BY_VAL,
+TRACE_FRAME_SHIFT_NUM_ARGS and the
+NESTED/RETURN_VALUE_USED/UNUSED/
+UNKNOWN_RETURN/NO_NEED_RELEASE_THIS/
+ALWAYS_RELEASE_THIS masks; measured offsets
+EX return_value/extra_named_params,
+op_array required_num_args/cache_size,
+internal_function handler, sizeof
+zend_object; zend_arg_info view (32 bytes).
+Deferred loud abort stubs, recorded:
+zend_jit_deprecated_helper,
+zend_jit_nodiscard_helper,
+zend_jit_deprecated_nodiscard_helper,
+zend_jit_copy_extra_args_helper(_no_skip_
+recv), zend_jit_vm_stack_free_args_helper,
+zend_jit_free_call_frame,
+zend_jit_verify_arg_slow,
+zend_jit_verify_return_slow,
+zend_jit_leave_func_helper (helpers/
+vm_helpers chunks; builders only take their
+addresses). Real externs: zend_fcall_
+interrupt, zend_free_extra_named_params,
+zend_execute_internal, zend_get_func_info,
+zend_missing_arg_error,
+zval_update_constant_ex,
+zend_free_compiled_variables,
+zend_array_type_info. Preserved upstream
+quirks: do_fcall num_args declared twice
+(user-path uint32_t vs unknown-args ir_ref),
+rx shadowed in the observer block,
+allocated_path merge skipped when the
+allocated check was skipped, verify_arg_type
+emits ZVAL_ADDR before the hot-trace early
+return, recv_init is_last unused,
+constructor sets jit->b = -1 only in the
+else branch, verify_return_type always
+returns true and dereferences arg_info[-1]
+unconditionally, leave_func may_throw forced
+on the release-this path. JIT still
+degraded-disabled, no fake enable.
+Probe: 63 new jitir9 scenarios (do_fcall
+unknown/by-name/ucall/icall/unpack/ext-begin/
+delayed/extra-named, known user/internal,
+deprecated/nodiscard, cache_size, type hints
+hit/miss via skip_valid_arguments, recursive,
+execute_internal set, arg dtor via
+zend_jit_needs_arg_dtor, trace icall/enter,
+constructor tail/inline, verify_arg_type
+single/multi/none/by-ref, recv plain/last/
+hints/variadic/hot, recv_init long/string/
+AST/hints/hot, verify_return_type subset/
+single/multi/disjoint, leave_frame/free_*,
+leave_func plain/closure/this/trace-vm/end/
+back/hot-nested, common_return, return
+cv/tmp/const/var-ref/hot used/unused/
+unknown; NOT run: hot-trace exit-point paths
+(do_fcall trace+unknown, recv hot unknown
+num_args), zend_get_func_info combination
+(return unused + call_info), const-array
+OP1_INFO, recursive-call-through-jmp loop
+conversion; probe stub semantics both sides:
+zend_execute_internal NULL pointer variable
+(stubs.c changed from a function definition
+this round, no earlier scenario emitted it),
+zend_interrupt_function non-NULL,
+zend_accel_in_shm always 0), C/Rust output
+59,394 lines byte-identical (md5
+f46ab92aefe210bdaf562c44dd4b5dc2 both).
+Splice fixes recorded: duplicate
+get_ssa_var_info removed,
+ZEND_JIT_TRACE_STOP_RECURSIVE_RET enum
+qualification; probe incidents: fake handler
+pointer crashed the classify strncmp (handler
+now a real function address), bigconst
+0x300000000 classify guard, trace-enter
+scenario switched to DO_UCALL (exit-point
+path), CV var offsets corrected to
+EX_NUM_TO_VAR values, recursive scenario
+sets op_array type before the copy (the
+zero-type copy hit ZEND_UNREACHABLE in C and
+unreachable!() in Rust).
+VPS validate-main full (label r589,
+LOCK_WAIT_SECS=0; sync first refused while
+the pure line held the shared lock, waited
+and retried): incremental four-binary
+build 97s, cdylib 0s, local tests first
+run 1,218/1,220 (A 790/792 incl. new e2e
+round589_jit_zend_jit_ir_chunk9 passing,
+B 339/339, small 89/89; the 2 failures
+named in the VPS local-tests log are the
+two known environment diffs, cli-server
+bad-address wording and enchant provider
+order), .phpt 19 chunks 1,182s, merge
+assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 first run (the
+rounds 567-587 list: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291;
+rust-only vs prev merged in=[] out=[curl
+bug78775], oracle-only and both-fail
+in/out all empty. VPS disk 21G free of
+39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_ir chunk 10 from line 11498
+(zend_jit_ir.c remaining ~6,709 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
