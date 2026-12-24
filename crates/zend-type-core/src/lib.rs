@@ -5916,6 +5916,14 @@ pub fn recv_type_mask_miss(mask: u32,
     mask & (1u32 << zval_type) == 0
 }
 
+
+/// zend_execute.c operand-type decisions: TMP_VAR
+/// (1<<1) and VAR (1<<2) operands are freed after
+/// use, CONST/CV/UNUSED are not.
+pub fn operand_is_tmp_or_var(op_type: i32) -> bool {
+    op_type & ((1 << 1) | (1 << 2)) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8931,5 +8939,12 @@ mod tests {
         assert!(rm(3, 2) && !rm(2, 2) && !rm(1, 2));
         assert!(tm(1 << 4, 6) && !tm(1 << 4, 4));
         assert!(tm(0, 0));
+    }
+
+    #[test]
+    fn operand_type_vectors() {
+        use super::operand_is_tmp_or_var as ov;
+        assert!(ov(2) && ov(4) && ov(6));
+        assert!(!ov(0) && !ov(1) && !ov(8));
     }
 }
