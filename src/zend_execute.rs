@@ -11063,7 +11063,7 @@ pub unsafe extern "C" fn zend_verify_ref_assignable_zval(
             prop = *_prop;
             let mut result: ::core::ffi::c_int =
                 i_zend_verify_type_assignable_zval(prop, zv, strict);
-            if !(result == 0 as ::core::ffi::c_int) {
+            if !crate::zend_type_core::result_is_zero(result) {
                 if result < 0 as ::core::ffi::c_int {
                     if first_prop.is_null() {
                         first_prop = prop;
@@ -21028,12 +21028,12 @@ unsafe extern "C" fn zend_fe_fetch_object_helper_SPEC(
             pos = pos.wrapping_add(1);
             value = &raw mut (*p).val as *mut zval;
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 if (value_type == 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     value = (*value).value.zv as *mut zval;
                     value_type = (*value).u1.type_info;
-                    if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                    if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                         && (zend_check_property_access(
                             (*array).value.obj,
@@ -29227,7 +29227,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result == 0 {
+            if crate::zend_type_core::result_is_zero(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -29288,7 +29288,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result == 0 {
+            if crate::zend_type_core::result_is_zero(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -34290,7 +34290,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -40829,7 +40829,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -47000,7 +47000,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -53524,7 +53524,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result == 0 {
+            if crate::zend_type_core::result_is_zero(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -53585,7 +53585,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result == 0 {
+            if crate::zend_type_core::result_is_zero(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -57120,7 +57120,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -61124,7 +61124,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -64773,7 +64773,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -75057,7 +75057,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
                 return opline;
             }
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 break;
             }
             pos = pos.wrapping_add(1);
@@ -75090,7 +75090,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
             pos = pos.wrapping_add(1);
             value = &raw mut (*p).val as *mut zval;
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 break;
             }
             p = p.offset(1);
@@ -75192,7 +75192,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                     break;
                 }
                 value_type = (*value).u1.type_info;
-                if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 6009453772311597924;
                     break;
                 }
@@ -75230,7 +75230,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                 pos = pos.wrapping_add(1);
                 value = &raw mut (*p).val as *mut zval;
                 value_type = (*value).u1.type_info;
-                if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 18377268871191777778;
                     break;
                 }
@@ -75306,7 +75306,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                     pos = pos.wrapping_add(1);
                     value = &raw mut (*p).val as *mut zval;
                     value_type = (*value).u1.type_info;
-                    if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                    if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         if (value_type == 12 as uint32_t) as ::core::ffi::c_int
@@ -75315,7 +75315,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                         {
                             value = (*value).value.zv as *mut zval;
                             value_type = (*value).u1.type_info;
-                            if (value_type != 0 as uint32_t) as ::core::ffi::c_int
+                            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                                 && (zend_check_property_access(
@@ -107818,7 +107818,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
                 return opline;
             }
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 break;
             }
             pos = pos.wrapping_add(1);
@@ -107844,7 +107844,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
             pos = pos.wrapping_add(1);
             value = &raw mut (*p).val as *mut zval;
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 break;
             }
             p = p.offset(1);
@@ -107895,7 +107895,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
                 return opline;
             }
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 break;
             }
             pos = pos.wrapping_add(1);
@@ -107926,7 +107926,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
             pos = pos.wrapping_add(1);
             value = &raw mut (*p).val as *mut zval;
             value_type = (*value).u1.type_info;
-            if (value_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (crate::zend_type_core::value_type_nonzero(value_type) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 break;
             }
             p = p.offset(1);
@@ -114249,7 +114249,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -120629,7 +120629,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -127987,7 +127987,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -132397,7 +132397,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result == 0 {
+            if crate::zend_type_core::result_is_zero(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -132458,7 +132458,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result == 0 {
+            if crate::zend_type_core::result_is_zero(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -143527,7 +143527,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -155023,7 +155023,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -171245,7 +171245,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result == 0 {
+        if crate::zend_type_core::result_is_zero(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
