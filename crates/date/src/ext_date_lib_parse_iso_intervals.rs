@@ -2115,7 +2115,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<Scanner>() as size_t,
     );
-    in_0.errors = (if 0 != 0 {
+    in_0.errors = (if false {
         if ::core::mem::size_of::<timelib_error_container>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<timelib_error_container>() as usize <= 16 as usize {
@@ -2221,7 +2221,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
         return;
     }
     e = e.offset(1);
-    in_0.str_0 = (if 0 != 0 {
+    in_0.str_0 = (if false {
         if e.offset_from(s) as ::core::ffi::c_long + 20 as ::core::ffi::c_long
             <= 8 as ::core::ffi::c_long
         {

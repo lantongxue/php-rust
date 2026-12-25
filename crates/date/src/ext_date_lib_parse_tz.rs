@@ -414,7 +414,7 @@ unsafe extern "C" fn read_64bit_transitions(
     let mut i: uint32_t = 0;
     let mut cbuffer: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     if php_zend_type_core::value_is_nonzero((*tz).bit64.timecnt) {
-        buffer = (if 0 != 0 {
+        buffer = (if false {
             if (*tz)
                 .bit64
                 .timecnt
@@ -672,7 +672,7 @@ unsafe extern "C" fn read_64bit_transitions(
             }
             i = i.wrapping_add(1);
         }
-        cbuffer = (if 0 != 0 {
+        cbuffer = (if false {
             if (*tz)
                 .bit64
                 .timecnt
@@ -947,7 +947,7 @@ unsafe extern "C" fn read_64bit_types(
     let mut leap_buffer: *mut int32_t = ::core::ptr::null_mut::<int32_t>();
     let mut i: ::core::ffi::c_uint = 0;
     let mut j: ::core::ffi::c_uint = 0;
-    buffer = (if 0 != 0 {
+    buffer = (if false {
         if (*tz)
             .bit64
             .typecnt
@@ -1261,7 +1261,7 @@ unsafe extern "C" fn read_64bit_types(
         i = i.wrapping_add(1);
     }
     _efree(buffer as *mut ::core::ffi::c_void);
-    (*tz).timezone_abbr = (if 0 != 0 {
+    (*tz).timezone_abbr = (if false {
         if (*tz).bit64.charcnt <= 8 as uint64_t {
             _emalloc_8()
         } else if (*tz).bit64.charcnt <= 16 as uint64_t {
@@ -1344,7 +1344,7 @@ unsafe extern "C" fn read_64bit_types(
             .wrapping_mul((*tz).bit64.charcnt as usize) as isize,
     );
     if php_zend_type_core::value_is_nonzero((*tz).bit64.leapcnt) {
-        leap_buffer = (if 0 != 0 {
+        leap_buffer = (if false {
             if (*tz).bit64.leapcnt.wrapping_mul(
                 (::core::mem::size_of::<int64_t>() as uint64_t)
                     .wrapping_add(::core::mem::size_of::<int32_t>() as uint64_t),
@@ -1569,7 +1569,7 @@ unsafe extern "C" fn read_64bit_types(
                     .wrapping_add(::core::mem::size_of::<int32_t>() as uint64_t),
             ) as isize,
         );
-        (*tz).leap_times = (if 0 != 0 {
+        (*tz).leap_times = (if false {
             if (*tz)
                 .bit64
                 .leapcnt
@@ -1828,7 +1828,7 @@ unsafe extern "C" fn read_64bit_types(
         _efree(leap_buffer as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::value_is_nonzero((*tz).bit64.ttisstdcnt) {
-        buffer = (if 0 != 0 {
+        buffer = (if false {
             if (*tz)
                 .bit64
                 .ttisstdcnt
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn read_64bit_types(
         _efree(buffer as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::value_is_nonzero((*tz).bit64.ttisgmtcnt) {
-        buffer = (if 0 != 0 {
+        buffer = (if false {
             if (*tz)
                 .bit64
                 .ttisgmtcnt
@@ -2516,7 +2516,7 @@ unsafe extern "C" fn read_location(
         - 180 as ::core::ffi::c_int as ::core::ffi::c_double;
     comments_len = timelib_conv_int_unsigned(buffer[2 as ::core::ffi::c_int as usize]);
     *tzf = (*tzf).offset(::core::mem::size_of::<[uint32_t; 3]>() as usize as isize);
-    (*tz).location.comments = (if 0 != 0 {
+    (*tz).location.comments = (if false {
         if comments_len.wrapping_add(1 as uint32_t) <= 8 as uint32_t {
             _emalloc_8()
         } else if comments_len.wrapping_add(1 as uint32_t) <= 16 as uint32_t {
@@ -2599,7 +2599,7 @@ unsafe extern "C" fn set_default_location_and_comments(
 ) {
     (*tz).location.latitude = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*tz).location.longitude = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
-    (*tz).location.comments = (if 0 != 0 {
+    (*tz).location.comments = (if false {
         if 2 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 2 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -3105,7 +3105,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
     (*tmp).bit64.typecnt = (*tz).bit64.typecnt;
     (*tmp).bit64.charcnt = (*tz).bit64.charcnt;
     if php_zend_type_core::value_is_nonzero((*tz).bit64.timecnt) {
-        (*tmp).trans = (if 0 != 0 {
+        (*tmp).trans = (if false {
             if (*tz)
                 .bit64
                 .timecnt
@@ -3338,7 +3338,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
                     .wrapping_mul(::core::mem::size_of::<int64_t>() as size_t),
             )
         }) as *mut int64_t;
-        (*tmp).trans_idx = (if 0 != 0 {
+        (*tmp).trans_idx = (if false {
             if (*tz)
                 .bit64
                 .timecnt
@@ -3584,7 +3584,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
                 .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uchar>() as size_t),
         );
     }
-    (*tmp).type_0 = (if 0 != 0 {
+    (*tmp).type_0 = (if false {
         if (*tz)
             .bit64
             .typecnt
@@ -3822,7 +3822,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
         (*tz).type_0 as *const ::core::ffi::c_void,
         ((*tz).bit64.typecnt as size_t).wrapping_mul(::core::mem::size_of::<ttinfo>() as size_t),
     );
-    (*tmp).timezone_abbr = (if 0 != 0 {
+    (*tmp).timezone_abbr = (if false {
         if (*tz).bit64.charcnt <= 8 as uint64_t {
             _emalloc_8()
         } else if (*tz).bit64.charcnt <= 16 as uint64_t {
@@ -3897,7 +3897,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
         (*tz).bit64.charcnt as size_t,
     );
     if php_zend_type_core::value_is_nonzero((*tz).bit64.leapcnt) {
-        (*tmp).leap_times = (if 0 != 0 {
+        (*tmp).leap_times = (if false {
             if (*tz)
                 .bit64
                 .leapcnt

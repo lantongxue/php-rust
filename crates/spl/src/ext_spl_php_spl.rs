@@ -1846,29 +1846,29 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
-        *dest = 1 as ::core::ffi::c_int != 0;
+        *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *is_null = true;
+        *dest = false;
     } else if frameless {
         return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_bool_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1904,9 +1904,9 @@ unsafe extern "C" fn zend_parse_arg_obj(
     {
         *dest = ::core::ptr::null_mut::<zend_object>();
     } else {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_func(
@@ -1936,12 +1936,12 @@ unsafe extern "C" fn zend_parse_arg_func(
         != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if free_trampoline {
         zend_release_fcall_info_cache(dest_fcc);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
@@ -1974,7 +1974,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2281,7 +2281,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2518,7 +2518,7 @@ pub unsafe extern "C" fn zif_class_parents(
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut parent_class: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    let mut autoload: bool = 1 as ::core::ffi::c_int != 0;
+    let mut autoload: bool = true;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"z|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2548,7 +2548,7 @@ pub unsafe extern "C" fn zif_class_parents(
     } else {
         ce = (*(*obj).value.obj).ce as *mut zend_class_entry;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2577,7 +2577,7 @@ pub unsafe extern "C" fn zif_class_implements(
     mut return_value: *mut zval,
 ) {
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut autoload: bool = 1 as ::core::ffi::c_int != 0;
+    let mut autoload: bool = true;
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2608,7 +2608,7 @@ pub unsafe extern "C" fn zif_class_implements(
     } else {
         ce = (*(*obj).value.obj).ce as *mut zend_class_entry;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2633,7 +2633,7 @@ pub unsafe extern "C" fn zif_class_uses(
     mut return_value: *mut zval,
 ) {
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut autoload: bool = 1 as ::core::ffi::c_int != 0;
+    let mut autoload: bool = true;
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2664,7 +2664,7 @@ pub unsafe extern "C" fn zif_class_uses(
     } else {
         ce = (*(*obj).value.obj).ce as *mut zend_class_entry;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2695,7 +2695,7 @@ pub unsafe extern "C" fn zif_spl_classes(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2710,385 +2710,385 @@ pub unsafe extern "C" fn zif_spl_classes(
     spl_add_classes(
         spl_ce_AppendIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ArrayIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ArrayObject,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_BadFunctionCallException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_BadMethodCallException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_CachingIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_CallbackFilterIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_DirectoryIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_DomainException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_EmptyIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_FilesystemIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_FilterIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_GlobIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_InfiniteIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_InvalidArgumentException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_IteratorIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LengthException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LimitIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LogicException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_MultipleIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_NoRewindIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OuterIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OutOfBoundsException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OutOfRangeException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OverflowException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ParentIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RangeException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveArrayIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveCachingIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveCallbackFilterIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveDirectoryIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveFilterIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveIteratorIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveRegexIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveTreeIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RegexIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RuntimeException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SeekableIterator,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplDoublyLinkedList,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFileInfo,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFileObject,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFixedArray,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplHeap,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplMinHeap,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplMaxHeap,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplObjectStorage,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplObserver,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplPriorityQueue,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplQueue,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplStack,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplSubject,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplTempFileObject,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_UnderflowException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_UnexpectedValueException,
         return_value,
-        0 as ::core::ffi::c_int != 0,
+        false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
@@ -3170,7 +3170,7 @@ unsafe extern "C" fn spl_autoload(
         }
         zend_string_release_ex(
             opened_path as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         if php_zend_type_core::ptr_is_present(new_op_array.is_null()) {
             let mut orig_jit_trace_num: uint32_t = executor_globals.jit_trace_num;
@@ -3232,7 +3232,7 @@ pub unsafe extern "C" fn zif_spl_autoload(
     {
         lc_name = zend_string_alloc(
             (*class_name).len.wrapping_sub(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         zend_str_tolower_copy(
             &raw mut (*lc_name).val as *mut ::core::ffi::c_char,
@@ -3286,7 +3286,7 @@ pub unsafe extern "C" fn zif_spl_autoload_extensions(
         if php_zend_type_core::ptr_is_present(spl_autoload_extensions.is_null()) {
             zend_string_release_ex(
                 spl_autoload_extensions as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         spl_autoload_extensions =
@@ -3298,7 +3298,7 @@ pub unsafe extern "C" fn zif_spl_autoload_extensions(
             b".inc,.php\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3329,7 +3329,7 @@ unsafe extern "C" fn autoload_func_info_destroy(mut alfi: *mut autoload_func_inf
     {
         zend_string_release_ex(
             (*(*alfi).func_ptr).common.function_name as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         if (*alfi).func_ptr == &raw mut executor_globals.trampoline {
             executor_globals.trampoline.common.attributes = ::core::ptr::null_mut::<HashTable>();
@@ -3351,7 +3351,7 @@ unsafe extern "C" fn autoload_func_info_from_fci(
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,
 ) -> *mut autoload_func_info {
-    let mut alfi: *mut autoload_func_info = (if 0 != 0 {
+    let mut alfi: *mut autoload_func_info = (if false {
         if ::core::mem::size_of::<autoload_func_info>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<autoload_func_info>() as usize <= 16 as usize {
@@ -3482,7 +3482,7 @@ pub unsafe extern "C" fn spl_perform_autoload(
             != 0) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            func = (if 0 != 0 {
+            func = (if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -3586,7 +3586,7 @@ pub unsafe extern "C" fn spl_perform_autoload(
             break;
         }
         if php_zend_type_core::value_is_nonzero(zstr_has_ce_cache(class_name) as ::core::ffi::c_int)
-            && !(if 1 as ::core::ffi::c_int == 0
+            && !(if false
                 || ((zend_gc_refcount(&raw mut (*class_name).gc).wrapping_sub(1 as uint32_t)
                     as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
@@ -3603,7 +3603,7 @@ pub unsafe extern "C" fn spl_perform_autoload(
             })
             .is_null()
         {
-            return if 1 as ::core::ffi::c_int == 0
+            return if false
                 || ((zend_gc_refcount(&raw mut (*class_name).gc).wrapping_sub(1 as uint32_t)
                     as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
@@ -3667,7 +3667,7 @@ unsafe extern "C" fn spl_find_registered_function(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -3688,8 +3688,8 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut do_throw: bool = 1 as ::core::ffi::c_int != 0;
-    let mut prepend: bool = 0 as ::core::ffi::c_int != 0;
+    let mut do_throw: bool = true;
+    let mut prepend: bool = false;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0 as size_t,
         function_name: _zval_struct {
@@ -3720,8 +3720,8 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_104: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3735,7 +3735,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
         _real_arg = (execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
-        _optional = 1 as ::core::ffi::c_int != 0;
+        _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
             if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -3755,21 +3755,21 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
                     _arg,
                     &raw mut fci,
                     &raw mut fcc,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     &raw mut _error,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                        _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if true {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_FUNC as ::core::ffi::c_int
                         }) as zend_expected_type;
                         _error_code = ZPP_ERROR_WRONG_ARG;
                     } else {
-                        _error_code = if 1 as ::core::ffi::c_int != 0 {
+                        _error_code = if true {
                             ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CALLBACK
@@ -3795,13 +3795,13 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
                                 _arg,
                                 &raw mut do_throw,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_BOOL as ::core::ffi::c_int
@@ -3830,14 +3830,14 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
                                             _arg,
                                             &raw mut prepend,
                                             &raw mut _dummy,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                             _i,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_BOOL as ::core::ffi::c_int
@@ -3869,7 +3869,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
         );
     }
     if php_zend_type_core::ptr_is_absent(spl_autoload_functions.is_null()) {
-        spl_autoload_functions = (if 0 != 0 {
+        spl_autoload_functions = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3942,7 +3942,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
             spl_autoload_functions,
             1 as uint32_t,
             Some(autoload_func_info_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         zend_hash_real_init_mixed(spl_autoload_functions);
     }
@@ -3976,7 +3976,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
             as ::core::ffi::c_long
             != 0
         {
-            let mut copy: *mut zend_function = (if 0 != 0 {
+            let mut copy: *mut zend_function = (if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -4055,7 +4055,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
             (*alfi).func_ptr = copy;
         }
     } else {
-        alfi = (if 0 != 0 {
+        alfi = (if false {
             if ::core::mem::size_of::<autoload_func_info>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<autoload_func_info>() as usize <= 16 as usize {
@@ -4204,8 +4204,8 @@ pub unsafe extern "C" fn zif_spl_autoload_unregister(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_45: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4238,21 +4238,21 @@ pub unsafe extern "C" fn zif_spl_autoload_unregister(
                     _arg,
                     &raw mut fci,
                     &raw mut fcc,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     &raw mut _error,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                        _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if false {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_FUNC as ::core::ffi::c_int
                         }) as zend_expected_type;
                         _error_code = ZPP_ERROR_WRONG_ARG;
                     } else {
-                        _error_code = if 0 as ::core::ffi::c_int != 0 {
+                        _error_code = if false {
                             ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CALLBACK
@@ -4330,7 +4330,7 @@ pub unsafe extern "C" fn zif_spl_autoload_functions(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4354,7 +4354,7 @@ pub unsafe extern "C" fn zif_spl_autoload_functions(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -4373,7 +4373,7 @@ pub unsafe extern "C" fn zif_spl_autoload_functions(
                         u1: C2RustUnnamed_0 { type_info: 0 },
                         u2: C2RustUnnamed { next: 0 },
                     };
-                    let mut __arr_0: *mut zend_array = if 0 != 0 {
+                    let mut __arr_0: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -4430,8 +4430,8 @@ pub unsafe extern "C" fn zif_spl_object_hash(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4464,11 +4464,11 @@ pub unsafe extern "C" fn zif_spl_object_hash(
                     _arg,
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -4504,8 +4504,8 @@ pub unsafe extern "C" fn zif_spl_object_id(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4538,11 +4538,11 @@ pub unsafe extern "C" fn zif_spl_object_id(
                     _arg,
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -4600,7 +4600,7 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         b"SPL support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4615,385 +4615,385 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     spl_add_classes(
         spl_ce_AppendIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ArrayIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ArrayObject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_BadFunctionCallException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_BadMethodCallException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_CachingIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_CallbackFilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_DirectoryIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_DomainException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_EmptyIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_FilesystemIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_FilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_GlobIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_InfiniteIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_InvalidArgumentException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_IteratorIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LengthException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LimitIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LogicException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_MultipleIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_NoRewindIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OuterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OutOfBoundsException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OutOfRangeException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OverflowException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ParentIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RangeException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveArrayIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveCachingIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveCallbackFilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveDirectoryIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveFilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveIteratorIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveRegexIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveTreeIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RegexIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RuntimeException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SeekableIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplDoublyLinkedList,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFileInfo,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFileObject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFixedArray,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplHeap,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplMinHeap,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplMaxHeap,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplObjectStorage,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplObserver,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplPriorityQueue,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplQueue,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplStack,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplSubject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplTempFileObject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_UnderflowException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_UnexpectedValueException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
@@ -5009,7 +5009,7 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -5028,7 +5028,7 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         strg.offset(2 as ::core::ffi::c_int as isize),
     );
     _efree(strg as *mut ::core::ffi::c_void);
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5043,385 +5043,385 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     spl_add_classes(
         spl_ce_AppendIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ArrayIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ArrayObject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_BadFunctionCallException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_BadMethodCallException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_CachingIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_CallbackFilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_DirectoryIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_DomainException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_EmptyIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_FilesystemIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_FilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_GlobIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_InfiniteIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_InvalidArgumentException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_IteratorIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LengthException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LimitIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_LogicException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_MultipleIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_NoRewindIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OuterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OutOfBoundsException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OutOfRangeException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_OverflowException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_ParentIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RangeException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveArrayIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveCachingIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveCallbackFilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveDirectoryIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveFilterIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveIteratorIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveRegexIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RecursiveTreeIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RegexIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_RuntimeException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SeekableIterator,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplDoublyLinkedList,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFileInfo,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFileObject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplFixedArray,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplHeap,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplMinHeap,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplMaxHeap,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplObjectStorage,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplObserver,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplPriorityQueue,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplQueue,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplStack,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplSubject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_SplTempFileObject,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_UnderflowException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
         spl_ce_UnexpectedValueException,
         &raw mut list,
-        0 as ::core::ffi::c_int != 0,
+        false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
@@ -5437,7 +5437,7 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
@@ -5498,13 +5498,13 @@ pub unsafe extern "C" fn zm_deactivate_spl(
     if php_zend_type_core::ptr_is_present(spl_autoload_extensions.is_null()) {
         zend_string_release_ex(
             spl_autoload_extensions as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         spl_autoload_extensions = ::core::ptr::null_mut::<zend_string>();
     }
     if php_zend_type_core::ptr_is_present(spl_autoload_functions.is_null()) {
         zend_hash_destroy(spl_autoload_functions);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(spl_autoload_functions as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -6002,18 +6002,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6030,13 +6030,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
                     | ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                         | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                            | (if 0 as ::core::ffi::c_int != 0 {
+                            | (if false {
                                 (1 as ::core::ffi::c_int)
                                     << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                             } else {
                                 0 as ::core::ffi::c_int
                             })
-                            | (if 0 as ::core::ffi::c_int != 0 {
+                            | (if false {
                                 (1 as ::core::ffi::c_int)
                                     << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                             } else {
@@ -6071,18 +6071,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6119,18 +6119,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6147,13 +6147,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
                     | ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                         | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                            | (if 0 as ::core::ffi::c_int != 0 {
+                            | (if false {
                                 (1 as ::core::ffi::c_int)
                                     << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                             } else {
                                 0 as ::core::ffi::c_int
                             })
-                            | (if 0 as ::core::ffi::c_int != 0 {
+                            | (if false {
                                 (1 as ::core::ffi::c_int)
                                     << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                             } else {
@@ -6190,18 +6190,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6216,19 +6216,19 @@ unsafe extern "C" fn run_static_initializers() {
                 ptr: b"Traversable\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
                 type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         _ZEND_TYPE_NULLABLE_BIT as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -6263,18 +6263,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6309,18 +6309,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 1 as ::core::ffi::c_int != 0 {
+                }) | (if true {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6357,18 +6357,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6403,18 +6403,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6451,18 +6451,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6497,18 +6497,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6544,17 +6544,17 @@ unsafe extern "C" fn run_static_initializers() {
                         (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                     }) as uint32_t
                 })
-            }) | (if 0 as ::core::ffi::c_int != 0 {
+            }) | (if false {
                 0x2 as uint32_t
             } else {
                 0 as uint32_t
             }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if 0 as ::core::ffi::c_int != 0 {
+                | (if false {
                     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
                 })
-                | (if 0 as ::core::ffi::c_int != 0 {
+                | (if false {
                     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
@@ -6589,18 +6589,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6635,18 +6635,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6683,18 +6683,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6729,18 +6729,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 1 as ::core::ffi::c_int != 0 {
+                }) | (if true {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6775,18 +6775,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6821,18 +6821,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6869,18 +6869,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6915,18 +6915,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 1 as ::core::ffi::c_int != 0 {
+                }) | (if true {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -6963,18 +6963,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -7009,18 +7009,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -7057,18 +7057,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -7103,18 +7103,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -7149,18 +7149,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 1 as ::core::ffi::c_int != 0 {
+                }) | (if true {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -7178,13 +7178,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                     | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -7198,13 +7198,13 @@ unsafe extern "C" fn run_static_initializers() {
             type_0: zend_type {
                 ptr: NULL_0,
                 type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -7239,18 +7239,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {

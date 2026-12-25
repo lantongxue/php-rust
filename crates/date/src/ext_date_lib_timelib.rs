@@ -348,7 +348,7 @@ pub unsafe extern "C" fn timelib_time_tz_abbr_update(
         *(*tm).tz_abbr.offset(i as isize) = ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int =
                         *tz_abbr.offset(i as isize) as ::core::ffi::c_uchar as ::core::ffi::c_int;
                     __res =

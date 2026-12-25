@@ -1789,7 +1789,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2096,7 +2096,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2176,10 +2176,10 @@ unsafe extern "C" fn zend_strnieq(
             != zend_tolower_map[*fresh1 as ::core::ffi::c_uchar as usize]
                 as ::core::ffi::c_int
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_memnistr(
@@ -2910,7 +2910,7 @@ unsafe extern "C" fn pdo_odbc_get_info_string(
     let mut __s: *mut zend_string = zend_string_init(
         &raw mut buf as *mut ::core::ffi::c_char,
         out_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2930,7 +2930,7 @@ unsafe extern "C" fn odbc_handle_get_attr(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3251,7 +3251,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 let mut estimated_length: size_t = php_odbc_connstr_estimate_quote_length(
                                                     (*dbh).username,
                                                 );
-                                                uid = (if 0 != 0 {
+                                                uid = (if false {
                                                     if estimated_length <= 8 as size_t {
                                                         _emalloc_8()
                                                     } else if estimated_length <= 16 as size_t {
@@ -3340,7 +3340,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 dsn = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
                                                 {
                                                     __zend_malloc(new_dsn_size)
-                                                } else if 0 != 0 {
+                                                } else if false {
                                                     if new_dsn_size <= 8 as size_t {
                                                         _emalloc_8()
                                                     } else if new_dsn_size <= 16 as size_t {
@@ -3428,7 +3428,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 let mut estimated_length_0: size_t = php_odbc_connstr_estimate_quote_length(
                                                     (*dbh).password,
                                                 );
-                                                pwd = (if 0 != 0 {
+                                                pwd = (if false {
                                                     if estimated_length_0 <= 8 as size_t {
                                                         _emalloc_8()
                                                     } else if estimated_length_0 <= 16 as size_t {
@@ -3517,7 +3517,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 dsn = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
                                                 {
                                                     __zend_malloc(new_dsn_size)
-                                                } else if 0 != 0 {
+                                                } else if false {
                                                     if new_dsn_size <= 8 as size_t {
                                                         _emalloc_8()
                                                     } else if new_dsn_size <= 16 as size_t {
@@ -3610,7 +3610,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                             dsn = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
                                             {
                                                 __zend_malloc(new_dsn_size)
-                                            } else if 0 != 0 {
+                                            } else if false {
                                                 if new_dsn_size <= 8 as size_t {
                                                     _emalloc_8()
                                                 } else if new_dsn_size <= 16 as size_t {
@@ -3766,7 +3766,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                     (*dbh).methods = &raw const odbc_methods;
                                     (*dbh)
                                         .set_alloc_own_columns(
-                                            (1 as ::core::ffi::c_int != 0) as bool,
+                                            (true) as bool,
                                         );
                                     return 1 as ::core::ffi::c_int;
                                 }

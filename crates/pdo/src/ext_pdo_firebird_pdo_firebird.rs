@@ -1911,7 +1911,7 @@ pub unsafe extern "C" fn zm_startup_pdo_firebird(
     (*PdoFirebird_ce).c2rust_unnamed_0.create_object = Some(
         pdo_dbh_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
     ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
-    zend_signal_globals.check = 0 as ::core::ffi::c_int != 0;
+    zend_signal_globals.check = false;
     return php_pdo_register_driver_specific_ce(
         &raw const pdo_firebird_driver,
         PdoFirebird_ce,
@@ -2143,7 +2143,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         )(
         b"Pdo\\Firebird\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Pdo\\Firebird\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = &raw const class_Pdo_Firebird_methods
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"ATTR_DATE_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2197,7 +2197,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"ATTR_TIME_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2227,7 +2227,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"ATTR_TIMESTAMP_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2257,7 +2257,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"TRANSACTION_ISOLATION_LEVEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2286,7 +2286,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"READ_COMMITTED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2315,7 +2315,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"REPEATABLE_READ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2344,7 +2344,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"SERIALIZABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2373,7 +2373,7 @@ unsafe extern "C" fn register_class_Pdo_Firebird(
         b"WRITABLE_TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2457,19 +2457,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {

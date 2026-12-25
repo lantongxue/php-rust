@@ -3829,7 +3829,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -4136,7 +4136,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4202,7 +4202,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4304,7 +4304,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -4319,7 +4319,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4708,7 +4708,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                     &raw mut (*dbh).error_code as *mut ::core::ffi::c_char,
                     &raw mut (*stmt).error_code as *mut ::core::ffi::c_char,
                 );
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             (*S).stmt = (*(*(*(*H).server).data).m)
                 .stmt_init
@@ -4724,7 +4724,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                 if php_zend_type_core::ptr_is_present(nsql.is_null()) {
                     zend_string_release(nsql as *mut zend_string);
                 }
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if (*(*(*S).stmt).m)
                 .prepare
@@ -4745,7 +4745,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                 {
                     (*(*(*S).stmt).m).dtor.expect("non-null function pointer")(
                         (*S).stmt,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*S).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
                 } else {
@@ -4756,7 +4756,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                             as *const ::core::ffi::c_char,
                         225 as ::core::ffi::c_int,
                     );
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             } else {
                 if php_zend_type_core::ptr_is_present(nsql.is_null()) {
@@ -4769,21 +4769,21 @@ unsafe extern "C" fn mysql_handle_preparer(
                 if php_zend_type_core::value_is_nonzero((*S).num_params) {
                     (*S).params = ::core::ptr::null_mut::<MYSQLND_PARAM_BIND>();
                 }
-                (*dbh).set_alloc_own_columns((1 as ::core::ffi::c_int != 0) as bool);
+                (*dbh).set_alloc_own_columns((true) as bool);
                 (*S).set_max_length(pdo_attr_lval(
                     driver_options,
                     PDO_ATTR_MAX_COLUMN_LEN as ::core::ffi::c_int as ::core::ffi::c_uint,
                     0 as zend_long,
                 ) as ::core::ffi::c_uint
                     as ::core::ffi::c_uint);
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
         }
     }
     (*stmt).set_supports_placeholders(
         PDO_PLACEHOLDER_NONE as ::core::ffi::c_int as uint16_t as uint16_t,
     );
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn mysql_handle_doer(
     mut dbh: *mut pdo_dbh_t,
@@ -4866,7 +4866,7 @@ unsafe extern "C" fn mysql_handle_doer(
                 if php_zend_type_core::ptr_is_present(result.is_null()) {
                     (*result).m.free_result.expect("non-null function pointer")(
                         result,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -4895,28 +4895,28 @@ unsafe extern "C" fn mysql_handle_quoter(
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
-    let mut use_national_character_set: bool = 0 as ::core::ffi::c_int != 0;
-    let mut use_binary: bool = 0 as ::core::ffi::c_int != 0;
+    let mut use_national_character_set: bool = false;
+    let mut use_binary: bool = false;
     let mut quotedlen: size_t = 0;
     if paramtype as ::core::ffi::c_uint & PDO_PARAM_LOB as ::core::ffi::c_int as ::core::ffi::c_uint
         == PDO_PARAM_LOB as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        use_binary = 1 as ::core::ffi::c_int != 0;
+        use_binary = true;
     } else {
         if (*H).assume_national_character_set_strings() != 0 {
-            use_national_character_set = 1 as ::core::ffi::c_int != 0;
+            use_national_character_set = true;
         }
         if paramtype as ::core::ffi::c_uint
             & PDO_PARAM_STR_NATL as ::core::ffi::c_int as ::core::ffi::c_uint
             == PDO_PARAM_STR_NATL as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            use_national_character_set = 1 as ::core::ffi::c_int != 0;
+            use_national_character_set = true;
         }
         if paramtype as ::core::ffi::c_uint
             & PDO_PARAM_STR_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint
             == PDO_PARAM_STR_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            use_national_character_set = 0 as ::core::ffi::c_int != 0;
+            use_national_character_set = false;
         }
     }
     PDO_DBG_ENTER(
@@ -5015,10 +5015,10 @@ unsafe extern "C" fn mysql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     command = zend_string_init(
         b"START TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"START TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     return_value = mysql_handle_doer(dbh, command);
-    zend_string_release_ex(command as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(command as *mut zend_string, false);
     return 0 as zend_long <= return_value;
 }
 unsafe extern "C" fn mysql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
@@ -5047,9 +5047,9 @@ unsafe extern "C" fn mysql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
                 as *const ::core::ffi::c_char,
             385 as ::core::ffi::c_int,
         );
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn mysql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     PDO_DBG_ENTER(
@@ -5077,9 +5077,9 @@ unsafe extern "C" fn mysql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
                 as *const ::core::ffi::c_char,
             398 as ::core::ffi::c_int,
         );
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn mysql_handle_autocommit(mut dbh: *mut pdo_dbh_t) -> ::core::ffi::c_int {
@@ -5139,19 +5139,19 @@ unsafe extern "C" fn pdo_mysql_set_attribute(
     match attr {
         0 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if (*dbh).auto_commit() as ::core::ffi::c_int ^ bval as ::core::ffi::c_int != 0 {
                 (*dbh).set_auto_commit(bval as bool);
                 if mysql_handle_autocommit(dbh) == 0 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         21 => {
             if !pdo_get_long_param(&raw mut lval, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             let ref mut fresh0 = *((*dbh).driver_data as *mut pdo_mysql_db_handle);
             (*fresh0).set_assume_national_character_set_strings(
@@ -5159,35 +5159,35 @@ unsafe extern "C" fn pdo_mysql_set_attribute(
                     as ::core::ffi::c_int as ::core::ffi::c_uint
                     as ::core::ffi::c_uint,
             );
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         1000 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             let ref mut fresh1 = *((*dbh).driver_data as *mut pdo_mysql_db_handle);
             (*fresh1).set_buffered(bval as ::core::ffi::c_uint as ::core::ffi::c_uint);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         20 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             let ref mut fresh2 = *((*dbh).driver_data as *mut pdo_mysql_db_handle);
             (*fresh2).set_emulate_prepare(bval as ::core::ffi::c_uint as ::core::ffi::c_uint);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         14 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             let ref mut fresh3 = *((*dbh).driver_data as *mut pdo_mysql_db_handle);
             (*fresh3).set_fetch_table_names(bval as ::core::ffi::c_uint as ::core::ffi::c_uint);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         17 => {
             if !pdo_get_bool_param(&raw mut bval, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             int_and_float_native = !bval as ::core::ffi::c_int as ::core::ffi::c_uint;
             H = (*dbh).driver_data as *mut pdo_mysql_db_handle;
@@ -5207,11 +5207,11 @@ unsafe extern "C" fn pdo_mysql_set_attribute(
                         as *const ::core::ffi::c_char,
                     480 as ::core::ffi::c_int,
                 );
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     };
 }
 unsafe extern "C" fn pdo_mysql_get_attribute(
@@ -5238,7 +5238,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
                 mysqlnd_get_client_info() as *mut ::core::ffi::c_char;
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string =
-                zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+                zend_string_init(_s, strlen(_s), false) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
@@ -5250,7 +5250,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
             ) as *mut ::core::ffi::c_char;
             let mut __z_0: *mut zval = return_value;
             let mut __s_0: *mut zend_string =
-                zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0)
+                zend_string_init(_s_0, strlen(_s_0), false)
                     as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5263,7 +5263,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
             ) as *mut ::core::ffi::c_char;
             let mut __z_1: *mut zval = return_value;
             let mut __s_1: *mut zend_string =
-                zend_string_init(_s_1, strlen(_s_1), 0 as ::core::ffi::c_int != 0)
+                zend_string_init(_s_1, strlen(_s_1), false)
                     as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5343,7 +5343,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
                 let mut _s_2: *const ::core::ffi::c_char = local_infile_directory;
                 let mut __z_4: *mut zval = return_value;
                 let mut __s_3: *mut zend_string =
-                    zend_string_init(_s_2, strlen(_s_2), 0 as ::core::ffi::c_int != 0)
+                    zend_string_init(_s_2, strlen(_s_2), false)
                         as *mut zend_string;
                 (*__z_4).value.str_0 = __s_3 as *mut zend_string;
                 (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5736,7 +5736,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                             {
                                 zend_string_release_ex(
                                     init_cmd as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 _pdo_mysql_error(
                                     dbh,
@@ -5750,7 +5750,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                             } else {
                                 zend_string_release_ex(
                                     init_cmd as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 current_block = 2543120759711851213;
                             }
@@ -5867,31 +5867,31 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                             if php_zend_type_core::ptr_is_present(ssl_key.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_key as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                             }
                                             if php_zend_type_core::ptr_is_present(ssl_cert.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_cert as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                             }
                                             if php_zend_type_core::ptr_is_present(ssl_ca.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_ca as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                             }
                                             if php_zend_type_core::ptr_is_present(ssl_capath.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_capath as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                             }
                                             if php_zend_type_core::ptr_is_present(ssl_cipher.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_cipher as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                             }
                                         }
@@ -5921,13 +5921,13 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                                 );
                                                 zend_string_release_ex(
                                                     public_key as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                                 current_block = 97734922162747403;
                                             } else {
                                                 zend_string_release_ex(
                                                     public_key as *mut zend_string,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                                 current_block = 7330218953828964527;
                                             }
@@ -6099,7 +6099,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                 mysql_handle_autocommit(dbh);
                             }
                             (*H).set_attached(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-                            (*dbh).set_alloc_own_columns((1 as ::core::ffi::c_int != 0) as bool);
+                            (*dbh).set_alloc_own_columns((true) as bool);
                             (*dbh).max_escaped_char_length = 2 as uint8_t;
                             (*dbh).methods = &raw const mysql_methods;
                             ret = 1 as ::core::ffi::c_int;

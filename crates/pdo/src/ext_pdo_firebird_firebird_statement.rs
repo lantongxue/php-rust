@@ -2339,7 +2339,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2646,7 +2646,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2711,7 +2711,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2757,7 +2757,7 @@ unsafe extern "C" fn zend_string_finit(
         persistent,
         fallible,
     );
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -2778,7 +2778,7 @@ unsafe extern "C" fn zend_string_finit_fast(
     mut fallible: bool,
 ) -> *mut zend_string {
     if len > 1 as size_t {
-        return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
+        return zend_string_finit(str, len, false, fallible)
     } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
@@ -3026,7 +3026,7 @@ unsafe extern "C" fn pdo_firebird_stmt_dtor(
         result = 0 as ::core::ffi::c_int;
     }
     zend_hash_destroy((*S).named_params);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _efree_8((*S).named_params as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3399,7 +3399,7 @@ unsafe extern "C" fn pdo_firebird_stmt_describe(
     };
     (*col).precision = -((*var).sqlscale as ::core::ffi::c_int) as zend_ulong;
     (*col).maxlen = (*var).sqllen as size_t;
-    (*col).name = zend_string_alloc(colname_len as size_t, 0 as ::core::ffi::c_int != 0)
+    (*col).name = zend_string_alloc(colname_len as size_t, false)
         as *mut zend_string;
     cp = &raw mut (*(*col).name).val as *mut ::core::ffi::c_char;
     if colname_len > (*var).aliasname_length as ::core::ffi::c_int {
@@ -3454,7 +3454,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_column_meta(
             }
         }
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3591,7 +3591,7 @@ unsafe extern "C" fn php_firebird_fetch_blob(
                         result = ::core::ptr::null_mut::<zval>();
                         current_block = 8135934515610815237;
                     } else {
-                        str = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0)
+                        str = zend_string_alloc(len, false)
                             as *mut zend_string;
                         stat = 0 as ISC_STATUS;
                         cur_len = stat as zend_ulong;
@@ -3948,7 +3948,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
                 let mut __s_4: *mut zend_string = zend_string_init(
                     &raw mut buf as *mut ::core::ffi::c_char,
                     len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_7).value.str_0 = __s_4 as *mut zend_string;
                 (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4153,7 +4153,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                 if php_zend_type_core::ptr_is_present((*var).sqlind.is_null()) {
                     _efree((*var).sqlind as *mut ::core::ffi::c_void);
                 }
-                (*var).sqlind = (if 0 != 0 {
+                (*var).sqlind = (if false {
                     if ((*var).sqllen as usize)
                         .wrapping_add(
                             (2 as usize)
@@ -4491,7 +4491,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                         let mut mem: *mut zend_string = _php_stream_copy_to_mem(
                             stm,
                             -(1 as ::core::ffi::c_int) as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         zval_ptr_dtor(parameter as *mut zval);
                         let mut __z: *mut zval = parameter;
@@ -4601,7 +4601,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                                     (*(*parameter).value.str_0).len,
                                     &raw mut lval,
                                     &raw mut dval,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 ) as ::core::ffi::c_int
                                 {
                                     IS_LONG => {
@@ -4887,7 +4887,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_attribute(
                 let mut __s: *mut zend_string = zend_string_init(
                     _s,
                     strlen(_s),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;

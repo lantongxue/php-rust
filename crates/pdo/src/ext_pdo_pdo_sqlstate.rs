@@ -2075,7 +2075,7 @@ pub unsafe extern "C" fn pdo_sqlstate_init_error_table() {
         (::core::mem::size_of::<[pdo_sqlstate_info; 266]>() as usize)
             .wrapping_div(::core::mem::size_of::<pdo_sqlstate_info>() as usize) as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     i = 0 as size_t;
     while i

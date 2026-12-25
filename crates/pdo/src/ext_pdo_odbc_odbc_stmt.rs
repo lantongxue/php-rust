@@ -2339,7 +2339,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2646,7 +2646,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2711,7 +2711,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2757,7 +2757,7 @@ unsafe extern "C" fn zend_string_finit(
         persistent,
         fallible,
     );
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -2778,7 +2778,7 @@ unsafe extern "C" fn zend_string_finit_fast(
     mut fallible: bool,
 ) -> *mut zend_string {
     if len > 1 as size_t {
-        return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
+        return zend_string_finit(str, len, false, fallible)
     } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
@@ -2841,7 +2841,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2855,7 +2855,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -2990,7 +2990,7 @@ unsafe extern "C" fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c
     }
     if php_zend_type_core::ptr_is_present((*S).out_buffers.is_null()) {
         zend_hash_destroy((*S).out_buffers);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8((*S).out_buffers as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3279,7 +3279,7 @@ unsafe extern "C" fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi
                 return 0 as ::core::ffi::c_int;
             }
             if php_zend_type_core::ptr_is_absent(buf.is_null()) {
-                buf = (if 0 != 0 {
+                buf = (if false {
                     if 8192 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                         _emalloc_8()
                     } else if 8192 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -3483,7 +3483,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                 } else {
                     ctype = SQL_C_CHAR as SQLSMALLINT;
                 }
-                P = (if 0 != 0 {
+                P = (if false {
                     if ::core::mem::size_of::<pdo_odbc_param>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<pdo_odbc_param>() as usize
@@ -3647,7 +3647,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                         if (*P).is_unicode() != 0 {
                             (*P).len *= 2 as SQLINTEGER;
                         }
-                        (*P).outbuf = (if 0 != 0 {
+                        (*P).outbuf = (if false {
                             if (*P).len
                                 + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
@@ -3925,7 +3925,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                         }) as *mut ::core::ffi::c_char;
                         (*P).outbuflen = (*P).len;
                         if php_zend_type_core::ptr_is_absent((*S).out_buffers.is_null()) {
-                            (*S).out_buffers = (if 0 != 0 {
+                            (*S).out_buffers = (if false {
                                 if ::core::mem::size_of::<HashTable>() as usize
                                     <= 8 as usize
                                 {
@@ -4065,7 +4065,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                                     odbc_free_out_buffer
                                         as unsafe extern "C" fn(*mut zval) -> (),
                                 ),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         }
                         zend_hash_next_index_insert_ptr(
@@ -4292,7 +4292,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                         let mut __s: *mut zend_string = zend_string_init(
                             (*P).outbuf,
                             (*P).len as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         (*__z).value.str_0 = __s as *mut zend_string;
                         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4466,7 +4466,7 @@ unsafe extern "C" fn odbc_stmt_describe(
     (*col).name = zend_string_init(
         &raw mut (*(*S).cols.offset(colno as isize)).colname as *mut ::core::ffi::c_char,
         colnamelen as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let ref mut fresh1 = *(*S).cols.offset(colno as isize);
     (*fresh1)
@@ -4476,7 +4476,7 @@ unsafe extern "C" fn odbc_stmt_describe(
         );
     if colsize < LONG_COLUMN_BUFFER_SIZE as SQLUINTEGER && (*S).going_long() == 0 {
         let ref mut fresh2 = (*(*S).cols.offset(colno as isize)).data;
-        *fresh2 = (if 0 != 0 {
+        *fresh2 = (if false {
             if colsize.wrapping_add(1 as SQLUINTEGER) <= 8 as SQLUINTEGER {
                 _emalloc_8()
             } else if colsize.wrapping_add(1 as SQLUINTEGER) <= 16 as SQLUINTEGER {
@@ -4578,7 +4578,7 @@ unsafe extern "C" fn odbc_stmt_describe(
         }
     } else {
         let ref mut fresh3 = (*(*S).cols.offset(colno as isize)).data;
-        *fresh3 = (if 0 != 0 {
+        *fresh3 = (if false {
             if ((4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
                 .wrapping_sub(
                     (24 as size_t)
@@ -4935,7 +4935,7 @@ unsafe extern "C" fn odbc_stmt_get_column_meta(
     mut colno: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5005,7 +5005,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                         as ssize_t;
                 }
                 let mut to_fetch_byte: ssize_t = to_fetch_len + 1 as ssize_t;
-                let mut buf2: *mut ::core::ffi::c_char = (if 0 != 0 {
+                let mut buf2: *mut ::core::ffi::c_char = (if false {
                     if to_fetch_byte <= 8 as ssize_t {
                         _emalloc_8()
                     } else if to_fetch_byte <= 16 as ssize_t {
@@ -5084,7 +5084,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                 let mut str: *mut zend_string = zend_string_init(
                     (*C).data,
                     (seed_len + 1 as ssize_t) as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 let mut used: size_t = seed_len as size_t;
                 loop {
@@ -5117,7 +5117,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                         str = zend_string_realloc(
                             str as *mut zend_string,
                             used.wrapping_add(to_fetch_byte as size_t),
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         memcpy(
                             (&raw mut (*str).val as *mut ::core::ffi::c_char)
@@ -5135,7 +5135,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                         str = zend_string_realloc(
                             str as *mut zend_string,
                             used.wrapping_add((*C).fetched_len as size_t),
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         memcpy(
                             (&raw mut (*str).val as *mut ::core::ffi::c_char)
@@ -5298,7 +5298,7 @@ unsafe extern "C" fn odbc_stmt_get_attr(
                 let mut __s: *mut zend_string = zend_string_init(
                     &raw mut buf as *mut ::core::ffi::c_char,
                     len as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;

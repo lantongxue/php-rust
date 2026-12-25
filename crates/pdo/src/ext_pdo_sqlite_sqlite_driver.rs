@@ -2105,7 +2105,7 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         as ::core::ffi::c_long
         != 0
     {
-        let mut copy: *mut zend_function = (if 0 != 0 {
+        let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
@@ -2238,7 +2238,7 @@ unsafe extern "C" fn zend_call_known_fcc(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        func = (if 0 != 0 {
+        func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
@@ -2343,7 +2343,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2353,14 +2353,14 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0 as zend_long;
     } else if frameless {
         return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_long_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -2394,7 +2394,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -2433,12 +2433,12 @@ unsafe extern "C" fn zend_parse_arg_func(
         != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if free_trampoline {
         zend_release_fcall_info_cache(dest_fcc);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
@@ -2471,7 +2471,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2778,7 +2778,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2867,7 +2867,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     return _try_convert_to_string(op);
 }
@@ -3232,7 +3232,7 @@ unsafe extern "C" fn sqlite_handle_quoter(
         &raw const (*unquoted).val as *const ::core::ffi::c_char,
     );
     let mut quoted_str: *mut zend_string =
-        zend_string_init(quoted, strlen(quoted), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(quoted, strlen(quoted), false) as *mut zend_string;
     _efree(quoted as *mut ::core::ffi::c_void);
     return quoted_str;
 }
@@ -3328,7 +3328,7 @@ unsafe extern "C" fn pdo_sqlite_get_attribute(
                 sqlite3_libversion() as *mut ::core::ffi::c_char;
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string =
-                zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+                zend_string_init(_s, strlen(_s), false) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
@@ -3421,7 +3421,7 @@ unsafe extern "C" fn do_callback(
             return FAILURE as ::core::ffi::c_int;
         }
         if zval_get_type(&raw mut (*agg_context).val) as ::core::ffi::c_int == IS_UNDEF {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -3536,7 +3536,7 @@ unsafe extern "C" fn do_callback(
                 let mut __s: *mut zend_string = zend_string_init(
                     sqlite3_value_text(*argv.offset(i as isize)) as *mut ::core::ffi::c_char,
                     sqlite3_value_bytes(*argv.offset(i as isize)) as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_2).value.str_0 = __s as *mut zend_string;
                 (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3668,7 +3668,7 @@ unsafe extern "C" fn php_sqlite3_collation_callback(
     let mut __s: *mut zend_string = zend_string_init(
         string1 as *mut ::core::ffi::c_char,
         string1_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3677,7 +3677,7 @@ unsafe extern "C" fn php_sqlite3_collation_callback(
     let mut __s_0: *mut zend_string = zend_string_init(
         string2 as *mut ::core::ffi::c_char,
         string2_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3756,8 +3756,8 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_133: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3786,11 +3786,11 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                if !zend_parse_arg_str(_arg, &raw mut func_name, 0 as ::core::ffi::c_int != 0, _i)
+                if !zend_parse_arg_str(_arg, &raw mut func_name, false, _i)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3816,15 +3816,15 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
                                 _arg,
                                 &raw mut fci,
                                 &raw mut fcc,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 &raw mut _error,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
                                 if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                    _expected_type = (if false {
                                         Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                     } else {
                                         Z_EXPECTED_FUNC as ::core::ffi::c_int
@@ -3832,14 +3832,14 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
                                         as zend_expected_type;
                                     _error_code = ZPP_ERROR_WRONG_ARG;
                                 } else {
-                                    _error_code = if 0 as ::core::ffi::c_int != 0 {
+                                    _error_code = if false {
                                         ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                                     } else {
                                         ZPP_ERROR_WRONG_CALLBACK
                                     };
                                 }
                             } else {
-                                _optional = 1 as ::core::ffi::c_int != 0;
+                                _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
                                     if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -3861,14 +3861,14 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
                                             _arg,
                                             &raw mut argc,
                                             &raw mut _dummy,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                             _i,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -3898,7 +3898,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
                                                         _arg,
                                                         &raw mut flags,
                                                         &raw mut _dummy,
-                                                        0 as ::core::ffi::c_int != 0,
+                                                        false,
                                                         _i,
                                                     )
                                                         as ::core::ffi::c_int
@@ -4011,8 +4011,8 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_137: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4041,11 +4041,11 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                if !zend_parse_arg_str(_arg, &raw mut func_name, 0 as ::core::ffi::c_int != 0, _i)
+                if !zend_parse_arg_str(_arg, &raw mut func_name, false, _i)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -4071,15 +4071,15 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                                 _arg,
                                 &raw mut step_fci,
                                 &raw mut step_fcc,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 &raw mut _error,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
                                 if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                    _expected_type = (if false {
                                         Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                     } else {
                                         Z_EXPECTED_FUNC as ::core::ffi::c_int
@@ -4087,7 +4087,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                                         as zend_expected_type;
                                     _error_code = ZPP_ERROR_WRONG_ARG;
                                 } else {
-                                    _error_code = if 0 as ::core::ffi::c_int != 0 {
+                                    _error_code = if false {
                                         ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                                     } else {
                                         ZPP_ERROR_WRONG_CALLBACK
@@ -4115,16 +4115,16 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                                             _arg,
                                             &raw mut fini_fci,
                                             &raw mut fini_fcc,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                             &raw mut _error,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
                                             if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                                _expected_type = (if false {
                                                     Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                                 } else {
                                                     Z_EXPECTED_FUNC as ::core::ffi::c_int
@@ -4132,14 +4132,14 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                                                     as zend_expected_type;
                                                 _error_code = ZPP_ERROR_WRONG_ARG;
                                             } else {
-                                                _error_code = if 0 as ::core::ffi::c_int != 0 {
+                                                _error_code = if false {
                                                     ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                                                 } else {
                                                     ZPP_ERROR_WRONG_CALLBACK
                                                 };
                                             }
                                         } else {
-                                            _optional = 1 as ::core::ffi::c_int != 0;
+                                            _optional = true;
                                             _i = _i.wrapping_add(1);
                                             if _optional {
                                                 if (_i > _num_args) as ::core::ffi::c_int
@@ -4162,7 +4162,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                                                         _arg,
                                                         &raw mut argc,
                                                         &raw mut _dummy,
-                                                        0 as ::core::ffi::c_int != 0,
+                                                        false,
                                                         _i,
                                                     )
                                                         as ::core::ffi::c_int
@@ -4278,8 +4278,8 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_74: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4311,12 +4311,12 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut collation_name,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -4342,15 +4342,15 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
                                 _arg,
                                 &raw mut fci,
                                 &raw mut fcc,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 &raw mut _error,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
                                 if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                    _expected_type = (if false {
                                         Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                     } else {
                                         Z_EXPECTED_FUNC as ::core::ffi::c_int
@@ -4358,7 +4358,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
                                         as zend_expected_type;
                                     _error_code = ZPP_ERROR_WRONG_ARG;
                                 } else {
-                                    _error_code = if 0 as ::core::ffi::c_int != 0 {
+                                    _error_code = if false {
                                         ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                                     } else {
                                         ZPP_ERROR_WRONG_CALLBACK
@@ -4636,7 +4636,7 @@ unsafe extern "C" fn authorizer(
         let mut _s: *const ::core::ffi::c_char = str_;
         let mut __z_0: *mut zval = zv_;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
@@ -4649,7 +4649,7 @@ unsafe extern "C" fn authorizer(
         let mut _s_0: *const ::core::ffi::c_char = str__0;
         let mut __z_1: *mut zval = zv__0;
         let mut __s_0: *mut zend_string =
-            zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_0, strlen(_s_0), false) as *mut zend_string;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
@@ -4662,7 +4662,7 @@ unsafe extern "C" fn authorizer(
         let mut _s_1: *const ::core::ffi::c_char = str__1;
         let mut __z_2: *mut zval = zv__1;
         let mut __s_1: *mut zend_string =
-            zend_string_init(_s_1, strlen(_s_1), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_1, strlen(_s_1), false) as *mut zend_string;
         (*__z_2).value.str_0 = __s_1 as *mut zend_string;
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
@@ -4675,7 +4675,7 @@ unsafe extern "C" fn authorizer(
         let mut _s_2: *const ::core::ffi::c_char = str__2;
         let mut __z_3: *mut zval = zv__2;
         let mut __s_2: *mut zend_string =
-            zend_string_init(_s_2, strlen(_s_2), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_2, strlen(_s_2), false) as *mut zend_string;
         (*__z_3).value.str_0 = __s_2 as *mut zend_string;
         (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
@@ -4813,7 +4813,7 @@ unsafe extern "C" fn pdo_sqlite_handle_factory(
                 );
             }
             sqlite3_busy_timeout((*H).db, (timeout * 1000 as zend_long) as ::core::ffi::c_int);
-            (*dbh).set_alloc_own_columns((1 as ::core::ffi::c_int != 0) as bool);
+            (*dbh).set_alloc_own_columns((true) as bool);
             (*dbh).max_escaped_char_length = 2 as uint8_t;
             ret = 1 as ::core::ffi::c_int;
         }
@@ -4972,18 +4972,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 1 as ::core::ffi::c_int != 0 {
+                    | (if true {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5018,18 +5018,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5064,18 +5064,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5112,18 +5112,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 1 as ::core::ffi::c_int != 0 {
+                    | (if true {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5158,18 +5158,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5204,18 +5204,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5250,18 +5250,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5296,18 +5296,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5344,18 +5344,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 1 as ::core::ffi::c_int != 0 {
+                    | (if true {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5390,18 +5390,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5436,18 +5436,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5482,18 +5482,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5528,18 +5528,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {

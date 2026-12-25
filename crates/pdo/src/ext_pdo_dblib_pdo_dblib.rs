@@ -2272,7 +2272,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         )(
         b"Pdo\\Dblib\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Pdo\\Dblib\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2297,7 +2297,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_CONNECTION_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2327,7 +2327,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_QUERY_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2357,7 +2357,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_STRINGIFY_UNIQUEIDENTIFIER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2386,7 +2386,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2415,7 +2415,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_TDS_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2445,7 +2445,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_SKIP_EMPTY_ROWSETS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2475,7 +2475,7 @@ unsafe extern "C" fn register_class_Pdo_Dblib(
         b"ATTR_DATETIME_CONVERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,

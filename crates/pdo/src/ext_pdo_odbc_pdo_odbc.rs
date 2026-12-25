@@ -2079,7 +2079,7 @@ unsafe extern "C" fn register_class_Pdo_Odbc(
         )(
         b"Pdo\\Odbc\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Pdo\\Odbc\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2104,7 +2104,7 @@ unsafe extern "C" fn register_class_Pdo_Odbc(
         b"ATTR_USE_CURSOR_LIBRARY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2133,7 +2133,7 @@ unsafe extern "C" fn register_class_Pdo_Odbc(
         b"ATTR_ASSUME_UTF8\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2162,7 +2162,7 @@ unsafe extern "C" fn register_class_Pdo_Odbc(
         b"SQL_USE_IF_NEEDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2191,7 +2191,7 @@ unsafe extern "C" fn register_class_Pdo_Odbc(
         b"SQL_USE_DRIVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -2220,7 +2220,7 @@ unsafe extern "C" fn register_class_Pdo_Odbc(
         b"SQL_USE_ODBC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,

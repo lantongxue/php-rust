@@ -2068,7 +2068,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2375,7 +2375,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2772,8 +2772,8 @@ unsafe extern "C" fn php_firebird_preprocess(
     mut sql_out_len: *mut size_t,
     mut named_params: *mut HashTable,
 ) -> ::core::ffi::c_int {
-    let mut passAsIs: bool = 1 as ::core::ffi::c_int != 0;
-    let mut execBlock: bool = 0 as ::core::ffi::c_int != 0;
+    let mut passAsIs: bool = true;
+    let mut execBlock: bool = false;
     let mut pindex: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut pname: [::core::ffi::c_char; 254] = [0; 254];
     let mut ident: [::core::ffi::c_char; 253] = [0; 253];
@@ -2849,7 +2849,7 @@ unsafe extern "C" fn php_firebird_preprocess(
             &raw mut ident2 as *mut ::core::ffi::c_char,
             b"BLOCK\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0;
-        passAsIs = 0 as ::core::ffi::c_int != 0;
+        passAsIs = false;
     } else {
         passAsIs = strcasecmp(
             &raw mut ident as *mut ::core::ffi::c_char,
@@ -3152,7 +3152,7 @@ unsafe extern "C" fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
             php_firebird_rollback_transaction(dbh);
         }
     }
-    (*H).in_manually_txn = 0 as ::core::ffi::c_int != 0;
+    (*H).in_manually_txn = false;
     if php_zend_type_core::value_is_nonzero((*H).db)
         && isc_detach_database(
             &raw mut (*H).isc_status as *mut ISC_STATUS,
@@ -3244,7 +3244,7 @@ unsafe extern "C" fn firebird_handle_preparer(
     let mut result: [::core::ffi::c_char; 8] = [0; 8];
     num_sqlda.version = PDO_FB_SQLDA_VERSION as ISC_SHORT;
     num_sqlda.sqln = 1 as ISC_SHORT;
-    np = (if 0 != 0 {
+    np = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3314,7 +3314,7 @@ unsafe extern "C" fn firebird_handle_preparer(
     } else {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
-    _zend_hash_init(np, 8 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+    _zend_hash_init(np, 8 as uint32_t, None, false);
     if !(php_firebird_alloc_prepare_stmt(dbh, sql, &raw mut num_sqlda, &raw mut s, np)
         == 0)
     {
@@ -3433,7 +3433,7 @@ unsafe extern "C" fn firebird_handle_preparer(
         0 as size_t,
     );
     zend_hash_destroy(np);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _efree_8(np as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3732,7 +3732,7 @@ unsafe extern "C" fn firebird_handle_quoter(
         return zend_string_init(
             b"''\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"''\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     let end: *const ::core::ffi::c_char = (&raw const (*unquoted).val
@@ -3759,7 +3759,7 @@ unsafe extern "C" fn firebird_handle_quoter(
         return ::core::ptr::null_mut::<zend_string>();
     }
     quotedlen = (*unquoted).len.wrapping_add(qcount).wrapping_add(2 as size_t);
-    quoted_str = zend_string_alloc(quotedlen, 0 as ::core::ffi::c_int != 0)
+    quoted_str = zend_string_alloc(quotedlen, false)
         as *mut zend_string;
     c = &raw mut (*quoted_str).val as *mut ::core::ffi::c_char;
     let fresh2 = c;
@@ -3863,7 +3863,7 @@ unsafe extern "C" fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> 
     if !php_firebird_begin_transaction(dbh, false_0 != 0) {
         return false_0 != 0;
     }
-    (*H).in_manually_txn = 1 as ::core::ffi::c_int != 0;
+    (*H).in_manually_txn = true;
     return true_0 != 0;
 }
 #[no_mangle]
@@ -3917,7 +3917,7 @@ unsafe extern "C" fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) ->
             return false_0 != 0;
         }
     }
-    (*H).in_manually_txn = 0 as ::core::ffi::c_int != 0;
+    (*H).in_manually_txn = false;
     return true_0 != 0;
 }
 unsafe extern "C" fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
@@ -3951,7 +3951,7 @@ unsafe extern "C" fn firebird_handle_manually_rollback(mut dbh: *mut pdo_dbh_t) 
             return false_0 != 0;
         }
     }
-    (*H).in_manually_txn = 0 as ::core::ffi::c_int != 0;
+    (*H).in_manually_txn = false;
     return true_0 != 0;
 }
 unsafe extern "C" fn php_firebird_alloc_prepare_stmt(
@@ -3983,7 +3983,7 @@ unsafe extern "C" fn php_firebird_alloc_prepare_stmt(
         );
         return 0 as ::core::ffi::c_int;
     }
-    new_sql = (if 0 != 0 {
+    new_sql = (if false {
         if (*sql).len.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if (*sql).len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -4163,7 +4163,7 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
             };
             zend_string_release_ex(
                 str as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             return true_0 != 0;
         }
@@ -4193,7 +4193,7 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
             };
             zend_string_release_ex(
                 str_0 as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             return true_0 != 0;
         }
@@ -4224,7 +4224,7 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
             };
             zend_string_release_ex(
                 str_1 as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             return true_0 != 0;
         }
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4381,7 +4381,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
                 let mut __s_0: *mut zend_string = zend_string_init(
                     _s_0,
                     strlen(_s_0),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4408,7 +4408,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             let mut __s_1: *mut zend_string = zend_string_init(
                 _s_1,
                 strlen(_s_1),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4424,7 +4424,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             let mut __s_2: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4443,7 +4443,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             let mut __s_3: *mut zend_string = zend_string_init(
                 _s_3,
                 strlen(_s_3),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_3).value.str_0 = __s_3 as *mut zend_string;
             (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4643,7 +4643,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
             _estrdup(vars[5 as ::core::ffi::c_int as usize].optval)
         };
     }
-    (*H).in_manually_txn = 0 as ::core::ffi::c_int != 0;
+    (*H).in_manually_txn = false;
     (*H).is_writable_txn = pdo_attr_lval(
         driver_options,
         PDO_FB_WRITABLE_TRANSACTION as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -5007,7 +5007,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
             {
                 (*dbh).methods = &raw const firebird_methods;
                 (*dbh).native_case = PDO_CASE_UPPER as ::core::ffi::c_int as uint8_t;
-                (*dbh).set_alloc_own_columns((1 as ::core::ffi::c_int != 0) as bool);
+                (*dbh).set_alloc_own_columns((true) as bool);
                 ret = 1 as ::core::ffi::c_int;
             }
         }

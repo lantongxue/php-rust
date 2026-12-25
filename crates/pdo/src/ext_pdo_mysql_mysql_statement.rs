@@ -3742,7 +3742,7 @@ unsafe extern "C" fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
         (*(*S).result)
             .m
             .free_result
-            .expect("non-null function pointer")((*S).result, 0 as ::core::ffi::c_int != 0);
+            .expect("non-null function pointer")((*S).result, false);
         (*S).result = ::core::ptr::null_mut::<MYSQLND_RES>();
     }
 }
@@ -3768,7 +3768,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         (*(*(*S).stmt).m).dtor.expect("non-null function pointer")(
             (*S).stmt,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         (*S).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
     }
@@ -3792,7 +3792,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
             if php_zend_type_core::ptr_is_present(res.is_null()) {
                 (*res).m.free_result.expect("non-null function pointer")(
                     res,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
         }
@@ -4136,7 +4136,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
                                 let mut mem: *mut zend_string = _php_stream_copy_to_mem(
                                     stm,
                                     -(1 as ::core::ffi::c_int) as size_t,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 zval_ptr_dtor(parameter as *mut zval);
                                 let mut __z: *mut zval = parameter;
@@ -4548,7 +4548,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
     if colno >= (*stmt).column_count as zend_long {
         return FAILURE as ::core::ffi::c_int;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4560,7 +4560,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4691,7 +4691,7 @@ unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> 
         if php_zend_type_core::ptr_is_present(res.is_null()) {
             (*res).m.free_result.expect("non-null function pointer")(
                 res,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
     }

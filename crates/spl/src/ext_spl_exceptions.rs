@@ -1039,7 +1039,7 @@ unsafe extern "C" fn register_class_LogicException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"LogicException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"LogicException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -1192,7 +1192,7 @@ unsafe extern "C" fn register_class_BadFunctionCallException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"BadFunctionCallException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"BadFunctionCallException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -1348,7 +1348,7 @@ unsafe extern "C" fn register_class_BadMethodCallException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"BadMethodCallException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"BadMethodCallException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -1504,7 +1504,7 @@ unsafe extern "C" fn register_class_DomainException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"DomainException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DomainException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -1660,7 +1660,7 @@ unsafe extern "C" fn register_class_InvalidArgumentException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"InvalidArgumentException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"InvalidArgumentException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -1816,7 +1816,7 @@ unsafe extern "C" fn register_class_LengthException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"LengthException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"LengthException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -1972,7 +1972,7 @@ unsafe extern "C" fn register_class_OutOfRangeException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"OutOfRangeException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OutOfRangeException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2128,7 +2128,7 @@ unsafe extern "C" fn register_class_RuntimeException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"RuntimeException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RuntimeException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2281,7 +2281,7 @@ unsafe extern "C" fn register_class_OutOfBoundsException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"OutOfBoundsException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OutOfBoundsException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2437,7 +2437,7 @@ unsafe extern "C" fn register_class_OverflowException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"OverflowException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OverflowException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2593,7 +2593,7 @@ unsafe extern "C" fn register_class_RangeException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"RangeException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RangeException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2749,7 +2749,7 @@ unsafe extern "C" fn register_class_UnderflowException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"UnderflowException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"UnderflowException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
@@ -2905,7 +2905,7 @@ unsafe extern "C" fn register_class_UnexpectedValueException(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"UnexpectedValueException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"UnexpectedValueException\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();

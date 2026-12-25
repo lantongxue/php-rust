@@ -2134,7 +2134,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2441,7 +2441,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3148,7 +3148,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                 query_type |= PDO_PLACEHOLDER_POSITIONAL as ::core::ffi::c_int;
             }
         }
-        plc = (if 0 != 0 {
+        plc = (if false {
             if ::core::mem::size_of::<placeholder>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<placeholder>() as usize <= 16 as usize {
@@ -3404,7 +3404,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                         buf = _php_stream_copy_to_mem(
                                                             stm,
                                                             -(1 as ::core::ffi::c_int) as size_t,
-                                                            0 as ::core::ffi::c_int != 0,
+                                                            false,
                                                         );
                                                         if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                                                             buf = zend_empty_string
@@ -3420,7 +3420,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                         if php_zend_type_core::ptr_is_present(buf.is_null()) {
                                                             zend_string_release_ex(
                                                                 buf as *mut zend_string,
-                                                                0 as ::core::ffi::c_int != 0,
+                                                                false,
                                                             );
                                                         }
                                                         if php_zend_type_core::ptr_is_absent((*plc).quoted.is_null()) {
@@ -3538,7 +3538,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                     if php_zend_type_core::ptr_is_present(buf_0.is_null()) {
                                                         zend_string_release_ex(
                                                             buf_0 as *mut zend_string,
-                                                            0 as ::core::ffi::c_int != 0,
+                                                            false,
                                                         );
                                                     }
                                                 }
@@ -3579,7 +3579,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                 let mut bind_no: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
                                 newbuffer_len = (*inquery).len;
                                 if php_zend_type_core::ptr_is_absent((*stmt).bound_param_map.is_null()) {
-                                    (*stmt).bound_param_map = (if 0 != 0 {
+                                    (*stmt).bound_param_map = (if false {
                                         if ::core::mem::size_of::<HashTable>() as usize
                                             <= 8 as usize
                                         {
@@ -3722,7 +3722,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                             free_param_name
                                                 as unsafe extern "C" fn(*mut zval) -> (),
                                         ),
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     );
                                 }
                                 plc = placeholders;
@@ -3736,7 +3736,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                         let mut name: *mut zend_string = zend_string_init(
                                             (*plc).pos,
                                             (*plc).len,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         )
                                             as *mut zend_string;
                                         if zend_string_equals_cstr(
@@ -3791,7 +3791,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                             } else {
                                 newbuffer_len = (*inquery).len;
                                 if php_zend_type_core::ptr_is_absent((*stmt).bound_param_map.is_null()) {
-                                    (*stmt).bound_param_map = (if 0 != 0 {
+                                    (*stmt).bound_param_map = (if false {
                                         if ::core::mem::size_of::<HashTable>() as usize
                                             <= 8 as usize
                                         {
@@ -3934,7 +3934,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                             free_param_name
                                                 as unsafe extern "C" fn(*mut zval) -> (),
                                         ),
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     );
                                 }
                                 plc = placeholders;
@@ -3942,7 +3942,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                     let mut name_0: *mut zend_string = zend_string_init(
                                         (*plc).pos,
                                         (*plc).len,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     )
                                         as *mut zend_string;
                                     zend_hash_index_update_ptr(
@@ -3965,7 +3965,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                 match current_block {
                     12166700658796258997 => {}
                     _ => {
-                        *outquery = zend_string_alloc(newbuffer_len, 0 as ::core::ffi::c_int != 0)
+                        *outquery = zend_string_alloc(newbuffer_len, false)
                             as *mut zend_string;
                         newbuffer = &raw mut (**outquery).val as *mut ::core::ffi::c_char;
                         let mut ptr: *const ::core::ffi::c_char =
@@ -4032,7 +4032,7 @@ pub unsafe extern "C" fn pdo_parse_params(
         if php_zend_type_core::ptr_is_present((*plc).quoted.is_null()) {
             zend_string_release_ex(
                 (*plc).quoted as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         _efree(plc as *mut ::core::ffi::c_void);

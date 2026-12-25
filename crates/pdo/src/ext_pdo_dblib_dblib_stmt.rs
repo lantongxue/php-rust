@@ -1693,7 +1693,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2000,7 +2000,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2404,7 +2404,7 @@ unsafe extern "C" fn pdo_dblib_stmt_describe(
         (*col).name = zend_string_init(
             fname,
             strlen(fname),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     } else {
         if (*S).computed_column_name_count > 0 as ::core::ffi::c_uint {
@@ -2419,13 +2419,13 @@ unsafe extern "C" fn pdo_dblib_stmt_describe(
             (*col).name = zend_string_init(
                 &raw mut buf as *mut ::core::ffi::c_char,
                 len as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
         } else {
             (*col).name = zend_string_init(
                 b"computed\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"computed\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
         }
         (*S).computed_column_name_count = (*S)
@@ -2492,7 +2492,7 @@ unsafe extern "C" fn pdo_dblib_stmt_stringify_col(
         }
         _ => {}
     }
-    tmp_data = (if 0 != 0 {
+    tmp_data = (if false {
         if tmp_data_len <= 8 as DBINT {
             _emalloc_8()
         } else if tmp_data_len <= 16 as DBINT {
@@ -2581,7 +2581,7 @@ unsafe extern "C" fn pdo_dblib_stmt_stringify_col(
         let mut __s: *mut zend_string = zend_string_init(
             tmp_data,
             data_len as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2623,7 +2623,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
                     let mut __s: *mut zend_string = zend_string_init(
                         data as *mut DBCHAR,
                         data_len as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2684,7 +2684,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         tmp_data,
                         dl,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2762,7 +2762,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
                         let mut __s_1: *mut zend_string = zend_string_init(
                             tmp_data,
                             data_len as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         (*__z_8).value.str_0 = __s_1 as *mut zend_string;
                         (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2772,7 +2772,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
                         let mut __s_2: *mut zend_string = zend_string_init(
                             data as *mut DBCHAR,
                             16 as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         (*__z_9).value.str_0 = __s_2 as *mut zend_string;
                         (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2809,7 +2809,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_column_meta(
         return FAILURE as ::core::ffi::c_int;
     }
     coltype = dbcoltype((*H).link, (colno + 1 as zend_long) as ::core::ffi::c_int);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

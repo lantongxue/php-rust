@@ -1741,7 +1741,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2048,7 +2048,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2285,26 +2285,26 @@ unsafe extern "C" fn dblib_handle_quoter(
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
-    let mut use_national_character_set: bool = 0 as ::core::ffi::c_int != 0;
+    let mut use_national_character_set: bool = false;
     let mut i: size_t = 0;
     let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut quotedlen: size_t = 0 as size_t;
     let mut extralen: size_t = 0 as size_t;
     let mut quoted_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (*H).assume_national_character_set_strings() != 0 {
-        use_national_character_set = 1 as ::core::ffi::c_int != 0;
+        use_national_character_set = true;
     }
     if paramtype as ::core::ffi::c_uint
         & PDO_PARAM_STR_NATL as ::core::ffi::c_int as ::core::ffi::c_uint
         == PDO_PARAM_STR_NATL as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        use_national_character_set = 1 as ::core::ffi::c_int != 0;
+        use_national_character_set = true;
     }
     if paramtype as ::core::ffi::c_uint
         & PDO_PARAM_STR_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint
         == PDO_PARAM_STR_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        use_national_character_set = 0 as ::core::ffi::c_int != 0;
+        use_national_character_set = false;
     }
     i = 0 as size_t;
     while i < (*unquoted).len {
@@ -2334,7 +2334,7 @@ unsafe extern "C" fn dblib_handle_quoter(
         return ::core::ptr::null_mut::<zend_string>();
     }
     quotedlen = quotedlen.wrapping_add(extralen);
-    quoted_str = zend_string_alloc(quotedlen, 0 as ::core::ffi::c_int != 0)
+    quoted_str = zend_string_alloc(quotedlen, false)
         as *mut zend_string;
     q = &raw mut (*quoted_str).val as *mut ::core::ffi::c_char;
     if use_national_character_set {
@@ -2453,7 +2453,7 @@ pub unsafe extern "C" fn dblib_handle_last_id(
     return zend_string_init(
         &raw mut id as *mut BYTE as *const ::core::ffi::c_char,
         len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
 }
 unsafe extern "C" fn dblib_set_attr(
@@ -2530,7 +2530,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2542,7 +2542,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s_0,
                 strlen(_s_0),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2554,7 +2554,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_1: *mut zend_string = zend_string_init(
                 _s_1,
                 strlen(_s_1),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2566,7 +2566,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_2: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2578,7 +2578,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_3: *mut zend_string = zend_string_init(
                 _s_3,
                 strlen(_s_3),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_3).value.str_0 = __s_3 as *mut zend_string;
             (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2590,7 +2590,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_4: *mut zend_string = zend_string_init(
                 _s_4,
                 strlen(_s_4),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_4).value.str_0 = __s_4 as *mut zend_string;
             (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2602,7 +2602,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_5: *mut zend_string = zend_string_init(
                 _s_5,
                 strlen(_s_5),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_5).value.str_0 = __s_5 as *mut zend_string;
             (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2614,7 +2614,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_6: *mut zend_string = zend_string_init(
                 _s_6,
                 strlen(_s_6),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_6).value.str_0 = __s_6 as *mut zend_string;
             (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2626,7 +2626,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_7: *mut zend_string = zend_string_init(
                 _s_7,
                 strlen(_s_7),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_7).value.str_0 = __s_7 as *mut zend_string;
             (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_8: *mut zend_string = zend_string_init(
                 _s_8,
                 strlen(_s_8),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_8).value.str_0 = __s_8 as *mut zend_string;
             (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2650,7 +2650,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_9: *mut zend_string = zend_string_init(
                 _s_9,
                 strlen(_s_9),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_9).value.str_0 = __s_9 as *mut zend_string;
             (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2662,7 +2662,7 @@ unsafe extern "C" fn dblib_get_tds_version(
             let mut __s_10: *mut zend_string = zend_string_init(
                 _s_10,
                 strlen(_s_10),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_10).value.str_0 = __s_10 as *mut zend_string;
             (*__z_10).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn dblib_get_attribute(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3219,7 +3219,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
                                             (*dbh).max_escaped_char_length = 2 as uint8_t;
                                             (*dbh)
                                                 .set_alloc_own_columns(
-                                                    (1 as ::core::ffi::c_int != 0) as bool,
+                                                    (true) as bool,
                                                 );
                                         }
                                     }

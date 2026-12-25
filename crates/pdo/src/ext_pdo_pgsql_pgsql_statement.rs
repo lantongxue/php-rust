@@ -2290,7 +2290,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2597,7 +2597,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2662,7 +2662,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn zend_string_finit(
         persistent,
         fallible,
     );
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -2729,7 +2729,7 @@ unsafe extern "C" fn zend_string_finit_fast(
     mut fallible: bool,
 ) -> *mut zend_string {
     if len > 1 as size_t {
-        return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
+        return zend_string_finit(str, len, false, fallible)
     } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
@@ -3150,7 +3150,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
                     status = PQresultStatus((*S).result);
                     match status as ::core::ffi::c_uint {
                         1 | 2 => {
-                            (*S).is_prepared = 1 as ::core::ffi::c_int != 0;
+                            (*S).is_prepared = true;
                             PQclear((*S).result);
                             (*S).result = ::core::ptr::null_mut::<PGresult>();
                             break 's_191;
@@ -3504,7 +3504,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
                                 let mut str: *mut zend_string = _php_stream_copy_to_mem(
                                     stm,
                                     -(1 as ::core::ffi::c_int) as size_t,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 if php_zend_type_core::ptr_is_present(str.is_null()) {
                                     let mut __z: *mut zval = parameter;
@@ -3626,7 +3626,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
             let mut __s_1: *mut zend_string = zend_string_init(
                 s,
                 1 as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3793,7 +3793,7 @@ unsafe extern "C" fn pgsql_stmt_describe(
     }
     str = PQfname((*S).result, colno);
     let ref mut fresh4 = (*cols.offset(colno as isize)).name;
-    *fresh4 = zend_string_init(str, strlen(str), 0 as ::core::ffi::c_int != 0)
+    *fresh4 = zend_string_init(str, strlen(str), false)
         as *mut zend_string;
     (*cols.offset(colno as isize)).maxlen = PQfsize((*S).result, colno) as size_t;
     (*cols.offset(colno as isize)).precision = PQfmod((*S).result, colno) as zend_ulong;
@@ -3925,7 +3925,7 @@ unsafe extern "C" fn pgsql_stmt_get_col(
                 let mut str: *mut zend_string = zend_string_init(
                     tmp_ptr,
                     tmp_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 let mut stream_0: *mut php_stream = _php_stream_memory_open(
                     0x1 as ::core::ffi::c_int,
@@ -4022,7 +4022,7 @@ unsafe extern "C" fn pgsql_stmt_get_column_meta(
     if colno >= (*stmt).column_count as zend_long {
         return FAILURE as ::core::ffi::c_int;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

@@ -4452,7 +4452,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
     ce.name = zend_string_init_interned.expect("non-null function pointer")(
         b"Pdo\\Mysql\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Pdo\\Mysql\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers;
     ce.info.internal.builtin_functions = &raw const class_Pdo_Mysql_methods
@@ -4475,7 +4475,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_USE_BUFFERED_QUERY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4501,7 +4501,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_LOCAL_INFILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4527,7 +4527,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_INIT_COMMAND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4553,7 +4553,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_COMPRESS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4579,7 +4579,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_DIRECT_QUERY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4605,7 +4605,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_FOUND_ROWS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4631,7 +4631,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_IGNORE_SPACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4657,7 +4657,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SSL_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4683,7 +4683,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SSL_CERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4709,7 +4709,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SSL_CA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4735,7 +4735,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SSL_CAPATH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4761,7 +4761,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SSL_CIPHER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4787,7 +4787,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SERVER_PUBLIC_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4813,7 +4813,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_MULTI_STATEMENTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4839,7 +4839,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_SSL_VERIFY_SERVER_CERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4865,7 +4865,7 @@ unsafe extern "C" fn register_class_Pdo_Mysql(
         .expect("non-null function pointer")(
         b"ATTR_LOCAL_INFILE_DIRECTORY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_declare_typed_class_constant(
         class_entry,
@@ -4941,17 +4941,17 @@ unsafe extern "C" fn run_static_initializers() {
                         (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                     }) as uint32_t
                 })
-            }) | (if 0 as ::core::ffi::c_int != 0 {
+            }) | (if false {
                 0x2 as uint32_t
             } else {
                 0 as uint32_t
             }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if 0 as ::core::ffi::c_int != 0 {
+                | (if false {
                     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
                 })
-                | (if 0 as ::core::ffi::c_int != 0 {
+                | (if false {
                     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int

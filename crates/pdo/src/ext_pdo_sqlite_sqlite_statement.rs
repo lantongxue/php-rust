@@ -2287,7 +2287,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2594,7 +2594,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2660,7 +2660,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2705,7 +2705,7 @@ unsafe extern "C" fn zend_string_finit(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string =
         zend_string_safe_falloc(len, 1 as size_t, 0 as size_t, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2730,7 +2730,7 @@ unsafe extern "C" fn zend_string_finit_fast(
     mut fallible: bool,
 ) -> *mut zend_string {
     if len > 1 as size_t {
-        return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
+        return zend_string_finit(str, len, false, fallible);
     } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
@@ -2747,7 +2747,7 @@ unsafe extern "C" fn zend_string_init_fast(
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     return _try_convert_to_string(op);
 }
@@ -2951,7 +2951,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_param_hook(
                                 let mut mem: *mut zend_string = _php_stream_copy_to_mem(
                                     stm,
                                     -(1 as ::core::ffi::c_int) as size_t,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 zval_ptr_dtor(parameter as *mut zval);
                                 let mut __z: *mut zval = parameter;
@@ -3148,7 +3148,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_describe(
     }
     str = sqlite3_column_name((*S).stmt, colno);
     let ref mut fresh0 = (*(*stmt).columns.offset(colno as isize)).name;
-    *fresh0 = zend_string_init(str, strlen(str), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    *fresh0 = zend_string_init(str, strlen(str), false) as *mut zend_string;
     (*(*stmt).columns.offset(colno as isize)).maxlen = SIZE_MAX as size_t;
     (*(*stmt).columns.offset(colno as isize)).precision = 0 as zend_ulong;
     return 1 as ::core::ffi::c_int;
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_col_meta(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3260,7 +3260,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_col_meta(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
