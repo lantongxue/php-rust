@@ -23382,3 +23382,389 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+Round 601 (2026-12-25): OPcache JIT
+zend_jit_vm_helpers.c (1,427 lines),
+translated into new module
+src/ext_opcache_jit_zend_jit_vm_helpers.rs
+(3,105 lines), importing types/offsets/
+constants from ext_opcache_jit_zend_jit_ir.rs.
+Landed: leave_nested/leave_top/leave_func
+helpers, copy_extra_args family,
+deprecated/nodiscard family, undefined
+long/string key family,
+_zend_quick_get_constant + get/check_constant
+(1-356, 403-462); TRACE_RECORD/
+TRACE_RECORD_VM/TRACE_START/TRACE_END macros,
+seven trace-recording statics
+(recursive_call_count, recursive_ret_count,
+has_recursive_ret, bad_stop_event,
+record_fake_init_call_ex,
+record_fake_init_call, subtrace) and the
+Trace Linking Rules comment (536-724);
+zend_jit_trace_execute real body
+(725-1427), replacing the round-598 loud
+abort stub in zend_alloc_shim.rs. Thirteen
+jit_deferred_abort! stubs in the IR module
+were deleted and replaced by address-only
+extern declarations for the landed helpers.
+Entry points still NOT wired, shim degrade
+gate stays, check_support SUCCESS waits for
+the genuine-enable round; never fake enable.
+Correction to the round-600 framing: the
+seven counter/trace helper definitions at
+357-535 (six exported profile/func_counter/
+loop_counter/func_trace/ret_trace/
+loop_trace plus static trace_counter) are
+inside #if ZEND_VM_KIND == CALL || TAILCALL
+and are not compiled in this HYBRID build;
+init_handlers' HYBRID arm uses hybrid stub
+handlers and only the dead non-HYBRID arm
+references them. They are therefore not
+translated, exactly as upstream; the IR
+module extern declarations stay
+definition-less as in the C build. Also not
+translated, not compiled upstream: register
+block 34-47 and leave_func tailcall variant
+50-101.
+ABI: HAVE_GCC_GLOBAL_REGS=1, so upstream
+helpers take no execute_data/opline
+arguments (r14/r15 carry them) and landed
+IR call sites rely on in-place FP/IP
+updates. Each exported helper is a
+#[unsafe(naked)] trampoline with the
+upstream ABI moving r14/r15 into argument
+registers, calling a *_impl with explicit
+(execute_data, opline, ...) and writing the
+returned VmRegs pair back to r14/r15 where
+upstream mutates the globals.
+zend_jit_trace_execute instead follows the
+Rust VM handler convention
+fn(execute_data, opline) -> *const zend_op
+with ZEND_VM_ENTER_BIT=1 (the C #else
+branch), because Rust call_handler slots
+hold exactly those pointers; plain opline
+continues, opline|1 enters/leaves with
+EG(current_execute_data) reload, 0/1 halts.
+TRACE_RECORD too-long break targets are
+preserved with macro label parameters, so
+the FETCH_DIM/FETCH_OBJ VAL_INFO switch
+breaks only the switch and then runs the
+handler once more, as upstream. Upstream
+quirks preserved (leave_nested exception
+arm does not reload opline, leave_top has
+no RELEASE_THIS arm, copy_extra_args
+advances only the global opline on
+skip_recv, deprecated constants returned
+without caching, TRACE_END start
+self-assignment, FETCH_DIM op1_type
+overwrite after VM record, backtrack_*
+initialised to -1 and tested >0, LINK
+shrink reads [idx-1] unguarded).
+Probe: vmh 189 scenarios (copy_extra_args
+arms, undefined keys, get/check constant
+hit/namespace-fallback/miss/deprecated/
+recursive/cache, deprecated/nodiscard
+combinations and exception presets, leave
+nested/top/func arms, trace_execute early
+stops, fake-init chains, operand types,
+VAL_INFO dim/obj, DO_FCALL/DO_ICALL,
+INIT_CALL, ENTER/BACK, flag stops and
+backtracking; part B statics covered
+indirectly through trace_execute because
+they are pub(crate) in the vmh crate),
+C/Rust byte-identical 92,072 lines (same
+md5 7522870a4d67bd362c6a93ac22d32055;
+89,616-line baseline prefix reproduced
+before scenarios, stderr empty both sides).
+NOT run: rc_dtor_func/gc_possible_root/
+zend_objects_store_del arms (refcounts kept
+>=2 after delref, GC_NOT_COLLECTABLE),
+fake-init ret<0 BAD_FUNC (idx never goes
+negative upstream), DO_FCALL with
+EX(call)==NULL, trace_execute with NULL
+jit_extension for the initial op_array,
+counter/trace helpers and leave_func
+tailcall (not compiled in HYBRID/TAILCALL
+only), TOO_DEEP_RET (dead upstream by the
+ret_level bounds; depth-limit scenario runs
+returns up to that boundary), VAL_INFO
+string-dim registry hit (C/Rust
+zend_hash_find stub asymmetry in recorded
+type byte; miss and numeric-string arms
+run), real DO_FCALL/RETURN frame chain,
+real exception unwinding, real generator
+YIELD, JIT-compiled handler execution and
+trampolines as invoked from JIT-generated
+code. Scanner A e2e round601 added
+(A 804 tests, B 339 unchanged).
+VPS validation: first validate-main r601
+failed at link (undefined
+_zend_handle_numeric_str: part C had
+declared the static-inline wrapper as an
+extern; fixed by calling the module-local
+zend_handle_numeric_str over the exported
+_ex, probe re-run byte-identical same md5).
+validate-main r601b then ran full,
+LOCK_WAIT_SECS=0: incremental four-binary
+build 93s, cdylib 0s, local tests first run
+1,230/1,232 (A 802/804 incl. new e2e
+round601 passing, B 339/339, small 89/89;
+failures cli-server bad-address wording and
+enchant provider order, the two known
+environment diffs). .phpt 19 chunks 1,119s,
+merge assertion 22,765/22,804 (uncovered
+39 com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 first run (the
+rounds 567-600 list: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291;
+vs prev merged (r600) in/out all empty.
+VPS disk 17G free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+Next: zend_jit_helpers.c 3,498 +
+tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable
+(wire entries, check_support SUCCESS)
++ 606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23).
+php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope:
+src/ext_opcache_jit_zend_jit_vm_helpers.rs,
+src/ext_opcache_jit_zend_jit_ir.rs,
+src/lib.rs, src/zend_alloc_shim.rs,
+README, NOTES.
+
+Round 602 (2026-12-25): OPcache JIT
+zend_jit_helpers.c chunk 1 (1-1644 of
+3,498) translated into new module
+src/ext_opcache_jit_zend_jit_helpers.rs
+(3,738 lines); JIT still degraded-disabled
+behind the shim gate, entry points unwired,
+check_support SUCCESS waits for the
+genuine-enable round, no fake enable.
+Landed: undef_result_after_exception and
+the init_func_run_time_cache statics,
+zend_jit_init_func_run_time_cache_helper,
+find_func_helper, jmp_frameless_helper,
+find_ns_func_helper,
+invalid_method_call(_tmp), unref_helper,
+find_method(_tmp)_helper, find_class_helper,
+find_static_method_helper,
+push_this/static(_tmp)_method_call_frame,
+extend_stack_helper, int_extend_stack_helper,
+symtable_find, hash_index_lookup_rw
+(_no_packed), hash_lookup_rw,
+symtable_lookup_rw, symtable_lookup_w,
+undefined_op_helper(_write) (1-457);
+fetch_dim_r/is/isset/rw/w helpers
+(458-1165); check_string_offset,
+fetch_dim_str_offset (always_inline),
+fetch_dim_str_offset_r/str_r/str_is helpers,
+fetch_dim_obj_r/is helpers,
+assign_to_string_offset,
+fetch_dim_obj_helper (always_inline),
+fetch_dim_obj_w/rw helpers (1166-1644; the
+commented-out unset helper at 1640-1644 is
+a comment upstream, not translated).
+35 jit_deferred_abort! stubs in the IR
+module replaced by real #[no_mangle] bodies
+(70 stubs remain for helpers 1645-3498 and
+later chunks); IR module keeps extern
+declarations (only addresses taken).
+ABI: ZEND_FASTCALL empty on x86_64, plain
+SysV with upstream signatures, no r14/r15
+execute_data/opline (EG/EX read from memory,
+find_class/find_static_method explicit),
+matching landed IR call sites; no naked
+trampoline unlike vm_helpers.
+GC_INFO_MASK corrected in the IR module
+from 0xffff_0000 to upstream 0xfffffc00
+(zend_types.h:783; GC_NOT_COLLECTABLE=16
+and GC_FLAGS_SHIFT=0 verified correct);
+probe constant scenario prints all three
+(C macros vs Rust constants) so the old
+value would now diff. The constant feeds
+jit_if_gc_may_not_leak's emitted mask and
+vm_helpers gc_may_leak; earlier probe
+scenarios could not distinguish the values.
+Probe: helpA 87 + helpB 82 + helpC 119
+scenarios + GC constant line, C/Rust
+byte-identical 92,365 lines (same md5
+f23083954bfcf976430980fd022c847a; 92,071-
+line baseline prefix cmp-identical, new
+scenarios before PROBE DONE, stderr empty
+both sides, rerun same md5). Incidents
+recorded: helpB r_null_miss segfaulted both
+sides (probe bucket-scan stub dereferenced
+a packed zval as bucket; packed guard added,
+real zend_hash_find semantics), helpC C
+fixture copied vars[0] value instead of the
+vars array address (fixture bug, Rust side
+was right), 25 duplicate extern declarations
+across inc files deduped. find_static_method
+constructor branch NOT run: upstream
+ZEND_ASSERT(op2_type == IS_CONST) is
+ZEND_ASSUME in release, so the C oracle
+optimises the constructor arm (op2_type ==
+IS_UNUSED) away and all 4 scenarios returned
+NULL on the C side while Rust implements the
+source branch; scenarios removed both sides
+with comment (helpA 87 not 91), branch kept
+as written upstream with debug_assert.
+NOT run: arena OOM, get_method trampoline
+scope=NULL, find_static NULL-scope cache
+write, undefined_op_write with ht really
+freed (refcount preset only), real
+exception unwinding, warning-mid array
+destroy with result slot in another frame,
+bailout/OOM, real packed-to-mixed conversion
+inside hash_index_lookup/hash_lookup (probe
+stub semantics), IS_INDIRECT dim,
+reference-to-reference dim, immutable ht on
+rw/w write paths, double exactly at
+(double)ZEND_LONG_MAX, read_dimension
+returning ref-to-ref/indirect, string offset
+overflow arithmetic (upstream UB), false
+container with dim in part C (covered in
+part B), JIT-generated callers.
+Scanner A e2e round602 added (A 805 tests,
+B 339 unchanged).
+VPS validation: integration build check on
+VPS first hit 18 duplicate-definition errors
+(extern declarations repeated across the
+three parts, zend_hash_find imported and
+declared); deduped to one extern block,
+build then exit 0. validate-main r602
+full, LOCK_WAIT_SECS=0: build-php 7s
+(after the integration build), cdylib 0s,
+local tests first run 1,230/1,233
+(A 802/805, B 339/339, small 89/89; the
+extra failure was the new e2e's own wrong
+append index expectation, $a[2] for an
+append landing at $a[1]; fixed in the test,
+r602b local-tests rerun 1,231/1,233,
+A 803/805 incl. round602 passing; remaining
+failures cli-server bad-address wording and
+enchant provider order, the two known
+environment diffs). .phpt 19 chunks 1,127s,
+merge assertion 22,765/22,804 (uncovered
+39 com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,233/299, rust-only 8 first run (the
+rounds 567-601 fixed list of 7: 6 mysqli
+ghsa fake-server flake class + cli-server
+IPv4 wording, plus known flake curl
+bug78775, also seen first-run in round 588;
+vs prev merged r601b in=[curl bug78775]
+only, oracle-only 4 and both-fail 291
+unchanged). VPS disk 15G free of 39G after
+r602 (16G after r602b; target 1.9G,
+validate-main-* dirs accumulating ~260M
+per round, cleanup due under lock when no
+build runs); LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+Next: zend_jit_helpers.c remainder
+(1645-3498) + tls/protect lifecycle, still
+behind the degrade; only then genuine JIT
+enable (wire entries, check_support
+SUCCESS) + 606 jit .phpt execution parity;
+phpinfo Rust identifier + H11 right after
+JIT completion, then Xdebug and the event
+extension (user queue 2026-12-23).
+php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope:
+src/ext_opcache_jit_zend_jit_helpers.rs,
+src/ext_opcache_jit_zend_jit_ir.rs,
+src/lib.rs, README, NOTES.
+
+Round 603 (2026-12-25): OPcache JIT
+zend_jit_helpers.c remainder (1645-3498)
+translated; helpers.c fully translated,
+module ext_opcache_jit_zend_jit_helpers.rs
+now 8,598 lines. Landed assign_dim
+(_fetch_w/_op), fast concat family,
+isset_dim, free_call_frame, fetch_global,
+verify_arg/return_slow, fetch_obj
+r/is slow+dynamic (+_ex), handle_fetch_
+obj_flags, fetch_obj_w_slow, check_array_
+promotion, create_typed_ref, extract,
+vm_stack_free_args, assign_*_to_typed_ref
+(2) family, typed-ref inc/dec/assign-op,
+only_vars_by_reference, invalid array/
+property helpers, nan_coerced warning,
+prepare_assign_dim_ref, pre_inc/pre_dec,
+array_free, zval_array_dup, add_arrays,
+assign_obj(_op), assign_to_typed_prop,
+assign_op_to_typed_prop, inc/dec typed
+prop + pre/post, pre/post inc/dec obj,
+uninit_static_prop, free_trampoline,
+exception_in_interrupt_handler, rope_end.
+All 70 remaining jit_deferred_abort! stubs
+in the IR module replaced (plus the hand
+zend_jit_array_free abort stub deleted);
+extern declarations added in IR, only
+addresses taken. Integration fixes:
+duplicate extern declarations across
+parts deduped, 7 missing imports added.
+Entry points still unwired behind shim
+degrade gate, JIT still degraded, no fake
+enable; check_support SUCCESS waits for
+genuine-enable round. tls/protect
+inventory: zend_jit_unprotect/protect
+real bodies already in IR module
+(mprotect dasm_buf), shim exports stay
+degrade no-ops until wiring; tls
+zend_jit_tls_x86_64.c 232 lines not
+translated (resolve_tsrm_ls_cache_offsets
+is ZTS-only path, non-ZTS build does not
+reference it; recorded for genuine-enable
+round). Probe helpD 151 + helpE 179 +
+helpF 103 scenarios, C/Rust byte-identical
+92,810 lines (md5 409f853c..., baseline
+prefix unchanged, stderr empty both).
+NOT run: concat overflow real backing
+store, NULL binary_op/read_property
+retval, flags 3/0 handle_fetch_obj_flags,
+NULL ret typed-ref inc/dec, fetch_global
+stale cache mid-bucket, false-container
+deprecation destroy arm, real verify_
+property_type coercion, bailout/OOM, real
+exception unwinding, JIT-generated
+callers. Scanner A e2e round603 added
+(A 806 tests, B 339 unchanged).
+VPS validate-main r603 full,
+LOCK_WAIT_SECS=0: build-php 101s,
+local tests first run 1,232/1,234
+(A 804/806 incl. round603, B 339/339,
+small 89/89; failures cli-server
+bad-address wording and enchant provider
+order, known environment diffs). .phpt
+19 chunks 1,312s, merge 22,765/22,804
+(uncovered 39 com_dotnet only): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (fixed list,
+curl bug78775 out vs r602), oracle-only
+4, both-fail 291. VPS disk 12G free of
+39G (target 1.9G, validate dirs
+accumulating, cleanup due under lock);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1.
+Next: tls/protect lifecycle, then genuine
+JIT enable (wire entries, check_support
+SUCCESS, 606 jit .phpt); phpinfo+H11
+after JIT, then Xdebug, event.
+php-test refresh cancelled, not refreshed.
+Push scope: helpers + IR modules,
+README, NOTES.

@@ -10,55 +10,61 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 600 轮）
+## 当前状态（2026-12-25，第 603 轮）
 
-- 第 600 轮完成：**OPcache JIT——
-  zend_jit() 主函数**（JIT 本身仍降级
-  禁用，不假装启用）。zend_jit.c
-  就此全译：主函数 1429-3011（1,583 行）
-  三段并行翻译后拼装进
-  `ext_opcache_jit_zend_jit_ir.rs`
-  （现 71,124 行），替换响亮 abort
-  stub：bisect/irreducible 门、块循环
-  （RECV_ENTRY、phi/pi、OSR 入口、
-  last_valid_opline、RA load/store）、
-  INLINE switch 全部臂、第二 handler
-  switch、return_inputs 尾段、
-  finish/jit_failure。入口真身仍不
-  接线（无 #[no_mangle]，shim 降级门
-  保持，check_support 返回 SUCCESS
-  留真启用轮）。延后：vm_helpers
-  helper 6 个（init_handlers 死臂
-  引用，下一轮起）。单元探针扩 jit2
-  27 场景组（真编译落 dasm 页），
-  与 C 版逐字节一致（89,616 行；
-  未跑路径 NOTES 明记）。
+- 第 603 轮完成：**OPcache JIT——
+  zend_jit_helpers.c 余块**（1645-3498，
+  helpers.c 就此全译；JIT 仍降级禁用，
+  不假装启用）。模块
+  `ext_opcache_jit_zend_jit_helpers.rs`
+  现 8,598 行，落地 assign_dim(_op/
+  _fetch_w)、fast concat 家族、isset_dim、
+  free_call_frame、fetch_global、verify
+  arg/return slow、fetch_obj slow/dynamic
+  家族、typed-ref/typed-prop assign 与
+  inc/dec、invalid array/property 家族、
+  array_free/dup、add_arrays、assign_obj
+  (_op)、inc/dec obj、uninit_static_prop、
+  free_trampoline、exception_in_interrupt
+  _handler、rope_end，替换 IR 模块剩余
+  70 个响亮 abort stub（另删 array_free
+  stub），jit_deferred_abort 桩清零。
+  入口仍不接线，check_support SUCCESS
+  留真启用轮。tls/protect 清点：
+  protect/unprotect 真身已在 IR 模块
+  （mprotect），shim 仍降级 no-op；
+  tls x86_64 232 行未译（ZTS 路径，
+  非 ZTS 构建不引用 resolve 函数）。
+  探针扩 helpD 151 + helpE 179 +
+  helpF 103 场景，双边 92,810 行
+  逐字节一致（基线前缀不变，未跑
+  路径 NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 94 秒，本地测试
-  首跑 1,229/1,231（A 801/803、
+  本地测试首跑 1,232/1,234
+  （A 804/806 含新 e2e round603 通过、
   B 339/339、小目标 89/89；失败为
   cli-server 坏地址文案、enchant
   provider 顺序两个已知环境差异）。
-  VPS 盘剩 18G/39G（target 1.9G）。
+  VPS 盘剩 12G/39G（target 1.9G，
+  validate 目录累积待清）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,180 秒）：C 版 20,237 过 / 295 失败 /
+  1,312 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-599 轮
-  同一名单：6 个 mysqli ghsa 假服务器
-  已知抖动类 + 1 个 cli-server IPv4
-  错误文案环境差异），oracle 独有 4，
-  双边同失败 291；与上一轮 merged 相比
-  进出全空。
-- 下一步：zend_jit_vm_helpers.c 1,427、
-  zend_jit_helpers.c 3,498 + vm_helpers
-  ABI + tls/protect 生命周期，仍在降级
-  禁用之后，真启用验收在其后；phpinfo
-  Rust 标识与 H11 退出码在 JIT 完成后
-  紧接着做，其后 Xdebug、event 扩展。
-  php-test 更新已按用户决定取消。
+  Rust 独有失败首跑 **7**（第 567-602 轮
+  固定名单：6 个 mysqli ghsa 假服务器
+  抖动 + 1 个 cli-server IPv4 文案，
+  curl bug78775 本轮出名单），
+  oracle 独有 4，双边同失败 291。
+- 下一步：tls/protect 生命周期收尾，
+  仍在降级禁用之后；其后真启用验收
+  （接线入口、check_support SUCCESS、
+  606 个 jit .phpt）；phpinfo Rust 标识
+  与 H11 退出码在 JIT 完成后紧接着做，
+  其后 Xdebug、event 扩展。php-test
+  更新已按用户决定取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -68,7 +74,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-25 已合并主线至 R600（`36016d7`），与主线零落后；
+2026-12-25 已合并主线至 R603（`b10c185`），与主线零落后；
 unsafe 出现约 102,717 处（合并后实测，主线 JIT 新代码带入为主），
 forbid(unsafe_code) safe crate 11 个，crate 总数 86
 （扩展已逐个拆独立 crate，crates/ext 与 src/ 的 ext_*

@@ -2256,22 +2256,8 @@ pub unsafe extern "C" fn zend_jit_protect() {}
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_unprotect() {}
 
-// zend_jit_trace_execute (zend_jit_vm_helpers.c:725)
-// lands with the vm_helpers chunk; loud abort stub
-// until then (round 598: trace_hot_root/hot_side real
-// bodies now reference it). Only reachable while
-// tracing, which degraded JIT never starts.
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_trace_execute(
-    _execute_data: *mut ::core::ffi::c_void,
-    _opline: *const ::core::ffi::c_void,
-    _trace_buffer: *mut ::core::ffi::c_void,
-    _start: u8,
-    _is_megamorphic: u32,
-    _ret_depth: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    ::std::process::abort();
-}
+// zend_jit_trace_execute real body: round 601
+// vm_helpers module (abort stub deleted).
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_save_restart_point() {}
