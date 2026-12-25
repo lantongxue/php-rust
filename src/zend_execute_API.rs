@@ -5281,7 +5281,7 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
     match crate::zend_type_core::lookup_name_decision(
         crate::zend_type_core::ptr_is_present(key.is_null()),
         (*name).len,
-        if (*name).len == 0 {
+        if crate::zend_type_core::value_is_zero((*name).len) {
             0 as uint8_t
         } else {
             *(&raw mut (*name).val as *mut ::core::ffi::c_char)

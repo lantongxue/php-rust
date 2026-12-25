@@ -7862,7 +7862,7 @@ unsafe extern "C" fn cli_error_cb(
     if display
         && (log_errors
             || (!mm::php_get_module_initialized()
-                && (!mm::core_globals.display_startup_errors || display_errors == 0)))
+                && (!mm::core_globals.display_startup_errors || crate::zend_type_core::value_is_zero(display_errors))))
     {
         let syslog_type = match type_ & z::E_ALL {
             t if t == z::E_ERROR
@@ -8188,7 +8188,7 @@ unsafe extern "C" fn cli_error_cb(
         // before (and regardless of) the E_DONT_BAIL bailout
         // check below, exactly like C's tail.
         if mm::php_get_module_initialized()
-            && display_errors == 0
+            && crate::zend_type_core::value_is_zero(display_errors)
             && shim::sapi_globals.headers_sent == 0
             && shim::sapi_globals.sapi_headers.http_response_code == 200
         {
@@ -8864,7 +8864,7 @@ impl<'a> IniValueParser<'a> {
         // run here would consume nothing and spin parse_concat
         // forever — atom_starts_here already excludes those
         // positions, but fail closed anyway.)
-        if run_len == 0 {
+        if crate::zend_type_core::value_is_zero(run_len) {
             return Err(IniParseFail::Drop);
         }
         let s = String::from_utf8_lossy(&self.chars[self.pos..self.pos + run_len]).into_owned();
@@ -9057,7 +9057,7 @@ impl<'a> IniValueParser<'a> {
             let c = self.chars[self.pos];
             match c {
                 b'}' => {
-                    if depth == 0 {
+                    if crate::zend_type_core::value_is_zero(depth) {
                         return Some(
                             String::from_utf8_lossy(&self.chars[start..self.pos]).into_owned(),
                         );
@@ -10656,7 +10656,7 @@ unsafe fn run_script_inner(
     // the output layer with no buffer active yet, which sends the
     // headers. Round 52: cli_error_cb now routes the display
     // through php_output_write, so the warning marks headers_sent
-    // for real and the `headers_sent == 0` conjunct alone would
+    // for real and the `crate::zend_type_core::value_is_zero(headers_sent)` conjunct alone would
     // suppress the header; STARTUP_OUTPUT_SENT is kept as a
     // second, independent record of the same fact (see
     // request_startup). The multipart warning fires after this

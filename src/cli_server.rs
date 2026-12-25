@@ -1375,7 +1375,7 @@ fn log_date() -> String {
             b"%a %b %e %H:%M:%S %Y\0".as_ptr() as *const libc::c_char,
             &tm,
         );
-        if n == 0 {
+        if crate::zend_type_core::value_is_zero(n) {
             return "Thu Jan  1 00:00:00 1970".to_string();
         }
         String::from_utf8_lossy(&buf[..n]).into_owned()
@@ -1636,7 +1636,7 @@ fn startup_workers() {
             WORKERS_MAX.store(i + 1, std::sync::atomic::Ordering::SeqCst);
             return;
         }
-        if pid == 0 {
+        if crate::zend_type_core::value_is_zero(pid) {
             // Linux workers keep the existing parent-death behavior.
             #[cfg(target_os = "linux")]
             unsafe {
@@ -2528,7 +2528,7 @@ fn parse_chunk_size(line: &[u8]) -> Option<usize> {
     while i < line.len() && line[i].is_ascii_hexdigit() {
         i += 1;
     }
-    if i == 0 {
+    if crate::zend_type_core::value_is_zero(i) {
         return None;
     }
     let size = usize::from_str_radix(std::str::from_utf8(&line[..i]).ok()?, 16).ok()?;
@@ -2898,7 +2898,7 @@ fn parse_request_buffer(buf: &[u8]) -> ParseOutcome {
                 Some(s) => s,
                 None => return ParseOutcome::Fail(ReadFail::Malformed),
             };
-            if size == 0 {
+            if crate::zend_type_core::value_is_zero(size) {
                 loop {
                     let (l, used) = match take_chunk_line(rest) {
                         Some(v) => v,

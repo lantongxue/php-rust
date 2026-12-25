@@ -98,7 +98,7 @@ use core::arch::x86_64::__cpuid_count;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 fn detect_cpu() -> FeatureBits {
     let max_leaf = __cpuid_count(0, 0).eax;
-    if max_leaf == 0 {
+    if crate::zend_type_core::value_is_zero(max_leaf) {
         return FeatureBits::default();
     }
     let basic = __cpuid_count(1, 0);

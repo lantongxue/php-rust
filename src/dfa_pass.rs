@@ -2099,7 +2099,7 @@ unsafe extern "C" fn can_elide_return_type_check(
     }
     let mut disallowed_types: uint32_t =
         use_type & !((*arg_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t);
-    if disallowed_types == 0 {
+    if crate::zend_type_core::value_is_zero(disallowed_types) {
         return true_0 != 0;
     }
     if disallowed_types == MAY_BE_OBJECT as uint32_t

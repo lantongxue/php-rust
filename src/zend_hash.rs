@@ -4273,7 +4273,7 @@ pub unsafe extern "C" fn _zend_hash_finit_int(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ((*ht).nTableSize == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && (crate::zend_type_core::value_is_zero((*ht).nTableSize)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return FAILURE;
     }
@@ -5657,7 +5657,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && (newTableSize == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (crate::zend_type_core::value_is_zero(newTableSize)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -5683,7 +5683,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && (newTableSize_0 == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (crate::zend_type_core::value_is_zero(newTableSize_0)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -5777,7 +5777,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
         } else {
             1 as ::core::ffi::c_int
         }) != 0
-            && (nSize == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::value_is_zero(nSize)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             return FAILURE;
         }

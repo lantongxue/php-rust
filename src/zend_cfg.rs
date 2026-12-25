@@ -2792,7 +2792,7 @@ pub unsafe extern "C" fn zend_cfg_build_predecessors(
                         p += 1;
                     }
                 }
-                if duplicate == 0 {
+                if crate::zend_type_core::value_is_zero(duplicate) {
                     let mut b_0: *mut zend_basic_block =
                         blocks
                             .offset(*(*blocks.offset(j as isize)).successors.offset(s as isize)

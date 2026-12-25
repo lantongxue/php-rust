@@ -1051,7 +1051,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     {
                         j = j.wrapping_sub(1);
                     }
-                    if start == 0 {
+                    if crate::zend_type_core::value_is_zero(start) {
                         if j == 0 as size_t
                             && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                                 == '.' as i32
@@ -1088,7 +1088,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                             *path.offset(j as isize) = DEFAULT_SLASH as ::core::ffi::c_char;
                         }
                     }
-                } else if start == 0 && j == 0 {
+                } else if crate::zend_type_core::value_is_zero(start) && crate::zend_type_core::value_is_zero(j) {
                     *path.offset(0 as ::core::ffi::c_int as isize) =
                         '.' as i32 as ::core::ffi::c_char;
                     *path.offset(1 as ::core::ffi::c_int as isize) =
@@ -1107,7 +1107,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                 }
                 bucket = realpath_cache_find(path, len, *t);
                 if crate::zend_type_core::ptr_is_present(bucket.is_null()) {
-                    if is_dir as ::core::ffi::c_int != 0 && (*bucket).is_dir == 0 {
+                    if is_dir as ::core::ffi::c_int != 0 && crate::zend_type_core::value_is_zero((*bucket).is_dir) {
                         return -(1 as ::core::ffi::c_int) as size_t;
                     } else {
                         if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
@@ -1292,7 +1292,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                         *link_is_dir = directory;
                     }
-                    if is_dir as ::core::ffi::c_int != 0 && directory == 0 {
+                    if is_dir as ::core::ffi::c_int != 0 && crate::zend_type_core::value_is_zero(directory) {
                         if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                             _efree(tmp as *mut ::core::ffi::c_void);
                         }
@@ -1363,7 +1363,7 @@ pub unsafe extern "C" fn virtual_file_ex(
     let mut ret: ::core::ffi::c_int = 0;
     let mut add_slash: bool = false;
     let mut tmp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if path_length == 0 || path_length >= (MAXPATHLEN - 1 as ::core::ffi::c_int) as size_t {
+    if crate::zend_type_core::value_is_zero(path_length) || path_length >= (MAXPATHLEN - 1 as ::core::ffi::c_int) as size_t {
         *__errno_location() = EINVAL;
         return 1 as ::core::ffi::c_int;
     }
@@ -1445,7 +1445,7 @@ pub unsafe extern "C" fn virtual_file_ex(
         *__errno_location() = ENOENT;
         return 1 as ::core::ffi::c_int;
     }
-    if start == 0 && path_length == 0 {
+    if crate::zend_type_core::value_is_zero(start) && crate::zend_type_core::value_is_zero(path_length) {
         let fresh1 = path_length;
         path_length = path_length.wrapping_add(1);
         resolved_path[fresh1 as usize] = '.' as i32 as ::core::ffi::c_char;

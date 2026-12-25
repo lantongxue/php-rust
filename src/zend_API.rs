@@ -7416,7 +7416,7 @@ pub unsafe extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_ent
                 );
                 req_mod = zend_hash_find_ptr(&raw mut module_registry, lcname as *mut zend_string)
                     as *mut zend_module_entry;
-                if crate::zend_type_core::ptr_is_absent(req_mod.is_null()) || (*req_mod).module_started == 0 {
+                if crate::zend_type_core::ptr_is_absent(req_mod.is_null()) || crate::zend_type_core::value_is_zero((*req_mod).module_started) {
                     zend_string_efree(lcname as *mut zend_string);
                     zend_error(
                         E_CORE_WARNING,
@@ -7491,7 +7491,7 @@ unsafe extern "C" fn zend_sort_modules(
     while b1 < end {
         '_try_again: loop {
             m = (*b1).val.value.ptr as *mut zend_module_entry;
-            if !((*m).module_started == 0 && crate::zend_type_core::ptr_is_present((*m).deps.is_null())) {
+            if !(crate::zend_type_core::value_is_zero((*m).module_started) && crate::zend_type_core::ptr_is_present((*m).deps.is_null())) {
                 break;
             }
             let mut dep: *const zend_module_dep = (*m).deps as *const zend_module_dep;
@@ -8710,7 +8710,7 @@ pub unsafe extern "C" fn zend_register_functions(
                     (*reg_function).frameless_function_infos;
                 while crate::zend_type_core::ptr_is_present((*flf_info).handler.is_null()) {
                     if zend_flf_count == zend_flf_capacity {
-                        if zend_flf_capacity == 0 {
+                        if crate::zend_type_core::value_is_zero(zend_flf_capacity) {
                             zend_flf_capacity = 8 as size_t;
                         } else {
                             zend_flf_capacity = zend_flf_capacity.wrapping_mul(2 as size_t);
@@ -9247,7 +9247,7 @@ pub unsafe fn zend_shutdown_shared_modules() {
         let module = (*zv).value.ptr as *mut zend_module_entry;
         if crate::zend_type_core::ptr_is_absent(module.is_null())
             || crate::zend_type_core::ptr_is_absent((*module).handle.is_null())
-            || (*module).module_started == 0
+            || crate::zend_type_core::value_is_zero((*module).module_started)
             || (*module).type_0 as ::core::ffi::c_int == MODULE_TEMPORARY
         {
             continue;
@@ -11343,7 +11343,7 @@ unsafe extern "C" fn zend_is_callable_check_func(
         }
     }
     if retval {
-        if crate::zend_type_core::ptr_is_present((*fcc).calling_scope.is_null()) && call_via_handler == 0 {
+        if crate::zend_type_core::ptr_is_present((*fcc).calling_scope.is_null()) && crate::zend_type_core::value_is_zero(call_via_handler) {
             if (*(*fcc).function_handler).common.fn_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
                 retval = 0 as ::core::ffi::c_int != 0;
                 if crate::zend_type_core::ptr_is_present(error.is_null()) {
@@ -11936,7 +11936,7 @@ pub unsafe extern "C" fn zend_fcall_info_argp(
     mut argc: uint32_t,
     mut argv: *mut zval,
 ) {
-    zend_fcall_info_args_clear(fci, argc == 0);
+    zend_fcall_info_args_clear(fci, crate::zend_type_core::value_is_zero(argc));
     if argc != 0 {
         (*fci).param_count = argc;
         (*fci).params = _erealloc(
@@ -11964,7 +11964,7 @@ pub unsafe extern "C" fn zend_fcall_info_argv(
     mut argc: uint32_t,
     mut argv: *mut VaListImpl,
 ) {
-    zend_fcall_info_args_clear(fci, argc == 0);
+    zend_fcall_info_args_clear(fci, crate::zend_type_core::value_is_zero(argc));
     if argc != 0 {
         let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
         (*fci).param_count = argc;
@@ -14670,7 +14670,7 @@ impl VaListImpl {
         let sign_exp = u16::from_le_bytes(raw[8..10].try_into().unwrap());
         let sign = (sign_exp >> 15) != 0;
         let exp = (sign_exp & 0x7fff) as i32;
-        let value = if exp == 0 {
+        let value = if crate::zend_type_core::value_is_zero(exp) {
             // Zero (mantissa 0) or denormal: exponent -16382, no
             // implicit leading bit. Either way the value underflows
             // to 0.0 as an f64 (the smallest long-double denormal is

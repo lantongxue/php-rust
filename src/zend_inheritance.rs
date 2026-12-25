@@ -4925,7 +4925,7 @@ unsafe extern "C" fn do_inherit_property(
             {
                 let mut parent_set_visibility: uint32_t =
                     (*parent_info).flags & ZEND_ACC_PPP_SET_MASK as uint32_t;
-                if parent_set_visibility == 0 {
+                if crate::zend_type_core::value_is_zero(parent_set_visibility) {
                     parent_set_visibility = zend_visibility_to_set_visibility(
                         (*parent_info).flags & ZEND_ACC_PPP_MASK as uint32_t,
                     );

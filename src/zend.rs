@@ -4737,7 +4737,7 @@ pub unsafe extern "C" fn zend_emit_recorded_errors() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_free_recorded_errors() {
-    if executor_globals.num_errors == 0 {
+    if crate::zend_type_core::value_is_zero(executor_globals.num_errors) {
         return;
     }
     let mut i: uint32_t = 0 as uint32_t;

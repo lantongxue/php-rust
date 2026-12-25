@@ -4106,7 +4106,7 @@ static mut alloc_globals: zend_alloc_globals = _zend_alloc_globals {
 };
 #[no_mangle]
 pub unsafe extern "C" fn is_zend_mm() -> bool {
-    return (*alloc_globals.mm_heap).use_custom_heap == 0;
+    return crate::zend_type_core::value_is_zero((*alloc_globals.mm_heap).use_custom_heap);
 }
 #[no_mangle]
 pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> bool {
@@ -6196,7 +6196,7 @@ unsafe extern "C" fn tracked_check_max_allocs(
     if ((*heap).max_allocs != 0
         && {
             (*heap).max_allocs = (*heap).max_allocs.wrapping_sub(1);
-            (*heap).max_allocs == 0
+            crate::zend_type_core::value_is_zero((*heap).max_allocs)
         }) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return tracked_max_allocs_error(heap, add_size);
@@ -7006,7 +7006,7 @@ pub unsafe extern "C" fn zend_handle_delayed_oom() {
 #[no_mangle]
 pub unsafe extern "C" fn __zend_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
     let mut tmp: *mut ::core::ffi::c_void = malloc(len);
-    if (crate::zend_type_core::ptr_is_present(tmp.is_null()) || len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::ptr_is_present(tmp.is_null()) || crate::zend_type_core::value_is_zero(len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return tmp;
     }
     zend_out_of_memory();
@@ -7048,7 +7048,7 @@ pub unsafe extern "C" fn __zend_realloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     p = realloc(p, len);
-    if (crate::zend_type_core::ptr_is_present(p.is_null()) || len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::ptr_is_present(p.is_null()) || crate::zend_type_core::value_is_zero(len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     zend_out_of_memory();

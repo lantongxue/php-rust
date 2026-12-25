@@ -59,7 +59,7 @@ pub fn memnrstr(haystack: &[u8], needle: &[u8]) -> Option<usize> {
         if &haystack[p..p + needle.len()] == needle {
             return Some(p);
         }
-        if p == 0 {
+        if crate::zend_type_core::value_is_zero(p) {
             return None;
         }
         let shift = td[haystack[p - 1] as usize];

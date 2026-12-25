@@ -1383,7 +1383,7 @@ pub unsafe extern "C" fn zend_get_func_info(
                 *ce_is_instanceof = (*info).return_info.is_instanceof();
             }
         }
-        if ret == 0 {
+        if crate::zend_type_core::value_is_zero(ret) {
             ret = zend_get_return_info_from_signature_only(
                 callee_func,
                 ::core::ptr::null::<zend_script>(),

@@ -2167,7 +2167,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             i_0 += 1;
         }
     }
-    if (lazy_properties_count == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_zero(lazy_properties_count)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return obj;
     }
     (*obj).extra_flags =

@@ -1615,7 +1615,7 @@ pub unsafe extern "C" fn zend_inline_hash_func(
     str: *const ::core::ffi::c_char,
     len: size_t,
 ) -> zend_ulong {
-    let bytes = if len == 0 {
+    let bytes = if crate::zend_type_core::value_is_zero(len) {
         &[][..]
     } else {
         ::core::slice::from_raw_parts(str.cast::<u8>(), len)

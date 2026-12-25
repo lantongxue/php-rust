@@ -424,7 +424,7 @@ pub unsafe extern "C" fn sapi_header_op(
         || op == crate::ext_standard_head::SAPI_HEADER_DELETE
     {
         let p = arg as *mut crate::ext_standard_head::sapi_header_line;
-        if crate::zend_type_core::ptr_is_absent((*p).line.is_null()) || (*p).line_len == 0 {
+        if crate::zend_type_core::ptr_is_absent((*p).line.is_null()) || crate::zend_type_core::value_is_zero((*p).line_len) {
             return -1;
         }
         header_line_len = (*p).line_len;
@@ -467,7 +467,7 @@ pub unsafe extern "C" fn sapi_header_op(
     {
         loop {
             header_line_len -= 1;
-            if header_line_len == 0
+            if crate::zend_type_core::value_is_zero(header_line_len)
                 || libc::isspace(
                     *header_line.add(header_line_len - 1) as u8 as ::core::ffi::c_int,
                 ) == 0
@@ -528,7 +528,7 @@ pub unsafe extern "C" fn sapi_header_op(
             );
             return -1;
         }
-        if c == 0 {
+        if crate::zend_type_core::value_is_zero(c) {
             crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
             crate::zend::zend_error(
                 crate::zend::E_WARNING,
@@ -1040,7 +1040,7 @@ pub unsafe extern "C" fn sapi_server_flush(
     _server_context: *mut ::core::ffi::c_void,
 ) {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    if (*sg).headers_sent == 0 {
+    if crate::zend_type_core::value_is_zero((*sg).headers_sent) {
         sapi_send_headers();
         (*sg).headers_sent = 1;
     }
@@ -1659,7 +1659,7 @@ pub unsafe extern "C" fn zif_header_register_callback(
     }
     // Don't store the callback if headers have already been sent: it
     // won't get used and we won't have a chance to release it.
-    if (*sg).headers_sent == 0 {
+    if crate::zend_type_core::value_is_zero((*sg).headers_sent) {
         // ZVAL_COPY: copy the value, then addref the counted payload.
         // The fci holds the zend_API copy of the zval; the SG slot
         // holds the ext_opcache copy — transmute the value across.
@@ -1962,7 +1962,7 @@ unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi
     // leaves the previous configuration untouched; the earlier
     // hand version wrote each field as it decoded it.
     let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
-    if jit == 0 {
+    if crate::zend_type_core::value_is_zero(jit) {
         (*jg).on = false;
         return 0; // SUCCESS
     }
@@ -2023,7 +2023,7 @@ pub unsafe extern "C" fn zend_jit_config(
         }
         (*jg).on = false;
         return 0; // SUCCESS
-    } else if (*jit).len == 0
+    } else if crate::zend_type_core::value_is_zero((*jit).len)
         || jit_str_equals_literal_ci(jit, b"0")
         || jit_str_equals_literal_ci(jit, b"off")
         || jit_str_equals_literal_ci(jit, b"no")

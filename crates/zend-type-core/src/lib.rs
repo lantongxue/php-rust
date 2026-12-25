@@ -5974,6 +5974,18 @@ pub fn ptr_is_present(is_null: bool) -> bool {
     !is_null
 }
 
+/// Zero test for a scalar value (the c2rust `expr == 0`
+/// shape; Default is the zero value for numeric types,
+/// including -0.0 == 0.0 for floats).
+pub fn value_is_zero<T: Default + PartialEq>(value: T) -> bool {
+    value == T::default()
+}
+
+/// Nonzero test for a scalar value (`expr != 0` shape).
+pub fn value_is_nonzero<T: Default + PartialEq>(value: T) -> bool {
+    value != T::default()
+}
+
 /// Mutable-array test: IS_ARRAY_IMMUTABLE flag absent from
 /// extracted GC flags (flag passed in).
 pub fn array_gc_is_mutable(gc_flags: u32, immutable_flag: u32) -> bool {
@@ -9374,6 +9386,18 @@ mod tests {
     fn ptr_is_present_cases() {
         assert!(crate::ptr_is_present(false));
         assert!(!crate::ptr_is_present(true));
+    }
+
+    #[test]
+    fn value_is_zero_cases() {
+        assert!(crate::value_is_zero(0i32));
+        assert!(!crate::value_is_zero(1i32));
+        assert!(crate::value_is_zero(0u64));
+        assert!(!crate::value_is_zero(usize::MAX));
+        assert!(crate::value_is_zero(-0.0f64));
+        assert!(!crate::value_is_zero(0.5f64));
+        assert!(crate::value_is_nonzero(-1i64));
+        assert!(!crate::value_is_nonzero(0u32));
     }
 
     #[test]

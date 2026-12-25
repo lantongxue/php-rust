@@ -3141,7 +3141,7 @@ unsafe extern "C" fn zend_multibyte_find_script_encoding() -> *const zend_encodi
         }
     }
     if crate::zend_type_core::ptr_is_absent(compiler_globals.script_encoding_list.is_null())
-        || compiler_globals.script_encoding_list_size == 0
+        || crate::zend_type_core::value_is_zero(compiler_globals.script_encoding_list_size)
     {
         return ::core::ptr::null::<zend_encoding>();
     }
@@ -98558,7 +98558,7 @@ pub unsafe extern "C" fn lex_scan(
                                     zend_clear_exception();
                                     break;
                                 } else {
-                                    if first_token == 0 {
+                                    if crate::zend_type_core::value_is_zero(first_token) {
                                         first_token = retval;
                                     }
                                     match retval {

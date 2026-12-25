@@ -1820,9 +1820,9 @@ static mut zend_fiber_switch_blocking: uint32_t = 0 as uint32_t;
 pub const ZEND_FIBER_DEFAULT_PAGE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 unsafe extern "C" fn zend_fiber_get_page_size() -> size_t {
     static mut page_size: size_t = 0 as size_t;
-    if page_size == 0 {
+    if crate::zend_type_core::value_is_zero(page_size) {
         page_size = zend_get_page_size();
-        if page_size == 0 || page_size & page_size.wrapping_sub(1 as size_t) != 0 {
+        if crate::zend_type_core::value_is_zero(page_size) || page_size & page_size.wrapping_sub(1 as size_t) != 0 {
             page_size = ZEND_FIBER_DEFAULT_PAGE_SIZE as size_t;
         }
     }
@@ -2145,7 +2145,7 @@ unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) 
         strlen(b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char),
         0 as ::core::ffi::c_int,
     );
-    if error_reporting == 0
+    if crate::zend_type_core::value_is_zero(error_reporting)
         && zend_ini_string_ex(
             b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char),

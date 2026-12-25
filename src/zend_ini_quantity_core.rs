@@ -61,7 +61,7 @@ fn consume_quantity_prefix(
 fn strtoull(value: &[u8], start: usize, base: u32) -> (u64, usize, bool) {
     let mut i = start;
     let mut base = base;
-    if base == 0 {
+    if crate::zend_type_core::value_is_zero(base) {
         if value[i] == b'0'
             && i + 2 < value.len()
             && matches!(value[i + 1], b'x' | b'X')

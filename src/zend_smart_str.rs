@@ -1764,7 +1764,7 @@ unsafe extern "C" fn zend_compute_escaped_string_len(
     s: *const ::core::ffi::c_char,
     l: size_t,
 ) -> size_t {
-    let bytes = if l == 0 {
+    let bytes = if crate::zend_type_core::value_is_zero(l) {
         &[][..]
     } else {
         ::core::slice::from_raw_parts(s.cast::<u8>(), l)
@@ -1777,7 +1777,7 @@ pub unsafe extern "C" fn smart_str_append_escaped(
     s: *const ::core::ffi::c_char,
     l: size_t,
 ) {
-    let bytes = if l == 0 {
+    let bytes = if crate::zend_type_core::value_is_zero(l) {
         &[][..]
     } else {
         ::core::slice::from_raw_parts(s.cast::<u8>(), l)

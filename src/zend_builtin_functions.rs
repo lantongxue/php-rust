@@ -4759,7 +4759,7 @@ pub unsafe extern "C" fn zif_error_reporting(
             executor_globals.error_reporting_ini_entry = (*zv).value.ptr as *mut zend_ini_entry;
             p = executor_globals.error_reporting_ini_entry;
         }
-        if (*p).modified == 0 {
+        if crate::zend_type_core::value_is_zero((*p).modified) {
             if crate::zend_type_core::ptr_is_absent(executor_globals.modified_ini_directives.is_null()) {
                 executor_globals.modified_ini_directives = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {

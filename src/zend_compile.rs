@@ -4616,12 +4616,12 @@ pub unsafe extern "C" fn zend_modifier_list_to_flags(
         .value
         .lval as uint32_t;
         let mut new_flag: uint32_t = zend_modifier_token_to_flag(target, token);
-        if new_flag == 0 {
+        if crate::zend_type_core::value_is_zero(new_flag) {
             return 0 as uint32_t;
         }
         let mut duplicate_flag: bool = flags & new_flag != 0;
         flags = zend_add_member_modifier(flags, new_flag, target);
-        if flags == 0 {
+        if crate::zend_type_core::value_is_zero(flags) {
             return 0 as uint32_t;
         }
         if duplicate_flag {
@@ -5726,7 +5726,7 @@ pub unsafe extern "C" fn zend_unmangle_property_name_ex(
     let mut class_name_len: size_t = 0;
     let mut anonclass_src_len: size_t = 0;
     *class_name = ::core::ptr::null::<::core::ffi::c_char>();
-    if (*name).len == 0
+    if crate::zend_type_core::value_is_zero((*name).len)
         || *(&raw const (*name).val as *const ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '\0' as i32
@@ -16658,7 +16658,7 @@ unsafe extern "C" fn zend_compile_closure_binding(
 ) {
     let mut list: *mut zend_ast_list = zend_ast_get_list(uses_ast);
     let mut i: uint32_t = 0;
-    if (*list).children == 0 {
+    if crate::zend_type_core::value_is_zero((*list).children) {
         return;
     }
     if crate::zend_type_core::ptr_is_absent((*op_array).static_variables.is_null()) {
@@ -19187,9 +19187,9 @@ unsafe extern "C" fn zend_compile_class_decl(
     if toplevel {
         (*ce).ce_flags |= ZEND_ACC_TOP_LEVEL as uint32_t;
     }
-    if (*ce).num_interfaces == 0
-        && (*ce).num_traits == 0
-        && (*ce).num_hooked_prop_variance_checks == 0
+    if crate::zend_type_core::value_is_zero((*ce).num_interfaces)
+        && crate::zend_type_core::value_is_zero((*ce).num_traits)
+        && crate::zend_type_core::value_is_zero((*ce).num_hooked_prop_variance_checks)
         && compiler_globals.compiler_options & ZEND_COMPILE_WITHOUT_EXECUTION as uint32_t == 0
     {
         let mut current_block_101: u64;
@@ -19302,9 +19302,9 @@ unsafe extern "C" fn zend_compile_class_decl(
         (*opline).opcode = ZEND_DECLARE_CLASS as uint8_t;
         if toplevel as ::core::ffi::c_int != 0
             && compiler_globals.compiler_options & ZEND_COMPILE_DELAYED_BINDING as uint32_t != 0
-            && (*ce).num_interfaces == 0
-            && (*ce).num_traits == 0
-            && (*ce).num_hooked_prop_variance_checks == 0
+            && crate::zend_type_core::value_is_zero((*ce).num_interfaces)
+            && crate::zend_type_core::value_is_zero((*ce).num_traits)
+            && crate::zend_type_core::value_is_zero((*ce).num_hooked_prop_variance_checks)
         {
             if crate::zend_type_core::ptr_is_absent(extends_ast.is_null()) {
                 (*opline).op2_type = IS_CONST as uint8_t;
@@ -20637,7 +20637,7 @@ unsafe extern "C" fn zend_try_ct_eval_array(mut result: *mut zval, mut ast: *mut
     if !is_constant {
         return crate::zend_type_core::c_bool_is_true(0);
     }
-    if (*list).children == 0 {
+    if crate::zend_type_core::value_is_zero((*list).children) {
         let mut __z: *mut zval = result;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;

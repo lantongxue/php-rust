@@ -3822,7 +3822,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
             gc_mark_roots(&raw mut stack);
             gc_scan_roots(&raw mut stack);
             count = gc_collect_roots(&raw mut gc_flags, &raw mut stack);
-            if gc_globals.num_roots == 0 {
+            if crate::zend_type_core::value_is_zero(gc_globals.num_roots) {
                 gc_stack_free(&raw mut stack);
                 gc_globals.gc_active = 0 as ::core::ffi::c_int != 0;
                 break;

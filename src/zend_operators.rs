@@ -3275,7 +3275,7 @@ unsafe extern "C" fn zend_atol_internal(
 ) -> zend_long {
     // pure-Rust line: suffix scaling in forbid
     // zend_ini_quantity_core; strlen/strtoll stay here.
-    if str_len == 0 {
+    if crate::zend_type_core::value_is_zero(str_len) {
         str_len = strlen(str);
     }
     let retval: zend_ulong = strtoll(
@@ -3912,7 +3912,7 @@ pub unsafe extern "C" fn convert_to_boolean(mut op: *mut zval) {
                         str = (*op).value.str_0 as *mut zend_string;
                         IsTrueInput::Str {
                             len: (*str).len,
-                            first: if (*str).len == 0 {
+                            first: if crate::zend_type_core::value_is_zero((*str).len) {
                                 0
                             } else {
                                 *(&raw mut (*str).val as *const u8)
@@ -4764,7 +4764,7 @@ unsafe extern "C" fn add_function_slow(
         zval_get_type(op1) as i32,
         zval_get_type(op2) as i32,
         &|which| {
-            if which == 0 {
+            if crate::zend_type_core::value_is_zero(which) {
                 (*(*(*op1).value.obj).handlers).do_operation.is_some()
             } else {
                 (*(*(*op2).value.obj).handlers).do_operation.is_some()
@@ -4906,7 +4906,7 @@ unsafe extern "C" fn sub_function_slow(
         zval_get_type(op1) as i32,
         zval_get_type(op2) as i32,
         &|which| {
-            if which == 0 {
+            if crate::zend_type_core::value_is_zero(which) {
                 (*(*(*op1).value.obj).handlers).do_operation.is_some()
             } else {
                 (*(*(*op2).value.obj).handlers).do_operation.is_some()
@@ -5058,7 +5058,7 @@ unsafe extern "C" fn mul_function_slow(
         zval_get_type(op1) as i32,
         zval_get_type(op2) as i32,
         &|which| {
-            if which == 0 {
+            if crate::zend_type_core::value_is_zero(which) {
                 (*(*(*op1).value.obj).handlers).do_operation.is_some()
             } else {
                 (*(*(*op2).value.obj).handlers).do_operation.is_some()
@@ -5237,7 +5237,7 @@ pub unsafe extern "C" fn pow_function(
         zval_get_type(op1) as i32,
         zval_get_type(op2) as i32,
         &|which| {
-            if which == 0 {
+            if crate::zend_type_core::value_is_zero(which) {
                 (*(*(*op1).value.obj).handlers).do_operation.is_some()
             } else {
                 (*(*(*op2).value.obj).handlers).do_operation.is_some()
@@ -5414,7 +5414,7 @@ pub unsafe extern "C" fn div_function(
             zval_get_type(op1) as i32,
             zval_get_type(op2) as i32,
             &|which| {
-                if which == 0 {
+                if crate::zend_type_core::value_is_zero(which) {
                     (*(*(*op1).value.obj).handlers).do_operation.is_some()
                 } else {
                     (*(*(*op2).value.obj).handlers).do_operation.is_some()
@@ -6757,7 +6757,7 @@ pub unsafe extern "C" fn concat_function(
                     zval_get_type(op1) as i32,
                     zval_get_type(op2) as i32,
                     &|which| {
-                        if which == 0 {
+                        if crate::zend_type_core::value_is_zero(which) {
                             (*(*(*op1).value.obj).handlers).do_operation.is_some()
                         } else {
                             (*(*(*op2).value.obj).handlers).do_operation.is_some()

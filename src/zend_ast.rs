@@ -3429,7 +3429,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
         129 => {
             let mut i: uint32_t = 0;
             let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
-            if (*list).children == 0 {
+            if crate::zend_type_core::value_is_zero((*list).children) {
                 let mut __z_8: *mut zval = result;
                 (*__z_8).value.arr =
                     &raw const zend_empty_array as *mut zend_array as *mut zend_array;

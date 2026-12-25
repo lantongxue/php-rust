@@ -198,12 +198,12 @@ pub fn is_numeric_string_ex(
                     cmp = a as i32 - b as i32;
                     break;
                 }
-                if a == 0 {
+                if crate::zend_type_core::value_is_zero(a) {
                     break;
                 }
                 i += 1;
             }
-            if !(cmp < 0 || (cmp == 0 && byte_at(s) == b'-')) {
+            if !(cmp < 0 || (crate::zend_type_core::value_is_zero(cmp) && byte_at(s) == b'-')) {
                 if want_dval {
                     result.dval = strtod(s).0;
                 }
@@ -246,7 +246,7 @@ pub struct SmartSide {
 /// equal but non-finite). Otherwise Some(ordering) where the
 /// streq variant only distinguishes zero from non-zero.
 fn smart_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
-    if a.type_ == 0 || b.type_ == 0 {
+    if crate::zend_type_core::value_is_zero(a.type_) || crate::zend_type_core::value_is_zero(b.type_) {
         return None;
     }
     if a.oflow != 0 && a.oflow == b.oflow && a.dval - b.dval == 0.0 {

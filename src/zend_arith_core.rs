@@ -23,9 +23,9 @@ pub fn pow_long(base: i64, exponent: i64, safe_pow: &dyn Fn(f64, f64) -> f64) ->
     let mut l1: i64 = 1;
     let mut l2: i64 = base;
     let mut i: i64 = exponent;
-    if i == 0 {
+    if crate::zend_type_core::value_is_zero(i) {
         return ArithResult::Long(1);
-    } else if l2 == 0 {
+    } else if crate::zend_type_core::value_is_zero(l2) {
         return ArithResult::Long(0);
     }
     while i >= 1 {
@@ -56,7 +56,7 @@ pub fn pow_long(base: i64, exponent: i64, safe_pow: &dyn Fn(f64, f64) -> f64) ->
 /// stays long; LONG_MIN / -1 becomes double; anything else
 /// is double division.
 pub fn div_long(op1: i64, op2: i64) -> Option<ArithResult> {
-    if op2 == 0 {
+    if crate::zend_type_core::value_is_zero(op2) {
         return None;
     }
     if op2 == -1 && op1 == i64::MIN {
@@ -83,7 +83,7 @@ pub fn div_double(op1: f64, op2: f64) -> Option<f64> {
 }
 
 pub fn mod_long(op1: i64, op2: i64) -> Option<i64> {
-    if op2 == 0 {
+    if crate::zend_type_core::value_is_zero(op2) {
         None
     } else if op2 == -1 {
         Some(0)

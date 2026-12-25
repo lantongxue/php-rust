@@ -4858,7 +4858,7 @@ unsafe extern "C" fn zend_create_closure_ex(
             let mut nested: *mut zend_closure = (func as *mut ::core::ffi::c_char)
                 .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                 as *mut zend_closure;
-            // ZEND_ASSERT(nested->std.ce == zend_ce_closure) — compiled out (ZEND_DEBUG == 0).
+            // ZEND_ASSERT(nested->std.ce == zend_ce_closure) — compiled out (crate::zend_type_core::value_is_zero(ZEND_DEBUG)).
             (*closure).orig_internal_handler = (*nested).orig_internal_handler;
         } else {
             (*closure).orig_internal_handler = (*closure).func.internal_function.handler;

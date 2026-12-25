@@ -143,7 +143,7 @@ pub fn save_ps_args() -> Vec<String> {
         }
         let buffer = *argv;
         let size = end_of_area as usize - buffer as usize;
-        if size == 0 {
+        if crate::zend_type_core::value_is_zero(size) {
             return fallback();
         }
         // Copy argv strings (strdup) and build the new argv array.

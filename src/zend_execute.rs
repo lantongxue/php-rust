@@ -4448,7 +4448,7 @@ unsafe extern "C" fn _get_zval_ptr(
             op_type, false,
         ) == crate::zend_type_core::OperandFetch::Var
     {
-        if ZEND_DEBUG == 0
+        if crate::zend_type_core::value_is_zero(ZEND_DEBUG)
             || crate::zend_type_core::operand_fetch_dispatch(
                 op_type, false,
             ) == crate::zend_type_core::OperandFetch::Var
@@ -4485,7 +4485,7 @@ unsafe extern "C" fn _get_op_data_zval_ptr_r(
             op_type, false,
         ) == crate::zend_type_core::OperandFetch::Var
     {
-        if ZEND_DEBUG == 0
+        if crate::zend_type_core::value_is_zero(ZEND_DEBUG)
             || crate::zend_type_core::operand_fetch_dispatch(
                 op_type, false,
             ) == crate::zend_type_core::OperandFetch::Var
@@ -4596,7 +4596,7 @@ unsafe extern "C" fn _get_zval_ptr_undef(
             op_type, false,
         ) == crate::zend_type_core::OperandFetch::Var
     {
-        if ZEND_DEBUG == 0
+        if crate::zend_type_core::value_is_zero(ZEND_DEBUG)
             || crate::zend_type_core::operand_fetch_dispatch(
                 op_type, false,
             ) == crate::zend_type_core::OperandFetch::Var
@@ -12599,7 +12599,7 @@ unsafe extern "C" fn cleanup_live_vars(
             break;
         }
         if op_num < (*range).end {
-            if catch_op_num == 0 || catch_op_num >= (*range).end {
+            if crate::zend_type_core::value_is_zero(catch_op_num) || catch_op_num >= (*range).end {
                 let mut kind: uint32_t = (*range).var & ZEND_LIVE_MASK as uint32_t;
                 let mut var_num: uint32_t = (*range).var & !ZEND_LIVE_MASK as uint32_t;
                 let mut var: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -21376,7 +21376,7 @@ unsafe extern "C" fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
         }
         match current_block_17 {
             1917311967535052937 => {
-                if (*executor_globals.error_reporting_ini_entry).modified == 0 {
+                if crate::zend_type_core::value_is_zero((*executor_globals.error_reporting_ini_entry).modified) {
                     if crate::zend_type_core::ptr_is_absent(executor_globals.modified_ini_directives.is_null()) {
                         executor_globals.modified_ini_directives = (if 0 != 0 {
                             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {

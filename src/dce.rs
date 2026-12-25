@@ -1923,7 +1923,7 @@ unsafe extern "C" fn add_to_worklists(
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     if (*var).definition >= 0 as ::core::ffi::c_int {
-        if check == 0
+        if crate::zend_type_core::value_is_zero(check)
             || zend_bitset_in((*ctx).instr_dead, (*var).definition as uint32_t)
                 as ::core::ffi::c_int
                 != 0
@@ -1931,7 +1931,7 @@ unsafe extern "C" fn add_to_worklists(
             zend_bitset_incl((*ctx).instr_worklist, (*var).definition as uint32_t);
         }
     } else if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
-        if check == 0
+        if crate::zend_type_core::value_is_zero(check)
             || zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int != 0
         {
             zend_bitset_incl((*ctx).phi_worklist, var_num as uint32_t);

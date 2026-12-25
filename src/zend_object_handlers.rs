@@ -2999,7 +2999,7 @@ unsafe extern "C" fn zend_get_property_offset(
             != 0
             && (*member).len != 0 as size_t
         {
-            if silent == 0 {
+            if crate::zend_type_core::value_is_zero(silent) {
                 zend_bad_property_name();
             }
             return ZEND_WRONG_PROPERTY_OFFSET as uintptr_t;
@@ -3052,7 +3052,7 @@ unsafe extern "C" fn zend_get_property_offset(
                             17079087206685985473 => {}
                             14898539000031395712 => {}
                             _ => {
-                                if silent == 0 {
+                                if crate::zend_type_core::value_is_zero(silent) {
                                     zend_bad_property_access(property_info, ce, member);
                                 }
                                 return ZEND_WRONG_PROPERTY_OFFSET as uintptr_t;
@@ -3073,7 +3073,7 @@ unsafe extern "C" fn zend_get_property_offset(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if silent == 0 {
+                    if crate::zend_type_core::value_is_zero(silent) {
                         zend_error(
                             E_NOTICE,
                             b"Accessing static property %s::$%s as non static\0" as *const u8
@@ -3173,7 +3173,7 @@ pub unsafe extern "C" fn zend_get_property_info(
             != 0
             && (*member).len != 0 as size_t
         {
-            if silent == 0 {
+            if crate::zend_type_core::value_is_zero(silent) {
                 zend_bad_property_name();
             }
             return ZEND_WRONG_PROPERTY_INFO;
@@ -3223,7 +3223,7 @@ pub unsafe extern "C" fn zend_get_property_info(
                             1504996890386035553 => {}
                             17482449709032838834 => {}
                             _ => {
-                                if silent == 0 {
+                                if crate::zend_type_core::value_is_zero(silent) {
                                     zend_bad_property_access(property_info, ce, member);
                                 }
                                 return ZEND_WRONG_PROPERTY_INFO;
@@ -3244,7 +3244,7 @@ pub unsafe extern "C" fn zend_get_property_info(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if silent == 0 {
+                    if crate::zend_type_core::value_is_zero(silent) {
                         zend_error(
                             E_NOTICE,
                             b"Accessing static property %s::$%s as non static\0" as *const u8
@@ -7750,7 +7750,7 @@ pub unsafe extern "C" fn zend_std_get_properties_for(
                 ht = (*(*obj).handlers)
                     .get_debug_info
                     .expect("non-null function pointer")(obj, &raw mut is_temp);
-                if crate::zend_type_core::ptr_is_present(ht.is_null()) && is_temp == 0 {
+                if crate::zend_type_core::ptr_is_present(ht.is_null()) && crate::zend_type_core::value_is_zero(is_temp) {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                 }
                 return ht;

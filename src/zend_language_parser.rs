@@ -32140,7 +32140,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                     } else {
                         YYSYMBOL_YYUNDEF as ::core::ffi::c_int
                     }) as yysymbol_kind_t;
-                    if yyerrstatus == 0 {
+                    if crate::zend_type_core::value_is_zero(yyerrstatus) {
                         zendnerrs += 1;
                         let mut yyctx: yypcontext_t = yypcontext_t {
                             yyssp: yyssp,
@@ -32979,7 +32979,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                     as uint32_t,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).num as uint32_t,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 current_block = 16604056683184469225;
@@ -32990,7 +32990,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 0 as uint32_t,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).num as uint32_t,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 current_block = 16604056683184469225;
@@ -33002,7 +33002,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                     as uint32_t,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).num as uint32_t,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 current_block = 16604056683184469225;
@@ -33461,7 +33461,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 ZEND_MODIFIER_TARGET_CPP,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 current_block = 16604056683184469225;
@@ -34036,7 +34036,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(3 as ::core::ffi::c_int) as isize)).ast,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             );
-                            if modifiers == 0 {
+                            if crate::zend_type_core::value_is_zero(modifiers) {
                                 zend_ast_destroy(yyval.ast);
                                 current_block = 415881607444754689;
                             } else {
@@ -34054,7 +34054,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(2 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            if modifiers_0 == 0 {
+                            if crate::zend_type_core::value_is_zero(modifiers_0) {
                                 zend_ast_destroy(yyval.ast);
                                 current_block = 415881607444754689;
                             } else {
@@ -34094,7 +34094,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 ZEND_MODIFIER_TARGET_PROPERTY,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 current_block = 16604056683184469225;
@@ -34113,7 +34113,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 ZEND_MODIFIER_TARGET_METHOD,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 if yyval.num & ZEND_ACC_PPP_MASK as zend_ulong == 0 {
@@ -34131,7 +34131,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 ZEND_MODIFIER_TARGET_CONSTANT,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 if yyval.num & ZEND_ACC_PPP_MASK as zend_ulong == 0 {
@@ -34334,7 +34334,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 ZEND_MODIFIER_TARGET_PROPERTY_HOOK,
                                 (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).ast,
                             ) as zend_ulong;
-                            if yyval.num == 0 {
+                            if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
                                 current_block = 16604056683184469225;

@@ -1492,7 +1492,7 @@ unsafe extern "C" fn is_allocation_def(
                     && crate::zend_type_core::ptr_is_absent((*ce).__get.is_null())
                     && crate::zend_type_core::ptr_is_absent((*ce).__set.is_null())
                     && crate::zend_type_core::ptr_is_absent((*ce).__isset.is_null())
-                    && (*ce).num_hooked_props == 0
+                    && crate::zend_type_core::value_is_zero((*ce).num_hooked_props)
                     && (*ce).ce_flags & forbidden_flags == 0
                     && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t != 0
                 {
@@ -1605,7 +1605,7 @@ unsafe extern "C" fn is_local_def(
                     && crate::zend_type_core::ptr_is_absent((*ce).__get.is_null())
                     && crate::zend_type_core::ptr_is_absent((*ce).__set.is_null())
                     && crate::zend_type_core::ptr_is_absent((*ce).__isset.is_null())
-                    && (*ce).num_hooked_props == 0
+                    && crate::zend_type_core::value_is_zero((*ce).num_hooked_props)
                     && crate::zend_type_core::ptr_is_absent((*ce).c2rust_unnamed.parent.is_null())
                 {
                     return 1 as ::core::ffi::c_int != 0;

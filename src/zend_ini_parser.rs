@@ -2068,7 +2068,7 @@ unsafe extern "C" fn zend_ini_do_op(
             i_result = !i_op1;
         }
         33 => {
-            i_result = (i_op1 == 0) as ::core::ffi::c_int;
+            i_result = (crate::zend_type_core::value_is_zero(i_op1)) as ::core::ffi::c_int;
         }
         _ => {
             i_result = 0 as ::core::ffi::c_int;
@@ -2485,7 +2485,7 @@ unsafe extern "C" fn convert_to_number(
             (*__z).value.lval = lval;
             (*__z).u1.type_info = IS_LONG as uint32_t;
             return SUCCESS;
-        } else if type_0 as ::core::ffi::c_int == IS_DOUBLE && overflow == 0 {
+        } else if type_0 as ::core::ffi::c_int == IS_DOUBLE && crate::zend_type_core::value_is_zero(overflow) {
             let mut __z_0: *mut zval = retval;
             (*__z_0).value.dval = dval;
             (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
@@ -4026,7 +4026,7 @@ unsafe extern "C" fn ini_parse() -> ::core::ffi::c_int {
                         } else {
                             YYSYMBOL_YYUNDEF as ::core::ffi::c_int
                         }) as yysymbol_kind_t;
-                        if yyerrstatus == 0 {
+                        if crate::zend_type_core::value_is_zero(yyerrstatus) {
                             ini_nerrs += 1;
                             let mut yyctx: yypcontext_t = yypcontext_t {
                                 yyssp: yyssp,

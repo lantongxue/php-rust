@@ -12796,7 +12796,7 @@ pub unsafe extern "C" fn zend_array_element_type(
     match current_block_8 {
         792017965103506125 => {
             let mut current_block_3: u64;
-            if write == 0 {
+            if crate::zend_type_core::value_is_zero(write) {
                 current_block_3 = 10771263883588581193;
             } else {
                 current_block_3 = 16668937799742929182;
@@ -12878,7 +12878,7 @@ pub unsafe extern "C" fn zend_array_element_type(
                     match current_block_27 {
                         10048703153582371463 => {
                             let mut current_block_25: u64;
-                            if write == 0 {
+                            if crate::zend_type_core::value_is_zero(write) {
                                 current_block_25 = 7976072742316086414;
                             } else {
                                 current_block_25 = 9606288038608642794;
@@ -13004,7 +13004,7 @@ pub unsafe extern "C" fn zend_array_element_type(
     match current_block_51 {
         11743904203796629665 => {
             let mut current_block_49: u64;
-            if write == 0 {
+            if crate::zend_type_core::value_is_zero(write) {
                 current_block_49 = 7226443171521532240;
             } else {
                 current_block_49 = 4567019141635105728;
@@ -16234,7 +16234,7 @@ unsafe extern "C" fn _zend_update_type_info(
                     tmp |= t1 & MAY_BE_INDIRECT as uint32_t;
                     let mut extra_types: uint32_t = t1 & !tmp;
                     let mut current_block_5053: u64;
-                    if extra_types == 0 {
+                    if crate::zend_type_core::value_is_zero(extra_types) {
                         current_block_5053 = 3555254837580286539;
                     } else {
                         current_block_5053 = 10220402388915612142;
@@ -42880,7 +42880,7 @@ unsafe extern "C" fn zend_func_return_info(
         }
     }
     let mut current_block_9: u64;
-    if (*ret).type_0 == 0 {
+    if crate::zend_type_core::value_is_zero((*ret).type_0) {
         current_block_9 = 13109137661213826276;
     } else {
         current_block_9 = 7651349459974463963;
@@ -42930,7 +42930,7 @@ unsafe extern "C" fn zend_func_return_info(
                         } else {
                             ::core::ptr::null_mut::<zend_ssa_op>()
                         };
-                        if recursive == 0 && crate::zend_type_core::ptr_is_present(ssa_op.is_null())
+                        if crate::zend_type_core::value_is_zero(recursive) && crate::zend_type_core::ptr_is_present(ssa_op.is_null())
                             && crate::zend_type_core::ptr_is_present((*info).ssa.var_info.is_null())
                             && (*ssa_op).op1_use >= 0 as ::core::ffi::c_int
                             && (*(*info).ssa.var_info.offset((*ssa_op).op1_use as isize))
@@ -43102,7 +43102,7 @@ unsafe extern "C" fn zend_func_return_info(
                                                         match current_block_90 {
                                                             4888910987971495881 => {
                                                                 let mut current_block_89: u64;
-                                                                if widening == 0 {
+                                                                if crate::zend_type_core::value_is_zero(widening) {
                                                                     current_block_89 = 15514718523126015390;
                                                                 } else {
                                                                     current_block_89 = 9705665520141849625;

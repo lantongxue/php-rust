@@ -1388,7 +1388,7 @@ pub unsafe extern "C" fn zend_strip() {
         }
         match crate::zend_highlight_core::strip_action(token_type) {
             crate::zend_highlight_core::StripAction::Space => {
-                if prev_space == 0 {
+                if crate::zend_type_core::value_is_zero(prev_space) {
                     zend_write.expect("non-null function pointer")(
                         b" \0" as *const u8 as *const ::core::ffi::c_char,
                         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
