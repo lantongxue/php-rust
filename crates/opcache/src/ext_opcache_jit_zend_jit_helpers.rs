@@ -370,18 +370,18 @@ unsafe fn helpa_gc_flags(p: *const c_void) -> u32 {
 }
 
 /// Z_TRY_ADDREF_P(pz) (zend_types.h:1329-1338):
-/// if Z_REFCOUNTED_P (type_flags != 0, the #if 1
+/// if Z_REFCOUNTED_P (php_zend_type_core::value_is_nonzero(type_flags), the #if 1
 /// form at zend_types.h:968) then Z_ADDREF_P, which
 /// is GC_ADDREF(Z_COUNTED_P(pz)).
 unsafe fn helpa_z_try_addref_p(pz: *mut zval) {
-    if (*pz).u1.v.type_flags != 0 {
+    if php_zend_type_core::value_is_nonzero((*pz).u1.v.type_flags) {
         helpa_gc_addref(helpa_z_ptr_p(pz));
     }
 }
 
 /// zval_ptr_dtor_nogc (zend_variables.h:33-38).
 unsafe fn helpa_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags != 0 && helpa_gc_delref(helpa_z_ptr_p(zval_ptr)) == 0 {
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags) && helpa_gc_delref(helpa_z_ptr_p(zval_ptr)) == 0 {
         rc_dtor_func(helpa_z_ptr_p(zval_ptr));
     }
 }
@@ -605,7 +605,7 @@ unsafe fn helpa_ht_is_packed(ht: *const HashTable) -> bool {
 pub unsafe fn undef_result_after_exception() {
     let opline = helpa_eg_read_ptr(EG_OPLINE_BEFORE_EXCEPTION_OFFSET) as *const zend_op;
     debug_assert!(helpa_eg_exception());
-    if !opline.is_null() && (*opline).result_type & (IS_VAR | IS_TMP_VAR) != 0 {
+    if php_zend_type_core::ptr_is_present(opline.is_null()) && (*opline).result_type & (IS_VAR | IS_TMP_VAR) != 0 {
         let execute_data = helpa_eg_current_execute_data();
         helpa_zval_undef(helpa_ex_var(execute_data, (*opline).result.var));
     }
@@ -658,7 +658,7 @@ pub unsafe extern "C" fn zend_jit_find_func_helper(
         helpa_eg_read_ptr(EG_FUNCTION_TABLE_OFFSET) as *const HashTable,
         name,
     );
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         return ::core::ptr::null_mut();
     }
     let mut fbc = helpa_z_ptr_p(func) as *mut zend_function;
@@ -686,7 +686,7 @@ pub unsafe extern "C" fn zend_jit_jmp_frameless_helper(
     );
     // zend_jmp_fl_result result = (func == NULL) + 1:
     // MISS=1, HIT=2 (zend_frameless_function.h:125-129).
-    let result: u32 = (func.is_null() as u32) + 1;
+    let result: u32 = (php_zend_type_core::ptr_is_absent(func.is_null()) as u32) + 1;
     *cache_slot = result as usize as *mut c_void;
     result
 }
@@ -704,12 +704,12 @@ pub unsafe extern "C" fn zend_jit_find_ns_func_helper(
         helpa_eg_read_ptr(EG_FUNCTION_TABLE_OFFSET) as *const HashTable,
         helpa_z_ptr_p(func_name.add(1)) as *const zend_string,
     );
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         func = zend_hash_find_known_hash(
             helpa_eg_read_ptr(EG_FUNCTION_TABLE_OFFSET) as *const HashTable,
             helpa_z_ptr_p(func_name.add(2)) as *const zend_string,
         );
-        if func.is_null() {
+        if php_zend_type_core::ptr_is_absent(func.is_null()) {
             return ::core::ptr::null_mut();
         }
     }
@@ -824,7 +824,7 @@ pub unsafe extern "C" fn zend_jit_find_method_helper(
         helpa_z_ptr_p(function_name) as *mut zend_string,
         function_name.add(1),
     );
-    if fbc.is_null() {
+    if php_zend_type_core::ptr_is_absent(fbc.is_null()) {
         if !helpa_eg_exception() {
             zend_undefined_method(
                 called_scope,
@@ -867,7 +867,7 @@ pub unsafe extern "C" fn zend_jit_find_method_tmp_helper(
     obj_ptr: *mut *mut zend_object,
 ) -> *mut zend_function {
     let fbc = zend_jit_find_method_helper(obj, function_name, obj_ptr);
-    if fbc.is_null() {
+    if php_zend_type_core::ptr_is_absent(fbc.is_null()) {
         if helpa_gc_delref(obj as *mut c_void) == 0 {
             zend_objects_store_del(obj as *mut c_void);
         }
@@ -894,7 +894,7 @@ pub unsafe extern "C" fn zend_jit_find_class_helper(
     if (*opline).op1_type == IS_CONST {
         // no function found. try a static method in class
         ce = helpa_cached_ptr(execute_data, (*opline).result.num) as *mut zend_class_entry;
-        if ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             // Note: upstream does not store the fetched
             // ce back into the cache slot here; kept.
             return zend_fetch_class_by_name(
@@ -934,7 +934,7 @@ pub unsafe extern "C" fn zend_jit_find_static_method_helper(
                 execute_data,
                 (*opline).result.num.wrapping_add(8), // + sizeof(void*)
             ) as *mut zend_function;
-            !fbc.is_null()
+            php_zend_type_core::ptr_is_present(fbc.is_null())
         }
     {
         // nothing to do
@@ -968,7 +968,7 @@ pub unsafe extern "C" fn zend_jit_find_static_method_helper(
                 helpa_rt_constant(opline, (*opline).op2).add(1),
             );
         }
-        if fbc.is_null() {
+        if php_zend_type_core::ptr_is_absent(fbc.is_null()) {
             if !helpa_eg_exception() {
                 zend_undefined_method(
                     ce,
@@ -1002,7 +1002,7 @@ pub unsafe extern "C" fn zend_jit_find_static_method_helper(
     } else {
         let constructor = *((ce as *const u8).add(CE_CONSTRUCTOR_OFFSET)
             as *const *mut zend_function);
-        if constructor.is_null() {
+        if php_zend_type_core::ptr_is_absent(constructor.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut(),
                 b"Cannot call constructor\0".as_ptr() as *const c_char,
@@ -1227,7 +1227,7 @@ pub unsafe extern "C" fn zend_jit_hash_index_lookup_rw_no_packed(
     if !helpa_ht_is_packed(ht) {
         retval = _zend_hash_index_find(ht, idx as zend_ulong);
     }
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         retval = zend_undefined_offset_write(ht, idx);
     }
     retval
@@ -1244,7 +1244,7 @@ pub unsafe extern "C" fn zend_jit_hash_index_lookup_rw(
 ) -> *mut zval {
     let mut retval = zend_hash_index_find(ht, idx as zend_ulong);
 
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         retval = zend_undefined_offset_write(ht, idx);
     }
     retval
@@ -1260,7 +1260,7 @@ pub unsafe extern "C" fn zend_jit_hash_lookup_rw(
     str_: *mut zend_string,
 ) -> *mut zval {
     let mut retval = zend_hash_find_known_hash(ht, str_);
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         // Key may be released while throwing the
         // undefined index warning.
         retval = zend_undefined_index_write(ht, str_);
@@ -1279,14 +1279,14 @@ pub unsafe extern "C" fn zend_jit_symtable_lookup_rw(
 ) -> *mut zval {
     if let Some(idx) = helpa_symtable_numeric_idx(str_) {
         let mut retval = zend_hash_index_find(ht, idx);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             retval = zend_undefined_offset_write(ht, idx as zend_long);
         }
         return retval;
     }
 
     let mut retval = zend_hash_find(ht, str_);
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         // Key may be released while throwing the
         // undefined index warning.
         retval = zend_undefined_index_write(ht, str_);
@@ -1432,7 +1432,7 @@ pub const HELPB_E_DEPRECATED: c_int = 1 << 13;
 // measured value 45).
 pub const HELPB_ZEND_STR_ARRAY: usize = 45;
 // GC_IMMUTABLE (zend_types.h:830): (1<<6), a GC flag
-// bit (GC_FLAGS space, GC_FLAGS_SHIFT == 0).
+// bit (GC_FLAGS space, php_zend_type_core::value_is_zero(GC_FLAGS_SHIFT)).
 pub const HELPB_GC_IMMUTABLE: u32 = 1 << 6;
 // IS_ARRAY_IMMUTABLE (zend_types.h:868) == GC_IMMUTABLE.
 pub const HELPB_IS_ARRAY_IMMUTABLE: u32 = HELPB_GC_IMMUTABLE;
@@ -1579,7 +1579,7 @@ unsafe fn helpb_zval_copy_deref(z: *mut zval, mut v: *mut zval) {
 /// Z_REFCOUNTED_P is type_flags != 0
 /// (zend_types.h:972, the #if 1 form).
 unsafe fn helpb_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags != 0 && helpb_gc_delref((*zval_ptr).value.ptr) == 0 {
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags) && helpb_gc_delref((*zval_ptr).value.ptr) == 0 {
         rc_dtor_func((*zval_ptr).value.ptr);
     }
 }
@@ -1635,7 +1635,7 @@ unsafe fn helpb_zend_hash_index_find(ht: *mut HashTable, h: zend_ulong) -> Optio
         None
     } else {
         let retval = _zend_hash_index_find(ht, h);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             None
         } else {
             Some(retval)
@@ -1857,7 +1857,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_r_helper(
     if goto == Goto::Null {
         // IS_NULL body (also the IS_UNDEF fallthrough).
         retval = zend_hash_find(ht, zend_empty_string);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             helpb_zval_set_type_info(result, IS_NULL as u32);
         } else {
             helpb_zval_copy_deref(result, retval);
@@ -1867,7 +1867,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_r_helper(
             c"Using null as an array offset is deprecated, use an empty string instead"
                 .as_ptr(),
         );
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             zend_error(E_WARNING, c"Undefined array key \"\"".as_ptr());
         }
         return;
@@ -1876,7 +1876,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_r_helper(
     // str_index:
     if goto == Goto::Str && !helpb_zend_handle_numeric(offset_key, &raw mut hval) {
         retval = zend_hash_find(ht, offset_key);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             zend_error(
                 E_WARNING,
                 c"Undefined array key \"%s\"".as_ptr(),
@@ -2034,7 +2034,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_is_helper(
 
     if goto == Goto::Null {
         retval = zend_hash_find(ht, zend_empty_string);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             helpb_zval_set_type_info(result, IS_NULL as u32);
         } else {
             helpb_zval_copy_deref(result, retval);
@@ -2050,7 +2050,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_is_helper(
     // str_index:
     if goto == Goto::Str && !helpb_zend_handle_numeric(offset_key, &raw mut hval) {
         retval = zend_hash_find(ht, offset_key);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             helpb_zval_set_type_info(result, IS_NULL as u32);
             return;
         }
@@ -2173,7 +2173,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_isset_helper(
     if goto == Goto::Null {
         let mut result: c_int = 0;
         retval = zend_hash_find(ht, zend_empty_string);
-        if !retval.is_null() {
+        if php_zend_type_core::ptr_is_present(retval.is_null()) {
             // No reference deref here upstream: an
             // IS_REFERENCE element counts as set even
             // when it references NULL.
@@ -2190,7 +2190,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_isset_helper(
     // str_index:
     if goto == Goto::Str && !helpb_zend_handle_numeric(offset_key, &raw mut hval) {
         retval = zend_hash_find(ht, offset_key);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             return 0;
         }
         if z_type_p(retval) == IS_REFERENCE {
@@ -2249,7 +2249,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_rw_helper(
             if (*opline).opcode == ZEND_HANDLE_EXCEPTION {
                 opline = helpb_eg_ptr(EG_OPLINE_BEFORE_EXCEPTION_OFFSET) as *const zend_op;
             }
-            if !opline.is_null()
+            if php_zend_type_core::ptr_is_present(opline.is_null())
                 && zend_jit_undefined_op_helper_write(ht, (*opline).op2.var) == 0
             {
                 helpb_undef_or_null_result(execute_data, opline);
@@ -2360,7 +2360,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_rw_helper(
     // str_index:
     if goto == Goto::Str && !helpb_zend_handle_numeric(offset_key, &raw mut hval) {
         retval = zend_hash_find(ht, offset_key);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             // Key may be released while throwing the
             // undefined index warning.
             retval = zend_undefined_index_write(ht, offset_key);
@@ -2659,7 +2659,7 @@ unsafe fn helpc_gc_addref(p: *mut c_void) -> u32 {
 
 /// GC_DELREF(p) (zend_types.h:743, zend_gc_delref):
 /// --refcount, return the new value. Upstream
-/// asserts refcount > 0 (debug only).
+/// asserts php_zend_type_core::value_is_positive(refcount) (debug only).
 unsafe fn helpc_gc_delref(p: *mut c_void) -> u32 {
     let refcount = p as *mut u32;
     debug_assert!(*refcount > 0);
@@ -2746,7 +2746,7 @@ unsafe fn helpc_zval_copy_value(z: *mut zval, v: *const zval) {
 
 /// ZVAL_COPY(z, v) (zend_types.h:1468-1480): copy
 /// value, then GC_ADDREF if the copied type_info is
-/// refcounted (type_flags byte != 0).
+/// refcounted (type_flags php_zend_type_core::value_is_nonzero(byte)).
 unsafe fn helpc_zval_copy(z: *mut zval, v: *const zval) {
     let gc = (*v).value.ptr;
     let t = (*v).u1.type_info;
@@ -3068,10 +3068,10 @@ pub unsafe fn zend_jit_fetch_dim_str_offset(
     offset: zend_long,
 ) -> *mut zend_string {
     if (offset as zend_ulong) >= (helpc_zstr_len(str_) as zend_ulong) {
-        if offset < 0 {
+        if php_zend_type_core::value_is_negative(offset) {
             /* Handle negative offset */
             let real_offset = helpc_zstr_len(str_) as zend_long + offset;
-            if real_offset >= 0 {
+            if php_zend_type_core::value_is_nonnegative(real_offset) {
                 return zend_one_char_string
                     [*helpc_zstr_val(str_).add(real_offset as usize) as u8 as usize];
             }
@@ -3242,10 +3242,10 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_str_is_helper(
     }
     // out:
     if (offset as zend_ulong) >= (helpc_zstr_len(str_) as zend_ulong) {
-        if offset < 0 {
+        if php_zend_type_core::value_is_negative(offset) {
             /* Handle negative offset */
             let real_offset = helpc_zstr_len(str_) as zend_long + offset;
-            if real_offset >= 0 {
+            if php_zend_type_core::value_is_nonnegative(real_offset) {
                 helpc_zval_char(
                     result,
                     *helpc_zstr_val(str_).add(real_offset as usize) as u8,
@@ -3277,7 +3277,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_obj_r_helper(
         dim = helpc_eg_uninitialized_zval();
     }
     let retval = helpc_read_dimension(obj, dim, BP_VAR_R as c_int, result);
-    if !retval.is_null() {
+    if php_zend_type_core::ptr_is_present(retval.is_null()) {
         if result != retval {
             helpc_zval_copy_deref(result, retval);
         } else if z_type_p(retval) == IS_REFERENCE {
@@ -3307,7 +3307,7 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_obj_is_helper(
         dim = helpc_eg_uninitialized_zval();
     }
     let retval = helpc_read_dimension(obj, dim, BP_VAR_IS as c_int, result);
-    if !retval.is_null() {
+    if php_zend_type_core::ptr_is_present(retval.is_null()) {
         if result != retval {
             helpc_zval_copy_deref(result, retval);
         } else if z_type_p(retval) == IS_REFERENCE {
@@ -3362,13 +3362,13 @@ pub unsafe fn zend_assign_to_string_offset(
         offset = zend_check_string_offset(dim, BP_VAR_W as c_int);
         if helpc_gc_delref(s as *mut c_void) == 0 {
             helpc_zend_string_efree(s);
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_NULL as u32);
             }
             return;
         }
         if !helpc_eg_exception().is_null() {
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_UNDEF as u32);
             }
             return;
@@ -3383,7 +3383,7 @@ pub unsafe fn zend_assign_to_string_offset(
             b"Illegal string offset %ld\0".as_ptr() as *const c_char,
             offset,
         );
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             helpc_zval_set_type_info(result, IS_NULL as u32);
         }
         return;
@@ -3410,23 +3410,23 @@ pub unsafe fn zend_assign_to_string_offset(
 
         if helpc_gc_delref(s as *mut c_void) == 0 {
             helpc_zend_string_efree(s);
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 helpc_zend_string_release_ex(tmp, false);
             }
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_NULL as u32);
             }
             return;
         }
-        if tmp.is_null() {
-            if !result.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_UNDEF as u32);
             }
             return;
         }
 
         string_len = helpc_zstr_len(tmp);
-        // ZSTR_VAL(tmp)[0] even when string_len == 0:
+        // ZSTR_VAL(tmp)[0] even when php_zend_type_core::value_is_zero(string_len):
         // reads the NUL terminator, as upstream.
         c = *helpc_zstr_val(tmp) as u8;
         zend_string_release(tmp);
@@ -3436,15 +3436,15 @@ pub unsafe fn zend_assign_to_string_offset(
         c = *helpc_zstr_val(value_str) as u8;
     }
 
-    if string_len != 1 {
-        if string_len == 0 {
+    if php_zend_type_core::value_is_not_one(string_len) {
+        if php_zend_type_core::value_is_zero(string_len) {
             /* Error on empty input string */
             zend_throw_error(
                 core::ptr::null_mut(),
                 b"Cannot assign an empty string to a string offset\0".as_ptr()
                     as *const c_char,
             );
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_NULL as u32);
             }
             return;
@@ -3461,21 +3461,21 @@ pub unsafe fn zend_assign_to_string_offset(
         );
         if helpc_gc_delref(s as *mut c_void) == 0 {
             helpc_zend_string_efree(s);
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_NULL as u32);
             }
             return;
         }
         /* Illegal offset assignment */
         if !helpc_eg_exception().is_null() {
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_set_type_info(result, IS_UNDEF as u32);
             }
             return;
         }
     }
 
-    if offset < 0 {
+    if php_zend_type_core::value_is_negative(offset) {
         /* Handle negative offset */
         offset += helpc_zstr_len(s) as zend_long;
     }
@@ -3500,7 +3500,7 @@ pub unsafe fn zend_assign_to_string_offset(
     *helpc_zstr_val_mut((*str_).value.ptr as *mut zend_string).add(offset as usize) =
         c as c_char;
 
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         /* Return the new character */
         helpc_zval_char(result, c);
     }
@@ -3521,7 +3521,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
     if z_type_p(object_ptr) == IS_OBJECT {
         let obj = (*object_ptr).value.ptr;
         helpc_gc_addref(obj);
-        if !dim.is_null() && z_type_p(dim) == IS_UNDEF {
+        if php_zend_type_core::ptr_is_present(dim.is_null()) && z_type_p(dim) == IS_UNDEF {
             let opline = helpc_eg_opline();
             zend_jit_undefined_op_helper((*opline).op2.var);
             dim = helpc_eg_uninitialized_zval();
@@ -3539,7 +3539,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
                     .as_ptr() as *const c_char,
                 helpc_zstr_val(name),
             );
-        } else if !retval.is_null() && z_type_p(retval) != IS_UNDEF {
+        } else if php_zend_type_core::ptr_is_present(retval.is_null()) && z_type_p(retval) != IS_UNDEF {
             if z_type_p(retval) != IS_REFERENCE {
                 if result != retval {
                     helpc_zval_copy(result, retval);
@@ -3578,7 +3578,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
             zend_objects_store_del(obj);
         }
     } else if z_type_p(object_ptr) == IS_STRING {
-        if dim.is_null() {
+        if php_zend_type_core::ptr_is_absent(dim.is_null()) {
             zend_throw_error(
                 core::ptr::null_mut(),
                 b"[] operator not supported for strings\0".as_ptr() as *const c_char,
@@ -3603,7 +3603,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
         helpc_separate_array(object_ptr);
         arr = (*object_ptr).value.ptr as *mut HashTable;
         let var: *mut zval;
-        if !dim.is_null() {
+        if php_zend_type_core::ptr_is_present(dim.is_null()) {
             if type_ == BP_VAR_W as c_int {
                 var = zend_jit_fetch_dim_w_helper(arr, dim);
             } else {
@@ -3613,7 +3613,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
         } else {
             var = zend_hash_next_index_insert_new(arr, helpc_eg_uninitialized_zval());
         }
-        if !var.is_null() {
+        if php_zend_type_core::ptr_is_present(var.is_null()) {
             helpc_zval_set_ptr_type(result, var as *mut c_void, IS_INDIRECT as u32);
         } else {
             helpc_zval_set_type_info(result, IS_UNDEF as u32);
@@ -3943,7 +3943,7 @@ unsafe fn help603a_z_ptr_p(zv: *const zval) -> *mut c_void {
 /// Z_REFCOUNTED_P(z): the #if 1 form, type_flags != 0
 /// (zend_types.h:965-972).
 unsafe fn help603a_z_refcounted_p(zv: *const zval) -> bool {
-    (*zv).u1.v.type_flags != 0
+    php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags)
 }
 
 /// Z_ISREF_P(zv): Z_TYPE_P(zv) == IS_REFERENCE
@@ -4012,7 +4012,7 @@ unsafe fn help603a_gc_refcount(p: *const c_void) -> u32 {
 }
 
 /// GC_FLAGS(p) (zend_types.h:801): type_info@4 masked
-/// with GC_FLAGS_MASK (GC_FLAGS_SHIFT == 0).
+/// with GC_FLAGS_MASK (php_zend_type_core::value_is_zero(GC_FLAGS_SHIFT)).
 unsafe fn help603a_gc_flags(p: *const c_void) -> u32 {
     *((p as *const u8).add(4) as *const u32) & HELP603A_GC_FLAGS_MASK
 }
@@ -4051,7 +4051,7 @@ unsafe fn help603a_zval_copy_value(z: *mut zval, v: *const zval) {
 
 /// ZVAL_COPY(z, v) (zend_types.h:1468-1480): copy
 /// value, then GC_ADDREF if the copied type_info is
-/// refcounted (type_flags byte != 0).
+/// refcounted (type_flags php_zend_type_core::value_is_nonzero(byte)).
 unsafe fn help603a_zval_copy(z: *mut zval, v: *const zval) {
     let gc = (*v).value.ptr;
     let t = (*v).u1.type_info;
@@ -4215,7 +4215,7 @@ unsafe fn help603a_bucket_key_matches(p: *const u8, name: *const zend_string) ->
     }
     let h = *((p).add(BUCKET_H_OFFSET) as *const zend_ulong);
     h == help603a_zstr_h(name)
-        && !key.is_null()
+        && php_zend_type_core::ptr_is_present(key.is_null())
         && help603a_zend_string_equal_content(key, name)
 }
 
@@ -4315,7 +4315,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_fetch_w_helper(
 ) -> *mut zval {
     let retval = zend_jit_fetch_dim_w_helper(ht, dim);
 
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         let execute_data = help603a_eg_current_execute_data();
         // Throwing replaces EX(opline) with
         // HANDLE_EXCEPTION, so the opline that carries
@@ -4353,7 +4353,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
         let obj = help603a_z_ptr_p(object_ptr) as *mut zend_object;
 
         help603a_gc_addref(obj as *mut c_void);
-        if !dim.is_null() && help603a_z_type_p(dim) == IS_UNDEF {
+        if php_zend_type_core::ptr_is_present(dim.is_null()) && help603a_z_type_p(dim) == IS_UNDEF {
             let opline = help603a_ex_opline(help603a_eg_current_execute_data());
             zend_jit_undefined_op_helper((*opline).op2.var);
             dim = help603a_eg_uninitialized_zval();
@@ -4372,7 +4372,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
         }
 
         help603a_write_dimension(obj, dim, value);
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             if !help603a_eg_exception() {
                 help603a_zval_copy(result, value);
             } else {
@@ -4383,7 +4383,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
             zend_objects_store_del(obj as *mut c_void);
         }
         return;
-    } else if help603a_z_type_p(object_ptr) == IS_STRING && !dim.is_null() {
+    } else if help603a_z_type_p(object_ptr) == IS_STRING && php_zend_type_core::ptr_is_present(dim.is_null()) {
         zend_assign_to_string_offset(object_ptr, dim, value, result);
         return;
     }
@@ -4393,7 +4393,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
             ::core::ptr::null_mut(),
             b"[] operator not supported for strings\0".as_ptr() as *const c_char,
         );
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603a_zval_set_type_info(result, IS_UNDEF as u32);
         }
     } else if help603a_z_type_p(object_ptr) == IS_FALSE {
@@ -4406,20 +4406,20 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
         zend_false_to_array_deprecated();
         if help603a_gc_delref(arr as *mut c_void) == 0 {
             zend_array_destroy(arr);
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 help603a_zval_set_type_info(result, IS_NULL as u32);
             }
             return;
         }
         help603a_separate_array(object_ptr);
         arr = help603a_z_ptr_p(object_ptr) as *mut HashTable;
-        let var = if !dim.is_null() {
+        let var = if php_zend_type_core::ptr_is_present(dim.is_null()) {
             zend_jit_fetch_dim_w_helper(arr, dim)
         } else {
             zend_hash_next_index_insert_new(arr, help603a_eg_uninitialized_zval())
         };
-        if var.is_null() {
-            if !result.is_null() {
+        if php_zend_type_core::ptr_is_absent(var.is_null()) {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 help603a_zval_set_type_info(result, IS_UNDEF as u32);
             }
             return;
@@ -4437,7 +4437,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
                 );
                 if zend_jit_undefined_op_helper_write(arr, (*op_data).op1.var) == 0
                 {
-                    if !result.is_null() {
+                    if php_zend_type_core::ptr_is_present(result.is_null()) {
                         if help603a_eg_exception() {
                             help603a_zval_set_type_info(result, IS_UNDEF as u32);
                         } else {
@@ -4451,7 +4451,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
         }
 
         help603a_zval_copy_deref(var, value);
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603a_zval_copy(result, var);
         }
     } else {
@@ -4459,7 +4459,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
             ::core::ptr::null_mut(),
             b"Cannot use a scalar value as an array\0".as_ptr() as *const c_char,
         );
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603a_zval_set_type_info(result, IS_UNDEF as u32);
         }
     }
@@ -4492,7 +4492,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
         let mut res = ::core::mem::MaybeUninit::<zval>::uninit();
 
         help603a_gc_addref(obj as *mut c_void);
-        if !dim.is_null() && help603a_z_type_p(dim) == IS_UNDEF {
+        if php_zend_type_core::ptr_is_present(dim.is_null()) && help603a_z_type_p(dim) == IS_UNDEF {
             let opline = help603a_ex_opline(help603a_eg_current_execute_data());
             zend_jit_undefined_op_helper((*opline).op2.var);
             dim = help603a_eg_uninitialized_zval();
@@ -4504,7 +4504,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
             BP_VAR_R as c_int,
             rv.as_mut_ptr(),
         );
-        if !z.is_null() {
+        if php_zend_type_core::ptr_is_present(z.is_null()) {
             let operand = if help603a_z_isref_p(z) {
                 help603a_z_refval_p(z)
             } else {
@@ -4535,7 +4535,7 @@ pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
             // (commented out upstream; no retval here)
         }
     } else if help603a_z_type_p(container) == IS_STRING {
-        if dim.is_null() {
+        if php_zend_type_core::ptr_is_absent(dim.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut(),
                 b"[] operator not supported for strings\0".as_ptr()
@@ -4558,12 +4558,12 @@ pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
         }
         help603a_separate_array(container);
         arr = help603a_z_ptr_p(container) as *mut HashTable;
-        let var = if !dim.is_null() {
+        let var = if php_zend_type_core::ptr_is_present(dim.is_null()) {
             zend_jit_fetch_dim_rw_helper(arr, dim)
         } else {
             zend_hash_next_index_insert_new(arr, help603a_eg_uninitialized_zval())
         };
-        if !var.is_null() {
+        if php_zend_type_core::ptr_is_present(var.is_null()) {
             binary_op.unwrap()(var, var, value);
         }
     } else {
@@ -4827,14 +4827,14 @@ pub unsafe extern "C" fn zend_jit_isset_dim_helper(
             }
         }
         // isset_str_offset:
-        if lval < 0 {
+        if php_zend_type_core::value_is_negative(lval) {
             // Handle negative offset. The C addition is
             // zend_long + (zend_long)strlen; wrapping
             // mirrors it (overflow would be UB upstream
             // and needs a >9 exabyte string).
             lval = lval.wrapping_add(help603a_z_strlen_p(container) as zend_long);
         }
-        if lval >= 0 && (lval as usize) < help603a_z_strlen_p(container) {
+        if php_zend_type_core::value_is_nonnegative(lval) && (lval as usize) < help603a_z_strlen_p(container) {
             return 1;
         }
     }
@@ -4927,7 +4927,7 @@ pub unsafe extern "C" fn zend_jit_fetch_global_helper(
 
     if !check_indirect {
         value = zend_hash_find_known_hash(help603a_eg_symbol_table(), varname);
-        if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(value.is_null()) {
             value = zend_hash_add_new(
                 help603a_eg_symbol_table(),
                 varname,
@@ -5120,7 +5120,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic(
 ) {
     // zobj->properties && !IS_HOOKED_PROPERTY_OFFSET
     if !help603a_obj_properties(zobj).is_null()
-        && !(prop_offset > 0 && prop_offset < 16)
+        && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
         let execute_data = help603a_eg_current_execute_data();
         let opline = help603a_ex_opline(execute_data);
@@ -5162,7 +5162,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic(
         let retval =
             zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
 
-        if !retval.is_null() {
+        if php_zend_type_core::ptr_is_present(retval.is_null()) {
             let idx = (retval as usize).wrapping_sub(
                 help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
             );
@@ -5219,7 +5219,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic(
     prop_offset: isize,
 ) {
     if !help603a_obj_properties(zobj).is_null()
-        && !(prop_offset > 0 && prop_offset < 16)
+        && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
         let execute_data = help603a_eg_current_execute_data();
         let opline = help603a_ex_opline(execute_data);
@@ -5254,7 +5254,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic(
         let retval =
             zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
 
-        if !retval.is_null() {
+        if php_zend_type_core::ptr_is_present(retval.is_null()) {
             let idx = (retval as usize).wrapping_sub(
                 help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
             );
@@ -5324,7 +5324,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic_ex(
     prop_offset: isize,
 ) -> *mut zval {
     if !help603a_obj_properties(zobj).is_null()
-        && !(prop_offset > 0 && prop_offset < 16)
+        && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
         let execute_data = help603a_eg_current_execute_data();
         let opline = help603a_ex_opline(execute_data);
@@ -5357,7 +5357,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic_ex(
         let retval =
             zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
 
-        if !retval.is_null() {
+        if php_zend_type_core::ptr_is_present(retval.is_null()) {
             let idx = (retval as usize).wrapping_sub(
                 help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
             );
@@ -5414,7 +5414,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic_ex(
     prop_offset: isize,
 ) -> *mut zval {
     if !help603a_obj_properties(zobj).is_null()
-        && !(prop_offset > 0 && prop_offset < 16)
+        && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
         let execute_data = help603a_eg_current_execute_data();
         let opline = help603a_ex_opline(execute_data);
@@ -5447,7 +5447,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic_ex(
         let retval =
             zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
 
-        if !retval.is_null() {
+        if php_zend_type_core::ptr_is_present(retval.is_null()) {
             let idx = (retval as usize).wrapping_sub(
                 help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
             );
@@ -5574,7 +5574,7 @@ pub const HELP603B_HASH_FLAG_UNINITIALIZED: u32 = 1 << 3;
 // GC_REMOVE_FROM_BUFFER / GC_MAY_LEAK mask.
 pub const HELP603B_GC_INFO_MASK: u32 = 0xffff_fc00;
 // GC_NOT_COLLECTABLE (zend_types.h:825): (1<<4), in
-// GC_FLAGS space (GC_FLAGS_SHIFT == 0).
+// GC_FLAGS space (php_zend_type_core::value_is_zero(GC_FLAGS_SHIFT)).
 pub const HELP603B_GC_NOT_COLLECTABLE: u32 = 1 << 4;
 // GC_REFERENCE (zend_types.h:834): IS_REFERENCE |
 // (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT) = 26, the
@@ -5894,7 +5894,7 @@ unsafe fn help603b_zval_copy_value(z: *mut zval, v: *const zval) {
 
 /// ZVAL_COPY(z, v) (zend_types.h:1468-1480): copy
 /// value, then GC_ADDREF if the copied type_info is
-/// refcounted (type_flags byte != 0, the #if 1 form
+/// refcounted (type_flags php_zend_type_core::value_is_nonzero(byte), the #if 1 form
 /// at zend_types.h:968-972).
 unsafe fn help603b_zval_copy(z: *mut zval, v: *const zval) {
     let gc = (*v).value.ptr;
@@ -5954,7 +5954,7 @@ unsafe fn help603b_zval_unref(z: *mut zval) {
 
 /// zval_ptr_dtor_nogc (zend_variables.h:33-38).
 unsafe fn help603b_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags != 0 && help603b_gc_delref((*zval_ptr).value.ptr) == 0 {
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags) && help603b_gc_delref((*zval_ptr).value.ptr) == 0 {
         rc_dtor_func((*zval_ptr).value.ptr);
     }
 }
@@ -6065,7 +6065,7 @@ unsafe fn help603b_zend_copy_to_variable(
         if (*variable_ptr).u1.type_info & 0xff00 != 0 {
             help603b_gc_addref((*variable_ptr).value.ptr);
         }
-    } else if value_type == IS_VAR && !ref_.is_null() {
+    } else if value_type == IS_VAR && php_zend_type_core::ptr_is_present(ref_.is_null()) {
         if help603b_gc_delref(ref_) == 0 {
             _efree(ref_);
         } else if (*variable_ptr).u1.type_info & 0xff00 != 0 {
@@ -6085,14 +6085,14 @@ unsafe fn help603b_zend_assign_to_variable(
 ) -> *mut zval {
     // do { if (Z_REFCOUNTED_P(variable_ptr)) { ... } }
     // while (0); the break arm falls to the copy below.
-    if (*variable_ptr).u1.v.type_flags != 0 {
+    if php_zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags) {
         let mut break_out = false;
         if z_type_p(variable_ptr) == IS_REFERENCE {
             if *help603b_ref_sources(help603b_z_ref_p(variable_ptr)) != 0 {
                 return zend_assign_to_typed_ref(variable_ptr, value, value_type, strict);
             }
             variable_ptr = help603b_z_refval_p(variable_ptr);
-            if (*variable_ptr).u1.v.type_flags == 0 {
+            if php_zend_type_core::value_is_zero((*variable_ptr).u1.v.type_flags) {
                 break_out = true;
             }
         }
@@ -6121,7 +6121,7 @@ unsafe fn help603b_zend_assign_to_variable_ex(
     strict: bool,
     garbage_ptr: *mut *mut c_void,
 ) -> *mut zval {
-    if (*variable_ptr).u1.v.type_flags != 0 {
+    if php_zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags) {
         let mut break_out = false;
         if z_type_p(variable_ptr) == IS_REFERENCE {
             if *help603b_ref_sources(help603b_z_ref_p(variable_ptr)) != 0 {
@@ -6134,7 +6134,7 @@ unsafe fn help603b_zend_assign_to_variable_ex(
                 );
             }
             variable_ptr = help603b_z_refval_p(variable_ptr);
-            if (*variable_ptr).u1.v.type_flags == 0 {
+            if php_zend_type_core::value_is_zero((*variable_ptr).u1.v.type_flags) {
                 break_out = true;
             }
         }
@@ -6156,13 +6156,13 @@ unsafe fn help603b_zend_assign_to_variable_ex(
 unsafe fn help603b_zend_vm_stack_free_args(call: *mut zend_execute_data) {
     let mut num_args =
         *((call as *const u8).add(EX_THIS_NUM_ARGS_OFFSET) as *const u32);
-    if num_args > 0 {
+    if php_zend_type_core::value_is_positive(num_args) {
         let mut p = (call as *mut zval).add(ZEND_CALL_FRAME_SLOT as usize);
         loop {
             help603b_zval_ptr_dtor_nogc(p);
             p = p.add(1);
             num_args -= 1;
-            if num_args == 0 {
+            if php_zend_type_core::value_is_zero(num_args) {
                 break;
             }
         }
@@ -6252,11 +6252,11 @@ pub unsafe extern "C" fn zend_handle_fetch_obj_flags(
     match flags {
         ZEND_FETCH_DIM_WRITE => {
             if promotes_to_array(ptr) {
-                if prop_info.is_null() {
+                if php_zend_type_core::ptr_is_absent(prop_info.is_null()) {
                     // break
                 } else if !check_type_array_assignable((*prop_info).type_) {
                     zend_throw_auto_init_in_prop_error(prop_info, c"array".as_ptr());
-                    if !result.is_null() {
+                    if php_zend_type_core::ptr_is_present(result.is_null()) {
                         help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
                     }
                     return false;
@@ -6265,7 +6265,7 @@ pub unsafe extern "C" fn zend_handle_fetch_obj_flags(
         }
         ZEND_FETCH_REF => {
             if z_type_p(ptr) != IS_REFERENCE {
-                if prop_info.is_null() {
+                if php_zend_type_core::ptr_is_absent(prop_info.is_null()) {
                     // break
                 } else {
                     if z_type_p(ptr) == IS_UNDEF {
@@ -6273,7 +6273,7 @@ pub unsafe extern "C" fn zend_handle_fetch_obj_flags(
                         // type_mask & 0x2 (zend_types.h:290-291).
                         if (*prop_info).type_.type_mask & HELP603B_ZEND_TYPE_NULLABLE_BIT == 0 {
                             zend_throw_access_uninit_prop_by_ref_error(prop_info);
-                            if !result.is_null() {
+                            if php_zend_type_core::ptr_is_present(result.is_null()) {
                                 help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
                             }
                             return false;
@@ -6316,7 +6316,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
         as *const *mut u8);
     let cache_slot = rtc.add(((*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS) as usize)
         as *mut *mut c_void;
-    debug_assert!(!cache_slot.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present(cache_slot.is_null()));
 
     let handlers = help603b_handlers(zobj);
     let get_property_ptr_ptr: unsafe extern "C" fn(
@@ -6329,7 +6329,7 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
             as *const *const c_void),
     );
     let mut retval = get_property_ptr_ptr(zobj, name, BP_VAR_W as c_int, cache_slot);
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         let read_property: unsafe extern "C" fn(
             *mut zend_object,
             *mut zend_string,
@@ -6360,9 +6360,9 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
 
     // Support for typed properties
     let flags = (*opline).extended_value & ZEND_FETCH_OBJ_FLAGS;
-    if flags != 0 {
+    if php_zend_type_core::value_is_nonzero(flags) {
         let prop_info = *cache_slot.add(2) as *mut zend_property_info;
-        if !prop_info.is_null()
+        if php_zend_type_core::ptr_is_present(prop_info.is_null())
             && !zend_handle_fetch_obj_flags(result, retval, zobj, prop_info, flags)
         {
             return;
@@ -6565,7 +6565,7 @@ pub unsafe fn zend_jit_assign_to_typed_ref2_helper(
         &raw mut garbage,
     );
     help603b_zval_copy(result, ret);
-    if !garbage.is_null() {
+    if php_zend_type_core::ptr_is_present(garbage.is_null()) {
         help603b_gc_dtor(garbage);
     }
     ret
@@ -6633,7 +6633,7 @@ pub unsafe fn zend_jit_get_prop_not_accepting_double(
     ref_: *mut zend_reference,
 ) -> *mut zend_property_info {
     let sources = *help603b_ref_sources(ref_);
-    if sources != 0 {
+    if php_zend_type_core::value_is_nonzero(sources) {
         if sources & 0x1 != 0 {
             let list = (sources & !0x1) as *const u8;
             let num = *(list as *const usize);
@@ -6708,7 +6708,7 @@ pub unsafe extern "C" fn zend_jit_pre_inc_typed_ref(
     increment_function(var_ptr);
     if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(&raw const tmp) == IS_LONG {
         let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
-        if !error_prop.is_null() {
+        if php_zend_type_core::ptr_is_present(error_prop.is_null()) {
             zend_jit_throw_inc_ref_error(ref_, error_prop);
             help603b_zval_long(var_ptr, zend_long::MAX);
         }
@@ -6722,7 +6722,7 @@ pub unsafe extern "C" fn zend_jit_pre_inc_typed_ref(
     } else {
         zval_ptr_dtor(&raw mut tmp);
     }
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         help603b_zval_copy(ret, var_ptr);
     }
 }
@@ -6740,7 +6740,7 @@ pub unsafe extern "C" fn zend_jit_pre_dec_typed_ref(
     decrement_function(var_ptr);
     if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(&raw const tmp) == IS_LONG {
         let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
-        if !error_prop.is_null() {
+        if php_zend_type_core::ptr_is_present(error_prop.is_null()) {
             zend_jit_throw_dec_ref_error(ref_, error_prop);
             help603b_zval_long(var_ptr, zend_long::MIN);
         }
@@ -6754,7 +6754,7 @@ pub unsafe extern "C" fn zend_jit_pre_dec_typed_ref(
     } else {
         zval_ptr_dtor(&raw mut tmp);
     }
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         help603b_zval_copy(ret, var_ptr);
     }
 }
@@ -6773,7 +6773,7 @@ pub unsafe extern "C" fn zend_jit_post_inc_typed_ref(
     increment_function(var_ptr);
     if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(ret) == IS_LONG {
         let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
-        if !error_prop.is_null() {
+        if php_zend_type_core::ptr_is_present(error_prop.is_null()) {
             zend_jit_throw_inc_ref_error(ref_, error_prop);
             help603b_zval_long(var_ptr, zend_long::MAX);
         }
@@ -6798,7 +6798,7 @@ pub unsafe extern "C" fn zend_jit_post_dec_typed_ref(
     decrement_function(var_ptr);
     if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(ret) == IS_LONG {
         let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
-        if !error_prop.is_null() {
+        if php_zend_type_core::ptr_is_present(error_prop.is_null()) {
             zend_jit_throw_dec_ref_error(ref_, error_prop);
             help603b_zval_long(var_ptr, zend_long::MIN);
         }
@@ -7133,7 +7133,7 @@ pub unsafe extern "C" fn zend_jit_array_free(ht: *mut HashTable) {
 /// (no dtor at zero -- the dup replaces it).
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTable {
-    if (*arr).u1.v.type_flags != 0 {
+    if php_zend_type_core::value_is_nonzero((*arr).u1.v.type_flags) {
         help603b_gc_delref((*arr).value.ptr);
     }
     let ht = zend_array_dup((*arr).value.ptr as *const HashTable);
@@ -7189,7 +7189,7 @@ pub unsafe extern "C" fn zend_jit_assign_obj_helper(
         *(handlers.add(HELP603B_HANDLERS_WRITE_PROPERTY_OFFSET) as *const *const c_void),
     );
     value = write_property(zobj, name, value, cache_slot);
-    if !result.is_null() && !value.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) && php_zend_type_core::ptr_is_present(value.is_null()) {
         help603b_zval_copy_deref(result, value);
     }
 }
@@ -7252,7 +7252,7 @@ pub unsafe extern "C" fn zend_jit_assign_to_typed_prop(
     }
 
     if !verify_readonly_and_avis(property_val, info, false) {
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603b_zval_set_type_info(result, IS_UNDEF as u32);
         }
         return;
@@ -7269,7 +7269,7 @@ pub unsafe extern "C" fn zend_jit_assign_to_typed_prop(
         help603b_call_uses_strict_types(execute_data),
     ) {
         zval_ptr_dtor(&raw mut tmp);
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603b_zval_set_type_info(result, IS_NULL as u32);
         }
         return;
@@ -7284,10 +7284,10 @@ pub unsafe extern "C" fn zend_jit_assign_to_typed_prop(
         help603b_call_uses_strict_types(execute_data),
         &raw mut garbage,
     );
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         help603b_zval_copy_deref(result, value);
     }
-    if !garbage.is_null() {
+    if php_zend_type_core::ptr_is_present(garbage.is_null()) {
         help603b_gc_dtor(garbage);
     }
 }
@@ -7823,7 +7823,7 @@ pub unsafe extern "C" fn zend_jit_assign_obj_op_helper(
         BP_VAR_RW as c_int,
         cache_slot,
     );
-    if !zptr.is_null() {
+    if php_zend_type_core::ptr_is_present(zptr.is_null()) {
         if help603c_z_iserror_p(zptr) {
             // RETURN_VALUE_USED block is a comment
             // upstream; nothing happens.
@@ -7841,7 +7841,7 @@ pub unsafe extern "C" fn zend_jit_assign_obj_op_helper(
                 }
 
                 let prop_info = help603c_cached_prop_info(cache_slot);
-                if !prop_info.is_null() && help603c_prop_type_is_set(prop_info) {
+                if php_zend_type_core::ptr_is_present(prop_info.is_null()) && help603c_prop_type_is_set(prop_info) {
                     // special case for typed properties
                     zend_jit_assign_op_to_typed_prop(
                         zptr, prop_info, value, binary_op,
@@ -8021,7 +8021,7 @@ pub unsafe extern "C" fn zend_jit_post_inc_typed_prop(
     debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
 
     if !verify_readonly_and_avis(var_ptr, prop_info, true) {
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603c_zval_undef(result);
         }
         return;
@@ -8065,7 +8065,7 @@ pub unsafe extern "C" fn zend_jit_post_dec_typed_prop(
     debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
 
     if !verify_readonly_and_avis(var_ptr, prop_info, true) {
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             help603c_zval_undef(result);
         }
         return;
@@ -8121,21 +8121,21 @@ pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
         BP_VAR_RW as c_int,
         cache_slot,
     );
-    if !prop.is_null() {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) {
         if help603c_z_iserror_p(prop) {
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 help603c_zval_null(result);
             }
         } else {
             let mut prop_info = help603c_cached_prop_info(cache_slot);
-            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+            if php_zend_type_core::ptr_is_present(prop_info.is_null()) && !help603c_prop_type_is_set(prop_info) {
                 prop_info = ::core::ptr::null_mut();
             }
 
             if z_type_p(prop) == IS_LONG {
                 help603c_fast_long_increment(prop);
                 if z_type_p(prop) != IS_LONG
-                    && !prop_info.is_null()
+                    && php_zend_type_core::ptr_is_present(prop_info.is_null())
                     && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
                 {
                     let val = _zend_jit_throw_inc_prop_error(prop_info);
@@ -8153,14 +8153,14 @@ pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
                         }
                     }
 
-                    if !prop_info.is_null() {
+                    if php_zend_type_core::ptr_is_present(prop_info.is_null()) {
                         zend_jit_inc_typed_prop(prop, prop_info);
                     } else {
                         increment_function(prop);
                     }
                 }
             }
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_copy(result, prop);
             }
         }
@@ -8178,7 +8178,7 @@ pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
         );
         if help603c_eg_exception() {
             help603c_obj_release(zobj);
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 help603c_zval_null(result);
             }
             return;
@@ -8186,7 +8186,7 @@ pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
 
         helpc_zval_copy_deref(&mut z_copy, z);
         increment_function(&mut z_copy);
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             helpc_zval_copy(result, &z_copy);
         }
         help603c_write_property(zobj, name, &mut z_copy, cache_slot);
@@ -8213,21 +8213,21 @@ pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
         BP_VAR_RW as c_int,
         cache_slot,
     );
-    if !prop.is_null() {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) {
         if help603c_z_iserror_p(prop) {
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 help603c_zval_null(result);
             }
         } else {
             let mut prop_info = help603c_cached_prop_info(cache_slot);
-            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+            if php_zend_type_core::ptr_is_present(prop_info.is_null()) && !help603c_prop_type_is_set(prop_info) {
                 prop_info = ::core::ptr::null_mut();
             }
 
             if z_type_p(prop) == IS_LONG {
                 help603c_fast_long_decrement(prop);
                 if z_type_p(prop) != IS_LONG
-                    && !prop_info.is_null()
+                    && php_zend_type_core::ptr_is_present(prop_info.is_null())
                     && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
                 {
                     let val = _zend_jit_throw_dec_prop_error(prop_info);
@@ -8244,14 +8244,14 @@ pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
                         }
                     }
 
-                    if !prop_info.is_null() {
+                    if php_zend_type_core::ptr_is_present(prop_info.is_null()) {
                         zend_jit_dec_typed_prop(prop, prop_info);
                     } else {
                         decrement_function(prop);
                     }
                 }
             }
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 helpc_zval_copy(result, prop);
             }
         }
@@ -8269,7 +8269,7 @@ pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
         );
         if help603c_eg_exception() {
             help603c_obj_release(zobj);
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 help603c_zval_null(result);
             }
             return;
@@ -8277,7 +8277,7 @@ pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
 
         helpc_zval_copy_deref(&mut z_copy, z);
         decrement_function(&mut z_copy);
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             helpc_zval_copy(result, &z_copy);
         }
         help603c_write_property(zobj, name, &mut z_copy, cache_slot);
@@ -8307,12 +8307,12 @@ pub unsafe extern "C" fn zend_jit_post_inc_obj_helper(
         BP_VAR_RW as c_int,
         cache_slot,
     );
-    if !prop.is_null() {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) {
         if help603c_z_iserror_p(prop) {
             help603c_zval_null(result);
         } else {
             let mut prop_info = help603c_cached_prop_info(cache_slot);
-            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+            if php_zend_type_core::ptr_is_present(prop_info.is_null()) && !help603c_prop_type_is_set(prop_info) {
                 prop_info = ::core::ptr::null_mut();
             }
 
@@ -8320,7 +8320,7 @@ pub unsafe extern "C" fn zend_jit_post_inc_obj_helper(
                 help603c_zval_long(result, z_lval_p(prop));
                 help603c_fast_long_increment(prop);
                 if z_type_p(prop) != IS_LONG
-                    && !prop_info.is_null()
+                    && php_zend_type_core::ptr_is_present(prop_info.is_null())
                     && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
                 {
                     let val = _zend_jit_throw_inc_prop_error(prop_info);
@@ -8336,7 +8336,7 @@ pub unsafe extern "C" fn zend_jit_post_inc_obj_helper(
                     }
                 }
 
-                if !prop_info.is_null() {
+                if php_zend_type_core::ptr_is_present(prop_info.is_null()) {
                     zend_jit_post_inc_typed_prop(prop, prop_info, result);
                 } else {
                     helpc_zval_copy(result, prop);
@@ -8389,12 +8389,12 @@ pub unsafe extern "C" fn zend_jit_post_dec_obj_helper(
         BP_VAR_RW as c_int,
         cache_slot,
     );
-    if !prop.is_null() {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) {
         if help603c_z_iserror_p(prop) {
             help603c_zval_null(result);
         } else {
             let mut prop_info = help603c_cached_prop_info(cache_slot);
-            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+            if php_zend_type_core::ptr_is_present(prop_info.is_null()) && !help603c_prop_type_is_set(prop_info) {
                 prop_info = ::core::ptr::null_mut();
             }
 
@@ -8402,7 +8402,7 @@ pub unsafe extern "C" fn zend_jit_post_dec_obj_helper(
                 help603c_zval_long(result, z_lval_p(prop));
                 help603c_fast_long_decrement(prop);
                 if z_type_p(prop) != IS_LONG
-                    && !prop_info.is_null()
+                    && php_zend_type_core::ptr_is_present(prop_info.is_null())
                     && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
                 {
                     let val = _zend_jit_throw_dec_prop_error(prop_info);
@@ -8418,7 +8418,7 @@ pub unsafe extern "C" fn zend_jit_post_dec_obj_helper(
                     }
                 }
 
-                if !prop_info.is_null() {
+                if php_zend_type_core::ptr_is_present(prop_info.is_null()) {
                     zend_jit_post_dec_typed_prop(prop, prop_info, result);
                 } else {
                     helpc_zval_copy(result, prop);
@@ -8533,7 +8533,7 @@ pub unsafe extern "C" fn zend_jit_exception_in_interrupt_handler_helper() {
             .add(EG_OPLINE_BEFORE_EXCEPTION_OFFSET)
             as *const *const zend_op);
 
-        if !throw_op.is_null()
+        if php_zend_type_core::ptr_is_present(throw_op.is_null())
             && (*throw_op).result_type & (IS_TMP_VAR | IS_VAR) != 0
             && (*throw_op).opcode != ZEND_ADD_ARRAY_ELEMENT
             && (*throw_op).opcode != ZEND_ADD_ARRAY_UNPACK

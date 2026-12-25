@@ -245,7 +245,7 @@ pub fn ir_mem_scale(loc: ir_mem) -> i32 {
 pub fn ir_mem_new(base: ir_reg, offset: i32, index: ir_reg, scale: i32) -> ir_mem {
     debug_assert!(base == IR_REG_NONE || (base >= IR_REG_GP_FIRST && base <= IR_REG_GP_LAST));
     debug_assert!(index == IR_REG_NONE || (index >= IR_REG_GP_FIRST && index <= IR_REG_GP_LAST));
-    debug_assert!(scale == 1 || scale == 2 || scale == 4 || scale == 8);
+    debug_assert!(php_zend_type_core::value_is_one(scale) || scale == 2 || scale == 4 || scale == 8);
     (offset as u32 as u64)
         | ((base as u8 as u64) << 32)
         | ((index as u8 as u64) << 40)
@@ -324,7 +324,7 @@ pub unsafe fn ir_is_same_mem_var(ctx: *const ir_ctx, r1: ir_ref, offset: i32) ->
     let ival1 = *(*ctx)
         .live_intervals
         .add(*(*ctx).vregs.offset(r1 as isize) as usize);
-    debug_assert!(!ival1.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present(ival1.is_null()));
     let o1 = (*ival1).stack_spill_pos;
     debug_assert!(o1 != -1);
     o1 == offset
@@ -346,7 +346,7 @@ pub const IR_RESOLVE_SYM_ADD_THUNK: u32 = 1 << 0; // ir.h:916
 /// ir_sym_val (ir_emit.c:253-262).
 pub unsafe fn ir_sym_val(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_void {
     let name = ir_get_str(ctx, (*addr_insn).val().name);
-    let addr = if !(*ctx).loader.is_null()
+    let addr = if php_zend_type_core::ptr_is_present((*ctx).loader.is_null())
         && (*( (*ctx).loader as *mut ir_loader_layout)).resolve_sym_name.is_some()
     {
         let loader = (*ctx).loader as *mut ir_loader_layout;
@@ -363,7 +363,7 @@ pub unsafe fn ir_sym_val(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_
     } else {
         crate::ext_opcache_jit_ir_ra::ir_resolve_sym_name(name)
     };
-    debug_assert!(!addr.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present(addr.is_null()));
     addr
 }
 
@@ -403,7 +403,7 @@ pub unsafe fn ir_jmp_addr(
 
 /// ir_get_fused_reg (ir_emit.c:290-305).
 pub unsafe fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref) -> i8 {
-    if !(*ctx).fused_regs.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).fused_regs.is_null()) {
         let mut key = [0u8; 10];
         core::ptr::copy_nonoverlapping(
             &root as *const ir_ref as *const u8,
@@ -420,7 +420,7 @@ pub unsafe fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_re
             key.as_ptr() as *const c_char,
             8,
         );
-        if val != 0 {
+        if php_zend_type_core::value_is_nonzero(val) {
             return val as i8;
         }
     }
@@ -472,15 +472,15 @@ pub unsafe fn ir_get_const_label(ctx: *mut ir_ctx, ref_: ir_ref) -> c_int {
 pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_block) {
     let list = (*ctx).osr_entry_loads as *mut ir_list;
     let mut pos: u32 = 0;
-    debug_assert!(!(*ctx).binding.is_null());
-    debug_assert!(!list.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present((*ctx).binding.is_null()));
+    debug_assert!(php_zend_type_core::ptr_is_present(list.is_null()));
     let count;
     loop {
         let i = ir_list_at(list, pos);
         if b == i {
             break;
         }
-        debug_assert!(i != 0); // end marker
+        debug_assert!(php_zend_type_core::value_is_nonzero(i)); // end marker
         pos += 1;
         let c = ir_list_at(list, pos);
         pos = (pos as i32 + c + 1) as u32;
@@ -492,7 +492,7 @@ pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_b
     while i < count {
         let ref_ = ir_list_at(list, pos);
         debug_assert!(
-            ref_ >= 0
+            php_zend_type_core::value_is_nonnegative(ref_)
                 && *(*ctx).vregs.offset(ref_ as isize) != 0
                 && !(*(*ctx)
                     .live_intervals
@@ -507,7 +507,7 @@ pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_b
             let reg = (*ival).reg;
             let type_ = (*(*ctx).ir_base.offset(ref_ as isize)).type_ as ir_type;
             let offset = -ir_binding_find(ctx, ref_);
-            debug_assert!(offset > 0);
+            debug_assert!(php_zend_type_core::value_is_positive(offset));
             ir_emit_load_mem(
                 ctx,
                 type_,
@@ -536,7 +536,7 @@ pub unsafe fn ir_parallel_copy(
     tmp_reg: ir_reg,
     tmp_fp_reg: ir_reg,
 ) -> c_int {
-    if count == 1 {
+    if php_zend_type_core::value_is_one(count) {
         let to = (*copies).to;
         let from = (*copies).from;
         debug_assert!(from != to);
@@ -797,7 +797,7 @@ pub unsafe fn ir_bitset_first(set: *const ir_bitset_base_t, len: u32) -> c_int {
     let mut i = 0;
     while i < len {
         let x = *set.add(i as usize);
-        if x != 0 {
+        if php_zend_type_core::value_is_nonzero(x) {
             return (IR_BITSET_BITS * i + x.trailing_zeros()) as c_int;
         }
         i += 1;
@@ -808,7 +808,7 @@ pub unsafe fn ir_bitset_pop_first_emit(set: ir_bitset, len: u32) -> c_int {
     let mut i = 0;
     while i < len {
         let x = *set.add(i as usize);
-        if x != 0 {
+        if php_zend_type_core::value_is_nonzero(x) {
             let bit = (IR_BITSET_BITS * i + x.trailing_zeros()) as c_int;
             *set.add(i as usize) = x & (x - 1);
             return bit;
@@ -949,7 +949,7 @@ pub unsafe fn ir_dessa_parallel_copy(
     tmp_reg: ir_reg,
     tmp_fp_reg: ir_reg,
 ) -> c_int {
-    if count == 1 {
+    if php_zend_type_core::value_is_one(count) {
         let to = (*copies).to;
         let from = (*copies).from;
         debug_assert!(from != to);
@@ -1000,7 +1000,7 @@ pub unsafe fn ir_dessa_parallel_copy(
     }
     loop {
         let to = ir_bitset_pop_first_emit(ready, ir_bitset_len(len));
-        if to < 0 {
+        if php_zend_type_core::value_is_negative(to) {
             break;
         }
         ir_bitset_excl(todo, to as u32);
@@ -1027,7 +1027,7 @@ pub unsafe fn ir_dessa_parallel_copy(
     ir_bitset_intersection(ready, srcs, ir_bitset_len(len));
     loop {
         let mut to = ir_bitset_first(ready, ir_bitset_len(len));
-        if to < 0 {
+        if php_zend_type_core::value_is_negative(to) {
             break;
         }
         ir_bitset_clear(visited, ir_bitset_len(len));
@@ -1055,7 +1055,7 @@ pub unsafe fn ir_dessa_parallel_copy(
     ir_bitset_difference(ready, srcs, ir_bitset_len(len));
     loop {
         let to = ir_bitset_pop_first_emit(ready, ir_bitset_len(len));
-        if to < 0 {
+        if php_zend_type_core::value_is_negative(to) {
             break;
         }
         ir_bitset_excl(todo, to as u32);
@@ -1105,7 +1105,7 @@ pub unsafe fn ir_emit_dessa_moves(ctx: *mut ir_ctx, b: c_int, bb: *mut ir_block)
     let mut n: u32 = 0;
     let tmp_reg: ir_reg = (*(*ctx).regs.offset((*bb).end as isize))[0];
     let tmp_fp_reg: ir_reg = (*(*ctx).regs.offset((*bb).end as isize))[1];
-    debug_assert!((*bb).successors_count == 1);
+    debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
     let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
     let succ_bb = (*ctx).cfg_blocks.add(succ as usize);
     debug_assert!((*succ_bb).predecessors_count > 1);
@@ -1117,7 +1117,7 @@ pub unsafe fn ir_emit_dessa_moves(ctx: *mut ir_ctx, b: c_int, bb: *mut ir_block)
     ) as *mut ir_dessa_copy;
     let mut i = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         let ref_ = *p;
         let insn = (*ctx).ir_base.offset(ref_ as isize);
         if (*insn).op == IR_PHI {
@@ -1163,7 +1163,7 @@ pub unsafe fn ir_emit_dessa_moves(ctx: *mut ir_ctx, b: c_int, bb: *mut ir_block)
         p = p.add(1);
         i -= 1;
     }
-    if n > 0 {
+    if php_zend_type_core::value_is_positive(n) {
         ir_dessa_parallel_copy(ctx, copies, n as c_int, tmp_reg, tmp_fp_reg);
     }
     ir_mem_free(copies as *mut c_void);
@@ -1182,18 +1182,18 @@ pub unsafe extern "C" fn ir_match(ctx: *mut ir_ctx) -> c_int {
         core::mem::size_of::<u32>(),
     ) as *mut u32;
     let mut prev_ref = (*ctx).prev_ref;
-    if prev_ref.is_null() {
+    if php_zend_type_core::ptr_is_absent(prev_ref.is_null()) {
         ir_build_prev_refs(ctx);
         prev_ref = (*ctx).prev_ref;
     }
-    if (*ctx).entries_count != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctx).entries_count) {
         (*ctx).entries = ir_mem_malloc(
             (*ctx).entries_count as usize * core::mem::size_of::<ir_ref>(),
         ) as *mut u32;
     }
     let mut b = (*ctx).cfg_blocks_count;
     let mut bb = (*ctx).cfg_blocks.add(b as usize);
-    while b > 0 {
+    while php_zend_type_core::value_is_positive(b) {
         debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
         let start = (*bb).start;
         if (*bb).flags & IR_BB_ENTRY != 0 {
@@ -1212,7 +1212,7 @@ pub unsafe extern "C" fn ir_match(ctx: *mut ir_ctx) -> c_int {
         }
         let mut ref_ = (*bb).end;
         let mut skip_block = false;
-        if (*bb).successors_count == 1 {
+        if php_zend_type_core::value_is_one((*bb).successors_count) {
             let insn = (*ctx).ir_base.offset(ref_ as isize);
             if (*insn).op == IR_END || (*insn).op == IR_LOOP_END {
                 if *(*ctx).rules.offset(ref_ as isize) == 0 {
@@ -1240,7 +1240,7 @@ pub unsafe extern "C" fn ir_match(ctx: *mut ir_ctx) -> c_int {
             set_ctx_control(ctx, start);
             while ref_ != start {
                 let mut rule = *(*ctx).rules.offset(ref_ as isize);
-                if rule == 0 {
+                if php_zend_type_core::value_is_zero(rule) {
                     rule = ir_match_insn(ctx, ref_);
                     *(*ctx).rules.offset(ref_ as isize) = rule;
                 }
@@ -1251,9 +1251,9 @@ pub unsafe extern "C" fn ir_match(ctx: *mut ir_ctx) -> c_int {
         b -= 1;
         bb = bb.sub(1);
     }
-    if (*ctx).entries_count != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctx).entries_count) {
         (*ctx).entries_count = entries_count;
-        if entries_count == 0 {
+        if php_zend_type_core::value_is_zero(entries_count) {
             ir_mem_free((*ctx).entries as *mut c_void);
             (*ctx).entries = core::ptr::null_mut();
         }
@@ -1268,7 +1268,7 @@ pub unsafe extern "C" fn ir_get_spill_slot_offset(
     ref_: ir_ref,
 ) -> i32 {
     debug_assert!(
-        ref_ >= 0
+        php_zend_type_core::value_is_nonnegative(ref_)
             && *(*ctx).vregs.offset(ref_ as isize) != 0
             && !(*(*ctx)
                 .live_intervals
@@ -1319,7 +1319,7 @@ fn ir_is_signed_neg_32bit(val: i64) -> bool {
 }
 /// IR_IS_POWER_OF_TWO (ir_private.h:66).
 fn ir_is_power_of_two(x: u64) -> bool {
-    x != 0 && (x & x.wrapping_sub(1)) == 0
+    php_zend_type_core::value_is_nonzero(x) && (x & x.wrapping_sub(1)) == 0
 }
 /// IR_IS_FP_ZERO (ir_emit_x86.h:1519); takes the insn
 /// by value like the C macro.
@@ -1373,7 +1373,7 @@ unsafe fn ir_match_try_revert_lea_to_add(ctx: *mut ir_ctx, ref_: ir_ref) -> bool
 unsafe fn ir_match_fuse_addr(ctx: *mut ir_ctx, addr_ref: ir_ref) {
     if !ir_is_const_ref(addr_ref) {
         let mut rule = rule_at(ctx, addr_ref);
-        if rule == 0 {
+        if php_zend_type_core::value_is_zero(rule) {
             rule = ir_match_insn(ctx, addr_ref);
             set_rule(ctx, addr_ref, rule);
         }
@@ -1398,7 +1398,7 @@ unsafe fn ir_match_fuse_addr(ctx: *mut ir_ctx, addr_ref: ir_ref) {
                     }
                     p = p.add(1);
                     j -= 1;
-                    if j == 0 {
+                    if php_zend_type_core::value_is_zero(j) {
                         break;
                     }
                 }
@@ -1438,7 +1438,7 @@ unsafe fn ir_match_fuse_addr_all_useges(ctx: *mut ir_ctx, ref_: ir_ref) -> bool 
     let rule = rule_at(ctx, ref_);
     if rule == (IR_FUSED | IR_SIMPLE | IR_LEA_SI) {
         return true;
-    } else if rule == 0 {
+    } else if php_zend_type_core::value_is_zero(rule) {
         let mut insn = base_m(ctx, ref_);
         debug_assert!(
             ir_is_type_int((*insn).type_)
@@ -1456,7 +1456,7 @@ unsafe fn ir_match_fuse_addr_all_useges(ctx: *mut ir_ctx, ref_: ir_ref) -> bool 
                 let mut n = (*use_list).count;
                 debug_assert!(n > 1);
                 let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     let use_ = *p;
                     if !ir_match_may_fuse_si(ctx, ref_, use_) {
                         return false;
@@ -1712,7 +1712,7 @@ unsafe fn ir_match_builtin_call(ctx: *mut ir_ctx, func: *const ir_insn) -> u32 {
                     == s.as_bytes()
         };
         let fp_func_1 = |t: u8| -> bool {
-            (*proto).params_count == 1
+            php_zend_type_core::value_is_one((*proto).params_count)
                 && (*proto).param_types[0] == t
                 && (*proto).ret_type == t
         };
@@ -1775,7 +1775,7 @@ unsafe fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
     if (*insn).op >= IR_EQ && (*insn).op <= IR_UNORDERED {
         let use_list = (*ctx).use_lists.offset(ref_ as isize);
         let mut n = (*use_list).count;
-        if n > 0 {
+        if php_zend_type_core::value_is_positive(n) {
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
             loop {
                 insn = base_m(ctx, *p);
@@ -1790,7 +1790,7 @@ unsafe fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
                 }
                 p = p.add(1);
                 n -= 1;
-                if n == 0 {
+                if php_zend_type_core::value_is_zero(n) {
                     break;
                 }
             }
@@ -1852,7 +1852,7 @@ unsafe fn match_store_int(
     {
         let op_insn = base_m(ctx, (*insn).op3);
         let mut rule = rule_at(ctx, (*insn).op3);
-        if rule == 0 {
+        if php_zend_type_core::value_is_zero(rule) {
             rule = ir_match_insn(ctx, (*insn).op3);
             set_rule(ctx, (*insn).op3, rule);
         }
@@ -2135,7 +2135,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             || ir_match_fuse_addr_all_useges(ctx, (*insn).op1)
                         {
                             let mut rule = rule_at(ctx, (*insn).op1);
-                            if rule == 0 {
+                            if php_zend_type_core::value_is_zero(rule) {
                                 rule = ir_match_insn(ctx, (*insn).op1);
                                 set_rule(ctx, (*insn).op1, rule);
                             }
@@ -2203,7 +2203,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             || ir_match_fuse_addr_all_useges(ctx, (*insn).op1)
                         {
                             let mut rule = rule_at(ctx, (*insn).op1);
-                            if rule == 0 {
+                            if php_zend_type_core::value_is_zero(rule) {
                                 rule = ir_match_insn(ctx, (*insn).op1);
                                 set_rule(ctx, (*insn).op1, rule);
                             }
@@ -2220,7 +2220,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                     )
                                 {
                                     rule = rule_at(ctx, (*insn).op2);
-                                    if rule == 0 {
+                                    if php_zend_type_core::value_is_zero(rule) {
                                         rule =
                                             ir_match_insn(ctx, (*insn).op2);
                                         set_rule(ctx, (*insn).op2, rule);
@@ -2256,7 +2256,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                 );
                                 if use_count(ctx, (*insn).op2) == 1 {
                                     rule = rule_at(ctx, (*insn).op2);
-                                    if rule == 0 {
+                                    if php_zend_type_core::value_is_zero(rule) {
                                         rule =
                                             ir_match_insn(ctx, (*insn).op2);
                                         set_rule(ctx, (*insn).op2, rule);
@@ -2284,7 +2284,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             || ir_match_fuse_addr_all_useges(ctx, (*insn).op2)
                         {
                             let mut rule = rule_at(ctx, (*insn).op2);
-                            if rule == 0 {
+                            if php_zend_type_core::value_is_zero(rule) {
                                 rule = ir_match_insn(ctx, (*insn).op2);
                                 set_rule(ctx, (*insn).op2, rule);
                             }
@@ -2596,9 +2596,9 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
             if (*insn).op == IR_CALL {
                 if ir_is_const_ref((*insn).op2) {
                     let func = base_m(ctx, (*insn).op2);
-                    if (*func).op == IR_FUNC && (*func).proto() != 0 {
+                    if (*func).op == IR_FUNC && php_zend_type_core::value_is_nonzero((*func).proto()) {
                         let rule = ir_match_builtin_call(ctx, func);
-                        if rule != 0 {
+                        if php_zend_type_core::value_is_nonzero(rule) {
                             return rule;
                         }
                     }
@@ -2644,7 +2644,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                 let merge = base_m(ctx, (*insn).op1);
                 let mut n = (*merge).inputs_count as i32;
                 let mut p = (merge as *mut ir_ref).add(1);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     let input = *p;
                     debug_assert!(
                         (*base_m(ctx, input)).op == IR_END
@@ -2660,7 +2660,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
         }
         IR_VAR => IR_STATIC_ALLOCA,
         IR_PARAM => {
-            if !(*ctx).value_params.is_null()
+            if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null())
                 && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize))
                     .align
                     != 0
@@ -2806,7 +2806,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
         | IR_CASE_RANGE | IR_CASE_DEFAULT | IR_MERGE | IR_LOOP_BEGIN
         | IR_UNREACHABLE => IR_SKIPPED | (*insn).op as u32,
         IR_RETURN => {
-            if (*insn).op2 == 0 {
+            if php_zend_type_core::value_is_zero((*insn).op2) {
                 IR_RETURN_VOID
             } else if ir_is_type_int((*base_m(ctx, (*insn).op2)).type_) {
                 IR_RETURN_INT
@@ -3417,7 +3417,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                 let mut n = (*use_list).count;
                 let mut p =
                     (*ctx).use_edges.offset((*use_list).refs as isize);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     let use_insn = base_m(ctx, *p);
                     if (*use_insn).op == IR_VA_START
                         || (*use_insn).op == IR_VA_END
@@ -3457,7 +3457,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                 let mut n = (*use_list).count;
                 let mut p =
                     (*ctx).use_edges.offset((*use_list).refs as isize);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     if (*base_m(ctx, *p)).op != IR_VA_END {
                         return IR_STATIC_ALLOCA;
                     }
@@ -3523,7 +3523,7 @@ pub unsafe fn ir_match_insn2(ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
 pub unsafe fn ir_ref_spill_slot_offset(ctx: *mut ir_ctx, ref_: ir_ref, reg: *mut ir_reg) -> i32 {
     let offset: i32;
 
-    debug_assert!(ref_ >= 0 && *(*ctx).vregs.offset(ref_ as isize) != 0 && !(*(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).is_null());
+    debug_assert!(php_zend_type_core::value_is_nonnegative(ref_) && *(*ctx).vregs.offset(ref_ as isize) != 0 && !(*(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).is_null());
     offset = (**(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).stack_spill_pos;
     debug_assert!(offset != -1);
     if (**(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).flags as u32 & IR_LIVE_INTERVAL_SPILL_SPECIAL != 0 {
@@ -3540,7 +3540,7 @@ pub unsafe fn ir_vreg_spill_slot(ctx: *mut ir_ctx, v: ir_ref) -> ir_mem {
     let mut offset: i32;
     let base: ir_reg;
 
-    debug_assert!(v > 0 && v <= (*ctx).vregs_count && !(*(*ctx).live_intervals.add(v as usize)).is_null());
+    debug_assert!(php_zend_type_core::value_is_positive(v) && v <= (*ctx).vregs_count && !(*(*ctx).live_intervals.add(v as usize)).is_null());
     offset = (**(*ctx).live_intervals.add(v as usize)).stack_spill_pos;
     debug_assert!(offset != -1);
     if (**(*ctx).live_intervals.add(v as usize)).flags as u32 & IR_LIVE_INTERVAL_SPILL_SPECIAL != 0 {
@@ -3580,11 +3580,11 @@ pub unsafe fn ir_may_avoid_spill_load(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_r
 
     debug_assert!(*(*ctx).vregs.offset(ref_ as isize) != 0 && !(*(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).is_null());
     ival = *(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize);
-    while !ival.is_null() {
+    while php_zend_type_core::ptr_is_present(ival.is_null()) {
         let mut use_pos: *mut ir_use_pos = (*ival).use_pos;
-        while !use_pos.is_null() {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
             if ir_live_pos_to_ref((*use_pos).pos) == use_ {
-                return (*use_pos).next.is_null() || (*(*use_pos).next).op_num == 0;
+                return php_zend_type_core::ptr_is_absent((*use_pos).next.is_null()) || (*(*use_pos).next).op_num == 0;
             }
             use_pos = (*use_pos).next;
         }
@@ -3606,7 +3606,7 @@ pub unsafe fn ir_emit_mov_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg,
         } else if ir_is_signed_32bit_m(val) {
             // mov Rq(reg), val as i32 // sign extended load
             dasm_put(Dst, 6, reg as c_int, val as i32);
-        } else if type_ == IR_ADDR as ir_type && (!(*ctx).code_buffer.is_null() && ir_is_signed_32bit_m(val.wrapping_sub((*(*ctx).code_buffer).start as isize as i64)) && ir_is_signed_32bit_m(val.wrapping_sub((*(*ctx).code_buffer).end as isize as i64))) {
+        } else if type_ == IR_ADDR as ir_type && (php_zend_type_core::ptr_is_present((*ctx).code_buffer.is_null()) && ir_is_signed_32bit_m(val.wrapping_sub((*(*ctx).code_buffer).start as isize as i64)) && ir_is_signed_32bit_m(val.wrapping_sub((*(*ctx).code_buffer).end as isize as i64))) {
             // lea Ra(reg), [&val]
             dasm_put(Dst, 13, reg as c_int, val as isize);
         } else {
@@ -3631,7 +3631,7 @@ pub unsafe fn ir_emit_load_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
     debug_assert!(ir_is_type_int(type_ as u8));
-    if val == 0 {
+    if php_zend_type_core::value_is_zero(val) {
         // ASM_REG_REG_OP xor, type, reg, reg
             match ir_type_size[(type_ as usize) as usize] {
                 1 => { dasm_put(Dst, 40, reg as c_int, reg as c_int); }
@@ -3729,7 +3729,7 @@ pub unsafe fn ir_emit_load_mem_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg
         }
                 }
             } else {
-                debug_assert!(scale == 1);
+                debug_assert!(php_zend_type_core::value_is_one(scale));
                 if base == IR_REG_NONE as i32 {
         match ir_type_size[(type_ as usize) as usize] {
             1 => { dasm_put(Dst, 90, reg as c_int, index as c_int, offset); }
@@ -3872,7 +3872,7 @@ pub unsafe fn ir_emit_load_mem_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg,
         }
                 }
             } else {
-                debug_assert!(scale == 1);
+                debug_assert!(php_zend_type_core::value_is_one(scale));
                 if base == IR_REG_NONE as i32 {
         if type_ == IR_DOUBLE as ir_type {
     dasm_put(Dst, 475, (reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -3961,7 +3961,7 @@ pub unsafe fn ir_emit_load_mem_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg,
         }
                 }
             } else {
-                debug_assert!(scale == 1);
+                debug_assert!(php_zend_type_core::value_is_one(scale));
                 if base == IR_REG_NONE as i32 {
         if type_ == IR_DOUBLE as ir_type {
     dasm_put(Dst, 713, (reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -3997,7 +3997,7 @@ pub unsafe fn ir_local_offset(ctx: *mut ir_ctx, insn: *mut ir_insn) -> i32 {
         debug_assert!((*insn).op == IR_VAR || (*insn).op == IR_ALLOCA || (*insn).op == IR_VADDR);
         return ir_spill_pos_to_offset(ctx, (*insn).op3);
     } else {
-        debug_assert!(!(*ctx).value_params.is_null() && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0);
+        debug_assert!(php_zend_type_core::ptr_is_present((*ctx).value_params.is_null()) && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0);
         return ir_spill_pos_to_offset(ctx, (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).offset);
     }
 }
@@ -4016,7 +4016,7 @@ pub unsafe fn ir_load_local_addr(ctx: *mut ir_ctx, reg: ir_reg, src: ir_ref) {
         var_insn = (*ctx).ir_base.offset(((*var_insn).op1) as isize);
     }
     offset = ir_local_offset(ctx, var_insn);
-    if offset == 0 {
+    if php_zend_type_core::value_is_zero(offset) {
         // mov Ra(reg), Ra(base)
         dasm_put(Dst, 945, base as c_int, reg as c_int);
     } else {
@@ -4033,7 +4033,7 @@ pub unsafe fn ir_resolve_label_syms(ctx: *mut ir_ctx) {
         let bb = (*ctx).cfg_blocks.add(b as usize);
         let insn: *mut ir_insn = (*ctx).ir_base.offset(((*bb).start) as isize);
 
-        if (*insn).op == IR_BEGIN && (*insn).op2 != 0 {
+        if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op2) {
             debug_assert!((*(*ctx).ir_base.offset(((*insn).op2) as isize)).op == IR_LABEL);
             (*(*ctx).ir_base.offset((*insn).op2 as isize)).op3 = b as ir_ref; // val.u32_hi
         }
@@ -4174,7 +4174,7 @@ pub unsafe fn ir_emit_store_mem_int(ctx: *mut ir_ctx, type_: ir_type, mem: ir_me
         }
                 }
             } else {
-                debug_assert!(scale == 1);
+                debug_assert!(php_zend_type_core::value_is_one(scale));
                 if base == IR_REG_NONE as i32 {
         match ir_type_size[(type_ as usize) as usize] {
             1 => { dasm_put(Dst, 995, reg as c_int, index as c_int, offset); }
@@ -4336,7 +4336,7 @@ pub unsafe fn ir_emit_store_mem_fp(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem
         }
                 }
             } else {
-                debug_assert!(scale == 1);
+                debug_assert!(php_zend_type_core::value_is_one(scale));
                 if base == IR_REG_NONE as i32 {
         if type_ == IR_DOUBLE as ir_type {
             if (*ctx).mflags & IR_X86_AVX != 0 {
@@ -4456,7 +4456,7 @@ pub unsafe fn ir_emit_store_mem_imm(ctx: *mut ir_ctx, type_: ir_type, mem: ir_me
         }
                 }
             } else {
-                debug_assert!(scale == 1);
+                debug_assert!(php_zend_type_core::value_is_one(scale));
                 if base == IR_REG_NONE as i32 {
         match ir_type_size[(type_ as usize) as usize] {
             1 => { dasm_put(Dst, 1804, index as c_int, offset, imm & 0xff); }
@@ -4525,7 +4525,7 @@ pub unsafe fn ir_emit_store_mem_fp_const(ctx: *mut ir_ctx, type_: ir_type, mem: 
 
     if type_ == IR_FLOAT as ir_type {
         ir_emit_store_mem_imm(ctx, IR_U32 as ir_type, mem, val.i32_);
-    } else if core::mem::size_of::<*mut c_void>() == 8 && val.i64_ == 0 {
+    } else if core::mem::size_of::<*mut c_void>() == 8 && php_zend_type_core::value_is_zero(val.i64_) {
         ir_emit_store_mem_imm(ctx, IR_U64 as ir_type, mem, 0);
     } else if core::mem::size_of::<*mut c_void>() == 8 && tmp_reg != IR_REG_NONE {
         ir_emit_load_imm_int(ctx, IR_U64 as ir_type, tmp_reg, val.i64_);
@@ -4548,7 +4548,7 @@ pub unsafe fn ir_emit_store_mem(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, r
 
 /// ir_emit_store (ir_emit_x86.h:6104-6108).
 pub unsafe fn ir_emit_store(ctx: *mut ir_ctx, type_: ir_type, dst: ir_ref, reg: ir_reg) {
-    debug_assert!(dst >= 0);
+    debug_assert!(php_zend_type_core::value_is_nonnegative(dst));
     ir_emit_store_mem(ctx, type_, ir_ref_spill_slot(ctx, dst), reg);
 }
 
@@ -4913,7 +4913,7 @@ pub unsafe fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_m
             }
     }
 
-    if !offset_insn.is_null() {
+    if php_zend_type_core::ptr_is_present(offset_insn.is_null()) {
         let addr_insn: *mut ir_insn = (*ctx).ir_base.offset(((*offset_insn).op2) as isize);
 
         if ir_is_sym_const((*addr_insn).op) {
@@ -4929,7 +4929,7 @@ pub unsafe fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_m
         }
     }
 
-    if base_reg_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(base_reg_ref) {
         if *(*ctx).rules.offset((base_reg_ref / core::mem::size_of::<ir_ref>() as ir_ref) as isize) & IR_FUSED_REG != 0 {
             base_reg = ir_get_fused_reg(ctx, root, base_reg_ref);
         } else {
@@ -4943,8 +4943,8 @@ pub unsafe fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_m
     }
 
     index_reg = IR_REG_NONE;
-    if index_reg_ref != 0 {
-        if base_reg_ref != 0
+    if php_zend_type_core::value_is_nonzero(index_reg_ref) {
+        if php_zend_type_core::value_is_nonzero(base_reg_ref)
             && *((*ctx).ir_base as *const ir_ref).offset((index_reg_ref) as isize)
                 == *((*ctx).ir_base as *const ir_ref).offset(base_reg_ref as isize) {
             index_reg = base_reg;
@@ -5071,9 +5071,9 @@ pub unsafe fn ir_emit_prologue(ctx: *mut ir_ctx) {
         }
     }
     if (*ctx).stack_frame_size + (*ctx).call_stack_size != 0 {
-        if (*ctx).fixed_stack_red_zone != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctx).fixed_stack_red_zone) {
             debug_assert!((*ctx).stack_frame_size + (*ctx).call_stack_size <= (*ctx).fixed_stack_red_zone);
-        } else if offset != 0 {
+        } else if php_zend_type_core::value_is_nonzero(offset) {
             // sub Ra(IR_REG_RSP), offset
             dasm_put(Dst, 2275, IR_REG_RSP as c_int, offset);
         }
@@ -5105,7 +5105,7 @@ pub unsafe fn ir_emit_prologue(ctx: *mut ir_ctx) {
     if (*ctx).flags & IR_VARARG_FUNC != 0 && (*ctx).flags2 & IR_HAS_VA_START != 0 {
         let cc = (*((*ctx).data as *mut ir_backend_data)).ra_data.cc;
 
-        if (*cc).shadow_store_size != 0 {
+        if php_zend_type_core::value_is_nonzero((*cc).shadow_store_size) {
             let fp: ir_reg;
             let shadow_store: i32;
             let mut offset: i32 = 0;
@@ -5228,7 +5228,7 @@ pub unsafe fn ir_emit_epilogue(ctx: *mut ir_ctx) {
         if (*ctx).flags & IR_USE_FRAME_POINTER != 0 {
             // lea Ra(IR_REG_RSP), [Ra(IR_REG_RBP)+offset]
             dasm_put(Dst, 953, IR_REG_RSP as c_int, IR_REG_RBP as c_int, offset);
-        } else if offset != 0 {
+        } else if php_zend_type_core::value_is_nonzero(offset) {
             // add Ra(IR_REG_RSP), offset
             dasm_put(Dst, 2303, IR_REG_RSP as c_int, offset);
         }
@@ -5247,7 +5247,7 @@ pub unsafe fn ir_emit_epilogue(ctx: *mut ir_ctx) {
         // pop Ra(IR_REG_RBP)
         dasm_put(Dst, 2315, IR_REG_RBP as c_int, IR_REG_RSP as c_int, IR_REG_RBP as c_int);
     } else if (*ctx).stack_frame_size + (*ctx).call_stack_size != 0 {
-        if (*ctx).fixed_stack_red_zone != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctx).fixed_stack_red_zone) {
             debug_assert!((*ctx).stack_frame_size + (*ctx).call_stack_size <= (*ctx).fixed_stack_red_zone);
         } else {
             // add Ra(IR_REG_RSP), (*ctx).stack_frame_size + (*ctx).call_stack_size
@@ -5773,7 +5773,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -5984,7 +5984,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -6171,7 +6171,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         2 => {
@@ -6376,7 +6376,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -6587,7 +6587,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -6798,7 +6798,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -7010,7 +7010,7 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -7250,7 +7250,7 @@ dasm_put(Dst, 2509, def_reg as c_int, op1_reg as c_int, val);
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 2 => {
@@ -7487,7 +7487,7 @@ pub unsafe fn ir_emit_overflow_and_branch(ctx: *mut ir_ctx, b: u32, _def: ir_ref
             dasm_put(Dst, 4856, true_block as c_int);
         }
     }
-    if false_block != 0 {
+    if php_zend_type_core::value_is_nonzero(false_block) {
         // jmp =>false_block
         dasm_put(Dst, 4860, false_block as c_int);
     }
@@ -7683,7 +7683,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -7894,7 +7894,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -8105,7 +8105,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -8316,7 +8316,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -8527,7 +8527,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -8739,7 +8739,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -8957,7 +8957,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -9168,7 +9168,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -9379,7 +9379,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -9590,7 +9590,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -9801,7 +9801,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -10013,7 +10013,7 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -10371,7 +10371,7 @@ pub unsafe fn ir_emit_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut
     if (*insn).op == IR_MUL {
         let shift: u32 = ir_ntzl((*(*ctx).ir_base.offset((*insn).op2 as isize)).val().u64_);
 
-        if shift == 1 {
+        if php_zend_type_core::value_is_one(shift) {
             // ASM_REG_REG_OP add, type, def_reg, def_reg
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -10571,7 +10571,7 @@ pub unsafe fn ir_emit_sdiv_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     let shift: u32 = ir_ntzl((*(*ctx).ir_base.offset((*insn).op2 as isize)).val().u64_);
     let offset: i64 = (*(*ctx).ir_base.offset((*insn).op2 as isize)).val().u64_ as i64 - 1;
 
-    debug_assert!(shift != 0);
+    debug_assert!(php_zend_type_core::value_is_nonzero(shift));
     debug_assert!(ir_is_const_ref((*insn).op2));
     debug_assert!(!ir_is_sym_const((*(*ctx).ir_base.offset((*insn).op2 as isize)).op));
     debug_assert!(op1_reg != IR_REG_NONE && def_reg != IR_REG_NONE && op1_reg != def_reg);
@@ -10581,7 +10581,7 @@ pub unsafe fn ir_emit_sdiv_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
         ir_emit_load(ctx, type_, op1_reg, op1);
     }
 
-    if shift == 1 {
+    if php_zend_type_core::value_is_one(shift) {
         if ir_type_size[type_ as usize] == 8 {
             // mov Rq(def_reg), Rq(op1_reg)
             // ASM_REG_IMM_OP shr, type, def_reg, 63
@@ -10722,7 +10722,7 @@ pub unsafe fn ir_emit_smod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     let shift: u32 = ir_ntzl((*(*ctx).ir_base.offset((*insn).op2 as isize)).val().u64_);
     let mask: u64 = (*(*ctx).ir_base.offset((*insn).op2 as isize)).val().u64_ - 1;
 
-    debug_assert!(shift != 0);
+    debug_assert!(php_zend_type_core::value_is_nonzero(shift));
     debug_assert!(ir_is_const_ref((*insn).op2));
     debug_assert!(!ir_is_sym_const((*(*ctx).ir_base.offset((*insn).op2 as isize)).op));
     debug_assert!(def_reg != IR_REG_NONE && tmp_reg != IR_REG_NONE && def_reg != tmp_reg);
@@ -10743,7 +10743,7 @@ pub unsafe fn ir_emit_smod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     }
 
 
-    if shift == 1 {
+    if php_zend_type_core::value_is_one(shift) {
         // ASM_REG_IMM_OP shr, type, tmp_reg, (ir_type_size[type]*8-1)
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -11082,7 +11082,7 @@ pub unsafe fn ir_emit_mem_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: 
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -11293,7 +11293,7 @@ pub unsafe fn ir_emit_mem_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: 
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -11506,7 +11506,7 @@ pub unsafe fn ir_emit_mem_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: 
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -11920,7 +11920,7 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -12131,7 +12131,7 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -12342,7 +12342,7 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -12553,7 +12553,7 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -12764,7 +12764,7 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -12976,7 +12976,7 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -13373,7 +13373,7 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -13584,7 +13584,7 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -13795,7 +13795,7 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -14006,7 +14006,7 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -14217,7 +14217,7 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -14429,7 +14429,7 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -14802,7 +14802,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11679, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11589, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -14842,7 +14842,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11801, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11723, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -14886,7 +14886,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11933, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11843, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -14926,7 +14926,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 12055, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11977, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -14967,7 +14967,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     dasm_put(Dst, 12187, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 12097, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -15011,7 +15011,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11680, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11590, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15051,7 +15051,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11682, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11592, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15095,7 +15095,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11934, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11844, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15135,7 +15135,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11936, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11846, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15176,7 +15176,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     dasm_put(Dst, 12188, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 12098, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -15220,7 +15220,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 12316, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 12232, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15260,7 +15260,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 12318, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 12234, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15304,7 +15304,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 12443, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 12359, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15344,7 +15344,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 12445, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 12361, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15385,7 +15385,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     dasm_put(Dst, 12570, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 12486, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -15430,7 +15430,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11679, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11589, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15470,7 +15470,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11801, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11723, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15514,7 +15514,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 11933, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11843, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15554,7 +15554,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                         dasm_put(Dst, 12055, def_reg as c_int, index as c_int, base as c_int, offset);
                                     }
                                 } else {
-                                    debug_assert!(scale == 1);
+                                    debug_assert!(php_zend_type_core::value_is_one(scale));
                                     if base == IR_REG_NONE as i32 {
                         dasm_put(Dst, 11977, def_reg as c_int, index as c_int, offset);
                                     } else {
@@ -15595,7 +15595,7 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     dasm_put(Dst, 12187, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 12097, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -15953,7 +15953,7 @@ pub unsafe fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -16163,7 +16163,7 @@ pub unsafe fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -16373,7 +16373,7 @@ pub unsafe fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -16584,7 +16584,7 @@ pub unsafe fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -16926,7 +16926,7 @@ pub unsafe fn ir_emit_bool_not_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -17208,7 +17208,7 @@ pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -17445,7 +17445,7 @@ pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -17697,7 +17697,7 @@ pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -17958,7 +17958,7 @@ pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     match ir_type_size[type_ as usize] {
                         1 => {
@@ -18058,7 +18058,7 @@ pub unsafe fn ir_rodata(ctx: *mut ir_ctx)
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
     dasm_put(Dst, 15823);
-    if (*data).rodata_label == 0 {
+    if php_zend_type_core::value_is_zero((*data).rodata_label) {
         let label: c_int = { (*data).rodata_label = (*ctx).cfg_blocks_count as c_int + (*ctx).consts_count + 2; (*data).rodata_label };
         //=>label:
         dasm_put(Dst, 15825, label);
@@ -18408,7 +18408,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 16285, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -18499,7 +18499,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 16539, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -18590,7 +18590,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 16793, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -18681,7 +18681,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 17047, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -18772,7 +18772,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 17301, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -18863,7 +18863,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 17555, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -18955,7 +18955,7 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 16285, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19222,7 +19222,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 18087, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19313,7 +19313,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 18359, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19404,7 +19404,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 18631, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19495,7 +19495,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 18903, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19586,7 +19586,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 19175, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19677,7 +19677,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 19447, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -19769,7 +19769,7 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     }
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                     if type_ == IR_DOUBLE as ir_type {
                 dasm_put(Dst, 18087, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -20038,7 +20038,7 @@ pub unsafe fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -20259,7 +20259,7 @@ pub unsafe fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -20470,7 +20470,7 @@ pub unsafe fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -20652,7 +20652,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 20671, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 20611, index as c_int, offset);
                         } else {
@@ -20693,7 +20693,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 20761, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 20701, index as c_int, offset);
                         } else {
@@ -20734,7 +20734,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 20851, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 20791, index as c_int, offset);
                         } else {
@@ -20775,7 +20775,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 20941, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 20881, index as c_int, offset);
                         } else {
@@ -20816,7 +20816,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 21031, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 20971, index as c_int, offset);
                         } else {
@@ -20857,7 +20857,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 21121, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 21061, index as c_int, offset);
                         } else {
@@ -20898,7 +20898,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 21211, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 21151, index as c_int, offset);
                         } else {
@@ -20939,7 +20939,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 21301, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 21241, index as c_int, offset);
                         } else {
@@ -20980,7 +20980,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 21391, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 21331, index as c_int, offset);
                         } else {
@@ -21021,7 +21021,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 21481, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 21421, index as c_int, offset);
                         } else {
@@ -21063,7 +21063,7 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
             dasm_put(Dst, 20671, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 20611, index as c_int, offset);
                         } else {
@@ -21422,7 +21422,7 @@ pub unsafe fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_r
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -21649,7 +21649,7 @@ pub unsafe fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_r
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -21861,7 +21861,7 @@ pub unsafe fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_r
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[type_ as usize] {
                     1 => {
@@ -22091,7 +22091,7 @@ pub unsafe fn ir_emit_cmp_fp_common(ctx: *mut ir_ctx, root: ir_ref, cmp_ref: ir_
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             if type_ == IR_DOUBLE as ir_type {
         dasm_put(Dst, 22364, (op1_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -22180,7 +22180,7 @@ pub unsafe fn ir_emit_cmp_fp_common(ctx: *mut ir_ctx, root: ir_ref, cmp_ref: ir_
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             if type_ == IR_DOUBLE as ir_type {
         dasm_put(Dst, 22590, (op1_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -22400,7 +22400,7 @@ pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_i
     } else {
         match op {
             IR_EQ => {
-                if false_block == 0 {
+                if php_zend_type_core::value_is_zero(false_block) {
                     // jp >1
                     // je =>true_block
                     //1:
@@ -22417,7 +22417,7 @@ pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_i
                 dasm_put(Dst, 22907, true_block, true_block as c_int);
             }
             IR_LT => {
-                if false_block == 0 {
+                if php_zend_type_core::value_is_zero(false_block) {
                     // jp >1
                     // jb =>true_block
                     //1:
@@ -22433,7 +22433,7 @@ pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_i
                 dasm_put(Dst, 4852, true_block as c_int);
             }
             IR_LE => {
-                if false_block == 0 {
+                if php_zend_type_core::value_is_zero(false_block) {
                     // jp >1
                     // jbe =>true_block
                     //1:
@@ -22476,7 +22476,7 @@ pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_i
             }
             _ => {
                 debug_assert!(false, "NIY binary op");
-                if false_block == 0 {
+                if php_zend_type_core::value_is_zero(false_block) {
                     // jp >1
                     // je =>true_block
                     //1:
@@ -22489,7 +22489,7 @@ pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_i
             }
         }
     }
-    if false_block != 0 {
+    if php_zend_type_core::value_is_nonzero(false_block) {
         // jmp =>false_block
         dasm_put(Dst, 4860, false_block as c_int);
     }
@@ -22815,7 +22815,7 @@ pub unsafe fn ir_emit_if_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut i
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -23100,7 +23100,7 @@ pub unsafe fn ir_emit_cond(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 match ir_type_size[op1_type as usize] {
                     1 => {
@@ -23929,7 +23929,7 @@ pub unsafe fn ir_emit_return_void(ctx: *mut ir_ctx)
 
     ir_emit_epilogue(ctx);
 
-    if (*(*data).ra_data.cc).cleanup_stack_by_callee() && (*ctx).param_stack_size != 0 {
+    if (*(*data).ra_data.cc).cleanup_stack_by_callee() && php_zend_type_core::value_is_nonzero((*ctx).param_stack_size) {
         // ret ctx->param_stack_size
         dasm_put(Dst, 23261, (*ctx).param_stack_size);
     } else {
@@ -24152,7 +24152,7 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23424, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23346, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24192,7 +24192,7 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23425, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23347, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24234,7 +24234,7 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23535, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23463, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24276,7 +24276,7 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23644, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23572, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24318,7 +24318,7 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23753, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23681, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24362,7 +24362,7 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
             dasm_put(Dst, 23855, def_reg as c_int, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 23789, def_reg as c_int, index as c_int, offset);
                         } else {
@@ -24486,7 +24486,7 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23997, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23919, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24526,7 +24526,7 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 23998, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 23920, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24568,7 +24568,7 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 24108, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 24036, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24610,7 +24610,7 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 24217, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 24145, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24652,7 +24652,7 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
                 dasm_put(Dst, 24326, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 24254, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24695,7 +24695,7 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
             dasm_put(Dst, 308, def_reg as c_int, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 101, def_reg as c_int, index as c_int, offset);
                         } else {
@@ -24864,7 +24864,7 @@ dasm_put(Dst, 20, def_reg as c_int, ((*_insn).val().i64_ as u32) as c_int, (((*_
                 dasm_put(Dst, 321, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 111, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -24905,7 +24905,7 @@ dasm_put(Dst, 20, def_reg as c_int, ((*_insn).val().i64_ as u32) as c_int, (((*_
                 dasm_put(Dst, 308, def_reg as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 101, def_reg as c_int, index as c_int, offset);
                             } else {
@@ -25041,7 +25041,7 @@ dasm_put(Dst, 20, def_reg as c_int, ((*_insn).val().i64_ as u32) as c_int, (((*_
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 if dst_type == IR_DOUBLE as ir_type {
             dasm_put(Dst, 475, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -25130,7 +25130,7 @@ dasm_put(Dst, 20, def_reg as c_int, ((*_insn).val().i64_ as u32) as c_int, (((*_
                 }
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
                 if dst_type == IR_DOUBLE as ir_type {
             dasm_put(Dst, 713, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
@@ -25425,7 +25425,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 24973, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 24883, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25467,7 +25467,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25113, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25029, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25512,7 +25512,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25247, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25157, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25554,7 +25554,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25376, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25292, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25601,7 +25601,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25517, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25421, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25643,7 +25643,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25648, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25564, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25688,7 +25688,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25789, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25693, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25730,7 +25730,7 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
                     dasm_put(Dst, 25920, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 25836, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                                 } else {
@@ -25896,7 +25896,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26204, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26126, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -25936,7 +25936,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26329, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26245, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -25979,7 +25979,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26449, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26371, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -26019,7 +26019,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26574, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26490, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -26064,7 +26064,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26701, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26617, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -26104,7 +26104,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26828, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26744, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -26147,7 +26147,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 26955, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26871, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -26187,7 +26187,7 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                     dasm_put(Dst, 27082, def_reg as c_int, index as c_int, base as c_int, offset);
                                 }
                             } else {
-                                debug_assert!(scale == 1);
+                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                 if base == IR_REG_NONE as i32 {
                     dasm_put(Dst, 26998, def_reg as c_int, index as c_int, offset);
                                 } else {
@@ -26307,7 +26307,7 @@ pub unsafe fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 dasm_put(Dst, 27304, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 27214, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                             } else {
@@ -26347,7 +26347,7 @@ pub unsafe fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 dasm_put(Dst, 27433, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 27349, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                             } else {
@@ -26390,7 +26390,7 @@ pub unsafe fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 dasm_put(Dst, 27567, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 27477, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                             } else {
@@ -26430,7 +26430,7 @@ pub unsafe fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 dasm_put(Dst, 27696, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
                             }
                         } else {
-                            debug_assert!(scale == 1);
+                            debug_assert!(php_zend_type_core::value_is_one(scale));
                             if base == IR_REG_NONE as i32 {
                 dasm_put(Dst, 27612, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
                             } else {
@@ -26517,7 +26517,7 @@ pub unsafe fn ir_emit_vaddr(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     mem = ir_var_spill_slot(ctx, (*insn).op1);
     fp = ir_mem_base(mem);
     offset = ir_mem_offset(mem);
-    if offset == 0 {
+    if php_zend_type_core::value_is_zero(offset) {
         // mov Ra(def_reg), Ra(fp)
         dasm_put(Dst, 945, fp as c_int, def_reg as c_int);
     } else {
@@ -26850,7 +26850,7 @@ pub unsafe fn ir_emit_rload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
             /* op3 is used as a flag that the value is already stored in memory.
              * If op3 is set we don't have to store the value once again (in case of spilling)
              */
-            if (*insn).op3 == 0 || !ir_is_same_spill_slot(ctx, def, ir_mem_bo((*ctx).spill_base as ir_reg, (*insn).op3)) {
+            if php_zend_type_core::value_is_zero((*insn).op3) || !ir_is_same_spill_slot(ctx, def, ir_mem_bo((*ctx).spill_base as ir_reg, (*insn).op3)) {
                 ir_emit_store(ctx, type_, def, src_reg);
             }
         } else {
@@ -26863,7 +26863,7 @@ pub unsafe fn ir_emit_rload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 }
             }
             if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0])
-             && ((*insn).op3 == 0 || !ir_is_same_spill_slot(ctx, def,  ir_mem_bo((*ctx).spill_base as ir_reg, (*insn).op3))) {
+             && (php_zend_type_core::value_is_zero((*insn).op3) || !ir_is_same_spill_slot(ctx, def,  ir_mem_bo((*ctx).spill_base as ir_reg, (*insn).op3))) {
                 ir_emit_store(ctx, type_, def, def_reg);
             }
         }
@@ -27379,7 +27379,7 @@ pub unsafe fn ir_emit_va_arg(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
         }
         // mov Ra(tmp_reg), aword [Ra(op2_reg)+offset]
         dasm_put(Dst, 111, tmp_reg as c_int, op2_reg as c_int, offset);
-        if !(*cc).pass_struct_by_val() || (*insn).op3 == 0 {
+        if !(*cc).pass_struct_by_val() || php_zend_type_core::value_is_zero((*insn).op3) {
             if def_reg != IR_REG_NONE {
                 ir_emit_load_mem(ctx, type_, def_reg, ir_mem_b(tmp_reg));
             }
@@ -27428,7 +27428,7 @@ pub unsafe fn ir_emit_va_arg(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
             op2_reg = if (*ctx).flags & IR_USE_FRAME_POINTER != 0 { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
             offset = ir_local_offset(ctx, (*ctx).ir_base.offset((*insn).op2 as isize));
         }
-        if (*insn).op3 != 0 {
+        if php_zend_type_core::value_is_nonzero((*insn).op3) {
             /* long struct arguemnt */
             debug_assert!(type_ == IR_ADDR as ir_type);
             let align: i32 = (1u32 << (((*insn).op3 as u32) & 0x7)) as i32;
@@ -27509,7 +27509,7 @@ pub unsafe fn ir_may_use_32bit_addr(
     code_buffer: *mut ir_code_buffer,
     addr: *mut c_void,
 ) -> bool {
-    !code_buffer.is_null()
+    php_zend_type_core::ptr_is_present(code_buffer.is_null())
         && ir_is_signed_32bit_m(addr as i64 - (*code_buffer).start as i64)
         && ir_is_signed_32bit_m(addr as i64 - (*code_buffer).end as i64)
 }
@@ -27659,7 +27659,7 @@ pub unsafe fn ir_emit_switch(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut i
             }
         }
 
-        if min.i64_ != 0 {
+        if php_zend_type_core::value_is_nonzero(min.i64_) {
             let mut offset: i64 = -min.i64_;
 
             if ir_is_signed_32bit_m(offset) {
@@ -27671,7 +27671,7 @@ pub unsafe fn ir_emit_switch(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut i
                 // add Ra(tmp_reg), Ra(op2_reg)
 dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32) as u32) as c_int), op2_reg as c_int, tmp_reg as c_int);
             }
-            if default_label != 0 {
+            if php_zend_type_core::value_is_nonzero(default_label) {
                 offset = max.i64_ - min.i64_;
 
                 debug_assert!(ir_is_signed_32bit_m(offset));
@@ -27679,7 +27679,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
                 // ja =>default_label
                 dasm_put(Dst, 28014, tmp_reg as c_int, offset as i32, default_label);
             }
-            if !(*ctx).code_buffer.is_null()
+            if php_zend_type_core::ptr_is_present((*ctx).code_buffer.is_null())
              && ir_is_signed_32bit_m((*(*ctx).code_buffer).start as i64)
              && ir_is_signed_32bit_m((*(*ctx).code_buffer).end as i64) {
                 // jmp aword [Ra(tmp_reg)*8+>1]
@@ -27696,7 +27696,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
             }
             // jmp aword [Ra(tmp_reg)*4+>1]
         } else {
-            if default_label != 0 {
+            if php_zend_type_core::value_is_nonzero(default_label) {
                 let offset: i64 = max.i64_;
 
                 debug_assert!(ir_is_signed_32bit_m(offset));
@@ -27704,7 +27704,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
                 // ja =>default_label
                 dasm_put(Dst, 28014, op2_reg as c_int, offset as i32, default_label);
             }
-            if !(*ctx).code_buffer.is_null()
+            if php_zend_type_core::ptr_is_present((*ctx).code_buffer.is_null())
              && ir_is_signed_32bit_m((*(*ctx).code_buffer).start as i64)
              && ir_is_signed_32bit_m((*(*ctx).code_buffer).end as i64) {
                 // jmp aword [Ra(op2_reg)*8+>1]
@@ -27718,7 +27718,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
         }
 
         dasm_put(Dst, 28054);
-        if (*data).jmp_table_label == 0 {
+        if php_zend_type_core::value_is_zero((*data).jmp_table_label) {
             (*data).jmp_table_label = (*ctx).cfg_blocks_count as i32 + (*ctx).consts_count + 3;
             //=>data->jmp_table_label:
             dasm_put(Dst, 15825, (*data).jmp_table_label);
@@ -27727,7 +27727,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
         dasm_put(Dst, 28056);
         for i in 0..=(max.i64_ - min.i64_) {
             let b: i32 = *labels.offset(i as isize);
-            if b != 0 {
+            if php_zend_type_core::value_is_nonzero(b) {
                 let bb: *mut ir_block = (*ctx).cfg_blocks.add(b as usize);
                 let insn: *mut ir_insn = (*ctx).ir_base.offset((*bb).end as isize);
 
@@ -27946,7 +27946,7 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
                 dasm_put(Dst, 2300);
             }
         }
-        if default_label != 0 {
+        if php_zend_type_core::value_is_nonzero(default_label) {
             // jmp =>default_label
             dasm_put(Dst, 4860, default_label as c_int);
         }
@@ -28058,12 +28058,12 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
         }
     } else {
         used_stack = ir_call_used_stack(ctx, insn, cc, &mut copy_stack);
-        if (*cc).shadow_store_size != 0
+        if php_zend_type_core::value_is_nonzero((*cc).shadow_store_size)
          && (*insn).op == IR_TAILCALL
          && used_stack == (*cc).shadow_store_size as i32 {
             used_stack = 0;
         }
-        if (*ctx).fixed_call_stack_size != 0
+        if php_zend_type_core::value_is_nonzero((*ctx).fixed_call_stack_size)
          && used_stack <= (*ctx).fixed_call_stack_size
          && !(*cc).cleanup_stack_by_callee() {
             used_stack = 0;
@@ -28071,14 +28071,14 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
             /* Stack must be 16 byte aligned */
             let mut aligned_stack: i32 = (used_stack + 15) & !15;
             (*ctx).call_stack_size += aligned_stack;
-            if aligned_stack != 0 {
+            if php_zend_type_core::value_is_nonzero(aligned_stack) {
                 // sub Ra(IR_REG_RSP), aligned_stack
                 dasm_put(Dst, 2275, IR_REG_RSP as c_int, aligned_stack);
             }
         }
     }
 
-    if copy_stack != 0 {
+    if php_zend_type_core::value_is_nonzero(copy_stack) {
         /* Copy struct arguments */
         debug_assert!(core::mem::size_of::<*mut c_void>() == 8);
         let mut copy_stack_offset: i32 = 0;
@@ -28132,7 +28132,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 let mut align: i32 = (*arg_insn).op3;
                 align = core::cmp::max(core::mem::size_of::<*mut c_void>() as i32, align);
                 stack_offset = ((stack_offset + (align - 1)) & !(align - 1));
-                if size != 0 {
+                if php_zend_type_core::value_is_nonzero(size) {
                     src_reg = (*(*ctx).regs.offset(arg as isize))[1];
                     if src_reg != IR_REG_NONE {
                         if ir_reg_spilled(src_reg) {
@@ -28147,7 +28147,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                     } else {
                         ir_emit_load(ctx, IR_ADDR as ir_type, IR_REG_RSI, (*arg_insn).op1);
                     }
-                    if stack_offset == 0 {
+                    if php_zend_type_core::value_is_zero(stack_offset) {
                         // mov rdi, rsp
                         // mov edi, esp
                         dasm_put(Dst, 28097);
@@ -28222,13 +28222,13 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     }
 
     /* 2. move all arguments that should be passed from one register to another (REG->REG movs) */
-    if count != 0 {
+    if php_zend_type_core::value_is_nonzero(count) {
         ir_parallel_copy(ctx, copies, count, tmp_reg, tmp_fp_reg);
     }
     ir_mem_free(copies as *mut c_void);
 
     /* 3. move the remaining memory and immediate values */
-    if do_pass3 != 0 {
+    if php_zend_type_core::value_is_nonzero(do_pass3) {
         let mut copy_stack_offset: i32 = 0;
 
         stack_offset = (*cc).shadow_store_size as i32;
@@ -28343,7 +28343,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                                     dasm_put(Dst, 23644, dst_reg as c_int, index as c_int, base as c_int, offset);
                                                 }
                                             } else {
-                                                debug_assert!(scale == 1);
+                                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                                 if base == IR_REG_NONE as i32 {
                                     dasm_put(Dst, 23572, dst_reg as c_int, index as c_int, offset);
                                                 } else {
@@ -28383,7 +28383,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                                     dasm_put(Dst, 24217, dst_reg as c_int, index as c_int, base as c_int, offset);
                                                 }
                                             } else {
-                                                debug_assert!(scale == 1);
+                                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                                 if base == IR_REG_NONE as i32 {
                                     dasm_put(Dst, 24145, dst_reg as c_int, index as c_int, offset);
                                                 } else {
@@ -28426,7 +28426,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                                     dasm_put(Dst, 23425, dst_reg as c_int, index as c_int, base as c_int, offset);
                                                 }
                                             } else {
-                                                debug_assert!(scale == 1);
+                                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                                 if base == IR_REG_NONE as i32 {
                                     dasm_put(Dst, 23347, dst_reg as c_int, index as c_int, offset);
                                                 } else {
@@ -28466,7 +28466,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                                     dasm_put(Dst, 23998, dst_reg as c_int, index as c_int, base as c_int, offset);
                                                 }
                                             } else {
-                                                debug_assert!(scale == 1);
+                                                debug_assert!(php_zend_type_core::value_is_one(scale));
                                                 if base == IR_REG_NONE as i32 {
                                     dasm_put(Dst, 23920, dst_reg as c_int, index as c_int, offset);
                                                 } else {
@@ -28517,7 +28517,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     }
 
     /* WIN64 calling convention requires duplcation of parameters passed in FP register into GP ones */
-    if !proto.is_null() && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && (*cc).shadow_param_regs() {
+    if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && (*cc).shadow_param_regs() {
         n = core::cmp::min(n, core::cmp::min((*cc).int_param_regs_count as i32, (*cc).fp_param_regs_count as i32) + 2);
         for j in 3..=n {
             arg = ir_insn_op(insn, j);
@@ -28541,10 +28541,10 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
         used_stack = 0;
     }
 
-    if !proto.is_null() && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && (*cc).fp_varargs_reg != IR_REG_NONE {
+    if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && (*cc).fp_varargs_reg != IR_REG_NONE {
         /* set hidden argument to specify the number of vector registers used */
         fp_param = core::cmp::min(fp_param, (*cc).fp_param_regs_count as i32);
-        if fp_param != 0 {
+        if php_zend_type_core::value_is_nonzero(fp_param) {
             // mov Rd(*cc).fp_varargs_reg as c_int, fp_param
             dasm_put(Dst, 0, (*cc).fp_varargs_reg as c_int, fp_param);
         } else {
@@ -28576,7 +28576,7 @@ pub unsafe fn ir_emit_call_ex(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn,
         } else {
             let mut tmp_reg: ir_reg = (*cc).int_ret_reg;
 
-            if !proto.is_null() && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && tmp_reg == (*cc).fp_varargs_reg {
+            if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && tmp_reg == (*cc).fp_varargs_reg {
                 tmp_reg = IR_REG_R11; // TODO: avoid usage of hardcoded temporary register ???
             }
             if ir_is_signed_32bit_m(addr as i64) {
@@ -28639,7 +28639,7 @@ dasm_put(Dst, 28121, tmp_reg as c_int);
             dasm_put(Dst, 28194, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 28134, index as c_int, offset);
                         } else {
@@ -28650,13 +28650,13 @@ dasm_put(Dst, 28121, tmp_reg as c_int);
         }
     }
 
-    if used_stack != 0 {
+    if php_zend_type_core::value_is_nonzero(used_stack) {
         let mut aligned_stack: i32 = (used_stack + 15) & !15;
 
         (*ctx).call_stack_size -= aligned_stack;
         if (*cc).cleanup_stack_by_callee() {
             aligned_stack -= used_stack;
-            if aligned_stack != 0 {
+            if php_zend_type_core::value_is_nonzero(aligned_stack) {
                 // add Ra(IR_REG_RSP), aligned_stack
                 dasm_put(Dst, 2303, IR_REG_RSP as c_int, aligned_stack);
             }
@@ -28735,7 +28735,7 @@ dasm_put(Dst, 28121, tmp_reg as c_int);
 pub unsafe fn ir_emit_call(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
     let proto: *const ir_proto_t = ir_call_proto(ctx, insn);
-    let cc: *const ir_call_conv_dsc = ir_get_call_conv_dsc(if proto.is_null() { IR_CC_DEFAULT } else { (*proto).flags as u32 });
+    let cc: *const ir_call_conv_dsc = ir_get_call_conv_dsc(if php_zend_type_core::ptr_is_absent(proto.is_null()) { IR_CC_DEFAULT } else { (*proto).flags as u32 });
     let used_stack: i32 = ir_emit_arguments(ctx, def, insn, proto, cc, (*(*ctx).regs.offset(def as isize))[1]);
     ir_emit_call_ex(ctx, def, insn, proto, cc, used_stack);
 }
@@ -28746,11 +28746,11 @@ pub unsafe fn ir_emit_tailcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let proto: *const ir_proto_t = ir_call_proto(ctx, insn);
-    let cc: *const ir_call_conv_dsc = ir_get_call_conv_dsc(if proto.is_null() { IR_CC_DEFAULT } else { (*proto).flags as u32 });
+    let cc: *const ir_call_conv_dsc = ir_get_call_conv_dsc(if php_zend_type_core::ptr_is_absent(proto.is_null()) { IR_CC_DEFAULT } else { (*proto).flags as u32 });
     let used_stack: i32 = ir_emit_arguments(ctx, def, insn, proto, cc, (*(*ctx).regs.offset(def as isize))[1]);
     let mut func: ir_ref = (*insn).op2;
 
-    if used_stack != 0 {
+    if php_zend_type_core::value_is_nonzero(used_stack) {
         ir_emit_call_ex(ctx, def, insn, proto, cc, used_stack);
         ir_emit_return_void(ctx);
         return;
@@ -28840,7 +28840,7 @@ pub unsafe fn ir_emit_tailcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
         } else {
             let mut tmp_reg: ir_reg = (*cc).int_ret_reg;
 
-            if !proto.is_null() && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && tmp_reg == (*cc).fp_varargs_reg {
+            if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && tmp_reg == (*cc).fp_varargs_reg {
                 tmp_reg = IR_REG_R11; // TODO: avoid usage of hardcoded temporary register ???
             }
             if ir_is_signed_32bit_m(addr as i64) {
@@ -28890,7 +28890,7 @@ dasm_put(Dst, 28238, tmp_reg as c_int);
             dasm_put(Dst, 28299, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 28251, index as c_int, offset);
                         } else {
@@ -28973,7 +28973,7 @@ dasm_put(Dst, 28333);
         dasm_put(Dst, 28299, index as c_int, base as c_int, offset);
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
         dasm_put(Dst, 28251, index as c_int, offset);
                     } else {
@@ -29022,7 +29022,7 @@ dasm_put(Dst, 28333);
         dasm_put(Dst, 28299, index as c_int, base as c_int, offset);
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
         dasm_put(Dst, 28251, index as c_int, offset);
                     } else {
@@ -29053,7 +29053,7 @@ pub unsafe fn ir_emit_guard_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_bloc
                     debug_assert!((*(*ctx).cfg_blocks.add(*(*ctx).cfg_edges.add(((*bb).successors + 1) as usize) as usize)).flags & IR_BB_ENTRY != 0);
                 }
             } else {
-                debug_assert!((*bb).successors_count == 1);
+                debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
             }
             target = ir_skip_empty_target_blocks(ctx, target);
             if target != next_block {
@@ -29677,7 +29677,7 @@ dasm_put(Dst, 28482);
             }
                     }
                 } else {
-                    debug_assert!(scale == 1);
+                    debug_assert!(php_zend_type_core::value_is_one(scale));
                     if base == IR_REG_NONE as i32 {
             match ir_type_size[type_ as usize] {
                 1 => {
@@ -29965,7 +29965,7 @@ pub unsafe fn ir_emit_lea(ctx: *mut ir_ctx, def: ir_ref, type_: ir_type)
             dasm_put(Dst, 28568, def_reg as c_int, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 8426, def_reg as c_int, index as c_int, offset);
                         } else {
@@ -30030,7 +30030,7 @@ pub unsafe fn ir_emit_lea(ctx: *mut ir_ctx, def: ir_ref, type_: ir_type)
             dasm_put(Dst, 28658, def_reg as c_int, index as c_int, base as c_int, offset);
                         }
                     } else {
-                        debug_assert!(scale == 1);
+                        debug_assert!(php_zend_type_core::value_is_one(scale));
                         if base == IR_REG_NONE as i32 {
             dasm_put(Dst, 953, def_reg as c_int, index as c_int, offset);
                         } else {
@@ -30217,7 +30217,7 @@ pub unsafe fn ir_emit_exitcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     // mov aword [rsp+4*8], Ra(*(*cc).int_param_regs.offset(0)) as c_int
     // mov Ra(*(*cc).int_param_regs.offset(0)) as c_int, [rsp+16*8+16*8+8]
     dasm_put(Dst, 28914, 16*8+3*8, 16*8+4*8, 16*8+5*8, 16*8+6*8, 16*8+7*8, 16*8+8*8, 16*8+9*8, 16*8+10*8, 16*8+11*8, 16*8+12*8, 16*8+13*8, 16*8+14*8, 16*8+15*8, (*(*cc).int_param_regs.offset(1)) as c_int, (*(*cc).int_param_regs.offset(0)) as c_int, 16*8+16*8+16, (*(*cc).int_param_regs.offset(0)) as c_int, 4*8, (*(*cc).int_param_regs.offset(0)) as c_int, 16*8+16*8+8);
-        if (*cc).shadow_store_size != 0 {
+        if php_zend_type_core::value_is_nonzero((*cc).shadow_store_size) {
     //     sub rsp, cc->shadow_store_size /* shadow space */
     dasm_put(Dst, 29056, (*cc).shadow_store_size as c_int);
         }
@@ -30339,7 +30339,7 @@ pub unsafe fn ir_emit_load_params(ctx: *mut ir_ctx)
         insn = (*ctx).ir_base.offset(use_ as isize);
         if (*insn).op == IR_PARAM {
             if ir_is_type_int((*insn).type_) {
-                if !(*ctx).value_params.is_null() && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0 {
+                if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null()) && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0 {
                     /* struct passed by value on stack */
                     let mut align: usize = (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align as usize;
 
@@ -30400,7 +30400,7 @@ pub unsafe fn ir_get_free_reg(type_: ir_type, mut available: ir_regset) -> ir_re
         debug_assert!(ir_is_type_fp(type_ as u8));
         available &= ir_regset_fp();
     }
-    debug_assert!(available != 0);
+    debug_assert!(php_zend_type_core::value_is_nonzero(available));
     return ir_regset_first(available);
 }
 
@@ -30409,7 +30409,7 @@ pub unsafe extern "C" fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir
 {
     let ref_: ir_ref = (*(*ctx).cfg_blocks.offset(dessa_from_block as isize)).end;
 
-    if to == 0 {
+    if php_zend_type_core::value_is_zero(to) {
         if ir_is_type_int(type_ as u8) {
             if (*(*ctx).regs.offset(ref_ as isize))[0] == IR_REG_NONE {
                 (*(*ctx).regs.offset(ref_ as isize))[0] = IR_REG_RAX;
@@ -30420,7 +30420,7 @@ pub unsafe extern "C" fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir
                 (*(*ctx).regs.offset(ref_ as isize))[1] = IR_REG_XMM0;
             }
         }
-    } else if from != 0 {
+    } else if php_zend_type_core::value_is_nonzero(from) {
         if ir_is_type_int(type_ as u8) {
             if (*(*ctx).regs.offset(ref_ as isize))[0] == IR_REG_NONE {
                 (*(*ctx).regs.offset(ref_ as isize))[0] = IR_REG_RAX;
@@ -30461,19 +30461,19 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
     /* vregs + tmp + fixed + SRATCH + ALL */
     (*ctx).live_intervals = ir_mem_calloc(((*ctx).vregs_count + 1 + IR_REG_NUM as ir_ref + 2) as usize, core::mem::size_of::<*mut ir_live_interval>()) as *mut *mut ir_live_interval;
 
-    if (*ctx).arena.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).arena.is_null()) {
         (*ctx).arena = ir_arena_create(16 * 1024);
     }
 
     { b = 1; bb = (*ctx).cfg_blocks.add(1); while b <= (*ctx).cfg_blocks_count {
         debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
         { i = (*bb).start; insn = (*ctx).ir_base.offset(i as isize); rule = (*ctx).rules.wrapping_offset(i as isize); while i <= (*bb).end {
-            match if !(*ctx).rules.is_null() { *rule as u8 } else { (*insn).op } {
+            match if php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) { *rule as u8 } else { (*insn).op } {
                 IR_START | IR_BEGIN | IR_END | IR_IF_TRUE | IR_IF_FALSE | IR_CASE_VAL | IR_CASE_RANGE | IR_CASE_DEFAULT | IR_MERGE | IR_LOOP_BEGIN | IR_LOOP_END | 210 /* IR_IGOTO_DUP */ => {
                 }
                 IR_CALL => {
                     def_flags = ir_get_target_constraints(ctx, i, &mut constraints);
-                    if (!(*ctx).rules.is_null()
+                    if (php_zend_type_core::ptr_is_present((*ctx).rules.is_null())
                      && *rule != IR_CMP_AND_BRANCH_INT
                      && *rule != IR_CMP_AND_BRANCH_FP
                      && *rule != IR_TEST_AND_BRANCH_INT
@@ -30519,7 +30519,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                         let use_list: *mut ir_use_list = (*ctx).use_lists.offset(i as isize);
                         let mut n: ir_ref = (*use_list).count;
 
-                        if n > 0 {
+                        if php_zend_type_core::value_is_positive(n) {
                             let stack_spill_pos: i32 = { (*insn).op3 = ir_allocate_spill_slot(ctx, (*insn).type_ as ir_type); (*insn).op3 };
                             let mut i: ir_ref;
                             let mut p: *mut ir_ref;
@@ -30560,7 +30560,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
 
                     insn_flags = ir_op_flags[(*insn).op as usize];
                     n = constraints.tmps_count as ir_ref;
-                    if n != 0 {
+                    if php_zend_type_core::value_is_nonzero(n) {
                         loop {
                             n -= 1;
                             if constraints.tmp_regs[n as usize].type_ != 0 {
@@ -30587,13 +30587,13 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                                     available &= !ir_regset_of(reg as i32);
                                 }
                             }
-                        if n == 0 { break; } }
+                        if php_zend_type_core::value_is_zero(n) { break; } }
                     }
                     n = (*insn).inputs_count as ir_ref;
                     { j = 1; p = (insn as *mut ir_ref).add(1); while j <= n {
                         let input: ir_ref = *p;
-                        if ir_opnd_kind(insn_flags, j) == IR_OPND_DATA && input > 0 && *(*ctx).vregs.offset(input as isize) != 0 {
-                            if (def_flags as u32 & IR_DEF_REUSES_OP1_REG != 0) && j == 1 {
+                        if ir_opnd_kind(insn_flags, j) == IR_OPND_DATA && php_zend_type_core::value_is_positive(input) && *(*ctx).vregs.offset(input as isize) != 0 {
+                            if (def_flags as u32 & IR_DEF_REUSES_OP1_REG != 0) && php_zend_type_core::value_is_one(j) {
                                 let reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(i as isize))[0]);
                                 (*(*ctx).regs.offset(i as isize))[1] = reg | IR_REG_SPILL_LOAD as ir_reg;
                             } else {
@@ -30617,7 +30617,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                 }
                 _ => {
                     def_flags = ir_get_target_constraints(ctx, i, &mut constraints);
-                    if (!(*ctx).rules.is_null()
+                    if (php_zend_type_core::ptr_is_present((*ctx).rules.is_null())
                      && *rule != IR_CMP_AND_BRANCH_INT
                      && *rule != IR_CMP_AND_BRANCH_FP
                      && *rule != IR_TEST_AND_BRANCH_INT
@@ -30662,7 +30662,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                     } else if (*insn).op == IR_VAR {
                         let use_list: *mut ir_use_list = (*ctx).use_lists.offset(i as isize);
                         let mut n: ir_ref = (*use_list).count;
-                        if n > 0 {
+                        if php_zend_type_core::value_is_positive(n) {
                             let stack_spill_pos: i32 = { (*insn).op3 = ir_allocate_spill_slot(ctx, (*insn).type_ as ir_type); (*insn).op3 };
                             let mut i: ir_ref;
                             let mut p: *mut ir_ref;
@@ -30701,7 +30701,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                     }
                     insn_flags = ir_op_flags[(*insn).op as usize];
                     n = constraints.tmps_count as ir_ref;
-                    if n != 0 {
+                    if php_zend_type_core::value_is_nonzero(n) {
                         loop {
                             n -= 1;
                             if constraints.tmp_regs[n as usize].type_ != 0 {
@@ -30727,13 +30727,13 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                                     available &= !ir_regset_of(reg as i32);
                                 }
                             }
-                        if n == 0 { break; } }
+                        if php_zend_type_core::value_is_zero(n) { break; } }
                     }
                     n = (*insn).inputs_count as ir_ref;
                     { j = 1; p = (insn as *mut ir_ref).add(1); while j <= n {
                         let input: ir_ref = *p;
-                        if ir_opnd_kind(insn_flags, j) == IR_OPND_DATA && input > 0 && *(*ctx).vregs.offset(input as isize) != 0 {
-                            if (def_flags as u32 & IR_DEF_REUSES_OP1_REG != 0) && j == 1 {
+                        if ir_opnd_kind(insn_flags, j) == IR_OPND_DATA && php_zend_type_core::value_is_positive(input) && *(*ctx).vregs.offset(input as isize) != 0 {
+                            if (def_flags as u32 & IR_DEF_REUSES_OP1_REG != 0) && php_zend_type_core::value_is_one(j) {
                                 let reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(i as isize))[0]);
                                 (*(*ctx).regs.offset(i as isize))[1] = reg | IR_REG_SPILL_LOAD as ir_reg;
                             } else {
@@ -30827,7 +30827,7 @@ pub unsafe fn _ir_next_block(ctx: *mut ir_ctx, mut _b: u32) -> u32 {
     _b += 1;
     let mut b = *(*ctx).cfg_schedule.add(_b as usize);
     /* Check for empty ENTRY block */
-    while b != 0
+    while php_zend_type_core::value_is_nonzero(b)
         && ((*(*ctx).cfg_blocks.add(b as usize)).flags
             & (IR_BB_START | IR_BB_EMPTY))
             == IR_BB_EMPTY
@@ -30882,7 +30882,7 @@ pub unsafe extern "C" fn ir_emit_code(
 
     (*ctx).data = &mut data as *mut ir_backend_data as *mut c_void;
 
-    if (*ctx).live_intervals.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).live_intervals.is_null()) {
         (*ctx).stack_frame_size = 0;
         (*ctx).call_stack_size = 0;
         (*ctx).used_preserved_regs = 0;
@@ -30890,7 +30890,7 @@ pub unsafe extern "C" fn ir_emit_code(
     }
 
     if (*ctx).fixed_stack_frame_size != -1 {
-        if (*ctx).fixed_stack_red_zone != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctx).fixed_stack_red_zone) {
             debug_assert!(
                 (*ctx).fixed_stack_red_zone
                     == (*ctx).fixed_stack_frame_size
@@ -30955,7 +30955,7 @@ pub unsafe extern "C" fn ir_emit_code(
         ir_emit_load_params(ctx);
     }
 
-    if (*ctx).cfg_schedule.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).cfg_schedule.is_null()) {
         let list = ir_mem_malloc(
             core::mem::size_of::<u32>()
                 * ((*ctx).cfg_blocks_count as usize + 2),
@@ -31263,7 +31263,7 @@ pub unsafe extern "C" fn ir_emit_code(
                                     );
                                 }
                             } else {
-                                debug_assert!((*bb).successors_count == 1);
+                                debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
                             }
                             target = ir_skip_empty_target_blocks(ctx, succ);
                             if target != _ir_next_block(ctx, _b) {
@@ -31291,7 +31291,7 @@ pub unsafe extern "C" fn ir_emit_code(
                         if (*bb).flags & IR_BB_DESSA_MOVES != 0 {
                             ir_emit_dessa_moves(ctx, b as c_int, bb);
                         }
-                        debug_assert!(igoto_dup_ref == 0 && igoto_dup_block == 0);
+                        debug_assert!(php_zend_type_core::value_is_zero(igoto_dup_ref) && php_zend_type_core::value_is_zero(igoto_dup_block));
                         igoto_dup_ref = i;
                         igoto_dup_block = b;
                         b = *(*ctx).cfg_edges.add((*bb).successors as usize);
@@ -31316,7 +31316,7 @@ pub unsafe extern "C" fn ir_emit_code(
                                         .op1 as isize,
                                 ) & IR_RULE_MASK)
                                     == IR_IGOTO_DUP
-                                && igoto_dup_ref != 0
+                                && php_zend_type_core::value_is_nonzero(igoto_dup_ref)
                             {
                                 ir_emit_ijmp(ctx, i, insn);
                                 b = igoto_dup_block;
@@ -31329,7 +31329,7 @@ pub unsafe extern "C" fn ir_emit_code(
                                 dup_closed = true;
                             } else {
                                 debug_assert!(
-                                    igoto_dup_ref == 0 && igoto_dup_block == 0
+                                    php_zend_type_core::value_is_zero(igoto_dup_ref) && php_zend_type_core::value_is_zero(igoto_dup_block)
                                 );
                             }
                         }
@@ -31475,7 +31475,7 @@ pub unsafe extern "C" fn ir_emit_code(
         _b += 1;
     }
 
-    if data.rodata_label != 0 {
+    if php_zend_type_core::value_is_nonzero(data.rodata_label) {
         // .rodata
         dasm_put(Dst, 15823);
     }
@@ -31487,13 +31487,13 @@ pub unsafe extern "C" fn ir_emit_code(
         let mut _i: u32 = 0;
         while _i < len {
             let mut _x = *set;
-            while _x != 0 {
+            while php_zend_type_core::value_is_nonzero(_x) {
                 i = (IR_BITSET_BITS * _i + _x.trailing_zeros()) as ir_ref;
                 _x &= _x - 1;
                 insn = (*ctx).ir_base.offset(-(i as isize));
                 if ir_is_type_fp((*insn).type_) {
                     let label = (*ctx).cfg_blocks_count as i32 + i;
-                    if data.rodata_label == 0 {
+                    if php_zend_type_core::value_is_zero(data.rodata_label) {
                         data.rodata_label = (*ctx).cfg_blocks_count as c_int
                             + (*ctx).consts_count
                             + 2;
@@ -31521,7 +31521,7 @@ pub unsafe extern "C" fn ir_emit_code(
                     let label = (*ctx).cfg_blocks_count as i32 + i;
                     let str_ = ir_get_str(ctx, (*insn).val().str_);
                     let mut j: isize = 0;
-                    if data.rodata_label == 0 {
+                    if php_zend_type_core::value_is_zero(data.rodata_label) {
                         data.rodata_label = (*ctx).cfg_blocks_count as c_int
                             + (*ctx).consts_count
                             + 2;
@@ -31548,13 +31548,13 @@ pub unsafe extern "C" fn ir_emit_code(
             _i += 1;
         }
     }
-    if data.rodata_label != 0 {
+    if php_zend_type_core::value_is_nonzero(data.rodata_label) {
         // .code
         dasm_put(Dst, 15847);
     }
     ir_mem_free(data.emit_constants as *mut c_void);
 
-    if (*ctx).status != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctx).status) {
         dasm_free(&mut data.dasm_state);
         (*ctx).data = core::ptr::null_mut();
         return core::ptr::null_mut();
@@ -31582,7 +31582,7 @@ pub unsafe extern "C" fn ir_emit_code(
     }
     size = *size_ptr;
 
-    if !(*ctx).code_buffer.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).code_buffer.is_null()) {
         entry = (*(*ctx).code_buffer).pos;
         entry = ir_aligned_size(entry as usize, 16) as *mut c_void;
         if (entry as *mut u8) > ((*(*ctx).code_buffer).end as *mut u8)
@@ -31598,7 +31598,7 @@ pub unsafe extern "C" fn ir_emit_code(
         (*(*ctx).code_buffer).pos = (entry as *mut u8).add(size) as *mut c_void;
     } else {
         entry = ir_mem_mmap(size);
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             dasm_free(&mut data.dasm_state);
             (*ctx).data = core::ptr::null_mut();
             (*ctx).status = IR_ERROR_CODE_MEM_OVERFLOW;
@@ -31611,7 +31611,7 @@ pub unsafe extern "C" fn ir_emit_code(
     if ret != DASM_S_OK {
         debug_assert!(false);
         dasm_free(&mut data.dasm_state);
-        if !(*ctx).code_buffer.is_null() {
+        if php_zend_type_core::ptr_is_present((*ctx).code_buffer.is_null()) {
             if (*(*ctx).code_buffer).pos
                 == (entry as *mut u8).add(size) as *mut c_void
             {
@@ -31626,14 +31626,14 @@ pub unsafe extern "C" fn ir_emit_code(
         return core::ptr::null_mut();
     }
 
-    if data.jmp_table_label != 0 {
+    if php_zend_type_core::value_is_nonzero(data.jmp_table_label) {
         let offset =
             dasm_getpclabel(&mut data.dasm_state, data.jmp_table_label as u32);
         (*ctx).jmp_table_offset = offset as u32;
     } else {
         (*ctx).jmp_table_offset = 0;
     }
-    if data.rodata_label != 0 {
+    if php_zend_type_core::value_is_nonzero(data.rodata_label) {
         let offset =
             dasm_getpclabel(&mut data.dasm_state, data.rodata_label as u32);
         (*ctx).rodata_offset = offset as u32;
@@ -31641,7 +31641,7 @@ pub unsafe extern "C" fn ir_emit_code(
         (*ctx).rodata_offset = 0;
     }
 
-    if (*ctx).entries_count != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctx).entries_count) {
         /* For all entries */
         i = (*ctx).entries_count as ir_ref;
         loop {
@@ -31657,14 +31657,14 @@ pub unsafe extern "C" fn ir_emit_code(
                     + (*insn).op3 as u32,
             );
             (*insn).op3 = offset;
-            if i == 0 {
+            if php_zend_type_core::value_is_zero(i) {
                 break;
             }
         }
     }
 
     if ((*ctx).flags2 & IR_HAS_BLOCK_ADDR) != 0
-        && !(*ctx).loader.is_null()
+        && php_zend_type_core::ptr_is_present((*ctx).loader.is_null())
         && (*((*ctx).loader as *mut ir_loader_add_label_layout))
             .add_label
             .is_some()
@@ -31673,7 +31673,7 @@ pub unsafe extern "C" fn ir_emit_code(
         bb = (*ctx).cfg_blocks.add(b as usize);
         while b <= (*ctx).cfg_blocks_count {
             let insn = (*ctx).ir_base.offset((*bb).start as isize);
-            if (*insn).op == IR_BEGIN && (*insn).op2 != 0 {
+            if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op2) {
                 debug_assert!(
                     (*(*ctx).ir_base.offset((*insn).op2 as isize)).op == IR_LABEL
                 );
@@ -31704,7 +31704,7 @@ pub unsafe extern "C" fn ir_emit_code(
         bb = (*ctx).cfg_blocks.add(b as usize);
         while b <= (*ctx).cfg_blocks_count {
             let insn = (*ctx).ir_base.offset((*bb).start as isize);
-            if (*insn).op == IR_BEGIN && (*insn).op2 != 0 {
+            if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op2) {
                 debug_assert!(
                     (*(*ctx).ir_base.offset((*insn).op2 as isize)).op == IR_LABEL
                 );
@@ -31741,7 +31741,7 @@ pub unsafe extern "C" fn ir_emit_code(
         }
     }
 
-    if (*ctx).code_buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).code_buffer.is_null()) {
         ir_mem_protect(entry, size);
     }
 
@@ -31765,7 +31765,7 @@ pub unsafe extern "C" fn ir_emit_exitgroup(
     let Dst: *mut *mut dasm_State = &mut dasm_state;
     let mut ret: c_int;
 
-    debug_assert!(!code_buffer.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present(code_buffer.is_null()));
     debug_assert!(
         core::mem::size_of::<*mut c_void>() == 4
             || ir_may_use_32bit_addr(code_buffer as *mut ir_code_buffer, exit_addr as *mut c_void)

@@ -158,8 +158,8 @@ dependencies = [
 name = "php-c2rust-calendar"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-calendar-algorithms",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -180,8 +180,8 @@ dependencies = [
 name = "php-c2rust-date"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -202,8 +202,8 @@ dependencies = [
 name = "php-c2rust-dom"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -280,8 +280,8 @@ dependencies = [
 name = "php-c2rust-ffi"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -295,16 +295,16 @@ dependencies = [
 name = "php-c2rust-filter"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
 name = "php-c2rust-fpm"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "libc",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -339,8 +339,8 @@ dependencies = [
 name = "php-c2rust-hash"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-hash-algorithms",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -361,17 +361,17 @@ dependencies = [
 name = "php-c2rust-intl"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
 name = "php-c2rust-json"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "libc",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -385,9 +385,9 @@ dependencies = [
 name = "php-c2rust-lexbor"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-c2rust-lexbor-encoding-multi",
  "php-c2rust-lexbor-encoding-single",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -430,10 +430,10 @@ dependencies = [
 name = "php-c2rust-main"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "libc",
  "php-c2rust-opcache",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -469,9 +469,9 @@ dependencies = [
 name = "php-c2rust-opcache"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "libc",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -506,8 +506,8 @@ dependencies = [
 name = "php-c2rust-pgsql"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -521,9 +521,9 @@ dependencies = [
 name = "php-c2rust-phpdbg"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "libc",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -537,8 +537,8 @@ dependencies = [
 name = "php-c2rust-random"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-random-algorithms",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -552,24 +552,24 @@ dependencies = [
 name = "php-c2rust-redis"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
 name = "php-c2rust-reflection"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
 name = "php-c2rust-session"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -604,8 +604,8 @@ dependencies = [
 name = "php-c2rust-soap"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -641,7 +641,6 @@ dependencies = [
 name = "php-c2rust-standard"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "libc",
  "php-hash-algorithms",
  "php-metaphone",
@@ -649,6 +648,7 @@ dependencies = [
  "php-quoted-printable",
  "php-uuencode",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -676,8 +676,8 @@ dependencies = [
 name = "php-c2rust-tidy"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -733,8 +733,8 @@ dependencies = [
 name = "php-c2rust-zend-test"
 version = "0.1.0"
 dependencies = [
- "php-zend-type-core",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]

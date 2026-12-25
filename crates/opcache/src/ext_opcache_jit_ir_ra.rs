@@ -414,7 +414,7 @@ unsafe fn set_ctx_vars(ctx: *mut ir_ctx, val: ir_ref) {
 /// ir_set_alocated_reg / ir_get_alocated_reg
 /// (ir_private.h:1418-1434; spelling as in C).
 unsafe fn ir_set_alocated_reg(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32, reg: i8) {
-    if op_num > 0 {
+    if php_zend_type_core::value_is_positive(op_num) {
         debug_assert!(op_num <= core::cmp::max(3, (*base(ctx, ref_)).inputs_count as i32));
     }
     *((*ctx).regs.offset(ref_ as isize) as *mut i8).offset(op_num as isize) = reg;
@@ -433,7 +433,7 @@ unsafe fn ir_bitset_pop_first(set: ir_bitset, len: u32) -> i32 {
     let mut i: u32 = 0;
     while i < len {
         let x = *set.add(i as usize);
-        if x != 0 {
+        if php_zend_type_core::value_is_nonzero(x) {
             let bit = (IR_BITSET_BITS * i) as i32 + x.trailing_zeros() as i32;
             *set.add(i as usize) = x & (x - 1);
             return bit;
@@ -575,7 +575,7 @@ pub unsafe extern "C" fn ir_call_proto(
     if ir_is_const_ref((*insn).op2) {
         let func = base(ctx, (*insn).op2);
         if (*func).op == IR_FUNC || (*func).op == IR_FUNC_ADDR {
-            if (*func).proto() != 0 {
+            if php_zend_type_core::value_is_nonzero((*func).proto()) {
                 return ir_get_str(ctx, (*func).proto() as ir_ref) as *const ir_proto_t;
             }
         }
@@ -599,13 +599,13 @@ pub unsafe fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
     let cc = ir_get_call_conv_dsc((*ctx).flags);
     let mut i = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         let use_ = *p;
         let insn = base(ctx, use_);
         if (*insn).op == IR_PARAM {
             if ir_is_type_int((*insn).type_) {
                 if use_ == ref_ {
-                    if !(*ctx).value_params.is_null()
+                    if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null())
                         && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0
                         && (*cc).pass_struct_by_val()
                     {
@@ -615,7 +615,7 @@ pub unsafe fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
                     } else {
                         return IR_REG_NONE;
                     }
-                } else if !(*ctx).value_params.is_null()
+                } else if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null())
                     && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0
                     && (*cc).pass_struct_by_val()
                 {
@@ -714,7 +714,7 @@ pub const IR_RESOLVE_SYM_SILENT: u32 = 1 << 1;
 /// ir_sym_addr (ir_emit.c:255-261, x86/x64).
 unsafe fn ir_sym_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_void {
     let name = ir_get_str(ctx, (*addr_insn).val().name);
-    if !(*ctx).loader.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).loader.is_null()) {
         let loader = (*ctx).loader as *mut ir_loader_layout;
         if let Some(resolve) = (*loader).resolve_sym_name {
             return resolve(loader as *mut c_void, name, IR_RESOLVE_SYM_SILENT);
@@ -733,7 +733,7 @@ pub unsafe fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> b
         false
     } else if ir_is_sym_const((*addr_insn).op) {
         let addr = ir_sym_addr(ctx, addr_insn);
-        if addr.is_null() {
+        if php_zend_type_core::ptr_is_absent(addr.is_null()) {
             return false;
         }
         ir_is_signed_32bit(addr as i64)
@@ -1132,7 +1132,7 @@ pub unsafe extern "C" fn ir_get_target_constraints(
         x if x == IR_CALL as u32 || x == IR_TAILCALL as u32 => {
             let insn = base(ctx, ref_);
             let proto = ir_call_proto(ctx, insn);
-            let cc = ir_get_call_conv_dsc(if !proto.is_null() {
+            let cc = ir_get_call_conv_dsc(if php_zend_type_core::ptr_is_present(proto.is_null()) {
                 (*proto).flags as u32
             } else {
                 IR_CC_DEFAULT
@@ -1154,7 +1154,7 @@ pub unsafe extern "C" fn ir_get_target_constraints(
                 n = 1;
             }
             if !ir_is_const_ref((*insn).op2)
-                && !proto.is_null()
+                && php_zend_type_core::ptr_is_present(proto.is_null())
                 && ((*proto).flags as u32 & IR_VARARG_FUNC) != 0
                 && (*cc).fp_varargs_reg != IR_REG_NONE
             {
@@ -1538,7 +1538,7 @@ unsafe fn ir_preallocate_call_stack(ctx: *mut ir_ctx) {
     while i < (*ctx).insns_count {
         if (*insn).op == IR_CALL {
             let proto = ir_call_proto(ctx, insn);
-            let cc = ir_get_call_conv_dsc(if !proto.is_null() {
+            let cc = ir_get_call_conv_dsc(if php_zend_type_core::ptr_is_present(proto.is_null()) {
                 (*proto).flags as u32
             } else {
                 IR_CC_DEFAULT
@@ -1553,7 +1553,7 @@ unsafe fn ir_preallocate_call_stack(ctx: *mut ir_ctx) {
         i += n;
         insn = insn.offset(n as isize);
     }
-    if peak_call_stack_size != 0 {
+    if php_zend_type_core::value_is_nonzero(peak_call_stack_size) {
         (*ctx).call_stack_size = peak_call_stack_size;
         (*ctx).flags2 |= IR_PREALLOCATED_STACK;
     }
@@ -1577,13 +1577,13 @@ unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
     }
     let mut n = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         let use_ = *p;
         let insn = base(ctx, use_);
         if (*insn).op == IR_PARAM {
             let src_reg: ir_reg;
             if ir_is_type_int((*insn).type_) {
-                if !(*ctx).value_params.is_null()
+                if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null())
                     && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0
                     && (*cc).pass_struct_by_val()
                 {
@@ -1628,7 +1628,7 @@ unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
                     let ival = ival_at(ctx, vreg_of(ctx, use_));
                     if (*ival).flags & IR_LIVE_INTERVAL_MEM_PARAM != 0
                         && (*ival).stack_spill_pos == -1
-                        && (!(*ival).next.is_null() || (*ival).reg == IR_REG_NONE)
+                        && (php_zend_type_core::ptr_is_present((*ival).next.is_null()) || (*ival).reg == IR_REG_NONE)
                     {
                         (*ival).stack_spill_pos = stack_start + stack_offset;
                     }
@@ -1639,7 +1639,7 @@ unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
         p = p.add(1);
         n -= 1;
     }
-    if (*cc).shadow_store_size != 0 {
+    if php_zend_type_core::value_is_nonzero((*cc).shadow_store_size) {
         stack_offset += core::cmp::min(int_param_num, (*cc).int_param_regs_count as i32)
             * core::mem::size_of::<*mut c_void>() as i32;
     }
@@ -1677,7 +1677,7 @@ pub unsafe extern "C" fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
             }
         }
     }
-    if (*ctx).used_preserved_regs != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctx).used_preserved_regs) {
         let mut used_preserved_regs = (*ctx).used_preserved_regs as ir_regset;
         while used_preserved_regs != IR_REGSET_EMPTY {
             let _reg = ir_regset_pop_first(&mut used_preserved_regs);
@@ -1740,7 +1740,7 @@ pub unsafe extern "C" fn ir_regs_number() -> c_int {
 /// ir_reg_is_int (ir_ra.c:35-39).
 #[no_mangle]
 pub unsafe extern "C" fn ir_reg_is_int(reg: i32) -> bool {
-    debug_assert!(reg >= 0 && reg < IR_REG_NUM as i32);
+    debug_assert!(php_zend_type_core::value_is_nonnegative(reg) && reg < IR_REG_NUM as i32);
     reg >= IR_REG_GP_FIRST as i32 && reg <= IR_REG_GP_LAST as i32
 }
 
@@ -1769,7 +1769,7 @@ unsafe fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
                 || (flags & IR_OP_FLAG_MEM != 0
                     && (*(*ctx).use_lists.offset(i as isize)).count > 1))
             {
-                if (*ctx).rules.is_null() || rule_of(ctx, i) & (IR_FUSED | IR_SKIPPED) == 0 {
+                if php_zend_type_core::ptr_is_absent((*ctx).rules.is_null()) || rule_of(ctx, i) & (IR_FUSED | IR_SKIPPED) == 0 {
                     vregs_count += 1;
                     *vregs.offset(i as isize) = vregs_count;
                 }
@@ -1788,7 +1788,7 @@ unsafe fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
 /// ir_assign_virtual_registers (ir_ra.c:82-116).
 #[no_mangle]
 pub unsafe extern "C" fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int {
-    if (*ctx).rules.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).rules.is_null()) {
         return ir_assign_virtual_registers_slow(ctx);
     }
     let mut vregs_count: u32 = 0;
@@ -1848,7 +1848,7 @@ unsafe fn ir_new_live_range(
 }
 
 unsafe fn alloc_live_range(ctx: *mut ir_ctx) -> *mut ir_live_range {
-    if !(*ctx).unused_ranges.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).unused_ranges.is_null()) {
         let q = (*ctx).unused_ranges;
         (*ctx).unused_ranges = (*q).next;
         q
@@ -1866,7 +1866,7 @@ unsafe fn ir_add_live_range(
     end: ir_live_pos,
 ) -> *mut ir_live_interval {
     let ival = ival_at(ctx, v as u32);
-    if ival.is_null() {
+    if php_zend_type_core::ptr_is_absent(ival.is_null()) {
         return ir_new_live_range(ctx, v, start, end);
     }
     let mut p: *mut ir_live_range = &mut (*ival).range;
@@ -1880,7 +1880,7 @@ unsafe fn ir_add_live_range(
                 if end > (*p).end {
                     let mut next = (*p).next;
                     (*p).end = end;
-                    while !next.is_null() && (*p).end >= (*next).start {
+                    while php_zend_type_core::ptr_is_present(next.is_null()) && (*p).end >= (*next).start {
                         if (*next).end > (*p).end {
                             (*p).end = (*next).end;
                         }
@@ -1889,7 +1889,7 @@ unsafe fn ir_add_live_range(
                         (*ctx).unused_ranges = next;
                         next = (*p).next;
                     }
-                    if (*p).next.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*p).next.is_null()) {
                         (*ival).end = (*p).end;
                     }
                 }
@@ -1897,14 +1897,14 @@ unsafe fn ir_add_live_range(
             }
             prev = p;
             p = (*prev).next;
-            if p.is_null() || end < (*p).start {
+            if php_zend_type_core::ptr_is_absent(p.is_null()) || end < (*p).start {
                 break;
             }
         }
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             (*ival).end = end;
         }
-        if !prev.is_null() {
+        if php_zend_type_core::ptr_is_present(prev.is_null()) {
             let q = alloc_live_range(ctx);
             (*prev).next = q;
             (*q).start = start;
@@ -1931,7 +1931,7 @@ unsafe fn ir_add_prev_live_range(
     end: ir_live_pos,
 ) -> *mut ir_live_interval {
     let ival = ival_at(ctx, v as u32);
-    if !ival.is_null() && (*ival).range.start == end {
+    if php_zend_type_core::ptr_is_present(ival.is_null()) && (*ival).range.start == end {
         (*ival).range.start = start;
         return ival;
     }
@@ -1947,7 +1947,7 @@ unsafe fn ir_add_fixed_live_range(
 ) {
     let v = (*ctx).vregs_count + 1 + reg as i32;
     let ival = ival_at(ctx, v as u32);
-    if ival.is_null() {
+    if php_zend_type_core::ptr_is_absent(ival.is_null()) {
         let ival = ir_arena_alloc(
             &mut (*ctx).arena,
             core::mem::size_of::<ir_live_interval>(),
@@ -2006,7 +2006,7 @@ unsafe fn ir_add_tmp(
         set_ival_at(ctx, 0, ival);
     } else if (*ival).range.start >= (*ival_at(ctx, 0)).range.start {
         let mut prev = ival_at(ctx, 0);
-        while !(*prev).next.is_null() && (*ival).range.start >= (*(*prev).next).range.start {
+        while php_zend_type_core::ptr_is_present((*prev).next.is_null()) && (*ival).range.start >= (*(*prev).next).range.start {
             prev = (*prev).next;
         }
         (*ival).next = (*prev).next;
@@ -2021,8 +2021,8 @@ unsafe fn ir_add_tmp(
 /// ir_has_tmp (ir_ra.c:301-314).
 unsafe fn ir_has_tmp(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32) -> bool {
     let mut ival = ival_at(ctx, 0);
-    if !ival.is_null() {
-        while !ival.is_null() && ir_live_pos_to_ref((*ival).range.start) <= ref_ {
+    if php_zend_type_core::ptr_is_present(ival.is_null()) {
+        while php_zend_type_core::ptr_is_present(ival.is_null()) && ir_live_pos_to_ref((*ival).range.start) <= ref_ {
             if (*ival).tmp_ref() == ref_ && (*ival).tmp_op_num() == op_num {
                 return true;
             }
@@ -2042,7 +2042,7 @@ unsafe fn ir_fix_live_range(
 ) -> *mut ir_live_interval {
     let ival = ival_at(ctx, v as u32);
     let p: *mut ir_live_range = &mut (*ival).range;
-    debug_assert!(!ival.is_null() && (*p).start == old_start);
+    debug_assert!(php_zend_type_core::ptr_is_present(ival.is_null()) && (*p).start == old_start);
     (*p).start = new_start;
     ival
 }
@@ -2054,7 +2054,7 @@ unsafe fn ir_add_use_pos(
     use_pos: *mut ir_use_pos,
 ) {
     let mut p = (*ival).use_pos;
-    if p.is_null() || (*p).pos > (*use_pos).pos {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) || (*p).pos > (*use_pos).pos {
         (*use_pos).next = p;
         (*ival).use_pos = use_pos;
     } else {
@@ -2062,7 +2062,7 @@ unsafe fn ir_add_use_pos(
         loop {
             prev = p;
             p = (*p).next;
-            if p.is_null() || (*p).pos >= (*use_pos).pos {
+            if php_zend_type_core::ptr_is_absent(p.is_null()) || (*p).pos >= (*use_pos).pos {
                 break;
             }
         }
@@ -2093,7 +2093,7 @@ unsafe fn ir_add_use(
     if hint != IR_REG_NONE {
         (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
     }
-    if hint_ref > 0 {
+    if php_zend_type_core::value_is_positive(hint_ref) {
         (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REFS;
     }
     ir_add_use_pos(ctx, ival, use_pos);
@@ -2107,7 +2107,7 @@ unsafe fn ir_add_phi_use(
     pos: ir_live_pos,
     phi_ref: ir_ref,
 ) {
-    debug_assert!(phi_ref > 0);
+    debug_assert!(php_zend_type_core::value_is_positive(phi_ref));
     let use_pos = ir_arena_alloc(
         &mut (*ctx).arena,
         core::mem::size_of::<ir_use_pos>(),
@@ -2125,7 +2125,7 @@ unsafe fn ir_add_hint(ctx: *mut ir_ctx, ref_: ir_ref, pos: ir_live_pos, hint: ir
     let ival = ival_at(ctx, vreg_of(ctx, ref_));
     if (*ival).flags & IR_LIVE_INTERVAL_HAS_HINT_REGS == 0 {
         let mut use_pos = (*ival).use_pos;
-        while !use_pos.is_null() {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
             if (*use_pos).pos == pos && (*use_pos).hint == IR_REG_NONE {
                 (*use_pos).hint = hint;
                 (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
@@ -2138,21 +2138,21 @@ unsafe fn ir_add_hint(ctx: *mut ir_ctx, ref_: ir_ref, pos: ir_live_pos, hint: ir
 /// ir_hint_propagation (ir_ra.c:407-435).
 unsafe fn ir_hint_propagation(ctx: *mut ir_ctx) {
     let mut i = (*ctx).vregs_count;
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         let ival = ival_at(ctx, i as u32);
-        if !ival.is_null()
+        if php_zend_type_core::ptr_is_present(ival.is_null())
             && (*ival).flags
                 & (IR_LIVE_INTERVAL_HAS_HINT_REGS | IR_LIVE_INTERVAL_HAS_HINT_REFS)
                 == (IR_LIVE_INTERVAL_HAS_HINT_REGS | IR_LIVE_INTERVAL_HAS_HINT_REFS)
         {
             let mut use_pos = (*ival).use_pos;
             let mut hint_use_pos: *mut ir_use_pos = core::ptr::null_mut();
-            while !use_pos.is_null() {
-                if (*use_pos).op_num == 0 {
-                    if (*use_pos).hint_ref > 0 {
+            while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
+                if php_zend_type_core::value_is_zero((*use_pos).op_num) {
+                    if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
                         hint_use_pos = use_pos;
                     }
-                } else if (*use_pos).hint != IR_REG_NONE && !hint_use_pos.is_null() {
+                } else if (*use_pos).hint != IR_REG_NONE && php_zend_type_core::ptr_is_present(hint_use_pos.is_null()) {
                     ir_add_hint(
                         ctx,
                         (*hint_use_pos).hint_ref,
@@ -2208,21 +2208,21 @@ unsafe fn ir_compute_live_sets(
     ir_list_init(&mut fuse_queue, 16);
     ir_list_init(&mut block_queue, 256);
     let mut i = (*ctx).insns_count - 1;
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         let v = vreg_of(ctx, i);
-        if v != 0 {
+        if php_zend_type_core::value_is_nonzero(v) {
             let def_block = *(*ctx).cfg_map.offset(i as isize);
             let use_list = (*ctx).use_lists.offset(i as isize);
             let mut n = (*use_list).count;
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 let use_ = *p;
                 let insn = base(ctx, use_);
                 if (*insn).op == IR_PHI {
                     let mut nn = (*insn).inputs_count as i32 - 1;
                     let mut pp = (insn as *mut ir_ref).add(2);
                     let mut q = (base(ctx, (*insn).op1) as *mut ir_ref).add(1);
-                    while nn > 0 {
+                    while php_zend_type_core::value_is_positive(nn) {
                         if *pp == i {
                             let pred_block = *(*ctx).cfg_map.offset(*q as isize);
                             if ir_live_out_top(ctx, live_outs, live_lists, pred_block) != v {
@@ -2236,13 +2236,13 @@ unsafe fn ir_compute_live_sets(
                         q = q.add(1);
                         nn -= 1;
                     }
-                } else if !(*ctx).rules.is_null() && rule_of(ctx, use_) & IR_FUSED != 0 {
+                } else if php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) && rule_of(ctx, use_) & IR_FUSED != 0 {
                     let mut use2 = use_;
                     loop {
                         let use_list2 = (*ctx).use_lists.offset(use2 as isize);
                         let mut n2 = (*use_list2).count;
                         let mut p2 = (*ctx).use_edges.offset((*use_list2).refs as isize);
-                        while n2 > 0 {
+                        while php_zend_type_core::value_is_positive(n2) {
                             let use3 = *p2;
                             if rule_of(ctx, use3) & IR_FUSED != 0 {
                                 ir_list_push(&mut fuse_queue, use3);
@@ -2281,7 +2281,7 @@ unsafe fn ir_compute_live_sets(
                     let insn = base(ctx, (*bb).start);
                     debug_assert!((*insn).op == IR_ENTRY);
                     debug_assert!(
-                        (*insn).op3 >= 0 && (*insn).op3 < (*ctx).entries_count as ir_ref
+                        php_zend_type_core::value_is_nonnegative((*insn).op3) && (*insn).op3 < (*ctx).entries_count as ir_ref
                     );
                     if (*live_lists).len >= (*live_lists).a.size {
                         ir_array_grow(&mut (*live_lists).a, (*live_lists).a.size + 1024);
@@ -2293,7 +2293,7 @@ unsafe fn ir_compute_live_sets(
                     continue;
                 }
                 let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     let pred_block = *p;
                     if ir_live_out_top(ctx, live_outs, live_lists, pred_block) != v {
                         ir_live_out_push(ctx, live_outs, live_lists, pred_block, v);
@@ -2324,28 +2324,28 @@ unsafe fn ir_add_osr_entry_loads(
     let mut ok = true;
     let mut count: i32 = 0;
     let mut list = (*ctx).osr_entry_loads as *mut ir_list;
-    while pos != 0 {
+    while php_zend_type_core::value_is_nonzero(pos) {
         let i = ir_list_at(live_lists, pos);
         pos = ir_list_at(live_lists, pos - 1) as u32;
         let use_pos = (*ival_at(ctx, i as u32)).use_pos;
-        let mut ref_ = if (*use_pos).hint_ref < 0 {
+        let mut ref_ = if php_zend_type_core::value_is_negative((*use_pos).hint_ref) {
             -(*use_pos).hint_ref
         } else {
             ir_live_pos_to_ref((*use_pos).pos)
         };
-        if (*use_pos).op_num != 0 {
+        if php_zend_type_core::value_is_nonzero((*use_pos).op_num) {
             ref_ = ops_of(base(ctx, ref_), (*use_pos).op_num as i32);
         }
         if (*base(ctx, ref_)).op == IR_PARAM {
             continue;
         }
-        if !(*ctx).binding.is_null() {
+        if php_zend_type_core::ptr_is_present((*ctx).binding.is_null()) {
             let var = ir_binding_find(ctx, ref_);
-            if var < 0 {
-                if count == 0 {
+            if php_zend_type_core::value_is_negative(var) {
+                if php_zend_type_core::value_is_zero(count) {
                     (*bb).flags &= !IR_BB_EMPTY;
                     (*bb).flags |= IR_BB_OSR_ENTRY_LOADS;
-                    if (*ctx).osr_entry_loads.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*ctx).osr_entry_loads.is_null()) {
                         list = ir_mem_malloc(core::mem::size_of::<ir_list>()) as *mut ir_list;
                         (*ctx).osr_entry_loads = list as *mut c_void;
                         ir_list_init(list, 16);
@@ -2371,7 +2371,7 @@ unsafe fn ir_add_osr_entry_loads(
     if !ok {
         debug_assert!(false);
     }
-    if count != 0 {
+    if php_zend_type_core::value_is_nonzero(count) {
         ir_list_set(
             list,
             ir_list_len((*ctx).osr_entry_loads as *mut ir_list) - (count as u32 + 1),
@@ -2395,16 +2395,16 @@ unsafe fn ir_add_fusion_ranges(
     let mut stack_pos: i32 = 0;
     let pos = live_pos_from_ref(ref_);
     loop {
-        debug_assert!(input > 0 && rule_of(ctx, input) & IR_FUSED != 0);
+        debug_assert!(php_zend_type_core::value_is_positive(input) && rule_of(ctx, input) & IR_FUSED != 0);
         let mut constraints = ir_target_constraints::zeroed();
         let def_flags: u32;
         if rule_of(ctx, input) & IR_SIMPLE == 0 {
             def_flags = ir_get_target_constraints(ctx, input, &mut constraints) as u32;
             let mut n = constraints.tmps_count as i32;
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 n -= 1;
                 let tmp = constraints.tmp_regs[n as usize];
-                if tmp.type_ != 0 {
+                if php_zend_type_core::value_is_nonzero(tmp.type_) {
                     ir_add_tmp(ctx, ref_, input, tmp.num as i32, tmp);
                 } else {
                     ir_add_fixed_live_range(
@@ -2430,9 +2430,9 @@ unsafe fn ir_add_fusion_ranges(
         while j <= n {
             debug_assert!(ir_opnd_kind(flags, j) == IR_OPND_DATA);
             let child = ops_of(insn, j);
-            if child > 0 {
+            if php_zend_type_core::value_is_positive(child) {
                 let v = vreg_of(ctx, child);
-                if v != 0 {
+                if php_zend_type_core::value_is_nonzero(v) {
                     let reg = if j < constraints.hints_count as i32 {
                         constraints.hints[j as usize]
                     } else {
@@ -2466,7 +2466,7 @@ unsafe fn ir_add_fusion_ranges(
             }
             j += 1;
         }
-        if stack_pos == 0 {
+        if php_zend_type_core::value_is_zero(stack_pos) {
             break;
         }
         stack_pos -= 1;
@@ -2478,10 +2478,10 @@ unsafe fn ir_add_fusion_ranges(
 /// variant).
 #[no_mangle]
 pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
-    if (*ctx).flags2 & IR_LINEAR == 0 || (*ctx).vregs.is_null() {
+    if (*ctx).flags2 & IR_LINEAR == 0 || php_zend_type_core::ptr_is_absent((*ctx).vregs.is_null()) {
         return 0;
     }
-    if !(*ctx).rules.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) {
         (*ctx).regs = ir_mem_malloc(
             core::mem::size_of::<ir_regs>() * (*ctx).insns_count as usize,
         ) as *mut ir_regs;
@@ -2497,7 +2497,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
         ((*ctx).vregs_count + 1 + IR_REG_SET_NUM) as usize,
         core::mem::size_of::<*mut ir_live_interval>(),
     ) as *mut *mut ir_live_interval;
-    if (*ctx).arena.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).arena.is_null()) {
         (*ctx).arena = ir_arena_create(16 * 1024);
     }
     let live_outs = ir_mem_calloc(
@@ -2513,11 +2513,11 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
     ) as *mut u32;
 
     let mut b = (*ctx).cfg_blocks_count;
-    while b > 0 {
+    while php_zend_type_core::value_is_positive(b) {
         let bb = bb_at(ctx, b);
         debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
         let mut n = *live_outs.add(b as usize);
-        while n != 0 {
+        while php_zend_type_core::value_is_nonzero(n) {
             let i = ir_list_at(&live_lists, n) as u32;
             *live_in_block.add(i as usize) = b;
             ir_add_prev_live_range(
@@ -2528,23 +2528,23 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
             );
             n = ir_list_at(&live_lists, n - 1) as u32;
         }
-        if (*bb).successors_count == 1 {
+        if php_zend_type_core::value_is_one((*bb).successors_count) {
             let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
             let succ_bb = bb_at(ctx, succ);
             if (*succ_bb).flags & IR_BB_HAS_PHI != 0 {
                 let use_list = (*ctx).use_lists.offset((*succ_bb).start as isize);
                 let k = ir_phi_input_number(ctx, succ_bb, b) as i32;
-                debug_assert!(k != 0);
+                debug_assert!(php_zend_type_core::value_is_nonzero(k));
                 let mut nn = (*use_list).count;
                 let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-                while nn > 0 {
+                while php_zend_type_core::value_is_positive(nn) {
                     let use_ = *p;
                     let insn = base(ctx, use_);
                     if (*insn).op == IR_PHI {
                         let input = ops_of(insn, k);
-                        if input > 0 {
+                        if php_zend_type_core::value_is_positive(input) {
                             let v = vreg_of(ctx, input);
-                            if v != 0 {
+                            if php_zend_type_core::value_is_nonzero(v) {
                                 let ival = ival_at(ctx, v);
                                 ir_add_phi_use(ctx, ival, k, def_live_pos((*bb).end), use_);
                             }
@@ -2563,7 +2563,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
         while ref_ > (*bb).start {
             let mut constraints = ir_target_constraints::zeroed();
             let def_flags: u32;
-            if !(*ctx).rules.is_null() {
+            if php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) {
                 if rule_of(ctx, ref_) & (IR_FUSED | IR_SKIPPED) != 0 {
                     if ((rule_of(ctx, ref_) & IR_RULE_MASK) == IR_VAR as u32
                         || (rule_of(ctx, ref_) & IR_RULE_MASK) == IR_ALLOCA as u32)
@@ -2580,10 +2580,10 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
                 }
                 def_flags = ir_get_target_constraints(ctx, ref_, &mut constraints) as u32;
                 let mut nn = constraints.tmps_count as i32;
-                while nn > 0 {
+                while php_zend_type_core::value_is_positive(nn) {
                     nn -= 1;
                     let tmp = constraints.tmp_regs[nn as usize];
-                    if tmp.type_ != 0 {
+                    if php_zend_type_core::value_is_nonzero(tmp.type_) {
                         ir_add_tmp(ctx, ref_, ref_, tmp.num as i32, tmp);
                     } else {
                         ir_add_fixed_live_range(
@@ -2601,7 +2601,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
             }
             insn = base(ctx, ref_);
             let v = vreg_of(ctx, ref_);
-            if v != 0 {
+            if php_zend_type_core::value_is_nonzero(v) {
                 if (*insn).op != IR_PHI {
                     let def_pos: ir_live_pos;
                     let mut hint_ref: ir_ref = 0;
@@ -2643,7 +2643,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
                     ir_add_use(ctx, ival, 0, def_pos, reg, def_flags as u8, hint_ref);
                 } else {
                     let mut ival = ival_at(ctx, v);
-                    if ival.is_null() {
+                    if php_zend_type_core::ptr_is_absent(ival.is_null()) {
                         ival = ir_add_live_range(
                             ctx,
                             v as i32,
@@ -2670,9 +2670,9 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
                 let mut j: i32 = 2;
                 while j <= (*insn).inputs_count as i32 {
                     let input = ops_of(insn, j);
-                    if input > 0 {
+                    if php_zend_type_core::value_is_positive(input) {
                         let vv = vreg_of(ctx, input);
-                        debug_assert!(vv != 0);
+                        debug_assert!(php_zend_type_core::value_is_nonzero(vv));
                         let mut use_pos = use_live_pos(next);
                         let ival: *mut ir_live_interval;
                         if *live_in_block.add(vv as usize) != b {
@@ -2696,7 +2696,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
             }
             debug_assert!(
                 (*insn).op != IR_PHI
-                    && ((*ctx).rules.is_null()
+                    && (php_zend_type_core::ptr_is_absent((*ctx).rules.is_null())
                         || rule_of(ctx, ref_) & (IR_FUSED | IR_SKIPPED) == 0)
             );
             let flags = op_flags((*insn).op);
@@ -2712,9 +2712,9 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
                     IR_REG_NONE
                 };
                 let mut hint_ref: ir_ref = 0;
-                if input > 0 {
+                if php_zend_type_core::value_is_positive(input) {
                     let vv = vreg_of(ctx, input);
-                    if vv != 0 {
+                    if php_zend_type_core::value_is_nonzero(vv) {
                         let mut use_pos = use_live_pos(ref_);
                         if reg != IR_REG_NONE {
                             use_pos = load_live_pos(ref_);
@@ -2725,7 +2725,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
                                 use_pos + IR_USE_SUB_REF,
                             );
                         } else if def_flags & IR_DEF_REUSES_OP1_REG != 0 {
-                            if j == 1 {
+                            if php_zend_type_core::value_is_one(j) {
                                 if def_flags & IR_DEF_CONFLICTS_WITH_INPUT_REGS != 0 {
                                     use_pos = use_live_pos(ref_);
                                 } else {
@@ -2759,7 +2759,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
                             hint_ref,
                         );
                     } else {
-                        if !(*ctx).rules.is_null() {
+                        if php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) {
                             if rule_of(ctx, input) & (IR_FUSED | IR_SKIPPED) == IR_FUSED {
                                 ir_add_fusion_ranges(ctx, ref_, input, bb, live_in_block, b);
                             } else if rule_of(ctx, input) == (IR_SKIPPED | IR_RLOAD as u32) {
@@ -2791,12 +2791,12 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
         }
         b -= 1;
     }
-    if !(*ctx).entries.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).entries.is_null()) {
         let mut i: u32 = 0;
         while i < (*ctx).entries_count {
             let b = *(*ctx).entries.add(i as usize);
             let bb = bb_at(ctx, b);
-            debug_assert!((*bb).predecessors_count == 1);
+            debug_assert!(php_zend_type_core::value_is_one((*bb).predecessors_count));
             ir_add_osr_entry_loads(
                 ctx,
                 bb,
@@ -2806,7 +2806,7 @@ pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
             );
             i += 1;
         }
-        if !(*ctx).osr_entry_loads.is_null() {
+        if php_zend_type_core::ptr_is_present((*ctx).osr_entry_loads.is_null()) {
             ir_list_push((*ctx).osr_entry_loads as *mut ir_list, 0);
         }
     }
@@ -2827,13 +2827,13 @@ unsafe fn ir_ivals_overlap(
                 return core::cmp::max((*lrg1).start, (*lrg2).start);
             } else {
                 lrg2 = (*lrg2).next;
-                if lrg2.is_null() {
+                if php_zend_type_core::ptr_is_absent(lrg2.is_null()) {
                     return 0;
                 }
             }
         } else {
             lrg1 = (*lrg1).next;
-            if lrg1.is_null() {
+            if php_zend_type_core::ptr_is_absent(lrg1.is_null()) {
                 return 0;
             }
         }
@@ -2853,17 +2853,17 @@ unsafe fn ir_ivals_inside(
     mut child: *mut ir_live_range,
 ) -> bool {
     loop {
-        while !parent.is_null() && (*parent).end < (*child).start {
+        while php_zend_type_core::ptr_is_present(parent.is_null()) && (*parent).end < (*child).start {
             parent = (*parent).next;
         }
-        if parent.is_null()
+        if php_zend_type_core::ptr_is_absent(parent.is_null())
             || (*parent).start > (*child).start
             || (*parent).end < (*child).end
         {
             return false;
         }
         child = (*child).next;
-        if child.is_null() {
+        if php_zend_type_core::ptr_is_absent(child.is_null()) {
             break;
         }
     }
@@ -2886,7 +2886,7 @@ unsafe fn ir_vregs_join(ctx: *mut ir_ctx, r1: u32, r2: u32) {
     let mut live_range: *mut ir_live_range = &mut (*ival).range;
     ir_add_live_range(ctx, r1 as i32, (*live_range).start, (*live_range).end);
     live_range = (*live_range).next;
-    while !live_range.is_null() {
+    while php_zend_type_core::ptr_is_present(live_range.is_null()) {
         let next = (*live_range).next;
         (*live_range).next = (*ctx).unused_ranges;
         (*ctx).unused_ranges = live_range;
@@ -2896,14 +2896,14 @@ unsafe fn ir_vregs_join(ctx: *mut ir_ctx, r1: u32, r2: u32) {
     // merge sorted use_pos lists
     let mut prev: *mut *mut ir_use_pos = &mut (*ival_at(ctx, r1)).use_pos;
     let mut use_pos = (*ival).use_pos;
-    while !use_pos.is_null() {
-        if (*use_pos).hint_ref > 0 && vreg_of(ctx, (*use_pos).hint_ref) == r1 {
+    while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
+        if php_zend_type_core::value_is_positive((*use_pos).hint_ref) && vreg_of(ctx, (*use_pos).hint_ref) == r1 {
             (*use_pos).hint_ref = 0;
         }
-        while !(*prev).is_null()
+        while php_zend_type_core::ptr_is_present((*prev).is_null())
             && ((**prev).pos < (*use_pos).pos
                 || ((**prev).pos == (*use_pos).pos
-                    && ((*use_pos).op_num == 0
+                    && (php_zend_type_core::value_is_zero((*use_pos).op_num)
                         || ((**prev).op_num != 0
                             && (**prev).op_num < (*use_pos).op_num))))
         {
@@ -2919,8 +2919,8 @@ unsafe fn ir_vregs_join(ctx: *mut ir_ctx, r1: u32, r2: u32) {
         use_pos = next_pos;
     }
     let mut use_pos = *prev;
-    while !use_pos.is_null() {
-        if (*use_pos).hint_ref > 0 && vreg_of(ctx, (*use_pos).hint_ref) == r2 {
+    while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
+        if php_zend_type_core::value_is_positive((*use_pos).hint_ref) && vreg_of(ctx, (*use_pos).hint_ref) == r2 {
             (*use_pos).hint_ref = 0;
         }
         use_pos = (*use_pos).next;
@@ -3024,7 +3024,7 @@ unsafe fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
     (*insn).op2 = tmp;
     let ival = ival_at(ctx, vreg_of(ctx, (*insn).op1));
     let mut p = (*ival).use_pos;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         if (*p).pos == pos {
             (*p).pos = load_pos;
             (*p).op_num = 1;
@@ -3035,20 +3035,20 @@ unsafe fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
     }
     let ival = ival_at(ctx, vreg_of(ctx, i));
     let mut p = (*ival).use_pos;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         if (*p).pos == load_pos {
             (*p).hint_ref = (*insn).op1;
             break;
         }
         p = (*p).next;
     }
-    if (*insn).op2 > 0 && vreg_of(ctx, (*insn).op2) != 0 {
+    if php_zend_type_core::value_is_positive((*insn).op2) && vreg_of(ctx, (*insn).op2) != 0 {
         let ival = ival_at(ctx, vreg_of(ctx, (*insn).op2));
         let mut r: *mut ir_live_range = &mut (*ival).range;
-        while !r.is_null() {
+        while php_zend_type_core::ptr_is_present(r.is_null()) {
             if (*r).end == load_pos {
                 (*r).end = pos;
-                if (*r).next.is_null() {
+                if php_zend_type_core::ptr_is_absent((*r).next.is_null()) {
                     (*ival).end = pos;
                 }
                 break;
@@ -3056,7 +3056,7 @@ unsafe fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
             r = (*r).next;
         }
         let mut p = (*ival).use_pos;
-        while !p.is_null() {
+        while php_zend_type_core::ptr_is_present(p.is_null()) {
             if (*p).pos == load_pos {
                 (*p).pos = pos;
                 (*p).op_num = 2;
@@ -3066,7 +3066,7 @@ unsafe fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
             p = (*p).next;
         }
     }
-    if !p1.is_null() && !p2.is_null() {
+    if php_zend_type_core::ptr_is_present(p1.is_null()) && php_zend_type_core::ptr_is_present(p2.is_null()) {
         let tmp = (*p1).flags;
         (*p1).flags = (*p2).flags;
         (*p2).flags = tmp;
@@ -3078,7 +3078,7 @@ unsafe fn ir_hint_conflict(ctx: *mut ir_ctx, ref_: ir_ref, use_: i32, def: i32) 
     let mut r1: ir_reg = IR_REG_NONE;
     let mut r2: ir_reg = IR_REG_NONE;
     let mut p = (*ival_at(ctx, use_ as u32)).use_pos;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         if ir_live_pos_to_ref((*p).pos) == ref_ {
             break;
         }
@@ -3088,7 +3088,7 @@ unsafe fn ir_hint_conflict(ctx: *mut ir_ctx, ref_: ir_ref, use_: i32, def: i32) 
         p = (*p).next;
     }
     let mut p = (*ival_at(ctx, def as u32)).use_pos;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         if ir_live_pos_to_ref((*p).pos) > ref_ && (*p).hint != IR_REG_NONE {
             r2 = (*p).hint;
             break;
@@ -3121,10 +3121,10 @@ unsafe fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) 
         {
             return 0;
         }
-        while !r.is_null() {
+        while php_zend_type_core::ptr_is_present(r.is_null()) {
             if (*r).end == pos {
                 (*r).end = load_pos;
-                if (*r).next.is_null() {
+                if php_zend_type_core::ptr_is_absent((*r).next.is_null()) {
                     (*ival).end = load_pos;
                 }
                 if ir_vregs_overlap(ctx, vreg_of(ctx, (*insn).op2), vreg_of(ctx, i)) == 0
@@ -3139,7 +3139,7 @@ unsafe fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) 
                     return 1;
                 } else {
                     (*r).end = pos;
-                    if (*r).next.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*r).next.is_null()) {
                         (*ival).end = pos;
                     }
                 }
@@ -3173,7 +3173,7 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
                     k as i32 == (*base(ctx, (*bb).start)).inputs_count as i32
                 );
                 let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     let use_ = *p;
                     let insn = base(ctx, use_);
                     if (*insn).op == IR_PHI {
@@ -3188,7 +3188,7 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
                                     (*bb_at(ctx, pred_b)).loop_depth;
                                 count += 1;
                             }
-                            if k == 0 {
+                            if php_zend_type_core::value_is_zero(k) {
                                 break;
                             }
                         }
@@ -3208,11 +3208,11 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
         core::mem::size_of::<ir_coalesce_block>(),
         ir_block_cmp,
     );
-    while count > 0 {
+    while php_zend_type_core::value_is_positive(count) {
         count -= 1;
         let b = (*list.add(count as usize)).b;
         let bb = bb_at(ctx, b);
-        debug_assert!((*bb).successors_count == 1);
+        debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
         let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
         let succ_bb = bb_at(ctx, succ);
         debug_assert!((*succ_bb).predecessors_count > 1);
@@ -3220,12 +3220,12 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
         let use_list = (*ctx).use_lists.offset((*succ_bb).start as isize);
         let mut n = (*use_list).count;
         let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-        while n > 0 {
+        while php_zend_type_core::value_is_positive(n) {
             let use_ = *p;
             let insn = base(ctx, use_);
             if (*insn).op == IR_PHI {
                 let input = ops_of(insn, k);
-                if input > 0 && vreg_of(ctx, input) != 0 {
+                if php_zend_type_core::value_is_positive(input) && vreg_of(ctx, input) != 0 {
                     let v1 = vreg_of(ctx, input);
                     let v2 = vreg_of(ctx, use_);
                     if v1 == v2 {
@@ -3235,7 +3235,7 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
                         compact = true;
                     } else {
                         let mut coalesced_via_swap = false;
-                        if !(*ctx).rules.is_null()
+                        if php_zend_type_core::ptr_is_present((*ctx).rules.is_null())
                             && rule_of(ctx, input) & IR_MAY_SWAP != 0
                         {
                             let input_insn = base(ctx, input);
@@ -3255,18 +3255,18 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
                                         break;
                                     }
                                     r = (*r).next;
-                                    if r.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(r.is_null()) {
                                         break;
                                     }
                                 }
-                                if !r.is_null() {
+                                if php_zend_type_core::ptr_is_present(r.is_null()) {
                                     (*r).end = load_live_pos(input);
-                                    if (*r).next.is_null() {
+                                    if php_zend_type_core::ptr_is_absent((*r).next.is_null()) {
                                         (*ival_at(ctx, v2)).end = load_live_pos(input);
                                     }
                                     if ir_vregs_overlap(ctx, v1, v2) != 0 {
                                         (*r).end = use_live_pos(input);
-                                        if (*r).next.is_null() {
+                                        if php_zend_type_core::ptr_is_absent((*r).next.is_null()) {
                                             (*ival_at(ctx, v2)).end = use_live_pos(input);
                                         }
                                     } else {
@@ -3295,7 +3295,7 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
     }
     ir_mem_free(list as *mut c_void);
     ir_hint_propagation(ctx);
-    if !(*ctx).rules.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) {
         let mut i: ir_ref = 1;
         while i < (*ctx).insns_count {
             let rule = rule_of(ctx, i);
@@ -3308,24 +3308,24 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
                         && (*(*ival_at(ctx, vreg_of(ctx, i))).use_pos).flags
                             & (IR_DEF_REUSES_OP1_REG as u8)
                             != 0
-                        && (*insn).op2 > 0
-                        && (*insn).op1 > 0
+                        && php_zend_type_core::value_is_positive((*insn).op2)
+                        && php_zend_type_core::value_is_positive((*insn).op1)
                         && (*insn).op1 != (*insn).op2
                     {
                         ir_try_swap_operands(ctx, i, insn);
                     }
                 } else {
                     debug_assert!(rule & IR_MAY_REUSE != 0);
-                    if (*insn).op1 > 0
+                    if php_zend_type_core::value_is_positive((*insn).op1)
                         && vreg_of(ctx, (*insn).op1) != 0
                         && vreg_of(ctx, i) != vreg_of(ctx, (*insn).op1)
                         && ir_vregs_inside(ctx, vreg_of(ctx, (*insn).op1), vreg_of(ctx, i))
                     {
                         let mut skip = false;
-                        if !(*ctx).binding.is_null() {
+                        if php_zend_type_core::ptr_is_present((*ctx).binding.is_null()) {
                             let b1 = ir_binding_find(ctx, i);
                             let b2 = ir_binding_find(ctx, (*insn).op1);
-                            if b1 != 0 && b1 != b2 {
+                            if php_zend_type_core::value_is_nonzero(b1) && b1 != b2 {
                                 skip = true;
                             }
                         }
@@ -3404,7 +3404,7 @@ pub unsafe extern "C" fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
                 );
                 k += 1;
                 let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-                while n > 0 {
+                while php_zend_type_core::value_is_positive(n) {
                     let use_ = *p;
                     let insn = base(ctx, use_);
                     if (*insn).op == IR_PHI {
@@ -3447,7 +3447,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
     if (*bb).flags & IR_BB_DESSA_MOVES == 0 {
         return 0;
     }
-    debug_assert!((*bb).successors_count == 1);
+    debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
     let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
     let succ_bb = bb_at(ctx, succ);
     debug_assert!((*succ_bb).predecessors_count > 1);
@@ -3463,7 +3463,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
     let todo = ir_bitset_malloc(((*ctx).vregs_count + 1) as u32);
     let mut i = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         let ref_ = *p;
         let insn = base(ctx, ref_);
         if (*insn).op == IR_PHI {
@@ -3484,7 +3484,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
         p = p.add(1);
         i -= 1;
     }
-    if n > 0 {
+    if php_zend_type_core::value_is_positive(n) {
         *src = 0;
         *dst = 0;
         let ready = ir_bitset_malloc(((*ctx).vregs_count + 1) as u32);
@@ -3493,7 +3493,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
         let mut idx: u32 = 0;
         while idx < len {
             let mut x = *set_ptr;
-            while x != 0 {
+            while php_zend_type_core::value_is_nonzero(x) {
                 let d = (IR_BITSET_BITS * idx + x.trailing_zeros()) as isize;
                 x &= x - 1;
                 let ref_ = *dst.offset(d);
@@ -3511,7 +3511,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
         let mut idx: u32 = 0;
         while idx < len {
             let mut x = *set_ptr;
-            while x != 0 {
+            while php_zend_type_core::value_is_nonzero(x) {
                 let i = (IR_BITSET_BITS * idx + x.trailing_zeros()) as isize;
                 x &= x - 1;
                 if *loc.offset(i) == 0 {
@@ -3523,7 +3523,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
         }
         loop {
             let mut bb2 = ir_bitset_pop_first(ready, len);
-            while bb2 >= 0 {
+            while php_zend_type_core::value_is_nonnegative(bb2) {
                 let a = *pred.offset(bb2 as isize);
                 let c = *loc.offset(a as isize);
                 emit_copy.unwrap()(
@@ -3542,7 +3542,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
                 bb2 = ir_bitset_pop_first(ready, len);
             }
             let bb2 = ir_bitset_pop_first(todo, len);
-            if bb2 < 0 {
+            if php_zend_type_core::value_is_negative(bb2) {
                 break;
             }
             debug_assert!(bb2 != *loc.offset(*pred.offset(bb2 as isize) as isize));
@@ -3563,7 +3563,7 @@ pub unsafe extern "C" fn ir_gen_dessa_moves(
     if have_constants_or_addresses {
         let mut i = (*use_list).count;
         let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-        while i > 0 {
+        while php_zend_type_core::value_is_positive(i) {
             let ref_ = *p;
             let insn = base(ctx, ref_);
             if (*insn).op == IR_PHI {
@@ -3587,7 +3587,7 @@ unsafe fn ir_ival_covers(ival: *mut ir_live_interval, position: ir_live_pos) -> 
             return position >= (*live_range).start;
         }
         live_range = (*live_range).next;
-        if live_range.is_null() {
+        if php_zend_type_core::ptr_is_absent(live_range.is_null()) {
             break;
         }
     }
@@ -3601,7 +3601,7 @@ unsafe fn ir_ival_has_hole_between(
     to: ir_live_pos,
 ) -> bool {
     let mut r: *mut ir_live_range = &mut (*ival).range;
-    while !r.is_null() {
+    while php_zend_type_core::ptr_is_present(r.is_null()) {
         if from < (*r).start {
             return true;
         } else if to <= (*r).end {
@@ -3620,7 +3620,7 @@ unsafe fn ir_last_use_pos_before(
 ) -> ir_live_pos {
     let mut ret: ir_live_pos = 0;
     let mut p = (*ival).use_pos;
-    while !p.is_null() && (*p).pos <= pos {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && (*p).pos <= pos {
         if (*p).flags & flags != 0 {
             ret = (*p).pos;
         }
@@ -3636,16 +3636,16 @@ unsafe fn ir_first_use_pos_after(
     flags: u8,
 ) -> ir_live_pos {
     let mut p = (*ival).use_pos;
-    while !p.is_null() && (*p).pos < pos {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && (*p).pos < pos {
         p = (*p).next;
     }
-    if !p.is_null() && (*p).pos == pos && (*p).op_num != 0 {
+    if php_zend_type_core::ptr_is_present(p.is_null()) && (*p).pos == pos && php_zend_type_core::value_is_nonzero((*p).op_num) {
         p = (*p).next;
     }
-    while !p.is_null() && (*p).flags & flags == 0 {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && (*p).flags & flags == 0 {
         p = (*p).next;
     }
-    if !p.is_null() {
+    if php_zend_type_core::ptr_is_present(p.is_null()) {
         (*p).pos
     } else {
         0x7fffffff
@@ -3656,9 +3656,9 @@ unsafe fn ir_first_use_pos_after(
 unsafe fn ir_block_from_live_pos(ctx: *mut ir_ctx, pos: ir_live_pos) -> *mut ir_block {
     let mut ref_ = ir_live_pos_to_ref(pos);
     let mut b = *(*ctx).cfg_map.offset(ref_ as isize);
-    while b == 0 {
+    while php_zend_type_core::value_is_zero(b) {
         ref_ -= 1;
-        debug_assert!(ref_ > 0);
+        debug_assert!(php_zend_type_core::value_is_positive(ref_));
         b = *(*ctx).cfg_map.offset(ref_ as isize);
     }
     debug_assert!(b <= (*ctx).cfg_blocks_count);
@@ -3685,13 +3685,13 @@ unsafe fn ir_find_optimal_split_position(
     if min_bb == max_bb || ir_ival_has_hole_between(ival, min_pos, max_pos) {
         return if prefer_max { max_pos } else { min_pos };
     }
-    if (*max_bb).loop_depth > 0 {
+    if php_zend_type_core::value_is_positive((*max_bb).loop_depth) {
         loop {
             let mut bb: *mut ir_block;
             if (*max_bb).flags & IR_BB_LOOP_HEADER != 0 {
                 bb = max_bb;
             } else {
-                debug_assert!((*max_bb).loop_header != 0);
+                debug_assert!(php_zend_type_core::value_is_nonzero((*max_bb).loop_header));
                 bb = bb_at(ctx, (*max_bb).loop_header);
             }
             bb = bb_at(ctx, (*bb).dom_parent);
@@ -3699,7 +3699,7 @@ unsafe fn ir_find_optimal_split_position(
                 break;
             }
             max_bb = bb;
-            if (*max_bb).loop_depth == 0 {
+            if php_zend_type_core::value_is_zero((*max_bb).loop_depth) {
                 break;
             }
         }
@@ -3724,11 +3724,11 @@ unsafe fn ir_split_interval_at(
     (*ctx).flags2 |= IR_RA_HAVE_SPLITS;
     let mut p: *mut ir_live_range = &mut (*ival).range;
     let mut prev: *mut ir_live_range = core::ptr::null_mut();
-    while !p.is_null() && pos >= (*p).end {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && pos >= (*p).end {
         prev = p;
         p = (*prev).next;
     }
-    debug_assert!(!p.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present(p.is_null()));
     if pos < (*p).start {
         pos = (*p).start;
     }
@@ -3736,22 +3736,22 @@ unsafe fn ir_split_interval_at(
     let mut prev_use_pos: *mut ir_use_pos = core::ptr::null_mut();
     (*ival).flags &= !(IR_LIVE_INTERVAL_HAS_HINT_REGS | IR_LIVE_INTERVAL_HAS_HINT_REFS);
     if (*p).start == pos {
-        while !use_pos.is_null() && pos > (*use_pos).pos {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) && pos > (*use_pos).pos {
             if (*use_pos).hint != IR_REG_NONE {
                 (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
             }
-            if (*use_pos).hint_ref > 0 {
+            if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
                 (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REFS;
             }
             prev_use_pos = use_pos;
             use_pos = (*use_pos).next;
         }
     } else {
-        while !use_pos.is_null() && pos >= (*use_pos).pos {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) && pos >= (*use_pos).pos {
             if (*use_pos).hint != IR_REG_NONE {
                 (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
             }
-            if (*use_pos).hint_ref > 0 {
+            if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
                 (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REFS;
             }
             prev_use_pos = use_pos;
@@ -3771,7 +3771,7 @@ unsafe fn ir_split_interval_at(
     (*child).range.end = (*p).end;
     (*child).range.next = (*p).next;
     (*child).end = (*ival).end;
-    (*child).use_pos = if !prev_use_pos.is_null() {
+    (*child).use_pos = if php_zend_type_core::ptr_is_present(prev_use_pos.is_null()) {
         (*prev_use_pos).next
     } else {
         use_pos
@@ -3788,17 +3788,17 @@ unsafe fn ir_split_interval_at(
         (*ival).end = pos;
         (*p).next = core::ptr::null_mut();
     }
-    if !prev_use_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(prev_use_pos.is_null()) {
         (*prev_use_pos).next = core::ptr::null_mut();
     } else {
         (*ival).use_pos = core::ptr::null_mut();
     }
     let mut use_pos = (*child).use_pos;
-    while !use_pos.is_null() {
+    while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
         if (*use_pos).hint != IR_REG_NONE {
             (*child).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
         }
-        if (*use_pos).hint_ref > 0 {
+        if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
             (*child).flags |= IR_LIVE_INTERVAL_HAS_HINT_REFS;
         }
         use_pos = (*use_pos).next;
@@ -3809,9 +3809,9 @@ unsafe fn ir_split_interval_at(
 /// ir_allocate_small_spill_slot (ir_ra.c:2560-2659).
 unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
     let data = (*ctx).data as *mut ir_reg_alloc_data;
-    debug_assert!(size == 0 || size == 1 || size == 2 || size == 4 || size == 8);
+    debug_assert!(php_zend_type_core::value_is_zero(size) || php_zend_type_core::value_is_one(size) || size == 2 || size == 4 || size == 8);
     let handled = |data: *mut ir_reg_alloc_data, idx: usize| -> *mut ir_live_interval {
-        if (*data).handled.is_null() {
+        if php_zend_type_core::ptr_is_absent((*data).handled.is_null()) {
             core::ptr::null_mut()
         } else {
             *(*data).handled.add(idx)
@@ -3826,7 +3826,7 @@ unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
         (*ctx).stack_frame_size += 8;
         ret
     } else if size == 4 {
-        if (*data).unused_slot_4 != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).unused_slot_4) {
             let ret = (*data).unused_slot_4;
             (*data).unused_slot_4 = 0;
             ret
@@ -3842,11 +3842,11 @@ unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
             ret
         }
     } else if size == 2 {
-        if (*data).unused_slot_2 != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).unused_slot_2) {
             let ret = (*data).unused_slot_2;
             (*data).unused_slot_2 = 0;
             ret
-        } else if (*data).unused_slot_4 != 0 {
+        } else if php_zend_type_core::value_is_nonzero((*data).unused_slot_4) {
             let ret = (*data).unused_slot_4;
             (*data).unused_slot_2 = (*data).unused_slot_4 + 2;
             (*data).unused_slot_4 = 0;
@@ -3869,17 +3869,17 @@ unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
             (*ctx).stack_frame_size += 8;
             ret
         }
-    } else if size == 1 {
-        if (*data).unused_slot_1 != 0 {
+    } else if php_zend_type_core::value_is_one(size) {
+        if php_zend_type_core::value_is_nonzero((*data).unused_slot_1) {
             let ret = (*data).unused_slot_1;
             (*data).unused_slot_1 = 0;
             ret
-        } else if (*data).unused_slot_2 != 0 {
+        } else if php_zend_type_core::value_is_nonzero((*data).unused_slot_2) {
             let ret = (*data).unused_slot_2;
             (*data).unused_slot_1 = (*data).unused_slot_2 + 1;
             (*data).unused_slot_2 = 0;
             ret
-        } else if (*data).unused_slot_4 != 0 {
+        } else if php_zend_type_core::value_is_nonzero((*data).unused_slot_4) {
             let ret = (*data).unused_slot_4;
             (*data).unused_slot_1 = (*data).unused_slot_4 + 1;
             (*data).unused_slot_2 = (*data).unused_slot_4 + 2;
@@ -3946,9 +3946,9 @@ unsafe fn ir_get_first_reg_hint(
     available: ir_regset,
 ) -> ir_reg {
     let mut use_pos = (*ival).use_pos;
-    while !use_pos.is_null() {
+    while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
         let reg = (*use_pos).hint;
-        if reg >= 0 && ir_regset_in(available, reg as i32) {
+        if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
             return reg;
         }
         use_pos = (*use_pos).next;
@@ -3965,9 +3965,9 @@ unsafe fn ir_try_allocate_preferred_reg(
 ) -> ir_reg {
     if (*ival).flags & IR_LIVE_INTERVAL_HAS_HINT_REGS != 0 {
         let mut use_pos = (*ival).use_pos;
-        while !use_pos.is_null() {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
             let reg = (*use_pos).hint;
-            if reg >= 0
+            if php_zend_type_core::value_is_nonnegative(reg)
                 && ir_regset_in(available, reg as i32)
                 && (*ival).end <= *free_until_pos.offset(reg as isize)
             {
@@ -3978,10 +3978,10 @@ unsafe fn ir_try_allocate_preferred_reg(
     }
     if (*ival).flags & IR_LIVE_INTERVAL_HAS_HINT_REFS != 0 {
         let mut use_pos = (*ival).use_pos;
-        while !use_pos.is_null() {
-            if (*use_pos).hint_ref > 0 {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
+            if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
                 let reg = (*ival_at(ctx, vreg_of(ctx, (*use_pos).hint_ref))).reg;
-                if reg >= 0
+                if php_zend_type_core::value_is_nonnegative(reg)
                     && ir_regset_in(available, reg as i32)
                     && (*ival).end <= *free_until_pos.offset(reg as isize)
                 {
@@ -4001,13 +4001,13 @@ unsafe fn ir_get_preferred_reg(
     available: ir_regset,
 ) -> ir_reg {
     let mut use_pos = (*ival).use_pos;
-    while !use_pos.is_null() {
+    while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
         let mut reg = (*use_pos).hint;
-        if reg >= 0 && ir_regset_in(available, reg as i32) {
+        if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
             return reg;
-        } else if (*use_pos).hint_ref > 0 {
+        } else if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
             reg = (*ival_at(ctx, vreg_of(ctx, (*use_pos).hint_ref))).reg;
-            if reg >= 0 && ir_regset_in(available, reg as i32) {
+            if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
                 return reg;
             }
         }
@@ -4033,12 +4033,12 @@ unsafe fn ir_add_to_unhandled(
                     == 0)
             || (pos == (*b).range.start && (*a).vreg > (*b).vreg)
     };
-    if (*unhandled).is_null() || before(ival, *unhandled) {
+    if php_zend_type_core::ptr_is_absent((*unhandled).is_null()) || before(ival, *unhandled) {
         (*ival).list_next = *unhandled;
         *unhandled = ival;
     } else {
         let mut prev = *unhandled;
-        while !(*prev).list_next.is_null() {
+        while php_zend_type_core::ptr_is_present((*prev).list_next.is_null()) {
             if before(ival, (*prev).list_next) {
                 break;
             }
@@ -4055,17 +4055,17 @@ unsafe fn ir_merge_to_unhandled(
     unhandled: *mut *mut ir_live_interval,
     mut ival: *mut ir_live_interval,
 ) {
-    if (*unhandled).is_null() {
+    if php_zend_type_core::ptr_is_absent((*unhandled).is_null()) {
         *unhandled = ival;
-        while !ival.is_null() {
+        while php_zend_type_core::ptr_is_present(ival.is_null()) {
             (*ival).list_next = (*ival).next;
             ival = (*ival).list_next;
         }
     } else {
         let mut prev: *mut *mut ir_live_interval = unhandled;
-        while !ival.is_null() {
+        while php_zend_type_core::ptr_is_present(ival.is_null()) {
             let pos = (*ival).range.start;
-            while !(*prev).is_null() && pos >= (**prev).range.start {
+            while php_zend_type_core::ptr_is_present((*prev).is_null()) && pos >= (**prev).range.start {
                 prev = &mut (**prev).list_next;
             }
             (*ival).list_next = *prev;
@@ -4082,12 +4082,12 @@ unsafe fn ir_add_to_unhandled_spill(
     ival: *mut ir_live_interval,
 ) {
     let pos = (*ival).range.start;
-    if (*unhandled).is_null() || pos <= (**unhandled).range.start {
+    if php_zend_type_core::ptr_is_absent((*unhandled).is_null()) || pos <= (**unhandled).range.start {
         (*ival).list_next = *unhandled;
         *unhandled = ival;
     } else {
         let mut prev = *unhandled;
-        while !(*prev).list_next.is_null() {
+        while php_zend_type_core::ptr_is_present((*prev).list_next.is_null()) {
             if pos <= (*(*prev).list_next).range.start {
                 break;
             }
@@ -4133,9 +4133,9 @@ unsafe fn ir_try_allocate_free_reg(
     }
     available &= !((*ctx).fixed_regset as ir_regset);
     let mut other = *active;
-    while !other.is_null() {
+    while php_zend_type_core::ptr_is_present(other.is_null()) {
         let reg = (*other).reg as i32;
-        debug_assert!(reg >= 0);
+        debug_assert!(php_zend_type_core::value_is_nonnegative(reg));
         if reg >= IR_REG_NUM as i32 {
             available &= !ir_scratch_regset[(reg - IR_REG_NUM as i32) as usize];
         } else {
@@ -4146,12 +4146,12 @@ unsafe fn ir_try_allocate_free_reg(
     let mut overlapped: ir_regset = IR_REGSET_EMPTY;
     let mut other = inactive;
     let pos = (*ival).end;
-    while !other.is_null() {
+    while php_zend_type_core::ptr_is_present(other.is_null()) {
         if (*(*other).current_range).start < pos {
             let next = ir_ivals_overlap(&mut (*ival).range, (*other).current_range);
-            if next != 0 {
+            if php_zend_type_core::value_is_nonzero(next) {
                 let reg = (*other).reg as i32;
-                debug_assert!(reg >= 0);
+                debug_assert!(php_zend_type_core::value_is_nonnegative(reg));
                 if reg >= IR_REG_NUM as i32 {
                     let mut regset =
                         available & ir_scratch_regset[(reg - IR_REG_NUM as i32) as usize];
@@ -4186,7 +4186,7 @@ unsafe fn ir_try_allocate_free_reg(
             );
             if reg != IR_REG_NONE {
                 (*ival).reg = reg;
-                if !(*unhandled).is_null() && (*ival).end > (**unhandled).range.start {
+                if php_zend_type_core::ptr_is_present((*unhandled).is_null()) && (*ival).end > (**unhandled).range.start {
                     (*ival).list_next = *active;
                     *active = ival;
                 }
@@ -4195,9 +4195,9 @@ unsafe fn ir_try_allocate_free_reg(
         }
         if (*ival).flags & IR_LIVE_INTERVAL_SPLIT_CHILD != 0 {
             let reg = (*ival_at(ctx, (*ival).vreg as u32)).reg;
-            if reg >= 0 && ir_regset_in(available, reg as i32) {
+            if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
                 (*ival).reg = reg;
-                if !(*unhandled).is_null() && (*ival).end > (**unhandled).range.start {
+                if php_zend_type_core::ptr_is_present((*unhandled).is_null()) && (*ival).end > (**unhandled).range.start {
                     (*ival).list_next = *active;
                     *active = ival;
                 }
@@ -4209,10 +4209,10 @@ unsafe fn ir_try_allocate_free_reg(
         if scratch != IR_REGSET_EMPTY {
             let mut non_conflicting = scratch;
             let mut other = *unhandled;
-            while !other.is_null() && (*other).range.start < (*ival).range.end {
+            while php_zend_type_core::ptr_is_present(other.is_null()) && (*other).range.start < (*ival).range.end {
                 if (*other).flags & IR_LIVE_INTERVAL_HAS_HINT_REGS != 0 {
                     let r = ir_get_first_reg_hint(ctx, other, non_conflicting);
-                    if r >= 0 {
+                    if php_zend_type_core::value_is_nonnegative(r) {
                         non_conflicting &= !ir_regset_of(r as i32);
                         if non_conflicting == IR_REGSET_EMPTY {
                             break;
@@ -4230,7 +4230,7 @@ unsafe fn ir_try_allocate_free_reg(
             reg = ir_regset_first(available);
         }
         (*ival).reg = reg;
-        if !(*unhandled).is_null() && (*ival).end > (**unhandled).range.start {
+        if php_zend_type_core::ptr_is_present((*unhandled).is_null()) && (*ival).end > (**unhandled).range.start {
             (*ival).list_next = *active;
             *active = ival;
         }
@@ -4279,7 +4279,7 @@ unsafe fn ir_try_allocate_free_reg(
             } else {
                 (*ival).reg = reg as ir_reg;
             }
-            if !(*unhandled).is_null() && (*ival).end > (**unhandled).range.start {
+            if php_zend_type_core::ptr_is_present((*unhandled).is_null()) && (*ival).end > (**unhandled).range.start {
                 (*ival).list_next = *active;
                 *active = ival;
             }
@@ -4307,10 +4307,10 @@ unsafe fn ir_allocate_blocked_reg(
     let next_use_pos: ir_live_pos;
     if (*ival).flags & IR_LIVE_INTERVAL_TEMP == 0 {
         let mut use_pos = (*ival).use_pos;
-        while !use_pos.is_null() && (*use_pos).flags & (IR_USE_MUST_BE_IN_REG as u8) == 0 {
+        while php_zend_type_core::ptr_is_present(use_pos.is_null()) && (*use_pos).flags & (IR_USE_MUST_BE_IN_REG as u8) == 0 {
             use_pos = (*use_pos).next;
         }
-        if use_pos.is_null() {
+        if php_zend_type_core::ptr_is_absent(use_pos.is_null()) {
             (*ctx).flags2 |= IR_RA_HAVE_SPILLS;
             return IR_REG_NONE;
         }
@@ -4352,9 +4352,9 @@ unsafe fn ir_allocate_blocked_reg(
         exit(-1);
     }
     let mut other = *active;
-    while !other.is_null() {
+    while php_zend_type_core::ptr_is_present(other.is_null()) {
         let reg = (*other).reg as i32;
-        debug_assert!(reg >= 0);
+        debug_assert!(php_zend_type_core::value_is_nonnegative(reg));
         if reg >= IR_REG_NUM as i32 {
             let mut regset =
                 available & ir_scratch_regset[(reg - IR_REG_NUM as i32) as usize];
@@ -4387,12 +4387,12 @@ unsafe fn ir_allocate_blocked_reg(
         other = (*other).list_next;
     }
     let mut other = *inactive;
-    while !other.is_null() {
+    while php_zend_type_core::ptr_is_present(other.is_null()) {
         let reg = (*other).reg as i32;
-        debug_assert!(reg >= 0);
+        debug_assert!(php_zend_type_core::value_is_nonnegative(reg));
         if reg >= IR_REG_NUM as i32 {
             let overlap = ir_ivals_overlap(&mut (*ival).range, (*other).current_range);
-            if overlap != 0 {
+            if php_zend_type_core::value_is_nonzero(overlap) {
                 let mut regset =
                     available & ir_scratch_regset[(reg - IR_REG_NUM as i32) as usize];
                 while regset != IR_REGSET_EMPTY {
@@ -4408,7 +4408,7 @@ unsafe fn ir_allocate_blocked_reg(
             }
         } else if ir_regset_in(available, reg) {
             let overlap = ir_ivals_overlap(&mut (*ival).range, (*other).current_range);
-            if overlap != 0 {
+            if php_zend_type_core::value_is_nonzero(overlap) {
                 if (*other).flags & (IR_LIVE_INTERVAL_FIXED | IR_LIVE_INTERVAL_TEMP) != 0 {
                     if overlap < next_use_pos_arr[reg as usize] {
                         next_use_pos_arr[reg as usize] = overlap;
@@ -4465,7 +4465,7 @@ unsafe fn ir_allocate_blocked_reg(
             let split_pos: ir_live_pos;
             if next_use_pos == (*ival).range.start {
                 debug_assert!(
-                    !(*ival).use_pos.is_null() && (*(*ival).use_pos).op_num == 0
+                    php_zend_type_core::ptr_is_present((*ival).use_pos.is_null()) && (*(*ival).use_pos).op_num == 0
                 );
                 split_pos = next_use_pos + 1;
             } else {
@@ -4489,7 +4489,7 @@ unsafe fn ir_allocate_blocked_reg(
                 block_pos[reg as usize] + 1,
                 (IR_USE_MUST_BE_IN_REG | IR_USE_SHOULD_BE_IN_REG) as u8,
             );
-            if split_pos == 0 {
+            if php_zend_type_core::value_is_zero(split_pos) {
                 split_pos = ir_first_use_pos_after(
                     ival,
                     block_pos[reg as usize],
@@ -4527,11 +4527,11 @@ unsafe fn ir_allocate_blocked_reg(
         let mut prev: *mut ir_live_interval = core::ptr::null_mut();
         let mut other = *active;
         let mut try_next = false;
-        while !other.is_null() {
+        while php_zend_type_core::ptr_is_present(other.is_null()) {
             if reg == (*other).reg as i32 {
                 let overlap =
                     ir_ivals_overlap(&mut (*ival).range, (*other).current_range);
-                if overlap != 0 {
+                if php_zend_type_core::value_is_nonzero(overlap) {
                     debug_assert!((*other).type_ != IR_VOID);
                     let mut split_pos = ir_last_use_pos_before(
                         other,
@@ -4539,7 +4539,7 @@ unsafe fn ir_allocate_blocked_reg(
                         (IR_USE_MUST_BE_IN_REG | IR_USE_SHOULD_BE_IN_REG) as u8,
                     );
                     let child: *mut ir_live_interval;
-                    if split_pos != 0 {
+                    if php_zend_type_core::value_is_nonzero(split_pos) {
                         split_pos = ir_find_optimal_split_position(
                             ctx,
                             other,
@@ -4549,7 +4549,7 @@ unsafe fn ir_allocate_blocked_reg(
                         );
                         if split_pos > (*other).range.start {
                             child = ir_split_interval_at(ctx, other, split_pos);
-                            if !prev.is_null() {
+                            if php_zend_type_core::ptr_is_present(prev.is_null()) {
                                 (*prev).list_next = (*other).list_next;
                             } else {
                                 *active = (*other).list_next;
@@ -4569,7 +4569,7 @@ unsafe fn ir_allocate_blocked_reg(
                     if split_pos2 > (*child).range.start && split_pos2 < (*child).end {
                         if child == other {
                             (*other).reg = IR_REG_NONE;
-                            if !prev.is_null() {
+                            if php_zend_type_core::ptr_is_present(prev.is_null()) {
                                 (*prev).list_next = (*other).list_next;
                             } else {
                                 *active = (*other).list_next;
@@ -4615,11 +4615,11 @@ unsafe fn ir_allocate_blocked_reg(
         }
         // split any inactive interval for reg
         let mut other = *inactive;
-        while !other.is_null() {
+        while php_zend_type_core::ptr_is_present(other.is_null()) {
             if reg == (*other).reg as i32 {
                 let overlap =
                     ir_ivals_overlap(&mut (*ival).range, (*other).current_range);
-                if overlap != 0 {
+                if php_zend_type_core::value_is_nonzero(overlap) {
                     debug_assert!((*other).type_ != IR_VOID);
                     let child = ir_split_interval_at(ctx, other, overlap);
                     (*other).current_range = &mut (*other).range;
@@ -4629,7 +4629,7 @@ unsafe fn ir_allocate_blocked_reg(
             other = (*other).list_next;
         }
         (*ival).reg = reg as ir_reg;
-        if !(*unhandled).is_null() && (*ival).end > (**unhandled).range.start {
+        if php_zend_type_core::ptr_is_present((*unhandled).is_null()) && (*ival).end > (**unhandled).range.start {
             (*ival).list_next = *active;
             *active = ival;
         }
@@ -4648,7 +4648,7 @@ unsafe extern "C" fn ir_fix_dessa_tmps(
 ) -> c_int {
     let bb = data as *mut ir_block;
     let mut tmp_reg = ir_tmp_reg { num: 0, type_: 0, start: 0, end: 0 };
-    if to == 0 {
+    if php_zend_type_core::value_is_zero(to) {
         if ir_is_type_int(type_) {
             tmp_reg.num = 0;
             tmp_reg.type_ = type_;
@@ -4661,7 +4661,7 @@ unsafe extern "C" fn ir_fix_dessa_tmps(
             tmp_reg.start = IR_USE_SUB_REF as i8;
             tmp_reg.end = IR_SAVE_SUB_REF as i8;
         }
-    } else if from != 0 {
+    } else if php_zend_type_core::value_is_nonzero(from) {
         if ir_is_type_int(type_) {
             tmp_reg.num = 0;
             tmp_reg.type_ = type_;
@@ -4692,18 +4692,18 @@ unsafe fn ir_ival_spill_for_fuse_load(
     let mut use_pos = (*ival).use_pos;
     if (*ival).flags & IR_LIVE_INTERVAL_MEM_PARAM != 0 {
         debug_assert!(
-            (*ival).next.is_null() && !use_pos.is_null() && (*use_pos).op_num == 0
+            php_zend_type_core::ptr_is_absent((*ival).next.is_null()) && php_zend_type_core::ptr_is_present(use_pos.is_null()) && php_zend_type_core::value_is_zero((*use_pos).op_num)
         );
         use_pos = (*use_pos).next;
-        if !use_pos.is_null()
-            && (!(*use_pos).next.is_null()
+        if php_zend_type_core::ptr_is_present(use_pos.is_null())
+            && (php_zend_type_core::ptr_is_present((*use_pos).next.is_null())
                 || (*use_pos).flags & (IR_USE_MUST_BE_IN_REG as u8) != 0)
         {
             return false;
         }
-        if !use_pos.is_null() {
+        if php_zend_type_core::ptr_is_present(use_pos.is_null()) {
             let bb = ir_block_from_live_pos(ctx, (*use_pos).pos);
-            if (*bb).loop_depth != 0 {
+            if php_zend_type_core::value_is_nonzero((*bb).loop_depth) {
                 return false;
             }
         }
@@ -4716,15 +4716,15 @@ unsafe fn ir_ival_spill_for_fuse_load(
 unsafe fn ir_assign_bound_spill_slots(ctx: *mut ir_ctx) {
     let mut b = (*(*ctx).binding).data as *mut ir_hashtab_bucket;
     let mut n = (*(*ctx).binding).count;
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         let v = vreg_of(ctx, (*b).key as ir_ref);
-        if v != 0 {
+        if php_zend_type_core::value_is_nonzero(v) {
             let ival = ival_at(ctx, v);
-            if !ival.is_null()
+            if php_zend_type_core::ptr_is_present(ival.is_null())
                 && (*ival).stack_spill_pos == -1
-                && (!(*ival).next.is_null() || (*ival).reg == IR_REG_NONE)
+                && (php_zend_type_core::ptr_is_present((*ival).next.is_null()) || (*ival).reg == IR_REG_NONE)
             {
-                debug_assert!((*b).val < 0);
+                debug_assert!(php_zend_type_core::value_is_negative((*b).val));
                 (*ival).stack_spill_pos = -(*b).val;
                 (*ival).flags |=
                     IR_LIVE_INTERVAL_SPILLED | (IR_LIVE_INTERVAL_SPILL_SPECIAL as u16);
@@ -4741,7 +4741,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
     let mut unhandled: *mut ir_live_interval = core::ptr::null_mut();
     let mut active: *mut ir_live_interval = core::ptr::null_mut();
     let mut inactive: *mut ir_live_interval = core::ptr::null_mut();
-    if (*ctx).live_intervals.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).live_intervals.is_null()) {
         return 0;
     }
     if (*ctx).flags2 & IR_LR_HAVE_DESSA_MOVES != 0 {
@@ -4755,7 +4755,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
             b += 1;
         }
     }
-    while vars != 0 {
+    while php_zend_type_core::value_is_nonzero(vars) {
         let var = vars;
         let mut insn = base(ctx, var);
         debug_assert!((*insn).op == IR_VAR || (*insn).op == IR_ALLOCA);
@@ -4766,7 +4766,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
             let use_list = (*ctx).use_lists.offset(var as isize);
             let mut n = (*use_list).count;
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 insn = base(ctx, *p);
                 if (*insn).op == IR_VADDR {
                     (*insn).op3 = slot;
@@ -4785,9 +4785,9 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
         }
     }
     let mut j = (*ctx).vregs_count;
-    while j != 0 {
+    while php_zend_type_core::value_is_nonzero(j) {
         let ival = ival_at(ctx, j as u32);
-        if !ival.is_null()
+        if php_zend_type_core::ptr_is_present(ival.is_null())
             && ((*ival).flags & IR_LIVE_INTERVAL_MEM_PARAM == 0
                 || !ir_ival_spill_for_fuse_load(ctx, ival))
         {
@@ -4796,13 +4796,13 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
         j -= 1;
     }
     let ival0 = ival_at(ctx, 0);
-    if !ival0.is_null() {
+    if php_zend_type_core::ptr_is_present(ival0.is_null()) {
         ir_merge_to_unhandled(&mut unhandled, ival0);
     }
     let mut j = (*ctx).vregs_count + 1;
     while j <= (*ctx).vregs_count + IR_REG_SET_NUM {
         let ival = ival_at(ctx, j as u32);
-        if !ival.is_null() {
+        if php_zend_type_core::ptr_is_present(ival.is_null()) {
             (*ival).current_range = &mut (*ival).range;
             (*ival).list_next = inactive;
             inactive = ival;
@@ -4810,7 +4810,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
         j += 1;
     }
     (*ctx).flags2 &= !(IR_RA_HAVE_SPLITS | IR_RA_HAVE_SPILLS);
-    while !unhandled.is_null() {
+    while php_zend_type_core::ptr_is_present(unhandled.is_null()) {
         let ival = unhandled;
         (*ival).current_range = &mut (*ival).range;
         unhandled = (*ival).list_next;
@@ -4818,19 +4818,19 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
         // active -> handled / inactive
         let mut other = active;
         let mut prev: *mut ir_live_interval = core::ptr::null_mut();
-        while !other.is_null() {
+        while php_zend_type_core::ptr_is_present(other.is_null()) {
             let mut r = (*other).current_range;
-            debug_assert!(!r.is_null());
+            debug_assert!(php_zend_type_core::ptr_is_present(r.is_null()));
             if (*r).end <= position {
                 loop {
                     r = (*r).next;
-                    if r.is_null() || (*r).end > position {
+                    if php_zend_type_core::ptr_is_absent(r.is_null()) || (*r).end > position {
                         break;
                     }
                 }
-                if r.is_null() {
+                if php_zend_type_core::ptr_is_absent(r.is_null()) {
                     other = (*other).list_next;
-                    if !prev.is_null() {
+                    if php_zend_type_core::ptr_is_present(prev.is_null()) {
                         (*prev).list_next = other;
                     } else {
                         active = other;
@@ -4840,7 +4840,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
                 (*other).current_range = r;
             }
             if position < (*r).start {
-                if !prev.is_null() {
+                if php_zend_type_core::ptr_is_present(prev.is_null()) {
                     (*prev).list_next = (*other).list_next;
                 } else {
                     active = (*other).list_next;
@@ -4850,24 +4850,24 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
             } else {
                 prev = other;
             }
-            other = if !prev.is_null() { (*prev).list_next } else { active };
+            other = if php_zend_type_core::ptr_is_present(prev.is_null()) { (*prev).list_next } else { active };
         }
         // inactive -> handled / active
         let mut other = inactive;
         let mut prev: *mut ir_live_interval = core::ptr::null_mut();
-        while !other.is_null() {
+        while php_zend_type_core::ptr_is_present(other.is_null()) {
             let mut r = (*other).current_range;
-            debug_assert!(!r.is_null());
+            debug_assert!(php_zend_type_core::ptr_is_present(r.is_null()));
             if (*r).end <= position {
                 loop {
                     r = (*r).next;
-                    if r.is_null() || (*r).end > position {
+                    if php_zend_type_core::ptr_is_absent(r.is_null()) || (*r).end > position {
                         break;
                     }
                 }
-                if r.is_null() {
+                if php_zend_type_core::ptr_is_absent(r.is_null()) {
                     other = (*other).list_next;
-                    if !prev.is_null() {
+                    if php_zend_type_core::ptr_is_present(prev.is_null()) {
                         (*prev).list_next = other;
                     } else {
                         inactive = other;
@@ -4877,7 +4877,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
                 (*other).current_range = r;
             }
             if position >= (*r).start {
-                if !prev.is_null() {
+                if php_zend_type_core::ptr_is_present(prev.is_null()) {
                     (*prev).list_next = (*other).list_next;
                 } else {
                     inactive = (*other).list_next;
@@ -4887,7 +4887,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
             } else {
                 prev = other;
             }
-            other = if !prev.is_null() { (*prev).list_next } else { inactive };
+            other = if php_zend_type_core::ptr_is_present(prev.is_null()) { (*prev).list_next } else { inactive };
         }
         let mut reg = ir_try_allocate_free_reg(ctx, ival, &mut active, inactive, &mut unhandled);
         if reg == IR_REG_NONE {
@@ -4902,25 +4902,25 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
         let _ = reg;
     }
     if (*ctx).flags2 & (IR_RA_HAVE_SPLITS | IR_RA_HAVE_SPILLS) != 0 {
-        if !(*ctx).binding.is_null() {
+        if php_zend_type_core::ptr_is_present((*ctx).binding.is_null()) {
             ir_assign_bound_spill_slots(ctx);
         }
         let mut unhandled_spill: *mut ir_live_interval = core::ptr::null_mut();
         let mut j = (*ctx).vregs_count;
-        while j != 0 {
+        while php_zend_type_core::value_is_nonzero(j) {
             let ival = ival_at(ctx, j as u32);
-            if !ival.is_null()
-                && (!(*ival).next.is_null() || (*ival).reg == IR_REG_NONE)
+            if php_zend_type_core::ptr_is_present(ival.is_null())
+                && (php_zend_type_core::ptr_is_present((*ival).next.is_null()) || (*ival).reg == IR_REG_NONE)
                 && (*ival).stack_spill_pos == -1
             {
                 (*ival).flags |= IR_LIVE_INTERVAL_SPILLED;
                 if (*ival).flags & IR_LIVE_INTERVAL_MEM_PARAM == 0 {
                     let mut other = ival;
-                    while !(*other).next.is_null() {
+                    while php_zend_type_core::ptr_is_present((*other).next.is_null()) {
                         other = (*other).next;
                     }
                     let mut r: *mut ir_live_range = &mut (*other).range;
-                    while !(*r).next.is_null() {
+                    while php_zend_type_core::ptr_is_present((*r).next.is_null()) {
                         r = (*r).next;
                     }
                     (*ival).end = (*r).end;
@@ -4929,41 +4929,41 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
             }
             j -= 1;
         }
-        if !unhandled_spill.is_null() {
+        if php_zend_type_core::ptr_is_present(unhandled_spill.is_null()) {
             let mut handled: [*mut ir_live_interval; 9] = [core::ptr::null_mut(); 9];
             (*((*ctx).data as *mut ir_reg_alloc_data)).handled = handled.as_mut_ptr();
             let mut active_spill: *mut ir_live_interval = core::ptr::null_mut();
-            while !unhandled_spill.is_null() {
+            while php_zend_type_core::ptr_is_present(unhandled_spill.is_null()) {
                 let ival = unhandled_spill;
                 (*ival).current_range = &mut (*ival).range;
                 unhandled_spill = (*ival).list_next;
                 let position = (*ival).range.start;
                 let mut other = active_spill;
                 let mut prev: *mut ir_live_interval = core::ptr::null_mut();
-                while !other.is_null() {
+                while php_zend_type_core::ptr_is_present(other.is_null()) {
                     if (*other).end <= position {
-                        if !prev.is_null() {
+                        if php_zend_type_core::ptr_is_present(prev.is_null()) {
                             (*prev).list_next = (*other).list_next;
                         } else {
                             active_spill = (*other).list_next;
                         }
                         let size = ir_type_size[(*other).type_ as usize] as usize;
-                        debug_assert!(size == 1 || size == 2 || size == 4 || size == 8);
+                        debug_assert!(php_zend_type_core::value_is_one(size) || size == 2 || size == 4 || size == 8);
                         let mut old = handled[size];
-                        while !old.is_null() {
+                        while php_zend_type_core::ptr_is_present(old.is_null()) {
                             if (*old).stack_spill_pos == (*other).stack_spill_pos {
                                 break;
                             }
                             old = (*old).list_next;
                         }
-                        if old.is_null() {
+                        if php_zend_type_core::ptr_is_absent(old.is_null()) {
                             (*other).list_next = handled[size];
                             handled[size] = other;
                         }
                     } else {
                         prev = other;
                     }
-                    other = if !prev.is_null() {
+                    other = if php_zend_type_core::ptr_is_present(prev.is_null()) {
                         (*prev).list_next
                     } else {
                         active_spill
@@ -4971,22 +4971,22 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
                 }
                 (*ival).stack_spill_pos =
                     ir_allocate_spill_slot(ctx, (*ival).type_ as ir_type);
-                if !unhandled_spill.is_null()
+                if php_zend_type_core::ptr_is_present(unhandled_spill.is_null())
                     && (*ival).end > (*unhandled_spill).range.start
                 {
                     (*ival).list_next = active_spill;
                     active_spill = ival;
                 } else {
                     let size = ir_type_size[(*ival).type_ as usize] as usize;
-                    debug_assert!(size == 1 || size == 2 || size == 4 || size == 8);
+                    debug_assert!(php_zend_type_core::value_is_one(size) || size == 2 || size == 4 || size == 8);
                     let mut old = handled[size];
-                    while !old.is_null() {
+                    while php_zend_type_core::ptr_is_present(old.is_null()) {
                         if (*old).stack_spill_pos == (*ival).stack_spill_pos {
                             break;
                         }
                         old = (*old).list_next;
                     }
-                    if old.is_null() {
+                    if php_zend_type_core::ptr_is_absent(old.is_null()) {
                         (*ival).list_next = handled[size];
                         handled[size] = ival;
                     }
@@ -5020,7 +5020,7 @@ unsafe fn needs_spill_reload(
         }
         let mut n = (*bb).predecessors_count;
         let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
-        while n > 0 {
+        while php_zend_type_core::value_is_positive(n) {
             let b = *p;
             let bb = bb_at(ctx, b);
             if !ir_ival_covers(ival, save_live_pos((*bb).end)) {
@@ -5043,20 +5043,20 @@ unsafe fn needs_spill_load(
     _ival: *mut ir_live_interval,
     mut use_pos: *mut ir_use_pos,
 ) -> bool {
-    if !(*use_pos).next.is_null()
-        && (*use_pos).op_num == 1
+    if php_zend_type_core::ptr_is_present((*use_pos).next.is_null())
+        && php_zend_type_core::value_is_one((*use_pos).op_num)
         && (*(*use_pos).next).pos == (*use_pos).pos
         && (*(*use_pos).next).flags & (IR_USE_MUST_BE_IN_REG as u8) == 0
     {
         use_pos = (*use_pos).next;
     }
-    !(*use_pos).next.is_null() && (*(*use_pos).next).op_num != 0
+    php_zend_type_core::ptr_is_present((*use_pos).next.is_null()) && (*(*use_pos).next).op_num != 0
 }
 
 /// ir_set_fused_reg (ir_ra.c:3835-3846).
 unsafe fn ir_set_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref, reg: i8) {
     let mut key: [u8; 10] = [0; 10];
-    if (*ctx).fused_regs.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).fused_regs.is_null()) {
         (*ctx).fused_regs =
             ir_mem_malloc(core::mem::size_of::<crate::ext_opcache_jit_ir_strtab::ir_strtab>())
                 as *mut crate::ext_opcache_jit_ir_strtab::ir_strtab;
@@ -5083,7 +5083,7 @@ unsafe fn ir_set_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref, r
 /// assign_regs (ir_ra.c:3848-4087).
 unsafe fn assign_regs(ctx: *mut ir_ctx) {
     let mut used_regs: ir_regset = 0;
-    if (*ctx).regs.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).regs.is_null()) {
         (*ctx).regs = ir_mem_malloc(
             core::mem::size_of::<ir_regs>() * (*ctx).insns_count as usize,
         ) as *mut ir_regs;
@@ -5097,14 +5097,14 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
         let mut i: ir_ref = 1;
         while i <= (*ctx).vregs_count {
             let mut ival = ival_at(ctx, i as u32);
-            if !ival.is_null() {
+            if php_zend_type_core::ptr_is_present(ival.is_null()) {
                 loop {
                     if (*ival).reg != IR_REG_NONE {
                         let reg = (*ival).reg;
                         used_regs |= ir_regset_of(reg as i32);
                         let mut use_pos = (*ival).use_pos;
-                        while !use_pos.is_null() {
-                            let ref_ = if (*use_pos).hint_ref < 0 {
+                        while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
+                            let ref_ = if php_zend_type_core::value_is_negative((*use_pos).hint_ref) {
                                 -(*use_pos).hint_ref
                             } else {
                                 ir_live_pos_to_ref((*use_pos).pos)
@@ -5114,7 +5114,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                         }
                     }
                     ival = (*ival).next;
-                    if ival.is_null() {
+                    if php_zend_type_core::ptr_is_absent(ival.is_null()) {
                         break;
                     }
                 }
@@ -5127,16 +5127,16 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
         while i <= (*ctx).vregs_count {
             let top_ival = ival_at(ctx, i as u32);
             let mut ival = top_ival;
-            if !ival.is_null() {
+            if php_zend_type_core::ptr_is_present(ival.is_null()) {
                 if (*ival).flags & IR_LIVE_INTERVAL_SPILLED == 0 {
                     loop {
                         if (*ival).reg != IR_REG_NONE {
                             used_regs |= ir_regset_of((*ival).reg as i32);
                             let mut use_pos = (*ival).use_pos;
-                            while !use_pos.is_null() {
+                            while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
                                 let reg = (*ival).reg;
                                 let mut ref_ = ir_live_pos_to_ref((*use_pos).pos);
-                                if (*use_pos).hint_ref < 0 {
+                                if php_zend_type_core::value_is_negative((*use_pos).hint_ref) {
                                     ref_ = -(*use_pos).hint_ref;
                                 }
                                 ir_set_alocated_reg(
@@ -5149,7 +5149,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                             }
                         }
                         ival = (*ival).next;
-                        if ival.is_null() {
+                        if php_zend_type_core::ptr_is_absent(ival.is_null()) {
                             break;
                         }
                     }
@@ -5163,10 +5163,10 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                             );
                             used_regs |= ir_regset_of((*ival).reg as i32);
                             let mut use_pos = (*ival).use_pos;
-                            while !use_pos.is_null() {
+                            while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
                                 let mut reg = (*ival).reg;
                                 let mut ref_ = ir_live_pos_to_ref((*use_pos).pos);
-                                if (*use_pos).op_num == 0 {
+                                if php_zend_type_core::value_is_zero((*use_pos).op_num) {
                                     if ((*base(ctx, ref_)).op == IR_COPY
                                         || (*base(ctx, ref_)).op == IR_BITCAST
                                         || (*base(ctx, ref_)).op == IR_TRUNC)
@@ -5209,7 +5209,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                                         prev_use_ref = ref_;
                                     }
                                 } else {
-                                    if (prev_use_ref == 0
+                                    if (php_zend_type_core::value_is_zero(prev_use_ref)
                                         || *(*ctx).cfg_map.offset(prev_use_ref as isize)
                                             != *(*ctx).cfg_map.offset(ref_ as isize))
                                         && needs_spill_reload(
@@ -5227,15 +5227,15 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                                             && !needs_spill_load(ctx, ival, use_pos)
                                         {
                                             reg = IR_REG_NONE;
-                                            if !(*use_pos).next.is_null()
-                                                && (*use_pos).op_num == 1
+                                            if php_zend_type_core::ptr_is_present((*use_pos).next.is_null())
+                                                && php_zend_type_core::value_is_one((*use_pos).op_num)
                                                 && (*(*use_pos).next).pos
                                                     == (*use_pos).pos
                                                 && (*(*use_pos).next).flags
                                                     & (IR_USE_MUST_BE_IN_REG as u8)
                                                     == 0
                                             {
-                                                if (*use_pos).hint_ref < 0 {
+                                                if php_zend_type_core::value_is_negative((*use_pos).hint_ref) {
                                                     ref_ = -(*use_pos).hint_ref;
                                                 }
                                                 ir_set_alocated_reg(
@@ -5273,9 +5273,9 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                                             }
                                         }
                                     }
-                                    if (*use_pos).hint_ref < 0 {
+                                    if php_zend_type_core::value_is_negative((*use_pos).hint_ref) {
                                         if (*use_pos).flags & (IR_PHI_USE as u8) != 0 {
-                                            debug_assert!((*use_pos).hint_ref < 0);
+                                            debug_assert!(php_zend_type_core::value_is_negative((*use_pos).hint_ref));
                                             debug_assert!(
                                                 vreg_of(ctx, -(*use_pos).hint_ref) != 0
                                             );
@@ -5340,14 +5340,14 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                             }
                         } else {
                             let mut use_pos = (*ival).use_pos;
-                            while !use_pos.is_null() {
+                            while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
                                 let ref_ = ir_live_pos_to_ref((*use_pos).pos);
                                 if (*base(ctx, ref_)).op == IR_SNAPSHOT
                                     && (*top_ival).flags
                                         & (IR_LIVE_INTERVAL_SPILL_SPECIAL as u16)
                                         == 0
                                 {
-                                    debug_assert!((*use_pos).hint_ref >= 0);
+                                    debug_assert!(php_zend_type_core::value_is_nonnegative((*use_pos).hint_ref));
                                     let reg = IR_REG_SPILL_STORE | IR_REG_STACK_POINTER;
                                     ir_set_alocated_reg(
                                         ctx,
@@ -5355,7 +5355,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                                         (*use_pos).op_num as i32,
                                         reg,
                                     );
-                                } else if (*use_pos).hint_ref < 0
+                                } else if php_zend_type_core::value_is_negative((*use_pos).hint_ref)
                                     && (*use_pos).flags & (IR_PHI_USE as u8) == 0
                                 {
                                     debug_assert!(
@@ -5376,7 +5376,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                             }
                         }
                         ival = (*ival).next;
-                        if ival.is_null() {
+                        if php_zend_type_core::ptr_is_absent(ival.is_null()) {
                             break;
                         }
                     }
@@ -5388,12 +5388,12 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
     }
     // Temporary registers
     let mut ival = ival_at(ctx, 0);
-    if !ival.is_null() {
+    if php_zend_type_core::ptr_is_present(ival.is_null()) {
         loop {
             debug_assert!((*ival).reg != IR_REG_NONE);
             used_regs |= ir_regset_of((*ival).reg as i32);
             let mut reg = (*ival).reg;
-            if (*ival).tmp_op_num() > 0 {
+            if php_zend_type_core::value_is_positive((*ival).tmp_op_num()) {
                 let insn = base(ctx, (*ival).tmp_ref());
                 if (*ival).tmp_op_num() <= (*insn).inputs_count as i32 {
                     if ir_is_const_ref(ops_of(insn, (*ival).tmp_op_num())) {
@@ -5408,7 +5408,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
             }
             ir_set_alocated_reg(ctx, (*ival).tmp_ref(), (*ival).tmp_op_num(), reg);
             ival = (*ival).next;
-            if ival.is_null() {
+            if php_zend_type_core::ptr_is_absent(ival.is_null()) {
                 break;
             }
         }
