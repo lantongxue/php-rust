@@ -26,7 +26,7 @@ pub fn ipv4_to_long(addr: &[u8]) -> Option<u32> {
             i += 1;
         }
         let digits = i - start;
-        if digits == 0 || digits > 3 || (digits > 1 && addr[start] == b'0') {
+        if php_zend_type_core::value_is_zero(digits) || digits > 3 || (digits > 1 && addr[start] == b'0') {
             return None;
         }
         result = (result << 8) | value;

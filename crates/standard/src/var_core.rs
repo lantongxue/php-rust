@@ -408,9 +408,9 @@ pub fn dump_visibility(
 }
 
 /// Uninitialized typed property prints its type instead of
-/// recursing (IS_UNDEF == 0).
+/// recursing (php_zend_type_core::value_is_zero(IS_UNDEF)).
 pub fn dump_is_uninitialized(zval_type: i32) -> bool {
-    zval_type == 0
+    php_zend_type_core::value_is_zero(zval_type)
 }
 
 pub fn dump_nesting_format() -> &'static [u8] {
@@ -479,7 +479,7 @@ pub fn debug_visibility(class_name_is_null: bool, class_name_first_byte: u8) -> 
 /// Uninitialized typed property prints its type instead of
 /// recursing: only with property info and IS_UNDEF (0).
 pub fn debug_is_uninitialized(prop_info_nonnull: bool, zval_type: i32) -> bool {
-    prop_info_nonnull && zval_type == 0
+    prop_info_nonnull && php_zend_type_core::value_is_zero(zval_type)
 }
 
 /// zval_array_element_dump / zval_object_property_dump

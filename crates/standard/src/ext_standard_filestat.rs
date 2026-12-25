@@ -3579,7 +3579,7 @@ pub unsafe extern "C" fn zif_touch(
         }
         return;
     }
-    if filename_len == 0 {
+    if php_zend_type_core::value_is_zero(filename_len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3869,7 +3869,7 @@ pub unsafe extern "C" fn php_stat(
     let mut local: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut wrapper: *mut php_stream_wrapper = ::core::ptr::null_mut::<php_stream_wrapper>();
     if type_0 == FS_IS_R || type_0 == FS_IS_W || type_0 == FS_IS_X || type_0 == FS_EXISTS {
-        if (*filename).len == 0 || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_zero((*filename).len) || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0 {
             if (*filename).len != 0
                 && !(type_0 == FS_EXISTS
                     || type_0 == FS_IS_W
@@ -4001,7 +4001,7 @@ pub unsafe extern "C" fn php_stat(
     match current_block_106 {
         4741994311446740739 => {
             if php_zend_type_core::ptr_is_absent(wrapper.is_null()) {
-                if (*filename).len == 0
+                if php_zend_type_core::value_is_zero((*filename).len)
                     || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0
                 {
                     if (*filename).len != 0

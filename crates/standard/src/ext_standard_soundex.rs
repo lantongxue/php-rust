@@ -1536,7 +1536,7 @@ pub unsafe extern "C" fn zif_soundex(
         }
         return;
     }
-    let input = if str_len == 0 {
+    let input = if php_zend_type_core::value_is_zero(str_len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(str.cast::<u8>(), str_len)

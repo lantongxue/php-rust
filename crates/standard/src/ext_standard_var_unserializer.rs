@@ -2799,7 +2799,7 @@ pub const VAR_UNSERIALIZE_FLAG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
     let mut d: php_unserialize_data_t = ::core::ptr::null_mut::<php_unserialize_data>();
-    if basic_globals.serialize_lock != 0 || basic_globals.unserialize.level == 0 {
+    if basic_globals.serialize_lock != 0 || php_zend_type_core::value_is_zero(basic_globals.unserialize.level) {
         d = (if 0 != 0 {
             if ::core::mem::size_of::<php_unserialize_data>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -2881,7 +2881,7 @@ pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
         (*d).incomplete_classes_only = false_0 != 0;
         (*d).entries.used_slots = 0 as zend_long;
         (*d).entries.next = NULL_0;
-        if basic_globals.serialize_lock == 0 {
+        if php_zend_type_core::value_is_zero(basic_globals.serialize_lock) {
             basic_globals.unserialize.data = d as *mut php_unserialize_data;
             basic_globals.unserialize.level = 1 as ::core::ffi::c_uint;
         }
@@ -2898,7 +2898,7 @@ pub unsafe extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data
         _efree(d as *mut ::core::ffi::c_void);
     } else {
         basic_globals.unserialize.level = basic_globals.unserialize.level.wrapping_sub(1);
-        if basic_globals.unserialize.level == 0 {
+        if php_zend_type_core::value_is_zero(basic_globals.unserialize.level) {
             basic_globals.unserialize.data = ::core::ptr::null_mut::<php_unserialize_data>();
             var_destroy(&raw mut d);
             _efree(d as *mut ::core::ffi::c_void);
@@ -3704,13 +3704,13 @@ unsafe extern "C" fn parse_iv2(
             E_WARNING,
             b"Numerical result out of range\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        return if neg == 0 {
+        return if php_zend_type_core::value_is_zero(neg) {
             ZEND_LONG_MAX as zend_long
         } else {
             ZEND_LONG_MIN as zend_long
         };
     }
-    return (if neg == 0 {
+    return (if php_zend_type_core::value_is_zero(neg) {
         result
     } else {
         result.wrapping_neg()
@@ -4059,7 +4059,7 @@ unsafe extern "C" fn process_nested_object_data(
                     if ret > 0 as ::core::ffi::c_int {
                         current_block = 16113947218408594958;
                     } else {
-                        if ret == 0 {
+                        if php_zend_type_core::value_is_zero(ret) {
                             var_push_dtor_value(var_hash, data);
                             (*data).u1.type_info = IS_NULL as uint32_t;
                         } else if ret < 0 as ::core::ffi::c_int {
@@ -4074,7 +4074,7 @@ unsafe extern "C" fn process_nested_object_data(
                     (*obj).ce as *mut zend_class_entry,
                     &raw mut key,
                 );
-                if (ret_0 == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (php_zend_type_core::value_is_zero(ret_0)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     if ((*(*obj).ce).ce_flags
                         & ((1 as ::core::ffi::c_int) << 13 as ::core::ffi::c_int) as uint32_t
                         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -4626,7 +4626,7 @@ pub unsafe extern "C" fn php_var_unserialize(
     };
     let mut result: ::core::ffi::c_int = 0;
     result = php_var_unserialize_internal(rval, p, max, var_hash);
-    if result == 0 {
+    if php_zend_type_core::value_is_zero(result) {
         let mut e: *mut var_entries = orig_var_entries;
         let mut s: zend_long = orig_used_slots;
         while php_zend_type_core::ptr_is_present(e.is_null()) {

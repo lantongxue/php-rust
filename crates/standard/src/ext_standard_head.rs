@@ -2582,7 +2582,7 @@ pub unsafe extern "C" fn php_setcookie(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if (*name).len == 0 {
+    if php_zend_type_core::value_is_zero((*name).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return FAILURE;
     }
@@ -3696,7 +3696,7 @@ pub unsafe extern "C" fn zif_http_response_code(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if sapi_globals.sapi_headers.http_response_code == 0 {
+    if php_zend_type_core::value_is_zero(sapi_globals.sapi_headers.http_response_code) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

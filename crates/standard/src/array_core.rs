@@ -20,7 +20,7 @@ pub fn shuffle_indices(
     let mut n_left = n_elems;
     loop {
         n_left -= 1;
-        if n_left == 0 {
+        if php_zend_type_core::value_is_zero(n_left) {
             break;
         }
         let rnd_idx = range(n_left);

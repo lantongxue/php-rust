@@ -3520,7 +3520,7 @@ unsafe extern "C" fn process_numeric_entity(
             as ::core::ffi::c_int
             & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             == 0
-        || hexadecimal == 0
+        || php_zend_type_core::value_is_zero(hexadecimal)
             && *(*__ctype_b_loc())
                 .offset(**buf as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int
@@ -3698,7 +3698,7 @@ unsafe extern "C" fn traverse_for_entities(
                         == FAILURE as ::core::ffi::c_int
                     {
                         current_block = 1611173002168429821;
-                    } else if all == 0
+                    } else if php_zend_type_core::value_is_zero(all)
                         && (code > 63 as ::core::ffi::c_uint
                             || stage3_table_be_apos_00000[code as usize]
                                 .data
@@ -3979,7 +3979,7 @@ unsafe extern "C" fn find_entity_for_char(
     c = (*(*table.offset(stage1_idx as isize))
         .offset(((k & 0xfc0 as ::core::ffi::c_uint) >> 6 as ::core::ffi::c_int) as isize))
     .offset((k & 0x3f as ::core::ffi::c_uint) as isize) as *const entity_stage3_row;
-    if (*c).ambiguous == 0 {
+    if php_zend_type_core::value_is_zero((*c).ambiguous) {
         *entity = (*c).data.ent.entity as *const ::core::ffi::c_uchar;
         *entity_len = (*c).data.ent.entity_len as size_t;
     } else {
@@ -4246,7 +4246,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                                         mbseqlen = replacement_len;
                                     }
                                 } else if php_zend_type_core::ptr_is_present(to_uni_table.is_null()) {
-                                    if all == 0 {
+                                    if php_zend_type_core::value_is_zero(all) {
                                         map_to_unicode(this_char, to_uni_table, &raw mut this_char);
                                     }
                                     if unicode_cp_is_allowed(this_char, doctype) == 0 {
@@ -4983,7 +4983,7 @@ unsafe extern "C" fn write_s3row_data(
         charset,
         orig_cp,
     );
-    if (*r).ambiguous == 0 {
+    if php_zend_type_core::value_is_zero((*r).ambiguous) {
         let mut l: size_t = (*r).data.ent.entity_len as size_t;
         memcpy(
             (&raw mut entity as *mut ::core::ffi::c_char).offset(1 as ::core::ffi::c_int as isize)

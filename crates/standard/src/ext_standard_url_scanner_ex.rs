@@ -5730,7 +5730,7 @@ unsafe extern "C" fn php_url_scanner_add_var_impl(
                 ) -> (),
         ) as php_output_handler_func_t;
     }
-    if (*url_state).active == 0 {
+    if php_zend_type_core::value_is_zero((*url_state).active) {
         php_url_scanner_ex_activate(is_session);
         should_start = true_0 != 0;
         (*url_state).active = 1 as ::core::ffi::c_int;

@@ -6458,7 +6458,7 @@ pub unsafe extern "C" fn zif_stream_select(
         }
         sets += set_count;
     }
-    if sets == 0 {
+    if php_zend_type_core::value_is_zero(sets) {
         zend_value_error(
             b"No stream arrays were passed\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -8439,7 +8439,7 @@ pub unsafe extern "C" fn zif_stream_get_line(
         );
         return;
     }
-    if max_length == 0 {
+    if php_zend_type_core::value_is_zero(max_length) {
         max_length = PHP_SOCK_CHUNK_SIZE as zend_long;
     }
     buf = php_stream_get_record(stream, max_length as size_t, str, str_len);

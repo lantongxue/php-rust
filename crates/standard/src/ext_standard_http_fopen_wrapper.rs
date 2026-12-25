@@ -3856,7 +3856,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             if zval_get_type(tmpzval) as ::core::ffi::c_int == IS_STRING
                 && (*(*tmpzval).value.str_0).len > 0 as size_t
             {
-                if redirected == 0
+                if php_zend_type_core::value_is_zero(redirected)
                     || redirect_keep_method != 0
                     || zend_string_equals_cstr(
                         (*tmpzval).value.str_0,
@@ -4018,7 +4018,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 }
                 zend_str_tolower(&raw mut (*tmp).val as *mut ::core::ffi::c_char, (*tmp).len);
                 t = &raw mut (*tmp).val as *mut ::core::ffi::c_char;
-                if header_init == 0 && redirect_keep_method == 0 {
+                if php_zend_type_core::value_is_zero(header_init) && php_zend_type_core::value_is_zero(redirect_keep_method) {
                     strip_header(
                         user_headers,
                         t,
@@ -4041,7 +4041,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                         t,
                         b"cookie\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                    if use_proxy == 0 {
+                    if php_zend_type_core::value_is_zero(use_proxy) {
                         strip_header(
                             user_headers,
                             t,
@@ -4229,7 +4229,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             if use_ssl != 0
                 && (*resource).port != 443 as zend_long
                 && (*resource).port != 0 as zend_long
-                || use_ssl == 0
+                || php_zend_type_core::value_is_zero(use_ssl)
                     && (*resource).port != 80 as zend_long
                     && (*resource).port != 0 as zend_long
             {
@@ -4552,7 +4552,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                         }
                     }
                     _ => {
-                        if tmp_line_len == 0 {
+                        if php_zend_type_core::value_is_zero(tmp_line_len) {
                             tmp_line[0 as ::core::ffi::c_int as usize] =
                                 '\0' as i32 as ::core::ffi::c_char;
                         }
@@ -4719,7 +4719,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                             &raw mut header_info,
                         );
                     }
-                    if reqok == 0
+                    if php_zend_type_core::value_is_zero(reqok)
                         || php_zend_type_core::ptr_is_present(header_info.location.is_null())
                             && header_info.follow_location as ::core::ffi::c_int != 0
                     {
@@ -4829,7 +4829,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                                             ::core::ptr::null_mut::<::core::ffi::c_char>();
                                     }
                                     if use_ssl != 0 && (*resource).port != 443 as zend_long
-                                        || use_ssl == 0 && (*resource).port != 80 as zend_long
+                                        || php_zend_type_core::value_is_zero(use_ssl) && (*resource).port != 80 as zend_long
                                     {
                                         zend_spprintf(
                                             &raw mut new_path,

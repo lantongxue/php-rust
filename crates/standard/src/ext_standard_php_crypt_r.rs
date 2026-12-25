@@ -979,7 +979,7 @@ pub unsafe extern "C" fn php_shutdown_crypt_r() {}
 pub unsafe extern "C" fn _crypt_extended_init_r() {
     static mut initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current_block_2: u64;
-    if initialized == 0 {
+    if php_zend_type_core::value_is_zero(initialized) {
         current_block_2 = 792017965103506125;
     } else {
         current_block_2 = 14155750587950065367;

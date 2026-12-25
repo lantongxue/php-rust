@@ -3307,7 +3307,7 @@ unsafe extern "C" fn php_formatted_print(
                             current_block = 12693738997172594219;
                         }
                         0 => {
-                            if format_len == 0 {
+                            if php_zend_type_core::value_is_zero(format_len) {
                                 zend_value_error(
                                     b"Missing format specifier at end of string\0" as *const u8
                                         as *const ::core::ffi::c_char,

@@ -667,7 +667,7 @@ pub fn des_crypt(key: &[u8], setting: &[u8]) -> Option<Vec<u8>> {
             }
             parsed_count |= value << ((i - 1) * 6);
         }
-        if parsed_count == 0 {
+        if php_zend_type_core::value_is_zero(parsed_count) {
             return None;
         }
         let mut parsed_salt = 0u32;
@@ -1048,7 +1048,7 @@ pub fn blowfish_crypt(key: &[u8], setting: &[u8]) -> Option<Vec<u8>> {
     if at(0) != b'$'
         || at(1) != b'2'
         || !(b'a'..=b'z').contains(&at(2))
-        || flags == 0
+        || php_zend_type_core::value_is_zero(flags)
         || at(3) != b'$'
         || !(b'0'..=b'3').contains(&at(4))
         || !at(5).is_ascii_digit()
@@ -1084,7 +1084,7 @@ pub fn blowfish_crypt(key: &[u8], setting: &[u8]) -> Option<Vec<u8>> {
             let b = key_byte(ptr);
             tmp[0] = (tmp[0] << 8) | b as u32;
             tmp[1] = (tmp[1] << 8) | (b as i8 as i32) as u32;
-            if j == 0 {
+            if php_zend_type_core::value_is_zero(j) {
                 sign |= tmp[1] & 0x80;
             }
             ptr = if b != 0 { ptr + 1 } else { 0 };

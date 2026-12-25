@@ -3438,7 +3438,7 @@ pub unsafe extern "C" fn zif_intval(
         }
     }
     let str = &*(*num).value.str_0;
-    let bytes: &[u8] = if str.len == 0 {
+    let bytes: &[u8] = if php_zend_type_core::value_is_zero(str.len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(&raw const str.val as *const u8, str.len)

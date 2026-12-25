@@ -4010,7 +4010,7 @@ unsafe extern "C" fn php_parserr(
                 cp = cp.offset(dlen as ::core::ffi::c_int as isize);
                 return cp;
             }
-            if store == 0 {
+            if php_zend_type_core::value_is_zero(store) {
                 cp = cp.offset(dlen as ::core::ffi::c_int as isize);
                 return cp;
             }
@@ -4468,13 +4468,13 @@ unsafe extern "C" fn php_parserr(
                                     b"%x\0" as *const u8 as *const ::core::ffi::c_char,
                                     s as ::core::ffi::c_int,
                                 ) as isize);
-                            } else if have_v6_break == 0 {
+                            } else if php_zend_type_core::value_is_zero(have_v6_break) {
                                 have_v6_break = 1 as ::core::ffi::c_int;
                                 in_v6_break = 1 as ::core::ffi::c_int;
                                 *tp.offset(0 as ::core::ffi::c_int as isize) =
                                     ':' as i32 as uint8_t;
                                 tp = tp.offset(1);
-                            } else if in_v6_break == 0 {
+                            } else if php_zend_type_core::value_is_zero(in_v6_break) {
                                 *tp.offset(0 as ::core::ffi::c_int as isize) =
                                     ':' as i32 as uint8_t;
                                 tp = tp.offset(1);
@@ -4553,13 +4553,13 @@ unsafe extern "C" fn php_parserr(
                                         as ::core::ffi::c_int
                                         & 0xff as ::core::ffi::c_int,
                                 );
-                            } else if have_v6_break == 0 {
+                            } else if php_zend_type_core::value_is_zero(have_v6_break) {
                                 have_v6_break = 1 as ::core::ffi::c_int;
                                 in_v6_break = 1 as ::core::ffi::c_int;
                                 *tp.offset(0 as ::core::ffi::c_int as isize) =
                                     ':' as i32 as uint8_t;
                                 tp = tp.offset(1);
-                            } else if in_v6_break == 0 {
+                            } else if php_zend_type_core::value_is_zero(in_v6_break) {
                                 *tp.offset(0 as ::core::ffi::c_int as isize) =
                                     ':' as i32 as uint8_t;
                                 tp = tp.offset(1);
@@ -4608,13 +4608,13 @@ unsafe extern "C" fn php_parserr(
                                     b"%x\0" as *const u8 as *const ::core::ffi::c_char,
                                     s as ::core::ffi::c_int,
                                 ) as isize);
-                            } else if have_v6_break == 0 {
+                            } else if php_zend_type_core::value_is_zero(have_v6_break) {
                                 have_v6_break = 1 as ::core::ffi::c_int;
                                 in_v6_break = 1 as ::core::ffi::c_int;
                                 *tp.offset(0 as ::core::ffi::c_int as isize) =
                                     ':' as i32 as uint8_t;
                                 tp = tp.offset(1);
-                            } else if in_v6_break == 0 {
+                            } else if php_zend_type_core::value_is_zero(in_v6_break) {
                                 *tp.offset(0 as ::core::ffi::c_int as isize) =
                                     ':' as i32 as uint8_t;
                                 tp = tp.offset(1);

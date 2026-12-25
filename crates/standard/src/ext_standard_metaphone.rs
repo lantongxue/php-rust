@@ -1737,8 +1737,8 @@ unsafe fn metaphone(
     phoned_word: *mut *mut zend_string,
 ) {
     let limit = max_phonemes as usize;
-    let initial = if limit == 0 { word_len } else { limit };
-    let src = if word_len == 0 {
+    let initial = if php_zend_type_core::value_is_zero(limit) { word_len } else { limit };
+    let src = if php_zend_type_core::value_is_zero(word_len) {
         &[]
     } else {
         core::slice::from_raw_parts(word, word_len)

@@ -2707,7 +2707,7 @@ unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
         }
         i += 1;
     }
-    if file_globals.pclose_wait == 0 || pipe_kept_open as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_zero(file_globals.pclose_wait) || pipe_kept_open as ::core::ffi::c_int != 0 {
         waitpid_options = WNOHANG;
     }
     loop {

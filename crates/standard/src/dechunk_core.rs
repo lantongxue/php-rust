@@ -53,7 +53,7 @@ pub fn dechunk(buf: &mut [u8], state: &mut u32, chunk_size: &mut usize) -> usize
             }
             _ => continue,
         };
-        if stage == 0 {
+        if php_zend_type_core::value_is_zero(stage) {
             while p < len {
                 let digit = match buf[p] {
                     b'0'..=b'9' => (buf[p] - b'0') as usize,

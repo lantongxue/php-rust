@@ -14,7 +14,7 @@
 /// adapter sized with the original zend_safe_addmult arithmetic,
 /// and returns the length without the terminator. A `None`
 /// separator/point mirrors the C NULL pointer (no grouping, no
-/// decimal point); `decimals == 0` writes no fraction at all.
+/// decimal point); `php_zend_type_core::value_is_zero(decimals)` writes no fraction at all.
 pub fn write_number_format(
     integral: &[u8],
     fraction: &[u8],
@@ -164,7 +164,7 @@ pub fn math_round(
     if !value.is_finite() || value == 0.0 {
         return value;
     }
-    if places == 0 && value == value.trunc() {
+    if php_zend_type_core::value_is_zero(places) && value == value.trunc() {
         return value;
     }
     places = places.max(i32::MIN + 1);
@@ -316,7 +316,7 @@ pub fn long_to_base(mut value: u64, base: u64, out: &mut [u8]) -> usize {
         rev[n] = BASE_DIGITS[(value % base) as usize];
         n += 1;
         value /= base;
-        if value == 0 {
+        if php_zend_type_core::value_is_zero(value) {
             break;
         }
     }
@@ -329,7 +329,7 @@ pub fn long_to_base(mut value: u64, base: u64, out: &mut [u8]) -> usize {
 /// _php_math_longtobase_pwr2 core: digit count for `value` in
 /// base 2^base_log2, matching the C nlz computation.
 pub fn long_to_base_pwr2_len(value: u64, base_log2: usize) -> usize {
-    if value == 0 {
+    if php_zend_type_core::value_is_zero(value) {
         1
     } else {
         (64 - value.leading_zeros() as usize + base_log2 - 1) / base_log2
@@ -533,7 +533,7 @@ pub fn strtoll_base(s: &[u8], base: i32, isspace: impl Fn(u8) -> bool) -> i64 {
         i += 1;
     }
     let mut base = base as u64;
-    if base == 0 {
+    if php_zend_type_core::value_is_zero(base) {
         if i + 1 < s.len() && s[i] == b'0' && (s[i + 1] == b'x' || s[i + 1] == b'X') {
             // only a prefix if a hex digit follows, else "0" parses
             if i + 2 < s.len() && (s[i + 2] as char).is_ascii_hexdigit() {
@@ -602,7 +602,7 @@ pub fn strtoll_base(s: &[u8], base: i32, isspace: impl Fn(u8) -> bool) -> i64 {
 /// for base 0/2 (after leading locale space and an optional sign,
 /// only when more than 2 bytes remain), then strtoll_base runs.
 pub fn intval_str_base(s: &[u8], base: i64, isspace: impl Fn(u8) -> bool) -> i64 {
-    if base == 0 || base == 2 {
+    if php_zend_type_core::value_is_zero(base) || base == 2 {
         let mut start = 0usize;
         while start < s.len() && isspace(s[start]) {
             start += 1;

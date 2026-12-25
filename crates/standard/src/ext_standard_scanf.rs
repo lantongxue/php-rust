@@ -1438,7 +1438,7 @@ pub const SCAN_PTOK: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const SCAN_EXPOK: ::core::ffi::c_int = 0x200 as ::core::ffi::c_int;
 unsafe fn scanf_format_slice<'a>(format: *mut ::core::ffi::c_char) -> &'a [u8] {
     let len = strlen(format as *const ::core::ffi::c_char);
-    if len == 0 {
+    if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(format as *const u8, len)
@@ -1636,7 +1636,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
             i += 1;
         }
     }
-    if numVars == 0 {
+    if php_zend_type_core::value_is_zero(numVars) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_1 { type_info: 0 },

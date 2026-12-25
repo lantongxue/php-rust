@@ -13,7 +13,7 @@ pub fn encode(normalized: impl IntoIterator<Item = i32>) -> [u8; 4] {
         }
         let letter = value as u8;
         let class = CLASSES[usize::from(letter - b'A')];
-        if used == 0 {
+        if php_zend_type_core::value_is_zero(used) {
             output[0] = letter;
             used = 1;
         } else if class != b'0' && class != previous {

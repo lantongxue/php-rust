@@ -1474,7 +1474,7 @@ pub unsafe extern "C" fn php_crc32_bulk_update(
     mut p: *const ::core::ffi::c_char,
     mut nr: size_t,
 ) -> uint32_t {
-    let input = if nr == 0 {
+    let input = if php_zend_type_core::value_is_zero(nr) {
         &[]
     } else {
         // Both the Zend string and stream callers provide nr readable bytes.

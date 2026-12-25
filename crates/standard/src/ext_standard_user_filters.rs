@@ -4172,14 +4172,14 @@ pub unsafe extern "C" fn zif_stream_filter_register(
         }
         return;
     }
-    if (*filtername).len == 0 {
+    if php_zend_type_core::value_is_zero((*filtername).len) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a non-empty string\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if (*classname).len == 0 {
+    if php_zend_type_core::value_is_zero((*classname).len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a non-empty string\0" as *const u8 as *const ::core::ffi::c_char,

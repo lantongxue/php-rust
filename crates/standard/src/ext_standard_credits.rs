@@ -1052,10 +1052,10 @@ pub const PHP_CREDITS_WEB: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
-    if sapi_module.phpinfo_as_text == 0 && flag & PHP_CREDITS_FULLPAGE != 0 {
+    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && flag & PHP_CREDITS_FULLPAGE != 0 {
         php_print_info_htmlhead();
     }
-    if sapi_module.phpinfo_as_text == 0 {
+    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char =
             b"<h1>PHP Credits</h1>\n\0" as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str, strlen(__str));
@@ -1079,7 +1079,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
     }
     if flag & PHP_CREDITS_GENERAL != 0 {
         php_info_print_table_start();
-        if sapi_module.phpinfo_as_text == 0 {
+        if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
             php_info_print_table_header(
                 1 as ::core::ffi::c_int,
                 b"Language Design &amp; Concept\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1658,7 +1658,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if sapi_module.phpinfo_as_text == 0 && flag & PHP_CREDITS_FULLPAGE != 0 {
+    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && flag & PHP_CREDITS_FULLPAGE != 0 {
         let mut __str_1: *const ::core::ffi::c_char =
             b"</div></body></html>\n\0" as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str_1, strlen(__str_1));

@@ -5336,7 +5336,7 @@ pub unsafe extern "C" fn zif_unpack(
                                             if type_0 as ::core::ffi::c_int == 'n' as i32
                                                 && MACHINE_LITTLE_ENDIAN != 0
                                                 || type_0 as ::core::ffi::c_int == 'v' as i32
-                                                    && MACHINE_LITTLE_ENDIAN == 0
+                                                    && php_zend_type_core::value_is_zero(MACHINE_LITTLE_ENDIAN)
                                             {
                                                 current_block_294 = 3536664247912028633;
                                             } else {
@@ -5376,7 +5376,7 @@ pub unsafe extern "C" fn zif_unpack(
                                             if type_0 as ::core::ffi::c_int == 'N' as i32
                                                 && MACHINE_LITTLE_ENDIAN != 0
                                                 || type_0 as ::core::ffi::c_int == 'V' as i32
-                                                    && MACHINE_LITTLE_ENDIAN == 0
+                                                    && php_zend_type_core::value_is_zero(MACHINE_LITTLE_ENDIAN)
                                             {
                                                 current_block_315 = 6864193049208701015;
                                             } else {
@@ -5416,7 +5416,7 @@ pub unsafe extern "C" fn zif_unpack(
                                             if type_0 as ::core::ffi::c_int == 'J' as i32
                                                 && MACHINE_LITTLE_ENDIAN != 0
                                                 || type_0 as ::core::ffi::c_int == 'P' as i32
-                                                    && MACHINE_LITTLE_ENDIAN == 0
+                                                    && php_zend_type_core::value_is_zero(MACHINE_LITTLE_ENDIAN)
                                             {
                                                 current_block_327 = 778403239630769426;
                                             } else {

@@ -272,7 +272,7 @@ unsafe extern "C" fn AvifInfoInternalGetItemFeatures(
 unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
-    if (*f).has_primary_item == 0 {
+    if php_zend_type_core::value_is_zero((*f).has_primary_item) {
         return kNotFound;
     }
     if !((*f).num_dim_props as ::core::ffi::c_int > 0 as ::core::ffi::c_int
@@ -296,7 +296,7 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
             }
         }
     }
-    if (*f).primary_item_features.has_gainmap == 0
+    if php_zend_type_core::value_is_zero((*f).primary_item_features.has_gainmap)
         && (*f).gainmap_property_index as ::core::ffi::c_int > 0 as ::core::ffi::c_int
     {
         let mut prop_item: uint32_t = 0 as uint32_t;
@@ -312,9 +312,9 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
             }
         }
     }
-    if (*f).primary_item_features.has_gainmap == 0
-        && ((*f).iinf_parsed == 0
-            || (*f).tone_mapped_item_id as ::core::ffi::c_int != 0 && (*f).iref_parsed == 0)
+    if php_zend_type_core::value_is_zero((*f).primary_item_features.has_gainmap)
+        && (php_zend_type_core::value_is_zero((*f).iinf_parsed)
+            || (*f).tone_mapped_item_id as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero((*f).iref_parsed))
     {
         return kNotFound;
     }
@@ -526,7 +526,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
                 && (*box_0).version >= 2 as uint32_t
                 && (*box_0).version <= 3 as uint32_t)
             as ::core::ffi::c_int as uint32_t;
-        if is_parsable == 0 {
+        if php_zend_type_core::value_is_zero(is_parsable) {
             memcpy(
                 &raw mut (*box_0).type_0 as *mut uint8_t as *mut ::core::ffi::c_void,
                 b"skip\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -728,7 +728,7 @@ unsafe extern "C" fn ParseIpco(
                     & 0x10 as ::core::ffi::c_int
                     != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
             if twelve_bit != 0 {
-                if high_bitdepth == 0 {
+                if php_zend_type_core::value_is_zero(high_bitdepth) {
                     return kInvalid;
                 }
             }

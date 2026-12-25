@@ -5152,7 +5152,7 @@ pub unsafe extern "C" fn zif_strcoll(
 
 unsafe fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> zend_result {
     // SAFETY: the Zend string is retained for the duration of the call.
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(input, len)
@@ -5753,7 +5753,7 @@ pub unsafe extern "C" fn zif_wordwrap(
         let mut written = 0;
         let mut alloced = (*newtext).len + 1;
         while scan.pos < input_len {
-            if remaining_breaks == 0 {
+            if php_zend_type_core::value_is_zero(remaining_breaks) {
                 debug_assert!(width > 0);
                 let left = input_len - scan.pos;
                 alloced += ((left + 1) / width + 1) * separator.len() + 1;
@@ -7202,7 +7202,7 @@ pub unsafe extern "C" fn php_basename(
 ) -> *mut zend_string {
     // Safe kernel in crates/standard string_codec_core; this
     // adapter only marshals slices and the mblen locale calls.
-    let path: &[u8] = if len == 0 {
+    let path: &[u8] = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(s as *const u8, len)
@@ -7377,12 +7377,12 @@ unsafe extern "C" fn _zend_dirname(
         (*str).len,
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    let input: &[u8] = if (*str).len == 0 {
+    let input: &[u8] = if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
     };
-    let out: &mut [u8] = if (*str).len == 0 {
+    let out: &mut [u8] = if php_zend_type_core::value_is_zero((*str).len) {
         &mut []
     } else {
         ::core::slice::from_raw_parts_mut(&raw mut (*ret).val as *mut u8, (*str).len)
@@ -7766,7 +7766,7 @@ pub unsafe extern "C" fn zif_pathinfo(
                 0 as size_t,
             );
         }
-        let base_slice: &[u8] = if (*ret).len == 0 {
+        let base_slice: &[u8] = if php_zend_type_core::value_is_zero((*ret).len) {
             &[]
         } else {
             ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
@@ -7794,7 +7794,7 @@ pub unsafe extern "C" fn zif_pathinfo(
                 0 as size_t,
             );
         }
-        let base_slice: &[u8] = if (*ret).len == 0 {
+        let base_slice: &[u8] = if php_zend_type_core::value_is_zero((*ret).len) {
             &[]
         } else {
             ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
@@ -10389,7 +10389,7 @@ pub unsafe extern "C" fn zif_chunk_split(
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     }
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_3: *mut zval = return_value;
         let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_3).value.str_0 = __s_0 as *mut zend_string;
@@ -11660,7 +11660,7 @@ pub unsafe extern "C" fn zif_ucfirst(
         }
         return;
     }
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -11763,7 +11763,7 @@ pub unsafe extern "C" fn zif_lcfirst(
         }
         return;
     }
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -11888,7 +11888,7 @@ pub unsafe extern "C" fn zif_ucwords(
         }
         return;
     }
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_1: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -11937,7 +11937,7 @@ pub unsafe extern "C" fn php_strtr(
     str_to: *const ::core::ffi::c_char,
     trlen: size_t,
 ) -> *mut ::core::ffi::c_char {
-    if len == 0 || trlen == 0 {
+    if php_zend_type_core::value_is_zero(len) || php_zend_type_core::value_is_zero(trlen) {
         return str;
     }
 
@@ -11956,7 +11956,7 @@ unsafe extern "C" fn php_strtr_ex(
 ) -> *mut zend_string {
     // SAFETY: Zend owns the initialized input bytes throughout the call.
     let len = unsafe { (*str).len };
-    if len == 0 || trlen == 0 {
+    if php_zend_type_core::value_is_zero(len) || php_zend_type_core::value_is_zero(trlen) {
         return unsafe { zend_string_copy(str) };
     }
     let mapping = unsafe { php_byte_translation(str_from, str_to, trlen) };
@@ -12755,7 +12755,7 @@ pub unsafe extern "C" fn php_str_to_str(
         new_str = zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
     } else {
         let count = crate::string_codec_core::substr_count(haystack_bytes, needle_bytes);
-        if count == 0 {
+        if php_zend_type_core::value_is_zero(count) {
             return zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0)
                 as *mut zend_string;
         }
@@ -14126,7 +14126,7 @@ pub unsafe extern "C" fn php_addcslashes_str(
 
     // SAFETY: Zend retains the input and the checked fresh allocation is
     // disjoint, with four bytes per input byte plus the final terminator.
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(str.cast::<u8>(), len)
@@ -16189,14 +16189,14 @@ pub unsafe extern "C" fn php_strip_tags_ex(
 ) -> size_t {
     // Safe kernel in crates/standard string_codec_core; this
     // adapter only marshals slices.
-    let buf = if len == 0 {
+    let buf = if php_zend_type_core::value_is_zero(len) {
         &mut []
     } else {
         ::core::slice::from_raw_parts_mut(rbuf as *mut u8, len)
     };
     let allow_slice = if php_zend_type_core::ptr_is_absent(allow.is_null()) {
         None
-    } else if allow_len == 0 {
+    } else if php_zend_type_core::value_is_zero(allow_len) {
         Some(&[][..])
     } else {
         Some(::core::slice::from_raw_parts(allow as *const u8, allow_len))
@@ -16699,7 +16699,7 @@ pub unsafe extern "C" fn zif_count_chars(
         (*return_value).value.arr = _zend_new_array(0);
         (*return_value).u1.type_info = IS_ARRAY_EX as uint32_t;
         for (index, count) in counts.into_iter().enumerate() {
-            if mymode == 0 || (count != 0) == (mymode == 1) {
+            if php_zend_type_core::value_is_zero(mymode) || (count != 0) == (mymode == 1) {
                 add_index_long(return_value, index as zend_ulong, count as zend_long);
             }
         }
@@ -18046,12 +18046,12 @@ pub unsafe extern "C" fn zif_str_word_count(
             let mut __z_2: *mut zval = return_value;
             (*__z_2).value.arr = __arr_2 as *mut zend_array;
             (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
-            if (*str).len == 0 {
+            if php_zend_type_core::value_is_zero((*str).len) {
                 return;
             }
         }
         0 => {
-            if (*str).len == 0 {
+            if php_zend_type_core::value_is_zero((*str).len) {
                 let mut __z_3: *mut zval = return_value;
                 (*__z_3).value.lval = 0 as zend_long;
                 (*__z_3).u1.type_info = IS_LONG as uint32_t;
@@ -18100,7 +18100,7 @@ pub unsafe extern "C" fn zif_str_word_count(
             }
         }
     }
-    if type_0 == 0 {
+    if php_zend_type_core::value_is_zero(type_0) {
         (*return_value).value.lval = word_count as zend_long;
         (*return_value).u1.type_info = IS_LONG as uint32_t;
     }
@@ -18367,7 +18367,7 @@ pub unsafe extern "C" fn zif_strpbrk(
         }
         return;
     }
-    if (*char_list).len == 0 {
+    if php_zend_type_core::value_is_zero((*char_list).len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a non-empty string\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18655,7 +18655,7 @@ pub unsafe extern "C" fn zif_substr_compare(
         return;
     };
     let remaining = (*s1).len - start;
-    let limit = if len == 0 {
+    let limit = if php_zend_type_core::value_is_zero(len) {
         remaining.max((*s2).len)
     } else {
         len as usize

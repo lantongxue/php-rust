@@ -101,7 +101,7 @@ pub fn validate_format(
                 if value < 1 || (num_vars != 0 && value > num_vars) {
                     return Err(ValidateError::OutOfRange { got_xpg });
                 }
-                if num_vars == 0 {
+                if php_zend_type_core::value_is_zero(num_vars) {
                     if value > SCAN_MAX_ARGS {
                         return Err(ValidateError::OutOfRange { got_xpg });
                     }
@@ -186,13 +186,13 @@ pub fn validate_format(
             obj_index += 1;
         }
     }
-    if num_vars == 0 {
+    if php_zend_type_core::value_is_zero(num_vars) {
         num_vars = if xpg_size != 0 { xpg_size } else { obj_index };
     }
     for i in 0..num_vars {
         if nassign[i as usize] > 1 {
             return Err(ValidateError::MultipleAssign);
-        } else if xpg_size == 0 && nassign[i as usize] == 0 {
+        } else if php_zend_type_core::value_is_zero(xpg_size) && nassign[i as usize] == 0 {
             return Err(ValidateError::NotAssigned);
         }
     }

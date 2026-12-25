@@ -2309,7 +2309,7 @@ unsafe extern "C" fn browscap_entry_dtor_persistent(mut zvalue: *mut zval) {
 }
 #[inline]
 unsafe fn browscap_pattern_slice<'a>(pattern: *const zend_string) -> &'a [u8] {
-    if (*pattern).len == 0 {
+    if php_zend_type_core::value_is_zero((*pattern).len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(

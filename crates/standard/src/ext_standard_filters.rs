@@ -4841,7 +4841,7 @@ unsafe extern "C" fn php_dechunk(
     mut len: size_t,
     mut data: *mut php_chunked_filter_data,
 ) -> size_t {
-    let slice = if len == 0 {
+    let slice = if php_zend_type_core::value_is_zero(len) {
         &mut []
     } else {
         ::core::slice::from_raw_parts_mut(buf as *mut u8, len)

@@ -1497,7 +1497,7 @@ pub unsafe extern "C" fn zif_uniqid(
     } else {
         None
     };
-    let prefix_slice = if prefix_len == 0 {
+    let prefix_slice = if php_zend_type_core::value_is_zero(prefix_len) {
         &[][..]
     } else {
         ::core::slice::from_raw_parts(prefix.cast::<u8>(), prefix_len)

@@ -2871,7 +2871,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
             _efree(buf as *mut ::core::ffi::c_void);
         }
     }
-    if status == 0 {
+    if php_zend_type_core::value_is_zero(status) {
         result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
             as *mut php_gfxinfo;
         // b is the 65-byte uncompress buffer; RECT decode in image_core.
@@ -2984,7 +2984,7 @@ unsafe extern "C" fn php_next_marker(
 ) -> ::core::ffi::c_uint {
     let mut a: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut marker: ::core::ffi::c_int = 0;
-    if ff_read == 0 {
+    if php_zend_type_core::value_is_zero(ff_read) {
         let mut extraneous: size_t = 0 as size_t;
         loop {
             marker = _php_stream_getc(stream);
@@ -3795,10 +3795,10 @@ unsafe extern "C" fn php_get_wbmp(
             break;
         }
     }
-    if height == 0 || width == 0 {
+    if php_zend_type_core::value_is_zero(height) || php_zend_type_core::value_is_zero(width) {
         return 0 as ::core::ffi::c_int;
     }
-    if check == 0 {
+    if php_zend_type_core::value_is_zero(check) {
         (**result).width = width as ::core::ffi::c_uint;
         (**result).height = height as ::core::ffi::c_uint;
     }
@@ -4674,7 +4674,7 @@ pub unsafe extern "C" fn php_getimagetype(
     {
         return IMAGE_FILETYPE_WBMP as ::core::ffi::c_int;
     }
-    if twelve_bytes_read == 0 {
+    if php_zend_type_core::value_is_zero(twelve_bytes_read) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,

@@ -20,7 +20,7 @@ pub unsafe extern "C" fn strnatcmp_ex(
     b_len: usize,
     is_case_insensitive: bool,
 ) -> c_int {
-    let order = if a_len == 0 || b_len == 0 {
+    let order = if php_zend_type_core::value_is_zero(a_len) || php_zend_type_core::value_is_zero(b_len) {
         a_len.cmp(&b_len)
     } else {
         // SAFETY: the caller supplies byte ranges of these nonzero lengths.

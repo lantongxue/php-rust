@@ -2849,7 +2849,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
             read_write = 2 as int8_t;
         }
     }
-    if read_write == 0 {
+    if php_zend_type_core::value_is_zero(read_write) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -2992,7 +2992,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                         ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
                         &raw mut hoststart,
                     );
-                    if !(portno == 0) {
+                    if !(php_zend_type_core::value_is_zero(portno)) {
                         if read_write as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
                             if php_zend_type_core::ptr_is_present(context.is_null())
                                 && {
@@ -3368,7 +3368,7 @@ unsafe extern "C" fn php_stream_ftp_opendir(
                 ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
                 &raw mut hoststart,
             );
-            if !(portno == 0) {
+            if !(php_zend_type_core::value_is_zero(portno)) {
                 if php_zend_type_core::ptr_is_absent(hoststart.is_null()) {
                     hoststart = &raw mut (*(*resource).host).val as *mut ::core::ffi::c_char;
                 }
@@ -4073,7 +4073,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
             );
         }
     } else {
-        if recursive == 0 {
+        if php_zend_type_core::value_is_zero(recursive) {
             _php_stream_printf(
                 stream,
                 b"MKD %s\r\n\0" as *const u8 as *const ::core::ffi::c_char,

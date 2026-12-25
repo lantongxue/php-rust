@@ -1982,7 +1982,7 @@ unsafe extern "C" fn php_stream_input_read(
 ) -> ssize_t {
     let mut input: *mut php_stream_input_t = (*stream).abstract_0 as *mut php_stream_input_t;
     let mut read: ssize_t = 0;
-    if sapi_globals.post_read == 0
+    if php_zend_type_core::value_is_zero(sapi_globals.post_read)
         && sapi_globals.read_post_bytes
             < ((*input).position as size_t).wrapping_add(count) as int64_t
     {
@@ -1996,7 +1996,7 @@ unsafe extern "C" fn php_stream_input_read(
         _php_stream_seek((*input).body, (*input).position, 0 as ::core::ffi::c_int);
     }
     read = _php_stream_read((*input).body, buf, count);
-    if read == 0 || read as size_t == -(1 as ::core::ffi::c_int) as size_t {
+    if php_zend_type_core::value_is_zero(read) || read as size_t == -(1 as ::core::ffi::c_int) as size_t {
         (*stream).set_eof(1 as uint16_t as uint16_t);
     } else {
         (*input).position =

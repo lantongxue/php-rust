@@ -3856,7 +3856,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
     (*__z_1).value.arr = __arr_1 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
     tok_last = TOK_EOF;
-    while done == 0 && {
+    while php_zend_type_core::value_is_zero(done) && {
         tok = php_next_meta_token(&raw mut md);
         tok as ::core::ffi::c_uint != TOK_EOF as ::core::ffi::c_int as ::core::ffi::c_uint
     } {
@@ -6584,7 +6584,7 @@ pub unsafe extern "C" fn zif_fwrite(
             inputlen
         };
     }
-    if num_bytes == 0 {
+    if php_zend_type_core::value_is_zero(num_bytes) {
         let mut __z_2: *mut zval = return_value;
         (*__z_2).value.lval = 0 as zend_long;
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
@@ -9110,7 +9110,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
                                 );
                                 return FAILURE;
                             }
-                            if src_s.sb.st_ino == 0 || dest_s.sb.st_ino == 0 {
+                            if php_zend_type_core::value_is_zero(src_s.sb.st_ino) || php_zend_type_core::value_is_zero(dest_s.sb.st_ino) {
                                 let mut sp: *mut ::core::ffi::c_char =
                                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                                 let mut dp: *mut ::core::ffi::c_char =
@@ -9159,7 +9159,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
                                 );
                                 return FAILURE;
                             }
-                            if src_s.sb.st_ino == 0 || dest_s.sb.st_ino == 0 {
+                            if php_zend_type_core::value_is_zero(src_s.sb.st_ino) || php_zend_type_core::value_is_zero(dest_s.sb.st_ino) {
                                 let mut sp: *mut ::core::ffi::c_char =
                                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                                 let mut dp: *mut ::core::ffi::c_char =
@@ -9867,7 +9867,7 @@ pub unsafe extern "C" fn php_fputcsv(
                     if escape_char != PHP_CSV_NO_ESCAPE && *ch as ::core::ffi::c_int == escape_char
                     {
                         escaped = 1 as ::core::ffi::c_int;
-                    } else if escaped == 0
+                    } else if php_zend_type_core::value_is_zero(escaped)
                         && *ch as ::core::ffi::c_int == enclosure as ::core::ffi::c_int
                     {
                         smart_str_appendc(&raw mut csvline, enclosure);

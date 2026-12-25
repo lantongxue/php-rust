@@ -67,7 +67,7 @@ pub fn format_2n(number: i64, n: u32, chartable: &[u8], out: &mut [u8]) -> usize
         i -= 1;
         out[i] = chartable[(num & andbits) as usize];
         num >>= n;
-        if num == 0 {
+        if php_zend_type_core::value_is_zero(num) {
             break;
         }
     }

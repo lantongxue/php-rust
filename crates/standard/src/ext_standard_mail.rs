@@ -2143,7 +2143,7 @@ unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const 
     smart_str_append_ex(dest, src, false_0 != 0);
 }
 unsafe fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
@@ -3267,7 +3267,7 @@ unsafe extern "C" fn php_mail_detect_multiple_crlf(
         return 0 as ::core::ffi::c_int;
     }
     let len = strlen(hdr);
-    let bytes: &[u8] = if len == 0 {
+    let bytes: &[u8] = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(hdr as *const u8, len)

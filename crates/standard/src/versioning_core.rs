@@ -161,7 +161,7 @@ pub fn version_compare(
             p2 = n + 1;
         }
     }
-    if compare == 0 {
+    if php_zend_type_core::value_is_zero(compare) {
         if n1.is_some() {
             if is_digit(byte_at(&ver1, p1)) {
                 compare = 1;

@@ -3815,7 +3815,7 @@ pub unsafe extern "C" fn zif_glob(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    } else if !(globbuf.gl_pathc == 0 || php_zend_type_core::ptr_is_absent(globbuf.gl_pathv.is_null())) {
+    } else if !(php_zend_type_core::value_is_zero(globbuf.gl_pathc) || php_zend_type_core::ptr_is_absent(globbuf.gl_pathv.is_null())) {
         let mut __arr_1: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array

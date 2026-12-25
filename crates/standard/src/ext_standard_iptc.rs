@@ -2283,7 +2283,7 @@ pub unsafe extern "C" fn zif_iptcembed(
     ) != 0xd8 as ::core::ffi::c_int)
     {
         's_808: loop {
-            if !(done == 0) {
+            if !(php_zend_type_core::value_is_zero(done)) {
                 current_block = 4877859826192283278;
                 break;
             }

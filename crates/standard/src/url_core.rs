@@ -299,7 +299,7 @@ pub fn parse_url(
             src[s..e].iter().rposition(|&b| b == b':').map(|i| s + i)
         };
         if let Some(colon) = p {
-            if parts.port == 0 {
+            if php_zend_type_core::value_is_zero(parts.port) {
                 let pp = colon + 1;
                 if e - pp > 5 {
                     return (None, has_port);

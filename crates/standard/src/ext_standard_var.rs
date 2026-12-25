@@ -6124,7 +6124,7 @@ pub unsafe extern "C" fn php_var_serialize(
 #[no_mangle]
 pub unsafe extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
     let mut d: *mut php_serialize_data = ::core::ptr::null_mut::<php_serialize_data>();
-    if basic_globals.serialize_lock != 0 || basic_globals.serialize.level == 0 {
+    if basic_globals.serialize_lock != 0 || php_zend_type_core::value_is_zero(basic_globals.serialize.level) {
         d = (if 0 != 0 {
             if ::core::mem::size_of::<php_serialize_data>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -6204,7 +6204,7 @@ pub unsafe extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
         );
         (*d).n = 0 as uint32_t;
         (*d).incomplete_classes_only = false_0 != 0;
-        if basic_globals.serialize_lock == 0 {
+        if php_zend_type_core::value_is_zero(basic_globals.serialize_lock) {
             basic_globals.serialize.data = d as *mut php_serialize_data;
             basic_globals.serialize.level = 1 as ::core::ffi::c_uint;
         }
@@ -6228,7 +6228,7 @@ pub unsafe extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) 
         _efree(d as *mut ::core::ffi::c_void);
     } else {
         basic_globals.serialize.level = basic_globals.serialize.level.wrapping_sub(1);
-        if basic_globals.serialize.level == 0 {
+        if php_zend_type_core::value_is_zero(basic_globals.serialize.level) {
             basic_globals.serialize.data = ::core::ptr::null_mut::<php_serialize_data>();
             zend_hash_destroy(&raw mut (*d).ht);
             _efree(d as *mut ::core::ffi::c_void);

@@ -2739,7 +2739,7 @@ unsafe extern "C" fn php_exec_ex(
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
                     _optional = 1 as ::core::ffi::c_int != 0;
-                    if mode == 0 {
+                    if php_zend_type_core::value_is_zero(mode) {
                         _i = _i.wrapping_add(1);
                         if _optional {
                             if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -2805,7 +2805,7 @@ unsafe extern "C" fn php_exec_ex(
         }
         return;
     }
-    if ((*cmd).len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero((*cmd).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -2902,7 +2902,7 @@ pub unsafe extern "C" fn zif_passthru(
     php_exec_ex(execute_data, return_value, 3 as ::core::ffi::c_int);
 }
 unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
@@ -3247,7 +3247,7 @@ pub unsafe extern "C" fn zif_shell_exec(
         }
         return;
     }
-    if command_len == 0 {
+    if php_zend_type_core::value_is_zero(command_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }

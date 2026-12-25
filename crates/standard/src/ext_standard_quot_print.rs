@@ -1637,7 +1637,7 @@ pub unsafe extern "C" fn php_quot_print_decode(
     length: size_t,
     replace_us_by_ws: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    let src = if length == 0 {
+    let src = if php_zend_type_core::value_is_zero(length) {
         &[]
     } else {
         core::slice::from_raw_parts(input, length)
@@ -1673,7 +1673,7 @@ pub unsafe extern "C" fn php_quot_print_encode(
     // Zend has allocated a distinct string with space for the trailing NUL.
     // Use MaybeUninit until the encoder has written each output byte.
     let output = (&raw mut (*ret).val).cast::<core::mem::MaybeUninit<u8>>();
-    let src = if length == 0 {
+    let src = if php_zend_type_core::value_is_zero(length) {
         &[]
     } else {
         core::slice::from_raw_parts(input, length)
@@ -1835,7 +1835,7 @@ pub unsafe extern "C" fn zif_quoted_printable_encode(
         }
         return;
     }
-    if (*str).len == 0 {
+    if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;

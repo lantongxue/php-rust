@@ -248,7 +248,7 @@ pub fn str_increment(input: &[u8], out: &mut [u8]) -> usize {
         if !carry {
             return input.len();
         }
-        if position == 0 {
+        if php_zend_type_core::value_is_zero(position) {
             // Carry out: shift right and prepend '1' for digit
             // strings, otherwise the wrapped first byte itself.
             out.copy_within(..input.len(), 1);
@@ -287,7 +287,7 @@ pub fn str_decrement(input: &[u8], out: &mut [u8]) -> Option<usize> {
         if !carry {
             break false;
         }
-        if position == 0 {
+        if php_zend_type_core::value_is_zero(position) {
             break true;
         }
         position -= 1;
@@ -392,7 +392,7 @@ pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
     let mut o = 0usize;
     loop {
         let mut char_count: i64 = 0;
-        while (max_chars == 0 || (max_chars > 0 && char_count < max_chars)) && begin > 0 {
+        while (php_zend_type_core::value_is_zero(max_chars) || (max_chars > 0 && char_count < max_chars)) && begin > 0 {
             char_count += 1;
             begin -= 1;
             if is_newline(heb[begin]) {
@@ -439,7 +439,7 @@ pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
             i += 1;
         }
         begin = orig_begin;
-        if begin == 0 {
+        if php_zend_type_core::value_is_zero(begin) {
             break;
         }
         begin -= 1;
@@ -471,7 +471,7 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
         while end > 0 && path[end - 1] == b'/' {
             end -= 1;
         }
-        if end == 0 {
+        if php_zend_type_core::value_is_zero(end) {
             return None;
         }
         start = end;
@@ -493,7 +493,7 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
                             state = 0;
                             end = pos;
                         }
-                    } else if state == 0 {
+                    } else if php_zend_type_core::value_is_zero(state) {
                         start = pos;
                         state = 1;
                     }
@@ -503,7 +503,7 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
                         inc_len = 1;
                         mblen_reset();
                     }
-                    if state == 0 {
+                    if php_zend_type_core::value_is_zero(state) {
                         start = pos;
                         state = 1;
                     }
@@ -535,20 +535,20 @@ pub fn dirname_len(path: &[u8]) -> (usize, Option<u8>) {
     while end > 0 && path[end - 1] == b'/' {
         end -= 1;
     }
-    if end == 0 {
+    if php_zend_type_core::value_is_zero(end) {
         return (1, Some(b'/'));
     }
     while end > 0 && path[end - 1] != b'/' {
         end -= 1;
     }
-    if end == 0 {
+    if php_zend_type_core::value_is_zero(end) {
         return (1, Some(b'.'));
     }
     // end is just past the slash separating the last component;
     // walk back over the slash run itself.
     let mut j = end - 1;
     while path[j] == b'/' {
-        if j == 0 {
+        if php_zend_type_core::value_is_zero(j) {
             return (1, Some(b'/'));
         }
         j -= 1;
@@ -655,10 +655,10 @@ fn tag_find(tag: &[u8], set: &[u8]) -> bool {
             b'>' => done = true,
             _ => {
                 if !is_space(c) {
-                    if state == 0 {
+                    if php_zend_type_core::value_is_zero(state) {
                         state = 1;
                     }
-                    let prev = if t == 0 { 0 } else { tag[t - 1] };
+                    let prev = if php_zend_type_core::value_is_zero(t) { 0 } else { tag[t - 1] };
                     let next = tag.get(t + 1).copied().unwrap_or(0);
                     if c != b'/' || (prev != b'<' && next != b'>') {
                         norm.push(c);
@@ -789,7 +789,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'"' | b'\'' => {
-                        if p != 0 && (in_q == 0 || c == in_q) {
+                        if p != 0 && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
                             in_q = if in_q != 0 { 0 } else { c };
                         }
                         if allow_lower.is_some() {
@@ -847,7 +847,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                             depth -= 1;
                         } else if in_q != 0 {
                             // break
-                        } else if br == 0 && p >= 1 && lc != b'"' && input[p - 1] == b'?' {
+                        } else if php_zend_type_core::value_is_zero(br) && p >= 1 && lc != b'"' && input[p - 1] == b'?' {
                             in_q = 0;
                             state = 0;
                             tbuf.clear();
@@ -862,7 +862,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                             } else if lc != b'\\' {
                                 lc = c;
                             }
-                            if p != 0 && (in_q == 0 || c == in_q) {
+                            if p != 0 && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
                                 in_q = if in_q != 0 { 0 } else { c };
                             }
                         }
@@ -905,7 +905,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'"' | b'\'' => {
-                        if p != 0 && input[p - 1] != b'\\' && (in_q == 0 || c == in_q) {
+                        if p != 0 && input[p - 1] != b'\\' && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
                             in_q = if in_q != 0 { 0 } else { c };
                         }
                     }
@@ -939,7 +939,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                 let mut advanced = false;
                 while p < len {
                     let c = input[p];
-                    if c == b'>' && in_q == 0 && p >= 2 && input[p - 1] == b'-' && input[p - 2] == b'-' {
+                    if c == b'>' && php_zend_type_core::value_is_zero(in_q) && p >= 2 && input[p - 1] == b'-' && input[p - 2] == b'-' {
                         in_q = 0;
                         state = 0;
                         tbuf.clear();
@@ -1004,7 +1004,7 @@ pub fn fill_char_mask(input: &[u8], mask: &mut [u8; 256], mut warn: impl FnMut(C
                 continue;
             }
             [b'.', b'.', ..] => {
-                let warning = if i == 0 {
+                let warning = if php_zend_type_core::value_is_zero(i) {
                     CharMaskWarning::MissingStart
                 } else if let Some(&end) = input.get(i + 2) {
                     if input[i - 1] > end {

@@ -1636,7 +1636,7 @@ pub unsafe extern "C" fn php_uuencode(
     let dest = zend_string_safe_alloc(units, 3, 46, false);
     // Zend owns the input string and allocates a separate output string.
     // The Rust encoder initializes only the bytes it returns and the NUL.
-    let input = if src_len == 0 {
+    let input = if php_zend_type_core::value_is_zero(src_len) {
         &[]
     } else {
         core::slice::from_raw_parts(src.cast::<u8>(), src_len)
@@ -1653,7 +1653,7 @@ pub unsafe extern "C" fn php_uudecode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,
 ) -> *mut zend_string {
-    if src_len == 0 {
+    if php_zend_type_core::value_is_zero(src_len) {
         return core::ptr::null_mut();
     }
 
