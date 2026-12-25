@@ -2014,7 +2014,7 @@ unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 { (*s).h } else { zend_string_hash_func(s) };
+    return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -4380,7 +4380,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                 .offset(1 as ::core::ffi::c_int as isize),
             (*(*resource_from).path).len.wrapping_sub(1 as size_t),
         ) as ::core::ffi::c_int;
-        if is_dir == 0 {
+        if php_zend_type_core::value_is_zero(is_dir) {
             php_url_free(resource_from);
             php_url_free(resource_to);
             php_error_docref(
@@ -4394,7 +4394,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             return 0 as ::core::ffi::c_int;
         }
     }
-    if is_dir != 0 {
+    if php_zend_type_core::value_is_nonzero(is_dir) {
         let mut b: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
         let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut new_str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4603,7 +4603,7 @@ unsafe extern "C" fn phar_wrapper_rename(
         }
         zend_hash_rehash(&raw mut (*phar).mounted_dirs);
     }
-    if is_modified != 0 {
+    if php_zend_type_core::value_is_nonzero(is_modified) {
         phar_flush(phar, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             php_url_free(resource_from);

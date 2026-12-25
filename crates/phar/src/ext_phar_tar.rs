@@ -3016,7 +3016,7 @@ pub unsafe extern "C" fn phar_open_or_create_tar(
         fname_len,
         alias,
         alias_len,
-        is_data != 0,
+        php_zend_type_core::value_is_nonzero(is_data),
         options,
         &raw mut phar,
         error,
@@ -3300,13 +3300,13 @@ pub unsafe extern "C" fn phar_parse_tarfile(
         );
         sum2 = phar_tar_checksum(
             &raw mut buf as *mut ::core::ffi::c_char,
-            if old != 0 {
+            if php_zend_type_core::value_is_nonzero(old) {
                 ::core::mem::size_of::<old_tar_header>() as size_t
             } else {
                 ::core::mem::size_of::<tar_header>() as size_t
             },
         );
-        if old != 0 && sum2 != sum1 {
+        if php_zend_type_core::value_is_nonzero(old) && sum2 != sum1 {
             let mut sum3: uint32_t = phar_tar_checksum(
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<tar_header>() as size_t,
@@ -3330,7 +3330,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
                     fname,
                 );
             }
-            if last_was_longlink != 0 {
+            if php_zend_type_core::value_is_nonzero(last_was_longlink) {
                 zend_string_free(entry.filename as *mut zend_string);
             }
             _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
@@ -3349,23 +3349,23 @@ pub unsafe extern "C" fn phar_parse_tarfile(
                     fname,
                 );
             }
-            if last_was_longlink != 0 {
+            if php_zend_type_core::value_is_nonzero(last_was_longlink) {
                 zend_string_free(entry.filename as *mut zend_string);
             }
             _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
             phar_destroy_phar_data(myphar);
             return FAILURE;
         }
-        if old == 0
+        if php_zend_type_core::value_is_zero(old)
             && ((*hdr).typeflag as ::core::ffi::c_int == TAR_GLOBAL_HDR
                 || (*hdr).typeflag as ::core::ffi::c_int == TAR_FILE_HDR)
         {
             size = size.wrapping_add(511 as uint32_t)
                 & !(511 as ::core::ffi::c_int) as uint32_t;
             current_block = 2376282349091580751;
-        } else if (old == 0
+        } else if (php_zend_type_core::value_is_zero(old)
             && (*hdr).prefix[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
-                == 0 as ::core::ffi::c_int || old != 0)
+                == 0 as ::core::ffi::c_int || php_zend_type_core::value_is_nonzero(old))
             && zend_strnlen(
                 &raw mut (*hdr).name as *mut ::core::ffi::c_char,
                 100 as size_t,
@@ -3535,7 +3535,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
             _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
             phar_destroy_phar_data(myphar);
             return FAILURE;
-        } else if last_was_longlink == 0
+        } else if php_zend_type_core::value_is_zero(last_was_longlink)
             && (*hdr).typeflag as ::core::ffi::c_int == TAR_LONGNAME
         {
             last_was_longlink = 1 as ::core::ffi::c_int;
@@ -3624,7 +3624,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
             }
             continue;
         } else {
-            if last_was_longlink == 0 && old == 0
+            if php_zend_type_core::value_is_zero(last_was_longlink) && php_zend_type_core::value_is_zero(old)
                 && (*hdr).prefix[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
                     != 0 as ::core::ffi::c_int
             {
@@ -3662,7 +3662,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
                     (*myphar).is_persistent() != 0,
                 ) as *mut zend_string;
                 (*myphar).is_persistent() != 0;
-            } else if last_was_longlink == 0 {
+            } else if php_zend_type_core::value_is_zero(last_was_longlink) {
                 let mut filename_len_0: uint32_t = 0;
                 filename_len_0 = 0 as uint32_t;
                 while filename_len_0 < 100 as uint32_t {
@@ -3732,7 +3732,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
                 ::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t,
             );
             entry.set_is_persistent((*myphar).is_persistent() as uint32_t);
-            if old != 0 && entry.tar_type as ::core::ffi::c_int == TAR_FILE
+            if php_zend_type_core::value_is_nonzero(old) && entry.tar_type as ::core::ffi::c_int == TAR_FILE
                 && entry_mode & __S_IFMT as uint32_t == 0o40000 as uint32_t
             {
                 entry.tar_type = TAR_DIR as ::core::ffi::c_char;
@@ -4077,7 +4077,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
         let mut fd_ptr_0: *mut phar_archive_data = ::core::ptr::null_mut::<
             phar_archive_data,
         >();
-        if alias_len != 0 {
+        if php_zend_type_core::value_is_nonzero(alias_len) {
             fd_ptr_0 = zend_hash_str_find_ptr(
                 &raw mut phar_globals.phar_alias_map,
                 alias,
@@ -4384,7 +4384,7 @@ unsafe extern "C" fn phar_tar_writeheaders_int(
         return ZEND_HASH_APPLY_STOP;
     }
     pos = _php_stream_tell((*fp).new) as size_t;
-    if (*entry).uncompressed_filesize != 0 {
+    if php_zend_type_core::value_is_nonzero((*entry).uncompressed_filesize) {
         if FAILURE as ::core::ffi::c_int
             == phar_open_entry_fp(entry, (*fp).error, 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int
@@ -4450,7 +4450,7 @@ unsafe extern "C" fn phar_tar_writeheaders_int(
         == PHAR_MOD as ::core::ffi::c_int as ::core::ffi::c_uint
         && (*entry).fp != (*(*entry).phar).fp && (*entry).fp != (*(*entry).phar).ufp
     {
-        if (*entry).fp_refcount == 0 {
+        if php_zend_type_core::value_is_zero((*entry).fp_refcount) {
             _php_stream_free((*entry).fp, PHP_STREAM_FREE_CLOSE);
         }
         (*entry).fp = ::core::ptr::null_mut::<php_stream>();
@@ -4785,7 +4785,7 @@ pub unsafe extern "C" fn phar_tar_flush(
         return EOF;
     }
     if !((*phar).is_data() != 0) {
-        if (*phar).is_temporary_alias() == 0 && (*phar).alias_len != 0 {
+        if (*phar).is_temporary_alias() == 0 && php_zend_type_core::value_is_nonzero((*phar).alias_len) {
             entry.fp = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
             if php_zend_type_core::ptr_is_absent(entry.fp.is_null()) {
                 zend_spprintf(
@@ -5187,7 +5187,7 @@ pub unsafe extern "C" fn phar_tar_flush(
         _php_stream_free(newfile, PHP_STREAM_FREE_CLOSE);
         return EOF;
     }
-    if (*phar).is_data() == 0 || (*phar).sig_flags != 0 {
+    if (*phar).is_data() == 0 || php_zend_type_core::value_is_nonzero((*phar).sig_flags) {
         if FAILURE as ::core::ffi::c_int
             == phar_create_signature(
                 phar,

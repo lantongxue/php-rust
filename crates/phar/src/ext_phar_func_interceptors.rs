@@ -3729,7 +3729,7 @@ unsafe extern "C" fn phar_file_stat(
     >();
     let mut save_len: size_t = 0;
     let mut current_block: u64;
-    if filename_length == 0 {
+    if php_zend_type_core::value_is_zero(filename_length) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

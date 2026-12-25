@@ -5756,7 +5756,7 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     }
     image_width = MagickGetImageWidth((*intern).magick_wand) as ::core::ffi::c_long;
     image_height = MagickGetImageHeight((*intern).magick_wand) as ::core::ffi::c_long;
-    if image_width == 0 || image_height == 0 {
+    if php_zend_type_core::value_is_zero(image_width) || php_zend_type_core::value_is_zero(image_height) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Unable to round corners on empty image\0" as *const u8
@@ -12473,7 +12473,7 @@ pub unsafe extern "C" fn zim_Imagick_readImageBlob(
     {
         return;
     }
-    if image_string_len == 0 {
+    if php_zend_type_core::value_is_zero(image_string_len) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Zero size image string passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -22399,7 +22399,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
         filename_len = strlen(filename);
         free_filename = 1 as ::core::ffi::c_int != 0;
     }
-    if filename_len == 0 {
+    if php_zend_type_core::value_is_zero(filename_len) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Can not use empty string as a filename\0" as *const u8
@@ -22488,7 +22488,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImages(
     {
         return;
     }
-    if filename_len == 0 {
+    if php_zend_type_core::value_is_zero(filename_len) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Can not use empty string as a filename\0" as *const u8

@@ -4543,7 +4543,7 @@ unsafe extern "C" fn php_imagick_read_property(
     ret = (*std_hnd)
         .has_property
         .expect("non-null function pointer")(object, member, type_0, cache_slot);
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         retval = (*std_hnd)
             .read_property
             .expect(

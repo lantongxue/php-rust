@@ -1926,7 +1926,7 @@ pub unsafe extern "C" fn php_imagick_file_init(
     let mut head_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut tail_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
-    if filename_len == 0 {
+    if php_zend_type_core::value_is_zero(filename_len) {
         return 0 as ::core::ffi::c_int != 0;
     }
     (*file).type_0 = ImagickUndefinedType;

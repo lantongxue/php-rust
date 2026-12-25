@@ -2829,7 +2829,7 @@ unsafe extern "C" fn phar_compare_dir_name(
         &raw mut (*(*s).key).val as *mut ::core::ffi::c_char,
         (*(*s).key).len,
     );
-    return if result != 0 {
+    return if php_zend_type_core::value_is_nonzero(result) {
         if result < 0 as ::core::ffi::c_int {
             -(1 as ::core::ffi::c_int)
         } else {
@@ -3083,7 +3083,7 @@ unsafe extern "C" fn phar_make_dirstream(
                     match current_block_37 {
                         7815301370352969686 => {}
                         _ => {
-                            if keylen != 0 {
+                            if php_zend_type_core::value_is_nonzero(keylen) {
                                 let mut dummy: zval = _zval_struct {
                                     value: _zend_value { lval: 0 },
                                     u1: C2RustUnnamed_0 { type_info: 0 },

@@ -1923,7 +1923,7 @@ pub unsafe extern "C" fn zim_ImagickPixel___construct(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_present(color_name.is_null()) && color_name_len != 0 {
+    if php_zend_type_core::ptr_is_present(color_name.is_null()) && php_zend_type_core::value_is_nonzero(color_name_len) {
         if PixelSetColor((*internp).pixel_wand, color_name) as ::core::ffi::c_uint
             == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
         {
