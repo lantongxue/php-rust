@@ -3864,7 +3864,7 @@ pub unsafe extern "C" fn _php_stream_free(
     } else {
         NULL_0
     }) as *mut php_stream_context;
-    if (*stream).flags & PHP_STREAM_FLAG_NO_CLOSE as uint32_t != 0
+    if php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_CLOSE as uint32_t)
         || php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as uint32_t)
             && php_zend_type_core::flags_any_set(close_options, PHP_STREAM_FREE_RSRC_DTOR)
     {
@@ -3902,7 +3902,7 @@ pub unsafe extern "C" fn _php_stream_free(
         }
         release_cast = 0 as ::core::ffi::c_int;
     }
-    if (*stream).flags & PHP_STREAM_FLAG_WAS_WRITTEN as uint32_t != 0
+    if php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_WAS_WRITTEN as uint32_t)
         || php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null())
     {
         _php_stream_flush(stream, 1 as ::core::ffi::c_int);
@@ -4451,7 +4451,7 @@ pub unsafe extern "C" fn _php_stream_read(
             break;
         }
         if php_zend_type_core::ptr_is_absent((*stream).readfilters.head.is_null())
-            && ((*stream).flags & PHP_STREAM_FLAG_NO_BUFFER as uint32_t != 0
+            && (php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_BUFFER as uint32_t)
                 || php_zend_type_core::value_is_one((*stream).chunk_size))
         {
             toread = (*(*stream).ops).read.expect("non-null function pointer")(stream, buf, size);
@@ -4917,7 +4917,7 @@ unsafe extern "C" fn _php_stream_write_buffer(
     let mut didwrite: ssize_t = 0 as ssize_t;
     let mut retval: ssize_t = 0;
     if (*(*stream).ops).seek.is_some()
-        && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
+        && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_SEEK as uint32_t)
         && (*stream).readpos != (*stream).writepos
     {
         (*stream).writepos = 0 as zend_off_t;
@@ -5206,7 +5206,7 @@ pub unsafe extern "C" fn _php_stream_seek(
             (*stream).set_fclose_stdiocast_flush_in_progress(0 as uint16_t as uint16_t);
         }
     }
-    if (*stream).flags & PHP_STREAM_FLAG_NO_BUFFER as uint32_t == 0 as uint32_t {
+    if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_BUFFER as uint32_t) {
         match whence {
             SEEK_CUR => {
                 if php_zend_type_core::value_is_positive(offset) && offset <= (*stream).writepos - (*stream).readpos {
@@ -5232,7 +5232,7 @@ pub unsafe extern "C" fn _php_stream_seek(
         }
     }
     if (*(*stream).ops).seek.is_some()
-        && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
+        && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_SEEK as uint32_t)
     {
         let mut ret: ::core::ffi::c_int = 0;
         if php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()) {
@@ -5270,7 +5270,7 @@ pub unsafe extern "C" fn _php_stream_seek(
             whence,
             &raw mut (*stream).position,
         );
-        if (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
+        if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_SEEK as uint32_t)
             || ret == 0 as ::core::ffi::c_int
         {
             if ret == 0 as ::core::ffi::c_int {
@@ -6307,7 +6307,7 @@ pub unsafe extern "C" fn php_stream_locate_url_wrapper(
         && php_zend_type_core::value_is_nonzero((*wrapper).is_url)
         && options & STREAM_DISABLE_URL_PROTECTION == 0 as ::core::ffi::c_int
         && (!core_globals.allow_url_fopen
-            || (options & STREAM_OPEN_FOR_INCLUDE != 0
+            || (php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
                 || core_globals.in_user_include as ::core::ffi::c_int != 0)
                 && !core_globals.allow_url_include)
     {
@@ -6636,7 +6636,7 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_ex(
     }
     if php_zend_type_core::ptr_is_present(stream.is_null())
         && (*(*stream).ops).seek.is_some()
-        && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
+        && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_SEEK as uint32_t)
         && !strchr(mode, 'a' as i32).is_null()
         && php_zend_type_core::value_is_zero((*stream).position)
     {

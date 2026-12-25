@@ -2241,8 +2241,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
                     while php_zend_type_core::value_is_positive(_count) {
                         let mut _z: *mut zval = __z;
-                        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
-                            != 0 as uint32_t
+                        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t)
                         {
                             __z = __z.offset(1);
                             __h = _idx as zend_ulong;
@@ -2501,8 +2500,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                             .wrapping_sub(_idx_0);
                         while php_zend_type_core::value_is_positive(_count_0) {
                             let mut _z_0: *mut zval = __z_0;
-                            if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
-                                != 0 as uint32_t
+                            if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                             {
                                 __z_0 = __z_0.offset(1);
                                 __h_0 = _idx_0 as zend_ulong;

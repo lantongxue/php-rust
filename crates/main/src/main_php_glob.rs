@@ -774,7 +774,7 @@ unsafe extern "C" fn glob0(
         return err;
     }
     if (*pglob).gl_pathc == oldpathc {
-        if (*pglob).gl_flags & PHP_GLOB_NOCHECK != 0
+        if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_NOCHECK)
             || php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_NOMAGIC)
                 && php_zend_type_core::flags_are_clear((*pglob).gl_flags, PHP_GLOB_MAGCHAR)
         {

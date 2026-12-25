@@ -4511,8 +4511,7 @@ unsafe extern "C" fn zif_zend_create_unterminated_string(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = res;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -6481,8 +6480,7 @@ unsafe extern "C" fn zif_zend_get_current_func_name(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = function_name;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -6727,7 +6725,7 @@ unsafe extern "C" fn zif_zend_iterable_legacy(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }
@@ -7005,8 +7003,7 @@ unsafe extern "C" fn zif_zend_object_init_with_constructor(
                         args = ::core::ptr::null_mut::<zval>();
                         num_args = 0 as uint32_t;
                     }
-                    if (*execute_data).This.u1.type_info
-                        & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0
+                    if php_zend_type_core::flags_any_set((*execute_data).This.u1.type_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t)
                     {
                         named_args = (*execute_data).extra_named_params
                             as *mut HashTable;
@@ -7524,8 +7521,7 @@ unsafe extern "C" fn zif_zend_test_zend_ini_str(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_test_globals.str_test;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8700,7 +8696,7 @@ unsafe extern "C" fn zif_zend_test_fill_packed_array(
         }
         return;
     }
-    if !((*parameter).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t) {
+    if !(php_zend_type_core::flags_any_set((*parameter).u.flags, HASH_FLAG_PACKED as uint32_t)) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a packed array\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10765,8 +10761,7 @@ unsafe extern "C" fn zim__ZendTestMagicCall___call(
     let mut __z_1: *mut zval = &raw mut name_zv;
     let mut __s: *mut zend_string = name;
     (*__z_1).value.str_0 = __s as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -10907,8 +10902,7 @@ unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
     let mut __z_1: *mut zval = &raw mut func;
     let mut __s: *mut zend_string = name;
     (*__z_1).value.str_0 = __s as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -10923,12 +10917,12 @@ unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
         ::core::ptr::null_mut::<HashTable>(),
     );
     let mut _z3: *mut zval = &raw mut rv;
-    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zval_addref_p(_z3 as *mut zval);
             }
         } else {
@@ -12107,8 +12101,7 @@ unsafe extern "C" fn zif_zend_test_compile_to_ast(
     let mut __z_0: *mut zval = return_value;
     let mut __s: *mut zend_string = result;
     (*__z_0).value.str_0 = __s as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13018,8 +13011,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
         .value;
     let mut __s: *mut zend_string = attribute_Deprecated_func_zend_test_deprecated_attr_0_arg0_str;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13148,8 +13140,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
         .value;
     let mut __s_2: *mut zend_string = attribute_NoDiscard_func_zend_test_deprecated_nodiscard_1_arg0_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13197,8 +13188,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
         .value;
     let mut __s_3: *mut zend_string = attribute_ZendTestParameterAttribute_func_zend_test_parameter_with_attribute_arg0_0_arg0_str;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
-    (*__z_3).u1.type_info = (if zval_gc_flags((*__s_3).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13239,8 +13229,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
         .value;
     let mut __s_4: *mut zend_string = attribute_ZendTestAttributeWithArguments_func_zend_test_attribute_with_named_argument_0_arg0_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
-    (*__z_4).u1.type_info = (if zval_gc_flags((*__s_4).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_4).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13283,8 +13272,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
         .value;
     let mut __s_5: *mut zend_string = attribute_Deprecated_const_ZEND_TEST_ATTRIBUTED_CONSTANT_0_arg0_str;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
-    (*__z_5).u1.type_info = (if zval_gc_flags((*__s_5).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13307,8 +13295,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
         .value;
     let mut __s_6: *mut zend_string = attribute_Deprecated_const_ZEND_TEST_ATTRIBUTED_CONSTANT_0_arg1_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_6).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -14155,8 +14142,7 @@ unsafe extern "C" fn register_class__ZendTestClass(
         .value;
     let mut __s: *mut zend_string = attribute_Deprecated_const_ZEND_TEST_DEPRECATED_ATTR_0_arg0_str;
     (*__z_6).value.str_0 = __s as *mut zend_string;
-    (*__z_6).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_6).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -15108,8 +15094,7 @@ unsafe extern "C" fn register_class_ZendAttributeTest() -> *mut zend_class_entry
         .value;
     let mut __s: *mut zend_string = attribute_ZendTestPropertyAttribute_property_testProp_1_arg0_str;
     (*__z_0).value.str_0 = __s as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -16613,8 +16598,7 @@ unsafe extern "C" fn register_class_ZendTestClassWithMethodWithParameterAttribut
         .value;
     let mut __s: *mut zend_string = attribute_ZendTestParameterAttribute_func_no_override_arg0_0_arg0_str;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -16655,8 +16639,7 @@ unsafe extern "C" fn register_class_ZendTestClassWithMethodWithParameterAttribut
         .value;
     let mut __s_0: *mut zend_string = attribute_ZendTestParameterAttribute_func_override_arg0_0_arg0_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -16863,8 +16846,7 @@ unsafe extern "C" fn register_class_ZendTestChildClassWithMethodWithParameterAtt
         .value;
     let mut __s: *mut zend_string = attribute_ZendTestParameterAttribute_func_override_arg0_0_arg0_str;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -17276,8 +17258,7 @@ unsafe extern "C" fn register_class_ZendTestStringEnum() -> *mut zend_class_entr
     let mut __z: *mut zval = &raw mut enum_case_Foo_value;
     let mut __s: *mut zend_string = enum_case_Foo_value_str;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -17301,8 +17282,7 @@ unsafe extern "C" fn register_class_ZendTestStringEnum() -> *mut zend_class_entr
     let mut __z_0: *mut zval = &raw mut enum_case_Bar_value;
     let mut __s_0: *mut zend_string = enum_case_Bar_value_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -17326,8 +17306,7 @@ unsafe extern "C" fn register_class_ZendTestStringEnum() -> *mut zend_class_entr
     let mut __z_1: *mut zval = &raw mut enum_case_Baz_value;
     let mut __s_1: *mut zend_string = enum_case_Baz_value_str;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -17351,8 +17330,7 @@ unsafe extern "C" fn register_class_ZendTestStringEnum() -> *mut zend_class_entr
     let mut __z_2: *mut zval = &raw mut enum_case_FortyTwo_value;
     let mut __s_2: *mut zend_string = enum_case_FortyTwo_value_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

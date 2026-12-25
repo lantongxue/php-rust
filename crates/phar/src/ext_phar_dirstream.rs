@@ -3242,7 +3242,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
             &raw mut (*phar).manifest,
         );
     }
-    if !((*phar).manifest.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t == 0 as uint32_t)
+    if !(php_zend_type_core::flags_are_clear((*phar).manifest.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t))
     {
         php_url_free(resource);
         return ::core::ptr::null_mut::<php_stream>();

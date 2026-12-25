@@ -2246,7 +2246,7 @@ unsafe extern "C" fn object_item_add_zend_prop_to_merged_hash(
     let mut item: *mut xdebug_object_item = ::core::ptr::null_mut::<
         xdebug_object_item,
     >();
-    if (*zpp).flags & ZEND_ACC_STATIC as uint32_t == 0 as uint32_t {
+    if php_zend_type_core::flags_are_clear((*zpp).flags, ZEND_ACC_STATIC as uint32_t) {
         return 0 as ::core::ffi::c_int;
     }
     item = malloc(::core::mem::size_of::<xdebug_object_item>() as size_t)
@@ -2546,8 +2546,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
             if php_zend_type_core::ptr_is_present(parent_name.is_null()) {
                 tmp_fullname = xdebug_str_new();
                 xdebug_str_add_str(tmp_fullname, parent_name);
-                if (**item).type_0 as ::core::ffi::c_int
-                    & XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY != 0
+                if (**item).type_0 as ::core::ffi::c_int & XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY != 0
                 {
                     xdebug_str_addl(
                         tmp_fullname,
@@ -2665,8 +2664,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 tmp_formatted_prop_0 = xdebug_sprintf(
                     b"%s%s%lld\0" as *const u8 as *const ::core::ffi::c_char,
                     parent_name,
-                    if (**item).type_0 as ::core::ffi::c_int
-                        & XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY != 0
+                    if (**item).type_0 as ::core::ffi::c_int & XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY != 0
                     {
                         b"::\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
@@ -2700,8 +2698,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 tmp_fullname,
             );
         }
-        if (**item).type_0 as ::core::ffi::c_int
-            & XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY != 0
+        if (**item).type_0 as ::core::ffi::c_int & XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY != 0
         {
             let mut orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(
                 node,
@@ -2845,7 +2842,7 @@ unsafe extern "C" fn xdebug_var_xml_attach_property_with_contents(
         ::core::ffi::c_char,
     >();
     let mut property_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
-    if (*prop_info).flags & ZEND_ACC_STATIC as uint32_t == 0 as uint32_t {
+    if php_zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_STATIC as uint32_t) {
         return;
     }
     *children_count += 1;
@@ -3248,7 +3245,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -3361,7 +3358,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -3503,7 +3500,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);

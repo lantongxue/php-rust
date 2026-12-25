@@ -3971,7 +3971,7 @@ pub unsafe extern "C" fn make_http_soap_request(
         if level > 9 as ::core::ffi::c_int {
             level = 9 as ::core::ffi::c_int;
         }
-        if (*tmp).value.lval & SOAP_COMPRESSION_ACCEPT as zend_long != 0 as zend_long {
+        if php_zend_type_core::flags_any_set((*tmp).value.lval, SOAP_COMPRESSION_ACCEPT as zend_long) {
             smart_str_appendl(
                 &raw mut soap_headers_z,
                 b"Accept-Encoding: gzip, deflate\r\n\0" as *const u8
@@ -5354,8 +5354,7 @@ pub unsafe extern "C" fn make_http_soap_request(
             cookies = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(29 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
             if zend_hash_num_elements((*cookies).value.arr) != 0 as uint32_t
-                && !((*(*cookies).value.arr).u.flags & HASH_FLAG_PACKED as uint32_t
-                    != 0 as uint32_t)
+                && !(php_zend_type_core::flags_any_set((*(*cookies).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t))
             {
                 let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5601,8 +5600,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                         .offset(35 as ::core::ffi::c_int as isize) as *mut zval;
                     let mut __s_3: *mut zend_string = http_headers;
                     (*__z_7).value.str_0 = __s_3 as *mut zend_string;
-                    if zval_gc_flags((*__s_3).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t != 0
+                    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
@@ -6471,8 +6469,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
             let mut __s_4: *mut zend_string = http_body;
             (*__z_11).value.str_0 = __s_4 as *mut zend_string;
-            (*__z_11).u1.type_info = (if zval_gc_flags((*__s_4).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_11).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -6496,8 +6493,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
             let mut __s_5: *mut zend_string = http_body;
             (*__z_12).value.str_0 = __s_5 as *mut zend_string;
-            (*__z_12).u1.type_info = (if zval_gc_flags((*__s_5).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_12).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -6579,8 +6575,7 @@ pub unsafe extern "C" fn make_http_soap_request(
         let mut __z_13: *mut zval = return_value;
         let mut __s_6: *mut zend_string = http_body;
         (*__z_13).value.str_0 = __s_6 as *mut zend_string;
-        (*__z_13).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z_13).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {

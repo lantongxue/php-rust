@@ -1577,7 +1577,7 @@ pub unsafe extern "C" fn _php_stream_cast(
     if php_zend_type_core::ptr_is_present(ret.is_null()) && castas != PHP_STREAM_AS_FD_FOR_SELECT {
         _php_stream_flush(stream, 0 as ::core::ffi::c_int);
         if (*(*stream).ops).seek.is_some()
-            && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
+            && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_SEEK as uint32_t)
         {
             let mut dummy: zend_off_t = 0;
             (*(*stream).ops).seek.expect("non-null function pointer")(

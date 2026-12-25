@@ -11499,8 +11499,7 @@ unsafe extern "C" fn parse_specifier_qualifier_list(
                     ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long
                         as size_t,
                 ) as ::core::ffi::c_int != 0
-                || (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t
-                    == 0 as uint32_t))
+                || php_zend_type_core::flags_are_clear((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t)))
         {
             break;
         }

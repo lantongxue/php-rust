@@ -3965,8 +3965,7 @@ pub unsafe extern "C" fn phar_ini_modify_handler(
     {
         phar_globals.readonly = ini;
         if phar_globals.request_init as ::core::ffi::c_int != 0
-            && phar_globals.phar_fname_map.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-                == 0 as uint32_t
+            && php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
         {
             zend_hash_apply_with_argument(
                 &raw mut phar_globals.phar_fname_map,
@@ -4219,18 +4218,16 @@ pub unsafe extern "C" fn phar_destroy_phar_data(mut phar: *mut phar_archive_data
         };
         (*phar).signature = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if (*phar).manifest.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t == 0 as uint32_t {
+    if php_zend_type_core::flags_are_clear((*phar).manifest.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         zend_hash_destroy(&raw mut (*phar).manifest);
         (*phar).manifest.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
     }
-    if (*phar).mounted_dirs.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-        == 0 as uint32_t
+    if php_zend_type_core::flags_are_clear((*phar).mounted_dirs.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
     {
         zend_hash_destroy(&raw mut (*phar).mounted_dirs);
         (*phar).mounted_dirs.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
     }
-    if (*phar).virtual_dirs.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-        == 0 as uint32_t
+    if php_zend_type_core::flags_are_clear((*phar).virtual_dirs.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
     {
         zend_hash_destroy(&raw mut (*phar).virtual_dirs);
         (*phar).virtual_dirs.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
@@ -4260,7 +4257,7 @@ pub unsafe extern "C" fn phar_destroy_phar_data(mut phar: *mut phar_archive_data
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -4406,7 +4403,7 @@ pub unsafe extern "C" fn phar_archive_delref(mut phar: *mut phar_archive_data) -
             &raw mut (*phar).manifest,
         ) == 0;
         if php_zend_type_core::ptr_is_present((*phar).fp.is_null())
-            && ((*phar).flags & PHAR_FILE_COMPRESSION_MASK as uint32_t == 0
+            && (php_zend_type_core::flags_are_clear((*phar).flags, PHAR_FILE_COMPRESSION_MASK as uint32_t)
                 || php_zend_type_core::ptr_is_absent((*phar).alias.is_null()))
         {
             _php_stream_free((*phar).fp, PHP_STREAM_FREE_CLOSE);
@@ -4863,7 +4860,7 @@ pub unsafe extern "C" fn phar_metadata_tracker_unserialize_or_copy(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -4916,7 +4913,7 @@ pub unsafe extern "C" fn phar_metadata_tracker_copy(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -9449,8 +9446,7 @@ pub unsafe extern "C" fn phar_flush_ex(
                             );
                             (*entry).crc32 = newcrc32 ^ 0xffffffff as uint32_t;
                             (*entry).set_is_crc_checked(1 as uint32_t as uint32_t);
-                            if (*entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t
-                                == 0
+                            if php_zend_type_core::flags_are_clear((*entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
                             {
                                 (*entry).compressed_filesize = (*entry)
                                     .uncompressed_filesize;
@@ -10284,8 +10280,7 @@ pub unsafe extern "C" fn phar_flush_ex(
                                                     );
                                                     _php_stream_free((*phar).fp, PHP_STREAM_FREE_CLOSE);
                                                     (*phar).fp = newfile;
-                                                } else if (*phar).flags
-                                                    & PHAR_FILE_COMPRESSED_BZ2 as uint32_t != 0
+                                                } else if php_zend_type_core::flags_any_set((*phar).flags, PHAR_FILE_COMPRESSED_BZ2 as uint32_t)
                                                 {
                                                     filter = php_stream_filter_create(
                                                         b"bzip2.compress\0" as *const u8

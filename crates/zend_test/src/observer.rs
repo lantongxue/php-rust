@@ -2439,8 +2439,7 @@ unsafe extern "C" fn fiber_enter_observer(
             if (*fiber).caller != from {
                 return;
             }
-            if (*fiber).flags as ::core::ffi::c_int
-                & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
+            if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
             {
                 php_printf(
                     b"<destroying '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2473,16 +2472,14 @@ unsafe extern "C" fn fiber_suspend_observer(
                 ::core::ptr::null_mut::<zend_fiber>()
             };
             if php_zend_type_core::ptr_is_present(fiber.is_null())
-                && (*fiber).flags as ::core::ffi::c_int
-                    & ZEND_FIBER_FLAG_THREW as ::core::ffi::c_int != 0
+                && (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_THREW as ::core::ffi::c_int != 0
             {
                 php_printf(
                     b"<threw '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
                     from,
                 );
             } else if php_zend_type_core::ptr_is_present(fiber.is_null())
-                && (*fiber).flags as ::core::ffi::c_int
-                    & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
+                && (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
             {
                 php_printf(
                     b"<destroyed '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2618,7 +2615,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -2722,7 +2719,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
             let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
             while php_zend_type_core::value_is_positive(_count_0) {
                 let mut _z_0: *mut zval = __z_0;
-                if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z_0 = __z_0.offset(1);
                     __h_0 = _idx_0 as zend_ulong;
                     _idx_0 = _idx_0.wrapping_add(1);

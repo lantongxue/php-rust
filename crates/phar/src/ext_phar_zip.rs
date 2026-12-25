@@ -3703,8 +3703,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int
                 | (zipentry.flags[1 as ::core::ffi::c_int as usize] as uint16_t
                     as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-                    << 8 as ::core::ffi::c_int) as uint16_t as ::core::ffi::c_int
-                & PHAR_ZIP_FLAG_ENCRYPTED != 0
+                    << 8 as ::core::ffi::c_int) as uint16_t as ::core::ffi::c_int & PHAR_ZIP_FLAG_ENCRYPTED != 0
             {
                 _efree(actual_alias as *mut ::core::ffi::c_void);
                 zend_hash_destroy(&raw mut (*mydata).manifest);

@@ -4696,7 +4696,7 @@ pub unsafe extern "C" fn phar_open_entry_fp(
         }
     }
     if php_zend_type_core::value_is_nonzero((*entry).old_flags)
-        && (*entry).old_flags & PHAR_ENT_COMPRESSION_MASK as uint32_t == 0
+        && php_zend_type_core::flags_are_clear((*entry).old_flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
         || php_zend_type_core::flags_are_clear((*entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
     {
         dummy.internal_file = entry;
@@ -5367,7 +5367,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
         }
         return ::core::ptr::null_mut::<phar_entry_info>();
     }
-    if !((*phar).manifest.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t == 0 as uint32_t)
+    if !(php_zend_type_core::flags_are_clear((*phar).manifest.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t))
     {
         return ::core::ptr::null_mut::<phar_entry_info>();
     }
@@ -5427,8 +5427,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
             return entry;
         }
     }
-    if (*phar).mounted_dirs.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-        == 0 as uint32_t && zend_hash_num_elements(&raw mut (*phar).mounted_dirs) != 0
+    if php_zend_type_core::flags_are_clear((*phar).mounted_dirs.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) && zend_hash_num_elements(&raw mut (*phar).mounted_dirs) != 0
     {
         let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut __ht: *const HashTable = &raw mut (*phar).mounted_dirs;
@@ -5543,7 +5542,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
                         }
                         return ::core::ptr::null_mut::<phar_entry_info>();
                     }
-                    if ssb.sb.st_mode & S_IFDIR as __mode_t == 0 as __mode_t
+                    if php_zend_type_core::flags_are_clear(ssb.sb.st_mode, S_IFDIR as __mode_t)
                         && dir as ::core::ffi::c_int != 0
                     {
                         _efree(test as *mut ::core::ffi::c_void);
@@ -6692,8 +6691,7 @@ pub unsafe extern "C" fn phar_add_virtual_dirs(
         if php_zend_type_core::value_is_zero(filename_len) {
             break;
         }
-        if zval_gc_flags((*phar).virtual_dirs.gc.u.type_info) & GC_PERSISTENT as uint32_t
-            != 0
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*phar).virtual_dirs.gc.u.type_info), GC_PERSISTENT as uint32_t)
         {
             str = zend_string_init_interned
                 .expect(

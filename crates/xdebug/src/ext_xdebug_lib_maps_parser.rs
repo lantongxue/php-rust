@@ -1059,8 +1059,7 @@ unsafe extern "C" fn state_add_rule(
                                     .wrapping_sub(1 as size_t),
                             ) as *mut xdebug_path_map_range;
                             if php_zend_type_core::flags_are_clear(local_type, XDEBUG_PATH_MAP_FLAGS_SKIP)
-                                && (*tail_range).local_flags & XDEBUG_PATH_MAP_FLAGS_SKIP
-                                    == 0
+                                && php_zend_type_core::flags_are_clear((*tail_range).local_flags, XDEBUG_PATH_MAP_FLAGS_SKIP)
                                 && !xdebug_str_is_equal(
                                     (*tail_range).local_path,
                                     local_path,

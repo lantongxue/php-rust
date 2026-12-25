@@ -2876,8 +2876,7 @@ pub unsafe extern "C" fn phar_parse_url(
             phar_archive_data,
         >();
         if phar_globals.request_init as ::core::ffi::c_int != 0
-            && phar_globals.phar_fname_map.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-                == 0 as uint32_t
+            && php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && {
                 pphar = zend_hash_find_ptr(
                     &raw mut phar_globals.phar_fname_map,
@@ -3167,13 +3166,12 @@ unsafe extern "C" fn phar_wrapper_open_url(
                 );
                 metadata = pzoption;
                 let mut _z3: *mut zval = metadata;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                            != 0 as uint32_t
+                        if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
                         {
                             zval_addref_p(_z3 as *mut zval);
                         }
@@ -3721,7 +3719,7 @@ unsafe extern "C" fn phar_wrapper_stat(
         php_url_free(resource);
         return SUCCESS as ::core::ffi::c_int;
     }
-    if !((*phar).manifest.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t == 0 as uint32_t)
+    if !(php_zend_type_core::flags_are_clear((*phar).manifest.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t))
     {
         php_url_free(resource);
         return FAILURE as ::core::ffi::c_int;
@@ -3751,8 +3749,7 @@ unsafe extern "C" fn phar_wrapper_stat(
         php_url_free(resource);
         return SUCCESS as ::core::ffi::c_int;
     }
-    if (*phar).mounted_dirs.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-        == 0 as uint32_t && zend_hash_num_elements(&raw mut (*phar).mounted_dirs) != 0
+    if php_zend_type_core::flags_are_clear((*phar).mounted_dirs.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) && zend_hash_num_elements(&raw mut (*phar).mounted_dirs) != 0
     {
         let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut __ht: *const HashTable = &raw mut (*phar).mounted_dirs;

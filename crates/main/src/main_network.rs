@@ -2620,8 +2620,7 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
                     );
                     if sockopts & STREAM_SOCKOP_IPV6_V6ONLY as ::core::ffi::c_long != 0 {
                         let mut ipv6_val: ::core::ffi::c_int =
-                            (sockopts & STREAM_SOCKOP_IPV6_V6ONLY_ENABLED as ::core::ffi::c_long
-                                != 0) as ::core::ffi::c_int;
+                            (sockopts & STREAM_SOCKOP_IPV6_V6ONLY_ENABLED as ::core::ffi::c_long != 0) as ::core::ffi::c_int;
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             IPPROTO_IPV6 as ::core::ffi::c_int,

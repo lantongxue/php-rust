@@ -1763,7 +1763,7 @@ pub unsafe extern "C" fn php_open_temporary_fd_ex(
     temp_dir = php_get_temporary_directory();
     if php_zend_type_core::ptr_is_present(temp_dir.is_null())
         && *temp_dir as ::core::ffi::c_int != '\0' as i32
-        && (flags & PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_FALLBACK as uint32_t == 0
+        && (php_zend_type_core::flags_are_clear(flags, PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_FALLBACK as uint32_t)
             || php_check_open_basedir(temp_dir) == 0)
     {
         return php_do_open_temporary_file(temp_dir, pfx, opened_path_p);

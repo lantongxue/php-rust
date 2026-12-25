@@ -4416,8 +4416,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             let mut __z: *mut zval = &raw mut temp;
             let mut __s: *mut zend_string = (*stuff).value.str_0 as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -4456,8 +4455,7 @@ unsafe extern "C" fn phar_mung_server_vars(
         let mut __z_1: *mut zval = &raw mut temp;
         let mut __s_1: *mut zend_string = (*stuff).value.str_0 as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-        (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -4499,8 +4497,7 @@ unsafe extern "C" fn phar_mung_server_vars(
                 let mut __s_3: *mut zend_string = (*stuff).value.str_0
                     as *mut zend_string;
                 (*__z_3).value.str_0 = __s_3 as *mut zend_string;
-                (*__z_3).u1.type_info = (if zval_gc_flags((*__s_3).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -4545,8 +4542,7 @@ unsafe extern "C" fn phar_mung_server_vars(
                 let mut __s_5: *mut zend_string = (*stuff).value.str_0
                     as *mut zend_string;
                 (*__z_5).value.str_0 = __s_5 as *mut zend_string;
-                (*__z_5).u1.type_info = (if zval_gc_flags((*__s_5).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -4581,8 +4577,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             let mut __z_7: *mut zval = &raw mut temp;
             let mut __s_7: *mut zend_string = (*stuff).value.str_0 as *mut zend_string;
             (*__z_7).value.str_0 = __s_7 as *mut zend_string;
-            (*__z_7).u1.type_info = (if zval_gc_flags((*__s_7).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -4622,8 +4617,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             let mut __z_9: *mut zval = &raw mut temp;
             let mut __s_9: *mut zend_string = (*stuff).value.str_0 as *mut zend_string;
             (*__z_9).value.str_0 = __s_9 as *mut zend_string;
-            (*__z_9).u1.type_info = (if zval_gc_flags((*__s_9).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_9).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -5281,8 +5275,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
         } else {
             current_block = 6129884537606858816;
         }
-    } else if phar_globals.phar_fname_map.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t
-        == 0 as uint32_t
+    } else if php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
         && {
             pphar = zend_hash_str_find_ptr(
                 &raw mut phar_globals.phar_fname_map,
@@ -7949,8 +7942,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
     let mut __z: *mut zval = &raw mut arg;
     let mut __s: *mut zend_string = dir;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8018,8 +8010,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         let mut __z_1: *mut zval = &raw mut arg2;
         let mut __s_0: *mut zend_string = regex;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
-        (*__z_1).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -9482,13 +9473,13 @@ pub unsafe extern "C" fn zim_Phar_isCompressed(
         );
         return;
     }
-    if (*(*phar_obj).archive).flags & PHAR_FILE_COMPRESSED_GZ as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*(*phar_obj).archive).flags, PHAR_FILE_COMPRESSED_GZ as uint32_t) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = 0x1000 as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    if (*(*phar_obj).archive).flags & PHAR_FILE_COMPRESSED_BZ2 as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*(*phar_obj).archive).flags, PHAR_FILE_COMPRESSED_BZ2 as uint32_t) {
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.lval = 0x2000 as zend_long;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
@@ -12429,8 +12420,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
     let mut __z_0: *mut zval = return_value;
     let mut __s_0: *mut zend_string = buf;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -12623,7 +12613,7 @@ unsafe extern "C" fn serialize_metadata_or_throw(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*tracker).str_0 = main_metadata_str.s;
@@ -13111,7 +13101,7 @@ unsafe extern "C" fn phar_extract_file(
     }
     if phar_get_fp_type(entry) as ::core::ffi::c_uint
         == PHAR_FP as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
         || phar_get_efp(entry, 0 as ::core::ffi::c_int).is_null()
     {
         if FAILURE as ::core::ffi::c_int
@@ -14657,8 +14647,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = str;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -14929,8 +14918,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_decompress(
         );
         return;
     }
-    if (*(*entry_obj).entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t
-        == 0 as uint32_t
+    if php_zend_type_core::flags_are_clear((*(*entry_obj).entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
     {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;

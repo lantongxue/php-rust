@@ -1649,15 +1649,14 @@ unsafe extern "C" fn zend_test_fiber_switch_to(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     } else {
         transfer.value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_fiber_switch_context(&raw mut transfer);
-    if (transfer.flags as ::core::ffi::c_int
-        & ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int != 0)
+    if (transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int != 0)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _zend_bailout(
@@ -1742,8 +1741,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
         zval_ptr_dtor(&raw mut (*fiber).result);
         zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            if (*fiber).flags as ::core::ffi::c_int
-                & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int == 0
+            if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int == 0
                 || !(zend_is_graceful_exit(executor_globals.exception)
                     as ::core::ffi::c_int != 0
                     || zend_is_unwind_exit(executor_globals.exception)
@@ -1773,7 +1771,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
             let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
-            if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_0).gc);
             }
         }
@@ -1804,7 +1802,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
         (*(*fiber).target).fci.params = &raw mut (*(*fiber).target).result;
@@ -1915,8 +1913,7 @@ unsafe extern "C" fn zend_test_fiber_object_destroy(mut object: *mut zend_object
         ::core::ptr::null_mut::<zval>(),
         false_0 != 0,
     );
-    if transfer.flags as ::core::ffi::c_int
-        & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
+    if transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
     {
         executor_globals.exception = transfer.value.value.obj as *mut zend_object;
         if php_zend_type_core::ptr_is_absent(exception.is_null()) && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
@@ -1957,8 +1954,7 @@ unsafe extern "C" fn delegate_transfer_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*transfer).flags as ::core::ffi::c_int
-        & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
+    if (*transfer).flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
     {
         zend_throw_exception_internal((*transfer).value.value.obj as *mut zend_object);
         return;
@@ -2112,8 +2108,7 @@ unsafe extern "C" fn zim__ZendTestFiber_start(
             params = ::core::ptr::null_mut::<zval>();
             param_count = 0 as uint32_t;
         }
-        if (*execute_data).This.u1.type_info
-            & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0
+        if php_zend_type_core::flags_any_set((*execute_data).This.u1.type_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t)
         {
             named_params = (*execute_data).extra_named_params;
         } else {
@@ -2223,8 +2218,7 @@ unsafe extern "C" fn zim__ZendTestFiber_suspend(
     }
     let mut fiber: *mut zend_test_fiber = zend_test_globals.active_fiber;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_suspend(fiber, value);
-    if (*fiber).flags as ::core::ffi::c_int
-        & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
+    if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
     {
         zval_ptr_dtor(&raw mut transfer.value);
         zend_throw_graceful_exit();
