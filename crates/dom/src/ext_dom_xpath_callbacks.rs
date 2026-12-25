@@ -2147,7 +2147,7 @@ unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool 
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -2527,7 +2527,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);

@@ -1909,7 +1909,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2879,7 +2879,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttribute(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2925,7 +2925,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttribute(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -3149,7 +3149,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttribute(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -3230,7 +3230,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttribute(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -3717,7 +3717,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNode(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -3763,7 +3763,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNode(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -3945,7 +3945,7 @@ unsafe extern "C" fn dom_element_remove_attribute_node(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4000,7 +4000,7 @@ unsafe extern "C" fn dom_element_remove_attribute_node(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5383,7 +5383,7 @@ pub unsafe extern "C" fn zim_DOMElement_after(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5417,7 +5417,7 @@ pub unsafe extern "C" fn zim_DOMElement_after(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5458,7 +5458,7 @@ pub unsafe extern "C" fn zim_DOMElement_before(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5492,7 +5492,7 @@ pub unsafe extern "C" fn zim_DOMElement_before(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5533,7 +5533,7 @@ pub unsafe extern "C" fn zim_DOMElement_append(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5567,7 +5567,7 @@ pub unsafe extern "C" fn zim_DOMElement_append(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5608,7 +5608,7 @@ pub unsafe extern "C" fn zim_DOMElement_prepend(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5642,7 +5642,7 @@ pub unsafe extern "C" fn zim_DOMElement_prepend(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5683,7 +5683,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceWith(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5717,7 +5717,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceWith(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5758,7 +5758,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceChildren(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5792,7 +5792,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceChildren(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6062,7 +6062,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6161,7 +6161,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6265,7 +6265,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6354,7 +6354,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6397,7 +6397,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6486,7 +6486,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6762,7 +6762,7 @@ unsafe extern "C" fn php_dom_dispatch_query_selector(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6807,7 +6807,7 @@ unsafe extern "C" fn php_dom_dispatch_query_selector(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6870,7 +6870,7 @@ pub unsafe extern "C" fn zim_Dom_Element_matches(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6915,7 +6915,7 @@ pub unsafe extern "C" fn zim_Dom_Element_matches(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6960,7 +6960,7 @@ pub unsafe extern "C" fn zim_Dom_Element_closest(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7005,7 +7005,7 @@ pub unsafe extern "C" fn zim_Dom_Element_closest(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7384,7 +7384,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7463,7 +7463,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;

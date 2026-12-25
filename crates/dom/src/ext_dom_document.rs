@@ -2783,7 +2783,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -3976,7 +3976,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElement(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4057,7 +4057,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElement(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -4123,7 +4123,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElement(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4168,7 +4168,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElement(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -4295,7 +4295,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createTextNode(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4341,7 +4341,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createTextNode(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -4594,7 +4594,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttribute(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4639,7 +4639,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttribute(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5047,7 +5047,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5126,7 +5126,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5367,7 +5367,7 @@ pub unsafe extern "C" fn zim_DOMDocument_getElementById(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5413,7 +5413,7 @@ pub unsafe extern "C" fn zim_DOMDocument_getElementById(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6237,7 +6237,7 @@ pub unsafe extern "C" fn zim_DOMDocument_save(
         (*intern).document,
     );
     let mut format: bool = (*doc_props).formatoutput;
-    if options & LIBXML_SAVE_NOEMPTYTAG as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(options, LIBXML_SAVE_NOEMPTYTAG as zend_long) {
         saveempty = *__xmlSaveNoEmptyTags();
         *__xmlSaveNoEmptyTags() = 1 as ::core::ffi::c_int;
     }
@@ -6251,7 +6251,7 @@ pub unsafe extern "C" fn zim_DOMDocument_save(
         format,
         (*docp).encoding as *const ::core::ffi::c_char,
     );
-    if options & LIBXML_SAVE_NOEMPTYTAG as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(options, LIBXML_SAVE_NOEMPTYTAG as zend_long) {
         *__xmlSaveNoEmptyTags() = saveempty;
     }
     if bytes == -(1 as ::core::ffi::c_int) as zend_long {
@@ -6320,7 +6320,7 @@ unsafe extern "C" fn dom_document_save_xml(
             return;
         }
         old_xml_save_no_empty_tags = *__xmlSaveNoEmptyTags();
-        *__xmlSaveNoEmptyTags() = if options & LIBXML_SAVE_NOEMPTYTAG as zend_long != 0 {
+        *__xmlSaveNoEmptyTags() = if php_zend_type_core::flags_any_set(options, LIBXML_SAVE_NOEMPTYTAG as zend_long) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -6346,7 +6346,7 @@ unsafe extern "C" fn dom_document_save_xml(
             converted_options |= XML_SAVE_FORMAT as ::core::ffi::c_int;
         }
         old_xml_save_no_empty_tags = *__xmlSaveNoEmptyTags();
-        *__xmlSaveNoEmptyTags() = if options & LIBXML_SAVE_NOEMPTYTAG as zend_long != 0 {
+        *__xmlSaveNoEmptyTags() = if php_zend_type_core::flags_any_set(options, LIBXML_SAVE_NOEMPTYTAG as zend_long) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -7646,7 +7646,7 @@ unsafe extern "C" fn dom_document_register_node_class(
     {
         return;
     }
-    if (*basece).ce_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*basece).ce_flags, ZEND_ACC_ABSTRACT as uint32_t) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must not be an abstract class\0" as *const u8 as *const ::core::ffi::c_char,

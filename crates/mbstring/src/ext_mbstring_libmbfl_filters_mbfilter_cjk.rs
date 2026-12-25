@@ -9985,7 +9985,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022kr(
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
     limit = (*buf).limit;
-    if php_zend_type_core::value_is_nonzero(len) && (*buf).state & EMITTED_ESC_SEQUENCE as uint32_t == 0 {
+    if php_zend_type_core::value_is_nonzero(len) && php_zend_type_core::flags_are_clear((*buf).state, EMITTED_ESC_SEQUENCE as uint32_t) {
         if (mb_convert_buf_ensure(
             buf,
             &raw mut out,
