@@ -218,7 +218,7 @@ unsafe extern "C" fn find_block(
         found = cur;
         break;
     }
-    if !found.is_null() {
+    if php_zend_type_core::ptr_is_present(found.is_null()) {
         i = 0 as uint32_t;
         while i < BEST_FIT_LIMIT as uint32_t && (*cur).fnext != 0 {
             cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
@@ -247,7 +247,7 @@ unsafe extern "C" fn sma_allocate(
         .wrapping_add(ZEND_MM_ALIGNMENT)
         .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
     cur = find_block(smaheader, realsize);
-    if cur.is_null() {
+    if php_zend_type_core::ptr_is_absent(cur.is_null()) {
         return SIZE_MAX as size_t;
     }
     unlink_free_block(smaheader, cur);
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn apc_sma_free(
     mut p: *mut ::core::ffi::c_void,
 ) {
     let mut offset: size_t = 0;
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return;
     }
     '_c2rust_label: {
@@ -777,7 +777,7 @@ pub unsafe extern "C" fn apc_sma_free_info(
     mut info: *mut apc_sma_info_t,
 ) {
     let mut p: *mut apc_sma_link_t = (*info).list;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         let mut q: *mut apc_sma_link_t = p;
         p = (*p).next;
         _efree(q as *mut ::core::ffi::c_void);

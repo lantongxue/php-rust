@@ -1860,7 +1860,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1958,7 +1958,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_print_ulong_to_buf(
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn observer_set_user_opcode_handler(
             || *e as ::core::ffi::c_int == ',' as i32
             || *e as ::core::ffi::c_int == '\0' as i32
         {
-            if !s.is_null() {
+            if php_zend_type_core::ptr_is_present(s.is_null()) {
                 let mut opcode: uint8_t = zend_get_opcode_id(
                     s,
                     e.offset_from(s) as ::core::ffi::c_long as size_t,
@@ -2035,7 +2035,7 @@ unsafe extern "C" fn observer_set_user_opcode_handler(
                 }
                 s = ::core::ptr::null::<::core::ffi::c_char>();
             }
-        } else if s.is_null() {
+        } else if php_zend_type_core::ptr_is_absent(s.is_null()) {
             s = e;
         }
         if *e as ::core::ffi::c_int == '\0' as i32 {
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
     if zend_test_globals.observer_show_output == 0 {
         return;
     }
-    if !(*execute_data).func.is_null()
+    if php_zend_type_core::ptr_is_present((*execute_data).func.is_null())
         && !(*(*execute_data).func).common.function_name.is_null()
     {
         if !(*(*execute_data).func).common.scope.is_null() {
@@ -2111,7 +2111,7 @@ unsafe extern "C" fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_
         return;
     }
     smart_str_appendc(buf, ':' as i32 as ::core::ffi::c_char);
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         smart_str_appendl(
             buf,
             b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn observer_end(
 ) {
     assert_observer_opline(execute_data);
     if zend_test_globals.observer_set_vm_interrupt_on_end != 0
-        && executor_globals.exception.is_null()
+        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         zend_test_globals.observer_throw_on_vm_interrupt = true_0 != 0;
         zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
@@ -2158,7 +2158,7 @@ unsafe extern "C" fn observer_end(
     if zend_test_globals.observer_show_output == 0 {
         return;
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         php_printf(
             b"%*s<!-- Exception: %s -->\n\0" as *const u8 as *const ::core::ffi::c_char,
             2 as ::core::ffi::c_int * zend_test_globals.observer_nesting_depth,
@@ -2169,7 +2169,7 @@ unsafe extern "C" fn observer_end(
     }
     observer_show_opcode(execute_data);
     zend_test_globals.observer_nesting_depth -= 1;
-    if !(*execute_data).func.is_null()
+    if php_zend_type_core::ptr_is_present((*execute_data).func.is_null())
         && !(*(*execute_data).func).common.function_name.is_null()
     {
         let mut retval_info: smart_str = smart_str {
@@ -2186,7 +2186,7 @@ unsafe extern "C" fn observer_end(
                     as *mut ::core::ffi::c_char,
                 &raw mut (*(*(*execute_data).func).common.function_name).val
                     as *mut ::core::ffi::c_char,
-                if !retval_info.s.is_null() {
+                if php_zend_type_core::ptr_is_present(retval_info.s.is_null()) {
                     &raw mut (*retval_info.s).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
@@ -2200,7 +2200,7 @@ unsafe extern "C" fn observer_end(
                 b"\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*(*(*execute_data).func).common.function_name).val
                     as *mut ::core::ffi::c_char,
-                if !retval_info.s.is_null() {
+                if php_zend_type_core::ptr_is_present(retval_info.s.is_null()) {
                     &raw mut (*retval_info.s).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
@@ -2239,8 +2239,8 @@ unsafe extern "C" fn zend_test_interrupt_function(
     }
 }
 unsafe extern "C" fn observer_show_init(mut fbc: *mut zend_function) {
-    if !(*fbc).common.function_name.is_null() {
-        if !(*fbc).common.scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
+        if php_zend_type_core::ptr_is_present((*fbc).common.scope.is_null()) {
             php_printf(
                 b"%*s<!-- init %s::%s() -->\n\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -2262,7 +2262,7 @@ unsafe extern "C" fn observer_show_init(mut fbc: *mut zend_function) {
             b"%*s<!-- init '%s' -->\n\0" as *const u8 as *const ::core::ffi::c_char,
             2 as ::core::ffi::c_int * zend_test_globals.observer_nesting_depth,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
-            if !(*fbc).op_array.filename.is_null() {
+            if php_zend_type_core::ptr_is_present((*fbc).op_array.filename.is_null()) {
                 &raw mut (*(*fbc).op_array.filename).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -2281,14 +2281,14 @@ unsafe extern "C" fn observer_show_init_backtrace(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
     );
     loop {
-        if (*ex).func.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*ex).func.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             ex = zend_generator_check_placeholder_frame(ex);
         }
         let mut fbc: *mut zend_function = (*ex).func;
         let mut indent: ::core::ffi::c_int = 2 as ::core::ffi::c_int
             * zend_test_globals.observer_nesting_depth + 4 as ::core::ffi::c_int;
-        if !(*fbc).common.function_name.is_null() {
-            if !(*fbc).common.scope.is_null() {
+        if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
+            if php_zend_type_core::ptr_is_present((*fbc).common.scope.is_null()) {
                 php_printf(
                     b"%*s%s::%s()\n\0" as *const u8 as *const ::core::ffi::c_char,
                     indent,
@@ -2312,7 +2312,7 @@ unsafe extern "C" fn observer_show_init_backtrace(
                 b"%*s{main} %s\n\0" as *const u8 as *const ::core::ffi::c_char,
                 indent,
                 b"\0" as *const u8 as *const ::core::ffi::c_char,
-                if !(*fbc).op_array.filename.is_null() {
+                if php_zend_type_core::ptr_is_present((*fbc).op_array.filename.is_null()) {
                     &raw mut (*(*fbc).op_array.filename).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
@@ -2321,7 +2321,7 @@ unsafe extern "C" fn observer_show_init_backtrace(
             );
         }
         ex = (*ex).prev_execute_data;
-        if ex.is_null() {
+        if php_zend_type_core::ptr_is_absent(ex.is_null()) {
             break;
         }
     }
@@ -2352,7 +2352,7 @@ unsafe extern "C" fn observer_fcall_init(
                     as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
             ),
         }
-    } else if !(*fbc).common.function_name.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
         if zend_test_globals.observer_observe_functions != 0 {
             return _zend_observer_fcall_handlers {
                 begin: Some(
@@ -2472,7 +2472,7 @@ unsafe extern "C" fn fiber_suspend_observer(
             } else {
                 ::core::ptr::null_mut::<zend_fiber>()
             };
-            if !fiber.is_null()
+            if php_zend_type_core::ptr_is_present(fiber.is_null())
                 && (*fiber).flags as ::core::ffi::c_int
                     & ZEND_FIBER_FLAG_THREW as ::core::ffi::c_int != 0
             {
@@ -2480,7 +2480,7 @@ unsafe extern "C" fn fiber_suspend_observer(
                     b"<threw '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
                     from,
                 );
-            } else if !fiber.is_null()
+            } else if php_zend_type_core::ptr_is_present(fiber.is_null())
                 && (*fiber).flags as ::core::ffi::c_int
                     & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
             {
@@ -2496,7 +2496,7 @@ unsafe extern "C" fn fiber_suspend_observer(
             }
         } else if (*from).kind == zend_ce_fiber as *mut ::core::ffi::c_void {
             let mut fiber_0: *mut zend_fiber = zend_fiber_from_context(from);
-            if (*fiber_0).caller.is_null() {
+            if php_zend_type_core::ptr_is_absent((*fiber_0).caller.is_null()) {
                 php_printf(
                     b"<suspend '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
                     from,
@@ -2543,8 +2543,8 @@ unsafe extern "C" fn zend_test_execute_internal(
     mut return_value: *mut zval,
 ) {
     let mut fbc: *mut zend_function = (*execute_data).func;
-    if !(*fbc).common.function_name.is_null() {
-        if !(*fbc).common.scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
+        if php_zend_type_core::ptr_is_present((*fbc).common.scope.is_null()) {
             php_printf(
                 b"%*s<!-- internal enter %s::%s() -->\n\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -2642,7 +2642,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
                     executor_globals.function_table,
                     funcname as *mut zend_string,
                 ) as *mut zend_function;
-                if !func.is_null() {
+                if php_zend_type_core::ptr_is_present(func.is_null()) {
                     let mut old_handler: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
                         ::core::ffi::c_void,
                     >();
@@ -2671,7 +2671,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
         }
     }
     zend_hash_clean(*p);
-    if !new_value.is_null() && (*new_value).len != 0 {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
         let mut start: *const ::core::ffi::c_char = &raw mut (*new_value).val
             as *mut ::core::ffi::c_char;
         let mut ptr: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -2679,7 +2679,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
         >();
         loop {
             ptr = strchr(start, ',' as i32);
-            if ptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
                 break;
             }
             let mut str: *mut zend_string = zend_string_init(
@@ -2747,7 +2747,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
                         executor_globals.function_table,
                         funcname as *mut zend_string,
                     ) as *mut zend_function;
-                    if !func.is_null() {
+                    if php_zend_type_core::ptr_is_present(func.is_null()) {
                         zend_observer_add_begin_handler(
                             func,
                             Some(
@@ -2813,7 +2813,7 @@ pub unsafe extern "C" fn zend_test_observer_init(
         }
     }
     if zend_test_globals.observer_enabled != 0
-        && !zend_test_globals.observer_show_opcode_in_user_handler.is_null()
+        && php_zend_type_core::ptr_is_present(zend_test_globals.observer_show_opcode_in_user_handler.is_null())
     {
         observer_set_user_opcode_handler(
             zend_test_globals.observer_show_opcode_in_user_handler,
@@ -2944,7 +2944,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 16197146833075487753;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2993,7 +2993,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -3005,7 +3005,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }

@@ -2333,7 +2333,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2635,16 +2635,16 @@ pub unsafe extern "C" fn php_apc_serializer(
     php_var_serialize(&raw mut strbuf, value as *mut zval, &raw mut var_hash);
     php_var_serialize_destroy(var_hash);
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         smart_str_free(&raw mut strbuf);
         strbuf.s = ::core::ptr::null_mut::<zend_string>();
     }
-    if !strbuf.s.is_null() {
+    if php_zend_type_core::ptr_is_present(strbuf.s.is_null()) {
         *buf = _estrndup(
             &raw mut (*strbuf.s).val as *mut ::core::ffi::c_char,
             (*strbuf.s).len,
         ) as *mut ::core::ffi::c_uchar;
-        if (*buf).is_null() {
+        if php_zend_type_core::ptr_is_absent((*buf).is_null()) {
             return 0 as ::core::ffi::c_int;
         }
         *buf_len = (*strbuf.s).len;
@@ -2788,7 +2788,7 @@ pub unsafe extern "C" fn apc_cache_create(
         ) as zend_long;
     (*cache).header = apc_sma_malloc(sma, cache_size as size_t, None)
         as *mut apc_cache_header_t;
-    if (*cache).header.is_null() {
+    if php_zend_type_core::ptr_is_absent((*cache).header.is_null()) {
         zend_error_noreturn(
             E_CORE_ERROR,
             b"Unable to allocate %ld bytes of shared memory for cache structures. Either apc.shm_size is too small or apc.entries_hint too large\0"
@@ -2890,7 +2890,7 @@ unsafe extern "C" fn apc_cache_wlocked_store_internal(
         key,
         val,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     apc_cache_set_entry_values(entry, ttl, t);
@@ -2964,7 +2964,7 @@ unsafe extern "C" fn apc_cache_rlocked_find_incref(
     mut t: time_t,
 ) -> *mut apc_cache_entry_t {
     let mut entry: *mut apc_cache_entry_t = apc_cache_rlocked_find(cache, key, t);
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null_mut::<apc_cache_entry_t>();
     }
     let fresh4 = &raw mut (*entry).ref_count;
@@ -2982,7 +2982,7 @@ pub unsafe extern "C" fn apc_cache_store(
 ) -> zend_bool {
     let mut t: time_t = apc_time();
     let mut ret: zend_bool = 0 as ::core::ffi::c_int != 0;
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if apc_cache_defense(cache, key, t) {
@@ -2994,7 +2994,7 @@ pub unsafe extern "C" fn apc_cache_store(
         key,
         val,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     apc_cache_set_entry_values(entry, ttl, t);
@@ -3077,7 +3077,7 @@ unsafe extern "C" fn data_unserialize(mut filename: *const ::core::ffi::c_char) 
         .wrapping_mul(sb.st_size as usize) as zend_long;
     contents = malloc(len as size_t) as *mut ::core::ffi::c_char;
     tmp = contents;
-    if contents.is_null() {
+    if php_zend_type_core::ptr_is_absent(contents.is_null()) {
         fclose(fp);
         return _zval_struct { value: _zend_value { lval: 0 }, u1: C2RustUnnamed_0 { type_info: 0 }, u2: C2RustUnnamed { next: 0 } }; // round 553: IS_UNDEF, see fixup
     }
@@ -7216,7 +7216,7 @@ unsafe extern "C" fn apc_load_data(
         u2: C2RustUnnamed { next: 0 },
     };
     p = strrchr(data_file, DEFAULT_SLASH);
-    if !p.is_null()
+    if php_zend_type_core::ptr_is_present(p.is_null())
         && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
     {
         strlcpy(
@@ -7225,7 +7225,7 @@ unsafe extern "C" fn apc_load_data(
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
         );
         p = strrchr(&raw mut key as *mut ::core::ffi::c_char, '.' as i32);
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             *p.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                 as ::core::ffi::c_char;
             key_len = strlen(&raw mut key as *mut ::core::ffi::c_char);
@@ -11379,8 +11379,8 @@ pub unsafe extern "C" fn apc_cache_preload(
                     as *mut ::core::ffi::c_char,
                 '.' as i32,
             );
-            if p.is_null()
-                || !p.is_null()
+            if php_zend_type_core::ptr_is_absent(p.is_null())
+                || php_zend_type_core::ptr_is_present(p.is_null())
                     && strcmp(p, b".data\0" as *const u8 as *const ::core::ffi::c_char)
                         != 0
             {
@@ -11426,7 +11426,7 @@ pub unsafe extern "C" fn apc_cache_entry_release(
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_detach(mut cache: *mut apc_cache_t) {
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
     }
     free(cache as *mut ::core::ffi::c_void);
@@ -11460,7 +11460,7 @@ unsafe extern "C" fn apc_cache_wlocked_real_expunge(mut cache: *mut apc_cache_t)
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_clear(mut cache: *mut apc_cache_t) {
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
     }
     if !apc_cache_wlock(cache) {
@@ -11480,7 +11480,7 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
 ) -> zend_bool {
     let mut t: time_t = 0;
     let mut i: size_t = 0;
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 1 as ::core::ffi::c_int != 0;
     }
     let mut ncleanups: zend_long = (*(*cache).header).ncleanups;
@@ -11566,7 +11566,7 @@ pub unsafe extern "C" fn apc_cache_fetch(
 ) -> zend_bool {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if !apc_cache_rlock(cache) {
@@ -11574,7 +11574,7 @@ pub unsafe extern "C" fn apc_cache_fetch(
     }
     entry = apc_cache_rlocked_find_incref(cache, key, t);
     apc_cache_runlock(cache);
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     let mut zb: *mut sigjmp_buf = executor_globals.bailout;
@@ -11611,7 +11611,7 @@ pub unsafe extern "C" fn apc_cache_exists(
     mut t: time_t,
 ) -> zend_bool {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if !apc_cache_rlock(cache) {
@@ -11619,7 +11619,7 @@ pub unsafe extern "C" fn apc_cache_exists(
     }
     entry = apc_cache_rlocked_find(cache, key, t);
     apc_cache_runlock(cache);
-    return !entry.is_null();
+    return php_zend_type_core::ptr_is_present(entry.is_null());
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_update(
@@ -11633,7 +11633,7 @@ pub unsafe extern "C" fn apc_cache_update(
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
     let mut t: time_t = apc_time();
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     loop {
@@ -11641,7 +11641,7 @@ pub unsafe extern "C" fn apc_cache_update(
             return 0 as ::core::ffi::c_int != 0;
         }
         entry = apc_cache_rlocked_find_nostat(cache, key, t);
-        if !entry.is_null() {
+        if php_zend_type_core::ptr_is_present(entry.is_null()) {
             if (zval_get_type(&raw mut (*entry).val) as ::core::ffi::c_int) < IS_STRING {
                 retval = updater.expect("non-null function pointer")(cache, entry, data);
                 (*entry).mtime = t;
@@ -11678,7 +11678,7 @@ pub unsafe extern "C" fn apc_cache_atomic_update_long(
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
     let mut t: time_t = apc_time();
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     loop {
@@ -11686,7 +11686,7 @@ pub unsafe extern "C" fn apc_cache_atomic_update_long(
             return 0 as ::core::ffi::c_int != 0;
         }
         entry = apc_cache_rlocked_find_nostat(cache, key, t);
-        if !entry.is_null() {
+        if php_zend_type_core::ptr_is_present(entry.is_null()) {
             if zval_get_type(&raw mut (*entry).val) as ::core::ffi::c_int == IS_LONG {
                 retval = updater
                     .expect(
@@ -11720,7 +11720,7 @@ pub unsafe extern "C" fn apc_cache_delete(
     mut key: *mut zend_string,
 ) -> zend_bool {
     let mut s: size_t = 0;
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     apc_cache_hash_slot(cache, key, &raw mut s);
@@ -11872,7 +11872,7 @@ pub unsafe extern "C" fn apc_cache_info(
     let mut entry_offset: uintptr_t = 0;
     let mut j: zend_ulong = 0;
     (*info).u1.type_info = IS_NULL as uint32_t;
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if !apc_cache_rlock(cache) {
@@ -12062,7 +12062,7 @@ pub unsafe extern "C" fn apc_cache_stat(
 ) {
     let mut s: size_t = 0;
     (*stat_0).u1.type_info = IS_NULL as uint32_t;
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
     }
     apc_cache_hash_slot(cache, key, &raw mut s);
@@ -12158,7 +12158,7 @@ pub unsafe extern "C" fn apc_cache_serializer(
     mut cache: *mut apc_cache_t,
     mut name: *const ::core::ffi::c_char,
 ) {
-    if !cache.is_null() && (*cache).serializer.is_null() {
+    if php_zend_type_core::ptr_is_present(cache.is_null()) && php_zend_type_core::ptr_is_absent((*cache).serializer.is_null()) {
         (*cache).serializer = apc_find_serializer(name);
     }
 }
@@ -12173,7 +12173,7 @@ pub unsafe extern "C" fn apc_cache_entry(
     mut return_value: *mut zval,
 ) {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
-    if cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
     }
     if !apc_cache_wlock(cache) {
@@ -12192,7 +12192,7 @@ pub unsafe extern "C" fn apc_cache_entry(
         == SUCCESS as ::core::ffi::c_int
     {
         entry = apc_cache_rlocked_find_incref(cache, key, now as time_t);
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             let mut result: ::core::ffi::c_int = 0;
             let mut params: [zval; 1] = [_zval_struct {
                 value: _zend_value { lval: 0 },
@@ -12218,7 +12218,7 @@ pub unsafe extern "C" fn apc_cache_entry(
                     as *mut zval,
             );
             if result == SUCCESS as ::core::ffi::c_int
-                && executor_globals.exception.is_null()
+                && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
             {
                 apc_cache_wlocked_store_internal(
                     cache,
@@ -12285,7 +12285,7 @@ unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }

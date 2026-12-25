@@ -1565,7 +1565,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1762,7 +1762,7 @@ pub unsafe extern "C" fn zif_readline(
         return;
     }
     result = readline(prompt);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -1795,7 +1795,7 @@ pub unsafe extern "C" fn zif_readline_info(
     {
         return;
     }
-    if what.is_null() {
+    if php_zend_type_core::ptr_is_absent(what.is_null()) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -1811,7 +1811,7 @@ pub unsafe extern "C" fn zif_readline_info(
         add_assoc_string(
             return_value,
             b"line_buffer\0" as *const u8 as *const ::core::ffi::c_char,
-            if !rl_line_buffer.is_null() {
+            if php_zend_type_core::ptr_is_present(rl_line_buffer.is_null()) {
                 rl_line_buffer as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1845,7 +1845,7 @@ pub unsafe extern "C" fn zif_readline_info(
         add_assoc_string(
             return_value,
             b"prompt\0" as *const u8 as *const ::core::ffi::c_char,
-            if !rl_prompt.is_null() {
+            if php_zend_type_core::ptr_is_present(rl_prompt.is_null()) {
                 rl_prompt as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1854,7 +1854,7 @@ pub unsafe extern "C" fn zif_readline_info(
         add_assoc_string(
             return_value,
             b"terminal_name\0" as *const u8 as *const ::core::ffi::c_char,
-            (if !rl_terminal_name.is_null() {
+            (if php_zend_type_core::ptr_is_present(rl_terminal_name.is_null()) {
                 rl_terminal_name as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -1883,7 +1883,7 @@ pub unsafe extern "C" fn zif_readline_info(
         add_assoc_string(
             return_value,
             b"library_version\0" as *const u8 as *const ::core::ffi::c_char,
-            (if !rl_library_version.is_null() {
+            (if php_zend_type_core::ptr_is_present(rl_library_version.is_null()) {
                 rl_library_version as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -1893,7 +1893,7 @@ pub unsafe extern "C" fn zif_readline_info(
         add_assoc_string(
             return_value,
             b"readline_name\0" as *const u8 as *const ::core::ffi::c_char,
-            (if !rl_readline_name.is_null() {
+            (if php_zend_type_core::ptr_is_present(rl_readline_name.is_null()) {
                 rl_readline_name as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -1916,7 +1916,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        let mut _s: *const ::core::ffi::c_char = if !rl_line_buffer.is_null() {
+        let mut _s: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(rl_line_buffer.is_null()) {
             rl_line_buffer as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1929,7 +1929,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             if !try_convert_to_string(value as *mut zval) {
                 return;
             }
@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 (*(*value).value.str_0).len.wrapping_add(1 as size_t)
                     as ::core::ffi::c_int,
             );
-            if !rl_line_buffer.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+            if php_zend_type_core::ptr_is_present(rl_line_buffer.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 memcpy(
@@ -2003,7 +2003,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) == 0
     {
         oldval = rl_done as size_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             rl_done = zval_get_long(value) as ::core::ffi::c_int;
         }
         let mut __z_4: *mut zval = return_value;
@@ -2021,7 +2021,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) == 0
     {
         oldval = rl_pending_input as size_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             if !try_convert_to_string(value as *mut zval) {
                 return;
             }
@@ -2044,7 +2044,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        let mut _s_0: *const ::core::ffi::c_char = if !rl_prompt.is_null() {
+        let mut _s_0: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(rl_prompt.is_null()) {
             rl_prompt as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2068,7 +2068,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        let mut _s_1: *const ::core::ffi::c_char = (if !rl_terminal_name.is_null() {
+        let mut _s_1: *const ::core::ffi::c_char = (if php_zend_type_core::ptr_is_present(rl_terminal_name.is_null()) {
             rl_terminal_name as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) == 0
     {
         oldval = rl_completion_suppress_append as size_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             rl_completion_suppress_append = zend_is_true(value) as ::core::ffi::c_int;
         }
         (*return_value).u1.type_info = (if oldval != 0 { IS_TRUE } else { IS_FALSE })
@@ -2110,7 +2110,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) == 0
     {
         oldval = rl_completion_append_character as size_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             if !try_convert_to_string(value as *mut zval) {
                 return;
             }
@@ -2139,7 +2139,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) == 0
     {
         oldval = rl_erase_empty_line as size_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             rl_erase_empty_line = zval_get_long(value) as ::core::ffi::c_int;
         }
         let mut __z_9: *mut zval = return_value;
@@ -2156,7 +2156,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        let mut _s_2: *const ::core::ffi::c_char = (if !rl_library_version.is_null() {
+        let mut _s_2: *const ::core::ffi::c_char = (if php_zend_type_core::ptr_is_present(rl_library_version.is_null()) {
             rl_library_version as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2180,7 +2180,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        let mut _s_3: *const ::core::ffi::c_char = if !rl_readline_name.is_null() {
+        let mut _s_3: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(rl_readline_name.is_null()) {
             rl_readline_name as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2193,7 +2193,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) as *mut zend_string;
         (*__z_11).value.str_0 = __s_4 as *mut zend_string;
         (*__z_11).u1.type_info = IS_STRING_EX as uint32_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             if !try_convert_to_string(value as *mut zval) {
                 return;
             }
@@ -2201,7 +2201,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char,
             );
             rl_readline_name = copy;
-            if !php_readline_custom_readline_name.is_null() {
+            if php_zend_type_core::ptr_is_present(php_readline_custom_readline_name.is_null()) {
                 free(php_readline_custom_readline_name as *mut ::core::ffi::c_void);
             }
             php_readline_custom_readline_name = copy;
@@ -2218,7 +2218,7 @@ pub unsafe extern "C" fn zif_readline_info(
         ) == 0
     {
         oldval = rl_attempted_completion_over as size_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             rl_attempted_completion_over = zval_get_long(value) as ::core::ffi::c_int;
         }
         let mut __z_12: *mut zval = return_value;
@@ -2296,7 +2296,7 @@ pub unsafe extern "C" fn zif_readline_list_history(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     history = history_list();
-    if !history.is_null() {
+    if php_zend_type_core::ptr_is_present(history.is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
         while !(*history.offset(i as isize)).is_null() {
@@ -2323,7 +2323,7 @@ pub unsafe extern "C" fn zif_readline_read_history(
     {
         return;
     }
-    if !arg.is_null() && php_check_open_basedir(arg) != 0 {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) && php_check_open_basedir(arg) != 0 {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2353,7 +2353,7 @@ pub unsafe extern "C" fn zif_readline_write_history(
     {
         return;
     }
-    if !arg.is_null() && php_check_open_basedir(arg) != 0 {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) && php_check_open_basedir(arg) != 0 {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2376,7 +2376,7 @@ unsafe extern "C" fn _readline_command_generator(
     }
     loop {
         entry = zend_hash_get_current_data(myht) as *mut zval;
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             break;
         }
         zend_hash_move_forward(myht);
@@ -2400,7 +2400,7 @@ unsafe extern "C" fn _readline_string_zval(
     mut ret: *mut zval,
     mut str: *const ::core::ffi::c_char,
 ) {
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         let mut _s: *const ::core::ffi::c_char = str as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = ret;
         let mut __s: *mut zend_string = zend_string_init(
@@ -2478,7 +2478,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
                     3 as size_t,
                     ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                 ) as *mut *mut ::core::ffi::c_char;
-                if !matches.is_null() {
+                if php_zend_type_core::ptr_is_present(matches.is_null()) {
                     let ref mut fresh0 = *matches
                         .offset(0 as ::core::ffi::c_int as isize);
                     *fresh0 = strdup(b"\0" as *const u8 as *const ::core::ffi::c_char);

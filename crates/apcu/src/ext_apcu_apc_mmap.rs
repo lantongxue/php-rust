@@ -87,7 +87,7 @@ pub unsafe extern "C" fn apc_mmap(
     >();
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut flags: ::core::ffi::c_int = MAP_SHARED | MAP_NOSYNC;
-    if file_mask.is_null() || !file_mask.is_null() && strlen(file_mask) == 0 {
+    if php_zend_type_core::ptr_is_absent(file_mask.is_null()) || php_zend_type_core::ptr_is_present(file_mask.is_null()) && strlen(file_mask) == 0 {
         fd = -(1 as ::core::ffi::c_int);
         flags = MAP_SHARED | MAP_ANON;
     } else if strcmp(

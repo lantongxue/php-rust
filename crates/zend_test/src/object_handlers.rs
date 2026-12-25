@@ -1750,7 +1750,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3333,7 +3333,7 @@ unsafe extern "C" fn donc_do_operation(
     match opcode as ::core::ffi::c_int {
         ZEND_ADD => {
             donc_add(result, op1, op2);
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 status = FAILURE;
@@ -3342,7 +3342,7 @@ unsafe extern "C" fn donc_do_operation(
         }
         ZEND_MUL => {
             donc_mul(result, op1, op2);
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 status = FAILURE;
@@ -4123,8 +4123,8 @@ unsafe extern "C" fn dimension_common_helper(
     (*(&raw mut (*object).properties_table as *mut zval)
         .offset(5 as ::core::ffi::c_int as isize))
         .u1
-        .type_info = (if !offset.is_null() { IS_TRUE } else { IS_FALSE }) as uint32_t;
-    if !offset.is_null() {
+        .type_info = (if php_zend_type_core::ptr_is_present(offset.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    if php_zend_type_core::ptr_is_present(offset.is_null()) {
         let mut _z1: *mut zval = (&raw mut (*object).properties_table as *mut zval)
             .offset(7 as ::core::ffi::c_int as isize) as *mut zval;
         let mut _z2: *const zval = offset;

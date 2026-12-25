@@ -271,7 +271,7 @@ pub unsafe extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_sta
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_stack_destroy(mut stack: *mut apc_stack_t) {
-    if !stack.is_null() {
+    if php_zend_type_core::ptr_is_present(stack.is_null()) {
         _efree((*stack).data as *mut ::core::ffi::c_void);
         _efree(stack as *mut ::core::ffi::c_void);
     }
@@ -279,7 +279,7 @@ pub unsafe extern "C" fn apc_stack_destroy(mut stack: *mut apc_stack_t) {
 #[no_mangle]
 pub unsafe extern "C" fn apc_stack_clear(mut stack: *mut apc_stack_t) {
     '_c2rust_label: {
-        if !stack.is_null() {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
             __assert_fail(
                 b"stack != NULL\0" as *const u8 as *const ::core::ffi::c_char,
                 b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_stack.c\0"
@@ -298,7 +298,7 @@ pub unsafe extern "C" fn apc_stack_push(
     mut item: *mut ::core::ffi::c_void,
 ) {
     '_c2rust_label: {
-        if !stack.is_null() {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
             __assert_fail(
                 b"stack != NULL\0" as *const u8 as *const ::core::ffi::c_char,
                 b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_stack.c\0"
@@ -327,7 +327,7 @@ pub unsafe extern "C" fn apc_stack_pop(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {
     '_c2rust_label: {
-        if !stack.is_null() && (*stack).size > 0 as size_t {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) && (*stack).size > 0 as size_t {} else {
             __assert_fail(
                 b"stack != NULL && stack->size > 0\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -347,7 +347,7 @@ pub unsafe extern "C" fn apc_stack_top(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {
     '_c2rust_label: {
-        if !stack.is_null() && (*stack).size > 0 as size_t {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) && (*stack).size > 0 as size_t {} else {
             __assert_fail(
                 b"stack != NULL && stack->size > 0\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -367,7 +367,7 @@ pub unsafe extern "C" fn apc_stack_get(
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
     '_c2rust_label: {
-        if !stack.is_null() && (*stack).size > n {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) && (*stack).size > n {} else {
             __assert_fail(
                 b"stack != NULL && stack->size > n\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -386,7 +386,7 @@ pub unsafe extern "C" fn apc_stack_size(
     mut stack: *mut apc_stack_t,
 ) -> ::core::ffi::c_int {
     '_c2rust_label: {
-        if !stack.is_null() {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
             __assert_fail(
                 b"stack != NULL\0" as *const u8 as *const ::core::ffi::c_char,
                 b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_stack.c\0"

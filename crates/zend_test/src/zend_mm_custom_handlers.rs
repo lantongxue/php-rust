@@ -1208,7 +1208,7 @@ pub unsafe extern "C" fn observe_shutdown(mut full: bool, mut silent: bool) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_init() {
-    if !zend_test_globals.observed_heap.is_null() {
+    if php_zend_type_core::ptr_is_present(zend_test_globals.observed_heap.is_null()) {
         return;
     }
     zend_test_globals.original_heap = zend_mm_get_heap();
@@ -1256,7 +1256,7 @@ pub unsafe extern "C" fn zend_test_mm_custom_handlers_init() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_shutdown() {
-    if zend_test_globals.observed_heap.is_null() {
+    if php_zend_type_core::ptr_is_absent(zend_test_globals.observed_heap.is_null()) {
         return;
     }
     zend_mm_set_heap(zend_test_globals.original_heap);
@@ -1294,7 +1294,7 @@ unsafe extern "C" fn OnUpdateZendTestMMCustomHandlersEnabled(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if new_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     let mut int_value: ::core::ffi::c_int = zend_ini_parse_bool(new_value)

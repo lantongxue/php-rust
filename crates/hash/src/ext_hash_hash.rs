@@ -2396,7 +2396,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2426,7 +2426,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -2464,7 +2464,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2818,7 +2818,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2884,7 +2884,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2965,7 +2965,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2978,7 +2978,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2992,7 +2992,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3441,7 +3441,7 @@ pub unsafe extern "C" fn php_hash_serialize_spec(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         return HASH_SPEC_FAILURE;
     }
     let mut __arr: *mut zend_array = if 0 != 0 {
@@ -3546,7 +3546,7 @@ pub unsafe extern "C" fn php_hash_unserialize_spec(
             pos = pos.wrapping_add(count.wrapping_mul(sz));
         } else if sz == 1 as size_t && count > 1 as size_t {
             elt = zend_hash_index_find((*zv).value.arr, j as zend_ulong) as *mut zval;
-            if elt.is_null()
+            if php_zend_type_core::ptr_is_absent(elt.is_null())
                 || zval_get_type(elt) as ::core::ffi::c_int != IS_STRING
                 || (*(*elt).value.str_0).len != count
             {
@@ -3565,7 +3565,7 @@ pub unsafe extern "C" fn php_hash_unserialize_spec(
             while count > 0 as size_t {
                 let mut val: uint64_t = 0;
                 elt = zend_hash_index_find((*zv).value.arr, j as zend_ulong) as *mut zval;
-                if elt.is_null() || zval_get_type(elt) as ::core::ffi::c_int != IS_LONG {
+                if php_zend_type_core::ptr_is_absent(elt.is_null()) || zval_get_type(elt) as ::core::ffi::c_int != IS_LONG {
                     return (BYTE_OFFSET_POS_ERROR as ::core::ffi::c_int as size_t).wrapping_sub(pos)
                         as hash_spec_result;
                 }
@@ -3573,7 +3573,7 @@ pub unsafe extern "C" fn php_hash_unserialize_spec(
                 val = (*elt).value.lval as uint32_t as uint64_t;
                 if sz == 8 as size_t {
                     elt = zend_hash_index_find((*zv).value.arr, j as zend_ulong) as *mut zval;
-                    if elt.is_null() || zval_get_type(elt) as ::core::ffi::c_int != IS_LONG {
+                    if php_zend_type_core::ptr_is_absent(elt.is_null()) || zval_get_type(elt) as ::core::ffi::c_int != IS_LONG {
                         return (BYTE_OFFSET_POS_ERROR as ::core::ffi::c_int as size_t)
                             .wrapping_sub(pos) as hash_spec_result;
                     }
@@ -3633,7 +3633,7 @@ unsafe extern "C" fn php_hash_do_hash(
     let mut context: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     ops = php_hash_fetch_ops(algo);
-    if ops.is_null() {
+    if php_zend_type_core::ptr_is_absent(ops.is_null()) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid hashing algorithm\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3655,16 +3655,16 @@ unsafe extern "C" fn php_hash_do_hash(
             ::core::ptr::null_mut::<*mut zend_string>(),
             file_globals.default_context,
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
     }
     context = php_hash_alloc_context(ops);
     (*ops).hash_init.expect("non-null function pointer")(context, args);
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_hash_free_context(ops, context);
-        if !stream.is_null() {
+        if php_zend_type_core::ptr_is_present(stream.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
         }
         return;
@@ -4228,7 +4228,7 @@ unsafe extern "C" fn php_hash_do_hash_hmac(
     let mut context: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     ops = php_hash_fetch_ops(algo);
-    if ops.is_null() || (*ops).is_crypto() == 0 {
+    if php_zend_type_core::ptr_is_absent(ops.is_null()) || (*ops).is_crypto() == 0 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid cryptographic hashing algorithm\0" as *const u8
@@ -4251,7 +4251,7 @@ unsafe extern "C" fn php_hash_do_hash_hmac(
             ::core::ptr::null_mut::<*mut zend_string>(),
             file_globals.default_context,
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -4514,7 +4514,7 @@ pub unsafe extern "C" fn zif_hash_init(
         return;
     }
     ops = php_hash_fetch_ops(algo);
-    if ops.is_null() {
+    if php_zend_type_core::ptr_is_absent(ops.is_null()) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid hashing algorithm\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4530,7 +4530,7 @@ pub unsafe extern "C" fn zif_hash_init(
             );
             return;
         }
-        if key.is_null() || (*key).len == 0 as size_t {
+        if php_zend_type_core::ptr_is_absent(key.is_null()) || (*key).len == 0 as size_t {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must not be empty when HMAC is requested\0" as *const u8
@@ -4678,7 +4678,7 @@ pub unsafe extern "C" fn zif_hash_update(
         return;
     }
     hash = php_hashcontext_from_object((*zhash).value.obj as *mut zend_object);
-    if (*hash).context.is_null() {
+    if php_zend_type_core::ptr_is_absent((*hash).context.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid, non-finalized HashContext\0" as *const u8
@@ -4752,7 +4752,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !php_hashcontext_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(php_hashcontext_ce.is_null()) {
                         _error =
                             &raw mut (*(*php_hashcontext_ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -4794,7 +4794,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
                                 != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if executor_globals.exception.is_null() {
+                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                                     _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                                     } else {
@@ -4857,7 +4857,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
         return;
     }
     hash = php_hashcontext_from_object(hash_obj);
-    if (*hash).context.is_null() {
+    if php_zend_type_core::ptr_is_absent((*hash).context.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid, non-finalized HashContext\0" as *const u8
@@ -4923,7 +4923,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
         return;
     }
     hash = php_hashcontext_from_object((*zhash).value.obj as *mut zend_object);
-    if (*hash).context.is_null() {
+    if php_zend_type_core::ptr_is_absent((*hash).context.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid, non-finalized HashContext\0" as *const u8
@@ -4931,7 +4931,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
         );
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4940,7 +4940,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -4954,7 +4954,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5000,7 +5000,7 @@ pub unsafe extern "C" fn zif_hash_final(
         return;
     }
     hash = php_hashcontext_from_object((*zhash).value.obj as *mut zend_object);
-    if (*hash).context.is_null() {
+    if php_zend_type_core::ptr_is_absent((*hash).context.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid, non-finalized HashContext\0" as *const u8
@@ -5109,7 +5109,7 @@ pub unsafe extern "C" fn zif_hash_copy(
         return;
     }
     context = php_hashcontext_from_object((*zhash).value.obj as *mut zend_object);
-    if (*context).context.is_null() {
+    if php_zend_type_core::ptr_is_absent((*context).context.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid, non-finalized HashContext\0" as *const u8
@@ -5285,7 +5285,7 @@ pub unsafe extern "C" fn zif_hash_hkdf(
         return;
     }
     ops = php_hash_fetch_ops(algo);
-    if ops.is_null() || (*ops).is_crypto() == 0 {
+    if php_zend_type_core::ptr_is_absent(ops.is_null()) || (*ops).is_crypto() == 0 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid cryptographic hashing algorithm\0" as *const u8
@@ -5391,12 +5391,12 @@ pub unsafe extern "C" fn zif_hash_hkdf(
         K,
         ops,
         context,
-        (if !salt.is_null() {
+        (if php_zend_type_core::ptr_is_present(salt.is_null()) {
             &raw mut (*salt).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         }) as *mut ::core::ffi::c_uchar,
-        if !salt.is_null() {
+        if php_zend_type_core::ptr_is_present(salt.is_null()) {
             (*salt).len
         } else {
             0 as size_t
@@ -5573,7 +5573,7 @@ pub unsafe extern "C" fn zif_hash_hkdf(
                 (*ops).digest_size,
             );
         }
-        if !info.is_null() && (*info).len > 0 as size_t {
+        if php_zend_type_core::ptr_is_present(info.is_null()) && (*info).len > 0 as size_t {
             (*ops).hash_update.expect("non-null function pointer")(
                 context,
                 &raw mut (*info).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
@@ -5674,7 +5674,7 @@ pub unsafe extern "C" fn zif_hash_pbkdf2(
         return;
     }
     ops = php_hash_fetch_ops(algo);
-    if ops.is_null() || (*ops).is_crypto() == 0 {
+    if php_zend_type_core::ptr_is_absent(ops.is_null()) || (*ops).is_crypto() == 0 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid cryptographic hashing algorithm\0" as *const u8
@@ -6172,11 +6172,11 @@ unsafe extern "C" fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *m
 }
 unsafe extern "C" fn php_hashcontext_dtor(mut obj: *mut zend_object) {
     let mut hash: *mut php_hashcontext_object = php_hashcontext_from_object(obj);
-    if !(*hash).context.is_null() {
+    if php_zend_type_core::ptr_is_present((*hash).context.is_null()) {
         php_hash_free_context((*hash).ops, (*hash).context);
         (*hash).context = NULL_1;
     }
-    if !(*hash).key.is_null() {
+    if php_zend_type_core::ptr_is_present((*hash).key.is_null()) {
         explicit_bzero(
             (*hash).key as *mut ::core::ffi::c_void,
             (*(*hash).ops).block_size,
@@ -6193,7 +6193,7 @@ unsafe extern "C" fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut z
     let mut oldobj: *mut php_hashcontext_object = php_hashcontext_from_object(zobj);
     let mut znew: *mut zend_object = php_hashcontext_create((*zobj).ce as *mut zend_class_entry);
     let mut newobj: *mut php_hashcontext_object = php_hashcontext_from_object(znew);
-    if (*oldobj).context.is_null() {
+    if php_zend_type_core::ptr_is_absent((*oldobj).context.is_null()) {
         zend_throw_exception(
             zend_ce_value_error,
             b"Cannot clone a finalized HashContext\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6225,7 +6225,7 @@ unsafe extern "C" fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut z
         return znew;
     }
     (*newobj).key = _ecalloc(1 as size_t, (*(*newobj).ops).block_size) as *mut ::core::ffi::c_uchar;
-    if !(*oldobj).key.is_null() {
+    if php_zend_type_core::ptr_is_present((*oldobj).key.is_null()) {
         memcpy(
             (*newobj).key as *mut ::core::ffi::c_void,
             (*oldobj).key as *const ::core::ffi::c_void,
@@ -6352,7 +6352,7 @@ pub unsafe extern "C" fn zim_HashContext___unserialize(
     {
         return;
     }
-    if !(*hash).context.is_null() {
+    if php_zend_type_core::ptr_is_present((*hash).context.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"HashContext::__unserialize called on initialized object\0" as *const u8
@@ -6366,14 +6366,14 @@ pub unsafe extern "C" fn zim_HashContext___unserialize(
     hash_zv = zend_hash_index_find(data, 2 as zend_ulong) as *mut zval;
     magic_zv = zend_hash_index_find(data, 3 as zend_ulong) as *mut zval;
     members_zv = zend_hash_index_find(data, 4 as zend_ulong) as *mut zval;
-    if algo_zv.is_null()
+    if php_zend_type_core::ptr_is_absent(algo_zv.is_null())
         || zval_get_type(algo_zv) as ::core::ffi::c_int != IS_STRING
-        || magic_zv.is_null()
+        || php_zend_type_core::ptr_is_absent(magic_zv.is_null())
         || zval_get_type(magic_zv) as ::core::ffi::c_int != IS_LONG
-        || options_zv.is_null()
+        || php_zend_type_core::ptr_is_absent(options_zv.is_null())
         || zval_get_type(options_zv) as ::core::ffi::c_int != IS_LONG
-        || hash_zv.is_null()
-        || members_zv.is_null()
+        || php_zend_type_core::ptr_is_absent(hash_zv.is_null())
+        || php_zend_type_core::ptr_is_absent(members_zv.is_null())
         || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY
     {
         zend_throw_exception(
@@ -6396,7 +6396,7 @@ pub unsafe extern "C" fn zim_HashContext___unserialize(
         return;
     }
     ops = php_hash_fetch_ops((*algo_zv).value.str_0 as *mut zend_string);
-    if ops.is_null() {
+    if php_zend_type_core::ptr_is_absent(ops.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Unknown hash algorithm\0" as *const u8 as *const ::core::ffi::c_char,

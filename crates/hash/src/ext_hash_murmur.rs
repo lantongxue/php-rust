@@ -1039,7 +1039,7 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     mut len: size_t,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -1071,14 +1071,14 @@ pub unsafe extern "C" fn PHP_MURMUR3AInit(
     mut ctx: *mut PHP_MURMUR3A_CTX,
     mut args: *mut HashTable,
 ) {
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
             b"seed\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !seed.is_null() {
+        if php_zend_type_core::ptr_is_present(seed.is_null()) {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
                 (*ctx).h = (*seed).value.lval as uint32_t;
             } else {
@@ -1163,14 +1163,14 @@ pub unsafe extern "C" fn PHP_MURMUR3CInit(
     mut ctx: *mut PHP_MURMUR3C_CTX,
     mut args: *mut HashTable,
 ) {
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
             b"seed\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !seed.is_null() {
+        if php_zend_type_core::ptr_is_present(seed.is_null()) {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
                 let mut _seed: uint32_t = (*seed).value.lval as uint32_t;
                 (*ctx).h[0 as ::core::ffi::c_int as usize] = _seed;
@@ -1328,14 +1328,14 @@ pub unsafe extern "C" fn PHP_MURMUR3FInit(
     mut ctx: *mut PHP_MURMUR3F_CTX,
     mut args: *mut HashTable,
 ) {
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
             b"seed\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !seed.is_null() {
+        if php_zend_type_core::ptr_is_present(seed.is_null()) {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
                 let mut _seed: uint64_t = (*seed).value.lval as uint64_t;
                 (*ctx).h[0 as ::core::ffi::c_int as usize] = _seed;

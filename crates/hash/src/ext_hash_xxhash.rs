@@ -1184,7 +1184,7 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     mut len: size_t,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -1232,14 +1232,14 @@ pub unsafe extern "C" fn PHP_XXH32Init(mut ctx: *mut PHP_XXH32_CTX, mut args: *m
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<XXH_NAMESPACEXXH32_state_t>() as size_t,
     );
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
             b"seed\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !seed.is_null() {
+        if php_zend_type_core::ptr_is_present(seed.is_null()) {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
                 (*ctx).s.reset((*seed).value.lval as XXH32_hash_t);
                 return;
@@ -1261,7 +1261,7 @@ pub unsafe extern "C" fn PHP_XXH32Update(
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    if !in_0.is_null() {
+    if php_zend_type_core::ptr_is_present(in_0.is_null()) {
         let input: &[u8] = if len == 0 {
             &[]
         } else {
@@ -1332,14 +1332,14 @@ pub unsafe extern "C" fn PHP_XXH64Init(mut ctx: *mut PHP_XXH64_CTX, mut args: *m
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<XXH_NAMESPACEXXH64_state_t>() as size_t,
     );
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
             b"seed\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !seed.is_null() {
+        if php_zend_type_core::ptr_is_present(seed.is_null()) {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
                 (*ctx).s.reset((*seed).value.lval as XXH64_hash_t);
                 return;
@@ -1361,7 +1361,7 @@ pub unsafe extern "C" fn PHP_XXH64Update(
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    if !in_0.is_null() {
+    if php_zend_type_core::ptr_is_present(in_0.is_null()) {
         let input: &[u8] = if len == 0 {
             &[]
         } else {
@@ -1415,7 +1415,7 @@ unsafe extern "C" fn _PHP_XXH3_Init(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<XXH_NAMESPACEXXH3_state_t>() as size_t,
     );
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut _seed: *mut zval = zend_hash_str_find_deref(
             args,
             b"seed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1428,7 +1428,7 @@ unsafe extern "C" fn _PHP_XXH3_Init(
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !_seed.is_null() && !_secret.is_null() {
+        if php_zend_type_core::ptr_is_present(_seed.is_null()) && php_zend_type_core::ptr_is_present(_secret.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"%s: Only one of seed or secret is to be passed for initialization\0" as *const u8
@@ -1437,7 +1437,7 @@ unsafe extern "C" fn _PHP_XXH3_Init(
             );
             return;
         }
-        if !_seed.is_null() && IS_LONG != zval_get_type(_seed) as ::core::ffi::c_int {
+        if php_zend_type_core::ptr_is_present(_seed.is_null()) && IS_LONG != zval_get_type(_seed) as ::core::ffi::c_int {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
@@ -1445,13 +1445,13 @@ unsafe extern "C" fn _PHP_XXH3_Init(
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if !_seed.is_null() && IS_LONG == zval_get_type(_seed) as ::core::ffi::c_int {
+        if php_zend_type_core::ptr_is_present(_seed.is_null()) && IS_LONG == zval_get_type(_seed) as ::core::ffi::c_int {
             func_init_seed.expect("non-null function pointer")(
                 &raw mut (*ctx).s,
                 (*_seed).value.lval as XXH64_hash_t,
             );
             return;
-        } else if !_secret.is_null() {
+        } else if php_zend_type_core::ptr_is_present(_secret.is_null()) {
             if IS_STRING != zval_get_type(_secret) as ::core::ffi::c_int {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1461,7 +1461,7 @@ unsafe extern "C" fn _PHP_XXH3_Init(
                 );
             }
             let mut secret_string: *mut zend_string = zval_try_get_string(_secret as *mut zval);
-            if secret_string.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(secret_string.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 return;
             }
             let mut len: size_t = (*secret_string).len;
@@ -2641,7 +2641,7 @@ unsafe extern "C" fn XXH3_reset_internal(
 unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    if statePtr.is_null() {
+    if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
     XXH3_reset_internal(
@@ -2658,11 +2658,11 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSecret(
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    if statePtr.is_null() {
+    if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
     XXH3_reset_internal(statePtr, 0 as XXH64_hash_t, secret, secretSize);
-    if secret.is_null() {
+    if php_zend_type_core::ptr_is_absent(secret.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
     if secretSize < XXH3_SECRET_SIZE_MIN as size_t {
@@ -2675,13 +2675,13 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    if statePtr.is_null() {
+    if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
     if seed == 0 as XXH64_hash_t {
         return XXH_INLINE_XXH3_64bits_reset(statePtr);
     }
-    if seed != (*statePtr).seed || !(*statePtr).extSecret.is_null() {
+    if seed != (*statePtr).seed || php_zend_type_core::ptr_is_present((*statePtr).extSecret.is_null()) {
         XXH3_initCustomSecret_sse2(
             &raw mut (*statePtr).customSecret as *mut ::core::ffi::c_uchar
                 as *mut ::core::ffi::c_void,
@@ -2755,11 +2755,11 @@ unsafe extern "C" fn XXH3_update(
     mut f_acc512: XXH3_f_accumulate_512,
     mut f_scramble: XXH3_f_scrambleAcc,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    if input.is_null() {
+    if php_zend_type_core::ptr_is_absent(input.is_null()) {
         return XXH_NAMESPACEXXH_OK;
     }
     let bEnd: *const xxh_u8 = input.offset(len as isize);
-    let secret: *const ::core::ffi::c_uchar = if (*state).extSecret.is_null() {
+    let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
         &raw mut (*state).customSecret as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_uchar
     } else {
         (*state).extSecret
@@ -3006,7 +3006,7 @@ unsafe extern "C" fn XXH3_digest_long(
 unsafe extern "C" fn XXH_INLINE_XXH3_64bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,
 ) -> XXH64_hash_t {
-    let secret: *const ::core::ffi::c_uchar = if (*state).extSecret.is_null() {
+    let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
         &raw const (*state).customSecret as *const ::core::ffi::c_uchar
     } else {
         (*state).extSecret
@@ -3648,7 +3648,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_update(
 unsafe extern "C" fn XXH_INLINE_XXH3_128bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,
 ) -> XXH_NAMESPACEXXH128_hash_t {
-    let secret: *const ::core::ffi::c_uchar = if (*state).extSecret.is_null() {
+    let secret: *const ::core::ffi::c_uchar = if php_zend_type_core::ptr_is_absent((*state).extSecret.is_null()) {
         &raw const (*state).customSecret as *const ::core::ffi::c_uchar
     } else {
         (*state).extSecret

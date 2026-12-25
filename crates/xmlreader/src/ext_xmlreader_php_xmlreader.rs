@@ -2760,7 +2760,7 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
 ) -> bool {
     let mut str: *mut zend_string = zend_string_finit(s, l, false_0 != 0, true_0 != 0)
         as *mut zend_string;
-    if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -2861,7 +2861,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -2882,7 +2882,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3244,7 +3244,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3309,7 +3309,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3355,7 +3355,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3412,7 +3412,7 @@ unsafe extern "C" fn zend_hash_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add_new(ht, key, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_ptr(
@@ -3421,7 +3421,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -3431,7 +3431,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_properties_size(
@@ -3692,7 +3692,7 @@ unsafe extern "C" fn xmlreader_property_reader(
 ) -> ::core::ffi::c_int {
     let mut retchar: *const xmlChar = ::core::ptr::null::<xmlChar>();
     let mut retint: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !(*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).ptr.is_null()) {
         if (*hnd).read_char_func.is_some() {
             retchar = (*hnd)
                 .read_char_func
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn xmlreader_property_reader(
     }
     match (*hnd).type_0 {
         IS_STRING => {
-            if !retchar.is_null() {
+            if php_zend_type_core::ptr_is_present(retchar.is_null()) {
                 ZVAL_FSTRING(rv, retchar as *mut ::core::ffi::c_char);
             } else {
                 let mut __z: *mut zval = rv;
@@ -3748,10 +3748,10 @@ unsafe extern "C" fn xmlreader_get_property_ptr_ptr(
         &raw mut xmlreader_prop_handlers,
         name as *mut zend_string,
     ) as *mut xmlreader_prop_handler;
-    if hnd.is_null() {
+    if php_zend_type_core::ptr_is_absent(hnd.is_null()) {
         retval = zend_std_get_property_ptr_ptr(object, name, type_0, cache_slot)
             as *mut zval;
-    } else if !cache_slot.is_null() {
+    } else if php_zend_type_core::ptr_is_present(cache_slot.is_null()) {
         let ref mut fresh0 = *cache_slot.offset(2 as ::core::ffi::c_int as isize);
         *fresh0 = NULL_0;
         let ref mut fresh1 = *cache_slot.offset(1 as ::core::ffi::c_int as isize);
@@ -3765,7 +3765,7 @@ unsafe extern "C" fn xmlreader_get_prop_handler(
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut xmlreader_prop_handler {
-    if !cache_slot.is_null()
+    if php_zend_type_core::ptr_is_present(cache_slot.is_null())
         && *cache_slot.offset(0 as ::core::ffi::c_int as isize)
             == &raw mut xmlreader_prop_handlers as *mut ::core::ffi::c_void
     {
@@ -3776,7 +3776,7 @@ unsafe extern "C" fn xmlreader_get_prop_handler(
             &raw mut xmlreader_prop_handlers,
             name as *mut zend_string,
         ) as *mut xmlreader_prop_handler;
-        if !hnd.is_null() && !cache_slot.is_null() {
+        if php_zend_type_core::ptr_is_present(hnd.is_null()) && php_zend_type_core::ptr_is_present(cache_slot.is_null()) {
             let ref mut fresh3 = *cache_slot.offset(0 as ::core::ffi::c_int as isize);
             *fresh3 = &raw mut xmlreader_prop_handlers as *mut ::core::ffi::c_void;
             let ref mut fresh4 = *cache_slot.offset(1 as ::core::ffi::c_int as isize);
@@ -3796,7 +3796,7 @@ unsafe extern "C" fn xmlreader_has_property(
         name,
         cache_slot,
     );
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         if type_0 == ZEND_PROPERTY_EXISTS {
             return 1 as ::core::ffi::c_int;
         }
@@ -3836,7 +3836,7 @@ unsafe extern "C" fn xmlreader_read_property(
         name,
         cache_slot,
     );
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         if xmlreader_property_reader(obj, hnd, rv) == FAILURE as ::core::ffi::c_int {
             retval = &raw mut executor_globals.uninitialized_zval;
         } else {
@@ -3863,7 +3863,7 @@ unsafe extern "C" fn xmlreader_write_property(
         name,
         cache_slot,
     );
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         zend_readonly_property_modification_error_ex(
             &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -3884,7 +3884,7 @@ pub unsafe extern "C" fn xmlreader_unset_property(
         name,
         cache_slot,
     );
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot unset %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3905,7 +3905,7 @@ unsafe extern "C" fn xmlreader_get_method(
         name,
         key as *const zval,
     ) as *mut zend_function;
-    if !method.is_null() && (*method).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0
+    if php_zend_type_core::ptr_is_present(method.is_null()) && (*method).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0
         && (*method).common.type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
     {
         if (*name).len
@@ -3987,7 +3987,7 @@ pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
     >();
     let mut isFileUri: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     uri = xmlCreateURI() as *mut xmlURI;
-    if uri.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     escsource = xmlURIEscapeStr(
@@ -3996,7 +3996,7 @@ pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
     );
     xmlParseURIReference(uri as xmlURIPtr, escsource as *const ::core::ffi::c_char);
     xmlFree.expect("non-null function pointer")(escsource as *mut ::core::ffi::c_void);
-    if !(*uri).scheme.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
         if strncasecmp(
             source,
             b"file:///\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4016,7 +4016,7 @@ pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
         }
     }
     file_dest = source;
-    if (*uri).scheme.is_null() || isFileUri != 0 {
+    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || isFileUri != 0 {
         if tsrm_realpath(source, resolved_path).is_null()
             && expand_filepath(source, resolved_path).is_null()
         {
@@ -4050,7 +4050,7 @@ unsafe extern "C" fn _xmlreader_get_relaxNG(
                 &raw mut resolved_path as *mut ::core::ffi::c_char,
                 MAXPATHLEN,
             );
-            if valid_file.is_null() {
+            if php_zend_type_core::ptr_is_absent(valid_file.is_null()) {
                 return ::core::ptr::null_mut::<xmlRelaxNG>();
             }
             parser = xmlRelaxNGNewParserCtxt(valid_file);
@@ -4063,7 +4063,7 @@ unsafe extern "C" fn _xmlreader_get_relaxNG(
         }
         _ => return ::core::ptr::null_mut::<xmlRelaxNG>(),
     }
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return ::core::ptr::null_mut::<xmlRelaxNG>();
     }
     let mut xml_old_loadsubset_parse: ::core::ffi::c_int = *__xmlLoadExtDtdDefaultValue();
@@ -4164,15 +4164,15 @@ pub static mut xmlreader_module_entry: zend_module_entry = unsafe {
     }
 };
 unsafe extern "C" fn xmlreader_free_resources(mut intern: *mut xmlreader_object) {
-    if !(*intern).input.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).input.is_null()) {
         xmlFreeParserInputBuffer((*intern).input);
         (*intern).input = ::core::ptr::null_mut::<xmlParserInputBuffer>();
     }
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         xmlFreeTextReader((*intern).ptr);
         (*intern).ptr = ::core::ptr::null_mut::<xmlTextReader>();
     }
-    if !(*intern).schema.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).schema.is_null()) {
         xmlRelaxNGFree((*intern).schema as xmlRelaxNGPtr);
         (*intern).schema = NULL_0;
     }
@@ -4225,14 +4225,14 @@ unsafe extern "C" fn php_xmlreader_string_arg(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retchar = internal_function
             .expect(
                 "non-null function pointer",
             )((*intern).ptr, name as *const ::core::ffi::c_uchar)
             as *mut ::core::ffi::c_char;
     }
-    if !retchar.is_null() {
+    if php_zend_type_core::ptr_is_present(retchar.is_null()) {
         ZVAL_FSTRING(return_value, retchar);
         xmlFree.expect("non-null function pointer")(retchar as *mut ::core::ffi::c_void);
         return;
@@ -4261,7 +4261,7 @@ unsafe extern "C" fn php_xmlreader_no_arg(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retval = internal_function.expect("non-null function pointer")((*intern).ptr);
         if retval == 1 as ::core::ffi::c_int {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -4293,11 +4293,11 @@ unsafe extern "C" fn php_xmlreader_no_arg_string(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retchar = internal_function.expect("non-null function pointer")((*intern).ptr)
             as *mut ::core::ffi::c_char;
     }
-    if !retchar.is_null() {
+    if php_zend_type_core::ptr_is_present(retchar.is_null()) {
         ZVAL_FSTRING(return_value, retchar);
         xmlFree.expect("non-null function pointer")(retchar as *mut ::core::ffi::c_void);
         return;
@@ -4326,17 +4326,17 @@ unsafe extern "C" fn php_xmlreader_set_relaxng_schema(
     {
         return;
     }
-    if !source.is_null() && source_len == 0 {
+    if php_zend_type_core::ptr_is_present(source.is_null()) && source_len == 0 {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
     let mut intern: *mut xmlreader_object = php_xmlreader_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         let mut retval: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
         let mut schema: xmlRelaxNGPtr = ::core::ptr::null_mut::<xmlRelaxNG>();
-        if !source.is_null() {
+        if php_zend_type_core::ptr_is_present(source.is_null()) {
             schema = _xmlreader_get_relaxNG(
                 source,
                 source_len,
@@ -4344,7 +4344,7 @@ unsafe extern "C" fn php_xmlreader_set_relaxng_schema(
                 None,
                 None,
             );
-            if !schema.is_null() {
+            if php_zend_type_core::ptr_is_present(schema.is_null()) {
                 retval = xmlTextReaderRelaxNGSetSchema((*intern).ptr, schema);
             }
         } else {
@@ -4354,7 +4354,7 @@ unsafe extern "C" fn php_xmlreader_set_relaxng_schema(
             );
         }
         if retval == 0 as ::core::ffi::c_int {
-            if !(*intern).schema.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).schema.is_null()) {
                 xmlRelaxNGFree((*intern).schema as xmlRelaxNGPtr);
             }
             (*intern).schema = schema as *mut ::core::ffi::c_void;
@@ -4437,13 +4437,13 @@ pub unsafe extern "C" fn zim_XMLReader_getAttributeNo(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retchar = xmlTextReaderGetAttributeNo(
             (*intern).ptr,
             attr_pos as ::core::ffi::c_int,
         ) as *mut ::core::ffi::c_char;
     }
-    if !retchar.is_null() {
+    if php_zend_type_core::ptr_is_present(retchar.is_null()) {
         ZVAL_FSTRING(return_value, retchar);
         xmlFree.expect("non-null function pointer")(retchar as *mut ::core::ffi::c_void);
     }
@@ -4487,14 +4487,14 @@ pub unsafe extern "C" fn zim_XMLReader_getAttributeNs(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retchar = xmlTextReaderGetAttributeNs(
             (*intern).ptr,
             name as *mut xmlChar,
             ns_uri as *mut xmlChar,
         ) as *mut ::core::ffi::c_char;
     }
-    if !retchar.is_null() {
+    if php_zend_type_core::ptr_is_present(retchar.is_null()) {
         ZVAL_FSTRING(return_value, retchar);
         xmlFree.expect("non-null function pointer")(retchar as *mut ::core::ffi::c_void);
     }
@@ -4517,7 +4517,7 @@ pub unsafe extern "C" fn zim_XMLReader_getParserProperty(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if intern.is_null() || (*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) || php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot access parser properties before loading data\0" as *const u8
@@ -4595,7 +4595,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttribute(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retval = xmlTextReaderMoveToAttribute((*intern).ptr, name as *mut xmlChar);
         if retval == 1 as ::core::ffi::c_int {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -4623,7 +4623,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNo(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retval = xmlTextReaderMoveToAttributeNo(
             (*intern).ptr,
             attr_pos as ::core::ffi::c_int,
@@ -4672,7 +4672,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNs(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retval = xmlTextReaderMoveToAttributeNs(
             (*intern).ptr,
             name as *mut xmlChar,
@@ -4748,7 +4748,7 @@ pub unsafe extern "C" fn zim_XMLReader_read(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Data must be loaded before reading\0" as *const u8
@@ -4789,9 +4789,9 @@ pub unsafe extern "C" fn zim_XMLReader_next(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         retval = xmlTextReaderNext((*intern).ptr);
-        while !name.is_null() && retval == 1 as ::core::ffi::c_int {
+        while php_zend_type_core::ptr_is_present(name.is_null()) && retval == 1 as ::core::ffi::c_int {
             if xmlStrEqual(
                 xmlTextReaderConstLocalName((*intern).ptr),
                 name as *mut xmlChar,
@@ -4820,11 +4820,11 @@ pub unsafe extern "C" fn zim_XMLReader_next(
 unsafe extern "C" fn xmlreader_valid_encoding(
     mut encoding: *const ::core::ffi::c_char,
 ) -> bool {
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         return true_0 != 0;
     }
     let mut handler: xmlCharEncodingHandlerPtr = xmlFindCharEncodingHandler(encoding);
-    if handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(handler.is_null()) {
         return false_0 != 0;
     }
     xmlCharEncCloseFunc(handler as *mut xmlCharEncodingHandler);
@@ -4871,7 +4871,7 @@ unsafe extern "C" fn xml_reader_from_uri(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
-    if !id.is_null() {
+    if php_zend_type_core::ptr_is_present(id.is_null()) {
         intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
         xmlreader_free_resources(intern);
     }
@@ -4892,7 +4892,7 @@ unsafe extern "C" fn xml_reader_from_uri(
         &raw mut resolved_path as *mut ::core::ffi::c_char,
         MAXPATHLEN,
     );
-    if !valid_file.is_null() {
+    if php_zend_type_core::ptr_is_present(valid_file.is_null()) {
         let mut xml_old_loadsubset_reader_for_file: ::core::ffi::c_int = *__xmlLoadExtDtdDefaultValue();
         *__xmlLoadExtDtdDefaultValue() = 0 as ::core::ffi::c_int;
         let mut xml_old_validate_reader_for_file: ::core::ffi::c_int = *__xmlDoValidityCheckingDefaultValue();
@@ -4917,7 +4917,7 @@ unsafe extern "C" fn xml_reader_from_uri(
         xmlLineNumbersDefault(xml_old_linenrs_reader_for_file);
         xmlKeepBlanksDefault(xml_old_blanks_reader_for_file);
     }
-    if reader.is_null() {
+    if php_zend_type_core::ptr_is_absent(reader.is_null()) {
         if use_exceptions {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4936,7 +4936,7 @@ unsafe extern "C" fn xml_reader_from_uri(
             return;
         }
     }
-    if id.is_null() {
+    if php_zend_type_core::ptr_is_absent(id.is_null()) {
         if (object_init_with_constructor(
             return_value,
             instance_ce,
@@ -4983,7 +4983,7 @@ unsafe extern "C" fn xml_reader_stream_read(
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut resource: *mut zend_resource = context as *mut zend_resource;
-    if !(*resource).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut stream: *mut php_stream = (*resource).ptr as *mut php_stream;
         return _php_stream_read(stream, buffer, len as size_t) as ::core::ffi::c_int;
     }
@@ -5191,7 +5191,7 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return;
     }
     if !xmlreader_valid_encoding(encoding_name) {
@@ -5242,7 +5242,7 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
     xmlSubstituteEntitiesDefault(xml_old_substitute_reader_for_stream);
     xmlLineNumbersDefault(xml_old_linenrs_reader_for_stream);
     xmlKeepBlanksDefault(xml_old_blanks_reader_for_stream);
-    if reader.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(reader.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Could not construct libxml reader\0" as *const u8
@@ -5327,14 +5327,14 @@ pub unsafe extern "C" fn zim_XMLReader_setSchema(
     {
         return;
     }
-    if !source.is_null() && source_len == 0 {
+    if php_zend_type_core::ptr_is_present(source.is_null()) && source_len == 0 {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
     let mut intern: *mut xmlreader_object = php_xmlreader_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if !intern.is_null() && !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(intern.is_null()) && php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         let mut xml_old_loadsubset_schema: ::core::ffi::c_int = *__xmlLoadExtDtdDefaultValue();
         *__xmlLoadExtDtdDefaultValue() = 0 as ::core::ffi::c_int;
         let mut xml_old_validate_schema: ::core::ffi::c_int = *__xmlDoValidityCheckingDefaultValue();
@@ -5402,7 +5402,7 @@ pub unsafe extern "C" fn zim_XMLReader_setParserProperty(
     }
     id = &raw mut (*execute_data).This;
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if intern.is_null() || (*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) || php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot access parser properties before loading data\0" as *const u8
@@ -5488,7 +5488,7 @@ unsafe extern "C" fn xml_reader_from_string(
     } else {
         ::core::ptr::null_mut::<zval>()
     };
-    if !id.is_null() {
+    if php_zend_type_core::ptr_is_present(id.is_null()) {
         intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
         xmlreader_free_resources(intern);
     }
@@ -5509,12 +5509,12 @@ unsafe extern "C" fn xml_reader_from_string(
         source_len as ::core::ffi::c_int,
         XML_CHAR_ENCODING_NONE,
     );
-    if !inputbfr.is_null() {
+    if php_zend_type_core::ptr_is_present(inputbfr.is_null()) {
         directory = getcwd(
             &raw mut resolved_path as *mut ::core::ffi::c_char,
             4096 as size_t,
         );
-        if !directory.is_null() {
+        if php_zend_type_core::ptr_is_present(directory.is_null()) {
             resolved_path_len = strlen(
                 &raw mut resolved_path as *mut ::core::ffi::c_char,
             ) as ::core::ffi::c_int;
@@ -5548,7 +5548,7 @@ unsafe extern "C" fn xml_reader_from_string(
             1 as ::core::ffi::c_int,
         );
         reader = xmlNewTextReader(inputbfr, uri);
-        if !reader.is_null() {
+        if php_zend_type_core::ptr_is_present(reader.is_null()) {
             ret = xmlTextReaderSetup(
                 reader,
                 ::core::ptr::null_mut::<xmlParserInputBuffer>(),
@@ -5557,7 +5557,7 @@ unsafe extern "C" fn xml_reader_from_string(
                 options as ::core::ffi::c_int,
             );
             if ret == 0 as ::core::ffi::c_int {
-                if id.is_null() {
+                if php_zend_type_core::ptr_is_absent(id.is_null()) {
                     if (object_init_with_constructor(
                         return_value,
                         instance_ce,
@@ -5583,7 +5583,7 @@ unsafe extern "C" fn xml_reader_from_string(
                 }
                 (*intern).input = inputbfr;
                 (*intern).ptr = reader;
-                if !uri.is_null() {
+                if php_zend_type_core::ptr_is_present(uri.is_null()) {
                     xmlFree
                         .expect(
                             "non-null function pointer",
@@ -5605,10 +5605,10 @@ unsafe extern "C" fn xml_reader_from_string(
         xmlLineNumbersDefault(xml_old_linenrs_text_reader);
         xmlKeepBlanksDefault(xml_old_blanks_text_reader);
     }
-    if !uri.is_null() {
+    if php_zend_type_core::ptr_is_present(uri.is_null()) {
         xmlFree.expect("non-null function pointer")(uri as *mut ::core::ffi::c_void);
     }
-    if !inputbfr.is_null() {
+    if php_zend_type_core::ptr_is_present(inputbfr.is_null()) {
         xmlFreeParserInputBuffer(inputbfr);
     }
     if throw {
@@ -5675,9 +5675,9 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
     {
         return;
     }
-    if !basenode.is_null() {
+    if php_zend_type_core::ptr_is_present(basenode.is_null()) {
         domobj = php_libxml_node_fetch_object((*basenode).value.obj as *mut zend_object);
-        if (*domobj).node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*domobj).node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5692,9 +5692,9 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
         docp = (*node).doc as xmlDocPtr;
     }
     intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         node = xmlTextReaderExpand((*intern).ptr) as *mut xmlNode;
-        if node.is_null() {
+        if php_zend_type_core::ptr_is_absent(node.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5706,7 +5706,7 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
         } else {
             nodec = xmlDocCopyNode(node as xmlNodePtr, docp, 1 as ::core::ffi::c_int)
                 as *mut xmlNode;
-            if nodec.is_null() {
+            if php_zend_type_core::ptr_is_absent(nodec.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_NOTICE,

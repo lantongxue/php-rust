@@ -1189,7 +1189,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -1198,7 +1198,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
@@ -1536,7 +1536,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1647,7 +1647,7 @@ unsafe extern "C" fn apc_persist_destroy_context(mut ctxt: *mut apc_persist_cont
         zend_hash_destroy(&raw mut (*ctxt).already_counted);
         zend_hash_destroy(&raw mut (*ctxt).already_allocated);
     }
-    if !(*ctxt).serialized_str.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctxt).serialized_str.is_null()) {
         _efree((*ctxt).serialized_str as *mut ::core::ffi::c_void);
     }
 }
@@ -1730,7 +1730,7 @@ unsafe extern "C" fn apc_persist_calc_ht(
                     (*ctxt).use_serialization = 1 as ::core::ffi::c_int != 0;
                     return 0 as ::core::ffi::c_int != 0;
                 }
-                if !(*p).key.is_null() {
+                if php_zend_type_core::ptr_is_present((*p).key.is_null()) {
                     (*ctxt).size = ((*ctxt).size as ::core::ffi::c_ulong)
                         .wrapping_add(
                             ((24 as size_t)
@@ -1768,7 +1768,7 @@ unsafe extern "C" fn apc_persist_calc_serialize(
             ) -> ::core::ffi::c_int,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;
-    if !(*ctxt).serializer.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctxt).serializer.is_null()) {
         serialize = (*(*ctxt).serializer).serialize;
         config = (*(*ctxt).serializer).config;
     }
@@ -2097,7 +2097,7 @@ unsafe extern "C" fn apc_persist_copy_ht(
                 if (*ht).nInternalPointer == HT_INVALID_IDX {
                     (*ht).nInternalPointer = idx;
                 }
-                if !(*p).key.is_null() {
+                if php_zend_type_core::ptr_is_present((*p).key.is_null()) {
                     (*p).key = apc_persist_copy_zstr_no_add(
                         ctxt,
                         (*p).key as *mut zend_string,
@@ -2154,7 +2154,7 @@ unsafe extern "C" fn apc_persist_copy_zval_impl(
     );
     match zval_get_type(zv) as ::core::ffi::c_int {
         IS_STRING => {
-            if ptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
                 ptr = apc_persist_copy_zstr(ctxt, (*zv).value.str_0 as *mut zend_string)
                     as *mut ::core::ffi::c_void;
             }
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn apc_persist_copy_zval_impl(
             return;
         }
         IS_ARRAY => {
-            if ptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
                 ptr = apc_persist_copy_ht(ctxt, (*zv).value.arr)
                     as *mut ::core::ffi::c_void;
             }
@@ -2182,7 +2182,7 @@ unsafe extern "C" fn apc_persist_copy_zval_impl(
             return;
         }
         IS_REFERENCE => {
-            if ptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
                 ptr = apc_persist_copy_ref(ctxt, (*zv).value.ref_0)
                     as *mut ::core::ffi::c_void;
             }
@@ -2302,7 +2302,7 @@ pub unsafe extern "C" fn apc_persist(
     };
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     apc_persist_init_context(&raw mut ctxt, serializer);
-    if serializer.is_null() && zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(serializer.is_null()) && zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
         ctxt.memoization_needed = 1 as ::core::ffi::c_int != 0;
         _zend_hash_init(
             &raw mut ctxt.already_counted,
@@ -2318,7 +2318,7 @@ pub unsafe extern "C" fn apc_persist(
         );
     }
     if zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
-        || !serializer.is_null() && zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY
+        || php_zend_type_core::ptr_is_present(serializer.is_null()) && zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY
     {
         ctxt.use_serialization = 1 as ::core::ffi::c_int != 0;
     }
@@ -2349,7 +2349,7 @@ pub unsafe extern "C" fn apc_persist(
         ),
     ) as *mut ::core::ffi::c_char;
     ctxt.alloc = ctxt.alloc_cur;
-    if ctxt.alloc.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctxt.alloc.is_null()) {
         apc_persist_destroy_context(&raw mut ctxt);
         return ::core::ptr::null_mut::<apc_cache_entry_t>();
     }
@@ -2408,7 +2408,7 @@ unsafe extern "C" fn apc_unpersist_serialized(
             ) -> ::core::ffi::c_int,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;
-    if !serializer.is_null() {
+    if php_zend_type_core::ptr_is_present(serializer.is_null()) {
         unserialize = (*serializer).unserialize;
         config = (*serializer).config;
     }
@@ -2864,7 +2864,7 @@ unsafe extern "C" fn apc_unpersist_ht(
             } else {
                 (*p_1).val = (*q_1).val;
                 (*p_1).h = (*q_1).h;
-                if !(*q_1).key.is_null() {
+                if php_zend_type_core::ptr_is_present((*q_1).key.is_null()) {
                     (*p_1).key = zend_string_dup(
                         apc_unpersist_compute_pointer(
                             (*q_1).key as *mut ::core::ffi::c_void,
@@ -2891,7 +2891,7 @@ unsafe extern "C" fn apc_unpersist_zval_impl(
         ctxt,
         (*zv).value.counted as *mut ::core::ffi::c_void,
     );
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         (*zv).value.counted = ptr as *mut zend_refcounted;
         zval_addref_p(zv as *mut zval);
         return;

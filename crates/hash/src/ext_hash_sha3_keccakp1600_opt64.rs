@@ -271,7 +271,7 @@ pub unsafe extern "C" fn KeccakF1600_FastLoop_Absorb(
 ) -> size_t {
     let lane_count = lane_count as usize;
     if !(1..=25).contains(&lane_count) || data_len < lane_count * 8
-        || data_len > isize::MAX as usize || data.is_null()
+        || data_len > isize::MAX as usize || php_zend_type_core::ptr_is_absent(data.is_null())
     {
         return 0;
     }

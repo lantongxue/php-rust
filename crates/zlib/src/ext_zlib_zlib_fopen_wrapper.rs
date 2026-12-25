@@ -1644,11 +1644,11 @@ unsafe extern "C" fn php_gziop_close(
         as *mut php_gz_stream_data_t;
     let mut ret: ::core::ffi::c_int = EOF;
     if close_handle != 0 {
-        if !(*self_0).gz_file.is_null() {
+        if php_zend_type_core::ptr_is_present((*self_0).gz_file.is_null()) {
             ret = gzclose((*self_0).gz_file);
             (*self_0).gz_file = ::core::ptr::null_mut::<gzFile_s>();
         }
-        if !(*self_0).stream.is_null() {
+        if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
             _php_stream_free((*self_0).stream, PHP_STREAM_FREE_CLOSE);
             (*self_0).stream = ::core::ptr::null_mut::<php_stream>();
         }
@@ -1745,7 +1745,7 @@ unsafe extern "C" fn rust_gzip_read(
     stream: *mut php_stream, dst: *mut ::core::ffi::c_char, len: usize,
 ) -> ssize_t {
     if len == 0 { return 0; }
-    if dst.is_null() || len > isize::MAX as usize { return -1; }
+    if php_zend_type_core::ptr_is_absent(dst.is_null()) || len > isize::MAX as usize { return -1; }
     // PHP supplies writable output storage, which need not have been initialized.
     let out = unsafe {
         ::core::slice::from_raw_parts_mut(dst.cast::<::core::mem::MaybeUninit<u8>>(), len)
@@ -1883,7 +1883,7 @@ unsafe fn try_open_rust_gzip(
     if fd < 0 || !matches!(unsafe { ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
         return None;
     }
-    if !context.is_null() && !unsafe {
+    if php_zend_type_core::ptr_is_present(context.is_null()) && !unsafe {
         php_stream_context_get_option(context, c"zlib".as_ptr(), c"level".as_ptr())
     }.is_null() {
         return None;
@@ -1902,7 +1902,7 @@ unsafe fn try_open_rust_gzip(
     let stream = unsafe {
         _php_stream_alloc(&raw const RUST_GZIP_OPS, state.cast(), ::core::ptr::null(), mode)
     };
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         let state = unsafe { Box::from_raw(state) };
         let (file, _) = state.reader.into_file();
         let _ = file.into_raw_fd();
@@ -1959,7 +1959,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
         opened_path,
         context,
     );
-    if !innerstream.is_null() {
+    if php_zend_type_core::ptr_is_present(innerstream.is_null()) {
         let mut fd: php_socket_t = 0;
         if SUCCESS as ::core::ffi::c_int
             == _php_stream_cast(
@@ -2110,8 +2110,8 @@ pub unsafe extern "C" fn php_stream_gzopen(
             }) as *mut php_gz_stream_data_t;
             (*self_0).stream = innerstream;
             (*self_0).gz_file = gzdopen(gz_fd, mode);
-            if !(*self_0).gz_file.is_null() {
-                let mut zlevel: *mut zval = if !context.is_null() {
+            if php_zend_type_core::ptr_is_present((*self_0).gz_file.is_null()) {
+                let mut zlevel: *mut zval = if php_zend_type_core::ptr_is_present(context.is_null()) {
                     php_stream_context_get_option(
                         context,
                         b"zlib\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2120,7 +2120,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
                 } else {
                     ::core::ptr::null_mut::<zval>()
                 };
-                if !zlevel.is_null()
+                if php_zend_type_core::ptr_is_present(zlevel.is_null())
                     && Z_OK
                         != gzsetparams(
                             (*self_0).gz_file,
@@ -2140,7 +2140,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     mode,
                 );
-                if !stream.is_null() {
+                if php_zend_type_core::ptr_is_present(stream.is_null()) {
                     (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t;
                     return stream;
                 }

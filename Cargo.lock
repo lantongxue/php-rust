@@ -136,6 +136,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-apcu"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-bcmath"
@@ -309,17 +312,24 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-gmp"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-hash"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-hash-algorithms",
 ]
 
 [[package]]
 name = "php-c2rust-iconv"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-imagick"
@@ -506,6 +516,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-readline"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-redis"
@@ -645,6 +658,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-xmlreader"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-xmlwriter"
@@ -658,6 +674,7 @@ version = "0.1.0"
 name = "php-c2rust-zend-test"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 
@@ -672,6 +689,7 @@ dependencies = [
 name = "php-c2rust-zlib"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "zlib-rs",
 ]
 

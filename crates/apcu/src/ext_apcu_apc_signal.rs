@@ -1254,7 +1254,7 @@ unsafe extern "C" fn apc_core_unmap(
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
-    if !apc_user_cache.is_null() {
+    if php_zend_type_core::ptr_is_present(apc_user_cache.is_null()) {
         apc_sma_detach((*apc_user_cache).sma);
     }
     apc_rehandle_signal(signo, siginfo, context);

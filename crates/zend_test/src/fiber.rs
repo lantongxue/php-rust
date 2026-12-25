@@ -1642,7 +1642,7 @@ unsafe extern "C" fn zend_test_fiber_switch_to(
             0 as ::core::ffi::c_int
         }) as uint8_t,
     };
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut _z1: *mut zval = &raw mut transfer.value;
         let mut _z2: *const zval = value;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -1741,7 +1741,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
         zend_call_function(&raw mut (*fiber).fci, &raw mut (*fiber).fci_cache);
         zval_ptr_dtor(&raw mut (*fiber).result);
         zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             if (*fiber).flags as ::core::ffi::c_int
                 & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int == 0
                 || !(zend_is_graceful_exit(executor_globals.exception)
@@ -1786,7 +1786,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
     }
     executor_globals.bailout = __orig_bailout;
     zend_vm_stack_destroy();
-    if !(*fiber).target.is_null() {
+    if php_zend_type_core::ptr_is_present((*fiber).target.is_null()) {
         let mut target: *mut zend_fiber_context = &raw mut (*(*fiber).target).context;
         zend_fiber_init_context(
             target,
@@ -1919,8 +1919,8 @@ unsafe extern "C" fn zend_test_fiber_object_destroy(mut object: *mut zend_object
         & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
     {
         executor_globals.exception = transfer.value.value.obj as *mut zend_object;
-        if exception.is_null() && !executor_globals.current_execute_data.is_null()
-            && !(*executor_globals.current_execute_data).func.is_null()
+        if php_zend_type_core::ptr_is_absent(exception.is_null()) && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+            && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
             && (*(*executor_globals.current_execute_data).func).common.type_0
                 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         {
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn zend_test_fiber_object_destroy(mut object: *mut zend_object
             );
         }
         zend_exception_set_previous(executor_globals.exception, exception);
-        if executor_globals.current_execute_data.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
             zend_exception_error(executor_globals.exception, E_ERROR);
         }
     } else {
@@ -1944,7 +1944,7 @@ unsafe extern "C" fn zend_test_fiber_object_free(mut object: *mut zend_object) {
     {
         zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
     }
-    if !(*fiber).target.is_null() {
+    if php_zend_type_core::ptr_is_present((*fiber).target.is_null()) {
         zend_object_release(&raw mut (*(*fiber).target).std);
     }
     zval_ptr_dtor(&raw mut (*fiber).result);
@@ -2035,7 +2035,7 @@ unsafe extern "C" fn zim__ZendTestFiber___construct(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if _error.is_null() {
+                    if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -2128,7 +2128,7 @@ unsafe extern "C" fn zim__ZendTestFiber_start(
         }
         return;
     }
-    if !(*fiber).previous.is_null() {
+    if php_zend_type_core::ptr_is_present((*fiber).previous.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot start a fiber that is the target of another fiber\0" as *const u8
@@ -2301,7 +2301,7 @@ unsafe extern "C" fn zim__ZendTestFiber_resume(
     fiber = (*execute_data).This.value.obj as *mut zend_test_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || !(*fiber).caller.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        || php_zend_type_core::ptr_is_present((*fiber).caller.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2393,7 +2393,7 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if _error.is_null() {
+                    if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -2434,7 +2434,7 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
         zval_addref_p(_pz as *mut zval);
     }
     (*target).previous = &raw mut (*fiber).context;
-    if !(*fiber).target.is_null() {
+    if php_zend_type_core::ptr_is_present((*fiber).target.is_null()) {
         zend_object_release(&raw mut (*(*fiber).target).std);
     }
     (*fiber).target = target;

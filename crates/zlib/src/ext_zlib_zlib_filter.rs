@@ -1740,7 +1740,7 @@ unsafe extern "C" fn zend_hash_str_find_ind(
 ) -> *mut zval {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    return if !zv.is_null() && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
         if zval_get_type((*zv).value.zv) as ::core::ffi::c_int != IS_UNDEF {
             (*zv).value.zv
         } else {
@@ -1824,12 +1824,12 @@ unsafe extern "C" fn php_zlib_inflate_filter(
     let mut consumed: size_t = 0 as size_t;
     let mut status: ::core::ffi::c_int = 0;
     let mut exit_status: php_stream_filter_status_t = PSFS_FEED_ME;
-    if thisfilter.is_null() || (*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(thisfilter.is_null()) || php_zend_type_core::ptr_is_absent((*thisfilter).abstract_0.value.ptr.is_null()) {
         return PSFS_ERR_FATAL;
     }
     data = (*thisfilter).abstract_0.value.ptr as *mut php_zlib_filter_data;
     let decoder = (*data).inflate_stream.as_mut_ptr();
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         let mut bin: size_t = 0 as size_t;
         let mut desired: size_t = 0;
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
@@ -1927,13 +1927,13 @@ unsafe extern "C" fn php_zlib_inflate_filter(
             }
         }
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return exit_status;
 }
 unsafe extern "C" fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filter) {
-    if !thisfilter.is_null() && !(*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
         if !(*data).finished {
@@ -1992,11 +1992,11 @@ unsafe extern "C" fn php_zlib_deflate_filter(
     let mut consumed: size_t = 0 as size_t;
     let mut status: ::core::ffi::c_int = 0;
     let mut exit_status: php_stream_filter_status_t = PSFS_FEED_ME;
-    if thisfilter.is_null() || (*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(thisfilter.is_null()) || php_zend_type_core::ptr_is_absent((*thisfilter).abstract_0.value.ptr.is_null()) {
         return PSFS_ERR_FATAL;
     }
     data = (*thisfilter).abstract_0.value.ptr as *mut php_zlib_filter_data;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         let mut bin: size_t = 0 as size_t;
         let mut desired: size_t = 0;
         bucket = (*buckets_in).head;
@@ -2081,13 +2081,13 @@ unsafe extern "C" fn php_zlib_deflate_filter(
             }
         }
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return exit_status;
 }
 unsafe extern "C" fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filter) {
-    if !thisfilter.is_null() && !(*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
         deflateEnd(&raw mut (*data).strm);
@@ -2147,7 +2147,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     } else {
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_zlib_filter_data>() as size_t)
     }) as *mut php_zlib_filter_data;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2240,7 +2240,7 @@ unsafe extern "C" fn php_zlib_filter_create(
         _emalloc((*data).inbuf_len)
     }) as *mut Bytef as *mut ::core::ffi::c_uchar;
     (*data).strm.next_in = (*data).inbuf as *mut Bytef;
-    if (*data).inbuf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*data).inbuf.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2327,7 +2327,7 @@ unsafe extern "C" fn php_zlib_filter_create(
         _emalloc((*data).outbuf_len)
     }) as *mut Bytef as *mut ::core::ffi::c_uchar;
     (*data).strm.next_out = (*data).outbuf as *mut Bytef;
-    if (*data).outbuf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*data).outbuf.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2353,7 +2353,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     ) == 0 as ::core::ffi::c_int
     {
         let mut windowBits: ::core::ffi::c_int = -MAX_WBITS;
-        if !filterparams.is_null() {
+        if php_zend_type_core::ptr_is_present(filterparams.is_null()) {
             let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
             if (zval_get_type(filterparams) as ::core::ffi::c_int == IS_ARRAY
                 || zval_get_type(filterparams) as ::core::ffi::c_int == IS_OBJECT)
@@ -2380,7 +2380,7 @@ unsafe extern "C" fn php_zlib_filter_create(
                         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    !tmpzval.is_null()
+                    php_zend_type_core::ptr_is_present(tmpzval.is_null())
                 }
             {
                 let mut tmp: zend_long = zval_get_long(tmpzval);
@@ -2423,7 +2423,7 @@ unsafe extern "C" fn php_zlib_filter_create(
         let mut level: ::core::ffi::c_int = Z_DEFAULT_COMPRESSION;
         let mut windowBits_0: ::core::ffi::c_int = -MAX_WBITS;
         let mut memLevel: ::core::ffi::c_int = MAX_MEM_LEVEL;
-        if !filterparams.is_null() {
+        if php_zend_type_core::ptr_is_present(filterparams.is_null()) {
             let mut tmpzval_0: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut tmp_0: zend_long = 0;
             let mut current_block_60: u64;
@@ -2450,7 +2450,7 @@ unsafe extern "C" fn php_zlib_filter_create(
                         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !tmpzval_0.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmpzval_0.is_null()) {
                         tmp_0 = zval_get_long(tmpzval_0);
                         if tmp_0 < 1 as zend_long || tmp_0 > MAX_MEM_LEVEL as zend_long {
                             php_error_docref(
@@ -2470,7 +2470,7 @@ unsafe extern "C" fn php_zlib_filter_create(
                         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !tmpzval_0.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmpzval_0.is_null()) {
                         tmp_0 = zval_get_long(tmpzval_0);
                         if tmp_0 < -MAX_WBITS as zend_long
                             || tmp_0
@@ -2493,7 +2493,7 @@ unsafe extern "C" fn php_zlib_filter_create(
                         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !tmpzval_0.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmpzval_0.is_null()) {
                         tmp_0 = zval_get_long(tmpzval_0);
                         current_block_60 = 12153676801065683938;
                     } else {

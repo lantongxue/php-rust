@@ -1022,7 +1022,7 @@ pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTab
     };
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return hash;
     }
     let mut __z: *mut zval = &raw mut data;
@@ -1259,7 +1259,7 @@ pub unsafe extern "C" fn _apc_register_serializer(
     while i < APC_MAX_SERIALIZERS {
         serializer = (&raw mut apc_serializers as *mut apc_serializer_t)
             .offset(i as isize) as *mut apc_serializer_t;
-        if (*serializer).name.is_null() {
+        if php_zend_type_core::ptr_is_absent((*serializer).name.is_null()) {
             (*serializer).name = name;
             (*serializer).serialize = serialize;
             (*serializer).unserialize = unserialize;
@@ -1292,7 +1292,7 @@ pub unsafe extern "C" fn apc_find_serializer(
     while i < APC_MAX_SERIALIZERS {
         serializer = (&raw mut apc_serializers as *mut apc_serializer_t)
             .offset(i as isize) as *mut apc_serializer_t;
-        if !(*serializer).name.is_null()
+        if php_zend_type_core::ptr_is_present((*serializer).name.is_null())
             && strcmp((*serializer).name, name) == 0 as ::core::ffi::c_int
         {
             return serializer;

@@ -2192,7 +2192,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2477,11 +2477,11 @@ unsafe extern "C" fn apc_iterator_free(mut object: *mut zend_object) {
     }
     apc_stack_destroy((*iterator).stack);
     apc_stack_destroy((*iterator).entries);
-    if !(*iterator).regex.is_null() {
+    if php_zend_type_core::ptr_is_present((*iterator).regex.is_null()) {
         zend_string_release((*iterator).regex as *mut zend_string);
         php_pcre2_match_data_free((*iterator).re_match_data);
     }
-    if !(*iterator).search_hash.is_null() {
+    if php_zend_type_core::ptr_is_present((*iterator).search_hash.is_null()) {
         zend_hash_destroy((*iterator).search_hash);
         _efree((*iterator).search_hash as *mut ::core::ffi::c_void);
     }
@@ -2648,7 +2648,7 @@ unsafe extern "C" fn apc_iterator_search_match(
     mut entry: *mut apc_cache_entry_t,
 ) -> ::core::ffi::c_int {
     let mut rval: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    if !(*iterator).regex.is_null() {
+    if php_zend_type_core::ptr_is_present((*iterator).regex.is_null()) {
         rval = (php_pcre2_match(
             php_pcre_pce_re((*iterator).pce),
             &raw mut (*entry).key.val as *mut ::core::ffi::c_char as PCRE2_SPTR8,
@@ -2659,7 +2659,7 @@ unsafe extern "C" fn apc_iterator_search_match(
             php_pcre_mctx(),
         ) >= 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     }
-    if !(*iterator).search_hash.is_null() {
+    if php_zend_type_core::ptr_is_present((*iterator).search_hash.is_null()) {
         rval = zend_hash_exists((*iterator).search_hash, &raw mut (*entry).key)
             as ::core::ffi::c_int;
     }
@@ -2996,13 +2996,13 @@ pub unsafe extern "C" fn apc_iterator_obj_init(
     (*iterator).hits = 0 as zend_long;
     (*iterator).regex = ::core::ptr::null_mut::<zend_string>();
     (*iterator).search_hash = ::core::ptr::null_mut::<HashTable>();
-    if !search.is_null() && zval_get_type(search) as ::core::ffi::c_int == IS_STRING
+    if php_zend_type_core::ptr_is_present(search.is_null()) && zval_get_type(search) as ::core::ffi::c_int == IS_STRING
         && (*(*search).value.str_0).len != 0
     {
         (*iterator).regex = zend_string_copy((*search).value.str_0 as *mut zend_string)
             as *mut zend_string;
         (*iterator).pce = pcre_get_compiled_regex_cache((*iterator).regex);
-        if (*iterator).pce.is_null() {
+        if php_zend_type_core::ptr_is_absent((*iterator).pce.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_ERROR,
@@ -3017,7 +3017,7 @@ pub unsafe extern "C" fn apc_iterator_obj_init(
             php_pcre_pce_re((*iterator).pce),
             php_pcre_gctx(),
         );
-    } else if !search.is_null()
+    } else if php_zend_type_core::ptr_is_present(search.is_null())
         && zval_get_type(search) as ::core::ffi::c_int == IS_ARRAY
     {
         (*iterator).search_hash = apc_flip_hash((*search).value.arr as *mut HashTable);
@@ -3431,7 +3431,7 @@ pub unsafe extern "C" fn zim_APCUIterator_key(
     }
     item = apc_stack_get((*iterator).stack, (*iterator).stack_idx as size_t)
         as *mut apc_iterator_item_t;
-    if !(*item).key.is_null() {
+    if php_zend_type_core::ptr_is_present((*item).key.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*item).key;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -3922,7 +3922,7 @@ pub unsafe extern "C" fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
         apc_iterator_item_t,
     >();
-    if ce.is_null() || !instanceof_function(ce, apc_iterator_ce) {
+    if php_zend_type_core::ptr_is_absent(ce.is_null()) || !instanceof_function(ce, apc_iterator_ce) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
