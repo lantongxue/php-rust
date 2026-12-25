@@ -24112,3 +24112,63 @@ out), both-fail 370. VPS disk 17G free of 39G.
 Next: Xdebug remaining chunks, then event. php-test
 refresh cancelled, not refreshed.
 Push scope: Rust src, README, NOTES.
+Round 610 (2026-12-25): Xdebug 3.5 chunk 4, base + xdebug.c
+entry registered. Landed base/base.c (1,576 C),
+base/ctrl_socket.c (575 C), base/filter.c (269 C) and
+xdebug.c (863 C), 3,283 C lines c2rust into crates/xdebug
+(now 74,197 Rust lines), three parallel parts integrated.
+Module entry registered: 72 modules, xdebug last in
+get_loaded_extensions (extension #71), php -m xdebug
+between uri and xml, [Zend Modules] Xdebug before Zend
+OPcache, --re/--ri byte-identical vs oracle, 41 functions,
+18 constants, 77 ini in oracle order, version 3.5.4-dev,
+default mode develop. Observer, execute_ex, compile_file,
+statement/op_array_ctor, include_or_eval opcode multi
+handler and overloaded functions wired; OPcache
+optimization_level helper (lib.c, round 609) still only
+called from untranslated submodules. c2rust drop
+xdebug_base_rinit hand-restored; function_stack_entry
+bitfield hand-implemented. Deferred stub policy recorded
+in crates/xdebug/src/deferred.rs: 38 PHP functions loud
+abort, ~60 lifecycle/hook no-ops (default develop reaches
+them every request), develop error cb falls back to old cb
+(no call stack yet), coverage/tracing/filter/develop
+constants registered faithfully. develop/coverage/
+tracing/profiler/gcstats/debugger NOT translated, never
+claimed working.
+First full validate r610: local tests 427 passed scanner A
+stack-overflow abort, phpt rust-only 322. Root causes
+fixed in-round: xmlreader/ffi frameless static entries
+missing observer T bump (fixup_temporaries discarded by
+harness save/restore; now called after observer
+post_startup), harness per-request zend_execute_ex/
+compile_file resets undoing xdebug hooks (re-installed
+outermost), xdebug_old_execute_ex NULL capture, soap
+error-handler recapture closing soap->xdebug->develop->
+soap loop on second request, mode=off hooks re-installed
+with NULL old (mode off now leaves JIT enabled like C),
+RSHUTDOWN/post-deactivate before RINIT segfault on
+startup fatal. Slice r610-slice1 then showed rest/zend
+near-clean, opcache rust-only 187 = JIT-incompatible
+warning (oracle+xdebug same warning, verified).
+VPS validate-main r610b full: phpt 22765/22804 oracle
+20880/375/1510 rust 20658/597 rust-only 227 (187 opcache
+JIT warning + 7 fixed list + ~33 xdebug-presence:
+refcount/debug_zval_dump, frameless dl_test, ffi addr,
+zend_test observer/fiber, oom traces, arginfo xdebug_break
+abort stub, infinite-loop detection), oracle-only 5,
+both-fail 370. Local tests after expectation updates
+(72 modules, xdebug order/counts, JIT e2e subprocesses
+xdebug.mode=off): 1231/1240 (A 803/812 incl. round610 e2e, B 339/339, small 89/89; 9 failures: cli_server bad-ip + enchant provider known env, cli_server head-size known flake, cli_server_var, jit_check_support, jit_status, reflection, round507 memory, dl_test segfault).
+Xdebug 895 .phpt vs oracle baseline 780/111/4: rust
+66 pass / 111 skip / 718 fail, diff 714 by submodule:
+debugger 261, develop 156, tracing 142, coverage 93,
+profiler 28, base 20, gcstats 11, filter 2, library 1.
+Next: develop, coverage, tracing, profiler, gcstats,
+debugger, then event. Debugger round must add gdb
+cooperation test (user 2026-12-25): gdb attached/under
+gdb, DBGp breakpoints (xdebug_break, line breakpoint,
+step into/over/out, variables, eval) real hits vs C
+oracle, gdb backtrace/continue. php-test refresh
+cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.

@@ -116,6 +116,9 @@ use php_c2rust_intl::ext_intl_php_intl as intl;
 use php_c2rust_redis::ext_redis_redis as redis;
 use php_c2rust_apcu::ext_apcu_php_apc as apcu;
 use php_c2rust_imagick::ext_imagick_imagick as imagick;
+use php_c2rust_xdebug::ext_xdebug_xdebug as xdebug;
+use php_c2rust_xdebug::ext_xdebug_base_base as xdebug_base;
+use php_c2rust_xdebug::ext_xdebug_lib_lib as xdebug_lib;
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 use php_c2rust_ext::ext_posix_posix as posix;
 use php_c2rust_ext::ext_sodium_libsodium as sodium;
@@ -580,7 +583,19 @@ const APCU_MODULE_NUMBER: ::core::ffi::c_int = 69;
 // mirroring the oracle load order (SAPI module, then the shared
 // extensions in -d extension= order).
 const IMAGICK_MODULE_NUMBER: ::core::ffi::c_int = 70;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 71;
+// Round 610: xdebug #71 (probed oracle --re xdebug with the
+// shared xdebug.so loaded as zend_extension after redis/apcu/
+// imagick; get_loaded_extensions lists ...,zip,redis,apcu,
+// imagick,xdebug last, 72 modules; [Zend Modules] Xdebug
+// before Zend OPcache). cli_server 71 -> 72 (unobservable).
+// In CGI mode cgi-fcgi #68 shifts xdebug to #72, mirroring
+// the oracle load order.
+const XDEBUG_MODULE_NUMBER: ::core::ffi::c_int = 71;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 72;
+fn xdebug_module_number() -> ::core::ffi::c_int {
+    XDEBUG_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
 fn apcu_module_number() -> ::core::ffi::c_int {
     APCU_MODULE_NUMBER
         + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
@@ -1359,6 +1374,11 @@ pub fn build_ini_entries(args: &[&str]) -> String {
     }
     out
 }
+
+static XDEBUG_HOOKS_INSTALLED: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+static XDEBUG_RINIT_DONE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
 
 pub unsafe fn request_startup() {
     // Round 605: the harness re-runs the MINIT region every
@@ -3125,6 +3145,11 @@ pub unsafe fn request_startup() {
         imagick::imagick_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         imagick::imagick_module_entry.module_number = imagick_module_number();
+        // Round 610: xdebug entry (#71, #72 in CGI), stamped
+        // like the others.
+        xdebug::xdebug_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        xdebug::xdebug_module_entry.module_number = xdebug_module_number();
         // Round 526: pcntl (#25) + posix (#30) entries, stamped
         // like the others.
         pcntl::pcntl_module_entry.type_0 =
@@ -3656,6 +3681,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "imagick",
             std::mem::transmute(&raw mut imagick::imagick_module_entry),
+        );
+        // Round 610: xdebug after imagick, last before
+        // cli_server (probed oracle get_loaded_extensions:
+        // ...,zip,redis,apcu,imagick,xdebug).
+        registry_add(
+            "xdebug",
+            std::mem::transmute(&raw mut xdebug::xdebug_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -4639,6 +4671,21 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(apcutable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 610: xdebug table (41 entries, arginfo order),
+    // after apcu (imagick has no functions), before the
+    // dl/cli tail. 38 handlers are loud abort stubs for the
+    // unimplemented submodules (deferred.rs); xdebug_info,
+    // xdebug_get_headers and xdebug_set_filter are real.
+    set_current_module(std::mem::transmute(&raw mut xdebug::xdebug_module_entry));
+    let xdebugtable = &raw const xdebug::ext_functions as *const xdebug::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(xdebugtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -6305,6 +6352,77 @@ pub unsafe fn request_startup() {
     let result = imagick::zm_activate_imagick(0, imagick_module_number());
     assert_eq!(result, imagick::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 610: xdebug MINIT + RINIT, per request, after
+    // imagick. The zend-extension startup pieces C runs in
+    // xdebug_zend_startup/xdebug_post_startup (library zend
+    // startup, initialised flag, compile_file hook install)
+    // run Once here before the first MINIT; the Zend
+    // extension entry itself is registered before OPcache in
+    // the OPCACHE_STARTUP Once below so [Zend Modules] order
+    // matches the oracle (Xdebug, Zend OPcache), with its
+    // startup/shutdown nulled in the registered copy because
+    // the harness orchestrates the lifecycle manually (apcu
+    // pattern). MINIT re-registers the 18 constants per
+    // request; mode lock, library/base minit (observer,
+    // execute_ex and fiber hooks) and submodule minits are
+    // Once-guarded inside zm_startup_xdebug. Globals + ini
+    // table registered Once in XDEBUG_ZEND_STARTUP. RINIT
+    // (zm_activate_xdebug) runs env config, library/base
+    // rinit (error cb, stack, control socket) and sets
+    // EXTENDED_STMT. RSHUTDOWN + post-deactivate run in
+    // request_tail; MSHUTDOWN is process-exit only.
+    // develop/coverage/tracing/profiler/gcstats/debugger
+    // are not yet translated: lifecycle/hook stubs are
+    // recorded no-ops, PHP functions loud abort stubs
+    // (deferred.rs), never claimed working.
+    static XDEBUG_ZEND_STARTUP: Once = Once::new();
+    XDEBUG_ZEND_STARTUP.call_once(|| unsafe {
+        // Globals + ini table here, not INI_INIT:
+        // php_xdebug_init_globals calls
+        // zend_get_module_version("standard"), which needs
+        // the module registry filled (it is, by MINIT time);
+        // zend_register_ini_entries_ex still reads -d/php.ini
+        // values from configuration_hash, so xdebug.mode and
+        // friends apply exactly as in C's MINIT registration.
+        xdebug::php_xdebug_init_globals(&raw mut xdebug::xdebug_globals);
+        let xdebug_ini =
+            &raw const xdebug::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            xdebug_ini,
+            xdebug_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        xdebug_lib::xdebug_library_zend_startup();
+        xdebug::zend_xdebug_initialised = 1;
+        xdebug_base::xdebug_base_post_startup();
+    });
+    // Round 610: xdebug_base_minit captures zend_execute_ex
+    // as xdebug_old_execute_ex; the harness only wires it at
+    // the reset point below, after this MINIT site, so the
+    // capture was NULL and xdebug_execute_ex panicked on the
+    // first user code. Wire the base execute_ex first, as
+    // C's zend_startup does before any MINIT.
+    {
+        let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) =
+            e::execute_ex;
+        ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
+    }
+    set_current_module(std::mem::transmute(&raw mut xdebug::xdebug_module_entry));
+    let result = xdebug::zm_startup_xdebug(0, xdebug_module_number());
+    assert_eq!(result, xdebug::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Mode off: zm_startup_xdebug returns before base_minit,
+    // so no hooks were installed and the reset point must not
+    // re-install them (xdebug_old_execute_ex would be NULL;
+    // C with xdebug.mode=off leaves JIT enabled).
+    if xdebug::xdebug_global_mode != 0 {
+        XDEBUG_HOOKS_INSTALLED.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+    // RINIT runs at the zend_activate_modules site below
+    // (after php_hash_environment): xdebug_base_rinit reads
+    // PG(http_globals)[TRACK_VARS_SERVER], only a real array
+    // after auto-global creation (zlib/session precedent).
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
     // symbols need it; see there.) The function table registers per
@@ -6444,6 +6562,25 @@ pub unsafe fn request_startup() {
     }
     let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) = e::execute_ex;
     ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
+    // Round 610: the resets above (zend_compile_file to base +
+    // phar re-install, zend_execute_ex to execute_ex) run after
+    // the xdebug MINIT site, undoing Xdebug's hooks. Re-install
+    // them outermost, as in C (zend_startup_extensions runs
+    // after zend_startup_modules, so xdebug_compile_file wraps
+    // phar_compile_file — captured as old_compile_file at
+    // base_post_startup — and zend_execute_ex is
+    // xdebug_execute_ex, which the JIT check_support reads).
+    if XDEBUG_HOOKS_INSTALLED.load(std::sync::atomic::Ordering::SeqCst) {
+        let xdebug_compile_fn: unsafe extern "C" fn(
+            *mut phar::zend_file_handle,
+            ::core::ffi::c_int,
+        ) -> *mut phar::zend_op_array =
+            std::mem::transmute(xdebug_base::xdebug_compile_file as *const ());
+        c::zend_compile_file = Some(std::mem::transmute(xdebug_compile_fn));
+        ea::zend_execute_ex = Some(std::mem::transmute(
+            xdebug_base::xdebug_execute_ex as *const (),
+        ));
+    }
     // Round 17: `gc_collect_cycles` (Zend/zend.c:1006, in
     // zend_startup) — the harness never calls zend_startup, so the
     // pointer stayed None and gc_possible_root_when_full panicked
@@ -6649,9 +6786,41 @@ pub unsafe fn request_startup() {
         // this allocation existed, so clear the fresh block here;
         // later requests reset at the activate site.
         ze::zend_reset_internal_run_time_cache();
+        // Round 610: xmlreader/ffi MINIT chain
+        // zend_post_startup_cb to their fixup_temporaries,
+        // which the harness save/restores away around MINIT
+        // (see those sites) on the assumption it is a non-ZTS
+        // no-op. It is not once an fcall observer exists:
+        // the fixup bumps T on the static frameless entries
+        // (XMLReader::open/XML, FFI::new/cast/type) for the
+        // prev_observed_frame slot, and without it the slot
+        // overwrites the last argument zval (measured:
+        // XMLReader::XML source string zeroed under Xdebug
+        // develop mode). Run both fixups here, once, after
+        // observer handles are allocated, mirroring C's
+        // zend_post_startup dispatch order.
+        let _ = xr::xmlreader_fixup_temporaries();
+        let _ = ffi::ffi_fixup_temporaries();
     });
     static OPCACHE_STARTUP: Once = Once::new();
     OPCACHE_STARTUP.call_once(|| unsafe {
+        // Round 610: register the Xdebug Zend extension
+        // before OPcache so [Zend Modules] lists Xdebug
+        // first, as the oracle does with zend_extension=
+        // xdebug.so. startup/shutdown are nulled in the
+        // registered copy: the harness runs the lifecycle
+        // manually (see the xdebug MINIT site), so
+        // zend_startup_extensions must not call
+        // xdebug_zend_startup (it would zend_startup_module
+        // a second registration). statement_handler and
+        // op_array_ctor stay wired.
+        let mut xdebug_ext = xdebug::zend_extension_entry;
+        xdebug_ext.startup = None;
+        xdebug_ext.shutdown = None;
+        ze::zend_register_extension(
+            std::mem::transmute(&raw mut xdebug_ext),
+            std::ptr::null_mut(),
+        );
         accel::start_accel_extension();
         ze::zend_startup_extensions();
         // Round 605: mirror php_module_startup's tail order
@@ -10800,6 +10969,11 @@ unsafe fn run_script_inner(
     // by php_hash_environment above).
     let result = sess::zm_activate_session(0, SESSION_MODULE_NUMBER);
     assert_eq!(result, sess::SUCCESS);
+    // Round 610: xdebug RINIT, same zend_activate_modules
+    // site (env config, library/base rinit, EXTENDED_STMT).
+    let result = xdebug::zm_activate_xdebug(0, xdebug_module_number());
+    assert_eq!(result, xdebug::SUCCESS);
+    XDEBUG_RINIT_DONE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 491: libxml RINIT, same zend_activate_modules site
     // (installs the generic error handler + filename IO defaults).
     let result = lx::zm_activate_libxml(0, LIBXML_MODULE_NUMBER);
@@ -11387,6 +11561,18 @@ unsafe fn request_tail() {
     // progress-callback cleanup) with the other deactivates,
     // before the ini restore like C's zend_deactivate_modules.
     imagick::zm_deactivate_imagick(0, imagick_module_number());
+    // Round 610: xdebug RSHUTDOWN + post-deactivate
+    // (develop/gcstats rshutdown stubs, base rshutdown,
+    // submodule post-deactivate stubs, base/library
+    // post-deactivate), before the ini restore like C's
+    // zend_deactivate_modules + post-zend-deactivate.
+    // Guarded: a startup fatal (removed directive) bails
+    // before RINIT, and base post-deactivate destroys the
+    // fiber-stacks hash RINIT allocates (segfault measured).
+    if XDEBUG_RINIT_DONE.swap(false, std::sync::atomic::Ordering::SeqCst) {
+        xdebug::zm_deactivate_xdebug(0, xdebug_module_number());
+        xdebug::zm_post_zend_deactivate_xdebug();
+    }
     // Round 518: intl RSHUTDOWN (zm_deactivate_intl: clears
     // current_collator/grapheme_iterator, resets global error)
     // with the other deactivates, before the ini restore.
