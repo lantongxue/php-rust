@@ -2103,7 +2103,7 @@ unsafe extern "C" fn zim__ZendTestFiber_start(
                     + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
             );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             params = _real_arg.offset(1 as ::core::ffi::c_int as isize);

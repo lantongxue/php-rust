@@ -1754,7 +1754,7 @@ pub unsafe extern "C" fn zif_textdomain(
                 b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        } else if (*domain).len == 0 as size_t {
+        } else if php_zend_type_core::value_is_zero((*domain).len) {
             zend_argument_must_not_be_empty_error(1 as uint32_t);
             return;
         }
@@ -2016,7 +2016,7 @@ pub unsafe extern "C" fn zif_dgettext(
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*domain).len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero((*domain).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -2212,7 +2212,7 @@ pub unsafe extern "C" fn zif_dcgettext(
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*domain).len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero((*domain).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -2384,7 +2384,7 @@ pub unsafe extern "C" fn zif_bindtextdomain(
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*domain).len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero((*domain).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -2408,7 +2408,7 @@ pub unsafe extern "C" fn zif_bindtextdomain(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     }
-    if (*dir).len != 0 as size_t
+    if php_zend_type_core::value_is_nonzero((*dir).len)
         && !zend_string_equals_cstr(
             dir,
             b"0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2816,7 +2816,7 @@ pub unsafe extern "C" fn zif_dngettext(
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*domain).len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero((*domain).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -3080,7 +3080,7 @@ pub unsafe extern "C" fn zif_dcngettext(
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*domain).len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero((*domain).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -3244,7 +3244,7 @@ pub unsafe extern "C" fn zif_bind_textdomain_codeset(
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*domain).len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero((*domain).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }

@@ -59,7 +59,7 @@ pub unsafe extern "C" fn bc_round(
     let mut count: size_t = 0;
     let mut current_block: u64;
     _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
-    if precision < 0 as zend_long
+    if php_zend_type_core::value_is_negative(precision)
         && (*num).n_len
             < (-(precision + 1 as zend_long) as size_t).wrapping_add(1 as size_t)
     {
@@ -104,7 +104,7 @@ pub unsafe extern "C" fn bc_round(
         (**result).n_sign = (*num).n_sign;
         return 0 as size_t;
     }
-    if precision >= 0 as zend_long && (*num).n_scale <= precision as size_t {
+    if php_zend_type_core::value_is_nonnegative(precision) && (*num).n_scale <= precision as size_t {
         if (*num).n_scale == precision as size_t {
             *result = bc_copy_num(num);
         } else if (*num).n_scale < precision as size_t {
@@ -123,12 +123,12 @@ pub unsafe extern "C" fn bc_round(
         return precision as size_t;
     }
     let mut rounded_len: size_t = (*num).n_len.wrapping_add(precision as size_t);
-    if rounded_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(rounded_len) {
         *result = _bc_new_num_ex(1 as size_t, 0 as size_t, 0 as ::core::ffi::c_int != 0);
     } else {
         *result = _bc_new_num_ex(
             (*num).n_len,
-            (if precision > 0 as zend_long { precision } else { 0 as zend_long })
+            (if php_zend_type_core::value_is_positive(precision) { precision } else { 0 as zend_long })
                 as size_t,
             0 as ::core::ffi::c_int != 0,
         );
@@ -205,13 +205,13 @@ pub unsafe extern "C" fn bc_round(
                 .wrapping_sub(rounded_len)
                 .wrapping_sub(1 as size_t);
             nptr = nptr.offset(1);
-            while count > 0 as size_t
+            while php_zend_type_core::value_is_positive(count)
                 && *nptr as ::core::ffi::c_int == 0 as ::core::ffi::c_int
             {
                 count = count.wrapping_sub(1);
                 nptr = nptr.offset(1);
             }
-            if count > 0 as size_t {
+            if php_zend_type_core::value_is_positive(count) {
                 current_block = 7589470885485902583;
             } else {
                 match mode {
@@ -225,7 +225,7 @@ pub unsafe extern "C" fn bc_round(
                                 unreachable!();
                             }
                             5827410035518493074 => {
-                                if rounded_len != 0 as size_t
+                                if php_zend_type_core::value_is_nonzero(rounded_len)
                                     && *(*num)
                                         .n_value
                                         .offset(rounded_len.wrapping_sub(1 as size_t) as isize)
@@ -238,7 +238,7 @@ pub unsafe extern "C" fn bc_round(
                                 }
                             }
                             _ => {
-                                if rounded_len == 0 as size_t
+                                if php_zend_type_core::value_is_zero(rounded_len)
                                     || *(*num)
                                         .n_value
                                         .offset(rounded_len.wrapping_sub(1 as size_t) as isize)
@@ -259,7 +259,7 @@ pub unsafe extern "C" fn bc_round(
                                 unreachable!();
                             }
                             5827410035518493074 => {
-                                if rounded_len != 0 as size_t
+                                if php_zend_type_core::value_is_nonzero(rounded_len)
                                     && *(*num)
                                         .n_value
                                         .offset(rounded_len.wrapping_sub(1 as size_t) as isize)
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn bc_round(
                                 }
                             }
                             _ => {
-                                if rounded_len == 0 as size_t
+                                if php_zend_type_core::value_is_zero(rounded_len)
                                     || *(*num)
                                         .n_value
                                         .offset(rounded_len.wrapping_sub(1 as size_t) as isize)
@@ -293,7 +293,7 @@ pub unsafe extern "C" fn bc_round(
                                 unreachable!();
                             }
                             5827410035518493074 => {
-                                if rounded_len != 0 as size_t
+                                if php_zend_type_core::value_is_nonzero(rounded_len)
                                     && *(*num)
                                         .n_value
                                         .offset(rounded_len.wrapping_sub(1 as size_t) as isize)
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn bc_round(
                                 }
                             }
                             _ => {
-                                if rounded_len == 0 as size_t
+                                if php_zend_type_core::value_is_zero(rounded_len)
                                     || *(*num)
                                         .n_value
                                         .offset(rounded_len.wrapping_sub(1 as size_t) as isize)
@@ -328,7 +328,7 @@ pub unsafe extern "C" fn bc_round(
     match current_block {
         7589470885485902583 => {
             let mut tmp: bc_num = ::core::ptr::null_mut::<bc_struct>();
-            if rounded_len == 0 as size_t {
+            if php_zend_type_core::value_is_zero(rounded_len) {
                 tmp = _bc_new_num_ex(
                     (*num).n_len.wrapping_add(1 as size_t),
                     0 as size_t,

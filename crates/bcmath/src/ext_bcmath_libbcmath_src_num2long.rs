@@ -17,7 +17,7 @@ pub unsafe extern "C" fn bc_num2long(mut num: bc_num) -> ::core::ffi::c_long {
     let mut val: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
     let mut nptr: *const ::core::ffi::c_char = (*num).n_value;
     let mut index: size_t = (*num).n_len;
-    while index > 0 as size_t {
+    while php_zend_type_core::value_is_positive(index) {
         let fresh0 = nptr;
         nptr = nptr.offset(1);
         let mut n: ::core::ffi::c_char = *fresh0;

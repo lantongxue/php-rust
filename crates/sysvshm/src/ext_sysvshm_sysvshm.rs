@@ -1703,7 +1703,7 @@ pub unsafe extern "C" fn zif_shm_attach(
         return;
     }
     shm_id = shmget(shm_key as key_t, 0 as size_t, 0 as ::core::ffi::c_int) as zend_long;
-    if shm_id < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(shm_id) {
         if shm_size < ::core::mem::size_of::<sysvshm_chunk_head>() as zend_long {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1721,7 +1721,7 @@ pub unsafe extern "C" fn zif_shm_attach(
             (shm_flag | IPC_CREAT as zend_long | IPC_EXCL as zend_long)
                 as ::core::ffi::c_int,
         ) as zend_long;
-        if shm_id < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(shm_id) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2131,7 +2131,7 @@ unsafe extern "C" fn php_put_shm_data(
         .wrapping_mul(::core::mem::size_of::<zend_long>() as size_t)
         .wrapping_add(::core::mem::size_of::<zend_long>() as size_t);
     shm_varpos = php_check_shm_data(ptr, key);
-    if shm_varpos > 0 as ssize_t {
+    if php_zend_type_core::value_is_positive(shm_varpos) {
         php_remove_shm_data(ptr, shm_varpos as size_t);
     }
     if (*ptr).free < total_size {
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn php_check_shm_data(
             return pos as ssize_t;
         }
         pos = pos.wrapping_add((*shm_var).next);
-        if (*shm_var).next <= 0 as size_t || pos < (*ptr).start {
+        if php_zend_type_core::value_is_nonpositive((*shm_var).next) || pos < (*ptr).start {
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
     };
@@ -2192,7 +2192,7 @@ unsafe extern "C" fn php_remove_shm_data(
         .wrapping_sub((*chunk_ptr).next);
     (*ptr).free = (*ptr).free.wrapping_add((*chunk_ptr).next);
     (*ptr).end = (*ptr).end.wrapping_sub((*chunk_ptr).next);
-    if memcpy_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(memcpy_len) {
         memmove(
             chunk_ptr as *mut ::core::ffi::c_void,
             next_chunk_ptr as *const ::core::ffi::c_void,

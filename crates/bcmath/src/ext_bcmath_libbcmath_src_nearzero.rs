@@ -19,7 +19,7 @@ pub unsafe extern "C" fn bc_is_near_zero(mut num: bc_num, mut scale: size_t) -> 
     }
     let mut count: size_t = (*num).n_len.wrapping_add(scale);
     let mut nptr: *const ::core::ffi::c_char = (*num).n_value;
-    while count > 0 as size_t
+    while php_zend_type_core::value_is_positive(count)
         && {
             let fresh0 = nptr;
             nptr = nptr.offset(1);
@@ -28,8 +28,8 @@ pub unsafe extern "C" fn bc_is_near_zero(mut num: bc_num, mut scale: size_t) -> 
     {
         count = count.wrapping_sub(1);
     }
-    return count == 0 as size_t
-        || count == 1 as size_t
+    return php_zend_type_core::value_is_zero(count)
+        || php_zend_type_core::value_is_one(count)
             && {
                 nptr = nptr.offset(-1);
                 *nptr as ::core::ffi::c_int == 1 as ::core::ffi::c_int

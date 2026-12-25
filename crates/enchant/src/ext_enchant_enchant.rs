@@ -2539,7 +2539,7 @@ pub unsafe extern "C" fn zif_enchant_broker_init(
 ) {
     let mut broker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     let mut pbroker: *mut EnchantBroker = ::core::ptr::null_mut::<EnchantBroker>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2766,7 +2766,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_dict(
         );
         return;
     }
-    if taglen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(taglen) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -2911,7 +2911,7 @@ pub unsafe extern "C" fn zif_enchant_broker_dict_exists(
         );
         return;
     }
-    if taglen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(taglen) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -2961,11 +2961,11 @@ pub unsafe extern "C" fn zif_enchant_broker_set_ordering(
         );
         return;
     }
-    if ptaglen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(ptaglen) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if porderinglen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(porderinglen) {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }

@@ -43,7 +43,7 @@ pub unsafe extern "C" fn bc_is_zero_for_scale(
     }
     count = (*num).n_len.wrapping_add(scale);
     nptr = (*num).n_value;
-    while count > 0 as size_t
+    while php_zend_type_core::value_is_positive(count)
         && {
             let fresh0 = nptr;
             nptr = nptr.offset(1);
@@ -52,7 +52,7 @@ pub unsafe extern "C" fn bc_is_zero_for_scale(
     {
         count = count.wrapping_sub(1);
     }
-    return count == 0 as size_t;
+    return php_zend_type_core::value_is_zero(count);
 }
 #[no_mangle]
 pub unsafe extern "C" fn bc_is_zero(mut num: bc_num) -> bool {

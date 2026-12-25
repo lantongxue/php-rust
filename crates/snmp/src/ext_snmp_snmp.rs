@@ -4558,7 +4558,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
                 _efree((*objid_query).vars as *mut ::core::ffi::c_void);
                 return false_0 != 0;
             }
-            if (*type_str).len != 1 as size_t {
+            if php_zend_type_core::value_is_not_one((*type_str).len) {
                 zend_value_error(
                     b"Type must be a single character\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -4607,7 +4607,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -4670,7 +4670,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
                             let mut ptype: ::core::ffi::c_char = *(&raw mut (*type_0).val
                                 as *mut ::core::ffi::c_char);
                             zend_string_release(type_0 as *mut zend_string);
-                            if len != 1 as size_t {
+                            if php_zend_type_core::value_is_not_one(len) {
                                 zend_value_error(
                                     b"Type must be a single character\0" as *const u8
                                         as *const ::core::ffi::c_char,
@@ -4896,7 +4896,7 @@ unsafe extern "C" fn snmp_session_init(
         );
         return false_0 != 0;
     }
-    if (*community).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*community).len) {
         zend_argument_must_not_be_empty_error(
             (hostname_argument_offset + 1 as ::core::ffi::c_int) as uint32_t,
         );
@@ -7717,7 +7717,7 @@ unsafe extern "C" fn php_snmp(
         }
         if (*snmp_object).max_oids > 0 as ::core::ffi::c_int {
             objid_query.step = (*snmp_object).max_oids;
-            if objid_query.errindex < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(objid_query.errindex) {
                 objid_query.errindex = (*snmp_object).max_oids as zend_long;
             }
         }
@@ -7751,7 +7751,7 @@ unsafe extern "C" fn php_snmp(
             (*snmp_object).oid_output_format,
         );
     }
-    if objid_query.errindex < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(objid_query.errindex) {
         objid_query.errindex = 20 as zend_long;
     }
     php_snmp_internal(
@@ -7827,7 +7827,7 @@ pub unsafe extern "C" fn zif_snmp_get_quick_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8018,7 +8018,7 @@ pub unsafe extern "C" fn zif_snmp_set_valueretrieval(
     {
         return;
     }
-    if method >= 0 as zend_long
+    if php_zend_type_core::value_is_nonnegative(method)
         && method
             <= (SNMP_VALUE_LIBRARY | SNMP_VALUE_PLAIN | SNMP_VALUE_OBJECT) as zend_long
     {
@@ -8039,7 +8039,7 @@ pub unsafe extern "C" fn zif_snmp_get_valueretrieval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8167,7 +8167,7 @@ pub unsafe extern "C" fn zim_SNMP_close(
     >();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     snmp_object = php_snmp_fetch_object((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8274,7 +8274,7 @@ pub unsafe extern "C" fn zim_SNMP_getErrno(
     >();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     snmp_object = php_snmp_fetch_object((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8299,7 +8299,7 @@ pub unsafe extern "C" fn zim_SNMP_getError(
     >();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     snmp_object = php_snmp_fetch_object((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8733,7 +8733,7 @@ unsafe extern "C" fn php_snmp_write_max_oids(
         return SUCCESS as ::core::ffi::c_int;
     }
     lval = zval_get_long(newval);
-    if lval <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(lval) {
         zend_value_error(
             b"SNMP::$max_oids must be greater than 0 or null\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8748,7 +8748,7 @@ unsafe extern "C" fn php_snmp_write_valueretrieval(
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut lval: zend_long = zval_get_long(newval);
-    if lval >= 0 as zend_long
+    if php_zend_type_core::value_is_nonnegative(lval)
         && lval
             <= (SNMP_VALUE_LIBRARY | SNMP_VALUE_PLAIN | SNMP_VALUE_OBJECT) as zend_long
     {

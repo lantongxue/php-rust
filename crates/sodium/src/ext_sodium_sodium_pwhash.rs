@@ -1534,7 +1534,7 @@ unsafe extern "C" fn get_options(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(opt.is_null()) {
         let mut smemlimit: zend_long = zval_get_long(opt);
-        if smemlimit < 0 as zend_long
+        if php_zend_type_core::value_is_negative(smemlimit)
             || smemlimit
                 < (crypto_pwhash_MEMLIMIT_MIN >> 10 as ::core::ffi::c_int) as zend_long
             || smemlimit as ::core::ffi::c_ulong

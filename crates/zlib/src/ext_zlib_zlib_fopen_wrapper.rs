@@ -1562,7 +1562,7 @@ unsafe extern "C" fn php_gziop_read(
         }
         total_read += read as ssize_t;
         buf = buf.offset(read as isize);
-        if !(count > 0 as size_t && (*stream).eof() == 0) {
+        if !(php_zend_type_core::value_is_positive(count) && (*stream).eof() == 0) {
             break;
         }
     }
@@ -1595,7 +1595,7 @@ unsafe extern "C" fn php_gziop_write(
         {
             let mut error: ::core::ffi::c_int = Z_OK;
             gzerror((*self_0).gz_file, &raw mut error);
-            if error != Z_OK && total_written == 0 as ssize_t {
+            if error != Z_OK && php_zend_type_core::value_is_zero(total_written) {
                 php_gziop_report_errors(
                     stream,
                     chunk_size as size_t,
@@ -1607,7 +1607,7 @@ unsafe extern "C" fn php_gziop_write(
         }
         total_written += written as ssize_t;
         buf = buf.offset(written as isize);
-        if !(count > 0 as size_t) {
+        if !(php_zend_type_core::value_is_positive(count)) {
             break;
         }
     }
@@ -1630,7 +1630,7 @@ unsafe extern "C" fn php_gziop_seek(
         return -(1 as ::core::ffi::c_int);
     }
     let mut new_offset: off_t = gzseek((*self_0).gz_file, offset as off_t, whence);
-    if new_offset < 0 as off_t {
+    if php_zend_type_core::value_is_negative(new_offset) {
         return -(1 as ::core::ffi::c_int);
     }
     *newoffs = new_offset as zend_off_t;
@@ -1880,7 +1880,7 @@ unsafe fn try_open_rust_gzip(
     context: *mut php_stream_context,
 ) -> Option<*mut php_stream> {
     use std::{fs::File, io::Seek, mem::ManuallyDrop, os::fd::{FromRawFd, IntoRawFd}};
-    if fd < 0 || !matches!(unsafe { ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
+    if php_zend_type_core::value_is_negative(fd) || !matches!(unsafe { ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
         return None;
     }
     if php_zend_type_core::ptr_is_present(context.is_null()) && !unsafe {

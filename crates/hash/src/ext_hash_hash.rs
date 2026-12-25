@@ -3158,7 +3158,7 @@ unsafe extern "C" fn php_hashcontext_from_object(
 unsafe extern "C" fn php_hash_alloc_context(
     mut ops: *const php_hash_ops,
 ) -> *mut ::core::ffi::c_void {
-    if (*ops).context_align > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*ops).context_align) {
         let mut align: size_t = (*ops).context_align;
         let mut base: *mut ::core::ffi::c_char =
             _ecalloc(1 as size_t, (*ops).context_size.wrapping_add(align))
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn php_hash_free_context(
     mut ops: *const php_hash_ops,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
-    if (*ops).context_align > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*ops).context_align) {
         let mut offset: ::core::ffi::c_uchar =
             *(ctx as *mut ::core::ffi::c_uchar).offset(-(1 as ::core::ffi::c_int) as isize);
         _efree(
@@ -3475,7 +3475,7 @@ pub unsafe extern "C" fn php_hash_serialize_spec(
             != 0
         {
             pos = pos.wrapping_add(count.wrapping_mul(sz));
-        } else if sz == 1 as size_t && count > 1 as size_t {
+        } else if php_zend_type_core::value_is_one(sz) && count > 1 as size_t {
             let mut __z_0: *mut zval = &raw mut tmp;
             let mut __s: *mut zend_string = zend_string_init(
                 (buf as *mut ::core::ffi::c_char).offset(pos as isize),
@@ -3487,7 +3487,7 @@ pub unsafe extern "C" fn php_hash_serialize_spec(
             zend_hash_next_index_insert((*zv).value.arr as *mut HashTable, &raw mut tmp);
             pos = pos.wrapping_add(count);
         } else {
-            while count > 0 as size_t {
+            while php_zend_type_core::value_is_positive(count) {
                 let mut val: uint64_t = one_from_buffer(sz, buf.offset(pos as isize));
                 pos = pos.wrapping_add(sz);
                 let mut __z_1: *mut zval = &raw mut tmp;
@@ -3544,7 +3544,7 @@ pub unsafe extern "C" fn php_hash_unserialize_spec(
             != 0
         {
             pos = pos.wrapping_add(count.wrapping_mul(sz));
-        } else if sz == 1 as size_t && count > 1 as size_t {
+        } else if php_zend_type_core::value_is_one(sz) && count > 1 as size_t {
             elt = zend_hash_index_find((*zv).value.arr, j as zend_ulong) as *mut zval;
             if php_zend_type_core::ptr_is_absent(elt.is_null())
                 || zval_get_type(elt) as ::core::ffi::c_int != IS_STRING
@@ -3562,7 +3562,7 @@ pub unsafe extern "C" fn php_hash_unserialize_spec(
             );
             pos = pos.wrapping_add(count);
         } else {
-            while count > 0 as size_t {
+            while php_zend_type_core::value_is_positive(count) {
                 let mut val: uint64_t = 0;
                 elt = zend_hash_index_find((*zv).value.arr, j as zend_ulong) as *mut zval;
                 if php_zend_type_core::ptr_is_absent(elt.is_null()) || zval_get_type(elt) as ::core::ffi::c_int != IS_LONG {
@@ -3678,7 +3678,7 @@ unsafe extern "C" fn php_hash_do_hash(
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t,
             );
-            if !(n > 0 as ssize_t) {
+            if !(php_zend_type_core::value_is_positive(n)) {
                 break;
             }
             (*ops).hash_update.expect("non-null function pointer")(
@@ -3688,7 +3688,7 @@ unsafe extern "C" fn php_hash_do_hash(
             );
         }
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-        if n < 0 as ssize_t {
+        if php_zend_type_core::value_is_negative(n) {
             php_hash_free_context(ops, context);
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -4343,7 +4343,7 @@ unsafe extern "C" fn php_hash_do_hash_hmac(
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t,
             );
-            if !(n > 0 as ssize_t) {
+            if !(php_zend_type_core::value_is_positive(n)) {
                 break;
             }
             (*ops).hash_update.expect("non-null function pointer")(
@@ -4353,7 +4353,7 @@ unsafe extern "C" fn php_hash_do_hash_hmac(
             );
         }
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-        if n < 0 as ssize_t {
+        if php_zend_type_core::value_is_negative(n) {
             php_hash_free_context(ops, context);
             _efree(K as *mut ::core::ffi::c_void);
             zend_string_efree(digest as *mut zend_string);
@@ -4530,7 +4530,7 @@ pub unsafe extern "C" fn zif_hash_init(
             );
             return;
         }
-        if php_zend_type_core::ptr_is_absent(key.is_null()) || (*key).len == 0 as size_t {
+        if php_zend_type_core::ptr_is_absent(key.is_null()) || php_zend_type_core::value_is_zero((*key).len) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must not be empty when HMAC is requested\0" as *const u8
@@ -4869,7 +4869,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
         let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
         let mut toread: zend_long = 1024 as zend_long;
         let mut n: ssize_t = 0;
-        if length > 0 as zend_long && toread > length {
+        if php_zend_type_core::value_is_positive(length) && toread > length {
             toread = length;
         }
         n = _php_stream_read(
@@ -4877,7 +4877,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
             &raw mut buf as *mut ::core::ffi::c_char,
             toread as size_t,
         );
-        if n <= 0 as ssize_t {
+        if php_zend_type_core::value_is_nonpositive(n) {
             let mut __z_2: *mut zval = return_value;
             (*__z_2).value.lval = didread;
             (*__z_2).u1.type_info = IS_LONG as uint32_t;
@@ -4964,7 +4964,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
             &raw mut buf as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t,
         );
-        if !(n > 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_positive(n)) {
             break;
         }
         (*(*hash).ops)
@@ -4976,7 +4976,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
         );
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-    (*return_value).u1.type_info = (if n >= 0 as ssize_t { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonnegative(n) { IS_TRUE } else { IS_FALSE }) as uint32_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_hash_final(
@@ -5141,7 +5141,7 @@ pub unsafe extern "C" fn zif_hash_algos(
     mut return_value: *mut zval,
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5199,7 +5199,7 @@ pub unsafe extern "C" fn zif_hash_hmac_algos(
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ops: *const php_hash_ops = ::core::ptr::null::<php_hash_ops>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5293,17 +5293,17 @@ pub unsafe extern "C" fn zif_hash_hkdf(
         );
         return;
     }
-    if (*ikm).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*ikm).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if length < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(length) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if length == 0 as zend_long {
+    } else if php_zend_type_core::value_is_zero(length) {
         length = (*ops).digest_size as zend_long;
     } else if length > (*ops).digest_size.wrapping_mul(255 as size_t) as zend_long {
         zend_argument_value_error(
@@ -5573,7 +5573,7 @@ pub unsafe extern "C" fn zif_hash_hkdf(
                 (*ops).digest_size,
             );
         }
-        if php_zend_type_core::ptr_is_present(info.is_null()) && (*info).len > 0 as size_t {
+        if php_zend_type_core::ptr_is_present(info.is_null()) && php_zend_type_core::value_is_positive((*info).len) {
             (*ops).hash_update.expect("non-null function pointer")(
                 context,
                 &raw mut (*info).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
@@ -5690,14 +5690,14 @@ pub unsafe extern "C" fn zif_hash_pbkdf2(
         );
         return;
     }
-    if iterations <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(iterations) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if length < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(length) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5990,7 +5990,7 @@ pub unsafe extern "C" fn zif_hash_pbkdf2(
         pass_len,
     );
     php_hash_string_xor_char(K2, K1, 0x6a as ::core::ffi::c_uchar, (*ops).block_size);
-    if length == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(length) {
         length = (*ops).digest_size as zend_long;
         if !raw_output {
             length = length * 2 as zend_long;
@@ -6248,7 +6248,7 @@ pub unsafe extern "C" fn zim_HashContext___serialize(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6447,7 +6447,7 @@ pub unsafe extern "C" fn zim_HashContext___debugInfo(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut hash: *mut php_hashcontext_object =
         php_hashcontext_from_object((*object).value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

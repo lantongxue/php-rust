@@ -23,7 +23,7 @@ pub unsafe extern "C" fn _bc_rm_leading_zeros(mut num: bc_num) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn bc_rm_trailing_zeros(mut num: bc_num) {
-    if (*num).n_scale == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*num).n_scale) {
         return;
     }
     let mut end: *mut ::core::ffi::c_char = (*num)
@@ -32,7 +32,7 @@ pub unsafe extern "C" fn bc_rm_trailing_zeros(mut num: bc_num) {
         .offset((*num).n_scale as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
     while *end as ::core::ffi::c_int == 0 as ::core::ffi::c_int
-        && (*num).n_scale > 0 as size_t
+        && php_zend_type_core::value_is_positive((*num).n_scale)
     {
         (*num).n_scale = (*num).n_scale.wrapping_sub(1);
         end = end.offset(-1);

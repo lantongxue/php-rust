@@ -52,11 +52,11 @@ pub const BC_LONG_MAX_DIGITS: usize = (::core::mem::size_of::<
 #[no_mangle]
 pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
     let mut num: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if (lval == 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(lval)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         num = bc_copy_num(bcmath_globals._zero_);
         return num;
     }
-    let mut negative: bool = lval < 0 as zend_long;
+    let mut negative: bool = php_zend_type_core::value_is_negative(lval);
     if (lval == -(9223372036854775807 as zend_long) - 1 as zend_long)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
@@ -79,7 +79,7 @@ pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
     }
     let mut tmp: zend_long = lval;
     let mut len: size_t = 0 as size_t;
-    while tmp > 0 as zend_long {
+    while php_zend_type_core::value_is_positive(tmp) {
         tmp /= BASE as zend_long;
         len = len.wrapping_add(1);
     }
@@ -88,7 +88,7 @@ pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
         .n_value
         .offset(len as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
-    while len > 0 as size_t {
+    while php_zend_type_core::value_is_positive(len) {
         let fresh0 = ptr_0;
         ptr_0 = ptr_0.offset(-1);
         *fresh0 = (lval % BASE as zend_long) as ::core::ffi::c_char;

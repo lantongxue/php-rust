@@ -404,7 +404,7 @@ unsafe extern "C" fn bc_convert_to_vector(
     mut nlen: size_t,
 ) {
     let mut i: size_t = 0 as size_t;
-    while nlen > 0 as size_t {
+    while php_zend_type_core::value_is_positive(nlen) {
         let mut len: size_t = if 8 as size_t > nlen { nlen } else { 8 as size_t };
         *n_vector.offset(i as isize) = bc_partial_convert_to_vector(nend, len);
         nend = nend.offset(-(len as isize));

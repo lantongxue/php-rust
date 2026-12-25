@@ -3136,7 +3136,7 @@ unsafe extern "C" fn xsl_objects_write_property_with_validation(
         value as *mut zval,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
     );
-    if ((*property).value.lval < 0 as zend_long) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_negative((*property).value.lval)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*property).value.lval = old_property_value;

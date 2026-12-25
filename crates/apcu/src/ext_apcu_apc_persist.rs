@@ -1677,7 +1677,7 @@ unsafe extern "C" fn apc_persist_calc_ht(
     mut ht: *const HashTable,
 ) -> zend_bool {
     let mut idx: uint32_t = 0;
-    if (*ht).nNumOfElements == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*ht).nNumOfElements) {
         return 1 as ::core::ffi::c_int != 0;
     }
     (*ctxt).size = ((*ctxt).size as ::core::ffi::c_ulong)
@@ -1997,7 +1997,7 @@ unsafe extern "C" fn apc_persist_copy_ht(
     mut ctxt: *mut apc_persist_context_t,
     mut orig_ht: *const HashTable,
 ) -> *mut zend_array {
-    if (*orig_ht).nNumOfElements == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*orig_ht).nNumOfElements) {
         return (*ctxt).alloc as *mut zend_array;
     }
     let mut ht: *mut HashTable = apc_persist_alloc_copy(
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn apc_persist_copy_ht(
     (*ht).pDestructor = Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ())
         as dtor_func_t;
     (*ht).u.flags |= HASH_FLAG_STATIC_KEYS as uint32_t;
-    if (*ht).nNumUsed == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*ht).nNumUsed) {
         (*ht).u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
         (*ht).nNextFreeElement = 0 as zend_long;
         (*ht).nTableMask = HT_MIN_MASK;

@@ -471,7 +471,7 @@ pub unsafe extern "C" fn bc_num2str_ex(
     signch = (*num).n_sign as ::core::ffi::c_uint
         != PLUS as ::core::ffi::c_int as ::core::ffi::c_uint
         && !bc_is_zero_for_scale(num, min_scale);
-    if scale > 0 as size_t {
+    if php_zend_type_core::value_is_positive(scale) {
         str = zend_string_alloc(
             (*num)
                 .n_len
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn bc_num2str_ex(
     let mut nptr: *const ::core::ffi::c_char = (*num).n_value;
     sptr = bc_copy_and_toggle_bcd(sptr, nptr, nptr.offset((*num).n_len as isize));
     nptr = nptr.offset((*num).n_len as isize);
-    if scale > 0 as size_t {
+    if php_zend_type_core::value_is_positive(scale) {
         let fresh1 = sptr;
         sptr = sptr.offset(1);
         *fresh1 = '.' as i32 as ::core::ffi::c_char;

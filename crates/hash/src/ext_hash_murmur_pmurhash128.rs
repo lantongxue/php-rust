@@ -42,7 +42,7 @@ pub unsafe extern "C" fn PMurHash128x86_Process(
 ) {
     let h = &mut *(ph as *mut [uint32_t; 4]);
     let carry = &mut *(pcarry as *mut [uint32_t; 4]);
-    let input = if len <= 0 {
+    let input = if php_zend_type_core::value_is_nonpositive(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(key as *const u8, len as usize)
@@ -85,7 +85,7 @@ pub unsafe extern "C" fn PMurHash128x64_Process(
 ) {
     let h = &mut *(ph as *mut [uint64_t; 2]);
     let carry = &mut *(pcarry as *mut [uint64_t; 2]);
-    let input = if len <= 0 {
+    let input = if php_zend_type_core::value_is_nonpositive(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(key as *const u8, len as usize)

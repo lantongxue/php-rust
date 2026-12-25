@@ -4248,7 +4248,7 @@ unsafe extern "C" fn php_xmlreader_no_arg(
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut retval: ::core::ffi::c_int = 0;
     let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4280,7 +4280,7 @@ unsafe extern "C" fn php_xmlreader_no_arg_string(
         ::core::ffi::c_char,
     >();
     let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4386,7 +4386,7 @@ pub unsafe extern "C" fn zim_XMLReader_close(
 ) {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4477,11 +4477,11 @@ pub unsafe extern "C" fn zim_XMLReader_getAttributeNs(
     {
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if ns_uri_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(ns_uri_len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -4589,7 +4589,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttribute(
     {
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -4662,11 +4662,11 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNs(
     {
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if ns_uri_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(ns_uri_len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -4735,7 +4735,7 @@ pub unsafe extern "C" fn zim_XMLReader_read(
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut retval: ::core::ffi::c_int = 0;
     let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

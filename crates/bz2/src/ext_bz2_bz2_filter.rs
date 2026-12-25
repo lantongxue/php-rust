@@ -2510,7 +2510,7 @@ unsafe extern "C" fn php_bz2_filter_create(
                 ) as *mut zval;
                 if php_zend_type_core::ptr_is_present(tmpzval_0.is_null()) {
                     let mut work: zend_long = zval_get_long(tmpzval_0);
-                    if work < 0 as zend_long || work > 250 as zend_long {
+                    if php_zend_type_core::value_is_negative(work) || work > 250 as zend_long {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,

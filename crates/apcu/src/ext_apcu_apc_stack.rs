@@ -125,7 +125,7 @@ pub unsafe extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_sta
     } else {
         _emalloc(::core::mem::size_of::<apc_stack_t>() as size_t)
     }) as *mut apc_stack_t;
-    (*stack).capacity = if size_hint > 0 as size_t { size_hint } else { 10 as size_t };
+    (*stack).capacity = if php_zend_type_core::value_is_positive(size_hint) { size_hint } else { 10 as size_t };
     (*stack).size = 0 as size_t;
     (*stack).data = (if 0 != 0 {
         if (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
@@ -327,7 +327,7 @@ pub unsafe extern "C" fn apc_stack_pop(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {
     '_c2rust_label: {
-        if php_zend_type_core::ptr_is_present(stack.is_null()) && (*stack).size > 0 as size_t {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) && php_zend_type_core::value_is_positive((*stack).size) {} else {
             __assert_fail(
                 b"stack != NULL && stack->size > 0\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -347,7 +347,7 @@ pub unsafe extern "C" fn apc_stack_top(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {
     '_c2rust_label: {
-        if php_zend_type_core::ptr_is_present(stack.is_null()) && (*stack).size > 0 as size_t {} else {
+        if php_zend_type_core::ptr_is_present(stack.is_null()) && php_zend_type_core::value_is_positive((*stack).size) {} else {
             __assert_fail(
                 b"stack != NULL && stack->size > 0\0" as *const u8
                     as *const ::core::ffi::c_char,

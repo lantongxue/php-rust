@@ -2048,7 +2048,7 @@ unsafe extern "C" fn php_json_encode_array(
     } else {
         0 as uint32_t
     };
-    if i_0 > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(i_0) {
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut index: zend_ulong = 0;
@@ -2068,7 +2068,7 @@ unsafe extern "C" fn php_json_encode_array(
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         let mut current_block_264: u64;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -2113,7 +2113,7 @@ unsafe extern "C" fn php_json_encode_array(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as ::core::ffi::c_int
                             == '\0' as i32
-                            && (*key).len > 0 as size_t
+                            && php_zend_type_core::value_is_positive((*key).len)
                             && zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
                         {
                             current_block_264 = 10945915984064580713;
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn php_json_escape_string(
     let mut pos: size_t = 0;
     let mut checkpoint: size_t = 0;
     let mut dst: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(len) {
         smart_str_appendl(
             buf,
             b"\"\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2401,7 +2401,7 @@ pub unsafe extern "C" fn php_json_escape_string(
         {
             pos = pos.wrapping_add(1);
             len = len.wrapping_sub(1);
-            if len == 0 as size_t {
+            if php_zend_type_core::value_is_zero(len) {
                 smart_str_appendl(buf, s, pos);
                 break;
             }

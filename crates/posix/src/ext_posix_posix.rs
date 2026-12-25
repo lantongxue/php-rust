@@ -2847,7 +2847,7 @@ pub unsafe extern "C" fn zif_posix_getpid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -2862,7 +2862,7 @@ pub unsafe extern "C" fn zif_posix_getppid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -2877,7 +2877,7 @@ pub unsafe extern "C" fn zif_posix_getuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -2892,7 +2892,7 @@ pub unsafe extern "C" fn zif_posix_getgid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -2907,7 +2907,7 @@ pub unsafe extern "C" fn zif_posix_geteuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -2922,7 +2922,7 @@ pub unsafe extern "C" fn zif_posix_getegid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3268,7 +3268,7 @@ pub unsafe extern "C" fn zif_posix_getgroups(
     let mut gidlist: *mut gid_t = ::core::ptr::null_mut::<gid_t>();
     let mut result: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3456,7 +3456,7 @@ pub unsafe extern "C" fn zif_posix_getlogin(
     mut return_value: *mut zval,
 ) {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3483,7 +3483,7 @@ pub unsafe extern "C" fn zif_posix_getpgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3498,7 +3498,7 @@ pub unsafe extern "C" fn zif_posix_setsid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3619,7 +3619,7 @@ pub unsafe extern "C" fn zif_posix_setpgid(
         }
         return;
     }
-    if pid < 0 as zend_long || pid > 2147483647 as zend_long {
+    if php_zend_type_core::value_is_negative(pid) || pid > 2147483647 as zend_long {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between %ld and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3628,7 +3628,7 @@ pub unsafe extern "C" fn zif_posix_setpgid(
         );
         return;
     }
-    if pgid < 0 as zend_long || pgid > 2147483647 as zend_long {
+    if php_zend_type_core::value_is_negative(pgid) || pgid > 2147483647 as zend_long {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between %ld and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3720,7 +3720,7 @@ pub unsafe extern "C" fn zif_posix_getpgid(
         return;
     }
     val = getpgid(val as __pid_t) as zend_long;
-    if val < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(val) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3804,7 +3804,7 @@ pub unsafe extern "C" fn zif_posix_getsid(
         }
         return;
     }
-    if val < 0 as zend_long || val > 2147483647 as zend_long {
+    if php_zend_type_core::value_is_negative(val) || val > 2147483647 as zend_long {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between %ld and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3814,7 +3814,7 @@ pub unsafe extern "C" fn zif_posix_getsid(
         return;
     }
     val = getsid(val as __pid_t) as zend_long;
-    if val < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(val) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3836,7 +3836,7 @@ pub unsafe extern "C" fn zif_posix_uname(
         machine: [0; 65],
         domainname: [0; 65],
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3902,7 +3902,7 @@ pub unsafe extern "C" fn zif_posix_times(
         tms_cstime: 0,
     };
     let mut ticks: clock_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3958,7 +3958,7 @@ pub unsafe extern "C" fn zif_posix_ctermid(
     mut return_value: *mut zval,
 ) {
     let mut buffer: [::core::ffi::c_char; 9] = [0; 9];
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -4124,7 +4124,7 @@ pub unsafe extern "C" fn zif_posix_ttyname(
             );
             fd = zval_get_long(z_fd);
         }
-        if fd < 0 as zend_long || fd > INT_MAX as zend_long {
+        if php_zend_type_core::value_is_negative(fd) || fd > INT_MAX as zend_long {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4243,7 +4243,7 @@ pub unsafe extern "C" fn zif_posix_isatty(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if fd < 0 as zend_long || fd > INT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(fd) || fd > INT_MAX as zend_long {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4271,7 +4271,7 @@ pub unsafe extern "C" fn zif_posix_getcwd(
 ) {
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -4614,7 +4614,7 @@ pub unsafe extern "C" fn zif_posix_mknod(
         return;
     }
     if mode & S_IFCHR as zend_long != 0 || mode & S_IFBLK as zend_long != 0 {
-        if major == 0 as zend_long {
+        if php_zend_type_core::value_is_zero(major) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"cannot be 0 for the POSIX_S_IFCHR and POSIX_S_IFBLK modes\0"
@@ -4843,7 +4843,7 @@ pub unsafe extern "C" fn zif_posix_access(
         }
         return;
     }
-    if filename_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(filename_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -5918,7 +5918,7 @@ pub unsafe extern "C" fn zif_posix_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -6127,7 +6127,7 @@ pub unsafe extern "C" fn zif_posix_initgroups(
         }
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6335,7 +6335,7 @@ pub unsafe extern "C" fn zif_posix_pathconf(
         }
         return;
     }
-    if path_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(path_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     } else if php_check_open_basedir(path) != 0 {
@@ -6349,7 +6349,7 @@ pub unsafe extern "C" fn zif_posix_pathconf(
         return;
     }
     ret = pathconf(path, name as ::core::ffi::c_int) as zend_long;
-    if ret < 0 as zend_long && *__errno_location() != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_negative(ret) && *__errno_location() != 0 as ::core::ffi::c_int {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -6481,7 +6481,7 @@ pub unsafe extern "C" fn zif_posix_fpathconf(
         );
         return;
     }
-    if fd < 0 as zend_long || fd > INT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(fd) || fd > INT_MAX as zend_long {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6494,7 +6494,7 @@ pub unsafe extern "C" fn zif_posix_fpathconf(
         return;
     }
     ret = fpathconf(fd as ::core::ffi::c_int, name as ::core::ffi::c_int) as zend_long;
-    if ret < 0 as zend_long && *__errno_location() != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_negative(ret) && *__errno_location() != 0 as ::core::ffi::c_int {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;

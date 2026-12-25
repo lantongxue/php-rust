@@ -2876,7 +2876,7 @@ pub unsafe extern "C" fn php_random_status_alloc(
     mut algo: *const php_random_algo,
     persistent: bool,
 ) -> *mut ::core::ffi::c_void {
-    return if (*algo).state_size > 0 as size_t {
+    return if php_zend_type_core::value_is_positive((*algo).state_size) {
         if persistent as ::core::ffi::c_int != 0 {
             __zend_calloc(1 as size_t, (*algo).state_size)
         } else {
@@ -3173,7 +3173,7 @@ pub unsafe extern "C" fn zif_lcg_value(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3445,7 +3445,7 @@ pub unsafe extern "C" fn zif_mt_getrandmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

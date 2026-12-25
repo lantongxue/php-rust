@@ -2534,7 +2534,7 @@ unsafe extern "C" fn apc_cache_wlocked_move_entry(
     mut old: *mut apc_cache_entry_t,
     mut new: *mut apc_cache_entry_t,
 ) -> zend_bool {
-    if (*old).ref_count > 0 as zend_long {
+    if php_zend_type_core::value_is_positive((*old).ref_count) {
         return 0 as ::core::ffi::c_int != 0;
     }
     (*(((*cache).header as uintptr_t).wrapping_add((*old).prev)
@@ -2586,7 +2586,7 @@ unsafe extern "C" fn apc_cache_wlocked_remove_entry(
     if (*(*cache).header).nentries != 0 {
         (*(*cache).header).nentries -= 1;
     }
-    if (*entry).ref_count <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive((*entry).ref_count) {
         free_entry(cache, entry);
     } else {
         (*entry).dtime = time(::core::ptr::null_mut::<time_t>());
@@ -2607,10 +2607,10 @@ unsafe extern "C" fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
         } else {
             0 as time_t
         };
-        if (*entry).ref_count > 0 as zend_long && gc_sec <= (*cache).gc_ttl as time_t {
+        if php_zend_type_core::value_is_positive((*entry).ref_count) && gc_sec <= (*cache).gc_ttl as time_t {
             entry_offset = &raw mut (*entry).next;
         } else {
-            (*entry).ref_count > 0 as zend_long;
+            php_zend_type_core::value_is_positive((*entry).ref_count);
             apc_cache_wlocked_unlink_entry(cache, entry);
             free_entry(cache, entry);
         }
@@ -2703,7 +2703,7 @@ pub unsafe extern "C" fn apc_cache_create(
     let mut cache_size: zend_long = 0;
     let mut nslots: size_t = 0;
     nslots = make_prime(
-        (if size_hint > 0 as zend_long {
+        (if php_zend_type_core::value_is_positive(size_hint) {
             size_hint as size_t
         } else {
             (*sma).size.wrapping_div(2048 as size_t)
@@ -11998,7 +11998,7 @@ pub unsafe extern "C" fn apc_cache_info(
                     j = j.wrapping_add(1);
                     entry_offset = (*entry).next;
                 }
-                if j != 0 as zend_ulong {
+                if php_zend_type_core::value_is_nonzero(j) {
                     add_index_long(&raw mut slots, i as zend_ulong, j as zend_long);
                 }
                 i = i.wrapping_add(1);

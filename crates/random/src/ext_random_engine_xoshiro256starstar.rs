@@ -1241,7 +1241,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jump(
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut state: *mut php_random_status_state_xoshiro256starstar =
         engine.state as *mut php_random_status_state_xoshiro256starstar;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1259,7 +1259,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jumpLong(
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut state: *mut php_random_status_state_xoshiro256starstar =
         engine.state as *mut php_random_status_state_xoshiro256starstar;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

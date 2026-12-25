@@ -2982,7 +2982,7 @@ pub unsafe extern "C" fn apc_iterator_obj_init(
     (*iterator).slot_idx = 0 as size_t;
     (*iterator).stack_idx = 0 as ::core::ffi::c_int;
     (*iterator).key_idx = 0 as zend_long;
-    (*iterator).chunk_size = if chunk_size == 0 as size_t {
+    (*iterator).chunk_size = if php_zend_type_core::value_is_zero(chunk_size) {
         APC_DEFAULT_CHUNK_SIZE as size_t
     } else {
         chunk_size
@@ -3207,7 +3207,7 @@ pub unsafe extern "C" fn zim_APCUIterator___construct(
         }
         return;
     }
-    if chunk_size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(chunk_size) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
@@ -3234,7 +3234,7 @@ pub unsafe extern "C" fn zim_APCUIterator_rewind(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3276,7 +3276,7 @@ pub unsafe extern "C" fn zim_APCUIterator_valid(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3332,7 +3332,7 @@ pub unsafe extern "C" fn zim_APCUIterator_current(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3396,7 +3396,7 @@ pub unsafe extern "C" fn zim_APCUIterator_key(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3465,7 +3465,7 @@ pub unsafe extern "C" fn zim_APCUIterator_next(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3506,7 +3506,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalHits(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3548,7 +3548,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalSize(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3590,7 +3590,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalCount(
         .value
         .obj as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

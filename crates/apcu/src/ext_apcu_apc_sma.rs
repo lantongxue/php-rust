@@ -320,7 +320,7 @@ unsafe extern "C" fn sma_deallocate(
         as *mut block_t;
     (*smaheader).avail = (*smaheader).avail.wrapping_add((*cur).size);
     size = (*cur).size;
-    if (*cur).prev_size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*cur).prev_size) {
         prv = (cur as *mut ::core::ffi::c_char).offset(-((*cur).prev_size as isize))
             as *mut block_t;
         unlink_free_block(smaheader, prv);
@@ -328,7 +328,7 @@ unsafe extern "C" fn sma_deallocate(
         cur = prv;
     }
     nxt = (cur as *mut ::core::ffi::c_char).offset((*cur).size as isize) as *mut block_t;
-    if (*nxt).fnext != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*nxt).fnext) {
         '_c2rust_label_0: {
             if (*(((cur as *mut ::core::ffi::c_char).offset((*cur).size as isize)
                 as *mut block_t as *mut ::core::ffi::c_char)
@@ -374,7 +374,7 @@ pub unsafe extern "C" fn apc_sma_init(
     (*sma).initialized = 1 as ::core::ffi::c_int != 0;
     (*sma).expunge = expunge;
     (*sma).data = data;
-    (*sma).size = (if size > 0 as size_t {
+    (*sma).size = (if php_zend_type_core::value_is_positive(size) {
         size
     } else {
         (30 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
@@ -385,7 +385,7 @@ pub unsafe extern "C" fn apc_sma_init(
     (*sma).shmaddr = apc_mmap(mask, (*sma).size, hugepage_size);
     let mut smaheader: *mut sma_header_t = (*sma).shmaddr as *mut sma_header_t;
     apc_mutex_create(&raw mut (*smaheader).sma_lock);
-    (*smaheader).min_block_size = if min_alloc_size > 0 as size_t {
+    (*smaheader).min_block_size = if php_zend_type_core::value_is_positive(min_alloc_size) {
         min_alloc_size
             .wrapping_add(
                 (::core::mem::size_of::<block_t>() as size_t)
@@ -680,7 +680,7 @@ pub unsafe extern "C" fn apc_sma_info(
     let mut link: *mut *mut apc_sma_link_t = &raw mut (*info).list;
     cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
         as *mut block_t;
-    while (*cur).fnext != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero((*cur).fnext) {
         *link = (if 0 != 0 {
             if ::core::mem::size_of::<apc_sma_link_t>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -886,14 +886,14 @@ pub unsafe extern "C" fn apc_sma_defrag(
         .fprev = (first as *mut ::core::ffi::c_char)
         .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
-    while (*cur).size != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero((*cur).size) {
         if php_zend_type_core::value_is_zero((*cur).fnext) {
             cur = (cur as *mut ::core::ffi::c_char).offset((*cur).size as isize)
                 as *mut block_t;
         } else {
             let mut nxt: *mut block_t = (cur as *mut ::core::ffi::c_char)
                 .offset((*cur).size as isize) as *mut block_t;
-            if (*nxt).size == 0 as size_t
+            if php_zend_type_core::value_is_zero((*nxt).size)
                 || !move_0
                     .expect(
                         "non-null function pointer",

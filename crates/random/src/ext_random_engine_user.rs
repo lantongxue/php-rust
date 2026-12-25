@@ -1200,7 +1200,7 @@ unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random
     if size > ::core::mem::size_of::<uint64_t>() as usize {
         size = ::core::mem::size_of::<uint64_t>() as usize as size_t;
     }
-    if size > 0 as size_t {
+    if php_zend_type_core::value_is_positive(size) {
         let mut i: size_t = 0 as size_t;
         while i < size {
             result = result.wrapping_add(

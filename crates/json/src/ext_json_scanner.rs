@@ -2198,7 +2198,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                 - 1 as ::core::ffi::c_long
                                 + (*s).utf8_invalid_count as ::core::ffi::c_long)
                                 as size_t;
-                            if len == 0 as size_t {
+                            if php_zend_type_core::value_is_zero(len) {
                                 (*s).state = yycJS as ::core::ffi::c_int;
                                 let mut __z_3: *mut zval = &raw mut (*s).value;
                                 let mut __s_0: *mut zend_string =

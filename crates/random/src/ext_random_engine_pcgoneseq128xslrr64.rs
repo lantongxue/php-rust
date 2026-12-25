@@ -1344,7 +1344,7 @@ pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_advance(
         php_random_uint128_constant(0 as uint64_t, 1 as uint64_t);
     let mut acc_plus: php_random_uint128_t =
         php_random_uint128_constant(0 as uint64_t, 0 as uint64_t);
-    while advance > 0 as uint64_t {
+    while php_zend_type_core::value_is_positive(advance) {
         if advance & 1 as uint64_t != 0 {
             acc_mult = php_random_uint128_multiply(acc_mult, cur_mult);
             acc_plus =
@@ -1572,7 +1572,7 @@ pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
         }
         return;
     }
-    if (advance < 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_negative(advance)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,

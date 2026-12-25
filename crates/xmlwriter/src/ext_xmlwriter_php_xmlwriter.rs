@@ -2870,7 +2870,7 @@ unsafe extern "C" fn _xmlwriter_get_valid_file_path(
             &raw mut file_dirname as *mut ::core::ffi::c_char,
             strlen(source),
         );
-        if dir_len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(dir_len) {
             let mut buf: zend_stat_t = stat {
                 st_dev: 0 as __dev_t,
                 st_ino: 0,
@@ -4724,7 +4724,7 @@ pub unsafe extern "C" fn zif_xmlwriter_open_uri(
     if php_zend_type_core::ptr_is_present(self_0.is_null()) {
         ze_obj = php_xmlwriter_fetch_object((*self_0).value.obj as *mut zend_object);
     }
-    if source_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -4844,7 +4844,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toUri(
         }
         return;
     }
-    if source_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -5018,7 +5018,7 @@ pub unsafe extern "C" fn zif_xmlwriter_open_memory(
     let mut ze_obj: *mut ze_xmlwriter_object = ::core::ptr::null_mut::<
         ze_xmlwriter_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5061,7 +5061,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toMemory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

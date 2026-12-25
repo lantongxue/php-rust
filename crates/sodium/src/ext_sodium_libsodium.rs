@@ -2683,7 +2683,7 @@ unsafe extern "C" fn sodium_remove_param_values_from_backtrace(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -2832,7 +2832,7 @@ pub unsafe extern "C" fn zif_sodium_memzero(
         let mut buf: *mut ::core::ffi::c_char = &raw mut (*(*buf_zv).value.str_0).val
             as *mut ::core::ffi::c_char;
         let mut buf_len: size_t = (*(*buf_zv).value.str_0).len;
-        if buf_len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(buf_len) {
             sodium_memzero(buf as *mut ::core::ffi::c_void, buf_len);
         }
     }
@@ -3238,7 +3238,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash(
         );
         return;
     }
-    if key_len != 0 as size_t
+    if php_zend_type_core::value_is_nonzero(key_len)
         && (key_len < crypto_generichash_KEYBYTES_MIN as size_t
             || key_len > crypto_generichash_KEYBYTES_MAX as size_t)
     {
@@ -3312,7 +3312,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_init(
         );
         return;
     }
-    if key_len != 0 as size_t
+    if php_zend_type_core::value_is_nonzero(key_len)
         && (key_len < crypto_generichash_KEYBYTES_MIN as size_t
             || key_len > crypto_generichash_KEYBYTES_MAX as size_t)
     {
@@ -3559,7 +3559,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_keypair(
 ) {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair_len: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4229,7 +4229,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_keypair(
 ) {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair_len: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4898,7 +4898,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if ciphertext_len <= 0 as zend_long || ciphertext_len as size_t >= ZSTR_MAX_LEN {
+    if php_zend_type_core::value_is_nonpositive(ciphertext_len) || ciphertext_len as size_t >= ZSTR_MAX_LEN {
         zend_argument_error(
             sodium_exception_ce,
             1 as uint32_t,
@@ -5057,7 +5057,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if ciphertext_len <= 0 as zend_long || ciphertext_len as size_t >= ZSTR_MAX_LEN {
+    if php_zend_type_core::value_is_nonpositive(ciphertext_len) || ciphertext_len as size_t >= ZSTR_MAX_LEN {
         zend_argument_error(
             sodium_exception_ce,
             1 as uint32_t,
@@ -5303,7 +5303,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if hash_len <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(hash_len) {
         zend_argument_error(
             sodium_exception_ce,
             1 as uint32_t,
@@ -5327,7 +5327,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
         );
         return;
     }
-    if opslimit <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
             sodium_exception_ce,
             4 as uint32_t,
@@ -5335,7 +5335,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
         );
         return;
     }
-    if memlimit <= 0 as zend_long || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
+    if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
             sodium_exception_ce,
             5 as uint32_t,
@@ -5355,7 +5355,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
         );
         return;
     }
-    if passwd_len <= 0 as size_t {
+    if php_zend_type_core::value_is_nonpositive(passwd_len) {
         zend_error(
             E_WARNING,
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5460,7 +5460,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if opslimit <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -5468,7 +5468,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
         );
         return;
     }
-    if memlimit <= 0 as zend_long || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
+    if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
             sodium_exception_ce,
             3 as uint32_t,
@@ -5484,7 +5484,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
         );
         return;
     }
-    if passwd_len <= 0 as size_t {
+    if php_zend_type_core::value_is_nonpositive(passwd_len) {
         zend_error(
             E_WARNING,
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5607,7 +5607,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str_verify(
         );
         return;
     }
-    if passwd_len <= 0 as size_t {
+    if php_zend_type_core::value_is_nonpositive(passwd_len) {
         zend_error(
             E_WARNING,
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5656,7 +5656,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if hash_len <= 0 as zend_long || hash_len as size_t >= ZSTR_MAX_LEN
+    if php_zend_type_core::value_is_nonpositive(hash_len) || hash_len as size_t >= ZSTR_MAX_LEN
         || hash_len as ::core::ffi::c_ulonglong
             > 0x1fffffffe0 as ::core::ffi::c_ulonglong
     {
@@ -5667,7 +5667,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         );
         return;
     }
-    if opslimit <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
             sodium_exception_ce,
             4 as uint32_t,
@@ -5675,7 +5675,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         );
         return;
     }
-    if memlimit <= 0 as zend_long || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
+    if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
             sodium_exception_ce,
             5 as uint32_t,
@@ -5683,7 +5683,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         );
         return;
     }
-    if passwd_len <= 0 as size_t {
+    if php_zend_type_core::value_is_nonpositive(passwd_len) {
         zend_error(
             E_WARNING,
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5769,7 +5769,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if opslimit <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -5777,7 +5777,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
         );
         return;
     }
-    if memlimit <= 0 as zend_long || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
+    if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
             sodium_exception_ce,
             3 as uint32_t,
@@ -5785,7 +5785,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
         );
         return;
     }
-    if passwd_len <= 0 as size_t {
+    if php_zend_type_core::value_is_nonpositive(passwd_len) {
         zend_error(
             E_WARNING,
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5867,7 +5867,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verif
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if passwd_len <= 0 as size_t {
+    if php_zend_type_core::value_is_nonpositive(passwd_len) {
         zend_error(
             E_WARNING,
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5901,7 +5901,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_is_available(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7450,7 +7450,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_keypair(
         ::core::ffi::c_uchar,
     >();
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8144,7 +8144,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8174,7 +8174,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8204,7 +8204,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8234,7 +8234,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8264,7 +8264,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_auth_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8294,7 +8294,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8324,7 +8324,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8354,7 +8354,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretbox_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8384,7 +8384,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_shorthash_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 16] = [0; 16];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8414,7 +8414,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8444,7 +8444,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_keygen(
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8519,7 +8519,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
         );
         return;
     }
-    if subkey_id < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(subkey_id) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -8608,7 +8608,7 @@ pub unsafe extern "C" fn zif_sodium_pad(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if blocksize <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(blocksize) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -8646,7 +8646,7 @@ pub unsafe extern "C" fn zif_sodium_pad(
         xpadded_len.wrapping_add(1 as size_t),
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    if unpadded_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(unpadded_len) {
         ::core::ptr::write_volatile(&mut st as *mut size_t, 1 as size_t);
         i = 0 as size_t;
         k = unpadded_len;
@@ -8722,7 +8722,7 @@ pub unsafe extern "C" fn zif_sodium_unpad(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if blocksize <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(blocksize) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -8783,7 +8783,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_keygen
     mut return_value: *mut zval,
 ) {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8990,7 +8990,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
         );
         return;
     }
-    if tag < 0 as zend_long || tag > 255 as zend_long {
+    if php_zend_type_core::value_is_negative(tag) || tag > 255 as zend_long {
         zend_argument_error(
             sodium_exception_ce,
             4 as uint32_t,
@@ -9439,7 +9439,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_random(
     mut return_value: *mut zval,
 ) {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -9736,7 +9736,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_random(
     mut return_value: *mut zval,
 ) {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

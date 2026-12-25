@@ -989,7 +989,7 @@ pub unsafe extern "C" fn zif_unixtojd(
     }
     if tl_is_null {
         ts = time(::core::ptr::null_mut::<time_t>());
-    } else if tl >= 0 as zend_long {
+    } else if php_zend_type_core::value_is_nonnegative(tl) {
         ts = tl as time_t;
     } else {
         zend_argument_value_error(

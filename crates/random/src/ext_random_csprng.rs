@@ -1240,7 +1240,7 @@ pub unsafe extern "C" fn php_random_bytes_ex(
                     size.wrapping_sub(read_bytes),
                 );
                 let mut current_block_40: u64;
-                if n_0 <= 0 as ssize_t {
+                if php_zend_type_core::value_is_nonpositive(n_0) {
                     current_block_40 = 9520865839495247062;
                 } else {
                     current_block_40 = 15090052786889560393;

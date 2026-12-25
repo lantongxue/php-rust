@@ -2543,7 +2543,7 @@ unsafe extern "C" fn OnUpdateShmSize(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut s: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if s <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(s) {
         return FAILURE as ::core::ffi::c_int;
     }
     if s < 1048576 as zend_long {
@@ -2568,7 +2568,7 @@ unsafe extern "C" fn OnUpdateMmapHugepageSize(
 ) -> ::core::ffi::c_int {
     let mut s: zend_long = 0;
     s = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if s < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(s) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_CORE_ERROR,
@@ -3045,7 +3045,7 @@ pub unsafe extern "C" fn zif_apcu_clear_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3605,7 +3605,7 @@ unsafe extern "C" fn apc_store_helper(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_4;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_4 = __z_4.offset(1);
@@ -3686,7 +3686,7 @@ pub unsafe extern "C" fn zif_apcu_enabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4552,7 +4552,7 @@ pub unsafe extern "C" fn zif_apcu_fetch(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -4756,7 +4756,7 @@ pub unsafe extern "C" fn zif_apcu_exists(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -4904,7 +4904,7 @@ pub unsafe extern "C" fn zif_apcu_delete(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {

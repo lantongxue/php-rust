@@ -3510,7 +3510,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
     let mut intern: *mut xsl_object = php_xsl_fetch_object(
         (*id).value.obj as *mut zend_object,
     );
-    if ((*intern).transform_depth > 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_positive((*intern).transform_depth)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_throw_error(
@@ -4283,7 +4283,7 @@ unsafe extern "C" fn xsl_create_parameter_key(
     mut namespace: *const zend_string,
     mut name: *mut zend_string,
 ) -> *mut zend_string {
-    if (*namespace).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*namespace).len) {
         return zend_string_copy(name as *mut zend_string) as *mut zend_string;
     }
     if *(&raw mut (*name).val as *mut ::core::ffi::c_char)
@@ -4518,7 +4518,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_2;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_2 = __z_2.offset(1);
@@ -5090,7 +5090,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_getSecurityPrefs(
 ) {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut xsl_object = ::core::ptr::null_mut::<xsl_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5111,7 +5111,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_hasExsltSupport(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

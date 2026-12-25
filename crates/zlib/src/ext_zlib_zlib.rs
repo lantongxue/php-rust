@@ -5091,7 +5091,7 @@ pub unsafe extern "C" fn zif_zlib_get_coding_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13639,7 +13639,7 @@ pub unsafe extern "C" fn zif_zlib_decode(
     {
         return;
     }
-    if max_len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -13908,7 +13908,7 @@ pub unsafe extern "C" fn zif_gzinflate(
     {
         return;
     }
-    if max_len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -13964,7 +13964,7 @@ pub unsafe extern "C" fn zif_gzdecode(
     {
         return;
     }
-    if max_len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -14020,7 +14020,7 @@ pub unsafe extern "C" fn zif_gzuncompress(
     {
         return;
     }
-    if max_len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -14183,7 +14183,7 @@ unsafe extern "C" fn zlib_create_dictionary_string(
                                 ),
                         );
                     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         if !((zval_get_type(_z) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -14202,7 +14202,7 @@ unsafe extern "C" fn zlib_create_dictionary_string(
                                 total = total.wrapping_add(1);
                                 let ref mut fresh1 = *strings.offset(fresh0 as isize);
                                 *fresh1 = string;
-                                if (*string).len == 0 as size_t {
+                                if php_zend_type_core::value_is_zero((*string).len) {
                                     result = 0 as ::core::ffi::c_int != 0;
                                     zend_argument_value_error(
                                         2 as uint32_t,
@@ -14404,7 +14404,7 @@ pub unsafe extern "C" fn zif_inflate_init(
     (*ctx).inflateDictlen = dictlen;
     (*ctx).status = Z_OK;
     let mut orig_encoding: zend_long = encoding;
-    if encoding < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(encoding) {
         encoding += 15 as zend_long - window;
     } else {
         encoding -= 15 as zend_long - window;
@@ -14424,7 +14424,7 @@ pub unsafe extern "C" fn zif_inflate_init(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if orig_encoding == PHP_ZLIB_ENCODING_RAW as zend_long && dictlen > 0 as size_t {
+    if orig_encoding == PHP_ZLIB_ENCODING_RAW as zend_long && php_zend_type_core::value_is_positive(dictlen) {
         match rust_inflate_dictionary(stream, (*ctx).inflateDict.cast(), (*ctx).inflateDictlen as uInt as usize) {
             Z_OK => {
                 _efree((*ctx).inflateDict as *mut ::core::ffi::c_void);
@@ -14515,7 +14515,7 @@ pub unsafe extern "C" fn zif_inflate_add(
         with_rust_inflate(stream, zlib_rs::inflate::reset);
         (*ctx).uncounted_dict_input = 0;
     }
-    if in_len <= 0 as size_t && flush_type != Z_FINISH as zend_long {
+    if php_zend_type_core::value_is_nonpositive(in_len) && flush_type != Z_FINISH as zend_long {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -14543,7 +14543,7 @@ pub unsafe extern "C" fn zif_inflate_add(
         (*ctx).status = status;
         match status {
             Z_OK => {
-                if !((*stream).avail_out == 0 as uInt) {
+                if !(php_zend_type_core::value_is_zero((*stream).avail_out)) {
                     break;
                 }
                 if !php_zlib_inflate_grow(
@@ -14561,7 +14561,7 @@ pub unsafe extern "C" fn zif_inflate_add(
             }
             Z_BUF_ERROR => {
                 if !(flush_type == Z_FINISH as zend_long
-                    && (*stream).avail_out == 0 as uInt)
+                    && php_zend_type_core::value_is_zero((*stream).avail_out))
                 {
                     break;
                 }
@@ -14844,7 +14844,7 @@ pub unsafe extern "C" fn zif_deflate_init(
     ) as alloc_func;
     (*ctx).Z.zfree = Some(php_zlib_free as unsafe extern "C" fn(voidpf, voidpf) -> ())
         as free_func;
-    if encoding < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(encoding) {
         encoding += 15 as zend_long - window;
     } else {
         encoding -= 15 as zend_long - window;
@@ -14921,7 +14921,7 @@ pub unsafe extern "C" fn zif_deflate_add(
             return;
         }
     }
-    if in_len <= 0 as size_t && flush_type != Z_FINISH as zend_long {
+    if php_zend_type_core::value_is_nonpositive(in_len) && flush_type != Z_FINISH as zend_long {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -14945,7 +14945,7 @@ pub unsafe extern "C" fn zif_deflate_add(
     (*ctx).Z.avail_out = (*out).len as uInt;
     buffer_used = 0 as size_t;
     loop {
-        if (*ctx).Z.avail_out == 0 as uInt {
+        if php_zend_type_core::value_is_zero((*ctx).Z.avail_out) {
             out = zend_string_extend(
                 out as *mut zend_string,
                 (*out).len.wrapping_add(64 as size_t),
@@ -14958,7 +14958,7 @@ pub unsafe extern "C" fn zif_deflate_add(
         }
         status = deflate(&raw mut (*ctx).Z, flush_type as ::core::ffi::c_int);
         buffer_used = (*out).len.wrapping_sub((*ctx).Z.avail_out as size_t);
-        if !(status == Z_OK && (*ctx).Z.avail_out == 0 as uInt) {
+        if !(status == Z_OK && php_zend_type_core::value_is_zero((*ctx).Z.avail_out)) {
             break;
         }
     }

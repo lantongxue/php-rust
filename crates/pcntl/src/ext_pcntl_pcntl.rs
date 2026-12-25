@@ -3141,7 +3141,7 @@ pub unsafe extern "C" fn zm_deactivate_pcntl(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3212,7 +3212,7 @@ pub unsafe extern "C" fn zif_pcntl_fork(
     mut return_value: *mut zval,
 ) {
     let mut id: pid_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5097,7 +5097,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -5375,7 +5375,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
             .offset((_idx as size_t).wrapping_mul(_size_0) as isize) as *mut zval;
         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
         loop {
-            if !(_count_0 > 0 as uint32_t) {
+            if !(php_zend_type_core::value_is_positive(_count_0)) {
                 current_block = 11202235766349324107;
                 break;
             }
@@ -6072,7 +6072,7 @@ pub unsafe extern "C" fn zif_pcntl_signal_dispatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -6116,7 +6116,7 @@ unsafe extern "C" fn php_pcntl_set_user_signal_infos(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6688,7 +6688,7 @@ pub unsafe extern "C" fn zif_pcntl_sigtimedwait(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if tv_sec < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(tv_sec) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -6696,14 +6696,14 @@ pub unsafe extern "C" fn zif_pcntl_sigtimedwait(
         );
         return;
     }
-    if tv_nsec < 0 as zend_long || tv_nsec >= 1000000000 as zend_long {
+    if php_zend_type_core::value_is_negative(tv_nsec) || tv_nsec >= 1000000000 as zend_long {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and 1e9\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if (tv_sec == 0 as zend_long && tv_nsec == 0 as zend_long) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_zero(tv_sec) && php_zend_type_core::value_is_zero(tv_nsec)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_value_error(
@@ -7244,7 +7244,7 @@ pub unsafe extern "C" fn zif_pcntl_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8266,7 +8266,7 @@ pub unsafe extern "C" fn zif_pcntl_setcpuaffinity(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -8307,7 +8307,7 @@ pub unsafe extern "C" fn zif_pcntl_setcpuaffinity(
             } else {
                 cpu = (*ncpu).value.lval;
             }
-            if cpu < 0 as zend_long || cpu >= maxcpus {
+            if php_zend_type_core::value_is_negative(cpu) || cpu >= maxcpus {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"cpu id must be between 0 and %ld (%ld)\0" as *const u8
@@ -8400,7 +8400,7 @@ pub unsafe extern "C" fn zif_pcntl_getcpu(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

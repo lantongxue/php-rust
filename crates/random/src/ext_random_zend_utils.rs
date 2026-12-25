@@ -1024,7 +1024,7 @@ pub unsafe extern "C" fn php_random_bytes_insecure_for_zend(
         );
         (*state).initialized = true_0 != 0;
     }
-    while size > 0 as size_t {
+    while php_zend_type_core::value_is_positive(size) {
         let mut result: php_random_result = php_random_algo_xoshiro256starstar
             .generate
             .expect("non-null function pointer")(

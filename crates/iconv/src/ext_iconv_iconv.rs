@@ -3437,7 +3437,7 @@ unsafe extern "C" fn _php_iconv_appendl(
     let mut out_left: size_t = 0 as size_t;
     let mut buf_growth: size_t = 128 as size_t;
     if php_zend_type_core::ptr_is_present(in_p.is_null()) {
-        while in_left > 0 as size_t {
+        while php_zend_type_core::value_is_positive(in_left) {
             out_left = buf_growth;
             if (smart_str_falloc(
                 d,
@@ -3590,7 +3590,7 @@ pub unsafe extern "C" fn php_iconv_string(
         } else {
             out_p = &raw mut (*out_buf).val as *mut ::core::ffi::c_char;
             loop {
-                if !(in_left > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(in_left)) {
                     current_block = 7333393191927787629;
                     break;
                 }
@@ -3618,7 +3618,7 @@ pub unsafe extern "C" fn php_iconv_string(
                         continue;
                     }
                 }
-                if !(*__errno_location() == E2BIG && in_left > 0 as size_t) {
+                if !(*__errno_location() == E2BIG && php_zend_type_core::value_is_positive(in_left)) {
                     current_block = 7333393191927787629;
                     break;
                 }
@@ -3752,14 +3752,14 @@ unsafe extern "C" fn _php_iconv_strlen(
     }
     *__errno_location() = 0 as ::core::ffi::c_int;
     out_left = 0 as size_t;
-    more = nbytes > 0 as size_t;
+    more = php_zend_type_core::value_is_positive(nbytes);
     in_p = str;
     in_left = nbytes;
     cnt = 0 as size_t;
     while more {
         out_p = &raw mut buf as *mut ::core::ffi::c_char;
         out_left = ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize as size_t;
-        more = in_left > 0 as size_t;
+        more = php_zend_type_core::value_is_positive(in_left);
         iconv(
             cd,
             if more as ::core::ffi::c_int != 0 {
@@ -3832,18 +3832,18 @@ unsafe extern "C" fn _php_iconv_substr(
     {
         return err;
     }
-    if offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(offset) {
         offset = (offset as size_t).wrapping_add(total_len) as zend_long as zend_long;
-        if offset < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(offset) {
             offset = 0 as zend_long;
         }
     } else if offset as size_t > total_len {
         offset = total_len as zend_long;
     }
-    if len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(len) {
         len = (len as size_t).wrapping_add(total_len.wrapping_sub(offset as size_t))
             as zend_long as zend_long;
-        if len < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(len) {
             len = 0 as zend_long;
         }
     } else if len as size_t > total_len {
@@ -3852,7 +3852,7 @@ unsafe extern "C" fn _php_iconv_substr(
     if (offset + len) as size_t > total_len {
         len = total_len.wrapping_sub(offset as size_t) as zend_long;
     }
-    if len == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(len) {
         smart_str_appendl(
             pretval,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3874,7 +3874,7 @@ unsafe extern "C" fn _php_iconv_substr(
     }
     cd2 = NULL_0;
     *__errno_location() = 0 as ::core::ffi::c_int;
-    more = nbytes > 0 as size_t && len > 0 as zend_long;
+    more = php_zend_type_core::value_is_positive(nbytes) && php_zend_type_core::value_is_positive(len);
     let mut bailout: bool = false_0 != 0;
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -3893,7 +3893,7 @@ unsafe extern "C" fn _php_iconv_substr(
             out_p = &raw mut buf as *mut ::core::ffi::c_char;
             out_left = ::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize
                 as size_t;
-            more = in_left > 0 as size_t && len > 0 as zend_long;
+            more = php_zend_type_core::value_is_positive(in_left) && php_zend_type_core::value_is_positive(len);
             iconv(
                 cd1,
                 if more as ::core::ffi::c_int != 0 {
@@ -4046,14 +4046,14 @@ unsafe extern "C" fn _php_iconv_strpos(
     ndl_buf_p = &raw mut (*ndl_buf).val as *mut ::core::ffi::c_char;
     ndl_buf_left = (*ndl_buf).len;
     match_ofs = -(1 as ::core::ffi::c_int) as size_t;
-    more = haystk_nbytes > 0 as size_t;
+    more = php_zend_type_core::value_is_positive(haystk_nbytes);
     in_p = haystk;
     in_left = haystk_nbytes;
     cnt = 0 as size_t;
     while more {
         out_p = &raw mut buf as *mut ::core::ffi::c_char;
         out_left = ::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize as size_t;
-        more = in_left > 0 as size_t;
+        more = php_zend_type_core::value_is_positive(in_left);
         let mut iconv_ret: size_t = iconv(
             cd,
             if more as ::core::ffi::c_int != 0 {
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn _php_iconv_strpos(
                 ndl_buf_p = ndl_buf_p.offset(GENERIC_SUPERSET_NBYTES as isize);
                 ndl_buf_left = ndl_buf_left
                     .wrapping_sub(GENERIC_SUPERSET_NBYTES as size_t);
-                if ndl_buf_left == 0 as size_t {
+                if php_zend_type_core::value_is_zero(ndl_buf_left) {
                     *pretval = match_ofs;
                     if !reverse {
                         break;
@@ -4718,7 +4718,7 @@ unsafe extern "C" fn _php_iconv_mime_encode(
                                     prev_in_left = ini_in_left_0;
                                     ini_in_p_0 = in_p;
                                     out_size = char_cnt.wrapping_sub(2 as size_t);
-                                    while out_size > 0 as size_t {
+                                    while php_zend_type_core::value_is_positive(out_size) {
                                         nbytes_required = 0 as size_t;
                                         out_p = buf;
                                         out_left = out_size;
@@ -4851,7 +4851,7 @@ unsafe extern "C" fn _php_iconv_mime_encode(
                                 }
                                 _ => {}
                             }
-                            if !(in_left > 0 as size_t
+                            if !(php_zend_type_core::value_is_positive(in_left)
                                 && (executor_globals.delayed_oom.state
                                     as ::core::ffi::c_uint
                                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
@@ -4956,7 +4956,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
         {
             str_left = str_nbytes;
             loop {
-                if !(str_left > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(str_left)) {
                     current_block = 4050268373526174;
                     break;
                 }
@@ -5347,7 +5347,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                             current_block = 15652330335145281839;
                         } else {
                             scan_stat = 9 as ::core::ffi::c_uint;
-                            if str_left == 1 as size_t {
+                            if php_zend_type_core::value_is_one(str_left) {
                                 eos = 1 as ::core::ffi::c_int;
                                 current_block = 3765905844736281521;
                             } else {
@@ -5922,7 +5922,7 @@ pub unsafe extern "C" fn zif_iconv_strpos(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(offset) {
         err = _php_iconv_strlen(
             &raw mut haystk_len,
             &raw mut (*haystk).val as *mut ::core::ffi::c_char,
@@ -5941,7 +5941,7 @@ pub unsafe extern "C" fn zif_iconv_strpos(
             return;
         }
         offset = (offset as size_t).wrapping_add(haystk_len) as zend_long as zend_long;
-        if offset < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(offset) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be contained in argument #1 ($haystack)\0" as *const u8
@@ -6154,7 +6154,7 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(pzval.is_null()) {
             line_len = zval_get_long(pzval);
-            if line_len < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(line_len) {
                 line_len = 0 as zend_long;
             }
         }
@@ -6339,7 +6339,7 @@ pub unsafe extern "C" fn zif_iconv_mime_decode_headers(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     enc_str_tmp = &raw mut (*encoded_str).val as *mut ::core::ffi::c_char;
     enc_str_len_tmp = (*encoded_str).len;
-    while enc_str_len_tmp > 0 as size_t
+    while php_zend_type_core::value_is_positive(enc_str_len_tmp)
         && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             as ::core::ffi::c_int as ::core::ffi::c_long == 0
@@ -7067,11 +7067,11 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
         _emalloc(out_buf_size)
     }) as *mut ::core::ffi::c_char;
     pd = out_buf;
-    if (*self_0).stub_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*self_0).stub_len) {
         pt = &raw mut (*self_0).stub as *mut ::core::ffi::c_char;
         tcnt = (*self_0).stub_len;
         loop {
-            if !(tcnt > 0 as size_t) {
+            if !(php_zend_type_core::value_is_positive(tcnt)) {
                 current_block = 572715077006366937;
                 break;
             }
@@ -7098,7 +7098,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                     }
                     EINVAL => {
                         if php_zend_type_core::ptr_is_present(ps.is_null()) {
-                            if icnt > 0 as size_t {
+                            if php_zend_type_core::value_is_positive(icnt) {
                                 if (*self_0).stub_len
                                     >= ::core::mem::size_of::<[::core::ffi::c_char; 128]>()
                                         as usize
@@ -7297,7 +7297,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                 return FAILURE as ::core::ffi::c_int;
             }
             _ => {
-                if icnt > 0 as size_t {
+                if php_zend_type_core::value_is_positive(icnt) {
                     if (if php_zend_type_core::ptr_is_absent(ps.is_null()) {
                         iconv(
                             (*self_0).cd,

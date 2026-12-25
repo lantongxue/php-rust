@@ -61,8 +61,8 @@ pub unsafe extern "C" fn _bc_do_compare(
     if use_sign as ::core::ffi::c_int != 0
         && (*n1).n_sign as ::core::ffi::c_uint != (*n2).n_sign as ::core::ffi::c_uint
     {
-        if ((*n1).n_scale > scale || (*n2).n_scale > scale) && (*n1).n_len == 1 as size_t
-            && (*n2).n_len == 1 as size_t
+        if ((*n1).n_scale > scale || (*n2).n_scale > scale) && php_zend_type_core::value_is_one((*n1).n_len)
+            && php_zend_type_core::value_is_one((*n2).n_len)
             && *(*n1).n_value.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
             && *(*n2).n_value.offset(0 as ::core::ffi::c_int as isize)
@@ -119,14 +119,14 @@ pub unsafe extern "C" fn _bc_do_compare(
         n1ptr = n1ptr.offset(::core::mem::size_of::<BC_VECTOR>() as usize as isize);
         n2ptr = n2ptr.offset(::core::mem::size_of::<BC_VECTOR>() as usize as isize);
     }
-    while count > 0 as size_t
+    while php_zend_type_core::value_is_positive(count)
         && *n1ptr as ::core::ffi::c_int == *n2ptr as ::core::ffi::c_int
     {
         n1ptr = n1ptr.offset(1);
         n2ptr = n2ptr.offset(1);
         count = count.wrapping_sub(1);
     }
-    if count != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(count) {
         return bc_compare_get_result_val(
             *n1ptr as ::core::ffi::c_int > *n2ptr as ::core::ffi::c_int,
             use_sign,
@@ -136,7 +136,7 @@ pub unsafe extern "C" fn _bc_do_compare(
     if n1_scale != n2_scale {
         if n1_scale > n2_scale {
             count = n1_scale.wrapping_sub(n2_scale);
-            while count > 0 as size_t {
+            while php_zend_type_core::value_is_positive(count) {
                 let fresh0 = n1ptr;
                 n1ptr = n1ptr.offset(1);
                 if *fresh0 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
@@ -153,7 +153,7 @@ pub unsafe extern "C" fn _bc_do_compare(
             }
         } else {
             count = n2_scale.wrapping_sub(n1_scale);
-            while count > 0 as size_t {
+            while php_zend_type_core::value_is_positive(count) {
                 let fresh1 = n2ptr;
                 n2ptr = n2ptr.offset(1);
                 if *fresh1 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {

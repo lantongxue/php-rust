@@ -2225,7 +2225,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextFloat(
     let mut engine: php_random_algo_with_state = (*randomizer).engine;
     let mut result: uint64_t = 0;
     let mut total_size: size_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2523,7 +2523,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextInt(
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut engine: php_random_algo_with_state = (*randomizer).engine;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3360,7 +3360,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___serialize(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

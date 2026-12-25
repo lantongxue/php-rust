@@ -2652,12 +2652,12 @@ pub unsafe extern "C" fn zif_msg_get_queue(
     mq = sysvmsg_queue_from_obj((*return_value).value.obj as *mut zend_object);
     (*mq).key = key as key_t;
     (*mq).id = msgget(key as key_t, 0 as ::core::ffi::c_int) as zend_long;
-    if (*mq).id < 0 as zend_long {
+    if php_zend_type_core::value_is_negative((*mq).id) {
         (*mq).id = msgget(
             key as key_t,
             ((IPC_CREAT | IPC_EXCL) as zend_long | perms) as ::core::ffi::c_int,
         ) as zend_long;
-        if (*mq).id < 0 as zend_long {
+        if php_zend_type_core::value_is_negative((*mq).id) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2732,14 +2732,14 @@ pub unsafe extern "C" fn zif_msg_receive(
     {
         return;
     }
-    if maxsize <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(maxsize) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if flags != 0 as zend_long {
+    if php_zend_type_core::value_is_nonzero(flags) {
         if flags & PHP_MSG_EXCEPT as zend_long != 0 {
             realflags |= MSG_EXCEPT as zend_long;
         }

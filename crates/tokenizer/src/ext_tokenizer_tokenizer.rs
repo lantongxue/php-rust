@@ -3145,7 +3145,7 @@ pub unsafe extern "C" fn zim_PhpToken_is(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -3208,7 +3208,7 @@ pub unsafe extern "C" fn zim_PhpToken_isIgnorable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3235,7 +3235,7 @@ pub unsafe extern "C" fn zim_PhpToken_getTokenName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3277,7 +3277,7 @@ pub unsafe extern "C" fn zim_PhpToken___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3322,7 +3322,7 @@ unsafe extern "C" fn make_str(
     mut leng: size_t,
     mut interned_strings: *mut HashTable,
 ) -> *mut zend_string {
-    if leng == 1 as size_t {
+    if php_zend_type_core::value_is_one(leng) {
         return zend_one_char_string[*text.offset(0 as ::core::ffi::c_int as isize)
             as usize]
     } else if php_zend_type_core::ptr_is_present(interned_strings.is_null()) {
@@ -3796,7 +3796,7 @@ unsafe extern "C" fn on_event(
             let mut _z: *mut zval = ((*__ht).c2rust_unnamed.arPacked
                 as *mut ::core::ffi::c_char)
                 .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
-            while _idx > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_idx) {
                 _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize))
                     as *mut zval;
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)

@@ -2703,7 +2703,7 @@ unsafe extern "C" fn php_json_parser_object_update(
             return FAILURE as ::core::ffi::c_int;
         }
     } else {
-        if (*key).len > 0 as size_t
+        if php_zend_type_core::value_is_positive((*key).len)
             && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '\0' as i32

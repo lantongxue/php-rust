@@ -1069,7 +1069,7 @@ unsafe extern "C" fn ctype_fallback(
         zend_zval_type_name(c),
     );
     if zval_get_type(c) as ::core::ffi::c_int == IS_LONG {
-        if (*c).value.lval <= 255 as zend_long && (*c).value.lval >= 0 as zend_long {
+        if (*c).value.lval <= 255 as zend_long && php_zend_type_core::value_is_nonnegative((*c).value.lval) {
             (*return_value).u1.type_info = (if iswhat.expect("non-null function pointer")(
                 (*c).value.lval as ::core::ffi::c_int,
             ) != 0
@@ -1080,7 +1080,7 @@ unsafe extern "C" fn ctype_fallback(
             }) as uint32_t;
             return;
         } else if (*c).value.lval >= -(128 as ::core::ffi::c_int) as zend_long
-            && (*c).value.lval < 0 as zend_long
+            && php_zend_type_core::value_is_negative((*c).value.lval)
         {
             (*return_value).u1.type_info = (if iswhat.expect("non-null function pointer")(
                 (*c).value.lval as ::core::ffi::c_int + 256 as ::core::ffi::c_int,
@@ -1091,7 +1091,7 @@ unsafe extern "C" fn ctype_fallback(
                 IS_FALSE
             }) as uint32_t;
             return;
-        } else if (*c).value.lval >= 0 as zend_long {
+        } else if php_zend_type_core::value_is_nonnegative((*c).value.lval) {
             (*return_value).u1.type_info = (if allow_digits as ::core::ffi::c_int != 0 {
                 IS_TRUE
             } else {

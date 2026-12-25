@@ -2120,7 +2120,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 as ::core::ffi::c_int;
         }
         let mut __z_8: *mut zval = return_value;
-        let mut __s_2: *mut zend_string = if oldval == 0 as size_t {
+        let mut __s_2: *mut zend_string = if php_zend_type_core::value_is_zero(oldval) {
             zend_empty_string as *mut zend_string
         } else {
             zend_one_char_string[oldval as usize]
@@ -2252,7 +2252,7 @@ pub unsafe extern "C" fn zif_readline_clear_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2272,7 +2272,7 @@ pub unsafe extern "C" fn zif_readline_list_history(
     mut return_value: *mut zval,
 ) {
     let mut history: *mut *mut HIST_ENTRY = ::core::ptr::null_mut::<*mut HIST_ENTRY>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2651,7 +2651,7 @@ pub unsafe extern "C" fn zif_readline_callback_read_char(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2671,7 +2671,7 @@ pub unsafe extern "C" fn zif_readline_callback_handler_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2696,7 +2696,7 @@ pub unsafe extern "C" fn zif_readline_redisplay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2714,7 +2714,7 @@ pub unsafe extern "C" fn zif_readline_on_new_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

@@ -189,7 +189,7 @@ pub unsafe extern "C" fn bc_str2num(
                         fractional_end = fractional_end
                             .offset(-(str_scale.wrapping_sub(scale) as isize));
                         str_scale = scale;
-                        if str_scale > 0 as size_t {
+                        if php_zend_type_core::value_is_positive(str_scale) {
                             let mut fractional_new_end: *const ::core::ffi::c_char = bc_skip_zero_reverse(
                                 fractional_end,
                                 fractional_ptr,
@@ -218,7 +218,7 @@ pub unsafe extern "C" fn bc_str2num(
                     *num = bc_copy_num(bcmath_globals._zero_);
                     return true_0 != 0;
                 } else {
-                    if digits == 0 as size_t {
+                    if php_zend_type_core::value_is_zero(digits) {
                         zero_int = true_0 != 0;
                         digits = 1 as size_t;
                     }
@@ -246,7 +246,7 @@ pub unsafe extern "C" fn bc_str2num(
                         let mut integer_end: *const ::core::ffi::c_char = integer_ptr
                             .offset(digits as isize);
                         nptr = bc_copy_and_toggle_bcd(nptr, integer_ptr, integer_end);
-                        if str_scale > 0 as size_t {
+                        if php_zend_type_core::value_is_positive(str_scale) {
                             nptr = bc_copy_and_toggle_bcd(
                                 nptr,
                                 fractional_ptr,

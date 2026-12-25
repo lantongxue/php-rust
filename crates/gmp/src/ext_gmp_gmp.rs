@@ -2433,7 +2433,7 @@ unsafe extern "C" fn __gmpz_get_ui(mut __gmp_z: mpz_srcptr) -> ::core::ffi::c_ul
     let mut __gmp_p: mp_ptr = (*__gmp_z)._mp_d as mp_ptr;
     let mut __gmp_n: mp_size_t = (*__gmp_z)._mp_size as mp_size_t;
     let mut __gmp_l: mp_limb_t = *__gmp_p.offset(0 as ::core::ffi::c_int as isize);
-    return if __gmp_n != 0 as mp_size_t {
+    return if php_zend_type_core::value_is_nonzero(__gmp_n) {
         __gmp_l as ::core::ffi::c_ulong
     } else {
         0 as ::core::ffi::c_ulong
@@ -2453,8 +2453,8 @@ unsafe extern "C" fn __gmpz_perfect_square_p(
     let mut __gmp_asize: mp_size_t = 0;
     let mut __gmp_result: ::core::ffi::c_int = 0;
     __gmp_asize = (*__gmp_a)._mp_size as mp_size_t;
-    __gmp_result = (__gmp_asize >= 0 as mp_size_t) as ::core::ffi::c_int;
-    if ((__gmp_asize > 0 as mp_size_t) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
+    __gmp_result = (php_zend_type_core::value_is_nonnegative(__gmp_asize)) as ::core::ffi::c_int;
+    if ((php_zend_type_core::value_is_positive(__gmp_asize)) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         __gmp_result = __gmpn_perfect_square_p(
@@ -2469,12 +2469,12 @@ unsafe extern "C" fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
     let mut __gmp_usize: mp_size_t = 0;
     let mut __gmp_result: mp_bitcnt_t = 0;
     __gmp_usize = (*__gmp_u)._mp_size as mp_size_t;
-    __gmp_result = if __gmp_usize < 0 as mp_size_t {
+    __gmp_result = if php_zend_type_core::value_is_negative(__gmp_usize) {
         !(0 as ::core::ffi::c_int as mp_bitcnt_t)
     } else {
         0 as ::core::ffi::c_int as mp_bitcnt_t
     };
-    if ((__gmp_usize > 0 as mp_size_t) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
+    if ((php_zend_type_core::value_is_positive(__gmp_usize)) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         __gmp_result = __gmpn_popcount((*__gmp_u)._mp_d as mp_srcptr, __gmp_usize);
@@ -2996,7 +2996,7 @@ unsafe extern "C" fn shift_operator_helper(
     }
     match current_block {
         12800627514080957624 => {
-            if shift < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(shift) {
                 zend_throw_error(
                     zend_ce_value_error as *mut zend_class_entry,
                     b"%s must be greater than or equal to 0\0" as *const u8
@@ -3557,7 +3557,7 @@ unsafe extern "C" fn convert_zstr_to_gmp(
         && *num_str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '0' as i32
     {
-        if (base == 0 as zend_long || base == 16 as zend_long)
+        if (php_zend_type_core::value_is_zero(base) || base == 16 as zend_long)
             && (*num_str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'x' as i32
                 || *num_str.offset(1 as ::core::ffi::c_int as isize)
@@ -3565,7 +3565,7 @@ unsafe extern "C" fn convert_zstr_to_gmp(
         {
             base = 16 as zend_long;
             skip_lead = true_0 != 0;
-        } else if (base == 0 as zend_long || base == 8 as zend_long)
+        } else if (php_zend_type_core::value_is_zero(base) || base == 8 as zend_long)
             && (*num_str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'o' as i32
                 || *num_str.offset(1 as ::core::ffi::c_int as isize)
@@ -3573,7 +3573,7 @@ unsafe extern "C" fn convert_zstr_to_gmp(
         {
             base = 8 as zend_long;
             skip_lead = true_0 != 0;
-        } else if (base == 0 as zend_long || base == 2 as zend_long)
+        } else if (php_zend_type_core::value_is_zero(base) || base == 2 as zend_long)
             && (*num_str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'b' as i32
                 || *num_str.offset(1 as ::core::ffi::c_int as isize)
@@ -3594,7 +3594,7 @@ unsafe extern "C" fn convert_zstr_to_gmp(
         base as ::core::ffi::c_int,
     );
     if -(1 as ::core::ffi::c_int) == gmp_ret {
-        if arg_pos == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(arg_pos) {
             zend_value_error(
                 b"Number is not an integer string\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6558,7 +6558,7 @@ pub unsafe extern "C" fn zif_gmp_binomial(
         }
         return;
     }
-    if k < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(k) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -6679,7 +6679,7 @@ pub unsafe extern "C" fn zif_gmp_pow(
         }
         return;
     }
-    if exp < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(exp) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -7183,7 +7183,7 @@ pub unsafe extern "C" fn zif_gmp_root(
         }
         return;
     }
-    if nth <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(nth) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7328,7 +7328,7 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
         }
         return;
     }
-    if nth <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(nth) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 1\0" as *const u8
@@ -8588,7 +8588,7 @@ pub unsafe extern "C" fn zif_gmp_random_bits(
         return;
     }
     let maxbits: zend_long = INT_MAX as zend_long;
-    if bits <= 0 as zend_long || bits > maxbits {
+    if php_zend_type_core::value_is_nonpositive(bits) || bits > maxbits {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 1 and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8740,7 +8740,7 @@ pub unsafe extern "C" fn zif_gmp_random_range(
     __gmpz_add(gmpnum_result, gmpnum_result as mpz_srcptr, gmpnum_min as mpz_srcptr);
 }
 unsafe extern "C" fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
-    return index >= 0 as zend_long
+    return php_zend_type_core::value_is_nonnegative(index)
         && (index / GMP_NUMB_BITS as zend_long) < INT_MAX as zend_long;
 }
 #[no_mangle]
@@ -9519,7 +9519,7 @@ pub unsafe extern "C" fn zim_GMP___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

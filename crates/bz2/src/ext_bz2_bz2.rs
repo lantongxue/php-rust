@@ -2708,7 +2708,7 @@ unsafe extern "C" fn php_bz2iop_write(
             to_write,
         );
         if just_wrote < 0 as ::core::ffi::c_int {
-            if wrote == 0 as size_t {
+            if php_zend_type_core::value_is_zero(wrote) {
                 return just_wrote as ssize_t;
             }
             return wrote as ssize_t;
@@ -3240,7 +3240,7 @@ pub unsafe extern "C" fn zif_bzread(
         }
         return;
     }
-    if len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -3288,7 +3288,7 @@ pub unsafe extern "C" fn zif_bzopen(
     {
         return;
     }
-    if mode_len != 1 as size_t
+    if php_zend_type_core::value_is_not_one(mode_len)
         || *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 'r' as i32
             && *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -3335,7 +3335,7 @@ pub unsafe extern "C" fn zif_bzopen(
         }
         stream_mode_len = strlen(&raw mut (*stream).mode as *mut ::core::ffi::c_char);
         let mut primary_stream_mode: ::core::ffi::c_char = 0;
-        if stream_mode_len == 1 as size_t {
+        if php_zend_type_core::value_is_one(stream_mode_len) {
             primary_stream_mode = (*stream).mode[0 as ::core::ffi::c_int as usize];
         } else {
             's_241: {
@@ -3493,7 +3493,7 @@ pub unsafe extern "C" fn zif_bzcompress(
         return;
     }
     let mut block_size: ::core::ffi::c_int = zblock_size as ::core::ffi::c_int;
-    if zwork_factor < 0 as zend_long || zwork_factor > 250 as zend_long {
+    if php_zend_type_core::value_is_negative(zwork_factor) || zwork_factor > 250 as zend_long {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and 250\0" as *const u8 as *const ::core::ffi::c_char,

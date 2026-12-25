@@ -1018,7 +1018,7 @@ unsafe extern "C" fn _cal_easter(
             year = (1900 as ::core::ffi::c_int + b.tm_year) as zend_long;
         }
     }
-    if year <= 0 as zend_long || year > max_year {
+    if php_zend_type_core::value_is_nonpositive(year) || year > max_year {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 1 and %ld\0" as *const u8 as *const ::core::ffi::c_char,

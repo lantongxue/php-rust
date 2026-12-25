@@ -78,7 +78,7 @@ pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
         .offset(-(1 as ::core::ffi::c_int as isize));
     if (*n1).n_scale != min_scale {
         count = (*n1).n_scale.wrapping_sub(min_scale);
-        while count > 0 as size_t {
+        while php_zend_type_core::value_is_positive(count) {
             let fresh0 = n1ptr;
             n1ptr = n1ptr.offset(-1);
             let fresh1 = sumptr;
@@ -88,7 +88,7 @@ pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
         }
     } else {
         count = (*n2).n_scale.wrapping_sub(min_scale);
-        while count > 0 as size_t {
+        while php_zend_type_core::value_is_positive(count) {
             let fresh2 = n2ptr;
             n2ptr = n2ptr.offset(-1);
             let fresh3 = sumptr;
@@ -247,7 +247,7 @@ pub unsafe extern "C" fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
         .offset(-(1 as ::core::ffi::c_int as isize));
     if (*n1).n_scale != min_scale {
         count = (*n1).n_scale.wrapping_sub(min_scale);
-        while count > 0 as size_t {
+        while php_zend_type_core::value_is_positive(count) {
             let fresh7 = n1ptr;
             n1ptr = n1ptr.offset(-1);
             let fresh8 = diffptr;
@@ -257,7 +257,7 @@ pub unsafe extern "C" fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
         }
     } else {
         count = (*n2).n_scale.wrapping_sub(min_scale);
-        while count > 0 as size_t {
+        while php_zend_type_core::value_is_positive(count) {
             let fresh9 = n2ptr;
             n2ptr = n2ptr.offset(-1);
             val = (-(*fresh9 as ::core::ffi::c_int) as size_t).wrapping_sub(borrow)
@@ -354,7 +354,7 @@ pub unsafe extern "C" fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     }
     if diff_len != min_len {
         count = diff_len.wrapping_sub(min_len);
-        while count > 0 as size_t {
+        while php_zend_type_core::value_is_positive(count) {
             let fresh14 = n1ptr;
             n1ptr = n1ptr.offset(-1);
             val = (*fresh14 as size_t).wrapping_sub(borrow) as ::core::ffi::c_int;

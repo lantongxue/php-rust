@@ -2466,7 +2466,7 @@ unsafe extern "C" fn XXH3_hashLong_64b_withSeed_internal(
     mut f_scramble: XXH3_f_scrambleAcc,
     mut f_initSec: XXH3_f_initCustomSecret,
 ) -> XXH64_hash_t {
-    if seed == 0 as XXH64_hash_t {
+    if php_zend_type_core::value_is_zero(seed) {
         return XXH3_hashLong_64b_internal(
             input,
             len,
@@ -2630,7 +2630,7 @@ unsafe extern "C" fn XXH3_reset_internal(
     (*statePtr).acc[6 as ::core::ffi::c_int as usize] = XXH_PRIME64_5 as XXH64_hash_t;
     (*statePtr).acc[7 as ::core::ffi::c_int as usize] = XXH_PRIME32_1 as XXH64_hash_t;
     (*statePtr).seed = seed;
-    (*statePtr).useSeed = (seed != 0 as XXH64_hash_t) as ::core::ffi::c_int as XXH32_hash_t;
+    (*statePtr).useSeed = (php_zend_type_core::value_is_nonzero(seed)) as ::core::ffi::c_int as XXH32_hash_t;
     (*statePtr).extSecret = secret as *const ::core::ffi::c_uchar;
     (*statePtr).secretLimit = secretSize.wrapping_sub(XXH_STRIPE_LEN as size_t);
     (*statePtr).nbStripesPerBlock = (*statePtr)
@@ -2678,7 +2678,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSeed(
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
-    if seed == 0 as XXH64_hash_t {
+    if php_zend_type_core::value_is_zero(seed) {
         return XXH_INLINE_XXH3_64bits_reset(statePtr);
     }
     if seed != (*statePtr).seed || php_zend_type_core::ptr_is_present((*statePtr).extSecret.is_null()) {
@@ -3470,7 +3470,7 @@ unsafe extern "C" fn XXH3_hashLong_128b_withSeed_internal(
     mut f_scramble: XXH3_f_scrambleAcc,
     mut f_initSec: XXH3_f_initCustomSecret,
 ) -> XXH_NAMESPACEXXH128_hash_t {
-    if seed64 == 0 as XXH64_hash_t {
+    if php_zend_type_core::value_is_zero(seed64) {
         return XXH3_hashLong_128b_internal(
             input,
             len,

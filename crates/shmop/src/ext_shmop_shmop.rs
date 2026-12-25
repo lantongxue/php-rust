@@ -2255,7 +2255,7 @@ pub unsafe extern "C" fn zif_shmop_open(
     {
         return;
     }
-    if flags_len != 1 as size_t {
+    if php_zend_type_core::value_is_not_one(flags_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a valid access mode\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2381,7 +2381,7 @@ pub unsafe extern "C" fn zif_shmop_read(
         return;
     }
     shmop = shmop_from_obj((*shmid).value.obj as *mut zend_object);
-    if start < 0 as zend_long || start > (*shmop).size {
+    if php_zend_type_core::value_is_negative(start) || start > (*shmop).size {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and the segment size\0" as *const u8
@@ -2389,7 +2389,7 @@ pub unsafe extern "C" fn zif_shmop_read(
         );
         return;
     }
-    if count < 0 as zend_long || start > ZEND_LONG_MAX as zend_long - count
+    if php_zend_type_core::value_is_negative(count) || start > ZEND_LONG_MAX as zend_long - count
         || start + count > (*shmop).size
     {
         zend_argument_value_error(
@@ -2481,7 +2481,7 @@ pub unsafe extern "C" fn zif_shmop_write(
         );
         return;
     }
-    if offset < 0 as zend_long || offset > (*shmop).size {
+    if php_zend_type_core::value_is_negative(offset) || offset > (*shmop).size {
         zend_argument_value_error(
             3 as uint32_t,
             b"is out of range\0" as *const u8 as *const ::core::ffi::c_char,

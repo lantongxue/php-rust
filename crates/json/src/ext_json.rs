@@ -2674,7 +2674,7 @@ pub unsafe extern "C" fn zif_json_decode(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    if depth <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(depth) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2847,7 +2847,7 @@ pub unsafe extern "C" fn zif_json_validate(
         }
         return;
     }
-    if options != 0 as zend_long && options != PHP_JSON_INVALID_UTF8_IGNORE as zend_long {
+    if php_zend_type_core::value_is_nonzero(options) && options != PHP_JSON_INVALID_UTF8_IGNORE as zend_long {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be a valid flag (allowed flags: JSON_INVALID_UTF8_IGNORE)\0" as *const u8
@@ -2861,7 +2861,7 @@ pub unsafe extern "C" fn zif_json_validate(
         return;
     }
     json_globals.error_code = PHP_JSON_ERROR_NONE;
-    if depth <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(depth) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2888,7 +2888,7 @@ pub unsafe extern "C" fn zif_json_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2904,7 +2904,7 @@ pub unsafe extern "C" fn zif_json_last_error_msg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

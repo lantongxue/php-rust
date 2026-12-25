@@ -2616,7 +2616,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -2720,7 +2720,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
                 as *mut ::core::ffi::c_char)
                 .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize) as *mut zval;
             let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-            while _count_0 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count_0) {
                 let mut _z_0: *mut zval = __z_0;
                 if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z_0 = __z_0.offset(1);

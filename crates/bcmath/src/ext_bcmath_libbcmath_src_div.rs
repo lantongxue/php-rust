@@ -139,7 +139,7 @@ unsafe extern "C" fn bc_standard_div(
     let mut div_carry: BC_VECTOR = 0 as BC_VECTOR;
     let mut divisor_top_digits: size_t = divisor_len
         .wrapping_rem(BC_VECTOR_SIZE as size_t);
-    if divisor_top_digits == 0 as size_t {
+    if php_zend_type_core::value_is_zero(divisor_top_digits) {
         divisor_top_digits = BC_VECTOR_SIZE as size_t;
     }
     let mut high_part_shift: size_t = BC_POW_10_LUT[(BC_VECTOR_SIZE as size_t)
@@ -188,7 +188,7 @@ unsafe extern "C" fn bc_standard_div(
                 .offset(numerator_top_index.wrapping_sub(i) as isize);
             *fresh1 = (*fresh1)
                 .wrapping_add(div_carry.wrapping_mul(BC_VECTOR_BOUNDARY_NUM));
-            if quot_guess == 0 as BC_VECTOR {
+            if php_zend_type_core::value_is_zero(quot_guess) {
                 *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize) = 0
                     as BC_VECTOR;
                 div_carry = *numerator_vectors
@@ -334,7 +334,7 @@ unsafe extern "C" fn bc_do_div(
         .offset(divisor_size as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
     bc_convert_to_vector(divisor_vectors, divisor_end, divisor_size);
-    if divisor_arr_size == 1 as size_t {
+    if php_zend_type_core::value_is_one(divisor_arr_size) {
         bc_fast_div(
             numerator_vectors,
             numerator_arr_size,
@@ -510,7 +510,7 @@ pub unsafe extern "C" fn bc_divide(
                 if !(divisor_size > numerator_size) {
                     divisor_trailing_zeros = 0 as size_t;
                     let mut i: size_t = divisor_size.wrapping_sub(1 as size_t);
-                    while i > 0 as size_t {
+                    while php_zend_type_core::value_is_positive(i) {
                         if *divisorptr.offset(i as isize) as ::core::ffi::c_int
                             != 0 as ::core::ffi::c_int
                         {
@@ -541,7 +541,7 @@ pub unsafe extern "C" fn bc_divide(
                         .n_len
                         .wrapping_add((*numerator).n_scale)
                         .wrapping_sub(numerator_leading_zeros);
-                    if divisor_size == 1 as size_t
+                    if php_zend_type_core::value_is_one(divisor_size)
                         && *divisorptr as ::core::ffi::c_int == 1 as ::core::ffi::c_int
                     {
                         bc_divide_by_pow_10(
@@ -638,7 +638,7 @@ unsafe extern "C" fn bc_convert_to_vector(
     mut nlen: size_t,
 ) {
     let mut i: size_t = 0 as size_t;
-    while nlen > 0 as size_t {
+    while php_zend_type_core::value_is_positive(nlen) {
         let mut len: size_t = if 8 as size_t > nlen { nlen } else { 8 as size_t };
         *n_vector.offset(i as isize) = bc_partial_convert_to_vector(nend, len);
         nend = nend.offset(-(len as isize));
@@ -658,7 +658,7 @@ unsafe extern "C" fn bc_convert_to_vector_with_zero_pad(
         n_vector = n_vector.offset(1);
         zeros = zeros.wrapping_sub(BC_VECTOR_SIZE as size_t);
     }
-    if zeros > 0 as size_t {
+    if php_zend_type_core::value_is_positive(zeros) {
         *n_vector = 0 as BC_VECTOR;
         let mut digit_base_value: BC_VECTOR = BC_POW_10_LUT[zeros as usize];
         let mut len_to_write: size_t = if (8 as size_t).wrapping_sub(zeros) > nlen {
@@ -677,7 +677,7 @@ unsafe extern "C" fn bc_convert_to_vector_with_zero_pad(
         n_vector = n_vector.offset(1);
         nlen = nlen.wrapping_sub(len_to_write);
     }
-    if nlen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(nlen) {
         return;
     }
     bc_convert_to_vector(n_vector, nend, nlen);

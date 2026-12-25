@@ -70,16 +70,16 @@ pub unsafe extern "C" fn bc_raisemod(
     let mut modulus: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut parity: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut temp: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if (*base).n_scale != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*base).n_scale) {
         return BASE_HAS_FRACTIONAL;
     }
-    if (*expo).n_scale != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*expo).n_scale) {
         return EXPO_HAS_FRACTIONAL;
     }
     if bc_is_neg(expo) {
         return EXPO_IS_NEGATIVE;
     }
-    if (*mod_0).n_scale != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*mod_0).n_scale) {
         return MOD_HAS_FRACTIONAL;
     }
     if bc_is_zero(mod_0) {

@@ -2903,7 +2903,7 @@ pub unsafe extern "C" fn OnUpdateScale(
     let mut p: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut tmp: zend_long = 0;
     tmp = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if tmp < 0 as zend_long || tmp > INT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(tmp) || tmp > INT_MAX as zend_long {
         return FAILURE as ::core::ffi::c_int;
     }
     p = (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize)
@@ -2988,7 +2988,7 @@ unsafe extern "C" fn bcmath_check_scale(
     mut scale: zend_long,
     mut arg_num: uint32_t,
 ) -> zend_result {
-    if (scale < 0 as zend_long || scale > 2147483647 as zend_long) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_negative(scale) || scale > 2147483647 as zend_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
@@ -3054,7 +3054,7 @@ unsafe extern "C" fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32
             );
         }
         1 | 2 | 3 => {
-            if arg_num == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(arg_num) {
                 zend_value_error(
                     b"exponent is too large, the number of digits overflowed\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -4728,7 +4728,7 @@ pub unsafe extern "C" fn zif_bcpow(
             2 as uint32_t,
             b"is not well-formed\0" as *const u8 as *const ::core::ffi::c_char,
         );
-    } else if (*bc_exponent).n_scale != 0 as size_t {
+    } else if php_zend_type_core::value_is_nonzero((*bc_exponent).n_scale) {
         zend_argument_value_error(
             2 as uint32_t,
             b"cannot have a fractional part\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5772,7 +5772,7 @@ unsafe extern "C" fn bcmath_number_has_property(
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) {
-            return ((*intern).scale != 0 as size_t) as ::core::ffi::c_int;
+            return (php_zend_type_core::value_is_nonzero((*intern).scale)) as ::core::ffi::c_int;
         }
     }
     return (zend_string_equals(
@@ -6053,7 +6053,7 @@ unsafe extern "C" fn bcmath_number_pow_internal(
     mut auto_scale: bool,
     mut is_op: bool,
 ) -> zend_result {
-    if ((*n2).n_scale != 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero((*n2).n_scale)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if is_op {
             zend_value_error(
                 b"exponent cannot have a fractional part\0" as *const u8
@@ -7744,7 +7744,7 @@ unsafe extern "C" fn bcmath_number_floor_or_ceil(
     mut return_value: *mut zval,
     mut is_floor: bool,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7938,7 +7938,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7962,7 +7962,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

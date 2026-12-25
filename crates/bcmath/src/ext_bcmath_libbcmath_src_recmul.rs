@@ -250,7 +250,7 @@ pub unsafe extern "C" fn bc_multiply_vector(
     mut prod_vector: *mut BC_VECTOR,
     mut prod_arr_size: size_t,
 ) {
-    if n1_arr_size == 1 as size_t && n2_arr_size == 1 as size_t {
+    if php_zend_type_core::value_is_one(n1_arr_size) && php_zend_type_core::value_is_one(n2_arr_size) {
         *prod_vector.offset(0 as ::core::ffi::c_int as isize) = (*n1_vector)
             .wrapping_mul(*n2_vector);
         if prod_arr_size == 2 as size_t {
@@ -303,7 +303,7 @@ unsafe extern "C" fn bc_convert_to_vector(
     mut nlen: size_t,
 ) {
     let mut i: size_t = 0 as size_t;
-    while nlen > 0 as size_t {
+    while php_zend_type_core::value_is_positive(nlen) {
         let mut len: size_t = if 8 as size_t > nlen { nlen } else { 8 as size_t };
         *n_vector.offset(i as isize) = bc_partial_convert_to_vector(nend, len);
         nend = nend.offset(-(len as isize));

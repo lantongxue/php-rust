@@ -2246,7 +2246,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937_generate(
     let mut engine: php_random_algo_with_state =
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut bytes: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2290,7 +2290,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___serialize(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2489,7 +2489,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___debugInfo(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
