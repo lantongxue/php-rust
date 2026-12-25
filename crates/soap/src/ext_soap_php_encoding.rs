@@ -5531,7 +5531,7 @@ unsafe extern "C" fn find_encoder_by_type_name(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -7465,7 +7465,7 @@ unsafe extern "C" fn to_xml_double(
     (*__z).value.dval = zval_get_double(data);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     str = _safe_emalloc(
-        (if executor_globals.precision >= 0 as zend_long {
+        (if php_zend_type_core::value_is_nonnegative(executor_globals.precision) {
             executor_globals.precision
         } else {
             17 as zend_long
@@ -8083,7 +8083,7 @@ unsafe extern "C" fn model_to_zval_object(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -8404,7 +8404,7 @@ unsafe extern "C" fn to_zval_object_ex(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -8695,7 +8695,7 @@ unsafe extern "C" fn model_to_xml_object(
                                 ),
                         );
                     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         if !((zval_get_type(_z) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -8888,7 +8888,7 @@ unsafe extern "C" fn model_to_xml_object(
                         );
                     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count_0 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_0) {
                         if !((zval_get_type(_z_0) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -8933,7 +8933,7 @@ unsafe extern "C" fn model_to_xml_object(
                         ),
                 );
             let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked as *mut zval;
-            while _count_1 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count_1) {
                 if !((zval_get_type(_z_1) as ::core::ffi::c_int
                     == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0)
@@ -8977,7 +8977,7 @@ unsafe extern "C" fn model_to_xml_object(
                         ),
                 );
             let mut _z_2: *mut zval = (*__ht_2).c2rust_unnamed.arPacked as *mut zval;
-            while _count_2 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count_2) {
                 if !((zval_get_type(_z_2) as ::core::ffi::c_int
                     == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0)
@@ -9047,7 +9047,7 @@ unsafe extern "C" fn model_array_element(mut model: sdlContentModelPtr) -> sdlTy
                             ),
                     );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     if (zval_get_type(_z) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
@@ -9248,7 +9248,7 @@ unsafe extern "C" fn to_xml_object(
                             ),
                     );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0)
@@ -9333,7 +9333,7 @@ unsafe extern "C" fn to_xml_object(
                             ),
                     );
                 let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-                while _count_0 > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count_0) {
                     if !((zval_get_type(_z_0) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0)
@@ -9446,7 +9446,7 @@ unsafe extern "C" fn to_xml_object(
                 .offset((_idx as size_t).wrapping_mul(_size_1) as isize) as *mut zval;
             let mut _count_1: uint32_t = ((*__ht_1).nNumUsed as uint32_t)
                 .wrapping_sub(_idx);
-            while _count_1 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count_1) {
                 let mut _z_1: *mut zval = __z;
                 if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -9740,7 +9740,7 @@ unsafe extern "C" fn add_xml_array_elements(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -10174,7 +10174,7 @@ unsafe extern "C" fn to_xml_array(
                         as *mut zval;
                     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t)
                         .wrapping_sub(_idx);
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         let mut _z: *mut zval = __z_0;
                         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
                             != 0 as uint32_t
@@ -11710,7 +11710,7 @@ unsafe extern "C" fn to_xml_map(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -12246,7 +12246,7 @@ unsafe extern "C" fn to_xml_datetime_ex(
         }) as *mut ::core::ffi::c_char;
         loop {
             real_len = strftime(buf, buf_len, format, ta);
-            if !(real_len == buf_len || real_len == 0 as size_t) {
+            if !(real_len == buf_len || php_zend_type_core::value_is_zero(real_len)) {
                 break;
             }
             buf_len = buf_len.wrapping_mul(2 as size_t);
@@ -12514,7 +12514,7 @@ unsafe extern "C" fn to_xml_list(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
@@ -12563,7 +12563,7 @@ unsafe extern "C" fn to_xml_list(
                     ),
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -12577,7 +12577,7 @@ unsafe extern "C" fn to_xml_list(
                 if php_zend_type_core::ptr_is_present(dummy.is_null()) && php_zend_type_core::ptr_is_present((*dummy).children.is_null())
                     && !(*(*dummy).children).content.is_null()
                 {
-                    if php_zend_type_core::ptr_is_present(list.s.is_null()) && (*list.s).len != 0 as size_t {
+                    if php_zend_type_core::ptr_is_present(list.s.is_null()) && php_zend_type_core::value_is_nonzero((*list.s).len) {
                         smart_str_appendc(
                             &raw mut list,
                             ' ' as i32 as ::core::ffi::c_char,
@@ -12685,7 +12685,7 @@ unsafe extern "C" fn to_xml_list(
             if php_zend_type_core::ptr_is_present(dummy_0.is_null()) && php_zend_type_core::ptr_is_present((*dummy_0).children.is_null())
                 && !(*(*dummy_0).children).content.is_null()
             {
-                if php_zend_type_core::ptr_is_present(list_0.s.is_null()) && (*list_0.s).len != 0 as size_t {
+                if php_zend_type_core::ptr_is_present(list_0.s.is_null()) && php_zend_type_core::value_is_nonzero((*list_0.s).len) {
                     smart_str_appendc(
                         &raw mut list_0,
                         ' ' as i32 as ::core::ffi::c_char,
@@ -12834,7 +12834,7 @@ unsafe extern "C" fn to_xml_any(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -13414,7 +13414,7 @@ unsafe extern "C" fn get_array_type(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);

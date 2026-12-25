@@ -4359,7 +4359,7 @@ unsafe extern "C" fn cluster_node_is_master(
     mut c: *const redisCluster,
     mut node: *const redisClusterNode,
 ) -> zend_bool {
-    return (*node).slots.count > 0 as size_t
+    return php_zend_type_core::value_is_positive((*node).slots.count)
         || (*c).master[(*node).slot as usize] == node as *mut redisClusterNode;
 }
 #[inline(always)]
@@ -4557,7 +4557,7 @@ unsafe extern "C" fn cluster_reset_multi(mut c: *mut redisCluster) {
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -5525,7 +5525,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
         return;
     }
     if (*execute_data).This.u2.num_args < 2 as uint32_t || php_zend_type_core::ptr_is_absent(z_seeds.is_null()) {
-        if name_len == 0 as size_t {
+        if php_zend_type_core::value_is_zero(name_len) {
             zend_throw_exception(
                 redis_cluster_exception_ce,
                 b"You must specify a name or pass seeds!\0" as *const u8
@@ -5589,7 +5589,7 @@ pub unsafe extern "C" fn zim_RedisCluster_reconnect(
         }),
     ) as *mut ::core::ffi::c_char)
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7627,7 +7627,7 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -7897,7 +7897,7 @@ pub unsafe extern "C" fn zim_RedisCluster_spop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         cluster_process_kw_cmd(
             execute_data,
             return_value,
@@ -13592,7 +13592,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         cluster_process_kw_cmd(
             execute_data,
             return_value,
@@ -13677,7 +13677,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         cluster_process_kw_cmd(
             execute_data,
             return_value,
@@ -14490,7 +14490,7 @@ unsafe extern "C" fn redisSumNodeBytes(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -14522,7 +14522,7 @@ unsafe extern "C" fn redisClearNodeBytes(mut node: *mut redisClusterNode) {
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -14565,7 +14565,7 @@ pub unsafe extern "C" fn zim_RedisCluster_gettransferredbytes(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -14618,7 +14618,7 @@ pub unsafe extern "C" fn zim_RedisCluster_cleartransferredbytes(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -14854,7 +14854,7 @@ pub unsafe extern "C" fn zim_RedisCluster__masters(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -15156,7 +15156,7 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -15231,7 +15231,7 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
                 .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             loop {
-                if !(_count > 0 as uint32_t) {
+                if !(php_zend_type_core::value_is_positive(_count)) {
                     current_block = 1209030638129645089;
                     break;
                 }
@@ -15901,7 +15901,7 @@ unsafe extern "C" fn cluster_raw_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -16257,7 +16257,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
         hash = (*return_value).value.arr;
         num_ele = zend_hash_num_elements(hash) as ::core::ffi::c_long;
         redis_cmd_free(cmd);
-        if !((*(*c).flags).scan & REDIS_SCAN_RETRY != 0 && cursor != 0 as uint64_t
+        if !((*(*c).flags).scan & REDIS_SCAN_RETRY != 0 && php_zend_type_core::value_is_nonzero(cursor)
             && num_ele == 0 as ::core::ffi::c_long)
         {
             break;
@@ -16450,7 +16450,7 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
                             let mut _num_varargs: uint32_t = _num_args
                                 .wrapping_sub(_i)
                                 .wrapping_sub(0 as uint32_t);
-                            if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+                            if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
                             {
                                 argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -16847,7 +16847,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
         redis_cmd_free(cmd);
         num_ele = zend_hash_num_elements((*return_value).value.arr)
             as ::core::ffi::c_long;
-        if !((*(*c).flags).scan & REDIS_SCAN_RETRY != 0 && cursor != 0 as uint64_t
+        if !((*(*c).flags).scan & REDIS_SCAN_RETRY != 0 && php_zend_type_core::value_is_nonzero(cursor)
             && num_ele == 0 as ::core::ffi::c_long)
         {
             break;
@@ -17108,7 +17108,7 @@ pub unsafe extern "C" fn zim_RedisCluster_info(
                 let mut _num_varargs: uint32_t = _num_args
                     .wrapping_sub(_i)
                     .wrapping_sub(0 as uint32_t);
-                if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+                if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -18277,8 +18277,8 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
         }
         return;
     }
-    if numreplicas < 0 as zend_long || timeout < 0 as zend_long
-        || numlocal < 0 as zend_long
+    if php_zend_type_core::value_is_negative(numreplicas) || php_zend_type_core::value_is_negative(timeout)
+        || php_zend_type_core::value_is_negative(numlocal)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -20731,7 +20731,7 @@ unsafe extern "C" fn gperf_case_memcmp(
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> ::core::ffi::c_int {
-    while n > 0 as size_t {
+    while php_zend_type_core::value_is_positive(n) {
         let fresh0 = s1;
         s1 = s1.offset(1);
         let mut c1: ::core::ffi::c_uchar = gperf_downcase[*fresh0 as ::core::ffi::c_uchar

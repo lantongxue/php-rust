@@ -4210,7 +4210,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
     );
     while php_zend_type_core::value_is_nonzero(to_read) {
         let mut ret: ssize_t = _php_stream_read(net_stream, p as *mut ::core::ffi::c_char, to_read);
-        if ret <= 0 as ssize_t {
+        if php_zend_type_core::value_is_nonpositive(ret) {
             DBG_ERR_FMT(
                 b"Error while reading header from socket\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -4324,7 +4324,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
         let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
         let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
         _idx = (*__ht).nNumUsed;
-        while _idx > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_idx) {
             _p = _p.offset(-1);
             _z = &raw mut (*_p).val as *mut zval;
             if 0 as ::core::ffi::c_int != 0

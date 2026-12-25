@@ -2871,7 +2871,7 @@ unsafe extern "C" fn zend_memnistr(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
@@ -2892,7 +2892,7 @@ unsafe extern "C" fn zend_memnistr(
         ::core::ffi::c_char,
     >();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
-        let mut upper_search_length: size_t = (if needle_len == 1 as size_t
+        let mut upper_search_length: size_t = (if php_zend_type_core::value_is_one(needle_len)
             && php_zend_type_core::ptr_is_present(p_lower.is_null())
         {
             p_lower.offset_from(haystack) as ::core::ffi::c_long
@@ -2912,7 +2912,7 @@ unsafe extern "C" fn zend_memnistr(
     } else {
         p_upper
     };
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return p;
     }
     let needle_end_lower: ::core::ffi::c_char = zend_tolower_map[*needle
@@ -4258,7 +4258,7 @@ pub unsafe extern "C" fn phar_destroy_phar_data(mut phar: *mut phar_archive_data
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -4668,7 +4668,7 @@ unsafe extern "C" fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data)
     }) as *mut zval;
     if php_zend_type_core::ptr_is_present(count.is_null()) {
         (*count).value.lval -= 1;
-        if (*count).value.lval > 0 as zend_long {
+        if php_zend_type_core::value_is_positive((*count).value.lval) {
             return;
         }
         zend_hash_index_del((*phar).fp_refs, fp as uintptr_t as zend_ulong);
@@ -5309,7 +5309,7 @@ unsafe extern "C" fn phar_parse_pharfile(
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
     buffer = buffer.offset(4 as ::core::ffi::c_int as isize);
-    if manifest_count == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(manifest_count) {
         _efree(savebuf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(mydata.is_null()) {
             phar_destroy_phar_data(mydata);
@@ -6222,7 +6222,7 @@ unsafe extern "C" fn phar_parse_pharfile(
             ::core::mem::size_of::<uint32_t>() as size_t,
         );
         buffer = buffer.offset(4 as ::core::ffi::c_int as isize);
-        if filename_len == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(filename_len) {
             _efree(savebuf as *mut ::core::ffi::c_void);
             if php_zend_type_core::ptr_is_present(mydata.is_null()) {
                 phar_destroy_phar_data(mydata);
@@ -7633,7 +7633,7 @@ unsafe extern "C" fn phar_open_from_fp(
                 }
             }
         }
-        if got > 0 as ssize_t
+        if php_zend_type_core::value_is_positive(got)
             && {
                 pos = zend_memnistr(
                     &raw mut buffer as *mut ::core::ffi::c_char,
@@ -8508,7 +8508,7 @@ pub unsafe extern "C" fn phar_fix_filepath(
                 } else if newpath_len > 1 as size_t {
                     newpath_len = newpath_len.wrapping_sub(1);
                 }
-            } else if !(ptr_length == 1 as size_t
+            } else if !(php_zend_type_core::value_is_one(ptr_length)
                 && *tok.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '.' as i32)
             {

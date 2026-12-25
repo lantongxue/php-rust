@@ -3804,8 +3804,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_send_pub(
         p = p.offset(to_be_sent as isize);
         left = left.wrapping_sub(to_be_sent);
         packets_sent = packets_sent.wrapping_add(1);
-        if !(bytes_sent > 0 as ssize_t
-            && (left > 0 as size_t || to_be_sent == MYSQLND_MAX_PACKET_SIZE as size_t))
+        if !(php_zend_type_core::value_is_positive(bytes_sent)
+            && (php_zend_type_core::value_is_positive(left) || to_be_sent == MYSQLND_MAX_PACKET_SIZE as size_t))
         {
             break;
         }
@@ -3867,7 +3867,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_send_pub(
             .m_efree
             .expect("non-null function pointer")(compress_buf as *mut ::core::ffi::c_void);
     }
-    if bytes_sent <= 0 as ssize_t {
+    if php_zend_type_core::value_is_nonpositive(bytes_sent) {
         DBG_ERR_FMT(
             b"Can't %zu send bytes\0" as *const u8 as *const ::core::ffi::c_char,
             count,

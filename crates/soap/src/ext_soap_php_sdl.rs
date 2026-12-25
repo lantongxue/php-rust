@@ -5051,7 +5051,7 @@ unsafe extern "C" fn wsdl_soap_binding_body(
                                 ),
                         );
                     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         if !((zval_get_type(_z) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -6017,7 +6017,7 @@ unsafe extern "C" fn load_wsdl(
         load_wsdl_ex(this_ptr, struri, &raw mut ctx, false_0 != 0);
         schema_pass2(&raw mut ctx);
         let mut n: uint32_t = zend_hash_num_elements(&raw mut ctx.services);
-        if n == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(n) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing WSDL: Couldn't bind to service\0" as *const u8
@@ -8586,7 +8586,7 @@ unsafe extern "C" fn sdl_deserialize_attribute(
         | (*(*in_0).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int) as size_t;
     *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         (*attr).extraAttributes = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -8664,7 +8664,7 @@ unsafe extern "C" fn sdl_deserialize_attribute(
             Some(delete_extra_attribute as unsafe extern "C" fn(*mut zval) -> ()),
             0 as ::core::ffi::c_int != 0,
         );
-        while i > 0 as size_t {
+        while php_zend_type_core::value_is_positive(i) {
             let mut x: sdlExtraAttributePtr = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlExtraAttribute>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -9292,7 +9292,7 @@ unsafe extern "C" fn sdl_deserialize_model(
                 Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
                 0 as ::core::ffi::c_int != 0,
             );
-            while i > 0 as size_t {
+            while php_zend_type_core::value_is_positive(i) {
                 let mut x: sdlContentModelPtr = sdl_deserialize_model(
                     types,
                     elements,
@@ -9469,7 +9469,7 @@ unsafe extern "C" fn sdl_deserialize_type(
             | (*(*in_0).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
                 << 24 as ::core::ffi::c_int) as size_t;
         *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-        if i > 0 as size_t {
+        if php_zend_type_core::value_is_positive(i) {
             (*(*type_0).restrictions).enumeration = (if 0 != 0 {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -9549,7 +9549,7 @@ unsafe extern "C" fn sdl_deserialize_type(
                 ),
                 0 as ::core::ffi::c_int != 0,
             );
-            while i > 0 as size_t {
+            while php_zend_type_core::value_is_positive(i) {
                 let mut x: sdlRestrictionCharPtr = sdl_deserialize_resriction_char(in_0);
                 sdl_deserialize_key(
                     (*(*type_0).restrictions).enumeration,
@@ -9573,7 +9573,7 @@ unsafe extern "C" fn sdl_deserialize_type(
         | (*(*in_0).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int) as size_t;
     *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         elements = _safe_emalloc(
             i.wrapping_add(1 as size_t),
             ::core::mem::size_of::<sdlTypePtr>() as size_t,
@@ -9658,7 +9658,7 @@ unsafe extern "C" fn sdl_deserialize_type(
             Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
             0 as ::core::ffi::c_int != 0,
         );
-        while i > 0 as size_t {
+        while php_zend_type_core::value_is_positive(i) {
             let mut t: sdlTypePtr = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -9751,7 +9751,7 @@ unsafe extern "C" fn sdl_deserialize_type(
         | (*(*in_0).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int) as size_t;
     *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         (*type_0).attributes = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -9829,7 +9829,7 @@ unsafe extern "C" fn sdl_deserialize_type(
             Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
             0 as ::core::ffi::c_int != 0,
         );
-        while i > 0 as size_t {
+        while php_zend_type_core::value_is_positive(i) {
             let mut attr: sdlAttributePtr = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlAttribute>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -10174,7 +10174,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
         | (*(*in_0).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int) as size_t;
     *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         (*body).headers = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -10252,7 +10252,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
             Some(delete_header as unsafe extern "C" fn(*mut zval) -> ()),
             0 as ::core::ffi::c_int != 0,
         );
-        while i > 0 as size_t {
+        while php_zend_type_core::value_is_positive(i) {
             let mut tmp: sdlSoapBindingFunctionHeaderPtr = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlSoapBindingFunctionHeader>() as usize
                     <= 8 as usize
@@ -10445,7 +10445,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
                 | (*(*in_0).offset(3 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_uint) << 24 as ::core::ffi::c_int) as size_t;
             *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-            if j > 0 as size_t {
+            if php_zend_type_core::value_is_positive(j) {
                 (*tmp).headerfaults = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -10572,7 +10572,7 @@ unsafe extern "C" fn sdl_deserialize_soap_body(
                     Some(delete_header as unsafe extern "C" fn(*mut zval) -> ()),
                     0 as ::core::ffi::c_int != 0,
                 );
-                while j > 0 as size_t {
+                while php_zend_type_core::value_is_positive(j) {
                     let mut tmp2: sdlSoapBindingFunctionHeaderPtr = (if 0 != 0 {
                         if ::core::mem::size_of::<sdlSoapBindingFunctionHeader>()
                             as usize <= 8 as usize
@@ -10784,7 +10784,7 @@ unsafe extern "C" fn sdl_deserialize_parameters(
         | (*(*in_0).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int) as size_t;
     *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
-    if i == 0 as size_t {
+    if php_zend_type_core::value_is_zero(i) {
         return ::core::ptr::null_mut::<HashTable>();
     }
     ht = (if 0 != 0 {
@@ -10863,7 +10863,7 @@ unsafe extern "C" fn sdl_deserialize_parameters(
         Some(delete_parameter as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    while i > 0 as size_t {
+    while php_zend_type_core::value_is_positive(i) {
         let mut param: sdlParamPtr = (if 0 != 0 {
             if ::core::mem::size_of::<sdlParam>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -13088,7 +13088,7 @@ unsafe extern "C" fn sdl_serialize_string(
             out,
             (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
         );
-        if i > 0 as size_t {
+        if php_zend_type_core::value_is_positive(i) {
             smart_str_appendl(out, str, i);
         }
     } else {
@@ -13347,7 +13347,7 @@ unsafe extern "C" fn sdl_serialize_attribute(
         out,
         (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
     );
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         let mut tmp: sdlExtraAttributePtr = ::core::ptr::null_mut::<
             _sdlExtraAttribute,
         >();
@@ -13460,7 +13460,7 @@ unsafe extern "C" fn sdl_serialize_model(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -13571,7 +13571,7 @@ unsafe extern "C" fn sdl_serialize_type(
             out,
             (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
         );
-        if i > 0 as size_t {
+        if php_zend_type_core::value_is_positive(i) {
             let mut tmp: sdlRestrictionCharPtr = ::core::ptr::null_mut::<
                 _sdlRestrictionChar,
             >();
@@ -13624,7 +13624,7 @@ unsafe extern "C" fn sdl_serialize_type(
         out,
         (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
     );
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         let mut tmp_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut key_0: *const zend_string = ::core::ptr::null::<zend_string>();
         let mut zv: zval = _zval_struct {
@@ -13721,7 +13721,7 @@ unsafe extern "C" fn sdl_serialize_type(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -13778,7 +13778,7 @@ unsafe extern "C" fn sdl_serialize_type(
         out,
         (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
     );
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         let mut tmp_1: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
         let mut key_1: *const zend_string = ::core::ptr::null::<zend_string>();
         let mut __ht_1: *const HashTable = (*type_0).attributes;
@@ -13798,7 +13798,7 @@ unsafe extern "C" fn sdl_serialize_type(
             as *mut ::core::ffi::c_char)
             .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize) as *mut zval;
         let mut _count_0: uint32_t = (*__ht_1).nNumUsed.wrapping_sub(_idx_0);
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             let mut _z_1: *mut zval = __z_1;
             if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_1 = __z_1.offset(1);
@@ -13891,7 +13891,7 @@ unsafe extern "C" fn sdl_serialize_parameters(
         out,
         (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
     );
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         let mut tmp: sdlParamPtr = ::core::ptr::null_mut::<_sdlParam>();
         let mut key: *const zend_string = ::core::ptr::null::<zend_string>();
         let mut __ht: *const HashTable = ht;
@@ -13911,7 +13911,7 @@ unsafe extern "C" fn sdl_serialize_parameters(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -13995,7 +13995,7 @@ unsafe extern "C" fn sdl_serialize_soap_body(
         out,
         (i >> 24 as ::core::ffi::c_int & 0xff as size_t) as ::core::ffi::c_char,
     );
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         let mut tmp: sdlSoapBindingFunctionHeaderPtr = ::core::ptr::null_mut::<
             _sdlSoapBindingFunctionHeader,
         >();
@@ -14053,7 +14053,7 @@ unsafe extern "C" fn sdl_serialize_soap_body(
                     (j >> 24 as ::core::ffi::c_int & 0xff as size_t)
                         as ::core::ffi::c_char,
                 );
-                if j > 0 as size_t {
+                if php_zend_type_core::value_is_positive(j) {
                     let mut tmp2: sdlSoapBindingFunctionHeaderPtr = ::core::ptr::null_mut::<
                         _sdlSoapBindingFunctionHeader,
                     >();
@@ -14368,7 +14368,7 @@ unsafe extern "C" fn add_sdl_to_cache(
                     ),
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -14491,7 +14491,7 @@ unsafe extern "C" fn add_sdl_to_cache(
                     ),
             );
         let mut _z_2: *mut zval = (*__ht_2).c2rust_unnamed.arPacked as *mut zval;
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -14586,7 +14586,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size_1) as isize) as *mut zval;
         let mut _count_1: uint32_t = (*__ht_4).nNumUsed.wrapping_sub(_idx);
-        while _count_1 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_1) {
             let mut _z_4: *mut zval = __z_4;
             if (*__ht_4).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_4 = __z_4.offset(1);
@@ -14675,7 +14675,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             as *mut ::core::ffi::c_char)
             .offset((_idx_0 as size_t).wrapping_mul(_size_2) as isize) as *mut zval;
         let mut _count_2: uint32_t = (*__ht_6).nNumUsed.wrapping_sub(_idx_0);
-        while _count_2 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_2) {
             let mut _z_6: *mut zval = __z_5;
             if (*__ht_6).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_5 = __z_5.offset(1);
@@ -14863,7 +14863,7 @@ unsafe extern "C" fn add_sdl_to_cache(
                             ((*binding_num_0).value.lval >> 24 as ::core::ffi::c_int
                                 & 0xff as zend_long) as ::core::ffi::c_char,
                         );
-                        if (*binding_num_0).value.lval >= 0 as zend_long {
+                        if php_zend_type_core::value_is_nonnegative((*binding_num_0).value.lval) {
                             if (*(*tmp_8).binding).bindingType as ::core::ffi::c_uint
                                 == BINDING_SOAP as ::core::ffi::c_int as ::core::ffi::c_uint
                                 && php_zend_type_core::ptr_is_present((*tmp_8).bindingAttributes.is_null())
@@ -15334,7 +15334,7 @@ unsafe extern "C" fn make_persistent_sdl_parameters(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -15646,7 +15646,7 @@ unsafe extern "C" fn make_persistent_sdl_model(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -15869,7 +15869,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -15944,7 +15944,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
             as *mut ::core::ffi::c_char)
             .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize) as *mut zval;
         let mut _count_0: uint32_t = (*__ht_1).nNumUsed.wrapping_sub(_idx_0);
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             let mut _z_1: *mut zval = __z_0;
             if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_0 = __z_0.offset(1);
@@ -16334,7 +16334,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -16475,7 +16475,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut ::core::ffi::c_char)
             .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize) as *mut zval;
         let mut _count_0: uint32_t = (*__ht_2).nNumUsed.wrapping_sub(_idx_0);
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             let mut _z_2: *mut zval = __z_0;
             if (*__ht_2).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_0 = __z_0.offset(1);
@@ -16542,7 +16542,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
                     ),
             );
         let mut _z_3: *mut zval = (*__ht_3).c2rust_unnamed.arPacked as *mut zval;
-        while _count_1 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_1) {
             if !((zval_get_type(_z_3) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -16575,7 +16575,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
                     ),
             );
         let mut _z_4: *mut zval = (*__ht_4).c2rust_unnamed.arPacked as *mut zval;
-        while _count_2 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_2) {
             if !((zval_get_type(_z_4) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -17549,7 +17549,7 @@ pub unsafe extern "C" fn get_sdl(
                         .wrapping_sub(1 as size_t),
                 );
             }
-            if php_zend_type_core::ptr_is_present(headers.s.is_null()) && (*headers.s).len > 0 as size_t {
+            if php_zend_type_core::ptr_is_present(headers.s.is_null()) && php_zend_type_core::value_is_positive((*headers.s).len) {
                 let mut str_headers: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -17630,7 +17630,7 @@ pub unsafe extern "C" fn get_sdl(
                     Some(delete_psdl as unsafe extern "C" fn(*mut zval) -> ()),
                     1 as ::core::ffi::c_int != 0,
                 );
-            } else if soap_globals.cache_limit > 0 as zend_long
+            } else if php_zend_type_core::value_is_positive(soap_globals.cache_limit)
                 && soap_globals.cache_limit
                     <= zend_hash_num_elements(soap_globals.mem_cache) as zend_long
             {

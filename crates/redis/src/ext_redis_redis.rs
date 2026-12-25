@@ -5098,7 +5098,7 @@ unsafe extern "C" fn redis_random_hex_bytes(
         zend_string_release(s as *mut zend_string);
         return;
     }
-    while rem > 0 as ssize_t {
+    while php_zend_type_core::value_is_positive(rem) {
         clen = ap_php_snprintf(
             &raw mut chunk as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t,
@@ -5280,7 +5280,7 @@ unsafe extern "C" fn redis_bless_scan_parse_reply(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -5597,7 +5597,7 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_current(
     mut return_value: *mut zval,
 ) {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5669,7 +5669,7 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_key(
             ::core::ptr::null_mut::<zval>()
         },
     );
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5696,7 +5696,7 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_next(
             ::core::ptr::null_mut::<zval>()
         },
     );
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5722,13 +5722,13 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_rewind(
             ::core::ptr::null_mut::<zval>()
         },
     );
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*scan).index == 0 as zend_long
+    if php_zend_type_core::value_is_zero((*scan).index)
         && ((*scan).more as ::core::ffi::c_int != 0
             || zval_get_type(&raw mut (*scan).page) as ::core::ffi::c_int == IS_ARRAY
                 && !zend_hash_get_current_data_ex(
@@ -5758,7 +5758,7 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -6024,7 +6024,7 @@ pub unsafe extern "C" fn zim_Redis___destruct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6404,13 +6404,13 @@ pub unsafe extern "C" fn redis_connect(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if retry_interval < 0 as zend_long || retry_interval > INT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(retry_interval) || retry_interval > INT_MAX as zend_long {
         zend_value_error(
             b"Invalid retry interval\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    af_unix = (host_len > 0 as size_t
+    af_unix = (php_zend_type_core::value_is_positive(host_len)
         && *host.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
         || host_len > 6 as size_t
@@ -6811,7 +6811,7 @@ pub unsafe extern "C" fn zim_Redis_close(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -6835,7 +6835,7 @@ pub unsafe extern "C" fn zim_Redis_reconnect(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7049,7 +7049,7 @@ pub unsafe extern "C" fn zim_Redis_sPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         redis_process_kw_cmd(
             execute_data,
             return_value,
@@ -7356,7 +7356,7 @@ unsafe extern "C" fn generic_sort_cmd(
         }
         return ::core::ptr::null_mut::<RedisCmd>();
     }
-    if (*key).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*key).len) {
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     cmd = redis_cmd_create(
@@ -7378,7 +7378,7 @@ unsafe extern "C" fn generic_sort_cmd(
         );
         redis_cmd_cat_zstr(cmd, pattern);
     }
-    if offset >= 0 as zend_long && count >= 0 as zend_long {
+    if php_zend_type_core::value_is_nonnegative(offset) && php_zend_type_core::value_is_nonnegative(count) {
         redis_cmd_cat_str(
             cmd,
             b"LIMIT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7402,7 +7402,7 @@ unsafe extern "C" fn generic_sort_cmd(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -7468,7 +7468,7 @@ pub unsafe extern "C" fn zim_Redis_zPopMax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         redis_process_kw_cmd(
             execute_data,
             return_value,
@@ -7533,7 +7533,7 @@ pub unsafe extern "C" fn zim_Redis_zPopMin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         redis_process_kw_cmd(
             execute_data,
             return_value,
@@ -7810,7 +7810,7 @@ pub unsafe extern "C" fn zim_Redis_discard(
 ) {
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7918,7 +7918,7 @@ pub unsafe extern "C" fn zim_Redis_exec(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8021,7 +8021,7 @@ pub unsafe extern "C" fn zim_Redis_exec(
         }
     }
     if redis_sock_is_pipeline(redis_sock) {
-        if (*redis_sock).pipeline_cmd.len == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*redis_sock).pipeline_cmd.len) {
             let mut __z_0: *mut zval = &raw mut z_ret;
             (*__z_0).value.arr = &raw const zend_empty_array as *mut zend_array
                 as *mut zend_array;
@@ -8268,7 +8268,7 @@ pub unsafe extern "C" fn zim_Redis_pipeline(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8587,7 +8587,7 @@ pub unsafe extern "C" fn zim_Redis_getLastError(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8626,7 +8626,7 @@ pub unsafe extern "C" fn zim_Redis_clearLastError(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8655,7 +8655,7 @@ pub unsafe extern "C" fn zim_Redis_getMode(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8695,7 +8695,7 @@ pub unsafe extern "C" fn zim_Redis_isConnected(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8735,7 +8735,7 @@ pub unsafe extern "C" fn zim_Redis_getHost(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8763,7 +8763,7 @@ pub unsafe extern "C" fn zim_Redis_getPort(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8922,7 +8922,7 @@ pub unsafe extern "C" fn zim_Redis_getDBNum(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -9001,7 +9001,7 @@ pub unsafe extern "C" fn zim_Redis_getTimeout(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -9024,7 +9024,7 @@ pub unsafe extern "C" fn zim_Redis_getReadTimeout(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -9047,7 +9047,7 @@ pub unsafe extern "C" fn zim_Redis_getPersistentID(
     mut return_value: *mut zval,
 ) {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -9081,7 +9081,7 @@ pub unsafe extern "C" fn zim_Redis_getAuth(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -9204,7 +9204,7 @@ unsafe extern "C" fn redis_rawcommand_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -9244,7 +9244,7 @@ unsafe extern "C" fn redis_build_scan_cmd(
         ::core::ptr::null_mut::<RedisSock>(),
         type_0,
     );
-    if php_zend_type_core::ptr_is_present(key.is_null()) && (*key).len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(key.is_null()) && php_zend_type_core::value_is_positive((*key).len) {
         redis_cmd_cat_zstr(cmd, key);
     }
     redis_scan_cmd_append(
@@ -9595,7 +9595,7 @@ pub unsafe extern "C" fn generic_scan_cmd(
         hash = (*return_value).value.arr as *mut HashTable;
         num_elements = zend_hash_num_elements(hash) as ::core::ffi::c_int;
         redis_cmd_free(cmd);
-        if !((*redis_sock).scan & REDIS_SCAN_RETRY != 0 && cursor != 0 as uint64_t
+        if !((*redis_sock).scan & REDIS_SCAN_RETRY != 0 && php_zend_type_core::value_is_nonzero(cursor)
             && num_elements == 0 as ::core::ffi::c_int)
         {
             break;

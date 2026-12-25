@@ -4250,7 +4250,7 @@ unsafe extern "C" fn phar_path_is_magic_phar_ex(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> bool {
-    if path_len > 0 as size_t
+    if php_zend_type_core::value_is_positive(path_len)
         && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
     {
@@ -4802,7 +4802,7 @@ unsafe extern "C" fn phar_file_action(
                         (*info).uncompressed_filesize as zend_off_t - position
                     }) as size_t,
                 ) as size_t;
-                if !(got > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(got)) {
                     continue;
                 }
                 php_output_write(&raw mut buf as *mut ::core::ffi::c_char, got);
@@ -5976,7 +5976,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
     }
     match current_block {
         13303144130133872306 => {
-            if rewrite_fci.size != 0 as size_t {
+            if php_zend_type_core::value_is_nonzero(rewrite_fci.size) {
                 let mut params: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6085,7 +6085,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                 );
             }
             if php_zend_type_core::value_is_zero(entry_len)
-                || entry_len == 1 as size_t
+                || php_zend_type_core::value_is_one(entry_len)
                     && *entry.offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int == '/' as i32
             {
@@ -6381,7 +6381,7 @@ pub unsafe extern "C" fn zim_Phar_mungServer(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6434,7 +6434,7 @@ pub unsafe extern "C" fn zim_Phar_interceptFileFuncs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6592,7 +6592,7 @@ pub unsafe extern "C" fn zim_Phar_apiVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6665,7 +6665,7 @@ pub unsafe extern "C" fn zim_Phar_canWrite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6985,7 +6985,7 @@ pub unsafe extern "C" fn zim_Phar_getSupportedSignatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7049,7 +7049,7 @@ pub unsafe extern "C" fn zim_Phar_getSupportedCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7237,7 +7237,7 @@ pub unsafe extern "C" fn zim_Phar___destruct(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7633,7 +7633,7 @@ unsafe extern "C" fn phar_build(
                     }
                 {
                     str_key_len = fname_len.wrapping_sub(base_len);
-                    if str_key_len <= 0 as size_t {
+                    if php_zend_type_core::value_is_nonpositive(str_key_len) {
                         if php_zend_type_core::ptr_is_present(save.is_null()) {
                             _efree(save as *mut ::core::ffi::c_void);
                             _efree(temp as *mut ::core::ffi::c_void);
@@ -7998,7 +7998,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         return;
     }
     zval_ptr_dtor(&raw mut iter);
-    if php_zend_type_core::ptr_is_present(regex.is_null()) && (*regex).len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(regex.is_null()) && php_zend_type_core::value_is_positive((*regex).len) {
         apply_reg = 1 as ::core::ffi::c_int != 0;
         if SUCCESS as ::core::ffi::c_int
             != object_init_ex(&raw mut regexiter, spl_ce_RegexIterator)
@@ -9457,7 +9457,7 @@ pub unsafe extern "C" fn zim_Phar_isCompressed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -9520,7 +9520,7 @@ pub unsafe extern "C" fn zim_Phar_isWritable(
             __glibc_reserved: [0; 3],
         },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -9672,7 +9672,7 @@ pub unsafe extern "C" fn zim_Phar_getAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -9716,7 +9716,7 @@ pub unsafe extern "C" fn zim_Phar_getPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -9969,7 +9969,7 @@ pub unsafe extern "C" fn zim_Phar_getVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10010,7 +10010,7 @@ pub unsafe extern "C" fn zim_Phar_startBuffering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10042,7 +10042,7 @@ pub unsafe extern "C" fn zim_Phar_isBuffering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10083,7 +10083,7 @@ pub unsafe extern "C" fn zim_Phar_stopBuffering(
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10231,7 +10231,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
             let mut stub_file_content: *mut zend_string = ::core::ptr::null_mut::<
                 zend_string,
             >();
-            if len > 0 as zend_long {
+            if php_zend_type_core::value_is_positive(len) {
                 stub_file_content = _php_stream_copy_to_mem(
                     stream,
                     len as size_t,
@@ -10541,7 +10541,7 @@ pub unsafe extern "C" fn zim_Phar_getSignature(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10659,7 +10659,7 @@ pub unsafe extern "C" fn zim_Phar_getModified(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -11146,7 +11146,7 @@ pub unsafe extern "C" fn zim_Phar_decompressFiles(
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12268,7 +12268,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
         php_stream_filter,
     >();
     let mut stub: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12442,7 +12442,7 @@ pub unsafe extern "C" fn zim_Phar_hasMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12712,7 +12712,7 @@ pub unsafe extern "C" fn zim_Phar_delMetadata(
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13242,7 +13242,7 @@ unsafe extern "C" fn extract_helper(
             }
             _p = _p.offset(1);
         }
-    } else if (*search).len > 0 as size_t
+    } else if php_zend_type_core::value_is_positive((*search).len)
         && '/' as i32
             == *(&raw mut (*search).val as *mut ::core::ffi::c_char)
                 .offset((*search).len.wrapping_sub(1 as size_t) as isize)
@@ -13578,7 +13578,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -13852,7 +13852,7 @@ pub unsafe extern "C" fn zim_PharFileInfo___destruct(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13885,7 +13885,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getCompressedSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14001,7 +14001,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getCRC32(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14055,7 +14055,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_isCRCChecked(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14093,7 +14093,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getPharFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14228,7 +14228,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_hasMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14469,7 +14469,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_delMetadata(
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14573,7 +14573,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
     let mut fp: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut link: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14895,7 +14895,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_decompress(
     let mut compression_type: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

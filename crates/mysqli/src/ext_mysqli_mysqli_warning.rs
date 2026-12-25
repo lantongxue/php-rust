@@ -3665,7 +3665,7 @@ pub unsafe extern "C" fn zim_mysqli_warning_next(
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     let mut obj: *mut mysqli_object =
         php_mysqli_fetch_object((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3794,7 +3794,7 @@ pub unsafe extern "C" fn zim_mysqli_warning___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

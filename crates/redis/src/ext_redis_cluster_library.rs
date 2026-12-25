@@ -3329,7 +3329,7 @@ unsafe extern "C" fn redis_sock_write_raw(
 ) -> ssize_t {
     let nwritten: ssize_t = _php_stream_write((*redis_sock).stream, buf, buf_size)
         as ssize_t;
-    if nwritten > 0 as ssize_t {
+    if php_zend_type_core::value_is_positive(nwritten) {
         (*redis_sock).txBytes = (*redis_sock).txBytes.wrapping_add(nwritten as size_t);
     }
     return nwritten;
@@ -3436,7 +3436,7 @@ unsafe extern "C" fn cluster_node_is_master(
     mut c: *const redisCluster,
     mut node: *const redisClusterNode,
 ) -> zend_bool {
-    return (*node).slots.count > 0 as size_t
+    return php_zend_type_core::value_is_positive((*node).slots.count)
         || (*c).master[(*node).slot as usize] == node as *mut redisClusterNode;
 }
 #[inline(always)]
@@ -3611,7 +3611,7 @@ unsafe extern "C" fn cluster_slot_sock(
     mut slaveidx: zend_ulong,
 ) -> *mut RedisSock {
     let mut node: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
-    if slaveidx == 0 as zend_ulong {
+    if php_zend_type_core::value_is_zero(slaveidx) {
         return cluster_slot_master_sock(c, slot);
     }
     if cluster_slot_slaves(c, slot).is_null()
@@ -3738,7 +3738,7 @@ unsafe extern "C" fn cluster_write_payload(
     mut len: size_t,
 ) -> zend_bool {
     let nwritten: ssize_t = redis_sock_write_raw(redis_sock, buf, len) as ssize_t;
-    return nwritten >= 0 as ssize_t && nwritten as size_t == len;
+    return php_zend_type_core::value_is_nonnegative(nwritten) && nwritten as size_t == len;
 }
 #[inline(always)]
 unsafe extern "C" fn cluster_send_payload(
@@ -4731,7 +4731,7 @@ unsafe extern "C" fn cluster_validate_host(
     mut host: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
-    return (len > 0 as size_t
+    return (php_zend_type_core::value_is_positive(len)
         && len < ::core::mem::size_of::<[::core::ffi::c_char; 255]>() as usize
         && memchr(host as *const ::core::ffi::c_void, '\0' as i32, len).is_null())
         as ::core::ffi::c_int;
@@ -5375,7 +5375,7 @@ pub unsafe extern "C" fn cluster_cache_create(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -5417,7 +5417,7 @@ pub unsafe extern "C" fn cluster_cache_create(
                         );
                     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count_0 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_0) {
                         if !((zval_get_type(_z_0) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -5820,7 +5820,7 @@ pub unsafe extern "C" fn cluster_map_keyspace(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6051,7 +6051,7 @@ pub unsafe extern "C" fn cluster_disconnect(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6073,7 +6073,7 @@ pub unsafe extern "C" fn cluster_disconnect(
                         );
                     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count_0 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_0) {
                         if !((zval_get_type(_z_0) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -6113,7 +6113,7 @@ pub unsafe extern "C" fn cluster_set_read_timeout(mut c: *mut redisCluster) {
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6135,7 +6135,7 @@ pub unsafe extern "C" fn cluster_set_read_timeout(mut c: *mut redisCluster) {
                 ),
         );
     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-    while _count_0 > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count_0) {
         if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6157,7 +6157,7 @@ pub unsafe extern "C" fn cluster_set_read_timeout(mut c: *mut redisCluster) {
                         );
                     let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count_1 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_1) {
                         if !((zval_get_type(_z_1) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -6201,7 +6201,7 @@ pub unsafe extern "C" fn cluster_reconnect(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6231,7 +6231,7 @@ pub unsafe extern "C" fn cluster_reconnect(
                 ),
         );
     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-    while _count_0 > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count_0) {
         if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6256,7 +6256,7 @@ pub unsafe extern "C" fn cluster_reconnect(
                         );
                     let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count_1 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_1) {
                         if !((zval_get_type(_z_1) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -6570,7 +6570,7 @@ unsafe extern "C" fn cluster_sock_write(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -6655,7 +6655,7 @@ unsafe extern "C" fn cluster_update_slot(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -10306,7 +10306,7 @@ unsafe extern "C" fn mbulk_resp_loop_assoc(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -10364,7 +10364,7 @@ unsafe extern "C" fn get_valid_seeds(
     let mut zkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut seeds: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
     count = zend_hash_num_elements(input);
-    if count == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(count) {
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
     valid = (if 0 != 0 {
@@ -10450,7 +10450,7 @@ unsafe extern "C" fn get_valid_seeds(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -10492,7 +10492,7 @@ unsafe extern "C" fn get_valid_seeds(
         _count = _count.wrapping_sub(1);
     }
     count = zend_hash_num_elements(valid);
-    if !(count == 0 as uint32_t) {
+    if !(php_zend_type_core::value_is_zero(count)) {
         seeds = _ecalloc(
             count as size_t,
             ::core::mem::size_of::<*mut zend_string>() as size_t,
@@ -10514,7 +10514,7 @@ unsafe extern "C" fn get_valid_seeds(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size_0) as isize) as *mut zval;
         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             let mut _z_0: *mut zval = __z;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);

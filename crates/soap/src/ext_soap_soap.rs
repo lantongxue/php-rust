@@ -5651,7 +5651,7 @@ pub unsafe extern "C" fn zim_SoapParam___construct(
     {
         return;
     }
-    if (*name).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*name).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -5892,11 +5892,11 @@ pub unsafe extern "C" fn zim_SoapHeader___construct(
         }
         return;
     }
-    if (*ns).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*ns).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if (*name).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*name).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -6444,7 +6444,7 @@ pub unsafe extern "C" fn zim_SoapFault___construct(
         }
     }
     if (php_zend_type_core::ptr_is_present(code_str.is_null()) || php_zend_type_core::ptr_is_present(code_ht.is_null()))
-        && (php_zend_type_core::ptr_is_absent(fault_code.is_null()) || fault_code_len == 0 as size_t)
+        && (php_zend_type_core::ptr_is_absent(fault_code.is_null()) || php_zend_type_core::value_is_zero(fault_code_len))
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -6453,7 +6453,7 @@ pub unsafe extern "C" fn zim_SoapFault___construct(
         return;
     }
     soap_fault_dtor_properties(&raw mut (*execute_data).This);
-    if php_zend_type_core::ptr_is_present(name.is_null()) && (*name).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_present(name.is_null()) && php_zend_type_core::value_is_zero((*name).len) {
         name = ::core::ptr::null_mut::<zend_string>();
     }
     this_ptr = &raw mut (*execute_data).This;
@@ -6525,7 +6525,7 @@ pub unsafe extern "C" fn zim_SoapFault___toString(
     let mut faultstring_val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut file_val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut line_val: zend_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6687,7 +6687,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
-    if php_zend_type_core::ptr_is_present(stype.is_null()) && (*stype).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(stype.is_null()) && php_zend_type_core::value_is_nonzero((*stype).len) {
         let mut __z_1: *mut zval = php_soap_deref(
             (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(2 as ::core::ffi::c_int as isize) as *mut zval,
@@ -6701,7 +6701,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
     }
-    if php_zend_type_core::ptr_is_present(ns.is_null()) && (*ns).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(ns.is_null()) && php_zend_type_core::value_is_nonzero((*ns).len) {
         let mut __z_2: *mut zval = php_soap_deref(
             (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
@@ -6715,7 +6715,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         }
     }
-    if php_zend_type_core::ptr_is_present(name.is_null()) && (*name).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(name.is_null()) && php_zend_type_core::value_is_nonzero((*name).len) {
         let mut __z_3: *mut zval = php_soap_deref(
             (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(4 as ::core::ffi::c_int as isize) as *mut zval,
@@ -6729,7 +6729,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
             (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
         }
     }
-    if php_zend_type_core::ptr_is_present(namens.is_null()) && (*namens).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(namens.is_null()) && php_zend_type_core::value_is_nonzero((*namens).len) {
         let mut __z_4: *mut zval = php_soap_deref(
             (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(5 as ::core::ffi::c_int as isize) as *mut zval,
@@ -6763,7 +6763,7 @@ unsafe extern "C" fn soap_create_typemap(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -7605,7 +7605,7 @@ pub unsafe extern "C" fn zim_SoapServer___construct(
         if php_zend_type_core::ptr_is_present(tmp.is_null())
             && (zval_get_type(tmp) as ::core::ffi::c_int == IS_TRUE
                 || zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG
-                    && (*tmp).value.lval == 1 as zend_long)
+                    && php_zend_type_core::value_is_one((*tmp).value.lval))
         {
             (*service).trace = true_0 != 0;
         }
@@ -7777,7 +7777,7 @@ pub unsafe extern "C" fn zim_SoapServer_setClass(
     delete_argv(&raw mut (*service).soap_class);
     (*service).soap_class.persistence = SOAP_PERSISTENCE_REQUEST;
     (*service).soap_class.argc = num_args;
-    if (*service).soap_class.argc > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive((*service).soap_class.argc) {
         (*service).soap_class.argv = _safe_emalloc(
             (*service).soap_class.argc as size_t,
             ::core::mem::size_of::<zval>() as size_t,
@@ -7841,7 +7841,7 @@ pub unsafe extern "C" fn zim_SoapServer_getFunctions(
 ) {
     let mut service: soapServicePtr = ::core::ptr::null_mut::<_soapService>();
     let mut ft: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8012,7 +8012,7 @@ pub unsafe extern "C" fn zim_SoapServer_addFunction(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -9427,7 +9427,7 @@ pub unsafe extern "C" fn zim_SoapServer_handle(
         soap_headers = (*soap_headers).next as *mut soapHeader;
         if php_zend_type_core::ptr_is_present((*h_0).parameters.is_null()) {
             i_0 = (*h_0).num_params;
-            while i_0 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(i_0) {
                 i_0 = i_0.wrapping_sub(1);
                 zval_ptr_dtor((*h_0).parameters.offset(i_0 as isize) as *mut zval);
             }
@@ -9438,7 +9438,7 @@ pub unsafe extern "C" fn zim_SoapServer_handle(
         _efree(h_0 as *mut ::core::ffi::c_void);
     }
     (*service).soap_headers_ptr = ::core::ptr::null_mut::<*mut _soapHeader>();
-    if num_params > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(num_params) {
         i = 0 as ::core::ffi::c_int;
         while (i as uint32_t) < num_params {
             zval_ptr_dtor(params.offset(i as isize) as *mut zval);
@@ -9654,7 +9654,7 @@ pub unsafe extern "C" fn zim_SoapServer___getLastResponse(
     mut return_value: *mut zval,
 ) {
     let mut service: soapServicePtr = ::core::ptr::null_mut::<_soapService>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -9979,7 +9979,7 @@ unsafe extern "C" fn soap_real_error_handler(
                 };
                 if php_output_get_length(&raw mut outbuflen) as ::core::ffi::c_int
                     != FAILURE as ::core::ffi::c_int
-                    && outbuflen.value.lval != 0 as zend_long
+                    && php_zend_type_core::value_is_nonzero(outbuflen.value.lval)
                 {
                     php_output_get_contents(&raw mut outbuf);
                 }
@@ -10507,7 +10507,7 @@ pub unsafe extern "C" fn zim_SoapClient___construct(
             if php_zend_type_core::ptr_is_present(tmp.is_null())
                 && (zval_get_type(tmp) as ::core::ffi::c_int == IS_TRUE
                     || zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG
-                        && (*tmp).value.lval == 1 as zend_long)
+                        && php_zend_type_core::value_is_one((*tmp).value.lval))
             {
                 (*(&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                     .offset(4 as ::core::ffi::c_int as isize))
@@ -10523,7 +10523,7 @@ pub unsafe extern "C" fn zim_SoapClient___construct(
             if php_zend_type_core::ptr_is_present(tmp.is_null())
                 && (zval_get_type(tmp) as ::core::ffi::c_int == IS_FALSE
                     || zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG
-                        && (*tmp).value.lval == 0 as zend_long)
+                        && php_zend_type_core::value_is_zero((*tmp).value.lval))
             {
                 (*(&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                     .offset(18 as ::core::ffi::c_int as isize))
@@ -10674,7 +10674,7 @@ pub unsafe extern "C" fn zim_SoapClient___construct(
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 let mut lval: zend_long = zval_get_long(tmp);
-                if lval > 0 as zend_long {
+                if php_zend_type_core::value_is_positive(lval) {
                     let mut __z_13: *mut zval = (&raw mut (*(*this_ptr).value.obj)
                         .properties_table as *mut zval)
                         .offset(22 as ::core::ffi::c_int as isize) as *mut zval;
@@ -10728,7 +10728,7 @@ pub unsafe extern "C" fn zim_SoapClient___construct(
             if php_zend_type_core::ptr_is_present(tmp.is_null())
                 && (zval_get_type(tmp) as ::core::ffi::c_int == IS_FALSE
                     || zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG
-                        && (*tmp).value.lval == 0 as zend_long)
+                        && php_zend_type_core::value_is_zero((*tmp).value.lval))
             {
                 (*(&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                     .offset(25 as ::core::ffi::c_int as isize))
@@ -11588,7 +11588,7 @@ unsafe extern "C" fn verify_soap_headers_array(mut ht: *const HashTable) -> bool
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -11640,7 +11640,7 @@ unsafe extern "C" fn soap_client_call_common(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -11661,7 +11661,7 @@ unsafe extern "C" fn soap_client_call_common(
     }
     let mut arg_count: uint32_t = zend_hash_num_elements(args);
     let mut real_args: *mut zval = ::core::ptr::null_mut::<zval>();
-    if arg_count > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(arg_count) {
         let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         real_args = _safe_emalloc(
@@ -11681,7 +11681,7 @@ unsafe extern "C" fn soap_client_call_common(
                     ),
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -11718,7 +11718,7 @@ unsafe extern "C" fn soap_client_call_common(
         soap_headers,
         output_headers,
     );
-    if arg_count > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(arg_count) {
         _efree(real_args as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::ptr_is_present(soap_headers.is_null()) && free_soap_headers as ::core::ffi::c_int != 0 {
@@ -11875,7 +11875,7 @@ pub unsafe extern "C" fn zim_SoapClient___getFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -11953,7 +11953,7 @@ pub unsafe extern "C" fn zim_SoapClient___getTypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12007,7 +12007,7 @@ pub unsafe extern "C" fn zim_SoapClient___getTypes(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -12032,7 +12032,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastRequest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12060,7 +12060,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastResponse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12088,7 +12088,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastRequestHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12116,7 +12116,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastResponseHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12269,7 +12269,7 @@ pub unsafe extern "C" fn zim_SoapClient___getCookies(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12404,7 +12404,7 @@ pub unsafe extern "C" fn zim_SoapClient___setLocation(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if php_zend_type_core::ptr_is_present(location.is_null()) && (*location).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(location.is_null()) && php_zend_type_core::value_is_nonzero((*location).len) {
         let mut __z: *mut zval = (&raw mut (*(*this_ptr).value.obj).properties_table
             as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
@@ -12887,7 +12887,7 @@ unsafe extern "C" fn deserialize_parameters(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -12923,7 +12923,7 @@ unsafe extern "C" fn deserialize_parameters(
                         ),
                 );
             let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-            while _count_0 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count_0) {
                 if !((zval_get_type(_z_0) as ::core::ffi::c_int
                     == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0)
@@ -12967,7 +12967,7 @@ unsafe extern "C" fn deserialize_parameters(
             }
             trav = (*trav).next as xmlNodePtr;
         }
-        if num_of_params == 1 as uint32_t && php_zend_type_core::ptr_is_present(function.is_null())
+        if php_zend_type_core::value_is_one(num_of_params) && php_zend_type_core::ptr_is_present(function.is_null())
             && php_zend_type_core::ptr_is_present((*function).binding.is_null())
             && (*(*function).binding).bindingType as ::core::ffi::c_uint
                 == BINDING_SOAP as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -12983,7 +12983,7 @@ unsafe extern "C" fn deserialize_parameters(
             ) == 0 as ::core::ffi::c_int
         {
             num_of_params = 0 as uint32_t;
-        } else if num_of_params > 0 as uint32_t {
+        } else if php_zend_type_core::value_is_positive(num_of_params) {
             tmp_parameters = (if 1 as ::core::ffi::c_int != 0 {
                 _safe_femalloc(
                     num_of_params as size_t,
@@ -13153,7 +13153,7 @@ unsafe extern "C" fn find_function_using_soap_action(
         soap_action = soap_action.offset(1);
         soap_action_length = soap_action_length.wrapping_sub(2 as size_t);
     }
-    if (soap_action_length == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    if (php_zend_type_core::value_is_zero(soap_action_length)) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         return ::core::ptr::null_mut::<_sdlFunction>();
@@ -13171,7 +13171,7 @@ unsafe extern "C" fn find_function_using_soap_action(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -14311,7 +14311,7 @@ unsafe extern "C" fn serialize_response_call2(
     } else {
         param_count = 1 as uint32_t;
     }
-    if param_count == 1 as uint32_t {
+    if php_zend_type_core::value_is_one(param_count) {
         parameter = get_param(
             function,
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -14405,7 +14405,7 @@ unsafe extern "C" fn serialize_response_call2(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -15638,7 +15638,7 @@ unsafe extern "C" fn serialize_function_call(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -15942,7 +15942,7 @@ unsafe extern "C" fn get_param(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -16060,7 +16060,7 @@ unsafe extern "C" fn get_doc_function(
                                 );
                             let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked
                                 as *mut zval;
-                            while _count > 0 as uint32_t {
+                            while php_zend_type_core::value_is_positive(_count) {
                                 if !((zval_get_type(_z_0) as ::core::ffi::c_int
                                     == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                                     as ::core::ffi::c_long != 0)
@@ -16173,7 +16173,7 @@ unsafe extern "C" fn function_to_string(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -16245,7 +16245,7 @@ unsafe extern "C" fn function_to_string(
                     ),
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -16332,7 +16332,7 @@ unsafe extern "C" fn model_to_string(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -16461,7 +16461,7 @@ unsafe extern "C" fn type_to_string(
                             ),
                     );
                 let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z_0) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0)
@@ -16507,7 +16507,7 @@ unsafe extern "C" fn type_to_string(
                             ),
                     );
                 let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked as *mut zval;
-                while _count_0 > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count_0) {
                     if !((zval_get_type(_z_1) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0)
@@ -16574,7 +16574,7 @@ unsafe extern "C" fn type_to_string(
                         len = end.offset_from((*ext).val) as ::core::ffi::c_long
                             as size_t;
                     }
-                    if len == 0 as size_t {
+                    if php_zend_type_core::value_is_zero(len) {
                         smart_str_appendl(
                             buf,
                             b"anyType\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16761,7 +16761,7 @@ unsafe extern "C" fn type_to_string(
                         );
                     let mut _z_2: *mut zval = (*__ht_2).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count_1 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_1) {
                         if !((zval_get_type(_z_2) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)

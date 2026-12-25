@@ -2129,10 +2129,10 @@ unsafe extern "C" fn zend_memnrstr(
     let mut p: *const ::core::ffi::c_char = end;
     let mut off_p: ptrdiff_t = 0;
     let mut off_s: size_t = 0;
-    if needle_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(needle_len) {
         return p;
     }
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return zend_memrchr(
             haystack as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
@@ -2140,7 +2140,7 @@ unsafe extern "C" fn zend_memnrstr(
         ) as *const ::core::ffi::c_char;
     }
     off_p = end.offset_from(haystack) as ::core::ffi::c_long as ptrdiff_t;
-    off_s = if off_p > 0 as ptrdiff_t { off_p as size_t } else { 0 as size_t };
+    off_s = if php_zend_type_core::value_is_positive(off_p) { off_p as size_t } else { 0 as size_t };
     if needle_len > off_s {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }

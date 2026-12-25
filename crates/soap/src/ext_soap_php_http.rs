@@ -3590,7 +3590,7 @@ pub unsafe extern "C" fn http_context_headers(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -3662,7 +3662,7 @@ unsafe extern "C" fn http_connect(
     tmp = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
         .offset(22 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
     if zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG
-        && (*tmp).value.lval > 0 as zend_long
+        && php_zend_type_core::value_is_positive((*tmp).value.lval)
     {
         tv.tv_sec = (*tmp).value.lval as __time_t;
         tv.tv_usec = 0 as __suseconds_t;
@@ -4267,7 +4267,7 @@ pub unsafe extern "C" fn make_http_soap_request(
             _efree(http_msg as *mut ::core::ffi::c_void);
             return FALSE;
         }
-        if (*uri).port == 0 as zend_long {
+        if php_zend_type_core::value_is_zero((*uri).port) {
             (*uri).port = (if php_zend_type_core::value_is_nonzero(use_ssl) {
                 443 as ::core::ffi::c_int
             } else {
@@ -6838,7 +6838,7 @@ unsafe extern "C" fn get_http_body(
                                 .offset(http_buf_size as isize),
                             (buf_size as size_t).wrapping_sub(len_size),
                         );
-                        if len_read <= 0 as ssize_t {
+                        if php_zend_type_core::value_is_nonpositive(len_read) {
                             done = TRUE as ::core::ffi::c_char;
                             break;
                         } else {
@@ -6913,7 +6913,7 @@ unsafe extern "C" fn get_http_body(
                     .offset(http_buf_size as isize),
                 (header_length as size_t).wrapping_sub(http_buf_size),
             );
-            if len_read_0 <= 0 as ssize_t {
+            if php_zend_type_core::value_is_nonpositive(len_read_0) {
                 break;
             }
             http_buf_size = http_buf_size.wrapping_add(len_read_0 as size_t);
@@ -6965,7 +6965,7 @@ unsafe extern "C" fn get_http_body(
                     .offset(http_buf_size as isize),
                 4096 as size_t,
             );
-            if len_read_1 > 0 as ssize_t {
+            if php_zend_type_core::value_is_positive(len_read_1) {
                 http_buf_size = http_buf_size.wrapping_add(len_read_1 as size_t);
             }
             if _php_stream_eof(stream) {

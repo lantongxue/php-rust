@@ -4136,7 +4136,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
         );
     }
     if in_ctor as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
-        if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -4740,7 +4740,7 @@ pub unsafe extern "C" fn zim_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4754,7 +4754,7 @@ pub unsafe extern "C" fn zif_mysqli_connect_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4775,7 +4775,7 @@ pub unsafe extern "C" fn zif_mysqli_connect_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4876,7 +4876,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_column(
         );
         return;
     }
-    if col_no < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(col_no) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -5016,7 +5016,7 @@ pub unsafe extern "C" fn zif_mysqli_get_client_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5711,7 +5711,7 @@ unsafe extern "C" fn mysqlnd_zval_array_to_mysqlnd_array(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -5799,7 +5799,7 @@ unsafe extern "C" fn mysqlnd_zval_array_from_mysqlnd_array(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -5882,7 +5882,7 @@ unsafe extern "C" fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -5943,14 +5943,14 @@ pub unsafe extern "C" fn zif_mysqli_poll(
     {
         return;
     }
-    if sec < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(sec) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if usec < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(usec) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6685,7 +6685,7 @@ pub unsafe extern "C" fn zif_mysqli_begin_transaction(
         );
         return;
     }
-    if flags < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(flags) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -6797,7 +6797,7 @@ pub unsafe extern "C" fn zif_mysqli_savepoint(
         );
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -6894,7 +6894,7 @@ pub unsafe extern "C" fn zif_mysqli_release_savepoint(
         );
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -6939,7 +6939,7 @@ pub unsafe extern "C" fn zif_mysqli_get_links_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

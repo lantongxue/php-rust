@@ -1959,7 +1959,7 @@ unsafe extern "C" fn print_u64_to_buf(
         *buf = (n.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
             as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char;
         n = n.wrapping_div(10 as uint64_t);
-        if !(n > 0 as uint64_t) {
+        if !(php_zend_type_core::value_is_positive(n)) {
             break;
         }
     }

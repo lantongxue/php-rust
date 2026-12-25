@@ -2911,7 +2911,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
             {
                 if maxlen_is_null {
                     maxlen = PHP_STREAM_COPY_ALL as ssize_t as zend_long;
-                } else if maxlen < 0 as zend_long {
+                } else if php_zend_type_core::value_is_negative(maxlen) {
                     zend_argument_value_error(
                         5 as uint32_t,
                         b"must be greater than or equal to 0\0" as *const u8
@@ -2971,7 +2971,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             return;
                         }
-                        if offset > 0 as zend_long
+                        if php_zend_type_core::value_is_positive(offset)
                             && _php_stream_seek(
                                 stream,
                                 offset as zend_off_t,
@@ -2994,7 +2994,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             maxlen as size_t,
                             0 as ::core::ffi::c_int != 0,
                         );
-                        if php_zend_type_core::ptr_is_present(contents.is_null()) && (*contents).len > 0 as size_t {
+                        if php_zend_type_core::ptr_is_present(contents.is_null()) && php_zend_type_core::value_is_positive((*contents).len) {
                             let mut __z: *mut zval = return_value;
                             let mut __s: *mut zend_string = contents;
                             (*__z).value.str_0 = __s as *mut zend_string;

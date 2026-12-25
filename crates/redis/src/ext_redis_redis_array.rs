@@ -2153,7 +2153,7 @@ unsafe extern "C" fn ra_call_failed(
         || zval_get_type(rv) as ::core::ffi::c_int == IS_ARRAY
             && zend_hash_num_elements((*rv).value.arr) == 0 as uint32_t
         || zval_get_type(rv) as ::core::ffi::c_int == IS_LONG
-            && (*rv).value.lval == 0 as zend_long
+            && php_zend_type_core::value_is_zero((*rv).value.lval)
             && strcasecmp(cmd, b"TYPE\0" as *const u8 as *const ::core::ffi::c_char)
                 == 0;
 }
@@ -2355,7 +2355,7 @@ unsafe extern "C" fn redis_array_get_no_args(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> *mut RedisArray {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2758,7 +2758,7 @@ unsafe extern "C" fn ra_forward_call(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -3553,7 +3553,7 @@ pub unsafe extern "C" fn zim_RedisArray__rehash(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*execute_data).This.u2.num_args == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
         ra_rehash(
             ra,
             ::core::ptr::null_mut::<zend_fcall_info>(),
@@ -4532,7 +4532,7 @@ pub unsafe extern "C" fn zim_RedisArray_mget(
             let mut _num_varargs: uint32_t = _num_args
                 .wrapping_sub(_i)
                 .wrapping_sub(0 as uint32_t);
-            if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 varargs = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -4743,7 +4743,7 @@ pub unsafe extern "C" fn zim_RedisArray_mget(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     loop {
-        if !(_count > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(_count)) {
             current_block = 13193481930143188038;
             break;
         }
@@ -5182,7 +5182,7 @@ pub unsafe extern "C" fn zim_RedisArray_mset(
             let mut _num_varargs: uint32_t = _num_args
                 .wrapping_sub(_i)
                 .wrapping_sub(0 as uint32_t);
-            if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 varargs = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5398,7 +5398,7 @@ pub unsafe extern "C" fn zim_RedisArray_mset(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_2;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_2 = __z_2.offset(1);
@@ -5703,7 +5703,7 @@ unsafe extern "C" fn ra_generic_del(
             let mut _num_varargs: uint32_t = _num_args
                 .wrapping_sub(_i)
                 .wrapping_sub(0 as uint32_t);
-            if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 varargs = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5912,7 +5912,7 @@ unsafe extern "C" fn ra_generic_del(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     loop {
-        if !(_count > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(_count)) {
             current_block = 6538935128550440286;
             break;
         }

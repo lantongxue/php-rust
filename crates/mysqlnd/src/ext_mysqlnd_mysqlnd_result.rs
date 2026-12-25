@@ -4311,7 +4311,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_buffered_fetch_lengths_pub(
     DBG_ENTER(
         b"mysqlnd_result_buffered::fetch_lengths\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (*result).current_row > (*result).row_count || (*result).current_row == 0 as uint64_t {
+    if (*result).current_row > (*result).row_count || php_zend_type_core::value_is_zero((*result).current_row) {
         DBG_INF(b"EOF\0" as *const u8 as *const ::core::ffi::c_char);
         return ::core::ptr::null::<size_t>();
     }
@@ -4754,7 +4754,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                 let mut new_row_buffers: *mut MYSQLND_ROW_BUFFER =
                     ::core::ptr::null_mut::<MYSQLND_ROW_BUFFER>();
                 if total_allocated_rows < 1024 as uint64_t {
-                    if total_allocated_rows == 0 as uint64_t {
+                    if php_zend_type_core::value_is_zero(total_allocated_rows) {
                         free_rows = 1 as ::core::ffi::c_uint;
                         total_allocated_rows = 1 as uint64_t;
                     } else {

@@ -4371,7 +4371,7 @@ unsafe extern "C" fn mysqli_stmt_bind_param_do_bind(
     let mut current_block: u64;
     let mut params: *mut MYSQLND_PARAM_BIND = ::core::ptr::null_mut::<MYSQLND_PARAM_BIND>();
     let mut ret: enum_func_status = FAIL;
-    if num_vars == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(num_vars) {
         return PASS;
     }
     params = (*(*(*stmt).stmt).m)
@@ -5059,7 +5059,7 @@ pub unsafe extern "C" fn zif_mysqli_data_seek(
     {
         return;
     }
-    if offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(offset) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -5421,7 +5421,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -5720,7 +5720,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -6183,7 +6183,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_field_direct(
     {
         return;
     }
-    if offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(offset) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -6415,7 +6415,7 @@ pub unsafe extern "C" fn zif_mysqli_field_seek(
     {
         return;
     }
-    if fieldnr < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(fieldnr) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -6579,7 +6579,7 @@ pub unsafe extern "C" fn zif_mysqli_get_client_info(
     mut return_value: *mut zval,
 ) {
     if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
-        if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+        if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -6624,7 +6624,7 @@ pub unsafe extern "C" fn zif_mysqli_get_client_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7024,7 +7024,7 @@ pub unsafe extern "C" fn zif_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7136,7 +7136,7 @@ pub unsafe extern "C" fn zif_mysqli_kill(
     {
         return;
     }
-    if processid <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(processid) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -8325,7 +8325,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_send_long_data(
         );
         return;
     }
-    if param_nr < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(param_nr) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -8508,7 +8508,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_data_seek(
     {
         return;
     }
-    if offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(offset) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -9339,7 +9339,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_set(
     }
     match attr {
         0 => {
-            if mode_in != 0 as zend_long && mode_in != 1 as zend_long {
+            if php_zend_type_core::value_is_nonzero(mode_in) && php_zend_type_core::value_is_not_one(mode_in) {
                 zend_argument_value_error(
                     (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
                         == IS_OBJECT
@@ -10015,7 +10015,7 @@ pub unsafe extern "C" fn zif_mysqli_store_result(
         return;
     }
     if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
-        && (*execute_data).This.u2.num_args == 1 as uint32_t
+        && php_zend_type_core::value_is_one((*execute_data).This.u2.num_args)
         || (*execute_data).This.u2.num_args == 2 as uint32_t
     {
         zend_error(
@@ -10170,7 +10170,7 @@ pub unsafe extern "C" fn zif_mysqli_thread_safe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

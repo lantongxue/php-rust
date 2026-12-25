@@ -2560,7 +2560,7 @@ unsafe extern "C" fn phar_path_is_magic_phar_ex(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> bool {
-    if path_len > 0 as size_t
+    if php_zend_type_core::value_is_positive(path_len)
         && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
     {
@@ -2752,7 +2752,7 @@ unsafe extern "C" fn phar_dir_seek(
     if whence == SEEK_SET {
         zend_hash_internal_pointer_reset(data);
     }
-    if offset < 0 as zend_off_t {
+    if php_zend_type_core::value_is_negative(offset) {
         return -(1 as ::core::ffi::c_int)
     } else {
         *newoffset = 0 as zend_off_t;
@@ -2919,8 +2919,8 @@ unsafe extern "C" fn phar_make_dirstream(
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
     _zend_hash_init(data, 64 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
-    if *dir as ::core::ffi::c_int == '/' as i32 && dirlen == 1 as size_t
-        && (*manifest).nNumOfElements == 0 as uint32_t
+    if *dir as ::core::ffi::c_int == '/' as i32 && php_zend_type_core::value_is_one(dirlen)
+        && php_zend_type_core::value_is_zero((*manifest).nNumOfElements)
         || phar_path_is_magic_phar_ex(dir, dirlen) as ::core::ffi::c_int != 0
     {
         return _php_stream_alloc(
@@ -2960,7 +2960,7 @@ unsafe extern "C" fn phar_make_dirstream(
             str_key = (*_p).key as *mut zend_string;
             let mut keylen: size_t = (*str_key).len;
             if keylen <= dirlen {
-                if keylen == 0 as size_t || keylen < dirlen
+                if php_zend_type_core::value_is_zero(keylen) || keylen < dirlen
                     || strncmp(
                         &raw mut (*str_key).val as *mut ::core::ffi::c_char,
                         dir,

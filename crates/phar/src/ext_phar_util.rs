@@ -2965,7 +2965,7 @@ unsafe extern "C" fn phar_path_is_magic_phar_ex(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> bool {
-    if path_len > 0 as size_t
+    if php_zend_type_core::value_is_positive(path_len)
         && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
     {
@@ -5841,7 +5841,7 @@ pub unsafe extern "C" fn phar_verify_signature(
                                 as *mut ::core::ffi::c_char,
                             read_size,
                         ) as size_t;
-                        len > 0 as size_t
+                        php_zend_type_core::value_is_positive(len)
                     })
                 {
                     current_block_80 = 3546145585875536353;
@@ -5930,7 +5930,7 @@ pub unsafe extern "C" fn phar_verify_signature(
                         as *mut ::core::ffi::c_char,
                     read_size,
                 ) as size_t;
-                if !(len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(len)) {
                     break;
                 }
                 PHP_SHA512Update(
@@ -6004,7 +6004,7 @@ pub unsafe extern "C" fn phar_verify_signature(
                         as *mut ::core::ffi::c_char,
                     read_size,
                 ) as size_t;
-                if !(len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(len)) {
                     break;
                 }
                 PHP_SHA256Update(
@@ -6078,7 +6078,7 @@ pub unsafe extern "C" fn phar_verify_signature(
                         as *mut ::core::ffi::c_char,
                     read_size,
                 ) as size_t;
-                if !(len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(len)) {
                     break;
                 }
                 PHP_SHA1Update(
@@ -6157,7 +6157,7 @@ pub unsafe extern "C" fn phar_verify_signature(
                         as *mut ::core::ffi::c_char,
                     read_size,
                 ) as size_t;
-                if !(len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(len)) {
                     break;
                 }
                 PHP_MD5Update(
@@ -6244,7 +6244,7 @@ pub unsafe extern "C" fn phar_create_signature(
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
                 ) as size_t;
-                if !(sig_len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(sig_len)) {
                     break;
                 }
                 PHP_SHA512Update(
@@ -6495,7 +6495,7 @@ pub unsafe extern "C" fn phar_create_signature(
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
                 ) as size_t;
-                if !(sig_len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(sig_len)) {
                     break;
                 }
                 if EVP_DigestUpdate(
@@ -6557,7 +6557,7 @@ pub unsafe extern "C" fn phar_create_signature(
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
                 ) as size_t;
-                if !(sig_len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(sig_len)) {
                     break;
                 }
                 PHP_SHA1Update(
@@ -6598,7 +6598,7 @@ pub unsafe extern "C" fn phar_create_signature(
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
                 ) as size_t;
-                if !(sig_len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(sig_len)) {
                     break;
                 }
                 PHP_MD5Update(
@@ -6641,7 +6641,7 @@ pub unsafe extern "C" fn phar_create_signature(
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
                 ) as size_t;
-                if !(sig_len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(sig_len)) {
                     break;
                 }
                 PHP_SHA256Update(

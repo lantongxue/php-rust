@@ -5518,7 +5518,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_connect_pub(
         b"_client_name\0" as *const u8 as *const ::core::ffi::c_char,
         b"mysqlnd\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if hostname.l > 0 as size_t {
+    if php_zend_type_core::value_is_positive(hostname.l) {
         (*(*(*conn_handle).data).m)
             .set_client_option_2d
             .expect("non-null function pointer")(

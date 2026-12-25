@@ -2960,7 +2960,7 @@ unsafe extern "C" fn session_gc_maxlifetime() -> ::core::ffi::c_int {
                 as *const ::core::ffi::c_char,
         );
         return INT_MAX;
-    } else if value <= 0 as zend_long {
+    } else if php_zend_type_core::value_is_nonpositive(value) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,
@@ -3320,7 +3320,7 @@ unsafe extern "C" fn lock_acquire(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
-    if wait_time == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(wait_time) {
         wait_time = 20000 as zend_long;
     }
     retries = zend_ini_long(
@@ -3329,7 +3329,7 @@ unsafe extern "C" fn lock_acquire(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
-    if retries == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(retries) {
         retries = 100 as zend_long;
     } else if retries < -(1 as ::core::ffi::c_int) as zend_long {
         return FAILURE as ::core::ffi::c_int
@@ -3340,7 +3340,7 @@ unsafe extern "C" fn lock_acquire(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
-    if expiry == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(expiry) {
         expiry = zend_ini_long(
             b"max_execution_time\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
@@ -3364,7 +3364,7 @@ unsafe extern "C" fn lock_acquire(
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
-    if expiry > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(expiry) {
         redis_cmd_cat_str(
             cmd,
             b"PX\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3387,7 +3387,7 @@ unsafe extern "C" fn lock_acquire(
             if result == FAILURE as ::core::ffi::c_int {
                 break;
             }
-            if retries >= 0 as zend_long
+            if php_zend_type_core::value_is_nonnegative(retries)
                 && {
                     let fresh0 = attempt;
                     attempt = attempt + 1;

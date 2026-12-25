@@ -3726,7 +3726,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                     (*conn).stats,
                     (*conn).error_info,
                 );
-                if !(ret == 0 as size_t) {
+                if !(php_zend_type_core::value_is_zero(ret)) {
                     continue;
                 }
                 DBG_ERR_FMT(
@@ -3763,7 +3763,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                         (*conn).stats,
                         (*conn).error_info,
                     );
-                    if ret == 0 as size_t {
+                    if php_zend_type_core::value_is_zero(ret) {
                         if 2013 as ::core::ffi::c_int != 0 {
                             (*(*(*conn).error_info).m)
                                 .set_client_error
