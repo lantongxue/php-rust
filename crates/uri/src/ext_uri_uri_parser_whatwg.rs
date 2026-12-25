@@ -2293,7 +2293,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2364,7 +2364,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2379,7 +2379,7 @@ unsafe extern "C" fn zend_string_realloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2463,7 +2463,7 @@ unsafe extern "C" fn zval_long_or_null_to_lexbor_str(
         let mut __s: *mut zend_string = zend_long_to_str((*value).value.lval);
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -2832,7 +2832,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_username_read(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -2879,7 +2879,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_password_read(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -3024,7 +3024,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
                 let mut __s_2: *mut zend_string = smart_str_extract(&raw mut host_str_1);
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX

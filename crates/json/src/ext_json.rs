@@ -1228,7 +1228,7 @@ unsafe extern "C" fn zend_gc_set_refcount(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -1792,7 +1792,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -1863,7 +1863,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -1878,7 +1878,7 @@ unsafe extern "C" fn zend_string_realloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2190,7 +2190,7 @@ pub unsafe extern "C" fn php_json_decode_ex(
     );
     if php_json_yyparse(&raw mut parser) != 0 {
         let mut error_code: php_json_error_code = php_json_parser_error_code(&raw mut parser);
-        if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0 {
+        if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long) {
             json_globals.error_code = error_code;
         } else {
             zend_throw_exception(
@@ -2302,7 +2302,7 @@ pub unsafe extern "C" fn zif_json_encode(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2402,7 +2402,7 @@ pub unsafe extern "C" fn zif_json_encode(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -2432,12 +2432,12 @@ pub unsafe extern "C" fn zif_json_encode(
         &raw mut encoder,
     );
     if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0
-        || options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long != 0
+        || php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long)
     {
         json_globals.error_code = encoder.error_code;
         if encoder.error_code as ::core::ffi::c_uint
             != PHP_JSON_ERROR_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
-            && options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long == 0
+            && php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long)
         {
             smart_str_free(&raw mut buf);
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -2458,7 +2458,7 @@ pub unsafe extern "C" fn zif_json_encode(
     let mut __s: *mut zend_string = smart_str_extract(&raw mut buf);
     (*__z_2).value.str_0 = __s as *mut zend_string;
     (*__z_2).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -2491,7 +2491,7 @@ pub unsafe extern "C" fn zif_json_decode(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2653,16 +2653,16 @@ pub unsafe extern "C" fn zif_json_decode(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
     }
-    if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0 {
+    if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long) {
         json_globals.error_code = PHP_JSON_ERROR_NONE;
     }
     if php_zend_type_core::value_is_zero(str_len) {
-        if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0 {
+        if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long) {
             json_globals.error_code = PHP_JSON_ERROR_SYNTAX;
         } else {
             zend_throw_exception(
@@ -2723,7 +2723,7 @@ pub unsafe extern "C" fn zif_json_validate(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2842,7 +2842,7 @@ pub unsafe extern "C" fn zif_json_validate(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;

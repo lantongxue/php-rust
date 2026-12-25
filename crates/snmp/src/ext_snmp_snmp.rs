@@ -2199,7 +2199,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2790,14 +2790,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2814,7 +2814,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2964,7 +2964,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3457,7 +3457,7 @@ unsafe extern "C" fn php_snmp_getvalue(
             buflen = val_len;
         }
     }
-    if valueretrieval & SNMP_VALUE_PLAIN != 0 && val_len > buflen {
+    if php_zend_type_core::flags_any_set(valueretrieval, SNMP_VALUE_PLAIN) && val_len > buflen {
         dbuf = (if 0 != 0 {
             if val_len + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
@@ -3532,7 +3532,7 @@ unsafe extern "C" fn php_snmp_getvalue(
         buf = dbuf;
         buflen = val_len;
     }
-    if valueretrieval & SNMP_VALUE_PLAIN != 0 {
+    if php_zend_type_core::flags_any_set(valueretrieval, SNMP_VALUE_PLAIN) {
         *buf = 0 as ::core::ffi::c_char;
         match (*vars).type_0 as ::core::ffi::c_int {
             3 => {
@@ -3725,7 +3725,7 @@ unsafe extern "C" fn php_snmp_getvalue(
         (*__z_10).value.str_0 = __s_10 as *mut zend_string;
         (*__z_10).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if valueretrieval & SNMP_VALUE_OBJECT != 0 {
+    if php_zend_type_core::flags_any_set(valueretrieval, SNMP_VALUE_OBJECT) {
         object_init(snmpval);
         add_property_long(
             snmpval,
@@ -3793,7 +3793,7 @@ unsafe extern "C" fn php_snmp_internal(
         PHP_SNMP_ERRNO_NOERROR,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if st & SNMP_CMD_WALK != 0 {
+    if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK) {
         memcpy(
             &raw mut root as *mut oid as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void,
@@ -3826,7 +3826,7 @@ unsafe extern "C" fn php_snmp_internal(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if st & SNMP_CMD_SET != 0 && (*objid_query).count > (*objid_query).step {
+    if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) && (*objid_query).count > (*objid_query).step {
         php_snmp_error(
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
                 == IS_OBJECT
@@ -3843,7 +3843,7 @@ unsafe extern "C" fn php_snmp_internal(
     let mut current_block_227: u64;
     's_111: while keepwalking {
         keepwalking = false_0 != 0;
-        if st & SNMP_CMD_WALK != 0 {
+        if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK) {
             if (*session).version == SNMP_VERSION_1 as ::core::ffi::c_long {
                 pdu = snmp_pdu_create(SNMP_MSG_GETNEXT as ::core::ffi::c_int)
                     as *mut snmp_pdu;
@@ -3861,13 +3861,13 @@ unsafe extern "C" fn php_snmp_internal(
                     .name_length,
             );
         } else {
-            if st & SNMP_CMD_GET != 0 {
+            if php_zend_type_core::flags_any_set(st, SNMP_CMD_GET) {
                 pdu = snmp_pdu_create(SNMP_MSG_GET as ::core::ffi::c_int)
                     as *mut snmp_pdu;
-            } else if st & SNMP_CMD_GETNEXT != 0 {
+            } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_GETNEXT) {
                 pdu = snmp_pdu_create(SNMP_MSG_GETNEXT as ::core::ffi::c_int)
                     as *mut snmp_pdu;
-            } else if st & SNMP_CMD_SET != 0 {
+            } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
                 pdu = snmp_pdu_create(SNMP_MSG_SET as ::core::ffi::c_int)
                     as *mut snmp_pdu;
             } else {
@@ -3885,7 +3885,7 @@ unsafe extern "C" fn php_snmp_internal(
             while (*objid_query).offset < (*objid_query).count
                 && count < (*objid_query).step
             {
-                if st & SNMP_CMD_SET != 0 {
+                if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
                     snmp_errno = snmp_add_var(
                         pdu as *mut netsnmp_pdu,
                         &raw mut (*(*objid_query)
@@ -3963,14 +3963,14 @@ unsafe extern "C" fn php_snmp_internal(
             );
             if status == STAT_SUCCESS {
                 if (*response).errstat == SNMP_ERR_NOERROR as ::core::ffi::c_long {
-                    if st & SNMP_CMD_SET != 0 {
+                    if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
                         current_block_227 = 7178192492338286402;
                         break;
                     } else {
                         current_block_227 = 993425571616822999;
                         break;
                     }
-                } else if st & SNMP_CMD_WALK != 0
+                } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK)
                     && (*response).errstat == SNMP_ERR_TOOBIG as ::core::ffi::c_long
                     && (*objid_query).errindex > 1 as zend_long
                 {
@@ -4056,7 +4056,7 @@ unsafe extern "C" fn php_snmp_internal(
                         }
                         pdu = snmp_fix_pdu(
                             response as *mut netsnmp_pdu,
-                            (if st & SNMP_CMD_GET != 0 {
+                            (if php_zend_type_core::flags_any_set(st, SNMP_CMD_GET) {
                                 SNMP_MSG_GET
                             } else {
                                 SNMP_MSG_GETNEXT
@@ -4145,7 +4145,7 @@ unsafe extern "C" fn php_snmp_internal(
                         || (*vars).type_0 as ::core::ffi::c_uint == SNMP_NOSUCHOBJECT
                         || (*vars).type_0 as ::core::ffi::c_uint == SNMP_NOSUCHINSTANCE
                     {
-                        if st & SNMP_CMD_WALK != 0
+                        if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK)
                             && zval_get_type(return_value) as ::core::ffi::c_int
                                 == IS_ARRAY
                         {
@@ -4180,7 +4180,7 @@ unsafe extern "C" fn php_snmp_internal(
                             &raw mut buf as *mut ::core::ffi::c_char,
                             &raw mut buf2 as *mut ::core::ffi::c_char,
                         );
-                    } else if st & SNMP_CMD_WALK != 0
+                    } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK)
                         && ((*vars).name_length < rootlen
                             || memcmp(
                                 &raw mut root as *mut oid as *const ::core::ffi::c_void,
@@ -4225,10 +4225,10 @@ unsafe extern "C" fn php_snmp_internal(
                                 (*__z).value.arr = __arr as *mut zend_array;
                                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
                             }
-                            if st & SNMP_NUMERIC_KEYS != 0 {
+                            if php_zend_type_core::flags_any_set(st, SNMP_NUMERIC_KEYS) {
                                 add_next_index_zval(return_value, &raw mut snmpval);
-                            } else if st & SNMP_ORIGINAL_NAMES_AS_KEYS != 0
-                                && st & SNMP_CMD_GET != 0
+                            } else if php_zend_type_core::flags_any_set(st, SNMP_ORIGINAL_NAMES_AS_KEYS)
+                                && php_zend_type_core::flags_any_set(st, SNMP_CMD_GET)
                             {
                                 found = 0 as ::core::ffi::c_int;
                                 count = 0 as ::core::ffi::c_int;
@@ -4273,8 +4273,8 @@ unsafe extern "C" fn php_snmp_internal(
                                         &raw mut buf2 as *mut ::core::ffi::c_char,
                                     );
                                 }
-                            } else if st & SNMP_USE_SUFFIX_AS_KEYS != 0
-                                && st & SNMP_CMD_WALK != 0
+                            } else if php_zend_type_core::flags_any_set(st, SNMP_USE_SUFFIX_AS_KEYS)
+                                && php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK)
                             {
                                 snprint_objid(
                                     &raw mut buf2 as *mut ::core::ffi::c_char,
@@ -4331,7 +4331,7 @@ unsafe extern "C" fn php_snmp_internal(
                                     &raw mut snmpval,
                                 );
                             }
-                            if st & SNMP_CMD_WALK != 0 {
+                            if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK) {
                                 if (*objid_query).oid_increasing_check as ::core::ffi::c_int
                                     != 0
                                     && snmp_oid_compare(
@@ -4541,7 +4541,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
         let ref mut fresh1 = (*(*objid_query).vars.offset((*objid_query).count as isize))
             .oid;
         *fresh1 = &raw mut (*oid_str).val as *mut ::core::ffi::c_char;
-        if st & SNMP_CMD_SET != 0 {
+        if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
             if php_zend_type_core::ptr_is_present(type_ht.is_null()) {
                 zend_type_error(
                     b"Type must be of type string when object ID is a string\0"
@@ -4624,7 +4624,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
                     .offset((*objid_query).count as isize))
                     .oid;
                 *fresh3 = &raw mut (*tmp).val as *mut ::core::ffi::c_char;
-                if st & SNMP_CMD_SET != 0 {
+                if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
                     if php_zend_type_core::ptr_is_present(type_str.is_null()) {
                         pptr = &raw mut (*type_str).val as *mut ::core::ffi::c_char;
                         (*(*objid_query).vars.offset((*objid_query).count as isize))
@@ -4763,7 +4763,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
             _count = _count.wrapping_sub(1);
         }
     }
-    if st & SNMP_CMD_WALK != 0 {
+    if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK) {
         if (*objid_query).count > 1 as ::core::ffi::c_int {
             php_snmp_error(
                 object,
@@ -5738,7 +5738,7 @@ unsafe extern "C" fn php_snmp(
     objid_query.oid_increasing_check = true_0 != 0;
     if php_zend_type_core::value_is_nonzero(session_less_mode) {
         if version == SNMP_VERSION_3 {
-            if st & SNMP_CMD_SET != 0 {
+            if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
                 let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                 let mut _min_num_args: uint32_t = 10 as uint32_t;
                 let mut _max_num_args: uint32_t = 12 as ::core::ffi::c_int as uint32_t;
@@ -5759,7 +5759,7 @@ unsafe extern "C" fn php_snmp(
                     || (_num_args > _max_num_args) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                 {
-                    if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+                    if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                         zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
                     }
                     _error_code = ZPP_ERROR_FAILURE;
@@ -6187,7 +6187,7 @@ unsafe extern "C" fn php_snmp(
                 if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
-                    if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+                    if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                         zend_wrong_parameter_error(
                             _error_code,
                             _i,
@@ -6220,7 +6220,7 @@ unsafe extern "C" fn php_snmp(
                     || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                 {
-                    if _flags_0 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                    if php_zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                         zend_wrong_parameters_count_error(
                             _min_num_args_0,
                             _max_num_args_0,
@@ -6581,7 +6581,7 @@ unsafe extern "C" fn php_snmp(
                 if (_error_code_0 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
-                    if _flags_0 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                    if php_zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                         zend_wrong_parameter_error(
                             _error_code_0,
                             _i_0,
@@ -6594,7 +6594,7 @@ unsafe extern "C" fn php_snmp(
                 }
                 timeout_argument_offset = 9 as ::core::ffi::c_int;
             }
-        } else if st & SNMP_CMD_SET != 0 {
+        } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
             let _flags_1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             let mut _min_num_args_1: uint32_t = 5 as uint32_t;
             let mut _max_num_args_1: uint32_t = 7 as ::core::ffi::c_int as uint32_t;
@@ -6615,7 +6615,7 @@ unsafe extern "C" fn php_snmp(
                 || (_num_args_1 > _max_num_args_1) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
             {
-                if _flags_1 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(_flags_1, ZEND_PARSE_PARAMS_QUIET) {
                     zend_wrong_parameters_count_error(_min_num_args_1, _max_num_args_1);
                 }
                 _error_code_1 = ZPP_ERROR_FAILURE;
@@ -6873,7 +6873,7 @@ unsafe extern "C" fn php_snmp(
             if (_error_code_1 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
-                if _flags_1 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(_flags_1, ZEND_PARSE_PARAMS_QUIET) {
                     zend_wrong_parameter_error(
                         _error_code_1,
                         _i_1,
@@ -6906,7 +6906,7 @@ unsafe extern "C" fn php_snmp(
                 || (_num_args_2 > _max_num_args_2) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
             {
-                if _flags_2 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(_flags_2, ZEND_PARSE_PARAMS_QUIET) {
                     zend_wrong_parameters_count_error(_min_num_args_2, _max_num_args_2);
                 }
                 _error_code_2 = ZPP_ERROR_FAILURE;
@@ -7094,7 +7094,7 @@ unsafe extern "C" fn php_snmp(
             if (_error_code_2 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
-                if _flags_2 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(_flags_2, ZEND_PARSE_PARAMS_QUIET) {
                     zend_wrong_parameter_error(
                         _error_code_2,
                         _i_2,
@@ -7107,7 +7107,7 @@ unsafe extern "C" fn php_snmp(
             }
             timeout_argument_offset = 4 as ::core::ffi::c_int;
         }
-    } else if st & SNMP_CMD_SET != 0 {
+    } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_SET) {
         let _flags_3: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args_3: uint32_t = 3 as uint32_t;
         let mut _max_num_args_3: uint32_t = 3 as ::core::ffi::c_int as uint32_t;
@@ -7128,7 +7128,7 @@ unsafe extern "C" fn php_snmp(
             || (_num_args_3 > _max_num_args_3) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
-            if _flags_3 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_3, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_3, _max_num_args_3);
             }
             _error_code_3 = ZPP_ERROR_FAILURE;
@@ -7245,7 +7245,7 @@ unsafe extern "C" fn php_snmp(
         if (_error_code_3 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            if _flags_3 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_3, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
                     _error_code_3,
                     _i_3,
@@ -7256,7 +7256,7 @@ unsafe extern "C" fn php_snmp(
             }
             return;
         }
-    } else if st & SNMP_CMD_WALK != 0 {
+    } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK) {
         let _flags_4: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args_4: uint32_t = 1 as uint32_t;
         let mut _max_num_args_4: uint32_t = 4 as ::core::ffi::c_int as uint32_t;
@@ -7277,7 +7277,7 @@ unsafe extern "C" fn php_snmp(
             || (_num_args_4 > _max_num_args_4) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
-            if _flags_4 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_4, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_4, _max_num_args_4);
             }
             _error_code_4 = ZPP_ERROR_FAILURE;
@@ -7430,7 +7430,7 @@ unsafe extern "C" fn php_snmp(
         if (_error_code_4 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            if _flags_4 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_4, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
                     _error_code_4,
                     _i_4,
@@ -7444,7 +7444,7 @@ unsafe extern "C" fn php_snmp(
         if suffix_keys {
             st |= SNMP_USE_SUFFIX_AS_KEYS;
         }
-    } else if st & SNMP_CMD_GET != 0 {
+    } else if php_zend_type_core::flags_any_set(st, SNMP_CMD_GET) {
         let _flags_5: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args_5: uint32_t = 1 as uint32_t;
         let mut _max_num_args_5: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -7465,7 +7465,7 @@ unsafe extern "C" fn php_snmp(
             || (_num_args_5 > _max_num_args_5) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
-            if _flags_5 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_5, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_5, _max_num_args_5);
             }
             _error_code_5 = ZPP_ERROR_FAILURE;
@@ -7548,7 +7548,7 @@ unsafe extern "C" fn php_snmp(
         if (_error_code_5 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            if _flags_5 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_5, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
                     _error_code_5,
                     _i_5,
@@ -7583,7 +7583,7 @@ unsafe extern "C" fn php_snmp(
             || (_num_args_6 > _max_num_args_6) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
-            if _flags_6 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_6, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_6, _max_num_args_6);
             }
             _error_code_6 = ZPP_ERROR_FAILURE;
@@ -7630,7 +7630,7 @@ unsafe extern "C" fn php_snmp(
         if (_error_code_6 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            if _flags_6 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags_6, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
                     _error_code_6,
                     _i_6,

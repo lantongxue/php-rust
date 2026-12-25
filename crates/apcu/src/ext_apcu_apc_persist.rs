@@ -1579,7 +1579,7 @@ unsafe extern "C" fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return s
     } else {
         return zend_string_init(
@@ -2838,7 +2838,7 @@ unsafe extern "C" fn apc_unpersist_ht(
             p = p.offset(1);
             q = q.offset(1);
         }
-    } else if (*ht).u.flags & HASH_FLAG_STATIC_KEYS as uint32_t != 0 {
+    } else if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_STATIC_KEYS as uint32_t) {
         let mut p_0: *mut Bucket = (*ht).c2rust_unnamed.arData;
         let mut q_0: *mut Bucket = apc_unpersist_compute_pointer(
             (*orig_ht).c2rust_unnamed.arData as *mut ::core::ffi::c_void,

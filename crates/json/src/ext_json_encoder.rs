@@ -1366,7 +1366,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -1779,7 +1779,7 @@ unsafe extern "C" fn php_json_pretty_print_char(
     mut options: ::core::ffi::c_int,
     mut c: ::core::ffi::c_char,
 ) {
-    if options & PHP_JSON_PRETTY_PRINT != 0 {
+    if php_zend_type_core::flags_any_set(options, PHP_JSON_PRETTY_PRINT) {
         smart_str_appendc(buf, c);
     }
 }
@@ -1789,7 +1789,7 @@ unsafe extern "C" fn php_json_pretty_print_indent(
     mut options: ::core::ffi::c_int,
     mut encoder: *const php_json_encoder,
 ) {
-    if options & PHP_JSON_PRETTY_PRINT != 0 {
+    if php_zend_type_core::flags_any_set(options, PHP_JSON_PRETTY_PRINT) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*encoder).depth {
             smart_str_appendl(
@@ -1830,7 +1830,7 @@ unsafe extern "C" fn php_json_encode_double(
         &raw mut num as *mut ::core::ffi::c_char,
     );
     len = strlen(&raw mut num as *mut ::core::ffi::c_char);
-    if options & PHP_JSON_PRESERVE_ZERO_FRACTION != 0
+    if php_zend_type_core::flags_any_set(options, PHP_JSON_PRESERVE_ZERO_FRACTION)
         && strchr(&raw mut num as *mut ::core::ffi::c_char, '.' as i32).is_null()
         && len < (ZEND_DOUBLE_MAX_LENGTH - 2 as ::core::ffi::c_int) as size_t
     {
@@ -1850,14 +1850,14 @@ unsafe extern "C" fn php_json_encode_array(
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
-    let mut encode_as_object: bool = options & PHP_JSON_FORCE_OBJECT != 0;
+    let mut encode_as_object: bool = php_zend_type_core::flags_any_set(options, PHP_JSON_FORCE_OBJECT);
     let mut need_comma: bool = false_0 != 0;
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut prop_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut recursion_rc: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     if php_json_check_stack_limit() {
         (*encoder).error_code = PHP_JSON_ERROR_DEPTH;
-        if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR != 0 {
+        if php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
             smart_str_appendl(
                 buf,
                 b"null\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1882,7 +1882,7 @@ unsafe extern "C" fn php_json_encode_array(
     {
         let mut obj: *mut zend_object = (*val).value.obj as *mut zend_object;
         let mut ce: *const zend_class_entry = (*obj).ce;
-        if zval_gc_flags((*obj).gc.u.type_info) & GC_PROTECTED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*obj).gc.u.type_info), GC_PROTECTED as uint32_t) {
             (*encoder).error_code = PHP_JSON_ERROR_RECURSION;
             smart_str_appendl(
                 buf,
@@ -1892,7 +1892,7 @@ unsafe extern "C" fn php_json_encode_array(
             return FAILURE;
         }
         if php_zend_type_core::ptr_is_present(obj.is_null()) {
-            if zval_gc_flags((*obj).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
                 (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                     << GC_FLAGS_SHIFT) as uint32_t;
             }
@@ -1939,7 +1939,7 @@ unsafe extern "C" fn php_json_encode_array(
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
-                                || options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR == 0
+                                || php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR)
                             {
                                 if php_zend_type_core::ptr_is_present(obj.is_null()) {
                                     if zval_gc_flags((*obj).gc.u.type_info)
@@ -1967,7 +1967,7 @@ unsafe extern "C" fn php_json_encode_array(
                         php_json_pretty_print_char(buf, options, ' ' as i32 as ::core::ffi::c_char);
                         if php_json_encode_zval(buf, prop, options, encoder) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int
-                            && options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR == 0
+                            && php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR)
                         {
                             if php_zend_type_core::ptr_is_present(obj.is_null()) {
                                 if zval_gc_flags((*obj).gc.u.type_info) & GC_IMMUTABLE as uint32_t
@@ -1987,14 +1987,14 @@ unsafe extern "C" fn php_json_encode_array(
             i += 1;
         }
         if php_zend_type_core::ptr_is_present(obj.is_null()) {
-            if zval_gc_flags((*obj).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
                 (*obj).gc.u.type_info &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                     << GC_FLAGS_SHIFT) as uint32_t;
             }
         }
         if (*encoder).depth > (*encoder).max_depth {
             (*encoder).error_code = PHP_JSON_ERROR_DEPTH;
-            if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR == 0 {
+            if php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
                 return FAILURE;
             }
         }
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn php_json_encode_array(
         encode_as_object = true_0 != 0;
     }
     if php_zend_type_core::ptr_is_present(recursion_rc.is_null())
-        && zval_gc_flags((*recursion_rc).gc.u.type_info) & GC_PROTECTED as uint32_t != 0
+        && php_zend_type_core::flags_any_set(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_PROTECTED as uint32_t)
     {
         (*encoder).error_code = PHP_JSON_ERROR_RECURSION;
         smart_str_appendl(
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn php_json_encode_array(
         return FAILURE;
     }
     if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
-        if zval_gc_flags((*recursion_rc).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
+        if php_zend_type_core::flags_are_clear(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
             (*recursion_rc).gc.u.type_info |= (((1 as ::core::ffi::c_int)
                 << 5 as ::core::ffi::c_int)
                 << GC_FLAGS_SHIFT) as uint32_t;
@@ -2126,7 +2126,7 @@ unsafe extern "C" fn php_json_encode_array(
                             {
                                 let mut prop_info_0: *mut zend_property_info =
                                     (*data).value.ptr as *mut zend_property_info;
-                                if (*prop_info_0).flags & ZEND_ACC_VIRTUAL as uint32_t != 0
+                                if php_zend_type_core::flags_any_set((*prop_info_0).flags, ZEND_ACC_VIRTUAL as uint32_t)
                                     && (*(*prop_info_0).hooks.offset(
                                         ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize,
                                     ))
@@ -2195,7 +2195,7 @@ unsafe extern "C" fn php_json_encode_array(
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
-                                            || options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR == 0
+                                            || php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR)
                                         {
                                             if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
                                                 if zval_gc_flags((*recursion_rc).gc.u.type_info)
@@ -2265,7 +2265,7 @@ unsafe extern "C" fn php_json_encode_array(
                     _ => {
                         if php_json_encode_zval(buf, data, options, encoder) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int
-                            && options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR == 0
+                            && php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR)
                         {
                             if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
                                 if zval_gc_flags((*recursion_rc).gc.u.type_info)
@@ -2292,7 +2292,7 @@ unsafe extern "C" fn php_json_encode_array(
         }
     }
     if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
-        if zval_gc_flags((*recursion_rc).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
+        if php_zend_type_core::flags_are_clear(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
             (*recursion_rc).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                 << 5 as ::core::ffi::c_int)
                 << GC_FLAGS_SHIFT) as uint32_t;
@@ -2300,7 +2300,7 @@ unsafe extern "C" fn php_json_encode_array(
     }
     if (*encoder).depth > (*encoder).max_depth {
         (*encoder).error_code = PHP_JSON_ERROR_DEPTH;
-        if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR == 0 {
+        if php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
             if php_zend_type_core::ptr_is_present(prop_ht.is_null()) {
                 zend_array_release(prop_ht as *mut zend_array);
             }
@@ -2341,7 +2341,7 @@ pub unsafe extern "C" fn php_json_escape_string(
         );
         return SUCCESS;
     }
-    if options & PHP_JSON_NUMERIC_CHECK != 0 {
+    if php_zend_type_core::flags_any_set(options, PHP_JSON_NUMERIC_CHECK) {
         let mut d: ::core::ffi::c_double = 0.;
         let mut type_0: ::core::ffi::c_int = 0;
         let mut p: zend_long = 0;
@@ -2434,9 +2434,9 @@ pub unsafe extern "C" fn php_json_escape_string(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !(options & PHP_JSON_INVALID_UTF8_IGNORE != 0) {
-                        if options & PHP_JSON_INVALID_UTF8_SUBSTITUTE != 0 {
-                            if options & PHP_JSON_UNESCAPED_UNICODE != 0 {
+                    if !(php_zend_type_core::flags_any_set(options, PHP_JSON_INVALID_UTF8_IGNORE)) {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_INVALID_UTF8_SUBSTITUTE) {
+                            if php_zend_type_core::flags_any_set(options, PHP_JSON_UNESCAPED_UNICODE) {
                                 smart_str_appendl(
                                     buf,
                                     b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2452,7 +2452,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                         } else {
                             (*(*buf).s).len = checkpoint;
                             (*encoder).error_code = PHP_JSON_ERROR_UTF8;
-                            if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR != 0 {
+                            if php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
                                 smart_str_appendl(
                                     buf,
                                     b"null\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2462,7 +2462,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                             return FAILURE;
                         }
                     }
-                } else if options & PHP_JSON_UNESCAPED_UNICODE != 0
+                } else if php_zend_type_core::flags_any_set(options, PHP_JSON_UNESCAPED_UNICODE)
                     && (options & PHP_JSON_UNESCAPED_LINE_TERMINATORS != 0
                         || us < 0x2028 as ::core::ffi::c_uint
                         || us > 0x2029 as ::core::ffi::c_uint)
@@ -2516,7 +2516,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                 s = s.offset(1);
                 match us {
                     34 => {
-                        if options & PHP_JSON_HEX_QUOT != 0 {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_HEX_QUOT) {
                             smart_str_appendl(
                                 buf,
                                 b"\\u0022\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2538,7 +2538,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                         );
                     }
                     47 => {
-                        if options & PHP_JSON_UNESCAPED_SLASHES != 0 {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_UNESCAPED_SLASHES) {
                             smart_str_appendc(buf, '/' as i32 as ::core::ffi::c_char);
                         } else {
                             smart_str_appendl(
@@ -2584,7 +2584,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                         );
                     }
                     60 => {
-                        if options & PHP_JSON_HEX_TAG != 0 {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_HEX_TAG) {
                             smart_str_appendl(
                                 buf,
                                 b"\\u003C\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2595,7 +2595,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                         }
                     }
                     62 => {
-                        if options & PHP_JSON_HEX_TAG != 0 {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_HEX_TAG) {
                             smart_str_appendl(
                                 buf,
                                 b"\\u003E\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2606,7 +2606,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                         }
                     }
                     38 => {
-                        if options & PHP_JSON_HEX_AMP != 0 {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_HEX_AMP) {
                             smart_str_appendl(
                                 buf,
                                 b"\\u0026\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2617,7 +2617,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                         }
                     }
                     39 => {
-                        if options & PHP_JSON_HEX_APOS != 0 {
+                        if php_zend_type_core::flags_any_set(options, PHP_JSON_HEX_APOS) {
                             smart_str_appendl(
                                 buf,
                                 b"\\u0027\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn php_json_encode_serializable_object(
     let mut return_code: zend_result = SUCCESS;
     if *guard & ZEND_GUARD_RECURSION_JSON as uint32_t != 0 as uint32_t {
         (*encoder).error_code = PHP_JSON_ERROR_RECURSION;
-        if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR != 0 {
+        if php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
             smart_str_appendl(
                 buf,
                 b"null\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2694,7 +2694,7 @@ unsafe extern "C" fn php_json_encode_serializable_object(
         ::core::ptr::null_mut::<HashTable>(),
     );
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF {
-        if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR != 0 {
+        if php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
             smart_str_appendl(
                 buf,
                 b"null\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2822,7 +2822,7 @@ pub unsafe extern "C" fn php_json_encode_zval(
             }
             _ => {
                 (*encoder).error_code = PHP_JSON_ERROR_UNSUPPORTED_TYPE;
-                if options & PHP_JSON_PARTIAL_OUTPUT_ON_ERROR != 0 {
+                if php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR) {
                     smart_str_appendl(
                         buf,
                         b"null\0" as *const u8 as *const ::core::ffi::c_char,

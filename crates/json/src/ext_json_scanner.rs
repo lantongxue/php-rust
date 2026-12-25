@@ -3057,7 +3057,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                 if (*s).options & (PHP_JSON_INVALID_UTF8_IGNORE | PHP_JSON_INVALID_UTF8_SUBSTITUTE)
                     != 0
                 {
-                    if (*s).options & PHP_JSON_INVALID_UTF8_SUBSTITUTE != 0 {
+                    if php_zend_type_core::flags_any_set((*s).options, PHP_JSON_INVALID_UTF8_SUBSTITUTE) {
                         if (*s).utf8_invalid_count > INT_MAX - 2 as ::core::ffi::c_int {
                             (*s).errcode = PHP_JSON_ERROR_UTF8;
                             return PHP_JSON_T_ERROR as ::core::ffi::c_int;
@@ -3308,7 +3308,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                 ) as zend_long;
                 (*__z).u1.type_info = IS_LONG as uint32_t;
                 return PHP_JSON_T_INT as ::core::ffi::c_int;
-            } else if (*s).options & PHP_JSON_BIGINT_AS_STRING != 0 {
+            } else if php_zend_type_core::flags_any_set((*s).options, PHP_JSON_BIGINT_AS_STRING) {
                 let mut __z_0: *mut zval = &raw mut (*s).value;
                 let mut __s: *mut zend_string = zend_string_init(
                     (*s).token as *mut ::core::ffi::c_char,
@@ -4158,7 +4158,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                     5797965191200279867 => {
                         if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                             php_json_scanner_copy_string(s, 0 as size_t);
-                            if (*s).options & PHP_JSON_INVALID_UTF8_SUBSTITUTE != 0 {
+                            if php_zend_type_core::flags_any_set((*s).options, PHP_JSON_INVALID_UTF8_SUBSTITUTE) {
                                 let fresh1 = (*s).pstr;
                                 (*s).pstr = (*s).pstr.offset(1);
                                 *fresh1 = (0xe0 as ::core::ffi::c_int

@@ -1333,7 +1333,7 @@ unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool 
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2306,7 +2306,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                         current_block = 16098508315428432339;
                     }
                     7 => {
-                        if (*parser).scanner.options & PHP_JSON_OBJECT_AS_ARRAY != 0
+                        if php_zend_type_core::flags_any_set((*parser).scanner.options, PHP_JSON_OBJECT_AS_ARRAY)
                             && (*parser).methods.object_create
                                 == Some(
                                     php_json_parser_object_create
@@ -2675,7 +2675,7 @@ unsafe extern "C" fn php_json_parser_object_create(
     mut object: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut created: bool = false;
-    if (*parser).scanner.options & PHP_JSON_OBJECT_AS_ARRAY != 0 {
+    if php_zend_type_core::flags_any_set((*parser).scanner.options, PHP_JSON_OBJECT_AS_ARRAY) {
         created = _array_finit(object, 0 as size_t);
     } else {
         created = object_finit(object);
