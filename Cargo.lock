@@ -395,6 +395,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-openssl"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-pcntl"
@@ -452,6 +455,7 @@ version = "0.1.0"
 name = "php-c2rust-redis"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 

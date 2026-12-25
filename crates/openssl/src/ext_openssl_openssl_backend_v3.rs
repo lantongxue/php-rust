@@ -2132,7 +2132,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2212,7 +2212,7 @@ pub unsafe extern "C" fn php_openssl_backend_init_libctx(
 ) {
     (*ctx).default_libctx = OSSL_LIB_CTX_get0_global_default();
     (*ctx).custom_libctx = OSSL_LIB_CTX_new();
-    if !(*ctx).custom_libctx.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).custom_libctx.is_null()) {
         CONF_modules_load_file_ex(
             (*ctx).custom_libctx,
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2229,10 +2229,10 @@ pub unsafe extern "C" fn php_openssl_backend_init_libctx(
 pub unsafe extern "C" fn php_openssl_backend_destroy_libctx(
     mut ctx: *mut php_openssl_libctx,
 ) {
-    if !(*ctx).custom_libctx.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).custom_libctx.is_null()) {
         OSSL_LIB_CTX_free((*ctx).custom_libctx);
     }
-    if !(*ctx).propq.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).propq.is_null()) {
         free((*ctx).propq as *mut ::core::ffi::c_void);
     }
 }
@@ -2283,7 +2283,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn.is_null() && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn.is_null()) && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
         n = BN_bin2bn(
             &raw mut (*(*bn).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2300,7 +2300,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_0.is_null() && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_0.is_null()) && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING {
         e = BN_bin2bn(
             &raw mut (*(*bn_0).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2317,7 +2317,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_1.is_null() && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_1.is_null()) && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING {
         d = BN_bin2bn(
             &raw mut (*(*bn_1).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2334,7 +2334,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_2.is_null() && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_2.is_null()) && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING {
         p = BN_bin2bn(
             &raw mut (*(*bn_2).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2351,7 +2351,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_3.is_null() && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_3.is_null()) && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING {
         q = BN_bin2bn(
             &raw mut (*(*bn_3).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2368,7 +2368,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_4.is_null() && zval_get_type(bn_4) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_4.is_null()) && zval_get_type(bn_4) as ::core::ffi::c_int == IS_STRING {
         dmp1 = BN_bin2bn(
             &raw mut (*(*bn_4).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2385,7 +2385,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_5.is_null() && zval_get_type(bn_5) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_5.is_null()) && zval_get_type(bn_5) as ::core::ffi::c_int == IS_STRING {
         dmq1 = BN_bin2bn(
             &raw mut (*(*bn_5).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2402,7 +2402,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_6.is_null() && zval_get_type(bn_6) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_6.is_null()) && zval_get_type(bn_6) as ::core::ffi::c_int == IS_STRING {
         iqmp = BN_bin2bn(
             &raw mut (*(*bn_6).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2412,41 +2412,41 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
     } else {
         iqmp = ::core::ptr::null_mut::<BIGNUM>();
     }
-    if !(ctx.is_null() || bld.is_null() || n.is_null() || d.is_null()) {
+    if !(php_zend_type_core::ptr_is_absent(ctx.is_null()) || php_zend_type_core::ptr_is_absent(bld.is_null()) || php_zend_type_core::ptr_is_absent(n.is_null()) || php_zend_type_core::ptr_is_absent(d.is_null())) {
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_RSA_N.as_ptr(), n);
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_RSA_D.as_ptr(), d);
-        if !e.is_null() {
+        if php_zend_type_core::ptr_is_present(e.is_null()) {
             OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_RSA_E.as_ptr(), e);
         }
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             OSSL_PARAM_BLD_push_BN(
                 bld,
                 b"rsa-factor1\0" as *const u8 as *const ::core::ffi::c_char,
                 p,
             );
         }
-        if !q.is_null() {
+        if php_zend_type_core::ptr_is_present(q.is_null()) {
             OSSL_PARAM_BLD_push_BN(
                 bld,
                 b"rsa-factor2\0" as *const u8 as *const ::core::ffi::c_char,
                 q,
             );
         }
-        if !dmp1.is_null() {
+        if php_zend_type_core::ptr_is_present(dmp1.is_null()) {
             OSSL_PARAM_BLD_push_BN(
                 bld,
                 b"rsa-exponent1\0" as *const u8 as *const ::core::ffi::c_char,
                 dmp1,
             );
         }
-        if !dmq1.is_null() {
+        if php_zend_type_core::ptr_is_present(dmq1.is_null()) {
             OSSL_PARAM_BLD_push_BN(
                 bld,
                 b"rsa-exponent2\0" as *const u8 as *const ::core::ffi::c_char,
                 dmq1,
             );
         }
-        if !iqmp.is_null() {
+        if php_zend_type_core::ptr_is_present(iqmp.is_null()) {
             OSSL_PARAM_BLD_push_BN(
                 bld,
                 b"rsa-coefficient1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2454,7 +2454,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
             );
         }
         params = OSSL_PARAM_BLD_to_param(bld);
-        if !params.is_null() {
+        if php_zend_type_core::ptr_is_present(params.is_null()) {
             EVP_PKEY_fromdata_init(ctx) <= 0 as ::core::ffi::c_int
                 || EVP_PKEY_fromdata(
                     ctx,
@@ -2503,7 +2503,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn.is_null() && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn.is_null()) && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
         p = BN_bin2bn(
             &raw mut (*(*bn).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2520,7 +2520,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_0.is_null() && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_0.is_null()) && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING {
         q = BN_bin2bn(
             &raw mut (*(*bn_0).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2537,7 +2537,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_1.is_null() && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_1.is_null()) && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING {
         g = BN_bin2bn(
             &raw mut (*(*bn_1).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2554,7 +2554,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_2.is_null() && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_2.is_null()) && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING {
         priv_key = BN_bin2bn(
             &raw mut (*(*bn_2).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2571,7 +2571,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_3.is_null() && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_3.is_null()) && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING {
         pub_key = BN_bin2bn(
             &raw mut (*(*bn_3).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2582,18 +2582,18 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
         pub_key = ::core::ptr::null_mut::<BIGNUM>();
     }
     *is_private = false_0 != 0;
-    if !(ctx.is_null() || bld.is_null() || p.is_null() || q.is_null() || g.is_null()) {
+    if !(php_zend_type_core::ptr_is_absent(ctx.is_null()) || php_zend_type_core::ptr_is_absent(bld.is_null()) || php_zend_type_core::ptr_is_absent(p.is_null()) || php_zend_type_core::ptr_is_absent(q.is_null()) || php_zend_type_core::ptr_is_absent(g.is_null())) {
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_FFC_P.as_ptr(), p);
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_FFC_Q.as_ptr(), q);
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_FFC_G.as_ptr(), g);
-        if !pub_key.is_null() {
+        if php_zend_type_core::ptr_is_present(pub_key.is_null()) {
             OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_PUB_KEY.as_ptr(), pub_key);
-            if !priv_key.is_null() {
+            if php_zend_type_core::ptr_is_present(priv_key.is_null()) {
                 OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_PRIV_KEY.as_ptr(), priv_key);
             }
         }
         params = OSSL_PARAM_BLD_to_param(bld);
-        if !params.is_null() {
+        if php_zend_type_core::ptr_is_present(params.is_null()) {
             if !(EVP_PKEY_fromdata_init(ctx) <= 0 as ::core::ffi::c_int
                 || EVP_PKEY_fromdata(
                     ctx,
@@ -2602,8 +2602,8 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
                     params as *mut OSSL_PARAM,
                 ) <= 0 as ::core::ffi::c_int)
             {
-                if !pub_key.is_null() {
-                    *is_private = !priv_key.is_null();
+                if php_zend_type_core::ptr_is_present(pub_key.is_null()) {
+                    *is_private = php_zend_type_core::ptr_is_present(priv_key.is_null());
                     EVP_PKEY_up_ref(param_key);
                     pkey = param_key;
                 } else {
@@ -2655,7 +2655,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn.is_null() && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn.is_null()) && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
         p = BN_bin2bn(
             &raw mut (*(*bn).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2672,7 +2672,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_0.is_null() && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_0.is_null()) && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING {
         q = BN_bin2bn(
             &raw mut (*(*bn_0).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2689,7 +2689,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_1.is_null() && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_1.is_null()) && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING {
         g = BN_bin2bn(
             &raw mut (*(*bn_1).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2706,7 +2706,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_2.is_null() && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_2.is_null()) && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING {
         priv_key = BN_bin2bn(
             &raw mut (*(*bn_2).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2723,7 +2723,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !bn_3.is_null() && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING {
+    if php_zend_type_core::ptr_is_present(bn_3.is_null()) && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING {
         pub_key = BN_bin2bn(
             &raw mut (*(*bn_3).value.str_0).val as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_uchar,
@@ -2734,17 +2734,17 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         pub_key = ::core::ptr::null_mut::<BIGNUM>();
     }
     *is_private = false_0 != 0;
-    if !(ctx.is_null() || bld.is_null() || p.is_null() || g.is_null()) {
+    if !(php_zend_type_core::ptr_is_absent(ctx.is_null()) || php_zend_type_core::ptr_is_absent(bld.is_null()) || php_zend_type_core::ptr_is_absent(p.is_null()) || php_zend_type_core::ptr_is_absent(g.is_null())) {
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_FFC_P.as_ptr(), p);
         OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_FFC_G.as_ptr(), g);
-        if !q.is_null() {
+        if php_zend_type_core::ptr_is_present(q.is_null()) {
             OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_FFC_Q.as_ptr(), q);
         }
-        if !priv_key.is_null() {
+        if php_zend_type_core::ptr_is_present(priv_key.is_null()) {
             OSSL_PARAM_BLD_push_BN(bld, OSSL_PKEY_PARAM_PRIV_KEY.as_ptr(), priv_key);
-            if pub_key.is_null() {
+            if php_zend_type_core::ptr_is_absent(pub_key.is_null()) {
                 pub_key = php_openssl_dh_pub_from_priv(priv_key, g, p);
-                if pub_key.is_null() {
+                if php_zend_type_core::ptr_is_absent(pub_key.is_null()) {
                     current_block = 6202151395136934386;
                 } else {
                     current_block = 313581471991351815;
@@ -2758,7 +2758,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
         match current_block {
             6202151395136934386 => {}
             _ => {
-                if !pub_key.is_null() {
+                if php_zend_type_core::ptr_is_present(pub_key.is_null()) {
                     OSSL_PARAM_BLD_push_BN(
                         bld,
                         OSSL_PKEY_PARAM_PUB_KEY.as_ptr(),
@@ -2766,7 +2766,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
                     );
                 }
                 params = OSSL_PARAM_BLD_to_param(bld);
-                if !params.is_null() {
+                if php_zend_type_core::ptr_is_present(params.is_null()) {
                     if !(EVP_PKEY_fromdata_init(ctx) <= 0 as ::core::ffi::c_int
                         || EVP_PKEY_fromdata(
                             ctx,
@@ -2775,8 +2775,8 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
                             params as *mut OSSL_PARAM,
                         ) <= 0 as ::core::ffi::c_int)
                     {
-                        if !pub_key.is_null() || !priv_key.is_null() {
-                            *is_private = !priv_key.is_null();
+                        if php_zend_type_core::ptr_is_present(pub_key.is_null()) || php_zend_type_core::ptr_is_present(priv_key.is_null()) {
+                            *is_private = php_zend_type_core::ptr_is_present(priv_key.is_null());
                             EVP_PKEY_up_ref(param_key);
                             pkey = param_key;
                         } else {
@@ -2841,14 +2841,14 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
     let mut params: *mut OSSL_PARAM = ::core::ptr::null_mut::<OSSL_PARAM>();
     let mut bld: *mut OSSL_PARAM_BLD = OSSL_PARAM_BLD_new();
     *is_private = false_0 != 0;
-    if !(ctx.is_null() || bld.is_null() || bctx.is_null()) {
+    if !(php_zend_type_core::ptr_is_absent(ctx.is_null()) || php_zend_type_core::ptr_is_absent(bld.is_null()) || php_zend_type_core::ptr_is_absent(bctx.is_null())) {
         curve_name_zv = zend_hash_str_find(
             (*data).value.arr,
             b"curve_name\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !curve_name_zv.is_null()
+        if php_zend_type_core::ptr_is_present(curve_name_zv.is_null())
             && zval_get_type(curve_name_zv) as ::core::ffi::c_int == IS_STRING
             && (*(*curve_name_zv).value.str_0).len > 0 as size_t
         {
@@ -2871,7 +2871,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                     openssl_globals.ctx.propq,
                     nid,
                 );
-                if group.is_null() {
+                if php_zend_type_core::ptr_is_absent(group.is_null()) {
                     current_block = 14720080586974304022;
                 } else if OSSL_PARAM_BLD_push_utf8_string(
                     bld,
@@ -2894,7 +2894,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                 (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !bn.is_null() && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
+            if php_zend_type_core::ptr_is_present(bn.is_null()) && zval_get_type(bn) as ::core::ffi::c_int == IS_STRING {
                 p = BN_bin2bn(
                     &raw mut (*(*bn).value.str_0).val as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_uchar,
@@ -2911,7 +2911,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                 (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !bn_0.is_null() && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING
+            if php_zend_type_core::ptr_is_present(bn_0.is_null()) && zval_get_type(bn_0) as ::core::ffi::c_int == IS_STRING
             {
                 a = BN_bin2bn(
                     &raw mut (*(*bn_0).value.str_0).val as *mut ::core::ffi::c_char
@@ -2929,7 +2929,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                 (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !bn_1.is_null() && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING
+            if php_zend_type_core::ptr_is_present(bn_1.is_null()) && zval_get_type(bn_1) as ::core::ffi::c_int == IS_STRING
             {
                 b = BN_bin2bn(
                     &raw mut (*(*bn_1).value.str_0).val as *mut ::core::ffi::c_char
@@ -2947,7 +2947,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !bn_2.is_null() && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING
+            if php_zend_type_core::ptr_is_present(bn_2.is_null()) && zval_get_type(bn_2) as ::core::ffi::c_int == IS_STRING
             {
                 order = BN_bin2bn(
                     &raw mut (*(*bn_2).value.str_0).val as *mut ::core::ffi::c_char
@@ -2958,8 +2958,8 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
             } else {
                 order = ::core::ptr::null_mut::<BIGNUM>();
             }
-            if !(!p.is_null() && !a.is_null() && !b.is_null() && !order.is_null()) {
-                if p.is_null() && a.is_null() && b.is_null() && order.is_null() {
+            if !(php_zend_type_core::ptr_is_present(p.is_null()) && php_zend_type_core::ptr_is_present(a.is_null()) && php_zend_type_core::ptr_is_present(b.is_null()) && php_zend_type_core::ptr_is_present(order.is_null())) {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) && php_zend_type_core::ptr_is_absent(a.is_null()) && php_zend_type_core::ptr_is_absent(b.is_null()) && php_zend_type_core::ptr_is_absent(order.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -2990,11 +2990,11 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                 current_block = 14720080586974304022;
             } else {
                 group = EC_GROUP_new_curve_GFp(p, a, b, bctx);
-                if group.is_null() {
+                if php_zend_type_core::ptr_is_absent(group.is_null()) {
                     current_block = 14720080586974304022;
                 } else {
                     point_g = EC_POINT_new(group);
-                    if point_g.is_null() {
+                    if php_zend_type_core::ptr_is_absent(point_g.is_null()) {
                         current_block = 14720080586974304022;
                     } else {
                         let mut generator_zv: *mut zval = zend_hash_str_find(
@@ -3004,7 +3004,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                 as size_t)
                                 .wrapping_sub(1 as size_t),
                         ) as *mut zval;
-                        if !generator_zv.is_null()
+                        if php_zend_type_core::ptr_is_present(generator_zv.is_null())
                             && zval_get_type(generator_zv) as ::core::ffi::c_int
                                 == IS_STRING
                             && (*(*generator_zv).value.str_0).len > 0 as size_t
@@ -3038,7 +3038,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                     as size_t)
                                     .wrapping_sub(1 as size_t),
                             ) as *mut zval;
-                            if !bn_3.is_null()
+                            if php_zend_type_core::ptr_is_present(bn_3.is_null())
                                 && zval_get_type(bn_3) as ::core::ffi::c_int == IS_STRING
                             {
                                 g_x = BN_bin2bn(
@@ -3058,7 +3058,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                     as size_t)
                                     .wrapping_sub(1 as size_t),
                             ) as *mut zval;
-                            if !bn_4.is_null()
+                            if php_zend_type_core::ptr_is_present(bn_4.is_null())
                                 && zval_get_type(bn_4) as ::core::ffi::c_int == IS_STRING
                             {
                                 g_y = BN_bin2bn(
@@ -3070,7 +3070,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                             } else {
                                 g_y = ::core::ptr::null_mut::<BIGNUM>();
                             }
-                            if g_x.is_null() || g_y.is_null() {
+                            if php_zend_type_core::ptr_is_absent(g_x.is_null()) || php_zend_type_core::ptr_is_absent(g_y.is_null()) {
                                 php_error_docref(
                                     ::core::ptr::null::<::core::ffi::c_char>(),
                                     E_WARNING,
@@ -3120,7 +3120,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                         as size_t)
                                         .wrapping_sub(1 as size_t),
                                 ) as *mut zval;
-                                if !seed_zv.is_null()
+                                if php_zend_type_core::ptr_is_present(seed_zv.is_null())
                                     && zval_get_type(seed_zv) as ::core::ffi::c_int == IS_STRING
                                     && (*(*seed_zv).value.str_0).len > 0 as size_t
                                 {
@@ -3156,7 +3156,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                                 as size_t)
                                                 .wrapping_sub(1 as size_t),
                                         ) as *mut zval;
-                                        if !bn_5.is_null()
+                                        if php_zend_type_core::ptr_is_present(bn_5.is_null())
                                             && zval_get_type(bn_5) as ::core::ffi::c_int == IS_STRING
                                         {
                                             cofactor = BN_bin2bn(
@@ -3168,7 +3168,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                         } else {
                                             cofactor = ::core::ptr::null_mut::<BIGNUM>();
                                         }
-                                        if !cofactor.is_null()
+                                        if php_zend_type_core::ptr_is_present(cofactor.is_null())
                                             && OSSL_PARAM_BLD_push_BN(
                                                 bld,
                                                 OSSL_PKEY_PARAM_EC_COFACTOR.as_ptr(),
@@ -3205,7 +3205,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !bn_6.is_null()
+                    if php_zend_type_core::ptr_is_present(bn_6.is_null())
                         && zval_get_type(bn_6) as ::core::ffi::c_int == IS_STRING
                     {
                         d = BN_bin2bn(
@@ -3224,7 +3224,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !bn_7.is_null()
+                    if php_zend_type_core::ptr_is_present(bn_7.is_null())
                         && zval_get_type(bn_7) as ::core::ffi::c_int == IS_STRING
                     {
                         x = BN_bin2bn(
@@ -3243,7 +3243,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !bn_8.is_null()
+                    if php_zend_type_core::ptr_is_present(bn_8.is_null())
                         && zval_get_type(bn_8) as ::core::ffi::c_int == IS_STRING
                     {
                         y = BN_bin2bn(
@@ -3255,9 +3255,9 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                     } else {
                         y = ::core::ptr::null_mut::<BIGNUM>();
                     }
-                    if !d.is_null() {
+                    if php_zend_type_core::ptr_is_present(d.is_null()) {
                         point_q = EC_POINT_new(group);
-                        if point_q.is_null()
+                        if php_zend_type_core::ptr_is_absent(point_q.is_null())
                             || EC_POINT_mul(
                                 group,
                                 point_q,
@@ -3276,9 +3276,9 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                         } else {
                             current_block = 3951782611973701285;
                         }
-                    } else if !x.is_null() && !y.is_null() {
+                    } else if php_zend_type_core::ptr_is_present(x.is_null()) && php_zend_type_core::ptr_is_present(y.is_null()) {
                         point_q = EC_POINT_new(group);
-                        if point_q.is_null()
+                        if php_zend_type_core::ptr_is_absent(point_q.is_null())
                             || EC_POINT_set_affine_coordinates(
                                 group,
                                 point_q,
@@ -3297,7 +3297,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                     match current_block {
                         14720080586974304022 => {}
                         _ => {
-                            if !point_q.is_null() {
+                            if php_zend_type_core::ptr_is_present(point_q.is_null()) {
                                 let mut point_q_buf_len: size_t = EC_POINT_point2buf(
                                     group,
                                     point_q,
@@ -3329,8 +3329,8 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                     14720080586974304022 => {}
                     _ => {
                         params = OSSL_PARAM_BLD_to_param(bld);
-                        if !params.is_null() {
-                            if !d.is_null() || !x.is_null() && !y.is_null() {
+                        if php_zend_type_core::ptr_is_present(params.is_null()) {
+                            if php_zend_type_core::ptr_is_present(d.is_null()) || php_zend_type_core::ptr_is_present(x.is_null()) && php_zend_type_core::ptr_is_present(y.is_null()) {
                                 if EVP_PKEY_fromdata_init(ctx) <= 0 as ::core::ffi::c_int
                                     || EVP_PKEY_fromdata(
                                         ctx,
@@ -3346,7 +3346,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                         param_key,
                                         ::core::ptr::null_mut::<ENGINE>(),
                                     );
-                                    if ctx.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
                                         current_block = 14720080586974304022;
                                     } else {
                                         current_block = 10468276026569382870;
@@ -3361,7 +3361,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                     if EVP_PKEY_check(ctx) != 0
                                         || EVP_PKEY_public_check_quick(ctx) != 0
                                     {
-                                        *is_private = !d.is_null();
+                                        *is_private = php_zend_type_core::ptr_is_present(d.is_null());
                                         EVP_PKEY_up_ref(param_key);
                                         pkey = param_key;
                                     } else {
@@ -3428,14 +3428,14 @@ pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
     let mut bld: *mut OSSL_PARAM_BLD = OSSL_PARAM_BLD_new();
     let mut is_private: bool = false;
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
-    if !bld.is_null() {
+    if php_zend_type_core::ptr_is_present(bld.is_null()) {
         priv_key = zend_hash_str_find(
             (*data).value.arr,
             b"priv_key\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !priv_key.is_null()
+        if php_zend_type_core::ptr_is_present(priv_key.is_null())
             && zval_get_type(priv_key) as ::core::ffi::c_int == IS_STRING
             && (*(*priv_key).value.str_0).len > 0 as size_t
         {
@@ -3463,7 +3463,7 @@ pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
                     (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zval;
-                if !pub_key.is_null()
+                if php_zend_type_core::ptr_is_present(pub_key.is_null())
                     && zval_get_type(pub_key) as ::core::ffi::c_int == IS_STRING
                     && (*(*pub_key).value.str_0).len > 0 as size_t
                 {
@@ -3490,8 +3490,8 @@ pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
                             name,
                             0 as ::core::ffi::c_int,
                         );
-                        if !(params.is_null() || ctx.is_null()) {
-                            if !pub_key.is_null() || !priv_key.is_null() {
+                        if !(php_zend_type_core::ptr_is_absent(params.is_null()) || php_zend_type_core::ptr_is_absent(ctx.is_null())) {
+                            if php_zend_type_core::ptr_is_present(pub_key.is_null()) || php_zend_type_core::ptr_is_present(priv_key.is_null()) {
                                 if EVP_PKEY_fromdata_init(ctx) <= 0 as ::core::ffi::c_int
                                     || EVP_PKEY_fromdata(
                                         ctx,
@@ -3502,7 +3502,7 @@ pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
                                 {
                                     current_block = 5250491360288418137;
                                 } else {
-                                    is_private = !priv_key.is_null();
+                                    is_private = php_zend_type_core::ptr_is_present(priv_key.is_null());
                                     current_block = 224731115979188411;
                                 }
                             } else {
@@ -3519,7 +3519,7 @@ pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
                             match current_block {
                                 5250491360288418137 => {}
                                 _ => {
-                                    if !pkey.is_null() {
+                                    if php_zend_type_core::ptr_is_present(pkey.is_null()) {
                                         php_openssl_pkey_object_init(
                                             return_value,
                                             pkey,
@@ -3663,7 +3663,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
         base_id = EVP_PKEY_get_base_id(pkey);
     } else {
         let mut type_name: *const ::core::ffi::c_char = EVP_PKEY_get0_type_name(pkey);
-        if !type_name.is_null() {
+        if php_zend_type_core::ptr_is_present(type_name.is_null()) {
             let mut nid: ::core::ffi::c_int = OBJ_txt2nid(type_name);
             if nid != NID_undef {
                 base_id = EVP_PKEY_type(nid);
@@ -3857,7 +3857,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
                 OSSL_PKEY_PARAM_GROUP_NAME.as_ptr(),
                 b"curve_name\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            if !curve_name.is_null() {
+            if php_zend_type_core::ptr_is_present(curve_name.is_null()) {
                 add_assoc_str(
                     &raw mut ary,
                     b"curve_name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3868,7 +3868,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
                 );
                 if nid_0 != NID_undef {
                     let mut obj: *mut ASN1_OBJECT = OBJ_nid2obj(nid_0);
-                    if !obj.is_null() {
+                    if php_zend_type_core::ptr_is_present(obj.is_null()) {
                         let mut oir_buf: [::core::ffi::c_char; 80] = [0; 80];
                         let mut oir_len: ::core::ffi::c_int = OBJ_obj2txt(
                             &raw mut oir_buf as *mut ::core::ffi::c_char,
@@ -3951,7 +3951,7 @@ pub unsafe extern "C" fn php_openssl_dh_compute_key(
     mut pub_len: size_t,
 ) -> *mut zend_string {
     let mut peer_key: *mut EVP_PKEY = EVP_PKEY_new();
-    if peer_key.is_null()
+    if php_zend_type_core::ptr_is_absent(peer_key.is_null())
         || EVP_PKEY_copy_parameters(peer_key, pkey) <= 0 as ::core::ffi::c_int
         || EVP_PKEY_set1_encoded_public_key(
             peer_key,
@@ -3977,7 +3977,7 @@ pub unsafe extern "C" fn php_openssl_get_evp_md_by_name(
 ) -> *const EVP_MD {
     let mut dp: *const EVP_MD = OBJ_NAME_get(name, OBJ_NAME_TYPE_MD_METH)
         as *const EVP_MD;
-    if !dp.is_null() {
+    if php_zend_type_core::ptr_is_present(dp.is_null()) {
         return dp;
     }
     return EVP_MD_fetch(openssl_globals.ctx.libctx, name, openssl_globals.ctx.propq);
@@ -4009,14 +4009,14 @@ pub unsafe extern "C" fn php_openssl_get_evp_md_from_algo(
         return ::core::ptr::null::<EVP_MD>();
     }
     let mut name: *const ::core::ffi::c_char = php_openssl_digest_names[algo as usize];
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         return ::core::ptr::null::<EVP_MD>();
     }
     return php_openssl_get_evp_md_by_name(name);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_release_evp_md(mut md: *const EVP_MD) {
-    if !md.is_null() {
+    if php_zend_type_core::ptr_is_present(md.is_null()) {
         EVP_MD_free(md as *mut EVP_MD);
     }
 }
@@ -4036,7 +4036,7 @@ pub unsafe extern "C" fn php_openssl_get_evp_cipher_by_name(
 ) -> *const EVP_CIPHER {
     let mut cp: *const EVP_CIPHER = OBJ_NAME_get(name, OBJ_NAME_TYPE_CIPHER_METH)
         as *const EVP_CIPHER;
-    if !cp.is_null() {
+    if php_zend_type_core::ptr_is_present(cp.is_null()) {
         return cp;
     }
     return EVP_CIPHER_fetch(openssl_globals.ctx.libctx, name, openssl_globals.ctx.propq);
@@ -4055,14 +4055,14 @@ pub unsafe extern "C" fn php_openssl_get_evp_cipher_from_algo(
         return ::core::ptr::null::<EVP_CIPHER>();
     }
     let mut name: *const ::core::ffi::c_char = php_openssl_cipher_names[algo as usize];
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         return ::core::ptr::null::<EVP_CIPHER>();
     }
     return php_openssl_get_evp_cipher_by_name(name);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_release_evp_cipher(mut cipher: *const EVP_CIPHER) {
-    if !cipher.is_null() {
+    if php_zend_type_core::ptr_is_present(cipher.is_null()) {
         EVP_CIPHER_free(cipher as *mut EVP_CIPHER);
     }
 }
@@ -4166,7 +4166,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_asn1_bio_x509(
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if x.is_null() {
+    if php_zend_type_core::ptr_is_absent(x.is_null()) {
         return ::core::ptr::null_mut::<X509>();
     }
     if PEM_ASN1_read_bio(
@@ -4208,7 +4208,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_x509(mut in_0: *mut BIO) -> *m
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if x.is_null() {
+    if php_zend_type_core::ptr_is_absent(x.is_null()) {
         return ::core::ptr::null_mut::<X509>();
     }
     if PEM_read_bio_X509(in_0, &raw mut x, None, NULL).is_null() {
@@ -4225,7 +4225,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_x509_req(
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if xr.is_null() {
+    if php_zend_type_core::ptr_is_absent(xr.is_null()) {
         return ::core::ptr::null_mut::<X509_REQ>();
     }
     if PEM_read_bio_X509_REQ(in_0, &raw mut xr, None, NULL).is_null() {
@@ -4283,7 +4283,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_pkcs7(
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return ::core::ptr::null_mut::<PKCS7>();
     }
     if PEM_read_bio_PKCS7(in_0, &raw mut p, None, NULL).is_null() {
@@ -4300,7 +4300,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_cms(
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if ci.is_null() {
+    if php_zend_type_core::ptr_is_absent(ci.is_null()) {
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
     }
     if PEM_read_bio_CMS(in_0, &raw mut ci, None, NULL).is_null() {
@@ -4317,7 +4317,7 @@ pub unsafe extern "C" fn php_openssl_d2i_bio_cms(
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if ci.is_null() {
+    if php_zend_type_core::ptr_is_absent(ci.is_null()) {
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
     }
     if d2i_CMS_bio(in_0, &raw mut ci).is_null() {
@@ -4335,7 +4335,7 @@ pub unsafe extern "C" fn php_openssl_smime_read_cms(
         openssl_globals.ctx.libctx,
         openssl_globals.ctx.propq,
     );
-    if ci.is_null() {
+    if php_zend_type_core::ptr_is_absent(ci.is_null()) {
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
     }
     if SMIME_read_CMS_ex(bio, 0 as ::core::ffi::c_int, bcont, &raw mut ci).is_null() {

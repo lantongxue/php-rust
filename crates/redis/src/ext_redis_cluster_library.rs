@@ -2869,7 +2869,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3039,7 +3039,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_1 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_1 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -3049,7 +3049,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_1 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_1 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -3058,7 +3058,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_1 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_1 };
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
@@ -3093,7 +3093,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -3105,7 +3105,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 5845218878545276843;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -3154,7 +3154,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -3398,7 +3398,7 @@ unsafe extern "C" fn cluster_redir_matches(
 }
 #[inline(always)]
 unsafe extern "C" fn cluster_clear_error(mut c: *mut redisCluster) {
-    if !(*c).err.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).err.is_null()) {
         zend_string_release((*c).err as *mut zend_string);
         (*c).err = ::core::ptr::null_mut::<zend_string>();
     }
@@ -3493,12 +3493,12 @@ pub unsafe extern "C" fn cluster_free_reply(
     let mut i: ::core::ffi::c_longlong = 0;
     match (*reply).type_0 as ::core::ffi::c_int {
         45 | 43 | 36 => {
-            if free_data != 0 && !(*reply).str_0.is_null() {
+            if free_data != 0 && php_zend_type_core::ptr_is_present((*reply).str_0.is_null()) {
                 _efree((*reply).str_0 as *mut ::core::ffi::c_void);
             }
         }
         42 => {
-            if !(*reply).element.is_null() {
+            if php_zend_type_core::ptr_is_present((*reply).element.is_null()) {
                 if (*reply).elements > 0 as ::core::ffi::c_longlong {
                     i = 0 as ::core::ffi::c_longlong;
                     while i < (*reply).elements
@@ -3571,7 +3571,7 @@ unsafe extern "C" fn cluster_multibulk_resp_recursive(
                         sock,
                         (*r).len as ::core::ffi::c_int,
                     );
-                    if (*r).str_0.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*r).str_0.is_null()) {
                         return FAILURE as ::core::ffi::c_int;
                     }
                 }
@@ -3618,7 +3618,7 @@ unsafe extern "C" fn cluster_slot_sock(
         || {
             node = zend_hash_index_find_ptr(cluster_slot_slaves(c, slot), slaveidx)
                 as *const redisClusterNode;
-            node.is_null()
+            php_zend_type_core::ptr_is_absent(node.is_null())
         }
     {
         return ::core::ptr::null_mut::<RedisSock>();
@@ -3659,7 +3659,7 @@ pub unsafe extern "C" fn cluster_read_sock_resp(
             current_block_24 = 224731115979188411;
         }
         43 => {
-            if !line_reply.is_null() {
+            if php_zend_type_core::ptr_is_present(line_reply.is_null()) {
                 (*r).str_0 = _estrndup(line_reply, len as size_t);
                 (*r).len = len;
             }
@@ -3675,7 +3675,7 @@ pub unsafe extern "C" fn cluster_read_sock_resp(
                 len as ::core::ffi::c_int,
             );
             if (*r).len != -(1 as ::core::ffi::c_int) as ::core::ffi::c_longlong
-                && (*r).str_0.is_null()
+                && php_zend_type_core::ptr_is_absent((*r).str_0.is_null())
             {
                 cluster_free_reply(r, 1 as ::core::ffi::c_int);
                 return ::core::ptr::null_mut::<clusterReply>();
@@ -3717,11 +3717,11 @@ pub unsafe extern "C" fn cluster_read_sock_resp(
 }
 #[inline(always)]
 unsafe extern "C" fn cluster_sock_live(mut redis_sock: *mut RedisSock) -> zend_bool {
-    if redis_sock.is_null() {
+    if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if redis_sock_server_open(redis_sock) != 0 as ::core::ffi::c_int
-        || (*redis_sock).stream.is_null()
+        || php_zend_type_core::ptr_is_absent((*redis_sock).stream.is_null())
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4266,7 +4266,7 @@ pub unsafe extern "C" fn cluster_dist_add_key(
         return FAILURE as ::core::ffi::c_int;
     }
     dl = zend_hash_index_find_ptr(ht, slot as zend_ulong) as *mut clusterDistList;
-    if dl.is_null() {
+    if php_zend_type_core::ptr_is_absent(dl.is_null()) {
         dl = cluster_dl_create();
         zend_hash_index_update_ptr(
             ht,
@@ -4287,7 +4287,7 @@ pub unsafe extern "C" fn cluster_multi_add(
     mut data: *const ::core::ffi::c_char,
     mut data_len: ::core::ffi::c_int,
 ) {
-    if (*mc).cmd.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mc).cmd.is_null()) {
         (*mc).cmd = redis_cmd_create(
             ::core::ptr::null_mut::<RedisSock>(),
             (*mc).kw,
@@ -4299,7 +4299,7 @@ pub unsafe extern "C" fn cluster_multi_add(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cluster_multi_fini(mut mc: *mut clusterMultiCmd) {
-    if (*mc).cmd.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mc).cmd.is_null()) {
         (*mc).cmd = redis_cmd_create(
             ::core::ptr::null_mut::<RedisSock>(),
             (*mc).kw,
@@ -4312,11 +4312,11 @@ unsafe extern "C" fn cluster_set_err(
     mut err: *const ::core::ffi::c_char,
     mut err_len: ::core::ffi::c_int,
 ) {
-    if !(*c).err.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).err.is_null()) {
         zend_string_release((*c).err as *mut zend_string);
         (*c).err = ::core::ptr::null_mut::<zend_string>();
     }
-    if !err.is_null() && err_len > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::ptr_is_present(err.is_null()) && err_len > 0 as ::core::ffi::c_int {
         (*c).err = zend_string_init(err, err_len as size_t, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string;
         if err_len as usize
@@ -4336,7 +4336,7 @@ unsafe extern "C" fn cluster_set_err(
 }
 unsafe extern "C" fn ht_free_slave(mut data: *mut zval) {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
-    if !node.is_null() {
+    if php_zend_type_core::ptr_is_present(node.is_null()) {
         cluster_free_node(node);
     }
 }
@@ -4481,11 +4481,11 @@ pub unsafe extern "C" fn cluster_get_slots(
         ::core::ptr::null::<::core::ffi::c_char>(),
         len,
     );
-    if r.is_null()
+    if php_zend_type_core::ptr_is_absent(r.is_null())
         || (*r).type_0 as ::core::ffi::c_int != TYPE_MULTIBULK as ::core::ffi::c_int
         || (*r).elements < 1 as ::core::ffi::c_longlong
     {
-        if !r.is_null() {
+        if php_zend_type_core::ptr_is_present(r.is_null()) {
             cluster_free_reply(r, 1 as ::core::ffi::c_int);
         }
         return ::core::ptr::null_mut::<clusterReply>();
@@ -4601,7 +4601,7 @@ pub unsafe extern "C" fn cluster_node_add_slave(
     mut slave: *mut redisClusterNode,
 ) -> ::core::ffi::c_int {
     let mut index: zend_ulong = 0;
-    if (*master).slaves.is_null() {
+    if php_zend_type_core::ptr_is_absent((*master).slaves.is_null()) {
         (*master).slaves = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -4805,7 +4805,7 @@ unsafe extern "C" fn cluster_map_slots(
             &raw mut key as *mut ::core::ffi::c_char,
             klen as size_t,
         ) as *mut redisClusterNode;
-        if pnode.is_null() {
+        if php_zend_type_core::ptr_is_absent(pnode.is_null()) {
             master = cluster_node_create(
                 c,
                 host,
@@ -4873,7 +4873,7 @@ unsafe extern "C" fn cluster_map_slots(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cluster_free_node(mut node: *mut redisClusterNode) {
-    if !(*node).slaves.is_null() {
+    if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
         zend_hash_destroy((*node).slaves);
         _efree((*node).slaves as *mut ::core::ffi::c_void);
     }
@@ -4898,7 +4898,7 @@ unsafe extern "C" fn cluster_get_asking_node(
         &raw mut key as *mut ::core::ffi::c_char,
         key_len as size_t,
     ) as *mut redisClusterNode;
-    if !pNode.is_null() {
+    if php_zend_type_core::ptr_is_present(pNode.is_null()) {
         return pNode;
     }
     pNode = cluster_node_create(
@@ -4924,7 +4924,7 @@ unsafe extern "C" fn cluster_get_asking_sock(
 }
 unsafe extern "C" fn ht_free_seed(mut data: *mut zval) {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
-    if !redis_sock.is_null() {
+    if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
         redis_free_socket(redis_sock);
     }
 }
@@ -5112,7 +5112,7 @@ unsafe extern "C" fn slot_range_list_clone(
         )
     }) as *mut redisSlotRange;
     range = zend_llist_get_first(src) as *const redisSlotRange;
-    while !range.is_null() {
+    while php_zend_type_core::ptr_is_present(range.is_null()) {
         let fresh14 = i;
         i = i.wrapping_add(1);
         memcpy(
@@ -5317,10 +5317,10 @@ pub unsafe extern "C" fn cluster_free(
     zend_hash_destroy((*c).nodes);
     _efree((*c).seeds as *mut ::core::ffi::c_void);
     _efree((*c).nodes as *mut ::core::ffi::c_void);
-    if !(*c).err.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).err.is_null()) {
         zend_string_release((*c).err as *mut zend_string);
     }
-    if !(*c).cache_key.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).cache_key.is_null()) {
         if (*c).redirections != 0 {
             zend_hash_del(
                 &raw mut executor_globals.persistent_list,
@@ -5391,7 +5391,7 @@ pub unsafe extern "C" fn cluster_cache_create(
                     &raw mut (*node).slots,
                     &raw mut (*cm).slots,
                 );
-                if !(*node).slaves.is_null() {
+                if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                     (*cm).slave = (if 1 as ::core::ffi::c_int != 0 {
                         __zend_calloc(
                             zend_hash_num_elements((*node).slaves) as size_t,
@@ -5825,11 +5825,11 @@ pub unsafe extern "C" fn cluster_map_keyspace(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             seed = (*_z).value.ptr as *mut RedisSock;
-            if !(seed.is_null()
+            if !(php_zend_type_core::ptr_is_absent(seed.is_null())
                 || redis_sock_server_open(seed) != SUCCESS as ::core::ffi::c_int)
             {
                 slots = cluster_get_slots(seed);
-                if !slots.is_null() {
+                if php_zend_type_core::ptr_is_present(slots.is_null()) {
                     mapped = (cluster_map_slots(c, slots) == 0) as ::core::ffi::c_int;
                     if mapped == 0 {
                         memset(
@@ -5882,14 +5882,14 @@ unsafe extern "C" fn cluster_set_redirection(
     }
     msg = msg.offset((if moved != 0 { MOVED_LEN } else { ASK_LEN }) as isize);
     host = strchr(msg, ' ' as i32);
-    if host.is_null() {
+    if php_zend_type_core::ptr_is_absent(host.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     let fresh6 = host;
     host = host.offset(1);
     *fresh6 = '\0' as i32 as ::core::ffi::c_char;
     port = strrchr(host, ':' as i32);
-    if port.is_null() {
+    if php_zend_type_core::ptr_is_absent(port.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     let fresh7 = port;
@@ -6056,9 +6056,9 @@ pub unsafe extern "C" fn cluster_disconnect(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             node = (*_z).value.ptr as *const redisClusterNode;
-            if !node.is_null() {
+            if php_zend_type_core::ptr_is_present(node.is_null()) {
                 redis_sock_disconnect((*node).sock, force, 1 as ::core::ffi::c_int);
-                if !(*node).slaves.is_null() {
+                if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                     let mut __ht_0: *const HashTable = (*node).slaves;
                     let mut _count_0: uint32_t = (*__ht_0).nNumUsed;
                     let mut _size_0: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -6140,9 +6140,9 @@ pub unsafe extern "C" fn cluster_set_read_timeout(mut c: *mut redisCluster) {
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             node = (*_z_0).value.ptr as *const redisClusterNode;
-            if !node.is_null() {
+            if php_zend_type_core::ptr_is_present(node.is_null()) {
                 redis_sock_set_read_timeout((*node).sock, (*(*c).flags).read_timeout);
-                if !(*node).slaves.is_null() {
+                if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                     let mut __ht_1: *const HashTable = (*node).slaves;
                     let mut _count_1: uint32_t = (*__ht_1).nNumUsed;
                     let mut _size_1: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -6206,7 +6206,7 @@ pub unsafe extern "C" fn cluster_reconnect(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             node = (*_z).value.ptr as *const redisClusterNode;
-            if !node.is_null() && !(*node).slaves.is_null() {
+            if php_zend_type_core::ptr_is_present(node.is_null()) && php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                 capacity = capacity
                     .wrapping_add(zend_hash_num_elements((*node).slaves) as size_t);
             }
@@ -6236,12 +6236,12 @@ pub unsafe extern "C" fn cluster_reconnect(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             node = (*_z_0).value.ptr as *const redisClusterNode;
-            if !(node.is_null() || !cluster_node_is_master(c, node)) {
+            if !(php_zend_type_core::ptr_is_absent(node.is_null()) || !cluster_node_is_master(c, node)) {
                 let fresh9 = count;
                 count = count.wrapping_add(1);
                 let ref mut fresh10 = *socks.offset(fresh9 as isize);
                 *fresh10 = (*node).sock;
-                if !(*node).slaves.is_null() {
+                if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                     let mut __ht_1: *const HashTable = (*node).slaves;
                     let mut _count_1: uint32_t = (*__ht_1).nNumUsed;
                     let mut _size_1: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -6286,7 +6286,7 @@ pub unsafe extern "C" fn cluster_reconnect(
         if redis_sock_reconnect(*socks.offset(i as isize))
             != SUCCESS as ::core::ffi::c_int
         {
-            if executor_globals.exception.is_null()
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
                 || !instanceof_function(
                     (*executor_globals.exception).ce,
                     redis_cluster_exception_ce,
@@ -6493,7 +6493,7 @@ unsafe extern "C" fn cluster_dist_write(
                 (*c).cmd_slot,
                 *nodes.offset(i as isize) as zend_ulong,
             );
-            if !redis_sock.is_null() {
+            if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
                 if if *nodes.offset(i as isize) == 0 as ::core::ffi::c_int {
                     cluster_send_payload(redis_sock, cmd, sz) as ::core::ffi::c_int
                 } else {
@@ -6575,7 +6575,7 @@ unsafe extern "C" fn cluster_sock_write(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             seed_node = (*_z).value.ptr as *const redisClusterNode;
-            if !(seed_node.is_null() || (*seed_node).sock == redis_sock
+            if !(php_zend_type_core::ptr_is_absent(seed_node.is_null()) || (*seed_node).sock == redis_sock
                 || (*seed_node).slave as ::core::ffi::c_int != 0)
             {
                 if cluster_send_payload((*seed_node).sock, cmd, sz) {
@@ -6624,14 +6624,14 @@ unsafe extern "C" fn cluster_update_slot(
             &raw mut (*c).redir_host as *mut ::core::ffi::c_char,
             (*c).redir_port,
         );
-        if !node.is_null() {
+        if php_zend_type_core::ptr_is_present(node.is_null()) {
             (*c).master[(*c).redir_slot as usize] = node;
         } else {
             let mut prev_master: *const redisClusterNode = cluster_slot(
                 c,
                 (*c).redir_slot,
             );
-            if (*prev_master).slaves.is_null() {
+            if php_zend_type_core::ptr_is_absent((*prev_master).slaves.is_null()) {
                 zend_throw_exception(
                     redis_cluster_exception_ce,
                     b"Redis Cluster's master data is incomplete.  Cluster is in invalid state.\0"
@@ -6660,7 +6660,7 @@ unsafe extern "C" fn cluster_update_slot(
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     slave = (*_z).value.ptr as *const redisClusterNode;
-                    if !slave.is_null() {
+                    if php_zend_type_core::ptr_is_present(slave.is_null()) {
                         if cluster_redir_matches(c, (*slave).sock) {
                             if cluster_map_keyspace(c) == FAILURE as ::core::ffi::c_int {
                                 zend_throw_exception(
@@ -6708,7 +6708,7 @@ unsafe extern "C" fn cluster_update_slot(
             &raw mut (*c).redir_host as *mut ::core::ffi::c_char,
             (*c).redir_port,
         );
-        if node.is_null() {
+        if php_zend_type_core::ptr_is_absent(node.is_null()) {
             node = cluster_node_create(
                 c,
                 &raw mut (*c).redir_host as *mut ::core::ffi::c_char,
@@ -6742,7 +6742,7 @@ pub unsafe extern "C" fn cluster_abort_exec(
     mut c: *mut redisCluster,
 ) -> ::core::ffi::c_int {
     let mut fi: *const clusterFoldItem = (*c).multi_head;
-    while !fi.is_null() {
+    while php_zend_type_core::ptr_is_present(fi.is_null()) {
         if (*cluster_slot_master_sock(c, (*fi).slot)).mode as ::core::ffi::c_int == MULTI
         {
             if cluster_send_discard(c, (*fi).slot as ::core::ffi::c_short)
@@ -6934,7 +6934,7 @@ pub unsafe extern "C" fn cluster_send_command(
                 } else {
                     ::core::ptr::null_mut::<RedisSock>()
                 };
-                if (*c).cmd_sock.is_null() {
+                if php_zend_type_core::ptr_is_absent((*c).cmd_sock.is_null()) {
                     zend_throw_exception(
                         redis_cluster_exception_ce,
                         b"Socket for slot is NULL after MOVED redirection\0" as *const u8
@@ -6947,7 +6947,7 @@ pub unsafe extern "C" fn cluster_send_command(
                 == REDIR_ASK as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 (*c).cmd_sock = cluster_get_asking_sock(c);
-                if (*c).cmd_sock.is_null() {
+                if php_zend_type_core::ptr_is_absent((*c).cmd_sock.is_null()) {
                     zend_throw_exception(
                         redis_cluster_exception_ce,
                         b"Socket is NULL after ASK redirection\0" as *const u8
@@ -7020,7 +7020,7 @@ pub unsafe extern "C" fn cluster_bulk_raw_resp(
                 (*c).cmd_sock,
                 (*c).reply_len as ::core::ffi::c_int,
             );
-            resp.is_null()
+            php_zend_type_core::ptr_is_absent(resp.is_null())
         }
     {
         if (*(*c).flags).mode as ::core::ffi::c_int != MULTI {
@@ -7058,7 +7058,7 @@ unsafe extern "C" fn cluster_bulk_resp_to_zval(
                 (*c).cmd_sock,
                 (*c).reply_len as ::core::ffi::c_int,
             );
-            resp.is_null()
+            php_zend_type_core::ptr_is_absent(resp.is_null())
         }
     {
         if (*c).reply_type as ::core::ffi::c_int != TYPE_BULK as ::core::ffi::c_int {
@@ -7205,7 +7205,7 @@ pub unsafe extern "C" fn cluster_dbl_resp(
                 (*c).cmd_sock,
                 (*c).reply_len as ::core::ffi::c_int,
             );
-            resp.is_null()
+            php_zend_type_core::ptr_is_absent(resp.is_null())
         }
     {
         if cluster_is_atomic(c) {
@@ -7807,7 +7807,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
             return;
         }
         z_tmp = zend_hash_index_find(z_tab.value.arr, 0 as zend_ulong);
-        if z_tmp.is_null() || zval_get_type(z_tmp) as ::core::ffi::c_int != IS_STRING
+        if php_zend_type_core::ptr_is_absent(z_tmp.is_null()) || zval_get_type(z_tmp) as ::core::ffi::c_int != IS_STRING
             || strcasecmp(
                 &raw mut (*(*z_tmp).value.str_0).val as *mut ::core::ffi::c_char,
                 (*sctx).kw,
@@ -7859,7 +7859,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
             .is_null()
             || {
                 z_type = zend_hash_index_find(z_tab.value.arr, 0 as zend_ulong);
-                z_type.is_null()
+                php_zend_type_core::ptr_is_absent(z_type.is_null())
             } || zval_get_type(z_type) as ::core::ffi::c_int != IS_STRING
         {
             break;
@@ -7885,7 +7885,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
                     let fresh21 = tab_idx;
                     tab_idx = tab_idx + 1;
                     z_pat = zend_hash_index_find(z_tab.value.arr, fresh21 as zend_ulong);
-                    z_pat.is_null()
+                    php_zend_type_core::ptr_is_absent(z_pat.is_null())
                 }
             {
                 break;
@@ -7893,7 +7893,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
             let fresh22 = tab_idx;
             tab_idx = tab_idx + 1;
             z_chan = zend_hash_index_find(z_tab.value.arr, fresh22 as zend_ulong);
-            if z_chan.is_null()
+            if php_zend_type_core::ptr_is_absent(z_chan.is_null())
                 || {
                     let fresh23 = tab_idx;
                     tab_idx = tab_idx + 1;
@@ -7901,7 +7901,7 @@ pub unsafe extern "C" fn cluster_sub_resp(
                         z_tab.value.arr,
                         fresh23 as zend_ulong,
                     );
-                    z_data.is_null()
+                    php_zend_type_core::ptr_is_absent(z_data.is_null())
                 }
             {
                 break;
@@ -7988,7 +7988,7 @@ pub unsafe extern "C" fn cluster_unsub_resp(
             .is_null()
             || {
                 z_chan = zend_hash_index_find(z_tab.value.arr, 1 as zend_ulong);
-                z_chan.is_null()
+                php_zend_type_core::ptr_is_absent(z_chan.is_null())
             } || zval_get_type(z_chan) as ::core::ffi::c_int != IS_STRING
         {
             zval_ptr_dtor_nogc(&raw mut z_tab);
@@ -7997,7 +7997,7 @@ pub unsafe extern "C" fn cluster_unsub_resp(
             return;
         }
         z_flag = zend_hash_index_find(z_tab.value.arr, 2 as zend_ulong);
-        if z_flag.is_null() || zval_get_type(z_flag) as ::core::ffi::c_int != IS_STRING
+        if php_zend_type_core::ptr_is_absent(z_flag.is_null()) || zval_get_type(z_flag) as ::core::ffi::c_int != IS_STRING
             || (*(*z_flag).value.str_0).len != 2 as size_t
         {
             zval_ptr_dtor_nogc(&raw mut z_tab);
@@ -8034,7 +8034,7 @@ unsafe extern "C" fn cluster_mbulk_variant_resp(
             add_next_index_zval(z_ret, &raw mut z_sub_ele);
         }
         43 => {
-            if !(*r).str_0.is_null() {
+            if php_zend_type_core::ptr_is_present((*r).str_0.is_null()) {
                 add_next_index_stringl(z_ret, (*r).str_0, (*r).len as size_t);
             } else {
                 add_next_index_bool(z_ret, 1 as ::core::ffi::c_int != 0);
@@ -8096,7 +8096,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
     let mut z_arr: *mut zval = &raw mut zv;
     let mut i: ::core::ffi::c_longlong = 0;
     r = cluster_read_resp(c, status_strings);
-    if r.is_null() {
+    if php_zend_type_core::ptr_is_absent(r.is_null()) {
         if cluster_is_atomic(c) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -8497,7 +8497,7 @@ pub unsafe extern "C" fn cluster_scan_resp(
         (*c).cmd_sock,
         (*c).reply_len as ::core::ffi::c_int,
     );
-    if pit.is_null() {
+    if php_zend_type_core::ptr_is_absent(pit.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     *cursor = strtoull(
@@ -8549,7 +8549,7 @@ pub unsafe extern "C" fn cluster_info_resp(
         (*c).cmd_sock,
         (*c).reply_len as ::core::ffi::c_int,
     );
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         if cluster_is_atomic(c) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -8621,7 +8621,7 @@ pub unsafe extern "C" fn cluster_client_list_resp(
         (*c).cmd_sock,
         (*c).reply_len as ::core::ffi::c_int,
     );
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         if cluster_is_atomic(c) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -9135,7 +9135,7 @@ pub unsafe extern "C" fn cluster_vgetattr_resp(
                 (*c).cmd_sock,
                 (*c).reply_len as ::core::ffi::c_int,
             );
-            str.is_null()
+            php_zend_type_core::ptr_is_absent(str.is_null())
         }
     {
         if cluster_is_atomic(c) {
@@ -9637,7 +9637,7 @@ pub unsafe extern "C" fn cluster_multi_mbulk_resp(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut fi: *const clusterFoldItem = (*c).multi_head;
-    while !fi.is_null() {
+    while php_zend_type_core::ptr_is_present(fi.is_null()) {
         if (*c).multi_len[(*(*c).master[(*fi).slot as usize]).slot as usize]
             as ::core::ffi::c_int > -(1 as ::core::ffi::c_int)
         {
@@ -10091,10 +10091,10 @@ unsafe extern "C" fn mbulk_resp_loop_dbl(
             break;
         }
         line = redis_sock_read(redis_sock, &raw mut line_len);
-        if !line.is_null() {
+        if php_zend_type_core::ptr_is_present(line.is_null()) {
             add_next_index_double(z_result, atof(line));
             _efree(line as *mut ::core::ffi::c_void);
-        } else if !executor_globals.exception.is_null() {
+        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return FAILURE as ::core::ffi::c_int
         } else {
             add_next_index_bool(z_result, 0 as ::core::ffi::c_int != 0);
@@ -10119,7 +10119,7 @@ unsafe extern "C" fn mbulk_resp_loop_raw(
             break;
         }
         line = redis_sock_read(redis_sock, &raw mut line_len);
-        if line.is_null() {
+        if php_zend_type_core::ptr_is_absent(line.is_null()) {
             return FAILURE as ::core::ffi::c_int;
         }
         add_next_index_stringl(z_result, line, line_len as size_t);
@@ -10144,7 +10144,7 @@ unsafe extern "C" fn mbulk_resp_loop(
             break;
         }
         line = redis_sock_read(redis_sock, &raw mut line_len);
-        if !line.is_null() {
+        if php_zend_type_core::ptr_is_present(line.is_null()) {
             let mut z_unpacked: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -10153,7 +10153,7 @@ unsafe extern "C" fn mbulk_resp_loop(
             redis_unpack(redis_sock, line, line_len, &raw mut z_unpacked);
             add_next_index_zval(z_result, &raw mut z_unpacked);
             _efree(line as *mut ::core::ffi::c_void);
-        } else if !executor_globals.exception.is_null() {
+        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return FAILURE as ::core::ffi::c_int
         } else {
             add_next_index_bool(z_result, 0 as ::core::ffi::c_int != 0);
@@ -10185,8 +10185,8 @@ unsafe extern "C" fn mbulk_resp_loop_zipstr(
             break;
         }
         line = redis_sock_read(redis_sock, &raw mut line_len);
-        if line.is_null() {
-            if !key.is_null() {
+        if php_zend_type_core::ptr_is_absent(line.is_null()) {
+            if php_zend_type_core::ptr_is_present(key.is_null()) {
                 _efree(key as *mut ::core::ffi::c_void);
             }
             return FAILURE as ::core::ffi::c_int;
@@ -10235,7 +10235,7 @@ unsafe extern "C" fn mbulk_resp_loop_zipdbl(
             break;
         }
         line = redis_sock_read(redis_sock, &raw mut line_len);
-        if !line.is_null() {
+        if php_zend_type_core::ptr_is_present(line.is_null()) {
             let fresh17 = idx;
             idx = idx + 1;
             if fresh17 % 2 as ::core::ffi::c_longlong == 0 as ::core::ffi::c_longlong {
@@ -10266,8 +10266,8 @@ unsafe extern "C" fn mbulk_resp_loop_zipdbl(
                 key = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 _efree(line as *mut ::core::ffi::c_void);
             }
-        } else if !executor_globals.exception.is_null() {
-            if !key.is_null() {
+        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present(key.is_null()) {
                 _efree(key as *mut ::core::ffi::c_void);
             }
             return FAILURE as ::core::ffi::c_int;
@@ -10312,10 +10312,10 @@ unsafe extern "C" fn mbulk_resp_loop_assoc(
         {
             zfield = _z;
             line = redis_sock_read(redis_sock, &raw mut line_len);
-            if !line.is_null() {
+            if php_zend_type_core::ptr_is_present(line.is_null()) {
                 redis_unpack(redis_sock, line, line_len, &raw mut z_unpacked);
                 _efree(line as *mut ::core::ffi::c_void);
-            } else if !executor_globals.exception.is_null() {
+            } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 return FAILURE as ::core::ffi::c_int
             } else {
                 z_unpacked.u1.type_info = IS_FALSE as uint32_t;
@@ -10343,7 +10343,7 @@ pub unsafe extern "C" fn free_seed_array(
     mut nseeds: uint32_t,
 ) {
     let mut i: ::core::ffi::c_int = 0;
-    if seeds.is_null() {
+    if php_zend_type_core::ptr_is_absent(seeds.is_null()) {
         return;
     }
     i = 0 as ::core::ffi::c_int;
@@ -10536,7 +10536,7 @@ unsafe extern "C" fn get_valid_seeds(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 zkey = __key;
-                if zkey.is_null() {
+                if php_zend_type_core::ptr_is_absent(zkey.is_null()) {
                     zend_error_noreturn(
                         E_ERROR,
                         b"Invalid seed key in valid seeds hash\0" as *const u8
@@ -10641,20 +10641,20 @@ pub unsafe extern "C" fn cluster_validate_args(
 ) -> *mut *mut zend_string {
     let mut retval: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
     if timeout > INT_MAX as ::core::ffi::c_double {
-        if !errstr.is_null() {
+        if php_zend_type_core::ptr_is_present(errstr.is_null()) {
             *errstr = b"Invalid timeout\0" as *const u8 as *const ::core::ffi::c_char;
         }
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
     if read_timeout > INT_MAX as ::core::ffi::c_double {
-        if !errstr.is_null() {
+        if php_zend_type_core::ptr_is_present(errstr.is_null()) {
             *errstr = b"Invalid read timeout\0" as *const u8
                 as *const ::core::ffi::c_char;
         }
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
     retval = get_valid_seeds(seeds, nseeds);
-    if retval.is_null() && !errstr.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) && php_zend_type_core::ptr_is_present(errstr.is_null()) {
         *errstr = b"No valid seeds detected\0" as *const u8
             as *const ::core::ffi::c_char;
     }
@@ -10745,7 +10745,7 @@ pub unsafe extern "C" fn cluster_cache_load(
         &raw mut executor_globals.persistent_list,
         hash as *mut zend_string,
     ) as *const zend_resource;
-    if !le.is_null() {
+    if php_zend_type_core::ptr_is_present(le.is_null()) {
         if (*le).type_0 == le_cluster_slot_cache {
             return (*le).ptr as *mut redisCachedCluster;
         }
@@ -10771,7 +10771,7 @@ pub unsafe extern "C" fn cluster_cache_store(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cluster_cache_clear(mut c: *const redisCluster) {
-    if !(*c).cache_key.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).cache_key.is_null()) {
         zend_hash_del(
             &raw mut executor_globals.persistent_list,
             (*c).cache_key as *mut zend_string,

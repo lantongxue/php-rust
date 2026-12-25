@@ -1778,7 +1778,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
@@ -1952,7 +1952,7 @@ pub unsafe extern "C" fn zim_RedisSentinel___construct(
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as ::core::ffi::c_long,
     );
-    if !opts.is_null()
+    if php_zend_type_core::ptr_is_present(opts.is_null())
         && redis_sock_configure((*sentinel).sock, opts) != SUCCESS as ::core::ffi::c_int
     {
         return;
