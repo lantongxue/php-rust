@@ -466,10 +466,10 @@ extern "C" {
     fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
     /// executor_globals (zend_compile.c); EG(exception) is
     /// at measured offset 960.
-    static mut executor_globals: [u8; 2008];
+    pub static mut executor_globals: [u8; 2008];
     /// jit_globals (zend_jit.c:51); defined in
     /// zend_alloc_shim_generated.rs.
-    static mut jit_globals: zend_jit_globals;
+    pub static mut jit_globals: zend_jit_globals;
 }
 
 // ---- zend_jit.h subset ----
@@ -3149,13 +3149,32 @@ macro_rules! jit_deferred_abort {
     };
 }
 jit_deferred_abort!(zend_jit_exception_in_interrupt_handler_helper);
-jit_deferred_abort!(zend_jit_leave_nested_func_helper);
-jit_deferred_abort!(zend_jit_leave_top_func_helper);
+
+// vm_helpers bodies (round 601 module); builders
+// below only take their addresses as IR constants,
+// upstream zero-argument GCC-global-regs ABI.
+extern "C" {
+    fn zend_jit_leave_nested_func_helper();
+    fn zend_jit_leave_top_func_helper();
+    fn zend_jit_leave_func_helper();
+    fn zend_jit_copy_extra_args_helper();
+    fn zend_jit_copy_extra_args_helper_no_skip_recv();
+    fn zend_jit_deprecated_helper() -> bool;
+    fn zend_jit_nodiscard_helper() -> bool;
+    fn zend_jit_deprecated_nodiscard_helper() -> bool;
+    fn zend_jit_undefined_long_key();
+    fn zend_jit_undefined_long_key_ex(key: zend_long);
+    fn zend_jit_undefined_string_key();
+    fn zend_jit_get_constant(key: *const zval, flags: u32) -> *mut zend_constant;
+    fn zend_jit_check_constant(key: *const zval) -> *mut zend_constant;
+}
+// zend_jit_leave_nested_func_helper real body: round 601 vm_helpers module.
+// zend_jit_leave_top_func_helper real body: round 601 vm_helpers module.
 // zend_runtime_jit real body: round 599 part A.
 // zend_jit_hot_func real body: round 599 part A.
 // zend_jit_trace_hot_root real body: round 598 part B.
-jit_deferred_abort!(zend_jit_undefined_long_key);
-jit_deferred_abort!(zend_jit_undefined_string_key);
+// zend_jit_undefined_long_key real body: round 601 vm_helpers module.
+// zend_jit_undefined_string_key real body: round 601 vm_helpers module.
 
 // zend_jit_trace_exit real body: round 598 part C.
 
@@ -6489,10 +6508,10 @@ pub unsafe fn jit_cg(jit: *mut zend_jit_ctx, offset: usize) -> ir_ref {
 // ZEND_MAP_PTR(func->common.run_time_cache) raw reads
 // at the measured offsets (the zend_function view has
 // no common member).
-unsafe fn func_type(func: *const zend_function) -> u8 {
+pub unsafe fn func_type(func: *const zend_function) -> u8 {
     *((func as *const u8).add(FUNC_TYPE_OFFSET))
 }
-unsafe fn func_fn_flags(func: *const zend_function) -> u32 {
+pub unsafe fn func_fn_flags(func: *const zend_function) -> u32 {
     *((func as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32)
 }
 unsafe fn func_run_time_cache_ptr(func: *const zend_function) -> usize {
@@ -11422,7 +11441,7 @@ extern "C" {
 // builders below only take their addresses as IR
 // constants.
 jit_deferred_abort!(zend_jit_nan_coerced_to_type_warning);
-jit_deferred_abort!(zend_jit_check_constant);
+// zend_jit_check_constant real body: round 601 vm_helpers module.
 
 pub unsafe fn zend_jit_bool_jmpznz(
     jit: *mut zend_jit_ctx,
@@ -12286,7 +12305,7 @@ pub unsafe fn get_ssa_var_info(ssa: *const zend_ssa, ssa_var_num: c_int) -> u32 
 // zend_jit_get_constant body lands with the
 // zend_jit_vm_helpers.c chunk; the builder below
 // only takes its address as an IR constant.
-jit_deferred_abort!(zend_jit_get_constant);
+// zend_jit_get_constant real body: round 601 vm_helpers module.
 
 // zend_jit_is_persistent_constant real body: round 599 part D at end of module.
 
@@ -14542,7 +14561,7 @@ pub struct zend_class_entry {
 }
 
 extern "C" {
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
+    pub fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn instanceof_function_slow(
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
@@ -14588,7 +14607,7 @@ unsafe fn trace_func(trace: *const zend_jit_trace_rec) -> *const zend_function {
 // ZEND_FUNC_INFO(op_array) is
 // op_array->reserved[zend_func_info_rid], read at
 // JIT-compile time exactly as in C.
-unsafe fn zend_func_info_of(op_array: *const zend_op_array) -> *mut zend_func_info {
+pub unsafe fn zend_func_info_of(op_array: *const zend_op_array) -> *mut zend_func_info {
     *((op_array as *const u8).add(
         OP_ARRAY_RESERVED_OFFSET
             + (zend_func_info_rid as usize) * size_of::<*const c_void>(),
@@ -14598,7 +14617,7 @@ unsafe fn zend_func_info_of(op_array: *const zend_op_array) -> *mut zend_func_in
 // func->common.scope / op_array->scope raw reads at
 // the measured offset (neither view has a scope
 // member), func_type/func_fn_flags style.
-unsafe fn func_scope(func: *const zend_function) -> *mut zend_class_entry {
+pub unsafe fn func_scope(func: *const zend_function) -> *mut zend_class_entry {
     *((func as *const u8).add(FUNC_SCOPE_OFFSET) as *const *mut zend_class_entry)
 }
 unsafe fn op_array_scope(op_array: *const zend_op_array) -> *mut zend_class_entry {
@@ -17340,7 +17359,7 @@ unsafe fn ce_info_user_filename(ce: *const zend_class_entry) -> *mut zend_string
 }
 // op_array->fn_flags raw read (common prefix at
 // FUNC_FN_FLAGS_OFFSET, same shape as part A).
-unsafe fn op_array_fn_flags(op_array: *const zend_op_array) -> u32 {
+pub unsafe fn op_array_fn_flags(op_array: *const zend_op_array) -> u32 {
     *((op_array as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32)
 }
 
@@ -17640,16 +17659,16 @@ extern "C" {
         Option<unsafe extern "C" fn(*mut c_void, *mut zval)>;
 }
 
-jit_deferred_abort!(zend_jit_deprecated_helper);
-jit_deferred_abort!(zend_jit_nodiscard_helper);
-jit_deferred_abort!(zend_jit_deprecated_nodiscard_helper);
-jit_deferred_abort!(zend_jit_copy_extra_args_helper);
-jit_deferred_abort!(zend_jit_copy_extra_args_helper_no_skip_recv);
+// zend_jit_deprecated_helper real body: round 601 vm_helpers module.
+// zend_jit_nodiscard_helper real body: round 601 vm_helpers module.
+// zend_jit_deprecated_nodiscard_helper real body: round 601 vm_helpers module.
+// zend_jit_copy_extra_args_helper real body: round 601 vm_helpers module.
+// zend_jit_copy_extra_args_helper_no_skip_recv real body: round 601 vm_helpers module.
 jit_deferred_abort!(zend_jit_vm_stack_free_args_helper);
 jit_deferred_abort!(zend_jit_free_call_frame);
 jit_deferred_abort!(zend_jit_verify_arg_slow);
 jit_deferred_abort!(zend_jit_verify_return_slow);
-jit_deferred_abort!(zend_jit_leave_func_helper);
+// zend_jit_leave_func_helper real body: round 601 vm_helpers module.
 
 /// _const_op_type (zend_inference.h:154-167).
 pub unsafe fn const_op_type(zv: *const zval) -> u32 {
@@ -21157,7 +21176,7 @@ extern "C" {
         ht: *mut HashTable,
         key: *mut zend_string,
     ) -> *mut zval;
-    fn zend_hash_index_find(
+    pub fn zend_hash_index_find(
         ht: *mut HashTable,
         h: zend_ulong,
     ) -> *mut zval;
@@ -21177,7 +21196,7 @@ pub unsafe fn zend_hash_num_elements(ht: *const HashTable) -> u32 {
 
 jit_deferred_abort!(zend_jit_fetch_global_helper);
 jit_deferred_abort!(zend_jit_rope_end);
-jit_deferred_abort!(zend_jit_undefined_long_key_ex);
+// zend_jit_undefined_long_key_ex real body: round 601 vm_helpers module.
 jit_deferred_abort!(zend_jit_hash_index_lookup_rw);
 jit_deferred_abort!(zend_jit_hash_index_lookup_rw_no_packed);
 jit_deferred_abort!(zend_jit_symtable_find);
@@ -36577,7 +36596,7 @@ extern "C" {
 unsafe fn op_array_type(op_array: *const zend_op_array) -> u8 {
     *((op_array as *const u8).add(FUNC_TYPE_OFFSET))
 }
-unsafe fn op_array_function_name(
+pub unsafe fn op_array_function_name(
     op_array: *const zend_op_array,
 ) -> *mut zend_string {
     *((op_array as *const u8).add(OP_ARRAY_FUNCTION_NAME_OFFSET)
@@ -38950,7 +38969,7 @@ pub fn may_be_hash(t: u32) -> bool {
 
 // RT_CONSTANT(opline, node), opline-relative
 // (ZEND_USE_ABS_CONST_ADDR == 0).
-unsafe fn rt_constant(opline: *const zend_op, node: znode_op) -> *const zval {
+pub unsafe fn rt_constant(opline: *const zend_op, node: znode_op) -> *const zval {
     (opline as *const u8).add(node.constant as i32 as isize as usize) as *const zval
 }
 
@@ -59063,9 +59082,10 @@ pub struct zend_execute_data {
     pub _opaque: [u64; 10],
 }
 
+// zend_jit_trace_execute real body: round 601
+// vm_helpers module (extern symbol; declared here
+// for the trace callers below).
 extern "C" {
-    // jit/zend_jit_internal.h:682-687 (body in
-    // zend_jit_vm_helpers.c, a later chunk).
     fn zend_jit_trace_execute(
         execute_data: *mut zend_execute_data,
         opline: *const zend_op,

@@ -23360,3 +23360,162 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+Round 601 (2026-12-25): OPcache JIT
+zend_jit_vm_helpers.c (1,427 lines),
+translated into new module
+src/ext_opcache_jit_zend_jit_vm_helpers.rs
+(3,105 lines), importing types/offsets/
+constants from ext_opcache_jit_zend_jit_ir.rs.
+Landed: leave_nested/leave_top/leave_func
+helpers, copy_extra_args family,
+deprecated/nodiscard family, undefined
+long/string key family,
+_zend_quick_get_constant + get/check_constant
+(1-356, 403-462); TRACE_RECORD/
+TRACE_RECORD_VM/TRACE_START/TRACE_END macros,
+seven trace-recording statics
+(recursive_call_count, recursive_ret_count,
+has_recursive_ret, bad_stop_event,
+record_fake_init_call_ex,
+record_fake_init_call, subtrace) and the
+Trace Linking Rules comment (536-724);
+zend_jit_trace_execute real body
+(725-1427), replacing the round-598 loud
+abort stub in zend_alloc_shim.rs. Thirteen
+jit_deferred_abort! stubs in the IR module
+were deleted and replaced by address-only
+extern declarations for the landed helpers.
+Entry points still NOT wired, shim degrade
+gate stays, check_support SUCCESS waits for
+the genuine-enable round; never fake enable.
+Correction to the round-600 framing: the
+seven counter/trace helper definitions at
+357-535 (six exported profile/func_counter/
+loop_counter/func_trace/ret_trace/
+loop_trace plus static trace_counter) are
+inside #if ZEND_VM_KIND == CALL || TAILCALL
+and are not compiled in this HYBRID build;
+init_handlers' HYBRID arm uses hybrid stub
+handlers and only the dead non-HYBRID arm
+references them. They are therefore not
+translated, exactly as upstream; the IR
+module extern declarations stay
+definition-less as in the C build. Also not
+translated, not compiled upstream: register
+block 34-47 and leave_func tailcall variant
+50-101.
+ABI: HAVE_GCC_GLOBAL_REGS=1, so upstream
+helpers take no execute_data/opline
+arguments (r14/r15 carry them) and landed
+IR call sites rely on in-place FP/IP
+updates. Each exported helper is a
+#[unsafe(naked)] trampoline with the
+upstream ABI moving r14/r15 into argument
+registers, calling a *_impl with explicit
+(execute_data, opline, ...) and writing the
+returned VmRegs pair back to r14/r15 where
+upstream mutates the globals.
+zend_jit_trace_execute instead follows the
+Rust VM handler convention
+fn(execute_data, opline) -> *const zend_op
+with ZEND_VM_ENTER_BIT=1 (the C #else
+branch), because Rust call_handler slots
+hold exactly those pointers; plain opline
+continues, opline|1 enters/leaves with
+EG(current_execute_data) reload, 0/1 halts.
+TRACE_RECORD too-long break targets are
+preserved with macro label parameters, so
+the FETCH_DIM/FETCH_OBJ VAL_INFO switch
+breaks only the switch and then runs the
+handler once more, as upstream. Upstream
+quirks preserved (leave_nested exception
+arm does not reload opline, leave_top has
+no RELEASE_THIS arm, copy_extra_args
+advances only the global opline on
+skip_recv, deprecated constants returned
+without caching, TRACE_END start
+self-assignment, FETCH_DIM op1_type
+overwrite after VM record, backtrack_*
+initialised to -1 and tested >0, LINK
+shrink reads [idx-1] unguarded).
+Probe: vmh 189 scenarios (copy_extra_args
+arms, undefined keys, get/check constant
+hit/namespace-fallback/miss/deprecated/
+recursive/cache, deprecated/nodiscard
+combinations and exception presets, leave
+nested/top/func arms, trace_execute early
+stops, fake-init chains, operand types,
+VAL_INFO dim/obj, DO_FCALL/DO_ICALL,
+INIT_CALL, ENTER/BACK, flag stops and
+backtracking; part B statics covered
+indirectly through trace_execute because
+they are pub(crate) in the vmh crate),
+C/Rust byte-identical 92,072 lines (same
+md5 7522870a4d67bd362c6a93ac22d32055;
+89,616-line baseline prefix reproduced
+before scenarios, stderr empty both sides).
+NOT run: rc_dtor_func/gc_possible_root/
+zend_objects_store_del arms (refcounts kept
+>=2 after delref, GC_NOT_COLLECTABLE),
+fake-init ret<0 BAD_FUNC (idx never goes
+negative upstream), DO_FCALL with
+EX(call)==NULL, trace_execute with NULL
+jit_extension for the initial op_array,
+counter/trace helpers and leave_func
+tailcall (not compiled in HYBRID/TAILCALL
+only), TOO_DEEP_RET (dead upstream by the
+ret_level bounds; depth-limit scenario runs
+returns up to that boundary), VAL_INFO
+string-dim registry hit (C/Rust
+zend_hash_find stub asymmetry in recorded
+type byte; miss and numeric-string arms
+run), real DO_FCALL/RETURN frame chain,
+real exception unwinding, real generator
+YIELD, JIT-compiled handler execution and
+trampolines as invoked from JIT-generated
+code. Scanner A e2e round601 added
+(A 804 tests, B 339 unchanged).
+VPS validation: first validate-main r601
+failed at link (undefined
+_zend_handle_numeric_str: part C had
+declared the static-inline wrapper as an
+extern; fixed by calling the module-local
+zend_handle_numeric_str over the exported
+_ex, probe re-run byte-identical same md5).
+validate-main r601b then ran full,
+LOCK_WAIT_SECS=0: incremental four-binary
+build 93s, cdylib 0s, local tests first run
+1,230/1,232 (A 802/804 incl. new e2e
+round601 passing, B 339/339, small 89/89;
+failures cli-server bad-address wording and
+enchant provider order, the two known
+environment diffs). .phpt 19 chunks 1,119s,
+merge assertion 22,765/22,804 (uncovered
+39 com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 first run (the
+rounds 567-600 list: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291;
+vs prev merged (r600) in/out all empty.
+VPS disk 17G free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+Next: zend_jit_helpers.c 3,498 +
+tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable
+(wire entries, check_support SUCCESS)
++ 606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23).
+php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope:
+src/ext_opcache_jit_zend_jit_vm_helpers.rs,
+src/ext_opcache_jit_zend_jit_ir.rs,
+src/lib.rs, src/zend_alloc_shim.rs,
+README, NOTES.
