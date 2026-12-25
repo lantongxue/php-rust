@@ -408,7 +408,7 @@ pub unsafe extern "C" fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     let mut bb = blocks.add(1);
     let mut count: u32 = 0;
     /* SCCP already removed UNREACHABKE blocks, otherwise all blocks are marked as UNREACHABLE first */
-    let bb_init_flags = if (*ctx).flags2 & IR_CFG_REACHABLE != 0 {
+    let bb_init_flags = if php_zend_type_core::flags_any_set((*ctx).flags2, IR_CFG_REACHABLE) {
         0
     } else {
         IR_BB_UNREACHABLE
@@ -526,7 +526,7 @@ pub unsafe extern "C" fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     (*ctx).cfg_edges = edges;
     (*ctx).cfg_map = blocks_map;
 
-    if (*ctx).flags2 & IR_CFG_REACHABLE == 0 {
+    if php_zend_type_core::flags_are_clear((*ctx).flags2, IR_CFG_REACHABLE) {
         let mut reachable_count: u32 = 0;
 
         /* Mark reachable blocks */
@@ -636,13 +636,13 @@ unsafe fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
 
     let mut b: u32 = 1;
     while b <= bb_count {
-        if (*bb).flags & IR_BB_UNREACHABLE != 0 {
+        if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_UNREACHABLE) {
             if php_zend_type_core::value_is_nonzero((*bb).successors_count) {
                 let mut p = (*ctx).cfg_edges.add((*bb).successors as usize);
                 let mut i: u32 = 0;
                 while i < (*bb).successors_count {
                     let succ_bb = (*ctx).cfg_blocks.add(*p as usize);
-                    if (*succ_bb).flags & IR_BB_UNREACHABLE == 0 {
+                    if php_zend_type_core::flags_are_clear((*succ_bb).flags, IR_BB_UNREACHABLE) {
                         ir_remove_predecessor(ctx, succ_bb, b);
                         ir_remove_merge_input(ctx, (*succ_bb).start, (*bb).end);
                     }
@@ -681,7 +681,7 @@ unsafe fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
         bb = dst_bb;
         b = 1;
         while b <= bb_count {
-            if (*bb).flags & IR_BB_UNREACHABLE == 0 {
+            if php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE) {
                 if dst_bb != bb {
                     ::core::ptr::copy_nonoverlapping(bb, dst_bb, 1);
                     *(*ctx).cfg_map.offset((*dst_bb).start as isize) = n;
@@ -797,7 +797,7 @@ unsafe fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
         while php_zend_type_core::value_is_positive(i) {
             let b = *rpo.add(i as usize);
             let bb = blocks.add(b as usize);
-            debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+            debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
             debug_assert!(php_zend_type_core::value_is_positive((*bb).predecessors_count));
             if php_zend_type_core::value_is_one((*bb).predecessors_count) {
                 let pred_b = *edges.add((*bb).predecessors as usize);
@@ -919,7 +919,7 @@ pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
     let mut b: u32 = 2;
     let mut bb = blocks.add(2);
     while b <= blocks_count {
-        debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+        debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
         debug_assert!(php_zend_type_core::value_is_positive((*bb).predecessors_count));
         let mut k = (*bb).predecessors_count;
         let mut p = edges.add((*bb).predecessors as usize);
@@ -1064,7 +1064,7 @@ unsafe fn ir_build_dominators_tree_iterative(ctx: *mut ir_ctx) -> c_int {
         let mut b: u32 = 2;
         let mut bb = blocks.add(2);
         while b <= blocks_count {
-            debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+            debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
             debug_assert!(php_zend_type_core::value_is_positive((*bb).predecessors_count));
             let mut k = (*bb).predecessors_count;
             let mut p = edges.add((*bb).predecessors as usize);
@@ -1200,7 +1200,7 @@ unsafe fn ir_collect_irreducible_loops(
         let hdr = ir_list_pop(list) as u32;
         let mut bb = blocks.add(hdr as usize);
 
-        debug_assert!((*bb).flags & IR_BB_IRREDUCIBLE_LOOP != 0);
+        debug_assert!(php_zend_type_core::flags_any_set((*bb).flags, IR_BB_IRREDUCIBLE_LOOP));
         debug_assert!(php_zend_type_core::value_is_zero((*bb).loop_depth));
         if php_zend_type_core::value_is_zero((*bb).loop_depth) {
             /* process irreducible loop */
@@ -1293,7 +1293,7 @@ unsafe fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir
     ir_worklist_push(work, hdr as ir_ref);
     while ir_worklist_len(work) != 0 {
         let bb = blocks.add(ir_worklist_pop(work) as usize);
-        if (*bb).flags & IR_BB_ENTRY != 0 {
+        if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_ENTRY) {
             (*blocks.add(hdr as usize)).flags |= IR_BB_LOOP_WITH_ENTRY_IN_PREDS;
             break;
         }
@@ -1316,7 +1316,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     let edges = (*ctx).cfg_edges;
     let mut work: ir_worklist = ::core::mem::zeroed();
 
-    if (*ctx).flags2 & IR_NO_LOOPS != 0 {
+    if php_zend_type_core::flags_any_set((*ctx).flags2, IR_NO_LOOPS) {
         return 1;
     }
 
@@ -1498,7 +1498,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
         ir_list_free(&mut irreducible_list);
     }
 
-    if (*ctx).flags2 & IR_CFG_HAS_LOOPS != 0 {
+    if php_zend_type_core::flags_any_set((*ctx).flags2, IR_CFG_HAS_LOOPS) {
         let n = (*ctx).cfg_blocks_count + 1;
         let mut j: u32 = 1;
         while j < n {
@@ -1508,7 +1508,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
                 let loop_ = blocks.add((*bb).loop_header as usize);
                 let mut loop_depth = (*loop_).loop_depth;
 
-                if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
+                if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER) {
                     loop_depth += 1;
                 }
                 (*bb).loop_depth = loop_depth;
@@ -1518,7 +1518,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
                         /* Set IR_BB_LOOP_WITH_ENTRY flag for all the enclosing loops */
                         bb = blocks.add((*loop_).loop_header as usize);
                         loop {
-                            if (*bb).flags & IR_BB_LOOP_WITH_ENTRY != 0 {
+                            if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_WITH_ENTRY) {
                                 break;
                             }
                             (*bb).flags |= IR_BB_LOOP_WITH_ENTRY;
@@ -1535,7 +1535,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
                 && (*bb).flags & (IR_BB_LOOP_HEADER | IR_BB_LOOP_WITH_ENTRY)
                     == IR_BB_LOOP_HEADER
                 && ((*bb).predecessors_count > 2
-                    || (*bb).flags & IR_BB_IRREDUCIBLE_LOOP != 0)
+                    || php_zend_type_core::flags_any_set((*bb).flags, IR_BB_IRREDUCIBLE_LOOP))
             {
                 ir_check_loop_entry_in_preds(ctx, b, &mut work);
             }
@@ -1767,7 +1767,7 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
             }
 
             let loop_depth = (*bb).loop_depth;
-            if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
+            if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER) {
                 // TODO: Estimate the loop iterations count
                 *bb_freq.add(b as usize) *= 10.0;
             }
@@ -1830,10 +1830,10 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
                     {
                         prob1 = 10;
                         prob2 = 90;
-                    } else if (*successor2_bb).flags & IR_BB_EMPTY != 0 {
+                    } else if php_zend_type_core::flags_any_set((*successor2_bb).flags, IR_BB_EMPTY) {
                         prob1 = 51;
                         prob2 = 49;
-                    } else if (*successor1_bb).flags & IR_BB_EMPTY != 0 {
+                    } else if php_zend_type_core::flags_any_set((*successor1_bb).flags, IR_BB_EMPTY) {
                         prob1 = 49;
                         prob2 = 51;
                     } else {
@@ -1938,8 +1938,8 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
                                 100 / (*bb).successors_count as c_int
                             };
                         } else if (*insn).op == IR_ENTRY {
-                            if (*ctx).flags & IR_MERGE_EMPTY_ENTRIES != 0
-                                && (*successor_bb).flags & IR_BB_EMPTY != 0
+                            if php_zend_type_core::flags_any_set((*ctx).flags, IR_MERGE_EMPTY_ENTRIES)
+                                && php_zend_type_core::flags_any_set((*successor_bb).flags, IR_BB_EMPTY)
                             {
                                 prob = 99; /* prefer empty ENTRY block to go first */
                             } else {
@@ -2042,7 +2042,7 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
     ir_mem_free(bb_freq as *mut c_void);
 
     /* 4. Merge empty entry blocks */
-    if (*ctx).flags & IR_MERGE_EMPTY_ENTRIES != 0 && php_zend_type_core::value_is_nonzero((*ctx).entries_count) {
+    if php_zend_type_core::flags_any_set((*ctx).flags, IR_MERGE_EMPTY_ENTRIES) && php_zend_type_core::value_is_nonzero((*ctx).entries_count) {
         let mut i: u32 = 0;
         while i < (*ctx).entries_count {
             let b = *(*ctx).entries.add(i as usize);
@@ -2052,7 +2052,7 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
                 && (*chains.add(b as usize)).prev == b
             {
                 let mut bb = (*ctx).cfg_blocks.add(b as usize);
-                if (*bb).flags & IR_BB_EMPTY != 0 {
+                if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_EMPTY) {
                     let mut successor: u32;
                     loop {
                         debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
@@ -2161,7 +2161,7 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
         let mut last_non_empty: u32 = 0;
         let mut bb = (*ctx).cfg_blocks.add(b as usize);
         'trace: loop {
-            if (*bb).flags & IR_BB_PREV_EMPTY_ENTRY != 0
+            if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_PREV_EMPTY_ENTRY)
                 && ir_bitqueue_in(&blocks, (b - 1) as u32)
             {
                 /* Schedule the previous empty ENTRY block before this one */
@@ -2200,7 +2200,7 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
                             prob = (*insn).op2 as u32;
                             if php_zend_type_core::value_is_zero(prob) {
                                 prob = 100 / (*bb).successors_count;
-                                if (*successor_bb).flags & IR_BB_EMPTY == 0 {
+                                if php_zend_type_core::flags_are_clear((*successor_bb).flags, IR_BB_EMPTY) {
                                     prob += 1;
                                 }
                             }
@@ -2215,8 +2215,8 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
                                 prob = 100 / (*bb).successors_count;
                             }
                         } else if (*insn).op == IR_ENTRY {
-                            if (*ctx).flags & IR_MERGE_EMPTY_ENTRIES != 0
-                                && (*successor_bb).flags & IR_BB_EMPTY != 0
+                            if php_zend_type_core::flags_any_set((*ctx).flags, IR_MERGE_EMPTY_ENTRIES)
+                                && php_zend_type_core::flags_any_set((*successor_bb).flags, IR_BB_EMPTY)
                             {
                                 prob = 99; /* prefer empty ENTRY block to go first */
                             } else {
@@ -2240,7 +2240,7 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
             }
             if php_zend_type_core::ptr_is_absent(best_successor_bb.is_null()) {
                 /* Try to continue trace using the other successor of the last IF */
-                if (*bb).flags & IR_BB_EMPTY != 0 && php_zend_type_core::value_is_nonzero(last_non_empty) {
+                if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_EMPTY) && php_zend_type_core::value_is_nonzero(last_non_empty) {
                     bb = (*ctx).cfg_blocks.add(last_non_empty as usize);
                     if (*bb).successors_count == 2
                         && (*(*ctx).ir_base.offset((*bb).end as isize)).op == IR_IF

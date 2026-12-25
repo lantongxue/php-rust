@@ -102,7 +102,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
         return lca;
     }
 
-    flags = if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
+    flags = if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER) {
         (*bb).flags
     } else {
         (*(*ctx).cfg_blocks.add((*bb).loop_header as usize)).flags
@@ -124,7 +124,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
                 /* Avoid LICM if LOOP doesn't have a pre-header block */
                 let mut loop_bb = (*ctx).cfg_blocks.add(best as usize);
 
-                if (*loop_bb).flags & IR_BB_LOOP_HEADER == 0 {
+                if php_zend_type_core::flags_are_clear((*loop_bb).flags, IR_BB_LOOP_HEADER) {
                     loop_bb = (*ctx).cfg_blocks.add((*loop_bb).loop_header as usize);
                 }
                 if (*loop_bb).predecessors_count > 2 {
@@ -142,7 +142,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
                 best = b;
                 break;
             }
-            flags = if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
+            flags = if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER) {
                 (*bb).flags
             } else {
                 (*(*ctx).cfg_blocks.add((*bb).loop_header as usize)).flags
@@ -770,7 +770,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     let mut b = (*ctx).cfg_blocks_count;
     let mut bb = (*ctx).cfg_blocks.add(b as usize);
     while php_zend_type_core::value_is_positive(b) {
-        debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+        debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
         let mut ref_ = (*bb).end;
 
         /* process the last instruction of the block */
@@ -948,12 +948,12 @@ unsafe fn ir_is_good_bb_order(
 
                 if input_b < b {
                     /* ordered */
-                } else if (*bb).flags & IR_BB_LOOP_HEADER != 0
+                } else if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER)
                     && (input_b == b
                         || (*(*ctx).cfg_blocks.add(input_b as usize)).loop_header == b)
                 {
                     /* back-edge of reducible loop */
-                } else if (*bb).flags & IR_BB_IRREDUCIBLE_LOOP != 0
+                } else if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_IRREDUCIBLE_LOOP)
                     && (*(*ctx).cfg_blocks.add(input_b as usize)).loop_header
                         == (*bb).loop_header
                 {
@@ -1280,7 +1280,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
     b = 1;
     bb = (*ctx).cfg_blocks.add(1);
     while b <= (*ctx).cfg_blocks_count {
-        debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+        debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
         /* Schedule BB start */
         let start = (*bb).start;
         i = start;
@@ -1694,7 +1694,7 @@ pub unsafe extern "C" fn ir_build_prev_refs(ctx: *mut ir_ctx) {
     let mut b: u32 = 1;
     let mut bb = (*ctx).cfg_blocks.add(b as usize);
     while b <= (*ctx).cfg_blocks_count {
-        debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+        debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
         let mut i = (*bb).start;
         let mut insn = (*ctx).ir_base.offset(i as isize);
         while i < (*bb).end {

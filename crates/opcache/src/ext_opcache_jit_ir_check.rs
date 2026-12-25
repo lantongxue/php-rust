@@ -321,7 +321,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                 );
                                 ok = false;
                             }
-                            if (*ctx).flags2 & IR_LINEAR != 0
+                            if php_zend_type_core::flags_any_set((*ctx).flags2, IR_LINEAR)
                                 && use_ >= i
                                 && !((*insn).op == IR_PHI
                                     && (*(*ctx)
@@ -340,7 +340,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                 );
                                 ok = false;
                             }
-                            if flags & IR_OP_FLAG_DATA != 0 {
+                            if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA) {
                                 let check_type = match (*insn).op {
                                     IR_COND => j != 1,
                                     IR_ADD | IR_SUB | IR_MUL | IR_DIV
@@ -392,7 +392,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                     }
                                 }
                             }
-                            if (*ctx).flags2 & IR_LINEAR != 0
+                            if php_zend_type_core::flags_any_set((*ctx).flags2, IR_LINEAR)
                                 && php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null())
                                 && (*insn).op != IR_PHI
                                 && !ir_check_domination(ctx, use_, i)
@@ -411,7 +411,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                             }
                         }
                         IR_OPND_CONTROL => {
-                            if flags & IR_OP_FLAG_BB_START != 0 {
+                            if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_BB_START) {
                                 if ir_op_flags_of((*use_insn).op)
                                     & IR_OP_FLAG_BB_END
                                     == 0
@@ -440,7 +440,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                 );
                                 ok = false;
                             }
-                            if (*ctx).flags2 & IR_LINEAR != 0
+                            if php_zend_type_core::flags_any_set((*ctx).flags2, IR_LINEAR)
                                 && use_ >= i
                                 && (*insn).op != IR_LOOP_BEGIN
                             {
@@ -456,7 +456,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                             }
                         }
                         IR_OPND_CONTROL_DEP => {
-                            if (*ctx).flags2 & IR_LINEAR != 0 && use_ >= i {
+                            if php_zend_type_core::flags_any_set((*ctx).flags2, IR_LINEAR) && use_ >= i {
                                 fprintf(
                                     stderr,
                                     c"ir_base[%d].ops[%d] invalid forward reference (%d)\n"
@@ -677,7 +677,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                 cnt -= 1;
             }
 
-            if flags & IR_OP_FLAG_CONTROL != 0 && flags & IR_OP_FLAG_MEM == 0 {
+            if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_CONTROL) && php_zend_type_core::flags_are_clear(flags, IR_OP_FLAG_MEM) {
                 match (*insn).op {
                     IR_SWITCH => {
                         // may have many successors

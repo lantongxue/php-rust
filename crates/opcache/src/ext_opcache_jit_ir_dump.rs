@@ -52,7 +52,7 @@ pub unsafe extern "C" fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
         let flags = ir_op_flags[(*insn).op as usize];
         fprintf(f, c"%05d %s".as_ptr(), i, ir_op_name.0[(*insn).op as usize]);
         if flags & IR_OP_FLAG_DATA != 0
-            || (flags & IR_OP_FLAG_MEM != 0 && (*insn).type_ != IR_VOID)
+            || (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM) && (*insn).type_ != IR_VOID)
         {
             fprintf(f, c" %s".as_ptr(), ir_type_name.0[(*insn).type_ as usize]);
         }
@@ -137,19 +137,19 @@ pub unsafe extern "C" fn ir_dump_dot(
     insn = (*ctx).ir_base.offset(i as isize);
     while i < (*ctx).insns_count {
         let flags = ir_op_flags[(*insn).op as usize];
-        if flags & IR_OP_FLAG_CONTROL != 0 {
+        if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_CONTROL) {
             if (*insn).op == IR_START {
                 fprintf(f, c"\t{rank=min; n%d [label=\"%d: %s\",shape=box,style=\"rounded,filled\",fillcolor=red];}\n".as_ptr(), i, i, ir_op_name.0[(*insn).op as usize]);
             } else if (*insn).op == IR_ENTRY {
                 fprintf(f, c"\t{n%d [label=\"%d: %s\",shape=box,style=\"rounded,filled\",fillcolor=red];}\n".as_ptr(), i, i, ir_op_name.0[(*insn).op as usize]);
-            } else if flags & IR_OP_FLAG_TERMINATOR != 0 {
+            } else if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_TERMINATOR) {
                 fprintf(f, c"\t{rank=max; n%d [label=\"%d: %s\",shape=box,style=\"rounded,filled\",fillcolor=red];}\n".as_ptr(), i, i, ir_op_name.0[(*insn).op as usize]);
-            } else if flags & IR_OP_FLAG_MEM != 0 {
+            } else if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM) {
                 fprintf(f, c"\tn%d [label=\"%d: %s\",shape=box,style=filled,fillcolor=pink];\n".as_ptr(), i, i, ir_op_name.0[(*insn).op as usize]);
             } else {
                 fprintf(f, c"\tn%d [label=\"%d: %s\",shape=box,style=filled,fillcolor=lightcoral];\n".as_ptr(), i, i, ir_op_name.0[(*insn).op as usize]);
             }
-        } else if flags & IR_OP_FLAG_DATA != 0 {
+        } else if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA) {
             if ir_opnd_kind(flags, 1) == IR_OPND_DATA {
                 /* not a leaf */
                 fprintf(f, c"\tn%d [label=\"%d: %s\"".as_ptr(), i, i, ir_op_name.0[(*insn).op as usize]);
@@ -380,20 +380,20 @@ unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *m
         }
         fprintf(f, c"]\n".as_ptr());
     }
-    if (*bb).flags & IR_BB_ENTRY != 0 {
+    if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_ENTRY) {
         fprintf(f, c"\tENTRY\n".as_ptr());
     }
-    if (*bb).flags & IR_BB_UNREACHABLE != 0 {
+    if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_UNREACHABLE) {
         fprintf(f, c"\tUNREACHABLE\n".as_ptr());
     }
-    if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
-        if (*bb).flags & IR_BB_LOOP_WITH_ENTRY != 0 {
+    if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER) {
+        if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_WITH_ENTRY) {
             fprintf(f, c"\tLOOP_HEADER, LOOP_WITH_ENTRY\n".as_ptr());
         } else {
             fprintf(f, c"\tLOOP_HEADER\n".as_ptr());
         }
     }
-    if (*bb).flags & IR_BB_IRREDUCIBLE_LOOP != 0 {
+    if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_IRREDUCIBLE_LOOP) {
         fprintf(stderr, c"\tIRREDUCIBLE_LOOP\n".as_ptr());
     }
     if php_zend_type_core::value_is_positive((*bb).loop_header) {
@@ -402,7 +402,7 @@ unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *m
     if php_zend_type_core::value_is_nonzero((*bb).loop_depth) {
         fprintf(f, c"\tloop_depth=%d\n".as_ptr(), (*bb).loop_depth as c_int);
     }
-    if (*bb).flags & IR_BB_OSR_ENTRY_LOADS != 0 {
+    if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_OSR_ENTRY_LOADS) {
         let list = (*ctx).osr_entry_loads as *mut ir_list;
         let mut pos: u32 = 0;
         let count: u32;
@@ -429,7 +429,7 @@ unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *m
             pos += 1;
         }
     }
-    if (*bb).flags & IR_BB_DESSA_MOVES != 0 {
+    if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_DESSA_MOVES) {
         ir_dump_dessa_moves(ctx, b as c_int, bb, f);
     }
 }
@@ -725,7 +725,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
         }
 
         fprintf(f, c"#BB%d: end=l_%d".as_ptr(), b as c_int, (*bb).end);
-        if (*bb).flags & IR_BB_UNREACHABLE != 0 {
+        if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_UNREACHABLE) {
             fprintf(f, c", U".as_ptr());
         }
         if php_zend_type_core::value_is_positive((*bb).dom_parent) {
@@ -737,7 +737,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
             );
         }
         if php_zend_type_core::value_is_nonzero((*bb).loop_depth) {
-            if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
+            if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER) {
                 if php_zend_type_core::value_is_positive((*bb).loop_header) {
                     fprintf(
                         f,
@@ -801,7 +801,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
         let mut insn = (*ctx).ir_base.offset(i as isize);
         while i <= (*bb).end {
             let flags = ir_op_flags[(*insn).op as usize];
-            if flags & IR_OP_FLAG_CONTROL != 0 {
+            if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_CONTROL) {
                 if flags & IR_OP_FLAG_MEM == 0 || (*insn).type_ == IR_VOID {
                     fprintf(f, c"\tl_%d = ".as_ptr(), i);
                 } else {
@@ -837,7 +837,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
                 }
             } else {
                 fprintf(f, c"\t".as_ptr());
-                if flags & IR_OP_FLAG_DATA != 0 {
+                if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA) {
                     fprintf(
                         f,
                         c"%s d_%d".as_ptr(),
@@ -1036,7 +1036,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
                 fprintf(f, c");".as_ptr());
             }
             if (flags & IR_OP_FLAG_DATA != 0
-                || (flags & IR_OP_FLAG_MEM != 0 && (*insn).type_ != IR_VOID))
+                || (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM) && (*insn).type_ != IR_VOID))
                 && php_zend_type_core::ptr_is_present((*ctx).binding.is_null())
             {
                 let var = ir_binding_find(ctx, i);
@@ -1058,13 +1058,13 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
                         ir_rule_name.0[id as usize - IR_LAST_OP],
                     );
                 }
-                if rule & IR_FUSED != 0 {
+                if php_zend_type_core::flags_any_set(rule, IR_FUSED) {
                     fprintf(f, c":FUSED".as_ptr());
                 }
-                if rule & IR_SKIPPED != 0 {
+                if php_zend_type_core::flags_any_set(rule, IR_SKIPPED) {
                     fprintf(f, c":SKIPPED".as_ptr());
                 }
-                if rule & IR_SIMPLE != 0 {
+                if php_zend_type_core::flags_any_set(rule, IR_SIMPLE) {
                     fprintf(f, c":SIMPLE".as_ptr());
                 }
                 fprintf(f, c")".as_ptr());
@@ -1075,7 +1075,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
             insn = insn.offset(n as isize);
         }
 
-        if (*bb).flags & IR_BB_DESSA_MOVES != 0 {
+        if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_DESSA_MOVES) {
             ir_dump_dessa_moves(ctx, b as c_int, bb, f);
         }
 

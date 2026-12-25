@@ -1030,7 +1030,7 @@ pub fn ir_op_flags_of(op: u8) -> u32 {
 pub unsafe fn ir_operands_count(_ctx: *const ir_ctx, insn: *const ir_insn) -> ir_ref {
     let flags = ir_op_flags_of((*insn).op);
     let mut n = (flags & IR_OP_FLAG_OPERANDS_MASK) >> IR_OP_FLAG_OPERANDS_SHIFT;
-    if flags & IR_OP_FLAG_VAR_INPUTS != 0 {
+    if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_VAR_INPUTS) {
         n = (*insn).inputs_count as u32;
     }
     n as ir_ref
@@ -1040,7 +1040,7 @@ pub unsafe fn ir_operands_count(_ctx: *const ir_ctx, insn: *const ir_insn) -> ir
 pub unsafe fn ir_input_edges_count(_ctx: *const ir_ctx, insn: *const ir_insn) -> ir_ref {
     let flags = ir_op_flags_of((*insn).op);
     let mut n = flags & IR_OP_FLAG_EDGES_MASK;
-    if flags & IR_OP_FLAG_VAR_INPUTS != 0 {
+    if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_VAR_INPUTS) {
         n = (*insn).inputs_count as u32;
     }
     n as ir_ref
@@ -1859,7 +1859,7 @@ pub fn ir_is_sym_const(op: u8) -> bool {
     op == IR_STR || op == IR_SYM || op == IR_FUNC || op == IR_LABEL
 }
 pub fn ir_is_bb_start(op: u8) -> bool {
-    ir_op_flags_of(op) & IR_OP_FLAG_BB_START != 0
+    php_zend_type_core::flags_any_set(ir_op_flags_of(op), IR_OP_FLAG_BB_START)
 }
 
 /// ir_const_is_true (ir_private.h:897-912).
@@ -1919,7 +1919,7 @@ pub unsafe fn make_nop(insn: *mut ir_insn) {
 }
 
 pub fn ir_is_bb_end(op: u8) -> bool {
-    ir_op_flags_of(op) & IR_OP_FLAG_BB_END != 0
+    php_zend_type_core::flags_any_set(ir_op_flags_of(op), IR_OP_FLAG_BB_END)
 }
 pub unsafe fn ir_next_control(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
@@ -2616,7 +2616,7 @@ pub unsafe extern "C" fn ir_build_def_use_lists(ctx: *mut ir_ctx) {
     while i < (*ctx).insns_count {
         let flags = ir_op_flags[(*insn).op as usize];
         let n: ir_ref;
-        if flags & IR_OP_FLAG_VAR_INPUTS != 0 {
+        if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_VAR_INPUTS) {
             n = (*insn).inputs_count as ir_ref;
         } else {
             n = (flags & IR_OP_FLAG_EDGES_MASK) as ir_ref;
@@ -3785,7 +3785,7 @@ pub unsafe extern "C" fn _ir_phi_n(
     if php_zend_type_core::value_is_one(n) {
         return *inputs;
     }
-    if (*ctx).flags & IR_OPT_FOLDING == 0 {
+    if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_FOLDING) {
         debug_assert!(
             (*base_insn(ctx, ctx_control(ctx))).op == IR_MERGE
                 || (*base_insn(ctx, ctx_control(ctx))).op == IR_LOOP_BEGIN
@@ -3855,7 +3855,7 @@ pub unsafe extern "C" fn _ir_entry(ctx: *mut ir_ctx, src: ir_ref, num: ir_ref) {
 #[export_name = "_ir_BEGIN"]
 pub unsafe extern "C" fn _ir_begin(ctx: *mut ir_ctx, src: ir_ref) {
     debug_assert!(ctx_control(ctx) == 0);
-    if (*ctx).flags & IR_OPT_FOLDING != 0
+    if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING)
         && php_zend_type_core::value_is_nonzero(src)
         && src + 1 == (*ctx).insns_count
         && (*base_insn(ctx, src)).op == IR_END
@@ -3946,7 +3946,7 @@ pub unsafe extern "C" fn ir_check_dominating_predicates(
 #[export_name = "_ir_IF"]
 pub unsafe extern "C" fn _ir_if(ctx: *mut ir_ctx, mut condition: ir_ref) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
-    if (*ctx).flags & IR_OPT_FOLDING == 0 {
+    if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_FOLDING) {
         let if_ref = ir_emit2(ctx, IR_IF as u32, ctx_control(ctx), condition);
         set_ctx_control(ctx, IR_UNUSED);
         return if_ref;
@@ -4453,7 +4453,7 @@ pub unsafe extern "C" fn _ir_guard(
             return;
         }
         condition = IR_FALSE;
-    } else if (*ctx).flags & IR_OPT_FOLDING != 0 {
+    } else if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
         condition = ir_check_dominating_predicates_i(
             ctx,
             ctx_control(ctx),
@@ -4483,7 +4483,7 @@ pub unsafe extern "C" fn _ir_guard_not(
             return;
         }
         condition = IR_TRUE;
-    } else if (*ctx).flags & IR_OPT_FOLDING != 0 {
+    } else if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
         condition = ir_check_dominating_predicates_i(
             ctx,
             ctx_control(ctx),
@@ -4561,7 +4561,7 @@ pub unsafe extern "C" fn _ir_afree(ctx: *mut ir_ctx, size: ir_ref) {
 #[export_name = "_ir_VSTORE"]
 pub unsafe extern "C" fn _ir_vstore(ctx: *mut ir_ctx, var: ir_ref, val: ir_ref) {
     debug_assert!(ctx_control(ctx) != 0);
-    if (*ctx).flags & IR_OPT_FOLDING != 0
+    if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING)
         && ir_find_aliasing_vstore_i(ctx, ctx_control(ctx), var, val) != 0
     {
         return;
@@ -4639,7 +4639,7 @@ pub unsafe extern "C" fn _ir_rstore(ctx: *mut ir_ctx, reg: ir_ref, val: ir_ref) 
 #[export_name = "_ir_STORE"]
 pub unsafe extern "C" fn _ir_store(ctx: *mut ir_ctx, addr: ir_ref, val: ir_ref) {
     debug_assert!(ctx_control(ctx) != 0);
-    if (*ctx).flags & IR_OPT_FOLDING != 0 {
+    if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
         if (*base_insn(ctx, addr)).op == IR_VADDR {
             _ir_vstore(ctx, (*base_insn(ctx, addr)).op1, val);
             return;
@@ -6101,7 +6101,7 @@ pub unsafe extern "C" fn ir_fold(
     op2: ir_ref,
     op3: ir_ref,
 ) -> ir_ref {
-    if (*ctx).flags & IR_OPT_FOLDING == 0 {
+    if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_FOLDING) {
         if opt & IR_OPT_OP_MASK == IR_PHI as u32 {
             opt |= 3 << IR_OPT_INPUTS_SHIFT;
         }
@@ -6187,7 +6187,7 @@ pub unsafe extern "C" fn _ir_add_offset(ctx: *mut ir_ctx, mut addr: ir_ref, offs
 #[export_name = "_ir_VLOAD"]
 pub unsafe extern "C" fn _ir_vload(ctx: *mut ir_ctx, type_: ir_type, var: ir_ref) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
-    if (*ctx).flags & IR_OPT_FOLDING != 0 {
+    if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
         let ref_ = ir_find_aliasing_vload_i(ctx, ctx_control(ctx), type_, var);
         if php_zend_type_core::value_is_nonzero(ref_) {
             let insn = base_insn(ctx, ref_);
@@ -6215,7 +6215,7 @@ pub unsafe extern "C" fn _ir_vload(ctx: *mut ir_ctx, type_: ir_type, var: ir_ref
 #[export_name = "_ir_LOAD"]
 pub unsafe extern "C" fn _ir_load(ctx: *mut ir_ctx, type_: ir_type, addr: ir_ref) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
-    if (*ctx).flags & IR_OPT_FOLDING != 0 {
+    if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
         if (*base_insn(ctx, addr)).op == IR_VADDR {
             return _ir_vload(ctx, type_, (*base_insn(ctx, addr)).op1);
         }

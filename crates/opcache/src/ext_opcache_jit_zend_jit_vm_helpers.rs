@@ -248,7 +248,7 @@ unsafe fn gc_check_possible_root(mut ref_: *mut c_void) {
         let zv = (ref_ as *mut u8).add(8) as *mut zval;
         // Z_COLLECTABLE_P(zv): type_flags &
         // IS_TYPE_COLLECTABLE.
-        if (*zv).u1.v.type_flags & IS_TYPE_COLLECTABLE == 0 {
+        if php_zend_type_core::flags_are_clear((*zv).u1.v.type_flags, IS_TYPE_COLLECTABLE) {
             return;
         }
         ref_ = (*zv).value.ptr;
@@ -284,7 +284,7 @@ unsafe fn zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
 /// upstream; the do-while runs at least once when the
 /// flag is set, as in C.
 unsafe fn zend_vm_stack_free_extra_args_ex(call_info: u32, call: *mut zend_execute_data) {
-    if call_info & ZEND_CALL_FREE_EXTRA_ARGS != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_FREE_EXTRA_ARGS) {
         let func = ex_read_ptr(call, EX_FUNC_OFFSET) as *const zend_op_array;
         let mut count: u32 = ex_read_u32(call, EX_THIS_NUM_ARGS_OFFSET)
             .wrapping_sub(*((func as *const u8).add(OP_ARRAY_NUM_ARGS_OFFSET) as *const u32));
@@ -330,7 +330,7 @@ unsafe fn zend_vm_stack_free_args(call: *mut zend_execute_data) {
 /// no release-build effect and the IR module likewise
 /// omits it).
 unsafe fn zend_vm_stack_free_call_frame_ex(call_info: u32, call: *mut zend_execute_data) {
-    if call_info & ZEND_CALL_ALLOCATED != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_ALLOCATED) {
         let p = eg_read_ptr(EG_VM_STACK_OFFSET);
         let prev = *((p as *const u8).add(16) as *const *mut c_void);
         eg_write_ptr(
@@ -369,23 +369,23 @@ pub unsafe extern "C" fn zend_jit_leave_nested_func_helper_impl(
     mut opline: *const zend_op,
     call_info: u32,
 ) -> VmRegs {
-    if call_info & ZEND_CALL_HAS_SYMBOL_TABLE != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_SYMBOL_TABLE) {
         zend_clean_and_cache_symbol_table(
             ex_read_ptr(execute_data, EX_SYMBOL_TABLE_OFFSET) as *mut HashTable,
         );
     }
 
     zend_vm_stack_free_extra_args_ex(call_info, execute_data);
-    if call_info & ZEND_CALL_RELEASE_THIS != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_RELEASE_THIS) {
         // OBJ_RELEASE(Z_OBJ(execute_data->This))
         obj_release(ex_read_ptr(execute_data, EX_THIS_OFFSET));
-    } else if call_info & ZEND_CALL_CLOSURE != 0 {
+    } else if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_CLOSURE) {
         obj_release(closure_object(ex_read_ptr(
             execute_data,
             EX_FUNC_OFFSET,
         )));
     }
-    if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS) {
         zend_free_extra_named_params(
             ex_read_ptr(execute_data, EX_EXTRA_NAMED_PARAMS_OFFSET) as *mut HashTable,
         );
@@ -448,19 +448,19 @@ pub unsafe extern "C" fn zend_jit_leave_top_func_helper_impl(
     call_info: u32,
 ) -> VmRegs {
     if call_info & (ZEND_CALL_HAS_SYMBOL_TABLE | ZEND_CALL_FREE_EXTRA_ARGS) != 0 {
-        if call_info & ZEND_CALL_HAS_SYMBOL_TABLE != 0 {
+        if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_SYMBOL_TABLE) {
             zend_clean_and_cache_symbol_table(
                 ex_read_ptr(execute_data, EX_SYMBOL_TABLE_OFFSET) as *mut HashTable,
             );
         }
         zend_vm_stack_free_extra_args_ex(call_info, execute_data);
     }
-    if call_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS) {
         zend_free_extra_named_params(
             ex_read_ptr(execute_data, EX_EXTRA_NAMED_PARAMS_OFFSET) as *mut HashTable,
         );
     }
-    if call_info & ZEND_CALL_CLOSURE != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_CLOSURE) {
         obj_release(closure_object(ex_read_ptr(
             execute_data,
             EX_FUNC_OFFSET,
@@ -504,7 +504,7 @@ pub unsafe extern "C" fn zend_jit_leave_func_helper_impl(
 ) -> VmRegs {
     // EX_CALL_INFO(): This.u1.type_info.
     let call_info: u32 = ex_read_u32(execute_data, EX_THIS_TYPE_INFO_OFFSET);
-    if call_info & ZEND_CALL_TOP != 0 {
+    if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_TOP) {
         zend_jit_leave_top_func_helper_impl(execute_data, opline, call_info)
     } else {
         zend_jit_leave_nested_func_helper_impl(execute_data, opline, call_info)
@@ -543,14 +543,14 @@ pub unsafe extern "C" fn zend_jit_copy_extra_args_helper_ex_impl(
     let op_array = ex_read_ptr(execute_data, EX_FUNC_OFFSET) as *const zend_op_array;
     let fn_flags = *((op_array as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32);
 
-    if fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE == 0 {
+    if php_zend_type_core::flags_are_clear(fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE) {
         let first_extra_arg: u32 =
             *((op_array as *const u8).add(OP_ARRAY_NUM_ARGS_OFFSET) as *const u32);
         // EX_NUM_ARGS(): This.u2.num_args.
         let num_args: u32 = ex_read_u32(execute_data, EX_THIS_NUM_ARGS_OFFSET);
         let mut type_flags: u32 = 0;
 
-        if skip_recv && fn_flags & ZEND_ACC_HAS_TYPE_HINTS == 0 {
+        if skip_recv && php_zend_type_core::flags_are_clear(fn_flags, ZEND_ACC_HAS_TYPE_HINTS) {
             // Skip useless ZEND_RECV and ZEND_RECV_INIT
             // opcodes. Only the global opline advances;
             // EX(opline) is not updated (upstream).
@@ -694,7 +694,7 @@ unsafe fn deprecated_nodiscard_common(
 
         zend_vm_stack_free_args(call);
 
-        if ex_read_u32(call, EX_THIS_TYPE_INFO_OFFSET) & ZEND_CALL_RELEASE_THIS != 0 {
+        if php_zend_type_core::flags_any_set(ex_read_u32(call, EX_THIS_TYPE_INFO_OFFSET), ZEND_CALL_RELEASE_THIS) {
             obj_release(ex_read_ptr(call, EX_THIS_OFFSET));
         }
 
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
     let mut zv = zend_hash_find_known_hash(zend_constants, (*key).value.ptr as *const zend_string);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         c = (*zv).value.ptr as *mut zend_constant;
-    } else if flags & IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE != 0 {
+    } else if php_zend_type_core::flags_any_set(flags, IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE) {
         key = key.add(1);
         zv = zend_hash_find_known_hash(zend_constants, (*key).value.ptr as *const zend_string);
         if php_zend_type_core::ptr_is_present(zv.is_null()) {
@@ -1385,15 +1385,15 @@ pub(crate) unsafe fn zend_jit_trace_record_fake_init_call_ex(
             jit_extension =
                 zend_func_info_of(func as *const zend_op_array) as *mut c_void;
             if (php_zend_type_core::ptr_is_absent(jit_extension.is_null())
-                && func_fn_flags(func) & ZEND_ACC_CLOSURE != 0)
+                && php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE))
                 || (php_zend_type_core::ptr_is_present(jit_extension.is_null())
                     && (*(jit_extension as *mut zend_func_info)).flags
                         & ZEND_FUNC_JIT_ON_HOT_TRACE
                         == 0)
-                || func_fn_flags(func) & ZEND_ACC_FAKE_CLOSURE != 0
+                || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_FAKE_CLOSURE)
             {
                 func = ::core::ptr::null_mut();
-            } else if func_fn_flags(func) & ZEND_ACC_CLOSURE != 0 {
+            } else if php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE) {
                 // func = (zend_function*)jit_extension->op_array
                 func = *((jit_extension as *const u8)
                     .add(TRACE_EXTENSION_OP_ARRAY_OFFSET)
@@ -1986,7 +1986,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
 
     trace_flags =
         (*vmh_op_trace_info(opline, offset)).trace_flags;
-    if trace_flags & ZEND_JIT_TRACE_UNSUPPORTED != 0 {
+    if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_UNSUPPORTED) {
         trace_end!(
             trace_buffer,
             idx,
@@ -2948,7 +2948,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
         trace_flags =
             (*vmh_op_trace_info(opline, offset)).trace_flags;
         if php_zend_type_core::value_is_nonzero(trace_flags) {
-            if trace_flags & ZEND_JIT_TRACE_JITED != 0 {
+            if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_JITED) {
                 if trace_flags
                     & ZEND_JIT_TRACE_START_LOOP
                     != 0

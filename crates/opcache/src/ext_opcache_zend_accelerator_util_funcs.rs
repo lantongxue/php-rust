@@ -1610,21 +1610,21 @@ unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -1639,7 +1639,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -1714,7 +1714,7 @@ unsafe extern "C" fn _zend_hash_append_ptr_ex(
     (*p).val.value.ptr = ptr;
     (*p).val.u1.type_info = IS_PTR as uint32_t;
     if !key_guaranteed_interned
-        && zval_gc_flags((*key).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0
+        && php_zend_type_core::flags_are_clear(zval_gc_flags((*key).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         (*ht).u.flags &= !HASH_FLAG_STATIC_KEYS as uint32_t;
         zend_string_addref(key);
@@ -2081,7 +2081,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                 {
                     let mut ce1: *mut zend_class_entry =
                         (*p).val.value.ptr as *mut zend_class_entry;
-                    if (*ce1).ce_flags & ZEND_ACC_ANON_CLASS as uint32_t == 0 {
+                    if php_zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t) {
                         compiler_globals.in_compilation = 1 as ::core::ffi::c_int != 0;
                         zend_set_compiled_filename((*ce1).info.user.filename);
                         compiler_globals.zend_lineno =
@@ -2102,7 +2102,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                 (*p).val.value.ptr,
                 1 as ::core::ffi::c_int != 0,
             );
-            if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0
+            if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
                 && *(&raw mut (*(*p).key).val as *mut ::core::ffi::c_char)
                     .offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
@@ -2154,7 +2154,7 @@ pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
     let mut op_array: *mut zend_op_array = &raw mut (*persistent_script).script.main_op_array;
-    if (*op_array).fn_flags & ZEND_ACC_EARLY_BINDING as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_EARLY_BINDING as uint32_t) {
         return;
     }
     let mut end: *mut zend_op = (*op_array).opcodes.offset((*op_array).last as isize);
@@ -2518,7 +2518,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
             if php_zend_type_core::ptr_is_present(zv.is_null()) {
                 let mut orig_ce: *mut zend_class_entry = (*zv).value.ce as *mut zend_class_entry;
                 let mut parent_ce: *mut zend_class_entry =
-                    (if (*orig_ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0 {
+                    (if php_zend_type_core::flags_are_clear((*orig_ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
                         zend_hash_find_ex_ptr(
                             executor_globals.class_table,
                             (*early_binding).lc_parent_name as *mut zend_string,
@@ -2527,7 +2527,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
                     } else {
                         NULL_0
                     }) as *mut zend_class_entry;
-                if php_zend_type_core::ptr_is_present(parent_ce.is_null()) || (*orig_ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
+                if php_zend_type_core::ptr_is_present(parent_ce.is_null()) || php_zend_type_core::flags_any_set((*orig_ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
                     ce = zend_try_early_bind(orig_ce, parent_ce, (*early_binding).lcname, zv);
                 } else if (*(*early_binding).lc_parent_name).len == 0 as size_t {
                     let mut lcname_zv: [zval; 2] = [_zval_struct {
@@ -2541,7 +2541,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
                     let mut __s: *mut zend_string = (*early_binding).lcname;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info =
-                        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0
+                        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {

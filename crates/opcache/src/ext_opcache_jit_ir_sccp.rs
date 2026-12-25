@@ -665,7 +665,7 @@ unsafe fn ir_sccp_analyze(
         debug_assert!((*val_at(values, i)).op != IR_BOTTOM);
         let mut insn = base(ctx, i) as *const ir_insn;
         let flags = ir_op_flags[(*insn).op as usize];
-        if flags & IR_OP_FLAG_DATA != 0 {
+        if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA) {
             if use_count(ctx, i) == 0 {
                 continue;
             } else if (*insn).op == IR_PHI {
@@ -680,7 +680,7 @@ unsafe fn ir_sccp_analyze(
                     may_benefit = true;
                 }
 
-                debug_assert!(flags & IR_OP_FLAG_VAR_INPUTS == 0);
+                debug_assert!(php_zend_type_core::flags_are_clear(flags, IR_OP_FLAG_VAR_INPUTS));
                 let mut n = (flags & IR_OP_FLAG_EDGES_MASK) as ir_ref;
                 if (*insn).op == IR_DIV || (*insn).op == IR_MOD {
                     n -= 1;
@@ -734,7 +734,7 @@ unsafe fn ir_sccp_analyze(
                     n -= 1;
                 }
             }
-        } else if flags & IR_OP_FLAG_BB_START != 0 {
+        } else if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_BB_START) {
             if (*insn).op == IR_MERGE
                 || (*insn).op == IR_LOOP_BEGIN
                 || (*insn).op == IR_BEGIN
@@ -772,7 +772,7 @@ unsafe fn ir_sccp_analyze(
                 } else {
                     continue;
                 }
-                if (*ctx).flags2 & IR_MEM2SSA_VARS != 0 {
+                if php_zend_type_core::flags_any_set((*ctx).flags2, IR_MEM2SSA_VARS) {
                     let use_list = (*ctx).use_lists.offset(i as isize);
                     let mut n = (*use_list).count;
                     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize)
@@ -906,7 +906,7 @@ unsafe fn ir_sccp_analyze(
                 make_bottom(values, i);
             } else {
                 let mut n = (flags & IR_OP_FLAG_EDGES_MASK) as ir_ref;
-                if flags & IR_OP_FLAG_VAR_INPUTS != 0 {
+                if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_VAR_INPUTS) {
                     n = (*insn).inputs_count as ir_ref;
                     if n > 3 {
                         let mut j: ir_ref = 0;
@@ -4111,7 +4111,7 @@ pub unsafe extern "C" fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueu
                 }
             }
         } else if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_BB_START != 0 {
-            if (*ctx).flags & IR_OPT_CFG == 0 {
+            if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_CFG) {
                 // pass
             } else if (*insn).op == IR_BEGIN {
                 if php_zend_type_core::value_is_nonzero((*insn).op1)

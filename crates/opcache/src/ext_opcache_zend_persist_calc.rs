@@ -1321,7 +1321,7 @@ unsafe extern "C" fn zend_ast_get_num_children(mut ast: *const zend_ast) -> uint
 pub const ZEND_DECLARE_ATTRIBUTED_CONST: ::core::ffi::c_int = 210 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_ar
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).scope.is_null())
-        && (*op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t == 0
+        && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t)
         && (*(*op_array).scope).ce_flags & ZEND_ACC_CACHED as uint32_t != 0
     {
         return;
@@ -2317,7 +2317,7 @@ unsafe extern "C" fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_ar
                 })
                 .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
         ) as size_t as size_t;
-    if (*op_array).fn_flags & ZEND_ACC_PTR_OPS as uint32_t != 0
+    if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_PTR_OPS as uint32_t)
         && php_zend_type_core::ptr_is_absent((*op_array).function_name.is_null())
     {
         let mut op: *mut zend_op = (*op_array).opcodes;
@@ -2352,10 +2352,10 @@ unsafe extern "C" fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_ar
         let mut arg_info: *mut zend_arg_info = (*op_array).arg_info;
         let mut num_args: uint32_t = (*op_array).num_args;
         let mut i: uint32_t = 0;
-        if (*op_array).fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_VARIADIC as uint32_t) {
             num_args = num_args.wrapping_add(1);
         }
-        if (*op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t) {
             arg_info = arg_info.offset(-1);
             num_args = num_args.wrapping_add(1);
         }
@@ -2627,7 +2627,7 @@ unsafe extern "C" fn zend_persist_op_array_calc(mut zv: *mut zval) {
 unsafe extern "C" fn zend_persist_class_method_calc(mut op_array: *mut zend_op_array) {
     let mut old_op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     if (*op_array).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
-        if (*op_array).fn_flags & ZEND_ACC_ARENA_ALLOCATED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_ARENA_ALLOCATED as uint32_t) {
             old_op_array = zend_shared_alloc_get_xlat_entry(op_array as *const ::core::ffi::c_void)
                 as *mut zend_op_array;
             if php_zend_type_core::ptr_is_absent(old_op_array.is_null()) {
@@ -2659,7 +2659,7 @@ unsafe extern "C" fn zend_persist_class_method_calc(mut op_array: *mut zend_op_a
         }
         return;
     }
-    if (*op_array).fn_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0
+    if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_IMMUTABLE as uint32_t)
         && !(*accel_globals.current_persistent_script).corrupted
         && zend_accel_in_shm(op_array as *mut ::core::ffi::c_void) as ::core::ffi::c_int != 0
     {
@@ -2881,7 +2881,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
                 })
                 .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
-        if (*ce).ce_flags & ZEND_ACC_CACHED as uint32_t == 0 {
+        if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_CACHED as uint32_t) {
             if (*accel_globals.current_persistent_script).corrupted {
                 (*accel_globals.current_persistent_script).size = (*accel_globals
                     .current_persistent_script)
@@ -2913,7 +2913,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
                 }
             }
             if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null())
-                && (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
             {
                 if (*accel_globals.current_persistent_script).corrupted {
                     (*accel_globals.current_persistent_script).size = (*accel_globals
@@ -3214,7 +3214,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
                             as ::core::ffi::c_ulong,
                     ) as size_t as size_t;
         }
-        if php_zend_type_core::value_is_nonzero((*ce).num_interfaces) && (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
+        if php_zend_type_core::value_is_nonzero((*ce).num_interfaces) && php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
             (*accel_globals.current_persistent_script).size =
                 ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
@@ -3280,7 +3280,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
                             as ::core::ffi::c_ulong,
                     ) as size_t as size_t;
         }
-        if (*ce).ce_flags & ZEND_ACC_CACHED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_CACHED as uint32_t) {
             return;
         }
         if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
@@ -3312,7 +3312,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
         }
         if php_zend_type_core::value_is_nonzero((*ce).num_interfaces) {
             let mut i_1: uint32_t = 0;
-            if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
                 i_1 = 0 as uint32_t;
                 while i_1 < (*ce).num_interfaces {
                     if (*accel_globals.current_persistent_script).corrupted {

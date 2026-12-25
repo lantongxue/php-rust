@@ -917,7 +917,7 @@ unsafe extern "C" fn zend_accel_hash_store_data(
 unsafe extern "C" fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,
 ) -> *mut zend_accel_hash_entry {
-    debug_assert!(data & ZEND_ACCEL_HASH_INDIRECT != 0);
+    debug_assert!(php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT));
     return (data & !ZEND_ACCEL_HASH_INDIRECT) as *mut zend_accel_hash_entry;
 }
 pub type zend_accel_globals = _zend_accel_globals;
@@ -1125,7 +1125,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
         let mut target: uintptr_t = 0;
         indirect_bucket = data as *mut zend_accel_hash_entry;
         target = zend_accel_hash_load_data(indirect_bucket);
-        while target & ZEND_ACCEL_HASH_INDIRECT != 0 {
+        while php_zend_type_core::flags_any_set(target, ZEND_ACCEL_HASH_INDIRECT) {
             indirect_bucket = zend_accel_hash_indirect_target(target);
             target = zend_accel_hash_load_data(indirect_bucket);
         }
@@ -1145,7 +1145,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
                  * create a self-reference when an existing alias resolves
                  * back to us. */
                 if indirect_bucket != entry {
-                    if old_data & ZEND_ACCEL_HASH_INDIRECT == 0 {
+                    if php_zend_type_core::flags_are_clear(old_data, ZEND_ACCEL_HASH_INDIRECT) {
                         (*accel_hash).num_direct_entries =
                             (*accel_hash).num_direct_entries.wrapping_sub(1);
                     }
@@ -1156,7 +1156,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
                 }
             } else {
                 let mut target: *mut zend_accel_hash_entry = entry;
-                while old_data & ZEND_ACCEL_HASH_INDIRECT != 0 {
+                while php_zend_type_core::flags_any_set(old_data, ZEND_ACCEL_HASH_INDIRECT) {
                     target = zend_accel_hash_indirect_target(old_data);
                     old_data = zend_accel_hash_load_data(target);
                 }
@@ -1205,7 +1205,7 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
             let mut value: uintptr_t = zend_accel_hash_load_data(entry);
-            while value & ZEND_ACCEL_HASH_INDIRECT != 0 {
+            while php_zend_type_core::flags_any_set(value, ZEND_ACCEL_HASH_INDIRECT) {
                 entry = zend_accel_hash_indirect_target(value);
                 value = zend_accel_hash_load_data(entry);
             }
@@ -1252,7 +1252,7 @@ pub unsafe extern "C" fn zend_accel_hash_unlink(
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
-            if zend_accel_hash_load_data(entry) & ZEND_ACCEL_HASH_INDIRECT == 0 {
+            if php_zend_type_core::flags_are_clear(zend_accel_hash_load_data(entry), ZEND_ACCEL_HASH_INDIRECT) {
                 (*accel_hash).num_direct_entries =
                     (*accel_hash).num_direct_entries.wrapping_sub(1);
             }

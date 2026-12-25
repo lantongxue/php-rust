@@ -2679,7 +2679,7 @@ unsafe extern "C" fn zend_accel_hash_load_data(
 unsafe extern "C" fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,
 ) -> *mut zend_accel_hash_entry {
-    debug_assert!(data & ZEND_ACCEL_HASH_INDIRECT != 0);
+    debug_assert!(php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT));
     return (data & !ZEND_ACCEL_HASH_INDIRECT) as *mut zend_accel_hash_entry;
 }
 /* An entry returned by find_entry() can become indirect before
@@ -2691,7 +2691,7 @@ unsafe extern "C" fn zend_accel_hash_entry_data(
 ) -> *mut ::core::ffi::c_void {
     loop {
         let data: uintptr_t = zend_accel_hash_load_data(entry);
-        if data & ZEND_ACCEL_HASH_INDIRECT == 0 {
+        if php_zend_type_core::flags_are_clear(data, ZEND_ACCEL_HASH_INDIRECT) {
             return data as *mut ::core::ffi::c_void;
         }
         entry = zend_accel_hash_indirect_target(data);
@@ -3491,7 +3491,7 @@ unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -3958,14 +3958,14 @@ unsafe extern "C" fn zend_string_finit(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -3978,7 +3978,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -3993,7 +3993,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4259,7 +4259,7 @@ unsafe extern "C" fn _zend_hash_append_ex(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if !key_guaranteed_interned
-        && zval_gc_flags((*key).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0
+        && php_zend_type_core::flags_are_clear(zval_gc_flags((*key).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         (*ht).u.flags &= !HASH_FLAG_STATIC_KEYS as uint32_t;
         zend_string_addref(key);
@@ -4302,7 +4302,7 @@ unsafe extern "C" fn _zend_hash_append_ptr_ex(
     (*p).val.value.ptr = ptr;
     (*p).val.u1.type_info = IS_PTR as uint32_t;
     if !key_guaranteed_interned
-        && zval_gc_flags((*key).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0
+        && php_zend_type_core::flags_are_clear(zval_gc_flags((*key).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         (*ht).u.flags &= !HASH_FLAG_STATIC_KEYS as uint32_t;
         zend_string_addref(key);
@@ -5364,7 +5364,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
                 ) as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -6854,19 +6854,19 @@ unsafe extern "C" fn zend_accel_get_auto_globals() -> ::core::ffi::c_int {
     return mask;
 }
 unsafe extern "C" fn zend_accel_set_auto_globals(mut mask: ::core::ffi::c_int) {
-    if mask & ZEND_AUTOGLOBAL_MASK_SERVER != 0 {
+    if php_zend_type_core::flags_any_set(mask, ZEND_AUTOGLOBAL_MASK_SERVER) {
         zend_is_auto_global(
             *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         );
     }
-    if mask & ZEND_AUTOGLOBAL_MASK_ENV != 0 {
+    if php_zend_type_core::flags_any_set(mask, ZEND_AUTOGLOBAL_MASK_ENV) {
         zend_is_auto_global(
             *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_ENV as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         );
     }
-    if mask & ZEND_AUTOGLOBAL_MASK_REQUEST != 0 {
+    if php_zend_type_core::flags_any_set(mask, ZEND_AUTOGLOBAL_MASK_REQUEST) {
         zend_is_auto_global(
             *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_REQUEST as ::core::ffi::c_int as isize)
                 as *mut zend_string,
@@ -9787,7 +9787,7 @@ unsafe extern "C" fn preload_sort_classes(
         '_try_again: loop {
             ce = (*b1).val.value.ptr as *mut zend_class_entry;
             if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null())
-                && (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0
+                && php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
             {
                 p = (*ce).c2rust_unnamed.parent as *mut zend_class_entry;
                 if (*p).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
@@ -9804,7 +9804,7 @@ unsafe extern "C" fn preload_sort_classes(
                     }
                 }
             }
-            if !(php_zend_type_core::value_is_nonzero((*ce).num_interfaces) && (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0) {
+            if !(php_zend_type_core::value_is_nonzero((*ce).num_interfaces) && php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)) {
                 break;
             }
             let mut i: uint32_t = 0 as uint32_t;
@@ -9927,7 +9927,7 @@ unsafe extern "C" fn preload_try_resolve_constants(mut ce: *mut zend_class_entry
                 c = (*_z).value.ptr as *mut zend_class_constant;
                 val = &raw mut (*c).value;
                 if zval_get_type(val) as ::core::ffi::c_int == IS_CONSTANT_AST {
-                    if (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+                    if php_zend_type_core::flags_any_set((*c).value.u2.constant_flags, ZEND_ACC_DEPRECATED as uint32_t) {
                         ok = false_0 != 0;
                     }
                     if (zend_update_class_constant(c, key, (*c).ce) as ::core::ffi::c_int
@@ -10029,7 +10029,7 @@ unsafe extern "C" fn preload_error_cb(
     error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
-    if type_0 & E_FATAL_ERRORS != 0 {
+    if php_zend_type_core::flags_any_set(type_0, E_FATAL_ERRORS) {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/opcache/ZendAccelerator.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10370,10 +10370,10 @@ unsafe extern "C" fn preload_link() {
                 if !((*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS) {
                     if !((*ce).ce_flags & (ZEND_ACC_TOP_LEVEL | ZEND_ACC_ANON_CLASS) as uint32_t
                         == 0
-                        || (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0)
+                        || php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t))
                     {
                         let mut lcname: *mut zend_string = zend_string_tolower((*ce).name);
-                        if (*ce).ce_flags & ZEND_ACC_ANON_CLASS as uint32_t == 0 {
+                        if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t) {
                             if zend_hash_exists(
                                 executor_globals.class_table,
                                 lcname as *mut zend_string,
@@ -10543,10 +10543,10 @@ unsafe extern "C" fn preload_link() {
                     if zval_get_type(zv) as ::core::ffi::c_int != IS_ALIAS_PTR {
                         break;
                     }
-                } else if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0
-                    && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+                } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
+                    && php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_CONSTANTS_UPDATED as uint32_t)
                 {
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t == 0 {
+                    if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
                         compiler_globals.in_compilation = true_0 != 0;
                         if preload_try_resolve_constants(ce) {
                             changed = true_0 != 0;
@@ -10585,14 +10585,14 @@ unsafe extern "C" fn preload_link() {
             ce = (*zv).value.ptr as *mut zend_class_entry;
             if !((*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS) {
                 if (*ce).ce_flags & (ZEND_ACC_TOP_LEVEL | ZEND_ACC_ANON_CLASS) as uint32_t != 0
-                    && (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0
+                    && php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
                 {
                     let mut lcname_0: *mut zend_string = zend_string_tolower((*ce).name);
                     let mut error: preload_error = preload_error {
                         kind: ::core::ptr::null::<::core::ffi::c_char>(),
                         name: ::core::ptr::null::<::core::ffi::c_char>(),
                     };
-                    if (*ce).ce_flags & ZEND_ACC_ANON_CLASS as uint32_t == 0
+                    if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t)
                         && zend_hash_exists(
                             executor_globals.class_table,
                             lcname_0 as *mut zend_string,
@@ -10663,7 +10663,7 @@ unsafe extern "C" fn preload_link() {
             script = (*_z_2).value.ptr as *mut zend_persistent_script;
             let mut op_array: *mut zend_op_array = &raw mut (*script).script.main_op_array;
             preload_remove_declares(op_array);
-            if (*op_array).fn_flags & ZEND_ACC_EARLY_BINDING as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_EARLY_BINDING as uint32_t) {
                 zend_accel_free_delayed_early_binding_list(script);
                 zend_accel_build_delayed_early_binding_list(script);
                 if php_zend_type_core::value_is_zero((*script).num_early_bindings) {
@@ -11028,7 +11028,7 @@ unsafe extern "C" fn preload_register_trait_methods(mut ce: *mut zend_class_entr
             != 0)
         {
             op_array = (*_z).value.ptr as *mut zend_op_array;
-            if (*op_array).fn_flags & ZEND_ACC_TRAIT_CLONE as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t) {
                 zend_shared_alloc_register_xlat_entry(
                     (*op_array).refcount as *const ::core::ffi::c_void,
                     op_array as *const ::core::ffi::c_void,
@@ -11064,7 +11064,7 @@ unsafe extern "C" fn preload_register_trait_methods(mut ce: *mut zend_class_entr
                     while i < ZEND_PROPERTY_HOOK_COUNT as uint32_t {
                         if !(*(*info).hooks.offset(i as isize)).is_null() {
                             op_array = &raw mut (**(*info).hooks.offset(i as isize)).op_array;
-                            if (*op_array).fn_flags & ZEND_ACC_TRAIT_CLONE as uint32_t == 0 {
+                            if php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t) {
                                 zend_shared_alloc_register_xlat_entry(
                                     (*op_array).refcount as *const ::core::ffi::c_void,
                                     op_array as *const ::core::ffi::c_void,
@@ -11080,7 +11080,7 @@ unsafe extern "C" fn preload_register_trait_methods(mut ce: *mut zend_class_entr
     }
 }
 unsafe extern "C" fn preload_fix_trait_op_array(mut op_array: *mut zend_op_array) {
-    if (*op_array).fn_flags & ZEND_ACC_TRAIT_CLONE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t) {
         return;
     }
     let mut orig_op_array: *mut zend_op_array =
@@ -11187,7 +11187,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
             != 0)
         {
             ce = (*_z).value.ptr as *mut zend_class_entry;
-            if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
                 preload_register_trait_methods(ce);
             }
         }
@@ -11234,7 +11234,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
                     != 0)
                 {
                     ce = (*_z_1).value.ptr as *mut zend_class_entry;
-                    if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+                    if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
                         preload_register_trait_methods(ce);
                     }
                 }
@@ -11932,8 +11932,8 @@ unsafe extern "C" fn accel_reset_arena_info(mut script: *mut zend_persistent_scr
                     op_array = (*_z_1).value.ptr as *mut zend_op_array;
                     if (*op_array).scope == ce
                         && (*op_array).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-                        && (*op_array).fn_flags & ZEND_ACC_ABSTRACT as uint32_t == 0
-                        && (*op_array).fn_flags & ZEND_ACC_TRAIT_CLONE as uint32_t == 0
+                        && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_ABSTRACT as uint32_t)
+                        && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t)
                     {
                         zend_accel_clear_call_graph_ptrs(op_array);
                     }
@@ -13430,7 +13430,7 @@ pub unsafe extern "C" fn accel_new_interned_string(
         zend_gc_set_refcount(&raw mut (*s).gc, 2 as uint32_t);
         (*s).gc.u.type_info = (GC_STRING
             | ((IS_STR_INTERNED | IS_STR_PERMANENT) << GC_FLAGS_SHIFT)
-            | (if zval_gc_flags((*str).gc.u.type_info) & IS_STR_VALID_UTF8 as uint32_t != 0 {
+            | (if php_zend_type_core::flags_any_set(zval_gc_flags((*str).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t) {
                 IS_STR_VALID_UTF8
             } else {
                 0 as ::core::ffi::c_int
