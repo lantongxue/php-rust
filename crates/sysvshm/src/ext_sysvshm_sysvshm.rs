@@ -1235,7 +1235,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -1361,7 +1361,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int

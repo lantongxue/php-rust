@@ -1852,7 +1852,7 @@ unsafe extern "C" fn php_zlib_inflate_filter(
                 desired,
             );
             (*decoder).avail_in = desired as uInt;
-            let flush = if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+            let flush = if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
                 zlib_rs::InflateFlush::Finish
             } else {
                 zlib_rs::InflateFlush::SyncFlush
@@ -1901,7 +1901,7 @@ unsafe extern "C" fn php_zlib_inflate_filter(
         consumed = consumed.wrapping_add((*bucket).buflen);
         php_stream_bucket_delref(bucket);
     }
-    if !(*data).finished && flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+    if !(*data).finished && php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
         status = Z_OK;
         while status == Z_OK
             && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
@@ -2013,9 +2013,9 @@ unsafe extern "C" fn php_zlib_deflate_filter(
                 desired,
             );
             (*data).strm.avail_in = desired as uInt;
-            flush_mode = if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+            flush_mode = if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
                 Z_FULL_FLUSH
-            } else if flags & PSFS_FLAG_FLUSH_INC != 0 {
+            } else if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_INC) {
                 Z_SYNC_FLUSH
             } else {
                 Z_NO_FLUSH
@@ -2054,13 +2054,13 @@ unsafe extern "C" fn php_zlib_deflate_filter(
         php_stream_bucket_delref(bucket);
     }
     if flags & PSFS_FLAG_FLUSH_CLOSE != 0
-        || flags & PSFS_FLAG_FLUSH_INC != 0 && !(*data).finished
+        || php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_INC) && !(*data).finished
     {
         status = Z_OK;
         while status == Z_OK {
             status = deflate(
                 &raw mut (*data).strm,
-                if flags & PSFS_FLAG_FLUSH_CLOSE != 0 { Z_FINISH } else { Z_SYNC_FLUSH },
+                if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) { Z_FINISH } else { Z_SYNC_FLUSH },
             );
             (*data).finished = 1 as ::core::ffi::c_int != 0;
             if ((*data).strm.avail_out as size_t) < (*data).outbuf_len {

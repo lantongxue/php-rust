@@ -1997,7 +1997,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -4059,7 +4059,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_12: *mut zend_string = attribute_Deprecated_const_ENCHANT_MYSPELL_0_arg1_str;
     (*__z_12).value.str_0 = __s_12 as *mut zend_string;
-    if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_12).gc);

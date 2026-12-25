@@ -594,7 +594,7 @@ pub unsafe extern "C" fn vzlog(
         }
     }
     if php_zend_type_core::value_is_zero(truncated) {
-        if flags & ZLOG_HAVE_ERRNO != 0 {
+        if php_zend_type_core::flags_any_set(flags, ZLOG_HAVE_ERRNO) {
             len = len
                 .wrapping_add(
                     ap_php_snprintf(
@@ -1085,7 +1085,7 @@ unsafe extern "C" fn zlog_stream_init_internal(
         );
     (*stream).fd = if fd > -(1 as ::core::ffi::c_int) { fd } else { STDERR_FILENO };
     (*stream).buf_init_size = capacity;
-    if flags & ZLOG_ACCESS_LOG != 0 {
+    if php_zend_type_core::flags_any_set(flags, ZLOG_ACCESS_LOG) {
         (*stream)
             .set_use_external_logger(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
         (*stream).set_use_buffer(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);

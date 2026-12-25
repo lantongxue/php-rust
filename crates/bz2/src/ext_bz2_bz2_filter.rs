@@ -1957,7 +1957,7 @@ unsafe extern "C" fn php_bz2_decompress_filter(
     }
     if (*data).status as ::core::ffi::c_uint
         == PHP_BZ2_RUNNING as ::core::ffi::c_int as ::core::ffi::c_uint
-        && flags & PSFS_FLAG_FLUSH_CLOSE != 0
+        && php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE)
     {
         status = BZ_OK;
         while status == BZ_OK
@@ -2073,9 +2073,9 @@ unsafe extern "C" fn php_bz2_compress_filter(
                 desired,
             );
             (*data).strm.avail_in = desired as ::core::ffi::c_uint;
-            flush_mode = if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+            flush_mode = if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
                 BZ_FINISH
-            } else if flags & PSFS_FLAG_FLUSH_INC != 0 {
+            } else if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_INC) {
                 BZ_FLUSH
             } else {
                 BZ_RUN
@@ -2118,12 +2118,12 @@ unsafe extern "C" fn php_bz2_compress_filter(
         php_stream_bucket_delref(bucket);
     }
     if flags & PSFS_FLAG_FLUSH_CLOSE != 0
-        || flags & PSFS_FLAG_FLUSH_INC != 0 && (*data).is_flushed() == 0
+        || php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_INC) && (*data).is_flushed() == 0
     {
         loop {
             status = BZ2_bzCompress(
                 &raw mut (*data).strm,
-                if flags & PSFS_FLAG_FLUSH_CLOSE != 0 { BZ_FINISH } else { BZ_FLUSH },
+                if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) { BZ_FINISH } else { BZ_FLUSH },
             );
             (*data).set_is_flushed(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
             if ((*data).strm.avail_out as size_t) < (*data).outbuf_len {
@@ -2143,7 +2143,7 @@ unsafe extern "C" fn php_bz2_compress_filter(
                 exit_status = PSFS_PASS_ON;
             }
             if !(status
-                == (if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+                == (if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
                     BZ_FINISH_OK
                 } else {
                     BZ_FLUSH_OK

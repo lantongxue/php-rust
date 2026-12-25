@@ -2921,7 +2921,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -2934,7 +2934,7 @@ unsafe extern "C" fn zend_string_fextend(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -2999,7 +2999,7 @@ unsafe extern "C" fn zend_string_fextend(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s).len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -3020,7 +3020,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -3085,7 +3085,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -3104,7 +3104,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3121,7 +3121,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3175,7 +3175,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -4326,7 +4326,7 @@ unsafe extern "C" fn php_zlib_output_handler_ex(
     mut output_context: *mut php_output_context,
 ) -> zend_result {
     let mut flags: ::core::ffi::c_int = Z_SYNC_FLUSH;
-    if (*output_context).op & PHP_OUTPUT_HANDLER_START != 0 {
+    if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START) {
         if Z_OK
             != deflateInit2_(
                 &raw mut (*ctx).Z,
@@ -4342,9 +4342,9 @@ unsafe extern "C" fn php_zlib_output_handler_ex(
             return FAILURE;
         }
     }
-    if (*output_context).op & PHP_OUTPUT_HANDLER_CLEAN != 0 {
+    if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_CLEAN) {
         deflateEnd(&raw mut (*ctx).Z);
-        if (*output_context).op & PHP_OUTPUT_HANDLER_FINAL != 0 {
+        if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_FINAL) {
             return SUCCESS
         } else {
             if Z_OK
@@ -4480,9 +4480,9 @@ unsafe extern "C" fn php_zlib_output_handler_ex(
         (*ctx).Z.next_in = (*ctx).buffer.data as *mut Bytef;
         (*ctx).Z.avail_out = (*output_context).out.size as uInt;
         (*ctx).Z.next_out = (*output_context).out.data as *mut Bytef;
-        if (*output_context).op & PHP_OUTPUT_HANDLER_FINAL != 0 {
+        if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_FINAL) {
             flags = Z_FINISH;
-        } else if (*output_context).op & PHP_OUTPUT_HANDLER_FLUSH != 0 {
+        } else if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_FLUSH) {
             flags = Z_FULL_FLUSH;
         }
         match deflate(&raw mut (*ctx).Z, flags) {
@@ -4518,7 +4518,7 @@ unsafe extern "C" fn php_zlib_output_handler_ex(
             .out
             .size
             .wrapping_sub((*ctx).Z.avail_out as size_t);
-        if (*output_context).op & PHP_OUTPUT_HANDLER_FINAL != 0 {
+        if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_FINAL) {
             deflateEnd(&raw mut (*ctx).Z);
         }
     }
@@ -4531,7 +4531,7 @@ unsafe extern "C" fn php_zlib_output_handler(
     let mut ctx: *mut php_zlib_context = *(handler_context
         as *mut *mut php_zlib_context);
     if php_zlib_output_encoding() == 0 {
-        if (*output_context).op & PHP_OUTPUT_HANDLER_START != 0
+        if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
             && (*output_context).op
                 != PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_CLEAN
                     | PHP_OUTPUT_HANDLER_FINAL
@@ -4552,8 +4552,8 @@ unsafe extern "C" fn php_zlib_output_handler(
         return FAILURE;
     }
     if (*output_context).op & PHP_OUTPUT_HANDLER_CLEAN == 0
-        || (*output_context).op & PHP_OUTPUT_HANDLER_START != 0
-            && (*output_context).op & PHP_OUTPUT_HANDLER_FINAL == 0
+        || php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
+            && php_zend_type_core::flags_are_clear((*output_context).op, PHP_OUTPUT_HANDLER_FINAL)
     {
         let mut flags: ::core::ffi::c_int = 0;
         if SUCCESS as ::core::ffi::c_int
@@ -4562,7 +4562,7 @@ unsafe extern "C" fn php_zlib_output_handler(
                 &raw mut flags as *mut ::core::ffi::c_void,
             ) as ::core::ffi::c_int
         {
-            if flags & PHP_OUTPUT_HANDLER_STARTED == 0 {
+            if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_HANDLER_STARTED) {
                 if sapi_globals.headers_sent as ::core::ffi::c_int != 0
                     || php_zend_type_core::value_is_zero(zlib_globals.output_compression)
                 {
@@ -5017,7 +5017,7 @@ pub unsafe extern "C" fn zif_ob_gzhandler(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if flags & PHP_OUTPUT_HANDLER_START as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_OUTPUT_HANDLER_START as zend_long) {
         match encoding {
             PHP_ZLIB_ENCODING_GZIP => {
                 sapi_add_header_ex(
@@ -15076,7 +15076,7 @@ unsafe extern "C" fn OnUpdate_zlib_output_compression(
     }
     if stage == PHP_INI_STAGE_RUNTIME {
         let mut status: ::core::ffi::c_int = php_output_get_status();
-        if status & PHP_OUTPUT_SENT != 0 {
+        if php_zend_type_core::flags_any_set(status, PHP_OUTPUT_SENT) {
             php_error_docref(
                 b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
                 E_WARNING,
@@ -15109,7 +15109,7 @@ unsafe extern "C" fn OnUpdate_zlib_output_handler(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if stage == PHP_INI_STAGE_RUNTIME && php_output_get_status() & PHP_OUTPUT_SENT != 0 {
+    if stage == PHP_INI_STAGE_RUNTIME && php_zend_type_core::flags_any_set(php_output_get_status(), PHP_OUTPUT_SENT) {
         php_error_docref(
             b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
             E_WARNING,

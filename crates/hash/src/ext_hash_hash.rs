@@ -2228,7 +2228,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2926,7 +2926,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -2937,7 +2937,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -3014,7 +3014,7 @@ unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend
 unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
     return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
         ((*ce).default_properties_count
-            - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -3764,7 +3764,7 @@ pub unsafe extern "C" fn zif_hash(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -3921,7 +3921,7 @@ pub unsafe extern "C" fn zif_hash(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -3962,7 +3962,7 @@ pub unsafe extern "C" fn zif_hash_file(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4119,7 +4119,7 @@ pub unsafe extern "C" fn zif_hash_file(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -4521,7 +4521,7 @@ pub unsafe extern "C" fn zif_hash_init(
         );
         return;
     }
-    if options & PHP_HASH_HMAC as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(options, PHP_HASH_HMAC as zend_long) {
         if (*ops).is_crypto() == 0 {
             zend_argument_value_error(
                 1 as uint32_t,
@@ -4547,7 +4547,7 @@ pub unsafe extern "C" fn zif_hash_init(
     (*hash).context = context;
     (*hash).options = options;
     (*hash).key = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    if options & PHP_HASH_HMAC as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(options, PHP_HASH_HMAC as zend_long) {
         let mut K: *mut ::core::ffi::c_char = (if 0 != 0 {
             if (*ops).block_size <= 8 as size_t {
                 _emalloc_8()
@@ -4721,7 +4721,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4851,7 +4851,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5016,7 +5016,7 @@ pub unsafe extern "C" fn zif_hash_final(
         &raw mut (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
         (*hash).context,
     );
-    if (*hash).options & PHP_HASH_HMAC as zend_long != 0 {
+    if php_zend_type_core::flags_any_set((*hash).options, PHP_HASH_HMAC as zend_long) {
         let mut i: size_t = 0;
         let mut block_size: size_t = 0;
         block_size = (*(*hash).ops).block_size;
@@ -5622,7 +5622,7 @@ pub unsafe extern "C" fn zif_hash_hkdf(
     let mut __s: *mut zend_string = returnval;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -6273,7 +6273,7 @@ pub unsafe extern "C" fn zim_HashContext___serialize(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     if !(*(*hash).ops).hash_serialize.is_none() {
-        if (*hash).options & PHP_HASH_HMAC as zend_long != 0 {
+        if php_zend_type_core::flags_any_set((*hash).options, PHP_HASH_HMAC as zend_long) {
             zend_throw_exception(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"HashContext with HASH_HMAC option cannot be serialized\0" as *const u8
@@ -6386,7 +6386,7 @@ pub unsafe extern "C" fn zim_HashContext___unserialize(
     }
     magic = (*magic_zv).value.lval;
     options = (*options_zv).value.lval;
-    if options & PHP_HASH_HMAC as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(options, PHP_HASH_HMAC as zend_long) {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"HashContext with HASH_HMAC option cannot be serialized\0" as *const u8

@@ -1042,7 +1042,7 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
                     }) != 0
                 {
                     let mut ev: *mut fpm_event_s = (*q).ev;
-                    if (*ev).flags & FPM_EV_PERSIST != 0 {
+                    if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_PERSIST) {
                         (*ev).timeout.tv_sec = now.tv_sec + (*ev).frequency.tv_sec;
                         (*ev).timeout.tv_usec = now.tv_usec + (*ev).frequency.tv_usec;
                         if (*ev).timeout.tv_usec >= 1000000 as __suseconds_t {
@@ -1124,7 +1124,7 @@ pub unsafe extern "C" fn fpm_event_add(
         return -(1 as ::core::ffi::c_int);
     }
     (*ev).index = -(1 as ::core::ffi::c_int);
-    if (*ev).flags & FPM_EV_READ != 0 {
+    if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_READ) {
         (*ev).which = FPM_EV_READ as ::core::ffi::c_short;
         if fpm_event_queue_add(&raw mut fpm_event_queue_fd, ev)
             != 0 as ::core::ffi::c_int

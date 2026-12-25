@@ -293,7 +293,7 @@ unsafe extern "C" fn fpm_event_epoll_add(
     e.events = EPOLLIN as ::core::ffi::c_int as uint32_t;
     e.data.fd = (*ev).fd;
     e.data.ptr = ev as *mut ::core::ffi::c_void;
-    if (*ev).flags & FPM_EV_EDGE != 0 {
+    if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_EDGE) {
         e.events = e.events | EPOLLET as ::core::ffi::c_uint as uint32_t;
     }
     if epoll_ctl(epollfd, EPOLL_CTL_ADD, (*ev).fd, &raw mut e)
@@ -323,7 +323,7 @@ unsafe extern "C" fn fpm_event_epoll_remove(
     e.events = EPOLLIN as ::core::ffi::c_int as uint32_t;
     e.data.fd = (*ev).fd;
     e.data.ptr = ev as *mut ::core::ffi::c_void;
-    if (*ev).flags & FPM_EV_EDGE != 0 {
+    if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_EDGE) {
         e.events = e.events | EPOLLET as ::core::ffi::c_uint as uint32_t;
     }
     if epoll_ctl(epollfd, EPOLL_CTL_DEL, (*ev).fd, &raw mut e)

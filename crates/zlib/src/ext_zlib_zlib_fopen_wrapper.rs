@@ -1506,7 +1506,7 @@ unsafe extern "C" fn php_gziop_report_errors(
     mut count: size_t,
     mut verb: *const ::core::ffi::c_char,
 ) {
-    if (*stream).flags & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t) {
         let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
             as *mut php_gz_stream_data_t;
         let mut error: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1927,7 +1927,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut innerstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     if !strchr(mode, '+' as i32).is_null() {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2149,7 +2149,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
                 close(gz_fd);
             }
             _efree(self_0 as *mut ::core::ffi::c_void);
-            if options & REPORT_ERRORS != 0 {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,

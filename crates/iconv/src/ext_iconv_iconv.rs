@@ -2746,7 +2746,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -2811,7 +2811,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2832,7 +2832,7 @@ unsafe extern "C" fn zend_string_fextend(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -2897,7 +2897,7 @@ unsafe extern "C" fn zend_string_fextend(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s).len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2911,7 +2911,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3308,9 +3308,9 @@ unsafe extern "C" fn php_iconv_output_handler(
     let mut mimetype: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (*output_context).op & PHP_OUTPUT_HANDLER_START != 0 {
+    if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START) {
         let mut output_status: ::core::ffi::c_int = php_output_get_status();
-        if output_status & PHP_OUTPUT_SENT != 0 {
+        if php_zend_type_core::flags_any_set(output_status, PHP_OUTPUT_SENT) {
             return FAILURE;
         }
         let mut mimetype_len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3341,8 +3341,8 @@ unsafe extern "C" fn php_iconv_output_handler(
         }
         if php_zend_type_core::ptr_is_present(mimetype.is_null())
             && ((*output_context).op & PHP_OUTPUT_HANDLER_CLEAN == 0
-                || (*output_context).op & PHP_OUTPUT_HANDLER_START != 0
-                    && (*output_context).op & PHP_OUTPUT_HANDLER_FINAL == 0)
+                || php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
+                    && php_zend_type_core::flags_are_clear((*output_context).op, PHP_OUTPUT_HANDLER_FINAL))
         {
             let mut len: size_t = 0;
             let mut p: *const ::core::ffi::c_char = strstr(
@@ -4984,14 +4984,14 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                     != PHP_ICONV_ERR_SUCCESS as ::core::ffi::c_int
                                         as ::core::ffi::c_uint
                                 {
-                                    if !(mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0) {
+                                    if !(php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR)) {
                                         current_block = 3760002206039831082;
                                         break;
                                     }
                                     err = PHP_ICONV_ERR_SUCCESS;
                                 }
                                 encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                     scan_stat = 12 as ::core::ffi::c_uint;
                                 }
                             }
@@ -5021,7 +5021,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                 break;
                             }
                             encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                            if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                            if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                 scan_stat = 12 as ::core::ffi::c_uint;
                             } else {
                                 scan_stat = 0 as ::core::ffi::c_uint;
@@ -5070,7 +5070,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                     break;
                                 }
                                 csname = ::core::ptr::null::<::core::ffi::c_char>();
-                                if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                     scan_stat = 12 as ::core::ffi::c_uint;
                                 } else {
                                     scan_stat = 0 as ::core::ffi::c_uint;
@@ -5098,7 +5098,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                                 as usize)
                                                 .wrapping_sub(1 as usize)
                                         {
-                                            if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                                            if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                                 err = _php_iconv_appendl(
                                                     pretval,
                                                     encoded_word,
@@ -5115,7 +5115,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                                     break;
                                                 }
                                                 encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                                if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                                     scan_stat = 12 as ::core::ffi::c_uint;
                                                 } else {
                                                     scan_stat = 0 as ::core::ffi::c_uint;
@@ -5142,7 +5142,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                                 &raw mut tmpbuf as *mut ::core::ffi::c_char,
                                             );
                                             if cd == -(1 as ::core::ffi::c_int) as iconv_t {
-                                                if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                                     let mut qmarks: ::core::ffi::c_int = 2
                                                         as ::core::ffi::c_int;
                                                     while qmarks > 0 as ::core::ffi::c_int
@@ -5208,7 +5208,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                 scan_stat = 4 as ::core::ffi::c_uint;
                             }
                             _ => {
-                                if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                     err = _php_iconv_appendl(
                                         pretval,
                                         encoded_word,
@@ -5225,7 +5225,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                         break;
                                     }
                                     encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                    if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                    if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                         scan_stat = 12 as ::core::ffi::c_uint;
                                     } else {
                                         scan_stat = 0 as ::core::ffi::c_uint;
@@ -5241,7 +5241,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                     }
                     4 => {
                         if *p1 as ::core::ffi::c_int != '?' as i32 {
-                            if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                            if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                 err = _php_iconv_appendl(
                                     pretval,
                                     encoded_word,
@@ -5258,7 +5258,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                     break;
                                 }
                                 encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                     scan_stat = 12 as ::core::ffi::c_uint;
                                 } else {
                                     scan_stat = 0 as ::core::ffi::c_uint;
@@ -5317,7 +5317,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                     }
                     6 => {
                         if *p1 as ::core::ffi::c_int != '=' as i32 {
-                            if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                            if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                 err = _php_iconv_appendl(
                                     pretval,
                                     encoded_word,
@@ -5334,7 +5334,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                     break;
                                 }
                                 encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                     scan_stat = 12 as ::core::ffi::c_uint;
                                 } else {
                                     scan_stat = 0 as ::core::ffi::c_uint;
@@ -5398,7 +5398,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                 }
                                 _php_iconv_appendc(pretval, *p1, cd_pl);
                                 encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                     scan_stat = 12 as ::core::ffi::c_uint;
                                 } else {
                                     scan_stat = 0 as ::core::ffi::c_uint;
@@ -5424,7 +5424,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                 current_block_197 = 3900570890416583712;
                             }
                             61 => {
-                                if mode & PHP_ICONV_MIME_DECODE_STRICT == 0 {
+                                if php_zend_type_core::flags_are_clear(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                     encoded_word = p1;
                                     scan_stat = 1 as ::core::ffi::c_uint;
                                     current_block_197 = 3900570890416583712;
@@ -5456,7 +5456,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                             }
                             _ => {
                                 if php_zend_type_core::value_is_zero(eos) {
-                                    if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                    if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                         err = _php_iconv_appendl(
                                             pretval,
                                             encoded_word,
@@ -5507,7 +5507,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                     }
                                 }
                                 if php_zend_type_core::ptr_is_absent(decoded_text.is_null()) {
-                                    if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                                    if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                         err = _php_iconv_appendl(
                                             pretval,
                                             encoded_word,
@@ -5524,7 +5524,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                             break;
                                         }
                                         encoded_word = ::core::ptr::null::<::core::ffi::c_char>();
-                                        if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
+                                        if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_STRICT) {
                                             scan_stat = 12 as ::core::ffi::c_uint;
                                         } else {
                                             scan_stat = 0 as ::core::ffi::c_uint;
@@ -5560,7 +5560,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                         != PHP_ICONV_ERR_SUCCESS as ::core::ffi::c_int
                                             as ::core::ffi::c_uint
                                     {
-                                        if !(mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0) {
+                                        if !(php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR)) {
                                             current_block = 3760002206039831082;
                                             break;
                                         }
@@ -5628,7 +5628,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                             current_block = 13419727033115386574;
                         }
                         _ => {
-                            if mode & PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR != 0 {
+                            if php_zend_type_core::flags_any_set(mode, PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR) {
                                 if scan_stat == 1 as ::core::ffi::c_uint {
                                     _php_iconv_appendc(
                                         pretval,
