@@ -2142,7 +2142,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2449,7 +2449,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2592,7 +2592,7 @@ unsafe extern "C" fn ra_load_hosts(
             *fresh1 = zend_string_init(
                 host,
                 host_len as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             port = 6379 as ::core::ffi::c_short;
             p = strrchr(host, ':' as i32);
@@ -2637,7 +2637,7 @@ unsafe extern "C" fn ra_load_hosts(
 }
 #[no_mangle]
 pub unsafe extern "C" fn ra_init_function_table(mut ra: *mut RedisArray) {
-    (*ra).pure_cmds = (if 0 != 0 {
+    (*ra).pure_cmds = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2707,7 +2707,7 @@ pub unsafe extern "C" fn ra_init_function_table(mut ra: *mut RedisArray) {
     } else {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
-    _zend_hash_init((*ra).pure_cmds, 0 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+    _zend_hash_init((*ra).pure_cmds, 0 as uint32_t, None, false);
     zend_hash_str_add_empty_element(
         (*ra).pure_cmds,
         b"BITRANGEINTARRAY\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2979,12 +2979,12 @@ pub unsafe extern "C" fn ra_load_array(
     let mut algorithm: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut user: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pass: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut b_index: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut b_autorehash: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut b_pconnect: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut consistent: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut b_index: zend_bool = false;
+    let mut b_autorehash: zend_bool = false;
+    let mut b_pconnect: zend_bool = false;
+    let mut consistent: zend_bool = false;
     let mut l_retry_interval: zend_long = 0 as zend_long;
-    let mut b_lazy_connect: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut b_lazy_connect: zend_bool = false;
     let mut d_connect_timeout: ::core::ffi::c_double = 0 as ::core::ffi::c_int
         as ::core::ffi::c_double;
     let mut read_timeout: ::core::ffi::c_double = 0.0f64;
@@ -2999,7 +2999,7 @@ pub unsafe extern "C" fn ra_load_array(
     }
     z_fun.u1.type_info = IS_NULL as uint32_t;
     z_dist.u1.type_info = IS_NULL as uint32_t;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3033,7 +3033,7 @@ pub unsafe extern "C" fn ra_load_array(
             hHosts = (*z_data).value.arr as *mut HashTable;
         }
     }
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3072,7 +3072,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
+        let mut __arr_1: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3106,7 +3106,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_2: *mut zend_array = if 0 != 0 {
+        let mut __arr_2: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3140,7 +3140,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_3: *mut zend_array = if 0 != 0 {
+        let mut __arr_3: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3167,7 +3167,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_4: *mut zend_array = if 0 != 0 {
+        let mut __arr_4: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3199,7 +3199,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_5: *mut zend_array = if 0 != 0 {
+        let mut __arr_5: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3231,7 +3231,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_6: *mut zend_array = if 0 != 0 {
+        let mut __arr_6: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3263,7 +3263,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_7: *mut zend_array = if 0 != 0 {
+        let mut __arr_7: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3295,7 +3295,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_8: *mut zend_array = if 0 != 0 {
+        let mut __arr_8: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3327,7 +3327,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_9: *mut zend_array = if 0 != 0 {
+        let mut __arr_9: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3359,7 +3359,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_10: *mut zend_array = if 0 != 0 {
+        let mut __arr_10: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3391,7 +3391,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_11: *mut zend_array = if 0 != 0 {
+        let mut __arr_11: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3427,7 +3427,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        let mut __arr_12: *mut zend_array = if 0 != 0 {
+        let mut __arr_12: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3606,7 +3606,7 @@ pub unsafe extern "C" fn ra_make_array(
     {
         return ::core::ptr::null_mut::<RedisArray>();
     }
-    ra = (if 0 != 0 {
+    ra = (if false {
         if ::core::mem::size_of::<RedisArray>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<RedisArray>() as usize <= 16 as usize {
@@ -3685,7 +3685,7 @@ pub unsafe extern "C" fn ra_make_array(
     (*ra).count = 0 as ::core::ffi::c_int;
     (*ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
     (*ra).index = b_index;
-    (*ra).auto_rehash = 0 as ::core::ffi::c_int != 0;
+    (*ra).auto_rehash = false;
     (*ra).pconnect = b_pconnect;
     (*ra).connect_timeout = connect_timeout;
     (*ra).read_timeout = read_timeout;
@@ -3731,7 +3731,7 @@ pub unsafe extern "C" fn ra_make_array(
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+        if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z;
             let mut _z2: *const zval = __zv;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -3759,7 +3759,7 @@ pub unsafe extern "C" fn ra_make_array(
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
-        if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+        if false || 1 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv as *mut zval);
         }
     }
@@ -3768,7 +3768,7 @@ pub unsafe extern "C" fn ra_make_array(
     if !(zval_get_type(__zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+        if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1_2: *mut zval = __z_0;
             let mut _z2_2: *const zval = __zv_0;
             let mut _gc_2: *mut zend_refcounted = (*_z2_2).value.counted;
@@ -3796,7 +3796,7 @@ pub unsafe extern "C" fn ra_make_array(
         if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_4).gc);
         }
-        if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+        if false || 1 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv_0 as *mut zval);
         }
     }
@@ -3846,7 +3846,7 @@ unsafe extern "C" fn ra_call_extractor(
     let mut __s: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3884,7 +3884,7 @@ unsafe extern "C" fn ra_extract_key(
                 php_zend_type_core::ptr_is_absent(end.is_null())
             }
         {
-            return zend_string_init(key, key_len as size_t, 0 as ::core::ffi::c_int != 0)
+            return zend_string_init(key, key_len as size_t, false)
                 as *mut zend_string;
         }
     }
@@ -3892,7 +3892,7 @@ unsafe extern "C" fn ra_extract_key(
         start.offset(1 as ::core::ffi::c_int as isize),
         (end.offset_from(start) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
             as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
 }
 unsafe extern "C" fn ra_call_distributor(
@@ -3932,7 +3932,7 @@ unsafe extern "C" fn ra_call_distributor(
     let mut __s: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3982,7 +3982,7 @@ pub unsafe extern "C" fn ra_find_node(
                 <= ::core::mem::size_of::<C2RustUnnamed_16>() as usize
             {
                 &raw mut ctx_stack as *mut ::core::ffi::c_void
-            } else if 0 != 0 {
+            } else if false {
                 if (*ops).context_size <= 8 as size_t {
                     _emalloc_8()
                 } else if (*ops).context_size <= 16 as size_t {
@@ -4056,7 +4056,7 @@ pub unsafe extern "C" fn ra_find_node(
             {
                 &raw mut digest_stack as *mut ::core::ffi::c_uchar
                     as *mut ::core::ffi::c_void
-            } else if 0 != 0 {
+            } else if false {
                 if (*ops).digest_size <= 8 as size_t {
                     _emalloc_8()
                 } else if (*ops).digest_size <= 16 as size_t {
@@ -4246,7 +4246,7 @@ pub unsafe extern "C" fn ra_index_multi(
     let mut __s: *mut zend_string = zend_string_init(
         b"MULTI\0" as *const u8 as *const ::core::ffi::c_char,
         5 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4292,7 +4292,7 @@ unsafe extern "C" fn ra_index_change_keys(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4302,7 +4302,7 @@ unsafe extern "C" fn ra_index_change_keys(
         b"__phpredis_array_index__\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4351,7 +4351,7 @@ pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut
     let mut z_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut idx: zend_ulong = 0;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if zend_hash_num_elements((*z_pairs).value.arr) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4393,7 +4393,7 @@ pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut
                 as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -4415,7 +4415,7 @@ pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut
                 let mut __s: *mut zend_string = zend_string_init(
                     &raw mut (*zkey).val as *mut ::core::ffi::c_char,
                     (*zkey).len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4463,7 +4463,7 @@ pub unsafe extern "C" fn ra_index_key(
     let mut __s: *mut zend_string = zend_string_init(
         b"SADD\0" as *const u8 as *const ::core::ffi::c_char,
         4 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4473,7 +4473,7 @@ pub unsafe extern "C" fn ra_index_key(
         b"__phpredis_array_index__\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4482,7 +4482,7 @@ pub unsafe extern "C" fn ra_index_key(
     let mut __s_1: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4526,7 +4526,7 @@ pub unsafe extern "C" fn ra_index_exec(
     let mut __s: *mut zend_string = zend_string_init(
         b"EXEC\0" as *const u8 as *const ::core::ffi::c_char,
         4 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4549,7 +4549,7 @@ pub unsafe extern "C" fn ra_index_exec(
                     == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
-                    if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+                    if true && 0 as ::core::ffi::c_int == 0 {
                         let mut _z1: *mut zval = __z_0;
                         let mut _z2: *const zval = __zv;
                         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -4577,7 +4577,7 @@ pub unsafe extern "C" fn ra_index_exec(
                     if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zend_gc_addref(&raw mut (*_gc_1).gc);
                     }
-                    if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+                    if false || 1 as ::core::ffi::c_int == 0 {
                         zval_ptr_dtor(__zv as *mut zval);
                     }
                 }
@@ -4591,7 +4591,7 @@ pub unsafe extern "C" fn ra_index_exec(
                         == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                     {
-                        if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+                        if true && 0 as ::core::ffi::c_int == 0 {
                             let mut _z1_2: *mut zval = __z_1;
                             let mut _z2_2: *const zval = __zv_0;
                             let mut _gc_2: *mut zend_refcounted = (*_z2_2).value.counted;
@@ -4620,7 +4620,7 @@ pub unsafe extern "C" fn ra_index_exec(
                         if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zend_gc_addref(&raw mut (*_gc_4).gc);
                         }
-                        if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+                        if false || 1 as ::core::ffi::c_int == 0 {
                             zval_ptr_dtor(__zv_0 as *mut zval);
                         }
                     }
@@ -4649,7 +4649,7 @@ pub unsafe extern "C" fn ra_index_discard(
     let mut __s: *mut zend_string = zend_string_init(
         b"DISCARD\0" as *const u8 as *const ::core::ffi::c_char,
         7 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4683,7 +4683,7 @@ pub unsafe extern "C" fn ra_index_unwatch(
     let mut __s: *mut zend_string = zend_string_init(
         b"UNWATCH\0" as *const u8 as *const ::core::ffi::c_char,
         7 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4706,7 +4706,7 @@ pub unsafe extern "C" fn ra_is_write_cmd(
 ) -> zend_bool {
     let mut ret: zend_bool = false;
     let mut i: ::core::ffi::c_int = 0;
-    let mut cmd_up: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut cmd_up: *mut ::core::ffi::c_char = (if false {
         if 1 as ::core::ffi::c_int + cmd_len <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 1 as ::core::ffi::c_int + cmd_len <= 16 as ::core::ffi::c_int {
@@ -4781,7 +4781,7 @@ pub unsafe extern "C" fn ra_is_write_cmd(
         *cmd_up.offset(i as isize) = ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_char>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int = *cmd.offset(i as isize)
                         as ::core::ffi::c_int;
                     __res = (if __c < -(128 as ::core::ffi::c_int)
@@ -4838,7 +4838,7 @@ unsafe extern "C" fn ra_get_key_type(
     let mut __s: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4847,7 +4847,7 @@ unsafe extern "C" fn ra_get_key_type(
     let mut __s_0: *mut zend_string = zend_string_init(
         b"TYPE\0" as *const u8 as *const ::core::ffi::c_char,
         4 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4866,7 +4866,7 @@ unsafe extern "C" fn ra_get_key_type(
     let mut __s_1: *mut zend_string = zend_string_init(
         b"TTL\0" as *const u8 as *const ::core::ffi::c_char,
         3 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4943,7 +4943,7 @@ unsafe extern "C" fn ra_remove_from_index(
     let mut __s: *mut zend_string = zend_string_init(
         b"SREM\0" as *const u8 as *const ::core::ffi::c_char,
         4 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4953,7 +4953,7 @@ unsafe extern "C" fn ra_remove_from_index(
         b"__phpredis_array_index__\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4962,7 +4962,7 @@ unsafe extern "C" fn ra_remove_from_index(
     let mut __s_1: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5010,7 +5010,7 @@ unsafe extern "C" fn ra_del_key(
     let mut __s: *mut zend_string = zend_string_init(
         b"DEL\0" as *const u8 as *const ::core::ffi::c_char,
         3 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5019,7 +5019,7 @@ unsafe extern "C" fn ra_del_key(
     let mut __s_0: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5039,7 +5039,7 @@ unsafe extern "C" fn ra_del_key(
     zval_ptr_dtor_nogc(&raw mut z_ret);
     ra_remove_from_index(z_from, key, key_len);
     ra_index_exec(z_from, ::core::ptr::null_mut::<zval>(), 0 as ::core::ffi::c_int);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn ra_expire_key(
     mut key: *const ::core::ffi::c_char,
@@ -5067,7 +5067,7 @@ unsafe extern "C" fn ra_expire_key(
         let mut __s: *mut zend_string = zend_string_init(
             b"EXPIRE\0" as *const u8 as *const ::core::ffi::c_char,
             6 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5076,7 +5076,7 @@ unsafe extern "C" fn ra_expire_key(
         let mut __s_0: *mut zend_string = zend_string_init(
             key,
             key_len as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5099,7 +5099,7 @@ unsafe extern "C" fn ra_expire_key(
         );
         zval_ptr_dtor_nogc(&raw mut z_ret);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn ra_move_zset(
     mut key: *const ::core::ffi::c_char,
@@ -5144,7 +5144,7 @@ unsafe extern "C" fn ra_move_zset(
     let mut __s: *mut zend_string = zend_string_init(
         b"ZRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         6 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5153,7 +5153,7 @@ unsafe extern "C" fn ra_move_zset(
     let mut __s_0: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5162,7 +5162,7 @@ unsafe extern "C" fn ra_move_zset(
     let mut __s_1: *mut zend_string = zend_string_init(
         b"0\0" as *const u8 as *const ::core::ffi::c_char,
         1 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5171,7 +5171,7 @@ unsafe extern "C" fn ra_move_zset(
     let mut __s_2: *mut zend_string = zend_string_init(
         b"-1\0" as *const u8 as *const ::core::ffi::c_char,
         2 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5205,7 +5205,7 @@ unsafe extern "C" fn ra_move_zset(
     );
     if zval_get_type(&raw mut z_ret) as ::core::ffi::c_int != IS_ARRAY {
         zval_ptr_dtor_nogc(&raw mut z_ret);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     h_zset_vals = z_ret.value.arr as *mut HashTable;
     count = zend_hash_num_elements(h_zset_vals) as ::core::ffi::c_int;
@@ -5218,7 +5218,7 @@ unsafe extern "C" fn ra_move_zset(
     let mut __s_3: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5252,7 +5252,7 @@ unsafe extern "C" fn ra_move_zset(
                 as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -5273,7 +5273,7 @@ unsafe extern "C" fn ra_move_zset(
                 let mut __s_4: *mut zend_string = zend_string_init(
                     &raw mut (*zkey).val as *mut ::core::ffi::c_char,
                     (*zkey).len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_6).value.str_0 = __s_4 as *mut zend_string;
                 (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5291,7 +5291,7 @@ unsafe extern "C" fn ra_move_zset(
     let mut __s_5: *mut zend_string = zend_string_init(
         b"ZADD\0" as *const u8 as *const ::core::ffi::c_char,
         4 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_8).value.str_0 = __s_5 as *mut zend_string;
     (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5313,7 +5313,7 @@ unsafe extern "C" fn ra_move_zset(
         i += 1;
     }
     _efree(z_zadd_args as *mut ::core::ffi::c_void);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn ra_move_string(
     mut key: *const ::core::ffi::c_char,
@@ -5346,7 +5346,7 @@ unsafe extern "C" fn ra_move_string(
     let mut __s: *mut zend_string = zend_string_init(
         b"GET\0" as *const u8 as *const ::core::ffi::c_char,
         3 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5355,7 +5355,7 @@ unsafe extern "C" fn ra_move_string(
     let mut __s_0: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5374,14 +5374,14 @@ unsafe extern "C" fn ra_move_string(
                 as *mut zval,
         );
         zval_ptr_dtor_nogc(&raw mut z_ret);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if ttl > 0 as ::core::ffi::c_long {
         let mut __z_1: *mut zval = &raw mut z_fun_set;
         let mut __s_1: *mut zend_string = zend_string_init(
             b"SETEX\0" as *const u8 as *const ::core::ffi::c_char,
             5 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5394,7 +5394,7 @@ unsafe extern "C" fn ra_move_string(
         let mut __s_2: *mut zend_string = zend_string_init(
             &raw mut (*z_ret.value.str_0).val as *mut ::core::ffi::c_char,
             (*z_ret.value.str_0).len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_3).value.str_0 = __s_2 as *mut zend_string;
         (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5416,7 +5416,7 @@ unsafe extern "C" fn ra_move_string(
         let mut __s_3: *mut zend_string = zend_string_init(
             b"SET\0" as *const u8 as *const ::core::ffi::c_char,
             3 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_4).value.str_0 = __s_3 as *mut zend_string;
         (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5425,7 +5425,7 @@ unsafe extern "C" fn ra_move_string(
         let mut __s_4: *mut zend_string = zend_string_init(
             &raw mut (*z_ret.value.str_0).val as *mut ::core::ffi::c_char,
             (*z_ret.value.str_0).len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_5).value.str_0 = __s_4 as *mut zend_string;
         (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5449,7 +5449,7 @@ unsafe extern "C" fn ra_move_string(
             as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_ret);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn ra_move_hash(
     mut key: *const ::core::ffi::c_char,
@@ -5483,7 +5483,7 @@ unsafe extern "C" fn ra_move_hash(
     let mut __s: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5491,7 +5491,7 @@ unsafe extern "C" fn ra_move_hash(
     let mut __s_0: *mut zend_string = zend_string_init(
         b"HGETALL\0" as *const u8 as *const ::core::ffi::c_char,
         7 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5518,13 +5518,13 @@ unsafe extern "C" fn ra_move_hash(
             (&raw mut z_args as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut __z_1: *mut zval = &raw mut z_fun_hmset;
     let mut __s_1: *mut zend_string = zend_string_init(
         b"HMSET\0" as *const u8 as *const ::core::ffi::c_char,
         5 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5547,7 +5547,7 @@ unsafe extern "C" fn ra_move_hash(
         (&raw mut z_args as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn ra_move_collection(
     mut key: *const ::core::ffi::c_char,
@@ -5587,7 +5587,7 @@ unsafe extern "C" fn ra_move_collection(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5600,7 +5600,7 @@ unsafe extern "C" fn ra_move_collection(
     let mut __s_0: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5611,7 +5611,7 @@ unsafe extern "C" fn ra_move_collection(
         let mut __s_1: *mut zend_string = zend_string_init(
             _s_0,
             strlen(_s_0),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5634,7 +5634,7 @@ unsafe extern "C" fn ra_move_collection(
     _efree(z_retrieve_args as *mut ::core::ffi::c_void);
     if zval_get_type(&raw mut z_ret) as ::core::ffi::c_int != IS_ARRAY {
         zval_ptr_dtor_nogc(&raw mut z_ret);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     h_set_vals = z_ret.value.arr as *mut HashTable;
     count = (1 as uint32_t).wrapping_add(zend_hash_num_elements(h_set_vals))
@@ -5645,7 +5645,7 @@ unsafe extern "C" fn ra_move_collection(
     let mut __s_2: *mut zend_string = zend_string_init(
         _s_1,
         strlen(_s_1),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5656,7 +5656,7 @@ unsafe extern "C" fn ra_move_collection(
     let mut __s_3: *mut zend_string = zend_string_init(
         key,
         key_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5683,7 +5683,7 @@ unsafe extern "C" fn ra_move_collection(
             if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
-                if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+                if true && 0 as ::core::ffi::c_int == 0 {
                     let mut _z1: *mut zval = __z_4;
                     let mut _z2: *const zval = __zv;
                     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -5711,7 +5711,7 @@ unsafe extern "C" fn ra_move_collection(
                 if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_1).gc);
                 }
-                if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+                if false || 1 as ::core::ffi::c_int == 0 {
                     zval_ptr_dtor(__zv as *mut zval);
                 }
             }
@@ -5738,7 +5738,7 @@ unsafe extern "C" fn ra_move_collection(
     _efree(z_sadd_args as *mut ::core::ffi::c_void);
     zval_ptr_dtor_nogc(&raw mut z_ret);
     ra_expire_key(key, key_len, z_to, ttl);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn ra_move_set(
     mut key: *const ::core::ffi::c_char,
@@ -5805,7 +5805,7 @@ pub unsafe extern "C" fn ra_move_key(
     ];
     let mut type_0: ::core::ffi::c_long = 0;
     let mut ttl: ::core::ffi::c_long = 0;
-    let mut success: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut success: zend_bool = false;
     if ra_get_key_type(
         z_from,
         key,
@@ -5864,7 +5864,7 @@ unsafe extern "C" fn zval_rehash_callback(
     let mut __s: *mut zend_string = zend_string_init(
         &raw mut (*hostname).val as *mut ::core::ffi::c_char,
         (*hostname).len,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5915,7 +5915,7 @@ unsafe extern "C" fn ra_rehash_server(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5925,7 +5925,7 @@ unsafe extern "C" fn ra_rehash_server(
         let mut __s_0: *mut zend_string = zend_string_init(
             _s_0,
             strlen(_s_0),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5936,7 +5936,7 @@ unsafe extern "C" fn ra_rehash_server(
         let mut __s_1: *mut zend_string = zend_string_init(
             _s_1,
             strlen(_s_1),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5946,7 +5946,7 @@ unsafe extern "C" fn ra_rehash_server(
         let mut __s_2: *mut zend_string = zend_string_init(
             _s_2,
             strlen(_s_2),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_2).value.str_0 = __s_2 as *mut zend_string;
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;

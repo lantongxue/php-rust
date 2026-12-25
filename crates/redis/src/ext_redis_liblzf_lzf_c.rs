@@ -60,7 +60,7 @@ pub unsafe extern "C" fn lzf_compress(
         ref_0 = (in_data as *const u8_0).offset(*hslot as isize);
         *hslot = ip.offset_from(in_data as *const u8_0) as ::core::ffi::c_long
             as LZF_HSLOT;
-        if 1 as ::core::ffi::c_int != 0 && ref_0 < ip
+        if true && ref_0 < ip
             && {
                 off = (ip.offset_from(ref_0) as ::core::ffi::c_long
                     - 1 as ::core::ffi::c_long) as ::core::ffi::c_ulong;

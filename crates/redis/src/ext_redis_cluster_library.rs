@@ -2561,7 +2561,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2868,7 +2868,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3094,7 +3094,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 #[inline(always)]
@@ -3119,7 +3119,7 @@ unsafe extern "C" fn smart_str_falloc(
         5845218878545276843 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3129,7 +3129,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3179,7 +3179,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return php_zend_type_core::value_is_nonzero(false_0);
@@ -3268,7 +3268,7 @@ unsafe extern "C" fn redis_array_init_reply(
     mut z: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if (if count > 0 as ::core::ffi::c_longlong {
             (if count < 1024 as ::core::ffi::c_longlong {
                 count
@@ -3718,17 +3718,17 @@ pub unsafe extern "C" fn cluster_read_sock_resp(
 #[inline(always)]
 unsafe extern "C" fn cluster_sock_live(mut redis_sock: *mut RedisSock) -> zend_bool {
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if redis_sock_server_open(redis_sock) != 0 as ::core::ffi::c_int
         || php_zend_type_core::ptr_is_absent((*redis_sock).stream.is_null())
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     return redis_check_eof(
         redis_sock,
-        0 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        false,
+        true,
     ) == 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
@@ -3756,11 +3756,11 @@ unsafe extern "C" fn cluster_validate_reply_type(
 ) -> zend_bool {
     if redis_check_eof(
         redis_sock,
-        1 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        true,
+        true,
     ) != 0 as ::core::ffi::c_int
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     return redis_sock_getc(redis_sock) == type_0 as ::core::ffi::c_int;
 }
@@ -3903,7 +3903,7 @@ unsafe extern "C" fn cluster_dist_free_ht(mut p: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn cluster_dist_create() -> *mut HashTable {
     let mut ret: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    ret = (if 0 != 0 {
+    ret = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3977,7 +3977,7 @@ pub unsafe extern "C" fn cluster_dist_create() -> *mut HashTable {
         ret,
         0 as uint32_t,
         Some(cluster_dist_free_ht as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return ret;
 }
@@ -3988,7 +3988,7 @@ pub unsafe extern "C" fn cluster_dist_free(mut ht: *mut HashTable) {
 }
 unsafe extern "C" fn cluster_dl_create() -> *mut clusterDistList {
     let mut dl: *mut clusterDistList = ::core::ptr::null_mut::<clusterDistList>();
-    dl = (if 0 != 0 {
+    dl = (if false {
         if ::core::mem::size_of::<clusterDistList>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<clusterDistList>() as usize <= 16 as usize {
@@ -4059,7 +4059,7 @@ unsafe extern "C" fn cluster_dl_create() -> *mut clusterDistList {
     } else {
         _emalloc(::core::mem::size_of::<clusterDistList>() as size_t)
     }) as *mut clusterDistList;
-    (*dl).keys = (if 0 != 0 {
+    (*dl).keys = (if false {
         if (8 as usize).wrapping_mul(::core::mem::size_of::<*mut zend_string>() as usize)
             <= 8 as usize
         {
@@ -4317,7 +4317,7 @@ unsafe extern "C" fn cluster_set_err(
         (*c).err = ::core::ptr::null_mut::<zend_string>();
     }
     if php_zend_type_core::ptr_is_present(err.is_null()) && err_len > 0 as ::core::ffi::c_int {
-        (*c).err = zend_string_init(err, err_len as size_t, 0 as ::core::ffi::c_int != 0)
+        (*c).err = zend_string_init(err, err_len as size_t, false)
             as *mut zend_string;
         if err_len as usize
             >= (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
@@ -4500,7 +4500,7 @@ unsafe extern "C" fn cluster_node_create(
     mut slot: ::core::ffi::c_ushort,
     mut slave: ::core::ffi::c_short,
 ) -> *mut redisClusterNode {
-    let mut node: *mut redisClusterNode = (if 0 != 0 {
+    let mut node: *mut redisClusterNode = (if false {
         if ::core::mem::size_of::<redisClusterNode>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<redisClusterNode>() as usize <= 16 as usize {
@@ -4602,7 +4602,7 @@ pub unsafe extern "C" fn cluster_node_add_slave(
 ) -> ::core::ffi::c_int {
     let mut index: zend_ulong = 0;
     if php_zend_type_core::ptr_is_absent((*master).slaves.is_null()) {
-        (*master).slaves = (if 0 != 0 {
+        (*master).slaves = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4677,7 +4677,7 @@ pub unsafe extern "C" fn cluster_node_add_slave(
             (*master).slaves,
             0 as uint32_t,
             Some(ht_free_slave as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         index = 1 as zend_ulong;
     } else {
@@ -4940,11 +4940,11 @@ unsafe extern "C" fn slot_range_list_clone(
     let mut range: *const redisSlotRange = ::core::ptr::null::<redisSlotRange>();
     let mut i: size_t = 0 as size_t;
     *count = zend_llist_count(src);
-    dst = (if 1 as ::core::ffi::c_int != 0 {
+    dst = (if true {
         __zend_malloc(
             (*count).wrapping_mul(::core::mem::size_of::<redisSlotRange>() as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (*count).wrapping_mul(::core::mem::size_of::<redisSlotRange>() as size_t)
             <= 8 as size_t
         {
@@ -5147,7 +5147,7 @@ pub unsafe extern "C" fn cluster_create(
     (*c).err = ::core::ptr::null_mut::<zend_string>();
     (*c).waitms = (1000 as ::core::ffi::c_int as ::core::ffi::c_double
         * (timeout + read_timeout)) as ::core::ffi::c_long;
-    (*c).seeds = (if 0 != 0 {
+    (*c).seeds = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -5221,9 +5221,9 @@ pub unsafe extern "C" fn cluster_create(
         (*c).seeds,
         0 as uint32_t,
         Some(ht_free_seed as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
-    (*c).nodes = (if 0 != 0 {
+    (*c).nodes = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -5297,7 +5297,7 @@ pub unsafe extern "C" fn cluster_create(
         (*c).nodes,
         0 as uint32_t,
         Some(ht_free_node as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return c;
 }
@@ -5342,7 +5342,7 @@ pub unsafe extern "C" fn cluster_cache_create(
     let mut cm: *mut redisCachedMaster = ::core::ptr::null_mut::<redisCachedMaster>();
     let mut node: *mut redisClusterNode = ::core::ptr::null_mut::<redisClusterNode>();
     let mut slave: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
-    cc = (if 1 as ::core::ffi::c_int != 0 {
+    cc = (if true {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<redisCachedCluster>() as size_t,
@@ -5350,9 +5350,9 @@ pub unsafe extern "C" fn cluster_cache_create(
     } else {
         _ecalloc(1 as size_t, ::core::mem::size_of::<redisCachedCluster>() as size_t)
     }) as *mut redisCachedCluster;
-    (*cc).hash = zend_string_dup(hash as *mut zend_string, 1 as ::core::ffi::c_int != 0)
+    (*cc).hash = zend_string_dup(hash as *mut zend_string, true)
         as *mut zend_string;
-    (*cc).master = (if 1 as ::core::ffi::c_int != 0 {
+    (*cc).master = (if true {
         __zend_calloc(
             zend_hash_num_elements(nodes) as size_t,
             ::core::mem::size_of::<redisCachedMaster>() as size_t,
@@ -5384,7 +5384,7 @@ pub unsafe extern "C" fn cluster_cache_create(
                 cm = (*cc).master.offset((*cc).count as isize) as *mut redisCachedMaster;
                 (*cm).host.addr = zend_string_dup(
                     (*(*node).sock).host as *mut zend_string,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as *mut zend_string;
                 (*cm).host.port = (*(*node).sock).port as ::core::ffi::c_ushort;
                 (*cm).slot = slot_range_list_clone(
@@ -5392,7 +5392,7 @@ pub unsafe extern "C" fn cluster_cache_create(
                     &raw mut (*cm).slots,
                 );
                 if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
-                    (*cm).slave = (if 1 as ::core::ffi::c_int != 0 {
+                    (*cm).slave = (if true {
                         __zend_calloc(
                             zend_hash_num_elements((*node).slaves) as size_t,
                             ::core::mem::size_of::<redisCachedHost>() as size_t,
@@ -5429,7 +5429,7 @@ pub unsafe extern "C" fn cluster_cache_create(
                                 .addr;
                             *fresh13 = zend_string_dup(
                                 (*(*slave).sock).host as *mut zend_string,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                             ) as *mut zend_string;
                             (*(*cm).slave.offset((*cm).slaves as isize)).port = (*(*slave)
                                 .sock)
@@ -5457,12 +5457,12 @@ unsafe extern "C" fn cluster_free_cached_master(mut cm: *mut redisCachedMaster) 
         i = i.wrapping_add(1);
     }
     zend_string_release((*cm).host.addr as *mut zend_string);
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free((*cm).slave as *mut ::core::ffi::c_void);
     } else {
         _efree((*cm).slave as *mut ::core::ffi::c_void);
     };
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free((*cm).slot as *mut ::core::ffi::c_void);
     } else {
         _efree((*cm).slot as *mut ::core::ffi::c_void);
@@ -5504,12 +5504,12 @@ pub unsafe extern "C" fn cluster_cache_free(mut rcc: *mut redisCachedCluster) {
         i = i.wrapping_add(1);
     }
     zend_string_release((*rcc).hash as *mut zend_string);
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free((*rcc).master as *mut ::core::ffi::c_void);
     } else {
         _efree((*rcc).master as *mut ::core::ffi::c_void);
     };
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free(rcc as *mut ::core::ffi::c_void);
     } else {
         _efree(rcc as *mut ::core::ffi::c_void);
@@ -5530,7 +5530,7 @@ pub unsafe extern "C" fn cluster_init_cache(
     let mut j: size_t = 0;
     let mut s: size_t = 0;
     let mut map: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
-    map = (if 0 != 0 {
+    map = (if false {
         if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
             .wrapping_mul((*cc).count as usize) <= 8 as usize
         {
@@ -5964,8 +5964,8 @@ unsafe extern "C" fn cluster_check_response(
     if !(-(1 as ::core::ffi::c_int)
         == redis_check_eof(
             (*c).cmd_sock,
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         )
         || {
             *reply_type = redis_sock_getc((*c).cmd_sock) as REDIS_REPLY_TYPE;
@@ -6339,7 +6339,7 @@ unsafe extern "C" fn cluster_dist_write(
             as ::core::ffi::c_int
     {
         &raw mut stack_nodes as *mut ::core::ffi::c_int as *mut ::core::ffi::c_void
-    } else if 0 != 0 {
+    } else if false {
         if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
             .wrapping_mul(count as usize) <= 8 as usize
         {
@@ -7027,7 +7027,7 @@ pub unsafe extern "C" fn cluster_bulk_raw_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -7036,7 +7036,7 @@ pub unsafe extern "C" fn cluster_bulk_raw_resp(
         let mut __s: *mut zend_string = zend_string_init(
             resp,
             (*c).reply_len as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -7092,7 +7092,7 @@ pub unsafe extern "C" fn cluster_bulk_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -7120,7 +7120,7 @@ pub unsafe extern "C" fn cluster_bulk_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -7153,7 +7153,7 @@ pub unsafe extern "C" fn cluster_bulk_withmeta_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -7181,7 +7181,7 @@ pub unsafe extern "C" fn cluster_bulk_withmeta_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -7212,7 +7212,7 @@ pub unsafe extern "C" fn cluster_dbl_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -7245,19 +7245,19 @@ pub unsafe extern "C" fn cluster_bool_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
     if cluster_is_atomic(c) {
-        (*return_value).u1.type_info = (if 1 as ::core::ffi::c_int != 0 {
+        (*return_value).u1.type_info = (if true {
             IS_TRUE
         } else {
             IS_FALSE
         }) as uint32_t;
         return;
     } else {
-        add_next_index_bool(&raw mut (*c).multi_resp, 1 as ::core::ffi::c_int != 0);
+        add_next_index_bool(&raw mut (*c).multi_resp, true);
     };
 }
 #[no_mangle]
@@ -7332,7 +7332,7 @@ pub unsafe extern "C" fn cluster_lpos_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -7360,7 +7360,7 @@ pub unsafe extern "C" fn cluster_lpos_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -7399,7 +7399,7 @@ pub unsafe extern "C" fn cluster_geosearch_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -7427,7 +7427,7 @@ pub unsafe extern "C" fn cluster_geosearch_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -7584,19 +7584,19 @@ pub unsafe extern "C" fn cluster_1_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
     if cluster_is_atomic(c) {
-        (*return_value).u1.type_info = (if 1 as ::core::ffi::c_int != 0 {
+        (*return_value).u1.type_info = (if true {
             IS_TRUE
         } else {
             IS_FALSE
         }) as uint32_t;
         return;
     } else {
-        add_next_index_bool(&raw mut (*c).multi_resp, 1 as ::core::ffi::c_int != 0);
+        add_next_index_bool(&raw mut (*c).multi_resp, true);
     };
 }
 #[no_mangle]
@@ -7611,7 +7611,7 @@ pub unsafe extern "C" fn cluster_long_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -7636,7 +7636,7 @@ pub unsafe extern "C" fn cluster_type_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -7951,7 +7951,7 @@ pub unsafe extern "C" fn cluster_unsub_resp(
     let mut z_flag: *const zval = ::core::ptr::null::<zval>();
     let mut pull: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut argc: ::core::ffi::c_int = (*sctx).argc;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -8037,7 +8037,7 @@ unsafe extern "C" fn cluster_mbulk_variant_resp(
             if php_zend_type_core::ptr_is_present((*r).str_0.is_null()) {
                 add_next_index_stringl(z_ret, (*r).str_0, (*r).len as size_t);
             } else {
-                add_next_index_bool(z_ret, 1 as ::core::ffi::c_int != 0);
+                add_next_index_bool(z_ret, true);
             }
         }
         36 => {
@@ -8051,7 +8051,7 @@ unsafe extern "C" fn cluster_mbulk_variant_resp(
             if (*r).elements < 0 as ::core::ffi::c_longlong && php_zend_type_core::value_is_nonzero(null_mbulk_as_null) {
                 add_next_index_null(z_ret);
             } else {
-                let mut __arr: *mut zend_array = if 0 != 0 {
+                let mut __arr: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -8076,7 +8076,7 @@ unsafe extern "C" fn cluster_mbulk_variant_resp(
             }
         }
         _ => {
-            add_next_index_bool(z_ret, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(z_ret, false);
         }
     };
 }
@@ -8101,7 +8101,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -8119,7 +8119,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
                     let mut __s: *mut zend_string = zend_string_init(
                         (*r).str_0,
                         (*r).len as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -8135,7 +8135,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         (*r).str_0,
                         (*r).len as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -8147,7 +8147,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
                 {
                     (*return_value).u1.type_info = IS_NULL as uint32_t;
                 } else {
-                    let mut __arr: *mut zend_array = if 0 != 0 {
+                    let mut __arr: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -8174,7 +8174,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
                         == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                     {
-                        if 0 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+                        if false && 0 as ::core::ffi::c_int == 0 {
                             let mut _z1: *mut zval = __z_2;
                             let mut _z2: *const zval = __zv;
                             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8202,7 +8202,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
                         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zend_gc_addref(&raw mut (*_gc_1).gc);
                         }
-                        if 0 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+                        if false || 0 as ::core::ffi::c_int == 0 {
                             zval_ptr_dtor(__zv as *mut zval);
                         }
                     }
@@ -8221,7 +8221,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
             45 => {
                 add_next_index_bool(
                     &raw mut (*c).multi_resp,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             43 => {
@@ -8234,7 +8234,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
                 } else {
                     add_next_index_bool(
                         &raw mut (*c).multi_resp,
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                     );
                 }
             }
@@ -8265,7 +8265,7 @@ unsafe extern "C" fn cluster_variant_resp_generic(
             _ => {
                 add_next_index_bool(
                     &raw mut (*c).multi_resp,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
         }
@@ -8373,7 +8373,7 @@ unsafe extern "C" fn cluster_gen_mbulk_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -8382,7 +8382,7 @@ unsafe extern "C" fn cluster_gen_mbulk_resp(
     {
         z_result.u1.type_info = IS_NULL as uint32_t;
     } else if (*c).reply_len <= 0 as ::core::ffi::c_longlong {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -8396,7 +8396,7 @@ unsafe extern "C" fn cluster_gen_mbulk_resp(
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     } else {
         if init_array {
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -8424,7 +8424,7 @@ unsafe extern "C" fn cluster_gen_mbulk_resp(
             } else {
                 add_next_index_bool(
                     &raw mut (*c).multi_resp,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 return;
             }
@@ -8436,7 +8436,7 @@ unsafe extern "C" fn cluster_gen_mbulk_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_1;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8464,7 +8464,7 @@ unsafe extern "C" fn cluster_gen_mbulk_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -8554,7 +8554,7 @@ pub unsafe extern "C" fn cluster_info_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -8566,7 +8566,7 @@ pub unsafe extern "C" fn cluster_info_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8594,7 +8594,7 @@ pub unsafe extern "C" fn cluster_info_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -8626,7 +8626,7 @@ pub unsafe extern "C" fn cluster_client_list_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -8638,7 +8638,7 @@ pub unsafe extern "C" fn cluster_client_list_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8666,7 +8666,7 @@ pub unsafe extern "C" fn cluster_client_list_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -8686,7 +8686,7 @@ pub unsafe extern "C" fn cluster_xrange_resp(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -8711,7 +8711,7 @@ pub unsafe extern "C" fn cluster_xrange_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -8721,7 +8721,7 @@ pub unsafe extern "C" fn cluster_xrange_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8749,7 +8749,7 @@ pub unsafe extern "C" fn cluster_xrange_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -8778,7 +8778,7 @@ pub unsafe extern "C" fn cluster_xread_resp(
     {
         z_streams.u1.type_info = IS_NULL as uint32_t;
     } else {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -8803,7 +8803,7 @@ pub unsafe extern "C" fn cluster_xread_resp(
             } else {
                 add_next_index_bool(
                     &raw mut (*c).multi_resp,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 return;
             }
@@ -8815,7 +8815,7 @@ pub unsafe extern "C" fn cluster_xread_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8843,7 +8843,7 @@ pub unsafe extern "C" fn cluster_xread_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -8868,11 +8868,11 @@ pub unsafe extern "C" fn cluster_xclaim_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -8898,7 +8898,7 @@ pub unsafe extern "C" fn cluster_xclaim_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -8908,7 +8908,7 @@ pub unsafe extern "C" fn cluster_xclaim_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -8936,7 +8936,7 @@ pub unsafe extern "C" fn cluster_xclaim_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -8962,7 +8962,7 @@ pub unsafe extern "C" fn cluster_vemb_resp(
     if !((*c).reply_type as ::core::ffi::c_int != TYPE_MULTIBULK as ::core::ffi::c_int
         || (*c).reply_len < 0 as ::core::ffi::c_longlong)
     {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -8984,7 +8984,7 @@ pub unsafe extern "C" fn cluster_vemb_resp(
                     == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
-                    if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+                    if false && 1 as ::core::ffi::c_int == 0 {
                         let mut _z1: *mut zval = __z_0;
                         let mut _z2: *const zval = __zv;
                         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9012,7 +9012,7 @@ pub unsafe extern "C" fn cluster_vemb_resp(
                     if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zend_gc_addref(&raw mut (*_gc_1).gc);
                     }
-                    if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+                    if true || 0 as ::core::ffi::c_int == 0 {
                         zval_ptr_dtor(__zv as *mut zval);
                     }
                 }
@@ -9028,7 +9028,7 @@ pub unsafe extern "C" fn cluster_vemb_resp(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
-        add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+        add_next_index_bool(&raw mut (*c).multi_resp, false);
         return;
     };
 }
@@ -9051,7 +9051,7 @@ pub unsafe extern "C" fn cluster_vinfo_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9067,7 +9067,7 @@ pub unsafe extern "C" fn cluster_vinfo_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9077,7 +9077,7 @@ pub unsafe extern "C" fn cluster_vinfo_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9105,7 +9105,7 @@ pub unsafe extern "C" fn cluster_vinfo_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -9142,7 +9142,7 @@ pub unsafe extern "C" fn cluster_vgetattr_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9158,7 +9158,7 @@ pub unsafe extern "C" fn cluster_vgetattr_resp(
         let mut __s: *mut zend_string = zend_string_init(
             str,
             (*c).reply_len as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -9170,7 +9170,7 @@ pub unsafe extern "C" fn cluster_vgetattr_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9198,7 +9198,7 @@ pub unsafe extern "C" fn cluster_vgetattr_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -9224,7 +9224,7 @@ pub unsafe extern "C" fn cluster_vlinks_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9235,7 +9235,7 @@ pub unsafe extern "C" fn cluster_vlinks_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9245,7 +9245,7 @@ pub unsafe extern "C" fn cluster_vlinks_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9273,7 +9273,7 @@ pub unsafe extern "C" fn cluster_vlinks_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -9300,7 +9300,7 @@ pub unsafe extern "C" fn cluster_xinfo_resp(
         cluster_variant_resp_strings(execute_data, return_value, c, ctx);
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -9323,7 +9323,7 @@ pub unsafe extern "C" fn cluster_xinfo_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9333,7 +9333,7 @@ pub unsafe extern "C" fn cluster_xinfo_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9361,7 +9361,7 @@ pub unsafe extern "C" fn cluster_xinfo_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -9393,7 +9393,7 @@ pub unsafe extern "C" fn cluster_mpop_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9403,7 +9403,7 @@ pub unsafe extern "C" fn cluster_mpop_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+            if false && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9431,7 +9431,7 @@ pub unsafe extern "C" fn cluster_mpop_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 0 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if false || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -9457,7 +9457,7 @@ unsafe extern "C" fn cluster_acl_custom_resp(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -9480,7 +9480,7 @@ unsafe extern "C" fn cluster_acl_custom_resp(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(&raw mut (*c).multi_resp, false);
             return;
         }
     }
@@ -9490,7 +9490,7 @@ unsafe extern "C" fn cluster_acl_custom_resp(
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+            if false && 1 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
                 let mut _z2: *const zval = __zv;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9518,7 +9518,7 @@ unsafe extern "C" fn cluster_acl_custom_resp(
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
-            if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+            if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
             }
         }
@@ -9591,7 +9591,7 @@ pub unsafe extern "C" fn cluster_zval_mbulk_resp(
     {
         return ::core::ptr::null_mut::<zval>();
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -9624,7 +9624,7 @@ pub unsafe extern "C" fn cluster_multi_mbulk_resp(
 ) {
     let mut multi_resp: *mut zval = &raw mut (*c).multi_resp;
     let flags: uint8_t = (*(*c).flags).flags;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -9658,7 +9658,7 @@ pub unsafe extern "C" fn cluster_multi_mbulk_resp(
                 )(execute_data, return_value, c, (*fi).ctx);
             (*(*c).flags).flags = flags;
         } else {
-            add_next_index_bool(multi_resp, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(multi_resp, false);
         }
         fi = (*fi).next;
     }
@@ -9668,7 +9668,7 @@ pub unsafe extern "C" fn cluster_multi_mbulk_resp(
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+        if false && 1 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z_0;
             let mut _z2: *const zval = __zv;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9696,7 +9696,7 @@ pub unsafe extern "C" fn cluster_multi_mbulk_resp(
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
-        if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+        if true || 0 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv as *mut zval);
         }
     };
@@ -9725,7 +9725,7 @@ pub unsafe extern "C" fn cluster_mbulk_mget_resp(
             if !(php_zend_type_core::value_is_nonzero(fresh27)) {
                 break;
             }
-            add_next_index_bool(z_multi, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(z_multi, false);
         }
     }
     if php_zend_type_core::value_is_nonzero((*mctx).last) {
@@ -9735,7 +9735,7 @@ pub unsafe extern "C" fn cluster_mbulk_mget_resp(
             if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
-                if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+                if true && 0 as ::core::ffi::c_int == 0 {
                     let mut _z1: *mut zval = __z;
                     let mut _z2: *const zval = __zv;
                     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9763,7 +9763,7 @@ pub unsafe extern "C" fn cluster_mbulk_mget_resp(
                 if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_1).gc);
                 }
-                if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+                if false || 1 as ::core::ffi::c_int == 0 {
                     zval_ptr_dtor(__zv as *mut zval);
                 }
             }
@@ -9797,7 +9797,7 @@ pub unsafe extern "C" fn cluster_msetnx_resp(
             if !(php_zend_type_core::value_is_nonzero(fresh28)) {
                 break;
             }
-            add_next_index_bool(z_multi, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(z_multi, false);
         }
         return;
     }
@@ -9816,7 +9816,7 @@ pub unsafe extern "C" fn cluster_msetnx_resp(
             if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
-                if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+                if true && 0 as ::core::ffi::c_int == 0 {
                     let mut _z1: *mut zval = __z;
                     let mut _z2: *const zval = __zv;
                     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -9844,7 +9844,7 @@ pub unsafe extern "C" fn cluster_msetnx_resp(
                 if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_1).gc);
                 }
-                if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+                if false || 1 as ::core::ffi::c_int == 0 {
                     zval_ptr_dtor(__zv as *mut zval);
                 }
             }
@@ -9941,7 +9941,7 @@ pub unsafe extern "C" fn cluster_mbulk_raw_resp(
         execute_data,
         return_value,
         c,
-        1 as ::core::ffi::c_int != 0,
+        true,
         Some(
             mbulk_resp_loop_raw
                 as unsafe extern "C" fn(
@@ -9965,7 +9965,7 @@ pub unsafe extern "C" fn cluster_mbulk_resp(
         execute_data,
         return_value,
         c,
-        1 as ::core::ffi::c_int != 0,
+        true,
         Some(
             mbulk_resp_loop
                 as unsafe extern "C" fn(
@@ -9989,7 +9989,7 @@ pub unsafe extern "C" fn cluster_mbulk_zipstr_resp(
         execute_data,
         return_value,
         c,
-        1 as ::core::ffi::c_int != 0,
+        true,
         Some(
             mbulk_resp_loop_zipstr
                 as unsafe extern "C" fn(
@@ -10013,7 +10013,7 @@ pub unsafe extern "C" fn cluster_mbulk_zipdbl_resp(
         execute_data,
         return_value,
         c,
-        1 as ::core::ffi::c_int != 0,
+        true,
         Some(
             mbulk_resp_loop_zipdbl
                 as unsafe extern "C" fn(
@@ -10037,7 +10037,7 @@ pub unsafe extern "C" fn cluster_mbulk_dbl_resp(
         execute_data,
         return_value,
         c,
-        1 as ::core::ffi::c_int != 0,
+        true,
         Some(
             mbulk_resp_loop_dbl
                 as unsafe extern "C" fn(
@@ -10061,7 +10061,7 @@ pub unsafe extern "C" fn cluster_mbulk_assoc_resp(
         execute_data,
         return_value,
         c,
-        0 as ::core::ffi::c_int != 0,
+        false,
         Some(
             mbulk_resp_loop_assoc
                 as unsafe extern "C" fn(
@@ -10097,7 +10097,7 @@ unsafe extern "C" fn mbulk_resp_loop_dbl(
         } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return FAILURE as ::core::ffi::c_int
         } else {
-            add_next_index_bool(z_result, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(z_result, false);
         }
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -10156,7 +10156,7 @@ unsafe extern "C" fn mbulk_resp_loop(
         } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return FAILURE as ::core::ffi::c_int
         } else {
-            add_next_index_bool(z_result, 0 as ::core::ffi::c_int != 0);
+            add_next_index_bool(z_result, false);
         }
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -10367,7 +10367,7 @@ unsafe extern "C" fn get_valid_seeds(
     if php_zend_type_core::value_is_zero(count) {
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
-    valid = (if 0 != 0 {
+    valid = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -10437,7 +10437,7 @@ unsafe extern "C" fn get_valid_seeds(
     } else {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
-    _zend_hash_init(valid, count, None, 0 as ::core::ffi::c_int != 0);
+    _zend_hash_init(valid, count, None, false);
     let mut __ht: *const HashTable = input;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -10526,7 +10526,7 @@ unsafe extern "C" fn get_valid_seeds(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
@@ -10553,7 +10553,7 @@ unsafe extern "C" fn get_valid_seeds(
         *nseeds = idx;
     }
     zend_hash_destroy(valid);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _efree_8(valid as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -10728,7 +10728,7 @@ pub unsafe extern "C" fn cluster_hash_seeds(
         smart_str_append_ex(
             &raw mut hash,
             *seeds.offset(i as isize),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         smart_str_appendc(&raw mut hash, ']' as i32 as ::core::ffi::c_char);
         i = i.wrapping_add(1);

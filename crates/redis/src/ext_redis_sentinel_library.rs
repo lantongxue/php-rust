@@ -1731,7 +1731,7 @@ pub unsafe extern "C" fn sentinel_mbulk_reply_zipped_assoc(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return FAILURE as ::core::ffi::c_int;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1758,7 +1758,7 @@ pub unsafe extern "C" fn sentinel_mbulk_reply_zipped_assoc(
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if 0 as ::core::ffi::c_int != 0 && 1 as ::core::ffi::c_int == 0 {
+        if false && 1 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z_0;
             let mut _z2: *const zval = __zv;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -1786,7 +1786,7 @@ pub unsafe extern "C" fn sentinel_mbulk_reply_zipped_assoc(
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
-        if 1 as ::core::ffi::c_int != 0 || 0 as ::core::ffi::c_int == 0 {
+        if true || 0 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv as *mut zval);
         }
     }

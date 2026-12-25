@@ -2260,7 +2260,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2567,7 +2567,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3269,7 +3269,7 @@ unsafe extern "C" fn generate_lock_secret(mut status: *mut redis_session_lock_st
         let mut s: *mut zend_string = zend_string_alloc(
             (::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as size_t)
                 .wrapping_mul(2 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         php_hash_bin2hex(
             &raw mut (*s).val as *mut ::core::ffi::c_char,
@@ -3380,7 +3380,7 @@ unsafe extern "C" fn lock_acquire(
             redis_cmd_len(cmd) as ::core::ffi::c_int,
         );
         if result == SUCCESS as ::core::ffi::c_int {
-            (*lock_status).is_locked = 1 as ::core::ffi::c_int != 0;
+            (*lock_status).is_locked = true;
             (*pool).lock_sock = redis_sock;
             break;
         } else {
@@ -3458,7 +3458,7 @@ unsafe extern "C" fn write_allowed(
         );
         redis_cmd_free(cmd);
         if php_zend_type_core::ptr_is_absent(reply.is_null()) {
-            (*lock_status).is_locked = 0 as ::core::ffi::c_int != 0;
+            (*lock_status).is_locked = false;
         } else {
             (*lock_status).is_locked = is_lock_secret(
                 reply,
@@ -3482,7 +3482,7 @@ unsafe extern "C" fn get_del_result(
     mut reply: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> delResult {
-    let mut nocmd: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut nocmd: zend_bool = false;
     if php_zend_type_core::ptr_is_absent(reply.is_null()) {
         if php_zend_type_core::ptr_is_present((*redis_sock).err.is_null()) {
             nocmd = zend_string_starts_with_cstr(
@@ -3613,7 +3613,7 @@ unsafe extern "C" fn lock_release_lua(
             &raw mut replylen,
         );
         if php_zend_type_core::ptr_is_present(reply.is_null()) {
-            (*status).is_locked = 0 as ::core::ffi::c_int != 0;
+            (*status).is_locked = false;
             _efree(reply as *mut ::core::ffi::c_void);
         }
         redis_cmd_free(cmd);
@@ -3675,7 +3675,7 @@ unsafe extern "C" fn lock_release(
     } else if res as ::core::ffi::c_uint
         == DEL_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*status).is_locked = 0 as ::core::ffi::c_int != 0;
+        (*status).is_locked = false;
     } else if php_zend_type_core::ptr_is_present((*redis_sock).err.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3813,7 +3813,7 @@ pub unsafe extern "C" fn ps_open_redis(
                     let mut query: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
-                    let mut __arr: *mut zend_array = if 0 != 0 {
+                    let mut __arr: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -3922,8 +3922,8 @@ pub unsafe extern "C" fn ps_open_redis(
                             == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
-                            if 1 as ::core::ffi::c_int != 0
-                                && 0 as ::core::ffi::c_int == 0
+                            if true
+                                && true
                             {
                                 let mut _z1: *mut zval = __z_0;
                                 let mut _z2: *const zval = __zv;
@@ -3955,8 +3955,8 @@ pub unsafe extern "C" fn ps_open_redis(
                             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                                 zend_gc_addref(&raw mut (*_gc_1).gc);
                             }
-                            if 0 as ::core::ffi::c_int != 0
-                                || 1 as ::core::ffi::c_int == 0
+                            if false
+                                || false
                             {
                                 zval_ptr_dtor(__zv as *mut zval);
                             }
@@ -4495,7 +4495,7 @@ pub unsafe extern "C" fn ps_read_redis(
         *val = zend_string_init(
             compressed_buf,
             compressed_len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         if php_zend_type_core::value_is_nonzero(compressed_free) {
             _efree(compressed_buf as *mut ::core::ffi::c_void);
@@ -4729,7 +4729,7 @@ pub unsafe extern "C" fn ps_open_rediscluster(
     let mut pass: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut failstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut save_path_str: *const ::core::ffi::c_char = save_path;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4886,7 +4886,7 @@ pub unsafe extern "C" fn ps_open_rediscluster(
             CLUSTER_SESSION_PREFIX.as_ptr(),
             (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     (*(*c).flags).compression = session_compression_type();
@@ -5275,7 +5275,7 @@ pub unsafe extern "C" fn ps_read_rediscluster(
         *val = zend_string_init(
             compressed_buf,
             compressed_len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         if php_zend_type_core::value_is_nonzero(compressed_free) {
             _efree(compressed_buf as *mut ::core::ffi::c_void);
