@@ -10,54 +10,62 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 601 轮）
+## 当前状态（2026-12-25，第 602 轮）
 
-- 第 601 轮完成：**OPcache JIT——
-  zend_jit_vm_helpers.c**（JIT 本身仍
-  降级禁用，不假装启用）。新模块
-  `ext_opcache_jit_zend_jit_vm_helpers.rs`
-  （3,105 行）落地 leave_nested/leave_top/
-  leave_func、copy_extra_args 家族、
-  deprecated/nodiscard 家族、undefined
-  long/string key 家族、get/check_constant、
-  TRACE_RECORD* 宏与 7 个 trace 记录静态
-  函数、zend_jit_trace_execute 真身
-  （替换响亮 abort stub）。入口仍不接线，
+- 第 602 轮完成：**OPcache JIT——
+  zend_jit_helpers.c chunk 1**（1-1644 行，
+  JIT 本身仍降级禁用，不假装启用）。
+  新模块 `ext_opcache_jit_zend_jit_helpers.rs`
+  （3,738 行）落地 find_func/jmp_frameless/
+  find_ns_func、invalid_method_call(_tmp)、
+  unref、find_method(_tmp)、find_class、
+  find_static_method、push_this/static(_tmp)
+  调用帧、extend_stack 家族、symtable_find
+  与 hash lookup_rw/w 家族、undefined_op
+  家族、fetch_dim_r/is/isset/rw/w、
+  fetch_dim_str 家族、fetch_dim_obj 家族、
+  assign_to_string_offset，替换 IR 模块
+  35 个响亮 abort stub（余 70 个待
+  helpers 余块）。入口仍不接线，
   check_support 返回 SUCCESS 留真启用轮。
-  更正上一轮口径：357-535 的 7 个
-  counter/trace helper 定义（6 个导出 +
-  静态 trace_counter）只在 CALL/TAILCALL
-  下编译，当前 HYBRID 构建不编译，故不译，
-  与 C 版一致。单元探针扩 vmh 189 场景，
-  与 C 版逐字节一致（92,072 行；未跑路径
-  NOTES 明记）。
+  顺手修正既有常量 GC_INFO_MASK：
+  上游 0xfffffc00，模块里误为
+  0xffff_0000，探针常量场景可区分。
+  单元探针扩 helpA 87 + helpB 82 +
+  helpC 119 场景，与 C 版逐字节一致
+  （92,365 行，基线前缀不变；未跑路径
+  NOTES 明记，含 find_static constructor
+  分支上游断言与源码矛盾、C oracle
+  优化掉该分支故未跑）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 93 秒，本地测试
-  首跑 1,230/1,232（A 802/804、
-  B 339/339、小目标 89/89；失败为
-  cli-server 坏地址文案、enchant
-  provider 顺序两个已知环境差异）。
-  VPS 盘剩 17G/39G（target 1.9G）。
+  本地测试首跑 1,230/1,233（新 e2e
+  期望下标写错，修正后 r602b 复跑
+  1,231/1,233，A 803/805、B 339/339、
+  小目标 89/89；失败为 cli-server
+  坏地址文案、enchant provider 顺序
+  两个已知环境差异）。VPS 盘剩
+  15-16G/39G（target 1.9G，validate
+  目录累积待清）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,119 秒）：C 版 20,237 过 / 295 失败 /
-  2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-600 轮
-  同一名单：6 个 mysqli ghsa 假服务器
-  已知抖动类 + 1 个 cli-server IPv4
-  错误文案环境差异），oracle 独有 4，
-  双边同失败 291；与上一轮 merged 相比
-  进出全空。
-- 下一步：zend_jit_helpers.c 3,498 +
-  tls/protect 生命周期，仍在降级禁用
-  之后；其后真启用验收（接线入口、
-  check_support SUCCESS、606 个 jit
-  .phpt）；phpinfo Rust 标识与 H11
-  退出码在 JIT 完成后紧接着做，其后
-  Xdebug、event 扩展。php-test 更新已按
-  用户决定取消。
+  1,127 秒）：C 版 20,237 过 / 295 失败 /
+  2,233 跳过，Rust 版 20,233 / 299，
+  Rust 独有失败首跑 **8**（第 567-601 轮
+  固定 7 名单：6 个 mysqli ghsa 假服务器
+  抖动 + 1 个 cli-server IPv4 文案，
+  另加已知抖动 curl bug78775，
+  与上一轮 merged 相比仅此一进），
+  oracle 独有 4，双边同失败 291。
+- 下一步：zend_jit_helpers.c 余块
+  （1645-3498）+ tls/protect 生命周期，
+  仍在降级禁用之后；其后真启用验收
+  （接线入口、check_support SUCCESS、
+  606 个 jit .phpt）；phpinfo Rust 标识
+  与 H11 退出码在 JIT 完成后紧接着做，
+  其后 Xdebug、event 扩展。php-test
+  更新已按用户决定取消。
 
 ## 已落地
 

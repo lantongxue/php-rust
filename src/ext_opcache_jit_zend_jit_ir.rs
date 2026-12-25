@@ -195,8 +195,10 @@ pub const MAY_BE_ARRAY_KEY_STRING: u32 = 1 << 23;
 pub const MAY_BE_GUARD: u32 = 1 << 28;
 pub const MAY_BE_RC1: u32 = 1 << 30;
 pub const MAY_BE_RCN: u32 = 1 << 31;
-// GC type_info (zend_types.h, measured)
-pub const GC_INFO_MASK: u32 = 0xffff_0000;
+// GC type_info (zend_types.h, measured;
+// GC_INFO_MASK corrected round 602 from
+// 0xffff_0000 to upstream 0xfffffc00)
+pub const GC_INFO_MASK: u32 = 0xffff_fc00;
 pub const GC_NOT_COLLECTABLE: u32 = 16;
 pub const GC_FLAGS_SHIFT: u32 = 0;
 pub const ZEND_BB_LOOP_HEADER: u32 = 1 << 16;
@@ -3150,6 +3152,49 @@ macro_rules! jit_deferred_abort {
 }
 jit_deferred_abort!(zend_jit_exception_in_interrupt_handler_helper);
 
+// Round 602: zend_jit_helpers.c chunk 1 (1-1644)
+// real bodies live in
+// ext_opcache_jit_zend_jit_helpers.rs, replacing
+// the jit_deferred_abort! stubs of these names;
+// only their addresses are taken here.
+extern "C" {
+    fn zend_jit_jmp_frameless_helper();
+    fn zend_jit_undefined_op_helper();
+    fn zend_jit_extend_stack_helper();
+    fn zend_jit_int_extend_stack_helper();
+    fn zend_jit_init_func_run_time_cache_helper();
+    fn zend_jit_find_func_helper();
+    fn zend_jit_find_ns_func_helper();
+    fn zend_jit_invalid_method_call();
+    fn zend_jit_invalid_method_call_tmp();
+    fn zend_jit_unref_helper();
+    fn zend_jit_find_method_helper();
+    fn zend_jit_find_method_tmp_helper();
+    fn zend_jit_find_class_helper();
+    fn zend_jit_find_static_method_helper();
+    fn zend_jit_push_this_method_call_frame();
+    fn zend_jit_push_static_method_call_frame();
+    fn zend_jit_push_static_method_call_frame_tmp();
+    fn zend_jit_hash_index_lookup_rw();
+    fn zend_jit_hash_index_lookup_rw_no_packed();
+    fn zend_jit_symtable_find();
+    fn zend_jit_symtable_lookup_rw();
+    fn zend_jit_symtable_lookup_w();
+    fn zend_jit_hash_lookup_rw();
+    fn zend_jit_fetch_dim_r_helper();
+    fn zend_jit_fetch_dim_isset_helper();
+    fn zend_jit_fetch_dim_is_helper();
+    fn zend_jit_fetch_dim_rw_helper();
+    fn zend_jit_fetch_dim_w_helper();
+    fn zend_jit_fetch_dim_str_offset_r_helper();
+    fn zend_jit_fetch_dim_str_r_helper();
+    fn zend_jit_fetch_dim_str_is_helper();
+    fn zend_jit_fetch_dim_obj_r_helper();
+    fn zend_jit_fetch_dim_obj_is_helper();
+    fn zend_jit_fetch_dim_obj_w_helper();
+    fn zend_jit_fetch_dim_obj_rw_helper();
+}
+
 // vm_helpers bodies (round 601 module); builders
 // below only take their addresses as IR constants,
 // upstream zero-argument GCC-global-regs ABI.
@@ -4739,8 +4784,6 @@ extern "C" {
 // chunk; loud abort stubs until then (round-582
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
-jit_deferred_abort!(zend_jit_jmp_frameless_helper);
-jit_deferred_abort!(zend_jit_undefined_op_helper);
 
 // Z_LOAD/Z_STORE (zend_jit_internal.h:66-73): macros
 // over the caller's jit->ra.
@@ -13122,9 +13165,6 @@ extern "C" {
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
 jit_deferred_abort!(zend_jit_free_trampoline_helper);
-jit_deferred_abort!(zend_jit_extend_stack_helper);
-jit_deferred_abort!(zend_jit_int_extend_stack_helper);
-jit_deferred_abort!(zend_jit_init_func_run_time_cache_helper);
 
 // func->common.function_name raw read at the measured
 // offset (the zend_function view has no common
@@ -14572,18 +14612,6 @@ extern "C" {
 // chunk; loud abort stubs until then (round-582
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
-jit_deferred_abort!(zend_jit_find_func_helper);
-jit_deferred_abort!(zend_jit_find_ns_func_helper);
-jit_deferred_abort!(zend_jit_invalid_method_call);
-jit_deferred_abort!(zend_jit_invalid_method_call_tmp);
-jit_deferred_abort!(zend_jit_unref_helper);
-jit_deferred_abort!(zend_jit_find_method_helper);
-jit_deferred_abort!(zend_jit_find_method_tmp_helper);
-jit_deferred_abort!(zend_jit_find_class_helper);
-jit_deferred_abort!(zend_jit_find_static_method_helper);
-jit_deferred_abort!(zend_jit_push_this_method_call_frame);
-jit_deferred_abort!(zend_jit_push_static_method_call_frame);
-jit_deferred_abort!(zend_jit_push_static_method_call_frame_tmp);
 
 // zend_jit.c bodies land with the zend_jit.c chunk;
 // loud abort stubs until then, never silent no-ops.
@@ -21197,17 +21225,6 @@ pub unsafe fn zend_hash_num_elements(ht: *const HashTable) -> u32 {
 jit_deferred_abort!(zend_jit_fetch_global_helper);
 jit_deferred_abort!(zend_jit_rope_end);
 // zend_jit_undefined_long_key_ex real body: round 601 vm_helpers module.
-jit_deferred_abort!(zend_jit_hash_index_lookup_rw);
-jit_deferred_abort!(zend_jit_hash_index_lookup_rw_no_packed);
-jit_deferred_abort!(zend_jit_symtable_find);
-jit_deferred_abort!(zend_jit_symtable_lookup_rw);
-jit_deferred_abort!(zend_jit_symtable_lookup_w);
-jit_deferred_abort!(zend_jit_hash_lookup_rw);
-jit_deferred_abort!(zend_jit_fetch_dim_r_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_isset_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_is_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_rw_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_w_helper);
 jit_deferred_abort!(zend_jit_assign_dim_fetch_w_helper);
 // ---- zend_jit_ir.c:11498-11869 (chunk 10 part A:
 // zend_jit_bind_global, zend_jit_free, zend_jit_echo,
@@ -23405,13 +23422,6 @@ extern "C" {
     ) -> u32;
 }
 
-jit_deferred_abort!(zend_jit_fetch_dim_str_offset_r_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_str_r_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_str_is_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_obj_r_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_obj_is_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_obj_w_helper);
-jit_deferred_abort!(zend_jit_fetch_dim_obj_rw_helper);
 jit_deferred_abort!(zend_jit_invalid_array_use);
 jit_deferred_abort!(zend_jit_invalid_array_access);
 jit_deferred_abort!(zend_jit_prepare_assign_dim_ref);

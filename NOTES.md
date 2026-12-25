@@ -23519,3 +23519,150 @@ src/ext_opcache_jit_zend_jit_vm_helpers.rs,
 src/ext_opcache_jit_zend_jit_ir.rs,
 src/lib.rs, src/zend_alloc_shim.rs,
 README, NOTES.
+
+Round 602 (2026-12-25): OPcache JIT
+zend_jit_helpers.c chunk 1 (1-1644 of
+3,498) translated into new module
+src/ext_opcache_jit_zend_jit_helpers.rs
+(3,738 lines); JIT still degraded-disabled
+behind the shim gate, entry points unwired,
+check_support SUCCESS waits for the
+genuine-enable round, no fake enable.
+Landed: undef_result_after_exception and
+the init_func_run_time_cache statics,
+zend_jit_init_func_run_time_cache_helper,
+find_func_helper, jmp_frameless_helper,
+find_ns_func_helper,
+invalid_method_call(_tmp), unref_helper,
+find_method(_tmp)_helper, find_class_helper,
+find_static_method_helper,
+push_this/static(_tmp)_method_call_frame,
+extend_stack_helper, int_extend_stack_helper,
+symtable_find, hash_index_lookup_rw
+(_no_packed), hash_lookup_rw,
+symtable_lookup_rw, symtable_lookup_w,
+undefined_op_helper(_write) (1-457);
+fetch_dim_r/is/isset/rw/w helpers
+(458-1165); check_string_offset,
+fetch_dim_str_offset (always_inline),
+fetch_dim_str_offset_r/str_r/str_is helpers,
+fetch_dim_obj_r/is helpers,
+assign_to_string_offset,
+fetch_dim_obj_helper (always_inline),
+fetch_dim_obj_w/rw helpers (1166-1644; the
+commented-out unset helper at 1640-1644 is
+a comment upstream, not translated).
+35 jit_deferred_abort! stubs in the IR
+module replaced by real #[no_mangle] bodies
+(70 stubs remain for helpers 1645-3498 and
+later chunks); IR module keeps extern
+declarations (only addresses taken).
+ABI: ZEND_FASTCALL empty on x86_64, plain
+SysV with upstream signatures, no r14/r15
+execute_data/opline (EG/EX read from memory,
+find_class/find_static_method explicit),
+matching landed IR call sites; no naked
+trampoline unlike vm_helpers.
+GC_INFO_MASK corrected in the IR module
+from 0xffff_0000 to upstream 0xfffffc00
+(zend_types.h:783; GC_NOT_COLLECTABLE=16
+and GC_FLAGS_SHIFT=0 verified correct);
+probe constant scenario prints all three
+(C macros vs Rust constants) so the old
+value would now diff. The constant feeds
+jit_if_gc_may_not_leak's emitted mask and
+vm_helpers gc_may_leak; earlier probe
+scenarios could not distinguish the values.
+Probe: helpA 87 + helpB 82 + helpC 119
+scenarios + GC constant line, C/Rust
+byte-identical 92,365 lines (same md5
+f23083954bfcf976430980fd022c847a; 92,071-
+line baseline prefix cmp-identical, new
+scenarios before PROBE DONE, stderr empty
+both sides, rerun same md5). Incidents
+recorded: helpB r_null_miss segfaulted both
+sides (probe bucket-scan stub dereferenced
+a packed zval as bucket; packed guard added,
+real zend_hash_find semantics), helpC C
+fixture copied vars[0] value instead of the
+vars array address (fixture bug, Rust side
+was right), 25 duplicate extern declarations
+across inc files deduped. find_static_method
+constructor branch NOT run: upstream
+ZEND_ASSERT(op2_type == IS_CONST) is
+ZEND_ASSUME in release, so the C oracle
+optimises the constructor arm (op2_type ==
+IS_UNUSED) away and all 4 scenarios returned
+NULL on the C side while Rust implements the
+source branch; scenarios removed both sides
+with comment (helpA 87 not 91), branch kept
+as written upstream with debug_assert.
+NOT run: arena OOM, get_method trampoline
+scope=NULL, find_static NULL-scope cache
+write, undefined_op_write with ht really
+freed (refcount preset only), real
+exception unwinding, warning-mid array
+destroy with result slot in another frame,
+bailout/OOM, real packed-to-mixed conversion
+inside hash_index_lookup/hash_lookup (probe
+stub semantics), IS_INDIRECT dim,
+reference-to-reference dim, immutable ht on
+rw/w write paths, double exactly at
+(double)ZEND_LONG_MAX, read_dimension
+returning ref-to-ref/indirect, string offset
+overflow arithmetic (upstream UB), false
+container with dim in part C (covered in
+part B), JIT-generated callers.
+Scanner A e2e round602 added (A 805 tests,
+B 339 unchanged).
+VPS validation: integration build check on
+VPS first hit 18 duplicate-definition errors
+(extern declarations repeated across the
+three parts, zend_hash_find imported and
+declared); deduped to one extern block,
+build then exit 0. validate-main r602
+full, LOCK_WAIT_SECS=0: build-php 7s
+(after the integration build), cdylib 0s,
+local tests first run 1,230/1,233
+(A 802/805, B 339/339, small 89/89; the
+extra failure was the new e2e's own wrong
+append index expectation, $a[2] for an
+append landing at $a[1]; fixed in the test,
+r602b local-tests rerun 1,231/1,233,
+A 803/805 incl. round602 passing; remaining
+failures cli-server bad-address wording and
+enchant provider order, the two known
+environment diffs). .phpt 19 chunks 1,127s,
+merge assertion 22,765/22,804 (uncovered
+39 com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,233/299, rust-only 8 first run (the
+rounds 567-601 fixed list of 7: 6 mysqli
+ghsa fake-server flake class + cli-server
+IPv4 wording, plus known flake curl
+bug78775, also seen first-run in round 588;
+vs prev merged r601b in=[curl bug78775]
+only, oracle-only 4 and both-fail 291
+unchanged). VPS disk 15G free of 39G after
+r602 (16G after r602b; target 1.9G,
+validate-main-* dirs accumulating ~260M
+per round, cleanup due under lock when no
+build runs); LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+Next: zend_jit_helpers.c remainder
+(1645-3498) + tls/protect lifecycle, still
+behind the degrade; only then genuine JIT
+enable (wire entries, check_support
+SUCCESS) + 606 jit .phpt execution parity;
+phpinfo Rust identifier + H11 right after
+JIT completion, then Xdebug and the event
+extension (user queue 2026-12-23).
+php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope:
+src/ext_opcache_jit_zend_jit_helpers.rs,
+src/ext_opcache_jit_zend_jit_ir.rs,
+src/lib.rs, README, NOTES.

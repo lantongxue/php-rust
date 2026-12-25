@@ -265,3 +265,4 @@ pub mod ext_opcache_jit_ir_emit;
 pub mod ext_opcache_jit_ir_gdb;
 pub mod ext_opcache_jit_zend_jit_ir;
 pub mod ext_opcache_jit_zend_jit_vm_helpers;
+pub mod ext_opcache_jit_zend_jit_helpers;
