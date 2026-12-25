@@ -3887,7 +3887,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
             );
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -3904,7 +3904,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
             let mut __s_0: *mut zend_string = zend_u64_to_str(uval);
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
             (*__z_1).u1.type_info =
-                (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -4226,7 +4226,7 @@ unsafe extern "C" fn ps_fetch_time(
         );
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4247,7 +4247,7 @@ unsafe extern "C" fn ps_fetch_time(
         );
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4323,7 +4323,7 @@ unsafe extern "C" fn ps_fetch_date(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -4436,7 +4436,7 @@ unsafe extern "C" fn ps_fetch_datetime(
         );
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4455,7 +4455,7 @@ unsafe extern "C" fn ps_fetch_datetime(
         );
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4492,7 +4492,7 @@ unsafe extern "C" fn ps_fetch_string(
             as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX

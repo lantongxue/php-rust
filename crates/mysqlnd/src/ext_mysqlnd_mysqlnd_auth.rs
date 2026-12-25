@@ -3810,7 +3810,7 @@ pub unsafe extern "C" fn mysqlnd_auth_handshake(
         auth_packet.auth_data = auth_plugin_data;
         auth_packet.auth_data_len = auth_plugin_data_len;
         auth_packet.auth_plugin_name = auth_protocol;
-        if (*conn).server_capabilities & CLIENT_CONNECT_ATTRS as zend_ulong != 0 {
+        if php_zend_type_core::flags_any_set((*conn).server_capabilities, CLIENT_CONNECT_ATTRS as zend_ulong) {
             auth_packet.connect_attr = (*(*conn).options).connect_attr;
         }
         if (*auth_packet.header.m)
@@ -4165,7 +4165,7 @@ pub unsafe extern "C" fn mysqlnd_auth_change_user(
         auth_packet.auth_data = auth_plugin_data;
         auth_packet.auth_data_len = auth_plugin_data_len;
         auth_packet.auth_plugin_name = auth_protocol;
-        if (*conn).server_capabilities & CLIENT_CONNECT_ATTRS as zend_ulong != 0 {
+        if php_zend_type_core::flags_any_set((*conn).server_capabilities, CLIENT_CONNECT_ATTRS as zend_ulong) {
             auth_packet.connect_attr = (*(*conn).options).connect_attr;
         }
         if (*(*conn).m)

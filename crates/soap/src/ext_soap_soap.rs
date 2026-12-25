@@ -3465,7 +3465,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -4158,14 +4158,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -4182,7 +4182,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4367,7 +4367,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -5662,7 +5662,7 @@ pub unsafe extern "C" fn zim_SoapParam___construct(
     );
     let mut __s: *mut zend_string = name;
     (*__z).value.str_0 = __s as *mut zend_string;
-    if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s).gc);
@@ -5712,7 +5712,7 @@ pub unsafe extern "C" fn zim_SoapHeader___construct(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5887,7 +5887,7 @@ pub unsafe extern "C" fn zim_SoapHeader___construct(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5907,7 +5907,7 @@ pub unsafe extern "C" fn zim_SoapHeader___construct(
     );
     let mut __s: *mut zend_string = ns;
     (*__z_4).value.str_0 = __s as *mut zend_string;
-    if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s).gc);
@@ -5919,7 +5919,7 @@ pub unsafe extern "C" fn zim_SoapHeader___construct(
     );
     let mut __s_0: *mut zend_string = name;
     (*__z_5).value.str_0 = __s_0 as *mut zend_string;
-    if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_0).gc);
@@ -5957,7 +5957,7 @@ pub unsafe extern "C" fn zim_SoapHeader___construct(
             );
             let mut __s_1: *mut zend_string = actor_str;
             (*__z_6).value.str_0 = __s_1 as *mut zend_string;
-            if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 (*__z_6).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
@@ -6186,7 +6186,7 @@ pub unsafe extern "C" fn zim_SoapFault___construct(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6419,7 +6419,7 @@ pub unsafe extern "C" fn zim_SoapFault___construct(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6694,7 +6694,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
         );
         let mut __s: *mut zend_string = stype;
         (*__z_1).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);
@@ -6708,7 +6708,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
         );
         let mut __s_0: *mut zend_string = ns;
         (*__z_2).value.str_0 = __s_0 as *mut zend_string;
-        if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_0).gc);
@@ -6722,7 +6722,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
         );
         let mut __s_1: *mut zend_string = name;
         (*__z_3).value.str_0 = __s_1 as *mut zend_string;
-        if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_1).gc);
@@ -6736,7 +6736,7 @@ pub unsafe extern "C" fn zim_SoapVar___construct(
         );
         let mut __s_2: *mut zend_string = namens;
         (*__z_4).value.str_0 = __s_2 as *mut zend_string;
-        if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_2).gc);
@@ -7936,7 +7936,7 @@ pub unsafe extern "C" fn zim_SoapServer_getFunctions(
             {
                 f = (*_z_0).value.ptr as *mut zend_function;
                 if (*service).type_0 != SOAP_OBJECT && (*service).type_0 != SOAP_CLASS
-                    || (*f).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t != 0
+                    || php_zend_type_core::flags_any_set((*f).common.fn_flags, ZEND_ACC_PUBLIC as uint32_t)
                 {
                     add_next_index_str(
                         return_value,
@@ -8107,7 +8107,7 @@ pub unsafe extern "C" fn zim_SoapServer_addFunction(
         let mut __z_0: *mut zval = &raw mut function_copy;
         let mut __s_0: *mut zend_string = (*f_0).common.function_name;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-        if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_0).gc);
@@ -9676,7 +9676,7 @@ pub unsafe extern "C" fn zim_SoapServer___getLastResponse(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*service).last_response_body;
         (*__z).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);
@@ -9886,7 +9886,7 @@ unsafe extern "C" fn soap_real_error_handler(
                 .expect(
                     "non-null function pointer",
                 )(error_num, error_filename, error_lineno, message);
-        } else if error_num & E_FATAL_ERRORS != 0
+        } else if php_zend_type_core::flags_any_set(error_num, E_FATAL_ERRORS)
             && use_exceptions as ::core::ffi::c_int != 0
         {
             let mut fault: zval = _zval_struct {
@@ -9934,7 +9934,7 @@ unsafe extern "C" fn soap_real_error_handler(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        if error_num & E_FATAL_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(error_num, E_FATAL_ERRORS) {
             let mut code_0: *mut ::core::ffi::c_char = soap_globals.error_code;
             let mut error_object: *mut zval = &raw mut soap_globals.error_object;
             let mut buffer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11010,7 +11010,7 @@ unsafe extern "C" fn do_request(
             let mut __s_3: *mut zend_string = (*response).value.str_0
                 as *mut zend_string;
             (*__z_4).value.str_0 = __s_3 as *mut zend_string;
-            if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
@@ -12168,7 +12168,7 @@ pub unsafe extern "C" fn zim_SoapClient___doRequest(
     {
         return;
     }
-    if soap_globals.features & SOAP_WAIT_ONE_WAY_CALLS != 0 {
+    if php_zend_type_core::flags_any_set(soap_globals.features, SOAP_WAIT_ONE_WAY_CALLS) {
         one_way = 0 as ::core::ffi::c_int != 0;
     }
     if one_way {
@@ -12410,7 +12410,7 @@ pub unsafe extern "C" fn zim_SoapClient___setLocation(
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
         let mut __s: *mut zend_string = location;
         (*__z).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);
@@ -12835,7 +12835,7 @@ unsafe extern "C" fn set_soap_fault(
         );
         let mut __s_12: *mut zend_string = name;
         (*__z_12).value.str_0 = __s_12 as *mut zend_string;
-        if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_12).gc);
@@ -12851,7 +12851,7 @@ unsafe extern "C" fn set_soap_fault(
     );
     let mut __s_13: *mut zend_string = lang;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
-    if zval_gc_flags((*__s_13).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_13).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_13).gc);

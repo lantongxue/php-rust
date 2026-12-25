@@ -3231,7 +3231,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -3889,14 +3889,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -3912,7 +3912,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3929,7 +3929,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4478,7 +4478,7 @@ unsafe extern "C" fn phar_mung_server_vars(
     if php_zend_type_core::value_is_zero(phar_globals.phar_SERVER_mung_list) {
         return;
     }
-    if phar_globals.phar_SERVER_mung_list & PHAR_MUNG_REQUEST_URI != 0 {
+    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_REQUEST_URI) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"REQUEST_URI\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4524,7 +4524,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             }
         }
     }
-    if phar_globals.phar_SERVER_mung_list & PHAR_MUNG_PHP_SELF != 0 {
+    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_PHP_SELF) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"PHP_SELF\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4570,7 +4570,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             }
         }
     }
-    if phar_globals.phar_SERVER_mung_list & PHAR_MUNG_SCRIPT_NAME != 0 {
+    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_SCRIPT_NAME) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"SCRIPT_NAME\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4605,7 +4605,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             );
         }
     }
-    if phar_globals.phar_SERVER_mung_list & PHAR_MUNG_SCRIPT_FILENAME != 0 {
+    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_SCRIPT_FILENAME) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"SCRIPT_FILENAME\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12305,7 +12305,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
         if php_zend_type_core::ptr_is_present(stub.is_null()) {
             if !(*(*phar_obj).archive).fp.is_null()
                 && (*(*phar_obj).archive).is_brandnew() == 0
-                && (*stub).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*stub).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
             {
                 fp = (*(*phar_obj).archive).fp;
             } else {
@@ -12326,7 +12326,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
                     );
                     return;
                 }
-                if (*stub).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*stub).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t) {
                     let mut filter_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
@@ -12504,7 +12504,7 @@ pub unsafe extern "C" fn zim_Phar_getMetadata(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12551,7 +12551,7 @@ pub unsafe extern "C" fn zim_Phar_getMetadata(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -13353,7 +13353,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13470,7 +13470,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -13551,7 +13551,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
             );
             return;
         }
-    } else if ssb.sb.st_mode & S_IFDIR as __mode_t == 0 {
+    } else if php_zend_type_core::flags_are_clear(ssb.sb.st_mode, S_IFDIR as __mode_t) {
         zend_throw_exception_ex(
             spl_ce_RuntimeException,
             0 as zend_long,
@@ -14290,7 +14290,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getMetadata(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14337,7 +14337,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getMetadata(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;

@@ -1104,7 +1104,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_apply_with_argument(
         {
             val = _z;
             result = apply_func.expect("non-null function pointer")(val as *mut zval, argument);
-            if result & ZEND_HASH_APPLY_REMOVE != 0 {
+            if php_zend_type_core::flags_any_set(result, ZEND_HASH_APPLY_REMOVE) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -1112,7 +1112,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_apply_with_argument(
                         as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            if result & ZEND_HASH_APPLY_STOP != 0 {
+            if php_zend_type_core::flags_any_set(result, ZEND_HASH_APPLY_STOP) {
                 break;
             }
         }

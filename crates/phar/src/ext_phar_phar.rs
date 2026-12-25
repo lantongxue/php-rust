@@ -3334,7 +3334,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -3344,7 +3344,7 @@ unsafe extern "C" fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return s
     } else {
         return zend_string_init(
@@ -3356,7 +3356,7 @@ unsafe extern "C" fn zend_string_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -3368,7 +3368,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3385,7 +3385,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4785,7 +4785,7 @@ unsafe extern "C" fn phar_open_parsed_phar(
             *pphar = ::core::ptr::null_mut::<phar_archive_data>();
         }
         if php_zend_type_core::ptr_is_present(phar.is_null()) && php_zend_type_core::ptr_is_present(error.is_null())
-            && options & REPORT_ERRORS as uint32_t == 0
+            && php_zend_type_core::flags_are_clear(options, REPORT_ERRORS as uint32_t)
         {
             _efree(*error as *mut ::core::ffi::c_void);
             *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5396,7 +5396,7 @@ unsafe extern "C" fn phar_parse_pharfile(
     manifest_flags &= !PHAR_HDR_COMPRESSION_MASK as uint32_t;
     manifest_flags &= !PHAR_FILE_COMPRESSION_MASK as uint32_t;
     manifest_flags |= compression;
-    if manifest_flags & PHAR_HDR_SIGNATURE as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(manifest_flags, PHAR_HDR_SIGNATURE as uint32_t) {
         let mut sig_buf: [::core::ffi::c_char; 8] = [0; 8];
         let mut sig_ptr: *mut ::core::ffi::c_char = &raw mut sig_buf
             as *mut ::core::ffi::c_char;
@@ -6489,7 +6489,7 @@ unsafe extern "C" fn phar_parse_pharfile(
         manifest_flags |= entry.flags & PHAR_ENT_COMPRESSION_MASK as uint32_t;
         entry
             .set_is_crc_checked(
-                (if manifest_flags & PHAR_HDR_SIGNATURE as uint32_t != 0 {
+                (if php_zend_type_core::flags_any_set(manifest_flags, PHAR_HDR_SIGNATURE as uint32_t) {
                     1 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
@@ -6960,7 +6960,7 @@ pub unsafe extern "C" fn phar_create_or_parse_filename(
         zend_string_release_ex(actual as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
     if phar_globals.readonly as ::core::ffi::c_int != 0 && !is_data {
-        if options & REPORT_ERRORS as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS as uint32_t) {
             if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_spprintf(
                     error,
@@ -7113,7 +7113,7 @@ pub unsafe extern "C" fn phar_create_or_parse_filename(
             )
             .is_null()
         {
-            if options & REPORT_ERRORS as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS as uint32_t) {
                 if php_zend_type_core::ptr_is_present(error.is_null()) {
                     zend_spprintf(
                         error,
@@ -7183,7 +7183,7 @@ pub unsafe extern "C" fn phar_open_from_filename(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
     if php_zend_type_core::ptr_is_absent(fp.is_null()) {
-        if options & REPORT_ERRORS as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS as uint32_t) {
             if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_spprintf(
                     error,
@@ -7750,7 +7750,7 @@ unsafe extern "C" fn phar_analyze_path(
         )
     {
         _efree(filename as *mut ::core::ffi::c_void);
-        if ssb.sb.st_mode & S_IFDIR as __mode_t != 0 {
+        if php_zend_type_core::flags_any_set(ssb.sb.st_mode, S_IFDIR as __mode_t) {
             return FAILURE;
         }
         if for_create == 1 as ::core::ffi::c_int {
@@ -7816,7 +7816,7 @@ unsafe extern "C" fn phar_analyze_path(
                     return FAILURE;
                 }
                 _efree(realpath as *mut ::core::ffi::c_void);
-                if ssb.sb.st_mode & S_IFDIR as __mode_t != 0 {
+                if php_zend_type_core::flags_any_set(ssb.sb.st_mode, S_IFDIR as __mode_t) {
                     _efree(filename as *mut ::core::ffi::c_void);
                     return SUCCESS;
                 }
@@ -7825,7 +7825,7 @@ unsafe extern "C" fn phar_analyze_path(
             return FAILURE;
         }
         _efree(filename as *mut ::core::ffi::c_void);
-        if ssb.sb.st_mode & S_IFDIR as __mode_t != 0 {
+        if php_zend_type_core::flags_any_set(ssb.sb.st_mode, S_IFDIR as __mode_t) {
             return SUCCESS;
         }
         return FAILURE;
@@ -9465,7 +9465,7 @@ pub unsafe extern "C" fn phar_flush_ex(
                                         _php_stream_free(oldfile, PHP_STREAM_FREE_CLOSE);
                                     }
                                     _php_stream_free(newfile, PHP_STREAM_FREE_CLOSE);
-                                    if (*entry).flags & PHAR_ENT_COMPRESSED_GZ as uint32_t != 0
+                                    if php_zend_type_core::flags_any_set((*entry).flags, PHAR_ENT_COMPRESSED_GZ as uint32_t)
                                     {
                                         if php_zend_type_core::ptr_is_present(error.is_null()) {
                                             zend_spprintf(
@@ -10102,7 +10102,7 @@ pub unsafe extern "C" fn phar_flush_ex(
                                                 _php_stream_free(shared_cfp, PHP_STREAM_FREE_CLOSE);
                                                 shared_cfp = ::core::ptr::null_mut::<php_stream>();
                                             }
-                                            if global_flags & PHAR_HDR_SIGNATURE != 0 {
+                                            if php_zend_type_core::flags_any_set(global_flags, PHAR_HDR_SIGNATURE) {
                                                 let mut sig_buf: [::core::ffi::c_char; 4] = [0; 4];
                                                 _php_stream_seek(newfile, 0 as zend_off_t, SEEK_SET);
                                                 if php_zend_type_core::ptr_is_present((*phar).signature.is_null()) {
@@ -10219,7 +10219,7 @@ pub unsafe extern "C" fn phar_flush_ex(
                                                     }
                                                     return EOF;
                                                 }
-                                                if (*phar).flags & PHAR_FILE_COMPRESSED_GZ as uint32_t != 0
+                                                if php_zend_type_core::flags_any_set((*phar).flags, PHAR_FILE_COMPRESSED_GZ as uint32_t)
                                                 {
                                                     let mut filterparams: zval = _zval_struct {
                                                         value: _zend_value { lval: 0 },
@@ -10499,7 +10499,7 @@ pub unsafe extern "C" fn phar_compile_file(
                     }
                     *file_handle = f;
                 }
-            } else if (*phar).flags & PHAR_FILE_COMPRESSION_MASK as uint32_t != 0 {
+            } else if php_zend_type_core::flags_any_set((*phar).flags, PHAR_FILE_COMPRESSION_MASK as uint32_t) {
                 (*file_handle).type_0 = ZEND_HANDLE_STREAM as ::core::ffi::c_int
                     as uint8_t;
                 (*file_handle).handle.stream.handle = phar as *mut ::core::ffi::c_void;

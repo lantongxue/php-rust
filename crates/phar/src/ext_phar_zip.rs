@@ -2556,7 +2556,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -2575,7 +2575,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -5533,7 +5533,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                     );
                     (*fp).writepos = 0 as zend_off_t;
                     (*fp).readpos = 0 as zend_off_t;
-                    if entry.flags & PHAR_ENT_COMPRESSED_GZ as uint32_t != 0 {
+                    if php_zend_type_core::flags_any_set(entry.flags, PHAR_ENT_COMPRESSED_GZ as uint32_t) {
                         filter = php_stream_filter_create(
                             b"zlib.inflate\0" as *const u8 as *const ::core::ffi::c_char,
                             ::core::ptr::null_mut::<zval>(),
@@ -5673,7 +5673,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                         }
                         _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
                         php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
-                    } else if entry.flags & PHAR_ENT_COMPRESSED_BZ2 as uint32_t != 0 {
+                    } else if php_zend_type_core::flags_any_set(entry.flags, PHAR_ENT_COMPRESSED_BZ2 as uint32_t) {
                         filter = php_stream_filter_create(
                             b"bzip2.decompress\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -6289,7 +6289,7 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
         &raw mut perms.crc32 as *mut ::core::ffi::c_char,
         crc ^ 0xffffffff as uint32_t,
     );
-    if (*entry).flags & PHAR_ENT_COMPRESSED_GZ as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*entry).flags, PHAR_ENT_COMPRESSED_GZ as uint32_t) {
         phar_write_16(
             &raw mut central.compressed as *mut ::core::ffi::c_char,
             8 as ::core::ffi::c_int as uint16_t as uint32_t,
@@ -6299,7 +6299,7 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
             8 as ::core::ffi::c_int as uint16_t as uint32_t,
         );
     }
-    if (*entry).flags & PHAR_ENT_COMPRESSED_BZ2 as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*entry).flags, PHAR_ENT_COMPRESSED_BZ2 as uint32_t) {
         phar_write_16(
             &raw mut central.compressed as *mut ::core::ffi::c_char,
             12 as ::core::ffi::c_int as uint16_t as uint32_t,
@@ -6410,7 +6410,7 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
                 );
                 return ZEND_HASH_APPLY_STOP;
             }
-            if (*entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t != 0
+            if php_zend_type_core::flags_any_set((*entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
                 && ((*entry).old_flags == (*entry).flags || php_zend_type_core::value_is_zero((*entry).old_flags))
             {
                 not_really_modified = 1 as ::core::ffi::c_int;
@@ -6452,7 +6452,7 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
                     &raw mut local.uncompsize as *mut ::core::ffi::c_char,
                     (*entry).uncompressed_filesize,
                 );
-                if (*entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t == 0 {
+                if php_zend_type_core::flags_are_clear((*entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t) {
                     (*entry).compressed_filesize = (*entry).uncompressed_filesize;
                     phar_write_32(
                         &raw mut central.compsize as *mut ::core::ffi::c_char,
@@ -6469,7 +6469,7 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
                         0 as uint8_t,
                     );
                     if php_zend_type_core::ptr_is_absent(filter.is_null()) {
-                        if (*entry).flags & PHAR_ENT_COMPRESSED_GZ as uint32_t != 0 {
+                        if php_zend_type_core::flags_any_set((*entry).flags, PHAR_ENT_COMPRESSED_GZ as uint32_t) {
                             zend_spprintf(
                                 (*p).error,
                                 0 as size_t,

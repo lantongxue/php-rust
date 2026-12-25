@@ -4103,7 +4103,7 @@ unsafe extern "C" fn instanceof_function(
 unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
     return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
         ((*ce).default_properties_count
-            - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -4565,7 +4565,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -4580,7 +4580,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -5984,7 +5984,7 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
             as u64
             != 0
         {
-            if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+            if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
                 && (*(*(*stmt).stmt).m)
                     .get_error_no
                     .expect("non-null function pointer")((*stmt).stmt)
@@ -6082,7 +6082,7 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
         }
     }
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -6104,7 +6104,7 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
         php_mysqli_report_index(
             b"from previous query\0" as *const u8 as *const ::core::ffi::c_char,
             (*(*(*(*mysql).mysql).data).m)
@@ -6170,7 +6170,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash_aux(
         })) as ::core::ffi::c_uint,
         return_value,
     );
-    if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
         && php_zend_type_core::ptr_is_present((*result).conn.is_null())
     {
         let mut conn: *mut MYSQLND_CONN_DATA = (*result).conn;
@@ -6444,7 +6444,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -8558,7 +8558,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8582,7 +8582,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_mysqli_execute_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8616,7 +8616,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8645,7 +8645,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_2: *mut zend_string = attribute_Deprecated_func_mysqli_kill_0_arg1_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info =
-        (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8679,7 +8679,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info =
-        (if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8707,7 +8707,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_4: *mut zend_string = attribute_Deprecated_func_mysqli_ping_0_arg1_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
     (*__z_4).u1.type_info =
-        (if zval_gc_flags((*__s_4).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8752,7 +8752,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info =
-        (if zval_gc_flags((*__s_5).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8776,7 +8776,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_6: *mut zend_string = attribute_Deprecated_func_mysqli_refresh_0_arg1_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
     (*__z_6).u1.type_info =
-        (if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8805,7 +8805,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info =
-        (if zval_gc_flags((*__s_7).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8835,7 +8835,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         attribute_Deprecated_const_MYSQLI_STORE_RESULT_COPY_DATA_0_arg1_str;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
     (*__z_8).u1.type_info =
-        (if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8863,7 +8863,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info =
-        (if zval_gc_flags((*__s_9).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8888,7 +8888,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_10: *mut zend_string = attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str;
     (*__z_10).value.str_0 = __s_10 as *mut zend_string;
     (*__z_10).u1.type_info =
-        (if zval_gc_flags((*__s_10).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8917,7 +8917,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
     (*__z_11).u1.type_info =
-        (if zval_gc_flags((*__s_11).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8935,7 +8935,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_12: *mut zend_string = attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str;
     (*__z_12).value.str_0 = __s_12 as *mut zend_string;
-    if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_12).gc);
@@ -8963,7 +8963,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
     (*__z_13).u1.type_info =
-        (if zval_gc_flags((*__s_13).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8981,7 +8981,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_14: *mut zend_string = attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str;
     (*__z_14).value.str_0 = __s_14 as *mut zend_string;
-    if zval_gc_flags((*__s_14).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_14).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_14).gc);
@@ -9011,7 +9011,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_15).value.str_0 = __s_15 as *mut zend_string;
     (*__z_15).u1.type_info =
-        (if zval_gc_flags((*__s_15).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_15).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9029,7 +9029,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_16: *mut zend_string = attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str;
     (*__z_16).value.str_0 = __s_16 as *mut zend_string;
-    if zval_gc_flags((*__s_16).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_16).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_16).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_16).gc);
@@ -9060,7 +9060,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_17).value.str_0 = __s_17 as *mut zend_string;
     (*__z_17).u1.type_info =
-        (if zval_gc_flags((*__s_17).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_17).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9078,7 +9078,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_18: *mut zend_string = attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str;
     (*__z_18).value.str_0 = __s_18 as *mut zend_string;
-    if zval_gc_flags((*__s_18).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_18).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_18).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_18).gc);
@@ -9108,7 +9108,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_19).value.str_0 = __s_19 as *mut zend_string;
     (*__z_19).u1.type_info =
-        (if zval_gc_flags((*__s_19).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_19).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9126,7 +9126,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_20: *mut zend_string = attribute_Deprecated_const_MYSQLI_NO_DATA_0_arg1_str;
     (*__z_20).value.str_0 = __s_20 as *mut zend_string;
-    if zval_gc_flags((*__s_20).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_20).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_20).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_20).gc);
@@ -9156,7 +9156,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_21).value.str_0 = __s_21 as *mut zend_string;
     (*__z_21).u1.type_info =
-        (if zval_gc_flags((*__s_21).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_21).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9183,7 +9183,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_22: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_22).value.str_0 = __s_22 as *mut zend_string;
     (*__z_22).u1.type_info =
-        (if zval_gc_flags((*__s_22).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_22).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9212,7 +9212,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_23).value.str_0 = __s_23 as *mut zend_string;
     (*__z_23).u1.type_info =
-        (if zval_gc_flags((*__s_23).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_23).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9230,7 +9230,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_24: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_24).value.str_0 = __s_24 as *mut zend_string;
-    if zval_gc_flags((*__s_24).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_24).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_24).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_24).gc);
@@ -9260,7 +9260,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_25).value.str_0 = __s_25 as *mut zend_string;
     (*__z_25).u1.type_info =
-        (if zval_gc_flags((*__s_25).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_25).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9278,7 +9278,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_26: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_26).value.str_0 = __s_26 as *mut zend_string;
-    if zval_gc_flags((*__s_26).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_26).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_26).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_26).gc);
@@ -9308,7 +9308,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_27).value.str_0 = __s_27 as *mut zend_string;
     (*__z_27).u1.type_info =
-        (if zval_gc_flags((*__s_27).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_27).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9326,7 +9326,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_28: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_28).value.str_0 = __s_28 as *mut zend_string;
-    if zval_gc_flags((*__s_28).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_28).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_28).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_28).gc);
@@ -9356,7 +9356,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_29).value.str_0 = __s_29 as *mut zend_string;
     (*__z_29).u1.type_info =
-        (if zval_gc_flags((*__s_29).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_29).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9374,7 +9374,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_30: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_30).value.str_0 = __s_30 as *mut zend_string;
-    if zval_gc_flags((*__s_30).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_30).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_30).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_30).gc);
@@ -9404,7 +9404,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_31).value.str_0 = __s_31 as *mut zend_string;
     (*__z_31).u1.type_info =
-        (if zval_gc_flags((*__s_31).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_31).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9422,7 +9422,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_32: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_32).value.str_0 = __s_32 as *mut zend_string;
-    if zval_gc_flags((*__s_32).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_32).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_32).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_32).gc);
@@ -9452,7 +9452,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_33).value.str_0 = __s_33 as *mut zend_string;
     (*__z_33).u1.type_info =
-        (if zval_gc_flags((*__s_33).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_33).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9470,7 +9470,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_34: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_34).value.str_0 = __s_34 as *mut zend_string;
-    if zval_gc_flags((*__s_34).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_34).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_34).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_34).gc);
@@ -9500,7 +9500,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_35).value.str_0 = __s_35 as *mut zend_string;
     (*__z_35).u1.type_info =
-        (if zval_gc_flags((*__s_35).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_35).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9518,7 +9518,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_36: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_36).value.str_0 = __s_36 as *mut zend_string;
-    if zval_gc_flags((*__s_36).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_36).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_36).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_36).gc);
@@ -9548,7 +9548,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_37).value.str_0 = __s_37 as *mut zend_string;
     (*__z_37).u1.type_info =
-        (if zval_gc_flags((*__s_37).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_37).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9566,7 +9566,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_38: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_38).value.str_0 = __s_38 as *mut zend_string;
-    if zval_gc_flags((*__s_38).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_38).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_38).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_38).gc);
@@ -9596,7 +9596,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_39).value.str_0 = __s_39 as *mut zend_string;
     (*__z_39).u1.type_info =
-        (if zval_gc_flags((*__s_39).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_39).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9615,7 +9615,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_40: *mut zend_string = attribute_Deprecated_const_MYSQLI_REFRESH_GRANT_0_arg1_str;
     (*__z_40).value.str_0 = __s_40 as *mut zend_string;
-    if zval_gc_flags((*__s_40).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_40).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_40).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_40).gc);
@@ -9646,7 +9646,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
         as *mut zend_string;
     (*__z_41).value.str_0 = __s_41 as *mut zend_string;
     (*__z_41).u1.type_info =
-        (if zval_gc_flags((*__s_41).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_41).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9671,7 +9671,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_42: *mut zend_string = attribute_Deprecated_const_MYSQLI_IS_MARIADB_0_arg1_str;
     (*__z_42).value.str_0 = __s_42 as *mut zend_string;
     (*__z_42).u1.type_info =
-        (if zval_gc_flags((*__s_42).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_42).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10565,7 +10565,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10592,7 +10592,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_get_client_info_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10623,7 +10623,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10650,7 +10650,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
     let mut __s_2: *mut zend_string = attribute_Deprecated_func_init_0_arg1_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info =
-        (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10681,7 +10681,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info =
-        (if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10708,7 +10708,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
     let mut __s_4: *mut zend_string = attribute_Deprecated_func_kill_0_arg1_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
     (*__z_4).u1.type_info =
-        (if zval_gc_flags((*__s_4).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10739,7 +10739,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info =
-        (if zval_gc_flags((*__s_5).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10766,7 +10766,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
     let mut __s_6: *mut zend_string = attribute_Deprecated_func_ping_0_arg1_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
     (*__z_6).u1.type_info =
-        (if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10809,7 +10809,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info =
-        (if zval_gc_flags((*__s_7).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10833,7 +10833,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
     let mut __s_8: *mut zend_string = attribute_Deprecated_func_refresh_0_arg1_str;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
     (*__z_8).u1.type_info =
-        (if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -11905,7 +11905,7 @@ unsafe extern "C" fn register_class_mysqli_sql_exception(
     let mut __s: *mut zend_string = property_sqlstate_default_value_str;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX

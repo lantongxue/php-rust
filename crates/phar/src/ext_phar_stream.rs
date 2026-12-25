@@ -2388,14 +2388,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2412,7 +2412,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2800,7 +2800,7 @@ pub unsafe extern "C" fn phar_parse_url(
     }
     if *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'a' as i32
     {
-        if options & PHP_STREAM_URL_STAT_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(options, PHP_STREAM_URL_STAT_QUIET) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -2827,7 +2827,7 @@ pub unsafe extern "C" fn phar_parse_url(
         }),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        if options & PHP_STREAM_URL_STAT_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(options, PHP_STREAM_URL_STAT_QUIET) {
             if php_zend_type_core::ptr_is_present(arch.is_null()) && php_zend_type_core::ptr_is_absent(entry.is_null()) {
                 php_stream_wrapper_log_error(
                     wrapper,
@@ -2891,7 +2891,7 @@ pub unsafe extern "C" fn phar_parse_url(
         if phar_globals.readonly as ::core::ffi::c_int != 0
             && (php_zend_type_core::ptr_is_absent(pphar.is_null()) || (*pphar).is_data() == 0)
         {
-            if options & PHP_STREAM_URL_STAT_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(options, PHP_STREAM_URL_STAT_QUIET) {
                 php_stream_wrapper_log_error(
                     wrapper,
                     options,
@@ -2914,7 +2914,7 @@ pub unsafe extern "C" fn phar_parse_url(
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
         {
             if php_zend_type_core::ptr_is_present(error.is_null()) {
-                if options & PHP_STREAM_URL_STAT_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(options, PHP_STREAM_URL_STAT_QUIET) {
                     php_stream_wrapper_log_error(
                         wrapper,
                         options,
@@ -2939,7 +2939,7 @@ pub unsafe extern "C" fn phar_parse_url(
                         as *const u8 as *const ::core::ffi::c_char,
                     &raw mut (*(*resource).host).val as *mut ::core::ffi::c_char,
                 );
-                if options & PHP_STREAM_URL_STAT_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(options, PHP_STREAM_URL_STAT_QUIET) {
                     php_stream_wrapper_log_error(
                         wrapper,
                         options,
@@ -2963,7 +2963,7 @@ pub unsafe extern "C" fn phar_parse_url(
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
-            if options & PHP_STREAM_URL_STAT_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(options, PHP_STREAM_URL_STAT_QUIET) {
                 php_stream_wrapper_log_error(
                     wrapper,
                     options,
@@ -3202,7 +3202,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
         }
         return fpf;
     } else {
-        if *internal_file == 0 && options & STREAM_OPEN_FOR_INCLUDE != 0 {
+        if *internal_file == 0 && php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) {
             if FAILURE as ::core::ffi::c_int
                 == phar_get_archive(
                     &raw mut phar,
@@ -3348,7 +3348,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
                 _efree(internal_file as *mut ::core::ffi::c_void);
                 return ::core::ptr::null_mut::<php_stream>();
             }
-            if !phar_globals.cwd_init && options & STREAM_OPEN_FOR_INCLUDE != 0 {
+            if !phar_globals.cwd_init && php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) {
                 let mut entry_0: *mut ::core::ffi::c_char = &raw mut (*(*(*idata)
                     .internal_file)
                     .filename)

@@ -2178,7 +2178,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2700,7 +2700,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2717,7 +2717,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -8031,7 +8031,7 @@ unsafe extern "C" fn model_to_zval_object(
                         (*_z1).u1.type_info = _t as uint32_t;
                     } else if (zval_get_type(&raw mut val) as ::core::ffi::c_int
                         != IS_NULL || (*(*model).u.element).nillable == 0)
-                        && soap_globals.features & SOAP_SINGLE_ELEMENT_ARRAYS != 0
+                        && php_zend_type_core::flags_any_set(soap_globals.features, SOAP_SINGLE_ELEMENT_ARRAYS)
                         && ((*model).max_occurs == -(1 as ::core::ffi::c_int)
                             || (*model).max_occurs > 1 as ::core::ffi::c_int)
                     {
@@ -9945,7 +9945,7 @@ unsafe extern "C" fn to_xml_array(
     if php_zend_type_core::ptr_is_absent(data.is_null()) || zval_get_type(data) as ::core::ffi::c_int == IS_NULL {
         if style == SOAP_ENCODED as ::core::ffi::c_int {
             set_xsi_nil(xmlParam);
-            if soap_globals.features & SOAP_USE_XSI_ARRAY_TYPE != 0 {
+            if php_zend_type_core::flags_any_set(soap_globals.features, SOAP_USE_XSI_ARRAY_TYPE) {
                 set_ns_and_type_ex(
                     xmlParam,
                     (if soap_version == SOAP_1_1 {
@@ -10632,7 +10632,7 @@ unsafe extern "C" fn to_xml_array(
         _efree(dims as *mut ::core::ffi::c_void);
     }
     if style == SOAP_ENCODED as ::core::ffi::c_int {
-        if soap_globals.features & SOAP_USE_XSI_ARRAY_TYPE != 0 {
+        if php_zend_type_core::flags_any_set(soap_globals.features, SOAP_USE_XSI_ARRAY_TYPE) {
             set_ns_and_type_ex(
                 xmlParam,
                 (if soap_version == SOAP_1_1 {

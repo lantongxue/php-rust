@@ -4409,7 +4409,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_LONG_PASSWORD=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_LONG_PASSWORD as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_LONG_PASSWORD as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4417,7 +4417,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_FOUND_ROWS=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_FOUND_ROWS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_FOUND_ROWS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4425,7 +4425,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_LONG_FLAG=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_LONG_FLAG as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_LONG_FLAG as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4433,7 +4433,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_NO_SCHEMA=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_NO_SCHEMA as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_NO_SCHEMA as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4441,7 +4441,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_COMPRESS=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_COMPRESS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_COMPRESS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4449,7 +4449,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_ODBC=\t\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_ODBC as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_ODBC as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4457,7 +4457,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_LOCAL_FILES=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_LOCAL_FILES as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_LOCAL_FILES as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4465,7 +4465,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_IGNORE_SPACE=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_IGNORE_SPACE as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_IGNORE_SPACE as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4473,7 +4473,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_PROTOCOL_41=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_PROTOCOL_41 as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_PROTOCOL_41 as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4481,7 +4481,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_INTERACTIVE=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_INTERACTIVE as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_INTERACTIVE as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4489,7 +4489,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_SSL=\t\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_SSL as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SSL as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4497,7 +4497,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_IGNORE_SIGPIPE=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_IGNORE_SIGPIPE as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_IGNORE_SIGPIPE as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4505,7 +4505,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_TRANSACTIONS=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_TRANSACTIONS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_TRANSACTIONS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4513,7 +4513,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_RESERVED=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_RESERVED as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_RESERVED as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4521,7 +4521,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_SECURE_CONNECTION=%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_SECURE_CONNECTION as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SECURE_CONNECTION as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4529,7 +4529,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_MULTI_STATEMENTS=%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_MULTI_STATEMENTS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_MULTI_STATEMENTS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4537,7 +4537,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_MULTI_RESULTS=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_MULTI_RESULTS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_MULTI_RESULTS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4545,7 +4545,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_PS_MULTI_RESULTS=%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_PS_MULTI_RESULTS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_PS_MULTI_RESULTS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4553,7 +4553,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_CONNECT_ATTRS=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_PLUGIN_AUTH as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_PLUGIN_AUTH as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4561,7 +4561,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_PLUGIN_AUTH_LENENC_CLIENT_DATA=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_PLUGIN_AUTH_LENENC_CLIENT_DATA as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_PLUGIN_AUTH_LENENC_CLIENT_DATA as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4569,7 +4569,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4577,7 +4577,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_SESSION_TRACK=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_SESSION_TRACK as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SESSION_TRACK as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4585,7 +4585,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_SSL_VERIFY_SERVER_CERT=\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_SSL_VERIFY_SERVER_CERT as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SSL_VERIFY_SERVER_CERT as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4593,7 +4593,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     );
     DBG_INF_FMT(
         b"CLIENT_REMEMBER_OPTIONS=\t\t%d\0" as *const u8 as *const ::core::ffi::c_char,
-        if client_capabilities & CLIENT_REMEMBER_OPTIONS as size_t != 0 {
+        if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_REMEMBER_OPTIONS as size_t) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4606,8 +4606,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     auth_packet.client_flags = client_capabilities as uint32_t;
     auth_packet.max_packet_size = MYSQLND_ASSEMBLED_PACKET_MAX_SIZE as uint32_t;
     auth_packet.charset_no = charset_no as uint8_t;
-    if client_capabilities & CLIENT_SSL as size_t != 0 {
-        let server_has_ssl: bool = if server_capabilities & CLIENT_SSL as size_t != 0 {
+    if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SSL as size_t) {
+        let server_has_ssl: bool = if php_zend_type_core::flags_any_set(server_capabilities, CLIENT_SSL as size_t) {
             TRUE
         } else {
             FALSE
@@ -4616,9 +4616,9 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
             current_block = 9991601534709737104;
         } else {
             let mut verify: mysqlnd_ssl_peer =
-                (if client_capabilities & CLIENT_SSL_VERIFY_SERVER_CERT as size_t != 0 {
+                (if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SSL_VERIFY_SERVER_CERT as size_t) {
                     MYSQLND_SSL_PEER_VERIFY as ::core::ffi::c_int
-                } else if client_capabilities & CLIENT_SSL_DONT_VERIFY_SERVER_CERT as size_t != 0 {
+                } else if php_zend_type_core::flags_any_set(client_capabilities, CLIENT_SSL_DONT_VERIFY_SERVER_CERT as size_t) {
                     MYSQLND_SSL_PEER_DONT_VERIFY as ::core::ffi::c_int
                 } else {
                     MYSQLND_SSL_PEER_DEFAULT as ::core::ffi::c_int

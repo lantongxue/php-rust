@@ -2325,7 +2325,7 @@ unsafe extern "C" fn zend_memrchr(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -2706,7 +2706,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2723,7 +2723,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3345,7 +3345,7 @@ pub unsafe extern "C" fn phar_mount_entry(
         return FAILURE;
     }
     entry.filename = zend_string_init(path, path_len, false_0 != 0) as *mut zend_string;
-    if ssb.sb.st_mode & S_IFDIR as __mode_t != 0 {
+    if php_zend_type_core::flags_any_set(ssb.sb.st_mode, S_IFDIR as __mode_t) {
         entry.set_is_dir(1 as uint32_t as uint32_t);
         if zend_hash_add_ptr(
                 &raw mut (*phar).mounted_dirs,
@@ -4697,7 +4697,7 @@ pub unsafe extern "C" fn phar_open_entry_fp(
     }
     if php_zend_type_core::value_is_nonzero((*entry).old_flags)
         && (*entry).old_flags & PHAR_ENT_COMPRESSION_MASK as uint32_t == 0
-        || (*entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t == 0
+        || php_zend_type_core::flags_are_clear((*entry).flags, PHAR_ENT_COMPRESSION_MASK as uint32_t)
     {
         dummy.internal_file = entry;
         dummy.phar = phar;
@@ -5530,7 +5530,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
                         _efree(test as *mut ::core::ffi::c_void);
                         return ::core::ptr::null_mut::<phar_entry_info>();
                     }
-                    if ssb.sb.st_mode & S_IFDIR as __mode_t != 0 && php_zend_type_core::value_is_zero(dir) {
+                    if php_zend_type_core::flags_any_set(ssb.sb.st_mode, S_IFDIR as __mode_t) && php_zend_type_core::value_is_zero(dir) {
                         _efree(test as *mut ::core::ffi::c_void);
                         if php_zend_type_core::ptr_is_present(error.is_null()) {
                             zend_spprintf(

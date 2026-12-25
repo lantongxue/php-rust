@@ -4086,7 +4086,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -4170,7 +4170,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -4266,7 +4266,7 @@ pub unsafe extern "C" fn zif_mysqli_affected_rows(
         );
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4337,7 +4337,7 @@ pub unsafe extern "C" fn zif_mysqli_autocommit(
     ) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -4534,7 +4534,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_bind_param(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
         && (*(*(*stmt).stmt).m)
             .get_error_no
             .expect("non-null function pointer")((*stmt).stmt)
@@ -4723,7 +4723,7 @@ pub unsafe extern "C" fn zif_mysqli_change_user(
         0 as ::core::ffi::c_int != 0,
         password_len,
     );
-    if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
         && (*(*(*(*mysql).mysql).data).m)
             .get_error_no
             .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -5011,7 +5011,7 @@ pub unsafe extern "C" fn zif_mysqli_commit(
             name,
         ) as ::core::ffi::c_uint
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -5445,7 +5445,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
             .expect("non-null function pointer")((*stmt).stmt, params) as u64
             != 0
         {
-            if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+            if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
                 && (*(*(*stmt).stmt).m)
                     .get_error_no
                     .expect("non-null function pointer")((*stmt).stmt)
@@ -5472,7 +5472,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
         .expect("non-null function pointer")((*stmt).stmt) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -5495,7 +5495,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
     } else {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
-    if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
         php_mysqli_report_index(
             (*stmt).query,
             (*(*(*stmt).stmt).m)
@@ -5592,7 +5592,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         .stmt_init
         .expect("non-null function pointer")((*(*mysql).mysql).data);
     if php_zend_type_core::ptr_is_absent((*stmt).stmt.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -5621,7 +5621,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
             .expect("non-null function pointer")((*stmt).stmt, query, query_len)
             as ::core::ffi::c_uint
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -5644,7 +5644,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::value_is_nonzero(query_len) && mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::value_is_nonzero(query_len) && php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
         (*stmt).query = _estrdup(query);
     }
     if php_zend_type_core::ptr_is_present(input_params.is_null()) {
@@ -5754,7 +5754,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         .expect("non-null function pointer")((*stmt).stmt) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -5773,7 +5773,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
                     .expect("non-null function pointer")((*stmt).stmt),
             );
         }
-        if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
             php_mysqli_report_index(
                 (*stmt).query,
                 (*(*(*stmt).stmt).m)
@@ -5794,7 +5794,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
         php_mysqli_report_index(
             (*stmt).query,
             (*(*(*stmt).stmt).m)
@@ -5806,7 +5806,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         .get_result
         .expect("non-null function pointer")((*stmt).stmt);
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -5895,7 +5895,7 @@ pub unsafe extern "C" fn mysqli_stmt_fetch_mysqlnd(
             .expect("non-null function pointer")((*stmt).stmt, &raw mut fetched_anything)
             as ::core::ffi::c_uint
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -7104,7 +7104,7 @@ pub unsafe extern "C" fn zif_mysqli_insert_id(
         );
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -7186,7 +7186,7 @@ pub unsafe extern "C" fn zif_mysqli_kill(
     ) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -7333,7 +7333,7 @@ pub unsafe extern "C" fn zif_mysqli_next_result(
         .expect("non-null function pointer")((*(*mysql).mysql).data) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -7463,7 +7463,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_next_result(
         .expect("non-null function pointer")((*stmt).stmt) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -7606,7 +7606,7 @@ pub unsafe extern "C" fn zif_mysqli_num_rows(
         );
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -7707,7 +7707,7 @@ pub unsafe extern "C" fn zif_mysqli_options(
                 &raw mut (*(*mysql_value).value.str_0).val as *mut ::core::ffi::c_char,
             ) as zend_long;
             if php_zend_type_core::value_is_nonzero(ret) {
-                if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+                if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
                     && (*(*(*(*mysql).mysql).data).m)
                         .get_error_no
                         .expect("non-null function pointer")(
@@ -7744,7 +7744,7 @@ pub unsafe extern "C" fn zif_mysqli_options(
                 &raw mut l_value as *mut ::core::ffi::c_char,
             ) as zend_long;
             if php_zend_type_core::value_is_nonzero(ret) {
-                if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+                if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
                     && (*(*(*(*mysql).mysql).data).m)
                         .get_error_no
                         .expect("non-null function pointer")(
@@ -7834,7 +7834,7 @@ pub unsafe extern "C" fn zif_mysqli_ping(
     rc = (*(*(*(*mysql).mysql).data).m)
         .ping
         .expect("non-null function pointer")((*(*mysql).mysql).data) as zend_long;
-    if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
         && (*(*(*(*mysql).mysql).data).m)
             .get_error_no
             .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -7942,12 +7942,12 @@ pub unsafe extern "C" fn zif_mysqli_prepare(
     }
     if php_zend_type_core::ptr_is_present((*stmt).stmt.is_null())
         && php_zend_type_core::value_is_nonzero(query_len)
-        && mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0
+        && php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long)
     {
         (*stmt).query = _estrdup(query);
     }
     if php_zend_type_core::ptr_is_absent((*stmt).stmt.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -8061,7 +8061,7 @@ pub unsafe extern "C" fn zif_mysqli_real_query(
         .expect("non-null function pointer")((*(*mysql).mysql).data, query, query_len) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -8088,7 +8088,7 @@ pub unsafe extern "C" fn zif_mysqli_real_query(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         == 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
             php_mysqli_report_index(
                 query,
                 (*(*(*(*mysql).mysql).data).m)
@@ -8250,7 +8250,7 @@ pub unsafe extern "C" fn zif_mysqli_rollback(
             name,
         ) as ::core::ffi::c_uint
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -8420,7 +8420,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_affected_rows(
         );
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -8709,7 +8709,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_insert_id(
         );
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -8886,7 +8886,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_num_rows(
         );
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -8960,7 +8960,7 @@ pub unsafe extern "C" fn zif_mysqli_select_db(
     ) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -9207,7 +9207,7 @@ pub unsafe extern "C" fn zif_mysqli_stat(
         let mut __s: *mut zend_string = stat;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -9399,7 +9399,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_set(
             (*stmt).stmt, attr as mysqlnd_stmt_attr, mode_p
         ) as ::core::ffi::c_uint
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -9735,7 +9735,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_prepare(
         .expect("non-null function pointer")((*stmt).stmt, query, query_len) as u64
         != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -9813,7 +9813,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_result_metadata(
         .get_result_metadata
         .expect("non-null function pointer")((*stmt).stmt);
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -9909,7 +9909,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_store_result(
         FAIL as ::core::ffi::c_int
     } != 0
     {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*stmt).stmt).m)
                 .get_error_no
                 .expect("non-null function pointer")((*stmt).stmt)
@@ -10062,7 +10062,7 @@ pub unsafe extern "C" fn zif_mysqli_store_result(
         .store_result
         .expect("non-null function pointer")((*(*mysql).mysql).data);
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -10084,7 +10084,7 @@ pub unsafe extern "C" fn zif_mysqli_store_result(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
         php_mysqli_report_index(
             b"from previous query\0" as *const u8 as *const ::core::ffi::c_char,
             (*(*(*(*mysql).mysql).data).m)
@@ -10247,7 +10247,7 @@ pub unsafe extern "C" fn zif_mysqli_use_result(
         .use_result
         .expect("non-null function pointer")((*(*mysql).mysql).data);
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
-        if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
+        if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
                 .expect("non-null function pointer")((*(*mysql).mysql).data)
@@ -10269,7 +10269,7 @@ pub unsafe extern "C" fn zif_mysqli_use_result(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_INDEX as zend_long) {
         php_mysqli_report_index(
             b"from previous query\0" as *const u8 as *const ::core::ffi::c_char,
             (*(*(*(*mysql).mysql).data).m)

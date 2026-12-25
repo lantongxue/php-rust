@@ -8143,7 +8143,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
                         as *mut zend_string;
                 (*__z_4).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_4).u1.type_info =
-                    (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX

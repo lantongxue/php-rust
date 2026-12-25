@@ -2529,7 +2529,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2998,9 +2998,9 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             let mut __z: *mut zval = return_value;
                             let mut __s: *mut zend_string = contents;
                             (*__z).value.str_0 = __s as *mut zend_string;
-                            (*__z).u1.type_info = (if zval_gc_flags(
+                            (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags(
                                 (*__s).gc.u.type_info,
-                            ) & IS_STR_INTERNED as uint32_t != 0
+                            ), IS_STR_INTERNED as uint32_t)
                             {
                                 IS_INTERNED_STRING_EX
                             } else {

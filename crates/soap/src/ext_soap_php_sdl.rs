@@ -2193,7 +2193,7 @@ unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -2573,7 +2573,7 @@ unsafe extern "C" fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return s
     } else {
         return zend_string_init(
@@ -2591,7 +2591,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -2656,7 +2656,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2674,7 +2674,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -16848,7 +16848,7 @@ pub unsafe extern "C" fn get_sdl(
         uri = &raw mut fn_0 as *mut ::core::ffi::c_char;
         uri_len = strlen(uri);
     }
-    if cache_wsdl & WSDL_CACHE_MEMORY as zend_long != 0
+    if php_zend_type_core::flags_any_set(cache_wsdl, WSDL_CACHE_MEMORY as zend_long)
         && php_zend_type_core::ptr_is_present(soap_globals.mem_cache.is_null())
     {
         let mut p: *mut sdl_cache_bucket = ::core::ptr::null_mut::<sdl_cache_bucket>();
@@ -16866,7 +16866,7 @@ pub unsafe extern "C" fn get_sdl(
             }
         }
     }
-    if cache_wsdl & WSDL_CACHE_DISK as zend_long != 0 && uri_len < MAXPATHLEN as size_t {
+    if php_zend_type_core::flags_any_set(cache_wsdl, WSDL_CACHE_DISK as zend_long) && uri_len < MAXPATHLEN as size_t {
         let mut t_0: time_t = time(::core::ptr::null_mut::<time_t>());
         let mut md5str: [::core::ffi::c_char; 33] = [0; 33];
         let mut md5_context: PHP_MD5_CTX = PHP_MD5_CTX {
@@ -17604,7 +17604,7 @@ pub unsafe extern "C" fn get_sdl(
                 );
                 zval_ptr_dtor(&raw mut new_context);
             }
-            if cache_wsdl & WSDL_CACHE_DISK as zend_long != 0 && php_zend_type_core::ptr_is_present(key.is_null()) {
+            if php_zend_type_core::flags_any_set(cache_wsdl, WSDL_CACHE_DISK as zend_long) && php_zend_type_core::ptr_is_present(key.is_null()) {
                 if php_zend_type_core::ptr_is_present(sdl.is_null()) {
                     add_sdl_to_cache(key, uri, t, sdl);
                 }
@@ -17613,7 +17613,7 @@ pub unsafe extern "C" fn get_sdl(
         }
         _ => {}
     }
-    if cache_wsdl & WSDL_CACHE_MEMORY as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(cache_wsdl, WSDL_CACHE_MEMORY as zend_long) {
         if php_zend_type_core::ptr_is_present(sdl.is_null()) {
             let mut psdl: sdlPtr = ::core::ptr::null_mut::<_sdl>();
             let mut p_0: sdl_cache_bucket = _sdl_cache_bucket {

@@ -2436,7 +2436,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -2455,7 +2455,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -5796,7 +5796,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             }
             return EOF;
         }
-        if (*phar).flags & PHAR_FILE_COMPRESSED_GZ as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*phar).flags, PHAR_FILE_COMPRESSED_GZ as uint32_t) {
             let mut filter: *mut php_stream_filter = ::core::ptr::null_mut::<
                 php_stream_filter,
             >();
@@ -5858,7 +5858,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
             _php_stream_free((*phar).fp, PHP_STREAM_FREE_CLOSE);
             (*phar).fp = newfile;
-        } else if (*phar).flags & PHAR_FILE_COMPRESSED_BZ2 as uint32_t != 0 {
+        } else if php_zend_type_core::flags_any_set((*phar).flags, PHAR_FILE_COMPRESSED_BZ2 as uint32_t) {
             let mut filter_0: *mut php_stream_filter = ::core::ptr::null_mut::<
                 php_stream_filter,
             >();
