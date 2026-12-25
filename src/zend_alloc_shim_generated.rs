@@ -55,19 +55,12 @@ pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_m
 pub static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut();
 
 // zend_jit_blacklist_function real body: round 598 part A
-// (ext_opcache_jit_zend_jit_ir.rs).
+// (ext_opcache_jit_zend_jit_ir.rs). Round 604: the
+// zend_jit_op_array/script abort stubs are deleted; the
+// exported symbols delegate to the real bodies from
+// zend_alloc_shim.rs.
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_op_array(op_array: *mut zend_op_array, script: *mut zend_script,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: zend_jit_op_array called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_script(script: *mut zend_script) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: zend_jit_script called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub static mut zend_jit_startup_ok: bool = false;

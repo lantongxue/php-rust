@@ -1716,6 +1716,48 @@ type vmh_opcode_handler = unsafe extern "C" fn(
     *const zend_op,
 ) -> *const zend_op;
 
+// call_handler slots hold HYBRID trampolines (r14 =
+// execute_data, r15 = opline, updated in place), so
+// trace recording calls them with that convention
+// and reads the updated pair back.
+::core::arch::global_asm!(
+    ".globl php_rust_call_hybrid_handler",
+    ".type php_rust_call_hybrid_handler, @function",
+    "php_rust_call_hybrid_handler:",
+    "push rbx",
+    "push rbp",
+    "push r12",
+    "push r13",
+    "push r14",
+    "push r15",
+    "push rcx",
+    "push r8",
+    "mov r14, rsi",
+    "mov r15, rdx",
+    "call rdi",
+    "pop r8",
+    "pop rcx",
+    "mov qword ptr [rcx], r14",
+    "mov qword ptr [r8], r15",
+    "pop r15",
+    "pop r14",
+    "pop r13",
+    "pop r12",
+    "pop rbp",
+    "pop rbx",
+    "ret",
+    ".size php_rust_call_hybrid_handler, .-php_rust_call_hybrid_handler",
+);
+extern "C" {
+    fn php_rust_call_hybrid_handler(
+        handler: *const c_void,
+        execute_data: *mut zend_execute_data,
+        opline: *const zend_op,
+        out_execute_data: *mut *mut zend_execute_data,
+        out_opline: *mut *const zend_op,
+    );
+}
+
 
 // The FETCH_OBJ group body (C:1000-1024),
 // shared by the FETCH_OBJ_R fallthrough and
@@ -2421,10 +2463,19 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
         // here and the halt test is not compiled
         // (HYBRID, and the Rust VM handles
         // interrupts inside its handlers).
-        opline = ::core::mem::transmute::<
-            *const c_void,
-            vmh_opcode_handler,
-        >(handler)(execute_data, opline);
+        {
+            let mut new_execute_data = execute_data;
+            let mut new_opline = opline;
+            php_rust_call_hybrid_handler(
+                handler,
+                execute_data,
+                opline,
+                &raw mut new_execute_data,
+                &raw mut new_opline,
+            );
+            execute_data = new_execute_data;
+            opline = new_opline;
+        }
         if (opline as usize & !VMH_VM_ENTER_BIT) == 0 {
             if (*prev_opline).opcode == ZEND_YIELD
                 || (*prev_opline).opcode

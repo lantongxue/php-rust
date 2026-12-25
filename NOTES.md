@@ -23746,3 +23746,74 @@ after JIT, then Xdebug, event.
 php-test refresh cancelled, not refreshed.
 Push scope: helpers + IR modules,
 README, NOTES.
+
+Round 604 (2026-12-25): OPcache JIT genuine-enable
+acceptance round 1. Entry points wired to real
+bodies (zend_jit_check_support/op_array/script/
+blacklist_function, check_support returns SUCCESS),
+protect/unprotect lifecycle connected; tls
+zend_jit_tls_x86_64.c 232 lines still not
+translated (ZTS-only path, non-ZTS build does not
+reference resolve_tsrm_ls_cache_offsets, recorded).
+VM HYBRID bridge in zend_execute.rs: php_rust_vm_loop
+(r14=execute_data, r15=opline), per-handler
+trampolines mmap'd (mov rax,imm64; mov r10,imm64;
+jmp r10), generic trampoline dynamically aligns
+stack, ENTER_BIT resolves via EG current_execute_data;
+hybrid halt op real; execute_ex NULL init entry
+touches vm_stack_data. Fixes found by smoke:
+zend_accel_shared_globals was missing
+jit_dirty_func_infos field in 6 module views
+(interned_strings offset 8 short, trace_startup
+corrupted nTableMask); zend_jit main switch
+dereferenced NULL ssa_op for main op_array
+(no SSA built, INDIRECT_VAR_ACCESS) -- 127 sites
+guarded to -1, matching upstream macro
+short-circuit; zend_jit_trace_execute called
+call_handler with CALL convention but slots now
+hold HYBRID trampolines -- php_rust_call_hybrid_handler
+asm helper added, also used by
+zend_vm_call_opcode_handler (phpdbg breakpoints
+were crashing, 67 phpdbg .phpt rust-only in first
+validate, all back after fix).
+Smoke vs C oracle: tracing/function output
+332833500/60000 exit 0; tracing jit status
+enabled/on/kind5/opt4/flags6/buffer_size
+67108848/buffer_free 67104981 identical to
+oracle; function buffer_free 67103336 vs oracle
+67103432 (96 bytes more used).
+Runner fix (local only, not pushed): run-phpt
+EXTENSIONS check now treats opcache as available
+for opcache ext (was skipping 754 of 1075).
+Forced tracing opcache group 1075: oracle
+965/78/32, rust 956/87, rust-only 9
+(gh17733, gh24319_001/002, gh8739, jit
+gh17727/gh21710/gh24337/gh9011/
+preload_restart_hot_counters); without forced
+tracing rust-only 7 (gh8739/gh9011 pass).
+VPS validate-main r604 first run: local tests
+1184/1234, phpt rust-only 85 (67 phpdbg +
+stack_limit/zend_test from same call_handler bug).
+After phpdbg fix, validate-main r604b: local
+tests 1186/1234 first run (48 scanner stage e2e
+still expecting degraded jit status JSON;
+expectations updated to enabled/on/buffer
+67108848/67106459, round603 single test rerun
+pass; 2 known environment diffs remain),
+phpt merge 22765/22804: oracle 20880/374/1511,
+rust 20869/385, rust-only 15 = fixed list 7
+(6 mysqli ghsa flakes + cli-server wording)
++ 8 newly exposed (opcache 6 above minus
+gh24319_001/gh8739/gh9011 plus Zend OOM
+backtrace GHSA-8mjj-2r7p-4hg2 and
+class_alias/bug54268), oracle-only 4,
+both-fail 370. VPS disk 9.3G free of 39G.
+Remaining: fix newly exposed failures
+(gh9011 tracing crash, preload restart fatal,
+gh21710, gh24337, gh17727 OOM wording,
+gh17733 file cache, gh24319_002 alias,
+gh8739 restart, OOM backtrace frames).
+Next: JIT acceptance close-out, then
+phpinfo+H11, Xdebug, event.
+php-test refresh cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.

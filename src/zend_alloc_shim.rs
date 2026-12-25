@@ -2145,12 +2145,13 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 //   !accel_startup_ok); this only removes the abort if the accelerator
 //   ever starts.
 // ---------------------------------------------------------------------------
+// Round 604: genuine JIT enable. The exported entry
+// points below delegate to the real translated bodies in
+// ext_opcache_jit_zend_jit_ir.rs (zend_jit.c /
+// zend_jit_trace.c); the degrade gate is removed.
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
-    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
-    (*jg).enabled = false;
-    (*jg).on = false;
-    -1 // FAILURE: no JIT in this build
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_check_support()
 }
 
 // Round 581: the round-580 loud abort stub for
@@ -2161,62 +2162,9 @@ pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
-    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
-    // array_init(&stats) == _array_init(&stats, 0): a fresh empty array.
-    let mut stats: crate::zend_API::zval = ::core::mem::zeroed();
-    let stats_ptr: *mut crate::zend_API::zval = &raw mut stats;
-    (*stats_ptr).value.arr =
-        crate::zend_hash::_zend_new_array(0) as *mut crate::zend_API::zend_array;
-    (*stats_ptr).u1.type_info = crate::zend_API::IS_ARRAY_EX as u32;
-    // zend_jit.c:839-849, with dasm_buf NULL (JIT never started).
-    crate::zend_API::add_assoc_bool_ex(
-        stats_ptr,
-        b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
-        7,
-        (*jg).enabled,
-    );
-    crate::zend_API::add_assoc_bool_ex(
-        stats_ptr,
-        b"on\0" as *const u8 as *const ::core::ffi::c_char,
-        2,
-        (*jg).on,
-    );
-    crate::zend_API::add_assoc_long_ex(
-        stats_ptr,
-        b"kind\0" as *const u8 as *const ::core::ffi::c_char,
-        4,
-        (*jg).trigger as crate::zend_API::zend_long,
-    );
-    crate::zend_API::add_assoc_long_ex(
-        stats_ptr,
-        b"opt_level\0" as *const u8 as *const ::core::ffi::c_char,
-        9,
-        (*jg).opt_level as crate::zend_API::zend_long,
-    );
-    crate::zend_API::add_assoc_long_ex(
-        stats_ptr,
-        b"opt_flags\0" as *const u8 as *const ::core::ffi::c_char,
-        9,
-        (*jg).opt_flags as crate::zend_API::zend_long,
-    );
-    crate::zend_API::add_assoc_long_ex(
-        stats_ptr,
-        b"buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
-        11,
-        0,
-    );
-    crate::zend_API::add_assoc_long_ex(
-        stats_ptr,
-        b"buffer_free\0" as *const u8 as *const ::core::ffi::c_char,
-        11,
-        0,
-    );
-    crate::zend_API::add_assoc_zval_ex(
-        ret,
-        b"jit\0" as *const u8 as *const ::core::ffi::c_char,
-        3,
-        stats_ptr,
-    );
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_status(
+        ret as *mut crate::ext_opcache_jit_zend_jit_ir::zval,
+    )
 }
 
 // ---------------------------------------------------------------------------
@@ -2251,41 +2199,74 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_init() {
-    // zend_jit_globals_ctor (zend_jit.c:3701): memset + trace caches.
-    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
-    ::core::ptr::write_bytes(jg, 0, 1);
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_init()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_activate() {}
+pub unsafe extern "C" fn zend_jit_activate() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_activate()
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_deactivate() {}
+pub unsafe extern "C" fn zend_jit_deactivate() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_deactivate()
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_restart() {}
+pub unsafe extern "C" fn zend_jit_restart() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_restart()
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_shutdown() {}
+pub unsafe extern "C" fn zend_jit_shutdown() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown()
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_protect() {}
+pub unsafe extern "C" fn zend_jit_protect() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_protect()
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_unprotect() {}
+pub unsafe extern "C" fn zend_jit_unprotect() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_unprotect()
+}
 
 // zend_jit_trace_execute real body: round 601
 // vm_helpers module (abort stub deleted).
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_save_restart_point() {}
+pub unsafe extern "C" fn zend_jit_save_restart_point() {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_save_restart_point()
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_startup(
-    _jit_buffer: *mut ::core::ffi::c_void,
-    _size: usize,
-    _reattached: bool,
+    jit_buffer: *mut ::core::ffi::c_void,
+    size: usize,
+    reattached: bool,
 ) {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_startup(jit_buffer, size, reattached)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_op_array(
+    op_array: *mut crate::ext_opcache_zend_persist::zend_op_array,
+    script: *mut crate::ext_opcache_zend_persist::zend_script,
+) -> ::core::ffi::c_int {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_op_array(
+        op_array as *mut crate::ext_opcache_jit_zend_jit_ir::zend_op_array,
+        script as *mut crate::ext_opcache_jit_zend_jit_ir::zend_script,
+    )
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_script(
+    script: *mut crate::ext_opcache_zend_persist::zend_script,
+) -> ::core::ffi::c_int {
+    crate::ext_opcache_jit_zend_jit_ir::zend_jit_script(
+        script as *mut crate::ext_opcache_jit_zend_jit_ir::zend_script,
+    )
 }
 
 // ---------------------------------------------------------------------------

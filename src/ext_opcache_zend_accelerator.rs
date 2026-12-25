@@ -2799,6 +2799,7 @@ pub struct _zend_accel_shared_globals {
     pub preload_script: *mut zend_persistent_script,
     pub saved_scripts: *mut *mut zend_persistent_script,
     pub uninitialized_bucket: [uint32_t; 2],
+    pub jit_dirty_func_infos: *mut ::core::ffi::c_void,
     pub jit_traces: *mut ::core::ffi::c_void,
     pub jit_exit_groups: *mut *const ::core::ffi::c_void,
     pub interned_strings: zend_string_table,
