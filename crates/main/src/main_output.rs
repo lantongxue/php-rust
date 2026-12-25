@@ -2024,7 +2024,7 @@ unsafe extern "C" fn add_next_index_zval(mut arg: *mut zval, mut value: *mut zva
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -2402,14 +2402,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2832,7 +2832,7 @@ pub unsafe extern "C" fn php_output_activate() -> ::core::ffi::c_int {
 pub unsafe extern "C" fn php_output_deactivate() {
     let mut handler: *mut *mut php_output_handler =
         ::core::ptr::null_mut::<*mut php_output_handler>();
-    if output_globals.flags & PHP_OUTPUT_ACTIVATED != 0 {
+    if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
         php_output_header();
         output_globals.flags ^= PHP_OUTPUT_ACTIVATED;
         output_globals.active = ::core::ptr::null_mut::<php_output_handler>();
@@ -2881,7 +2881,7 @@ pub unsafe extern "C" fn php_output_write_unbuffered(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
-    if output_globals.flags & PHP_OUTPUT_ACTIVATED != 0 {
+    if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
         return sapi_module.ub_write.expect("non-null function pointer")(str, len);
     }
     return php_output_direct.expect("non-null function pointer")(str, len);
@@ -2891,11 +2891,11 @@ pub unsafe extern "C" fn php_output_write(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
-    if output_globals.flags & PHP_OUTPUT_ACTIVATED != 0 {
+    if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
         php_output_op(PHP_OUTPUT_HANDLER_WRITE, str, len);
         return len;
     }
-    if output_globals.flags & PHP_OUTPUT_DISABLED != 0 {
+    if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_DISABLED) {
         return 0 as size_t;
     }
     return php_output_direct.expect("non-null function pointer")(str, len);
@@ -2920,7 +2920,7 @@ pub unsafe extern "C" fn php_output_flush() -> zend_result {
         },
     };
     if php_zend_type_core::ptr_is_present(output_globals.active.is_null())
-        && (*output_globals.active).flags & PHP_OUTPUT_HANDLER_FLUSHABLE != 0
+        && php_zend_type_core::flags_any_set((*output_globals.active).flags, PHP_OUTPUT_HANDLER_FLUSHABLE)
     {
         php_output_context_init(&raw mut context, PHP_OUTPUT_HANDLER_FLUSH);
         php_output_handler_op(output_globals.active, &raw mut context);
@@ -2967,7 +2967,7 @@ pub unsafe extern "C" fn php_output_clean() -> zend_result {
         },
     };
     if php_zend_type_core::ptr_is_present(output_globals.active.is_null())
-        && (*output_globals.active).flags & PHP_OUTPUT_HANDLER_CLEANABLE != 0
+        && php_zend_type_core::flags_any_set((*output_globals.active).flags, PHP_OUTPUT_HANDLER_CLEANABLE)
     {
         php_output_context_init(&raw mut context, PHP_OUTPUT_HANDLER_CLEAN);
         php_output_handler_op(output_globals.active, &raw mut context);
@@ -3339,7 +3339,7 @@ pub unsafe extern "C" fn php_output_handler_start(
 ) -> zend_result {
     let mut rconflicts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut conflict: php_output_handler_conflict_check_t = None;
-    if output_globals.flags & PHP_OUTPUT_ACTIVATED == 0 {
+    if php_zend_type_core::flags_are_clear(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
         return FAILURE;
     }
     if php_output_lock_error(PHP_OUTPUT_HANDLER_START) as ::core::ffi::c_int != 0
@@ -3666,7 +3666,7 @@ pub unsafe extern "C" fn php_output_handler_dtor(mut handler: *mut php_output_ha
     if php_zend_type_core::ptr_is_present((*handler).buffer.data.is_null()) {
         _efree((*handler).buffer.data as *mut ::core::ffi::c_void);
     }
-    if (*handler).flags & PHP_OUTPUT_HANDLER_USER != 0 {
+    if php_zend_type_core::flags_any_set((*handler).flags, PHP_OUTPUT_HANDLER_USER) {
         zval_ptr_dtor(&raw mut (*(*handler).func.user).zoh);
         _efree((*handler).func.user as *mut ::core::ffi::c_void);
     }
@@ -3957,7 +3957,7 @@ unsafe extern "C" fn php_output_handler_op(
 ) -> php_output_handler_status_t {
     let mut status: php_output_handler_status_t = PHP_OUTPUT_HANDLER_FAILURE;
     let mut original_op: ::core::ffi::c_int = (*context).op;
-    if (*handler).flags & PHP_OUTPUT_HANDLER_DISABLED != 0 {
+    if php_zend_type_core::flags_any_set((*handler).flags, PHP_OUTPUT_HANDLER_DISABLED) {
         return PHP_OUTPUT_HANDLER_FAILURE;
     }
     if php_output_lock_error((*context).op) {
@@ -3976,11 +3976,11 @@ unsafe extern "C" fn php_output_handler_op(
         (*context).op = original_op;
         return PHP_OUTPUT_HANDLER_NO_DATA;
     } else {
-        if (*handler).flags & PHP_OUTPUT_HANDLER_STARTED == 0 {
+        if php_zend_type_core::flags_are_clear((*handler).flags, PHP_OUTPUT_HANDLER_STARTED) {
             (*context).op |= PHP_OUTPUT_HANDLER_START;
         }
         output_globals.running = handler;
-        if (*handler).flags & PHP_OUTPUT_HANDLER_USER != 0 {
+        if php_zend_type_core::flags_any_set((*handler).flags, PHP_OUTPUT_HANDLER_USER) {
             let mut ob_args: [zval; 2] = [_zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4016,9 +4016,9 @@ unsafe extern "C" fn php_output_handler_op(
                 ) as ::core::ffi::c_int
                 && zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF
             {
-                if (*handler).flags & PHP_OUTPUT_HANDLER_PRODUCED_OUTPUT != 0 {
+                if php_zend_type_core::flags_any_set((*handler).flags, PHP_OUTPUT_HANDLER_PRODUCED_OUTPUT) {
                     (*handler).flags |= PHP_OUTPUT_HANDLER_DISABLED;
-                    if (*handler).flags & PHP_OUTPUT_HANDLER_PRODUCED_OUTPUT != 0 {
+                    if php_zend_type_core::flags_any_set((*handler).flags, PHP_OUTPUT_HANDLER_PRODUCED_OUTPUT) {
                         (*handler).flags &= !PHP_OUTPUT_HANDLER_PRODUCED_OUTPUT;
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4213,12 +4213,12 @@ unsafe extern "C" fn php_output_op(
     }
     if php_zend_type_core::ptr_is_present(context.out.data.is_null()) && php_zend_type_core::value_is_nonzero(context.out.used) {
         php_output_header();
-        if output_globals.flags & PHP_OUTPUT_DISABLED == 0 {
+        if php_zend_type_core::flags_are_clear(output_globals.flags, PHP_OUTPUT_DISABLED) {
             sapi_module.ub_write.expect("non-null function pointer")(
                 context.out.data,
                 context.out.used,
             );
-            if output_globals.flags & PHP_OUTPUT_IMPLICITFLUSH != 0 {
+            if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_IMPLICITFLUSH) {
                 sapi_flush();
             }
             output_globals.flags |= PHP_OUTPUT_SENT;
@@ -4373,18 +4373,18 @@ unsafe extern "C" fn php_output_stack_pop(mut flags: ::core::ffi::c_int) -> ::co
         ::core::ptr::null_mut::<*mut php_output_handler>();
     let mut orphan: *mut php_output_handler = output_globals.active;
     if php_zend_type_core::ptr_is_absent(orphan.is_null()) {
-        if flags & PHP_OUTPUT_POP_SILENT == 0 {
+        if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_POP_SILENT) {
             php_error_docref(
                 b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
                 E_NOTICE,
                 b"Failed to %s buffer. No buffer to %s\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if flags & PHP_OUTPUT_POP_DISCARD != 0 {
+                if php_zend_type_core::flags_any_set(flags, PHP_OUTPUT_POP_DISCARD) {
                     b"discard\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"send\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if flags & PHP_OUTPUT_POP_DISCARD != 0 {
+                if php_zend_type_core::flags_any_set(flags, PHP_OUTPUT_POP_DISCARD) {
                     b"discard\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"send\0" as *const u8 as *const ::core::ffi::c_char
@@ -4392,15 +4392,15 @@ unsafe extern "C" fn php_output_stack_pop(mut flags: ::core::ffi::c_int) -> ::co
             );
         }
         return 0 as ::core::ffi::c_int;
-    } else if flags & PHP_OUTPUT_POP_FORCE == 0
-        && (*orphan).flags & PHP_OUTPUT_HANDLER_REMOVABLE == 0
+    } else if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_POP_FORCE)
+        && php_zend_type_core::flags_are_clear((*orphan).flags, PHP_OUTPUT_HANDLER_REMOVABLE)
     {
-        if flags & PHP_OUTPUT_POP_SILENT == 0 {
+        if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_POP_SILENT) {
             php_error_docref(
                 b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
                 E_NOTICE,
                 b"Failed to %s buffer of %s (%d)\0" as *const u8 as *const ::core::ffi::c_char,
-                if flags & PHP_OUTPUT_POP_DISCARD != 0 {
+                if php_zend_type_core::flags_any_set(flags, PHP_OUTPUT_POP_DISCARD) {
                     b"discard\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"send\0" as *const u8 as *const ::core::ffi::c_char
@@ -4412,11 +4412,11 @@ unsafe extern "C" fn php_output_stack_pop(mut flags: ::core::ffi::c_int) -> ::co
         return 0 as ::core::ffi::c_int;
     } else {
         php_output_context_init(&raw mut context, PHP_OUTPUT_HANDLER_FINAL);
-        if (*orphan).flags & PHP_OUTPUT_HANDLER_DISABLED == 0 {
-            if (*orphan).flags & PHP_OUTPUT_HANDLER_STARTED == 0 {
+        if php_zend_type_core::flags_are_clear((*orphan).flags, PHP_OUTPUT_HANDLER_DISABLED) {
+            if php_zend_type_core::flags_are_clear((*orphan).flags, PHP_OUTPUT_HANDLER_STARTED) {
                 context.op |= PHP_OUTPUT_HANDLER_START;
             }
-            if flags & PHP_OUTPUT_POP_DISCARD != 0 {
+            if php_zend_type_core::flags_any_set(flags, PHP_OUTPUT_POP_DISCARD) {
                 context.op |= PHP_OUTPUT_HANDLER_CLEAN;
             }
             php_output_handler_op(orphan, &raw mut context);
@@ -4447,7 +4447,7 @@ unsafe extern "C" fn php_output_stack_pop(mut flags: ::core::ffi::c_int) -> ::co
         }
         if php_zend_type_core::ptr_is_present(context.out.data.is_null())
             && php_zend_type_core::value_is_nonzero(context.out.used)
-            && flags & PHP_OUTPUT_POP_DISCARD == 0
+            && php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_POP_DISCARD)
         {
             php_output_write(context.out.data, context.out.used);
         }

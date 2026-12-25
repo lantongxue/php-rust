@@ -2980,14 +2980,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -2999,7 +2999,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3016,7 +3016,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4959,7 +4959,7 @@ unsafe extern "C" fn php_openssl_info_callback(
     mut where_0: ::core::ffi::c_int,
     mut ret: ::core::ffi::c_int,
 ) {
-    if where_0 & SSL_CB_HANDSHAKE_START != 0 {
+    if php_zend_type_core::flags_any_set(where_0, SSL_CB_HANDSHAKE_START) {
         php_openssl_limit_handshake_reneg(ssl);
     }
 }
@@ -7329,7 +7329,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
             if (*sslsock).s.socket == -(1 as ::core::ffi::c_int) {
                 alive = 0 as ::core::ffi::c_int;
             } else if php_zend_type_core::value_is_zero((*sslsock).ssl_active) && value == 0 as ::core::ffi::c_int
-                && (*stream).flags & PHP_STREAM_FLAG_NO_IO as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_IO as uint32_t)
                 && (MSG_DONTWAIT as ::core::ffi::c_int != 0 as ::core::ffi::c_int
                     || !(*sslsock).s.is_blocked)
                 || php_pollfd_for(

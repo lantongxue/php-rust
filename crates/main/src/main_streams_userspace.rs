@@ -2324,14 +2324,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2597,7 +2597,7 @@ unsafe extern "C" fn user_wrapper_opener(
     file_globals.user_stream_current_filename = filename;
     old_in_user_include = core_globals.in_user_include;
     if (*uwrap).wrapper.is_url == 0 as ::core::ffi::c_int
-        && options & STREAM_OPEN_FOR_INCLUDE != 0
+        && php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
         && !core_globals.allow_url_include
     {
         core_globals.in_user_include = 1 as ::core::ffi::c_int != 0;
@@ -3853,7 +3853,7 @@ unsafe extern "C" fn user_stream_set_locking(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut lock: zend_long = 0 as zend_long;
-    if value & LOCK_NB != 0 {
+    if php_zend_type_core::flags_any_set(value, LOCK_NB) {
         lock |= PHP_LOCK_NB as zend_long;
     }
     match value & !LOCK_NB {
@@ -3936,7 +3936,7 @@ unsafe extern "C" fn user_stream_set_truncation(
         let mut __s: *mut zend_string = func_name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX

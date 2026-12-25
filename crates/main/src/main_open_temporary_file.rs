@@ -1741,14 +1741,14 @@ pub unsafe extern "C" fn php_open_temporary_fd_ex(
         *opened_path_p = ::core::ptr::null_mut::<zend_string>();
     }
     if !(php_zend_type_core::ptr_is_absent(dir.is_null()) || *dir as ::core::ffi::c_int == '\0' as i32) {
-        if flags & PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_EXPLICIT_DIR as uint32_t != 0
+        if php_zend_type_core::flags_any_set(flags, PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_EXPLICIT_DIR as uint32_t)
             && php_check_open_basedir(dir) != 0
         {
             return -(1 as ::core::ffi::c_int);
         }
         fd = php_do_open_temporary_file(dir, pfx, opened_path_p);
         if fd == -(1 as ::core::ffi::c_int) {
-            if flags & PHP_TMP_FILE_SILENT as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear(flags, PHP_TMP_FILE_SILENT as uint32_t) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_NOTICE,

@@ -2209,7 +2209,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2763,7 +2763,7 @@ unsafe extern "C" fn php_stdiop_write(
             if *__errno_location() == EINTR {
                 return bytes_written;
             }
-            if (*stream).flags & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t) {
                 let mut errstr: [::core::ffi::c_char; 256] = [0; 256];
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2813,7 +2813,7 @@ unsafe extern "C" fn php_stdiop_read(
             if *__errno_location() == EAGAIN {
                 ret = 0 as ssize_t;
             } else if !(*__errno_location() == EINTR) {
-                if (*stream).flags & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
+                if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t) {
                     let mut errstr: [::core::ffi::c_char; 256] = [0; 256];
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3080,7 +3080,7 @@ unsafe extern "C" fn php_stdiop_set_option(
                 return -(1 as ::core::ffi::c_int);
             }
             flags = fcntl(fd, F_GETFL, 0 as ::core::ffi::c_int);
-            oldval = if flags & O_NONBLOCK != 0 {
+            oldval = if php_zend_type_core::flags_any_set(flags, O_NONBLOCK) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -3290,7 +3290,7 @@ unsafe extern "C" fn php_stdiop_set_option(
             add_assoc_bool(
                 ptrparam as *mut zval,
                 b"blocked\0" as *const u8 as *const ::core::ffi::c_char,
-                if flags & O_NONBLOCK != 0 {
+                if php_zend_type_core::flags_any_set(flags, O_NONBLOCK) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3454,7 +3454,7 @@ unsafe extern "C" fn php_plain_files_dir_opener(
 ) -> *mut php_stream {
     let mut dir: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    if options & STREAM_USE_GLOB_DIR_OPEN != 0 {
+    if php_zend_type_core::flags_any_set(options, STREAM_USE_GLOB_DIR_OPEN) {
         return (*php_glob_stream_wrapper.wops)
             .dir_opener
             .expect("non-null function pointer")(
@@ -3508,7 +3508,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if options & STREAM_ASSUME_REALPATH != 0 {
+    if php_zend_type_core::flags_any_set(options, STREAM_ASSUME_REALPATH) {
         strlcpy(
             &raw mut realpath as *mut ::core::ffi::c_char,
             filename,
@@ -3551,7 +3551,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
         0o666 as ::core::ffi::c_int,
     );
     if fd != -(1 as ::core::ffi::c_int) {
-        if options & STREAM_OPEN_FOR_INCLUDE != 0 {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) {
             ret = _php_stream_fopen_from_fd_int(fd, mode, persistent_id);
         } else {
             ret = _php_stream_fopen_from_fd(
@@ -3579,7 +3579,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
             if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
                 _efree(persistent_id as *mut ::core::ffi::c_void);
             }
-            if options & STREAM_OPEN_FOR_INCLUDE != 0 {
+            if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) {
                 let mut self_0: *mut php_stdio_stream_data =
                     (*ret).abstract_0 as *mut php_stdio_stream_data;
                 let mut r: ::core::ffi::c_int = 0;
@@ -3596,7 +3596,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
                 }
                 (*self_0).set_no_forced_fstat(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
             }
-            if options & STREAM_USE_BLOCKING_PIPE != 0 {
+            if php_zend_type_core::flags_any_set(options, STREAM_USE_BLOCKING_PIPE) {
                 let mut self_1: *mut php_stdio_stream_data =
                     (*ret).abstract_0 as *mut php_stdio_stream_data;
                 (*self_1).set_is_pipe_blocking(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
@@ -3632,7 +3632,7 @@ unsafe extern "C" fn php_plain_files_url_stater(
     mut ssb: *mut php_stream_statbuf,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
-    if flags & PHP_STREAM_URL_STAT_IGNORE_OPEN_BASEDIR == 0 {
+    if php_zend_type_core::flags_are_clear(flags, PHP_STREAM_URL_STAT_IGNORE_OPEN_BASEDIR) {
         if strncasecmp(
             url,
             b"file://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3647,7 +3647,7 @@ unsafe extern "C" fn php_plain_files_url_stater(
         }
         if php_check_open_basedir_ex(
             url,
-            if flags & PHP_STREAM_URL_STAT_QUIET != 0 {
+            if php_zend_type_core::flags_any_set(flags, PHP_STREAM_URL_STAT_QUIET) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -3657,7 +3657,7 @@ unsafe extern "C" fn php_plain_files_url_stater(
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if flags & PHP_STREAM_URL_STAT_LINK != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_STREAM_URL_STAT_LINK) {
         return lstat(url, &raw mut (*ssb).sb);
     } else {
         return stat(url, &raw mut (*ssb).sb);
@@ -3686,7 +3686,7 @@ unsafe extern "C" fn php_plain_files_unlink(
     }
     ret = unlink(url);
     if ret == -(1 as ::core::ffi::c_int) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             let mut errstr: [::core::ffi::c_char; 256] = [0; 256];
             php_error_docref1(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3891,12 +3891,12 @@ unsafe extern "C" fn php_plain_files_mkdir(
                 as isize,
         );
     }
-    if options & PHP_STREAM_MKDIR_RECURSIVE == 0 {
+    if php_zend_type_core::flags_are_clear(options, PHP_STREAM_MKDIR_RECURSIVE) {
         if php_check_open_basedir(dir) != 0 {
             return 0 as ::core::ffi::c_int;
         }
         let mut ret: ::core::ffi::c_int = mkdir(dir, mode as __mode_t);
-        if ret < 0 as ::core::ffi::c_int && options & REPORT_ERRORS != 0 {
+        if ret < 0 as ::core::ffi::c_int && php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4015,7 +4015,7 @@ unsafe extern "C" fn php_plain_files_mkdir(
         let mut ret_0: ::core::ffi::c_int =
             mkdir(&raw mut buf as *mut ::core::ffi::c_char, mode as __mode_t);
         if ret_0 < 0 as ::core::ffi::c_int && *__errno_location() != EEXIST {
-            if options & REPORT_ERRORS != 0 {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -4046,7 +4046,7 @@ unsafe extern "C" fn php_plain_files_mkdir(
         }
         if p == e || !replaced_slash {
             if ret_0 < 0 as ::core::ffi::c_int {
-                if options & REPORT_ERRORS != 0 {
+                if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,

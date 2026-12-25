@@ -2136,7 +2136,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2643,7 +2643,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2936,7 +2936,7 @@ pub unsafe extern "C" fn php_register_variable_safe(
     let mut __s: *mut zend_string = zend_string_init_fast(strval, str_len) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -3163,7 +3163,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
             if php_zend_type_core::ptr_is_present((*ex).func.is_null())
                 && (*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
             {
-                if (*ex).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0
+                if php_zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
                     && (*ex).symbol_table == symtable1
                 {
                     if memcmp(
@@ -12059,7 +12059,7 @@ unsafe extern "C" fn import_environment_variable(
     let mut __s: *mut zend_string = zend_string_init_fast(p, len) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX

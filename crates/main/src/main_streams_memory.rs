@@ -1899,7 +1899,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -1912,7 +1912,7 @@ unsafe extern "C" fn zend_string_separate(
     if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0
         || zend_gc_refcount(&raw mut (*s).gc) > 1 as uint32_t
     {
-        if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+        if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             zend_gc_delref(&raw mut (*s).gc);
         }
         return zend_string_init(
@@ -1932,7 +1932,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2003,7 +2003,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2016,7 +2016,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2087,14 +2087,14 @@ unsafe extern "C" fn zend_string_ftruncate(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -2107,7 +2107,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2136,11 +2136,11 @@ unsafe extern "C" fn php_stream_memory_write(
     mut count: size_t,
 ) -> ssize_t {
     let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
-    if (*ms).mode & TEMP_STREAM_READONLY != 0 {
+    if php_zend_type_core::flags_any_set((*ms).mode, TEMP_STREAM_READONLY) {
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
     let mut data_len: size_t = (*(*ms).data).len;
-    if (*ms).mode & TEMP_STREAM_APPEND != 0 {
+    if php_zend_type_core::flags_any_set((*ms).mode, TEMP_STREAM_APPEND) {
         (*ms).fpos = data_len;
     }
     if (*ms).fpos.wrapping_add(count) > data_len {
@@ -2302,7 +2302,7 @@ unsafe extern "C" fn php_stream_memory_stat(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_stream_statbuf>() as size_t,
     );
-    (*ssb).sb.st_mode = (if (*ms).mode & TEMP_STREAM_READONLY != 0 {
+    (*ssb).sb.st_mode = (if php_zend_type_core::flags_any_set((*ms).mode, TEMP_STREAM_READONLY) {
         0o444 as ::core::ffi::c_int
     } else {
         0o666 as ::core::ffi::c_int
@@ -2332,7 +2332,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
         PHP_STREAM_OPTION_TRUNCATE_API => match value {
             PHP_STREAM_TRUNCATE_SUPPORTED => return PHP_STREAM_OPTION_RETURN_OK,
             PHP_STREAM_TRUNCATE_SET_SIZE => {
-                if (*ms).mode & TEMP_STREAM_READONLY != 0 {
+                if php_zend_type_core::flags_any_set((*ms).mode, TEMP_STREAM_READONLY) {
                     return PHP_STREAM_OPTION_RETURN_ERR;
                 }
                 newsize = *(ptrparam as *mut size_t);

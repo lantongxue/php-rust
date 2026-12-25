@@ -376,7 +376,7 @@ pub unsafe fn zend_object_alloc(
     let default_properties_count = *((ce as *const u8).add(32) as *const i32);
     let props = 16usize
         * (default_properties_count as usize
-            - if ce_flags & ZEND_ACC_USE_GUARDS != 0 { 0 } else { 1 });
+            - if php_zend_type_core::flags_any_set(ce_flags, ZEND_ACC_USE_GUARDS) { 0 } else { 1 });
     let obj = _emalloc(obj_size + props) as *mut u8;
     ::core::ptr::write_bytes(obj, 0, obj_size - 56);
     obj as *mut intl_object_layout

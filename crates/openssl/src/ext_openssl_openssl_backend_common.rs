@@ -2542,14 +2542,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2566,7 +2566,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -5889,7 +5889,7 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
         php_openssl_store_errors();
         return FAILURE;
     }
-    if options & OPENSSL_ZERO_PADDING as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(options, OPENSSL_ZERO_PADDING as zend_long) {
         EVP_CIPHER_CTX_set_padding(cipher_ctx, 0 as ::core::ffi::c_int);
     }
     return SUCCESS;
@@ -6091,7 +6091,7 @@ pub unsafe extern "C" fn php_openssl_encrypt(
     ) != 0
     {
         outlen += i;
-        if options & OPENSSL_RAW_DATA as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(options, OPENSSL_RAW_DATA as zend_long) {
             *(&raw mut (*outbuf).val as *mut ::core::ffi::c_char)
                 .offset(outlen as isize) = '\0' as i32 as ::core::ffi::c_char;
             (*outbuf).len = outlen as size_t;
@@ -6316,7 +6316,7 @@ pub unsafe extern "C" fn php_openssl_decrypt(
         return ::core::ptr::null_mut::<zend_string>();
     }
     php_openssl_load_cipher_mode(&raw mut mode, cipher_type);
-    if options & OPENSSL_RAW_DATA as zend_long == 0 {
+    if php_zend_type_core::flags_are_clear(options, OPENSSL_RAW_DATA as zend_long) {
         base64_str = php_base64_decode(data as *mut ::core::ffi::c_uchar, data_len);
         if php_zend_type_core::ptr_is_absent(base64_str.is_null()) {
             php_error_docref(

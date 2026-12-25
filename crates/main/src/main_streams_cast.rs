@@ -1414,7 +1414,7 @@ unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -1680,7 +1680,7 @@ pub unsafe extern "C" fn _php_stream_cast(
     if castas == PHP_STREAM_AS_STDIO && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (*stream).stdiocast = *(ret as *mut *mut FILE);
     }
-    if flags & PHP_STREAM_CAST_RELEASE != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_STREAM_CAST_RELEASE) {
         _php_stream_free(
             stream,
             1 as ::core::ffi::c_int | 2 as ::core::ffi::c_int | 4 as ::core::ffi::c_int,
@@ -1742,7 +1742,7 @@ pub unsafe extern "C" fn _php_stream_make_seekable(
         *newstream = origstream;
         return PHP_STREAM_UNCHANGED;
     }
-    if flags & PHP_STREAM_PREFER_STDIO != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_STREAM_PREFER_STDIO) {
         *newstream = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
     } else {
         *newstream = _php_stream_temp_create(

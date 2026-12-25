@@ -256,11 +256,11 @@ pub unsafe extern "C" fn php_glob(
         glim_readdir: 0 as size_t,
     };
     patnext = pattern as *mut uint8_t;
-    if flags & PHP_GLOB_APPEND == 0 {
+    if php_zend_type_core::flags_are_clear(flags, PHP_GLOB_APPEND) {
         (*pglob).gl_pathc = 0 as size_t;
         (*pglob).gl_pathv = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
         (*pglob).gl_statv = ::core::ptr::null_mut::<*mut zend_stat_t>();
-        if flags & PHP_GLOB_DOOFFS == 0 {
+        if php_zend_type_core::flags_are_clear(flags, PHP_GLOB_DOOFFS) {
             (*pglob).gl_offs = 0 as size_t;
         }
     }
@@ -283,7 +283,7 @@ pub unsafe extern "C" fn php_glob(
     bufend = bufnext
         .offset(PATH_MAX as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
-    if flags & PHP_GLOB_NOESCAPE != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_GLOB_NOESCAPE) {
         while bufnext < bufend && {
             let fresh0 = patnext;
             patnext = patnext.offset(1);
@@ -320,7 +320,7 @@ pub unsafe extern "C" fn php_glob(
         }
     }
     *bufnext = EOS as Char;
-    if flags & PHP_GLOB_BRACE != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_GLOB_BRACE) {
         return globexp1(&raw mut patbuf as *mut Char, pglob, &raw mut limit);
     } else {
         return glob0(&raw mut patbuf as *mut Char, pglob, &raw mut limit);
@@ -490,7 +490,7 @@ unsafe extern "C" fn globtilde(
     let mut p: *const Char = ::core::ptr::null::<Char>();
     let mut b: *mut Char = ::core::ptr::null_mut::<Char>();
     let mut eb: *mut Char = ::core::ptr::null_mut::<Char>();
-    if *pattern as ::core::ffi::c_int != TILDE || (*pglob).gl_flags & PHP_GLOB_TILDE == 0 {
+    if *pattern as ::core::ffi::c_int != TILDE || php_zend_type_core::flags_are_clear((*pglob).gl_flags, PHP_GLOB_TILDE) {
         return pattern;
     }
     eb = patbuf.offset(patbuf_len.wrapping_sub(1 as size_t) as isize) as *mut Char;
@@ -700,7 +700,7 @@ unsafe extern "C" fn glob0(
                                 }
                             }
                             if err == -(1 as ::core::ffi::c_int)
-                                && (*pglob).gl_flags & PHP_GLOB_NOCHECK == 0
+                                && php_zend_type_core::flags_are_clear((*pglob).gl_flags, PHP_GLOB_NOCHECK)
                             {
                                 return PHP_GLOB_NOMATCH;
                             }
@@ -775,8 +775,8 @@ unsafe extern "C" fn glob0(
     }
     if (*pglob).gl_pathc == oldpathc {
         if (*pglob).gl_flags & PHP_GLOB_NOCHECK != 0
-            || (*pglob).gl_flags & PHP_GLOB_NOMAGIC != 0
-                && (*pglob).gl_flags & PHP_GLOB_MAGCHAR == 0
+            || php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_NOMAGIC)
+                && php_zend_type_core::flags_are_clear((*pglob).gl_flags, PHP_GLOB_MAGCHAR)
         {
             return globextend(
                 pattern,
@@ -788,8 +788,8 @@ unsafe extern "C" fn glob0(
             return -(3 as ::core::ffi::c_int);
         }
     }
-    if (*pglob).gl_flags & PHP_GLOB_NOSORT == 0 {
-        if (*pglob).gl_flags & PHP_GLOB_KEEPSTAT != 0 {
+    if php_zend_type_core::flags_are_clear((*pglob).gl_flags, PHP_GLOB_NOSORT) {
+        if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_KEEPSTAT) {
             let mut path_stat: *mut glob_path_stat = ::core::ptr::null_mut::<glob_path_stat>();
             let mut i: size_t = 0;
             let mut n: size_t = (*pglob).gl_pathc.wrapping_sub(oldpathc);
@@ -933,7 +933,7 @@ unsafe extern "C" fn glob2(
     loop {
         if *pattern as ::core::ffi::c_int == EOS {
             *pathend = EOS as Char;
-            if (*pglob).gl_flags & PHP_GLOB_LIMIT != 0 && {
+            if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_LIMIT) && {
                 let fresh34 = (*limitp).glim_stat;
                 (*limitp).glim_stat = (*limitp).glim_stat.wrapping_add(1);
                 fresh34 >= PHP_GLOB_LIMIT_STAT as size_t
@@ -948,7 +948,7 @@ unsafe extern "C" fn glob2(
             if g_lstat(pathbuf, &raw mut sb, pglob) != 0 {
                 return 0 as ::core::ffi::c_int;
             }
-            if (*pglob).gl_flags & PHP_GLOB_MARK != 0
+            if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_MARK)
                 && *pathend.offset(-(1 as ::core::ffi::c_int) as isize) as ::core::ffi::c_int != SEP
                 && (sb.st_mode & __S_IFMT as __mode_t == 0o40000 as __mode_t
                     || sb.st_mode & __S_IFMT as __mode_t == 0o120000 as __mode_t
@@ -1046,7 +1046,7 @@ unsafe extern "C" fn glob3(
                 &raw mut buf as *mut ::core::ffi::c_char,
                 *__errno_location(),
             ) != 0
-                || (*pglob).gl_flags & PHP_GLOB_ERR != 0
+                || php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ERR)
             {
                 return -(2 as ::core::ffi::c_int);
             }
@@ -1054,7 +1054,7 @@ unsafe extern "C" fn glob3(
         return 0 as ::core::ffi::c_int;
     }
     err = 0 as ::core::ffi::c_int;
-    if (*pglob).gl_flags & PHP_GLOB_ALTDIRFUNC != 0 {
+    if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ALTDIRFUNC) {
         readdirfunc = (*pglob).gl_readdir;
     } else {
         readdirfunc = ::core::mem::transmute::<
@@ -1072,7 +1072,7 @@ unsafe extern "C" fn glob3(
         }
         let mut sc: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
         let mut dc: *mut Char = ::core::ptr::null_mut::<Char>();
-        if (*pglob).gl_flags & PHP_GLOB_LIMIT != 0 && {
+        if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_LIMIT) && {
             let fresh41 = (*limitp).glim_readdir;
             (*limitp).glim_readdir = (*limitp).glim_readdir.wrapping_add(1);
             fresh41 >= PHP_GLOB_LIMIT_READDIR as size_t
@@ -1124,7 +1124,7 @@ unsafe extern "C" fn glob3(
             }
         }
     }
-    if (*pglob).gl_flags & PHP_GLOB_ALTDIRFUNC != 0 {
+    if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ALTDIRFUNC) {
         Some((*pglob).gl_closedir.expect("non-null function pointer"))
             .expect("non-null function pointer")(dirp as *mut ::core::ffi::c_void);
     } else {
@@ -1204,7 +1204,7 @@ unsafe extern "C" fn globextend(
                             .wrapping_add(::core::mem::size_of::<zend_stat_t>() as usize
                                 as ::core::ffi::c_ulong)
                             as size_t as size_t;
-                        if (*pglob).gl_flags & PHP_GLOB_LIMIT != 0
+                        if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_LIMIT)
                             && (*limitp).glim_malloc >= PHP_GLOB_LIMIT_MALLOC as size_t
                         {
                             *__errno_location() = 0 as ::core::ffi::c_int;
@@ -1275,7 +1275,7 @@ unsafe extern "C" fn globextend(
                             let ref mut fresh30 = *pathv
                                 .offset((*pglob).gl_offs.wrapping_add((*pglob).gl_pathc) as isize);
                             *fresh30 = ::core::ptr::null_mut::<::core::ffi::c_char>();
-                            if (*pglob).gl_flags & PHP_GLOB_LIMIT != 0
+                            if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_LIMIT)
                                 && newn
                                     .wrapping_mul(
                                         ::core::mem::size_of::<*mut ::core::ffi::c_char>()
@@ -1472,7 +1472,7 @@ unsafe extern "C" fn g_opendir(mut str: *mut Char, mut pglob: *mut php_glob_t) -
     {
         return ::core::ptr::null_mut::<DIR>();
     }
-    if (*pglob).gl_flags & PHP_GLOB_ALTDIRFUNC != 0 {
+    if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ALTDIRFUNC) {
         return Some((*pglob).gl_opendir.expect("non-null function pointer"))
             .expect("non-null function pointer")(
             &raw mut buf as *mut ::core::ffi::c_char
@@ -1494,7 +1494,7 @@ unsafe extern "C" fn g_lstat(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if (*pglob).gl_flags & PHP_GLOB_ALTDIRFUNC != 0 {
+    if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ALTDIRFUNC) {
         return Some((*pglob).gl_lstat.expect("non-null function pointer"))
             .expect("non-null function pointer")(
             &raw mut buf as *mut ::core::ffi::c_char, sb
@@ -1516,7 +1516,7 @@ unsafe extern "C" fn g_stat(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if (*pglob).gl_flags & PHP_GLOB_ALTDIRFUNC != 0 {
+    if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ALTDIRFUNC) {
         return Some((*pglob).gl_stat.expect("non-null function pointer"))
             .expect("non-null function pointer")(
             &raw mut buf as *mut ::core::ffi::c_char, sb

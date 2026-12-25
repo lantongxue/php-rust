@@ -1750,7 +1750,7 @@ unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2039,7 +2039,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                             stream,
                             name,
                             namelen,
-                            (if flags & STREAM_XPORT_CONNECT_ASYNC != 0 {
+                            (if php_zend_type_core::flags_any_set(flags, STREAM_XPORT_CONNECT_ASYNC) {
                                 1 as ::core::ffi::c_int
                             } else {
                                 0 as ::core::ffi::c_int
@@ -2076,7 +2076,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                         failed = true_0 != 0;
                     }
                 }
-            } else if flags & STREAM_XPORT_BIND != 0 {
+            } else if php_zend_type_core::flags_any_set(flags, STREAM_XPORT_BIND) {
                 if 0 as ::core::ffi::c_int
                     != php_stream_xport_bind(stream, name, namelen, &raw mut error_text)
                 {
@@ -2103,7 +2103,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                         }
                     }
                     failed = true_0 != 0;
-                } else if flags & STREAM_XPORT_LISTEN != 0 {
+                } else if php_zend_type_core::flags_any_set(flags, STREAM_XPORT_LISTEN) {
                     let mut zbacklog: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut backlog: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
                     if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {

@@ -11801,7 +11801,7 @@ pub unsafe extern "C" fn timelib_fill_holes(
     mut options: ::core::ffi::c_int,
 ) {
     let mut current_block_4: u64;
-    if options & TIMELIB_OVERRIDE_TIME == 0 && php_zend_type_core::value_is_nonzero((*parsed).have_date)
+    if php_zend_type_core::flags_are_clear(options, TIMELIB_OVERRIDE_TIME) && php_zend_type_core::value_is_nonzero((*parsed).have_date)
         && php_zend_type_core::value_is_zero((*parsed).have_time)
     {
         current_block_4 = 18088007599891946824;
@@ -11968,7 +11968,7 @@ pub unsafe extern "C" fn timelib_fill_holes(
     match current_block_33 {
         13797916685926291137 => {
             (*parsed).tz_info = if php_zend_type_core::ptr_is_present((*now).tz_info.is_null()) {
-                if options & TIMELIB_NO_CLONE == 0 {
+                if php_zend_type_core::flags_are_clear(options, TIMELIB_NO_CLONE) {
                     timelib_tzinfo_clone((*now).tz_info)
                 } else {
                     (*now).tz_info

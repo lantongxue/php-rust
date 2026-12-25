@@ -2450,13 +2450,13 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_add(1);
     }
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -3294,7 +3294,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -3307,7 +3307,7 @@ unsafe extern "C" fn zend_string_fextend(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -3378,7 +3378,7 @@ unsafe extern "C" fn zend_string_fextend(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s).len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -3399,7 +3399,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -3470,7 +3470,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -3489,7 +3489,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -3504,7 +3504,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3637,7 +3637,7 @@ pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
     return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
         ((*ce).default_properties_count
-            - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -5466,7 +5466,7 @@ unsafe extern "C" fn php_date(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5545,7 +5545,7 @@ unsafe extern "C" fn php_date(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -5562,7 +5562,7 @@ unsafe extern "C" fn php_date(
     );
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -5845,7 +5845,7 @@ pub unsafe extern "C" fn zif_idate(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5924,7 +5924,7 @@ pub unsafe extern "C" fn zif_idate(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -6042,7 +6042,7 @@ pub unsafe extern "C" fn zif_strtotime(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6121,7 +6121,7 @@ pub unsafe extern "C" fn zif_strtotime(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -6227,7 +6227,7 @@ pub unsafe extern "C" fn php_mktime(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6479,7 +6479,7 @@ pub unsafe extern "C" fn php_mktime(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -6577,7 +6577,7 @@ pub unsafe extern "C" fn zif_checkdate(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6695,7 +6695,7 @@ pub unsafe extern "C" fn zif_checkdate(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -6754,7 +6754,7 @@ pub unsafe extern "C" fn php_strftime(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6833,7 +6833,7 @@ pub unsafe extern "C" fn php_strftime(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -6973,7 +6973,7 @@ pub unsafe extern "C" fn zif_localtime(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7053,7 +7053,7 @@ pub unsafe extern "C" fn zif_localtime(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -7172,7 +7172,7 @@ pub unsafe extern "C" fn zif_getdate(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7216,7 +7216,7 @@ pub unsafe extern "C" fn zif_getdate(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -8046,7 +8046,7 @@ unsafe extern "C" fn date_object_to_hash(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -8410,7 +8410,7 @@ unsafe extern "C" fn date_interval_object_to_hash(
         let mut __z: *mut zval = &raw mut zv;
         let mut __s: *mut zend_string = (*intervalobj).date_string;
         (*__z).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);
@@ -8788,7 +8788,7 @@ pub unsafe extern "C" fn php_date_initialize(
         );
     }
     update_errors_warnings(&raw mut err);
-    if flags & PHP_DATE_INIT_CTOR != 0 && php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_nonzero((*err).error_count) {
+    if php_zend_type_core::flags_any_set(flags, PHP_DATE_INIT_CTOR) && php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_nonzero((*err).error_count) {
         zend_throw_exception_ex(
             date_ce_date_malformed_string_exception,
             0 as zend_long,
@@ -8891,7 +8891,7 @@ pub unsafe extern "C" fn php_date_initialize(
         return 1 as ::core::ffi::c_int != 0;
     }
     options = TIMELIB_NO_CLONE;
-    if flags & PHP_DATE_INIT_FORMAT != 0 {
+    if php_zend_type_core::flags_any_set(flags, PHP_DATE_INIT_FORMAT) {
         options |= TIMELIB_OVERRIDE_TIME;
     }
     timelib_fill_holes((*dateobj).time, now, options);
@@ -9000,7 +9000,7 @@ pub unsafe extern "C" fn zif_date_create(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9089,7 +9089,7 @@ pub unsafe extern "C" fn zif_date_create(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9132,7 +9132,7 @@ pub unsafe extern "C" fn zif_date_create_immutable(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9221,7 +9221,7 @@ pub unsafe extern "C" fn zif_date_create_immutable(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9266,7 +9266,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9394,7 +9394,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9450,7 +9450,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9578,7 +9578,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9632,7 +9632,7 @@ pub unsafe extern "C" fn zim_DateTime___construct(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9721,7 +9721,7 @@ pub unsafe extern "C" fn zim_DateTime___construct(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9759,7 +9759,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9848,7 +9848,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9886,7 +9886,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9938,7 +9938,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -9989,7 +9989,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10041,7 +10041,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10096,7 +10096,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromTimestamp(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10138,7 +10138,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromTimestamp(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10202,7 +10202,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10253,7 +10253,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10302,7 +10302,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10354,7 +10354,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10409,7 +10409,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromTimestamp(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10451,7 +10451,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromTimestamp(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10611,7 +10611,7 @@ pub unsafe extern "C" fn zim_DateTime___set_state(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10653,7 +10653,7 @@ pub unsafe extern "C" fn zim_DateTime___set_state(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10694,7 +10694,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___set_state(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10736,7 +10736,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___set_state(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -10929,7 +10929,7 @@ pub unsafe extern "C" fn zim_DateTime___unserialize(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -10972,7 +10972,7 @@ pub unsafe extern "C" fn zim_DateTime___unserialize(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -11012,7 +11012,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___unserialize(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -11055,7 +11055,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___unserialize(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -11530,7 +11530,7 @@ pub unsafe extern "C" fn zif_date_parse(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -11572,7 +11572,7 @@ pub unsafe extern "C" fn zif_date_parse(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -11623,7 +11623,7 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -11700,7 +11700,7 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -11766,7 +11766,7 @@ pub unsafe extern "C" fn zif_date_format(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -11958,7 +11958,7 @@ pub unsafe extern "C" fn zim_DateTime_modify(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12001,7 +12001,7 @@ pub unsafe extern "C" fn zim_DateTime_modify(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -12056,7 +12056,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_modify(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12099,7 +12099,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_modify(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -12206,7 +12206,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_add(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12258,7 +12258,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_add(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -12410,7 +12410,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_sub(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12462,7 +12462,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_sub(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -12627,7 +12627,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimezone(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12679,7 +12679,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimezone(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -12839,7 +12839,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13001,7 +13001,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -13095,7 +13095,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13213,7 +13213,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -13315,7 +13315,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13434,7 +13434,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -13519,7 +13519,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimestamp(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13562,7 +13562,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimestamp(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -13603,7 +13603,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13646,7 +13646,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -13700,7 +13700,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13743,7 +13743,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -14031,7 +14031,7 @@ pub unsafe extern "C" fn zif_timezone_open(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14073,7 +14073,7 @@ pub unsafe extern "C" fn zif_timezone_open(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -14121,7 +14121,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___construct(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14163,7 +14163,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___construct(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -14248,7 +14248,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___set_state(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14291,7 +14291,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___set_state(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -14468,7 +14468,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___unserialize(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14511,7 +14511,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___unserialize(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -14581,7 +14581,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14699,7 +14699,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -15776,7 +15776,7 @@ pub unsafe extern "C" fn zim_DateInterval___construct(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15818,7 +15818,7 @@ pub unsafe extern "C" fn zim_DateInterval___construct(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -16130,7 +16130,7 @@ pub unsafe extern "C" fn zim_DateInterval___set_state(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16173,7 +16173,7 @@ pub unsafe extern "C" fn zim_DateInterval___set_state(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -16378,7 +16378,7 @@ pub unsafe extern "C" fn zim_DateInterval___unserialize(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16421,7 +16421,7 @@ pub unsafe extern "C" fn zim_DateInterval___unserialize(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -16489,7 +16489,7 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16531,7 +16531,7 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -16623,7 +16623,7 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16665,7 +16665,7 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -16969,7 +16969,7 @@ pub unsafe extern "C" fn zif_date_interval_format(
     let mut __s: *mut zend_string = date_interval_format(format, format_len, (*diobj).diff);
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -17110,8 +17110,8 @@ unsafe extern "C" fn date_period_init_finish(
         zend_string_release(func as *mut zend_string);
         return false_0 != 0;
     }
-    (*dpobj).include_start_date = options & PHP_DATE_PERIOD_EXCLUDE_START_DATE as zend_long == 0;
-    (*dpobj).include_end_date = options & PHP_DATE_PERIOD_INCLUDE_END_DATE as zend_long != 0;
+    (*dpobj).include_start_date = php_zend_type_core::flags_are_clear(options, PHP_DATE_PERIOD_EXCLUDE_START_DATE as zend_long);
+    (*dpobj).include_end_date = php_zend_type_core::flags_any_set(options, PHP_DATE_PERIOD_INCLUDE_END_DATE as zend_long);
     recurrences += ((*dpobj).include_start_date as ::core::ffi::c_int
         + (*dpobj).include_end_date as ::core::ffi::c_int) as zend_long;
     if (recurrences > max_recurrences) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -17157,7 +17157,7 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -17237,7 +17237,7 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -17554,7 +17554,7 @@ unsafe extern "C" fn check_id_allowed(
     mut id: *const ::core::ffi::c_char,
     mut what: zend_long,
 ) -> bool {
-    if what & PHP_DATE_TIMEZONE_GROUP_AFRICA as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_AFRICA as zend_long)
         && strncasecmp(
             id,
             b"Africa/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17563,7 +17563,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_AMERICA as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_AMERICA as zend_long)
         && strncasecmp(
             id,
             b"America/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17572,7 +17572,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_ANTARCTICA as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_ANTARCTICA as zend_long)
         && strncasecmp(
             id,
             b"Antarctica/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17581,7 +17581,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_ARCTIC as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_ARCTIC as zend_long)
         && strncasecmp(
             id,
             b"Arctic/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17590,7 +17590,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_ASIA as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_ASIA as zend_long)
         && strncasecmp(
             id,
             b"Asia/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17599,7 +17599,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_ATLANTIC as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_ATLANTIC as zend_long)
         && strncasecmp(
             id,
             b"Atlantic/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17608,7 +17608,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_AUSTRALIA as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_AUSTRALIA as zend_long)
         && strncasecmp(
             id,
             b"Australia/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17617,7 +17617,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_EUROPE as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_EUROPE as zend_long)
         && strncasecmp(
             id,
             b"Europe/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17626,7 +17626,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_INDIAN as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_INDIAN as zend_long)
         && strncasecmp(
             id,
             b"Indian/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17635,7 +17635,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_PACIFIC as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_PACIFIC as zend_long)
         && strncasecmp(
             id,
             b"Pacific/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17644,7 +17644,7 @@ unsafe extern "C" fn check_id_allowed(
     {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if what & PHP_DATE_TIMEZONE_GROUP_UTC as zend_long != 0
+    if php_zend_type_core::flags_any_set(what, PHP_DATE_TIMEZONE_GROUP_UTC as zend_long)
         && strncasecmp(
             id,
             b"UTC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17684,7 +17684,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -17764,7 +17764,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -17992,7 +17992,7 @@ pub unsafe extern "C" fn zif_date_default_timezone_set(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -18035,7 +18035,7 @@ pub unsafe extern "C" fn zif_date_default_timezone_set(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -18131,7 +18131,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -18382,7 +18382,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -18559,7 +18559,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -18677,7 +18677,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -19187,7 +19187,7 @@ pub unsafe extern "C" fn zim_DatePeriod___set_state(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -19230,7 +19230,7 @@ pub unsafe extern "C" fn zim_DatePeriod___set_state(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -19414,7 +19414,7 @@ pub unsafe extern "C" fn zim_DatePeriod___unserialize(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -19457,7 +19457,7 @@ pub unsafe extern "C" fn zim_DatePeriod___unserialize(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
         return;
@@ -20757,7 +20757,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -20783,7 +20783,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_strftime_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -20816,7 +20816,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -20833,7 +20833,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     .value;
     let mut __s_2: *mut zend_string = attribute_Deprecated_func_strftime_0_arg1_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_2).gc);
@@ -20868,7 +20868,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info =
-        (if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -20893,7 +20893,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     let mut __s_4: *mut zend_string = attribute_Deprecated_func_date_sunrise_0_arg1_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
     (*__z_4).u1.type_info =
-        (if zval_gc_flags((*__s_4).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -20927,7 +20927,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info =
-        (if zval_gc_flags((*__s_5).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -20945,7 +20945,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         .value;
     let mut __s_6: *mut zend_string = attribute_Deprecated_func_date_sunrise_0_arg1_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-    if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_6).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_6).gc);
@@ -20974,7 +20974,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info =
-        (if zval_gc_flags((*__s_7).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21002,7 +21002,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     let mut __s_8: *mut zend_string = attribute_Deprecated_const_DATE_RFC7231_0_arg1_str;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
     (*__z_8).u1.type_info =
-        (if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21031,7 +21031,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info =
-        (if zval_gc_flags((*__s_9).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21060,7 +21060,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     let mut __s_10: *mut zend_string = attribute_Deprecated_const_SUNFUNCS_RET_TIMESTAMP_0_arg1_str;
     (*__z_10).value.str_0 = __s_10 as *mut zend_string;
     (*__z_10).u1.type_info =
-        (if zval_gc_flags((*__s_10).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21089,7 +21089,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
     (*__z_11).u1.type_info =
-        (if zval_gc_flags((*__s_11).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21107,7 +21107,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         .value;
     let mut __s_12: *mut zend_string = attribute_Deprecated_const_SUNFUNCS_RET_TIMESTAMP_0_arg1_str;
     (*__z_12).value.str_0 = __s_12 as *mut zend_string;
-    if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_12).gc);
@@ -21137,7 +21137,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
     (*__z_13).u1.type_info =
-        (if zval_gc_flags((*__s_13).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21155,7 +21155,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
         .value;
     let mut __s_14: *mut zend_string = attribute_Deprecated_const_SUNFUNCS_RET_TIMESTAMP_0_arg1_str;
     (*__z_14).value.str_0 = __s_14 as *mut zend_string;
-    if zval_gc_flags((*__s_14).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_14).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_14).gc);
@@ -21332,7 +21332,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s: *mut zend_string = const_ATOM_value_str;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21369,7 +21369,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_0: *mut zend_string = const_COOKIE_value_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21406,7 +21406,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_1: *mut zend_string = const_ISO8601_value_str;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21443,7 +21443,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_2: *mut zend_string = const_ISO8601_EXPANDED_value_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info =
-        (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21480,7 +21480,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_3: *mut zend_string = const_RFC822_value_str;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info =
-        (if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21517,7 +21517,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_4: *mut zend_string = const_RFC850_value_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
     (*__z_4).u1.type_info =
-        (if zval_gc_flags((*__s_4).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21554,7 +21554,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_5: *mut zend_string = const_RFC1036_value_str;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info =
-        (if zval_gc_flags((*__s_5).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21591,7 +21591,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_6: *mut zend_string = const_RFC1123_value_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
     (*__z_6).u1.type_info =
-        (if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21628,7 +21628,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_7: *mut zend_string = const_RFC7231_value_str;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info =
-        (if zval_gc_flags((*__s_7).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21665,7 +21665,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_8: *mut zend_string = const_RFC2822_value_str;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
     (*__z_8).u1.type_info =
-        (if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21702,7 +21702,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_9: *mut zend_string = const_RFC3339_value_str;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info =
-        (if zval_gc_flags((*__s_9).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21739,7 +21739,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_10: *mut zend_string = const_RFC3339_EXTENDED_value_str;
     (*__z_10).value.str_0 = __s_10 as *mut zend_string;
     (*__z_10).u1.type_info =
-        (if zval_gc_flags((*__s_10).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21776,7 +21776,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_11: *mut zend_string = const_RSS_value_str;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
     (*__z_11).u1.type_info =
-        (if zval_gc_flags((*__s_11).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21813,7 +21813,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_12: *mut zend_string = const_W3C_value_str;
     (*__z_12).value.str_0 = __s_12 as *mut zend_string;
     (*__z_12).u1.type_info =
-        (if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21854,7 +21854,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
         as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
     (*__z_13).u1.type_info =
-        (if zval_gc_flags((*__s_13).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21882,7 +21882,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_14: *mut zend_string = attribute_Deprecated_const_RFC7231_0_arg1_str;
     (*__z_14).value.str_0 = __s_14 as *mut zend_string;
     (*__z_14).u1.type_info =
-        (if zval_gc_flags((*__s_14).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21913,7 +21913,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
         as *mut zend_string;
     (*__z_15).value.str_0 = __s_15 as *mut zend_string;
     (*__z_15).u1.type_info =
-        (if zval_gc_flags((*__s_15).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_15).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -21940,7 +21940,7 @@ unsafe extern "C" fn register_class_DateTimeInterface() -> *mut zend_class_entry
     let mut __s_16: *mut zend_string = attribute_Deprecated_func___wakeup_0_arg1_str;
     (*__z_16).value.str_0 = __s_16 as *mut zend_string;
     (*__z_16).u1.type_info =
-        (if zval_gc_flags((*__s_16).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_16).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22134,7 +22134,7 @@ unsafe extern "C" fn register_class_DateTime(
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22161,7 +22161,7 @@ unsafe extern "C" fn register_class_DateTime(
     let mut __s_0: *mut zend_string = attribute_Deprecated_func___wakeup_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22355,7 +22355,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22382,7 +22382,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_0: *mut zend_string = attribute_Deprecated_func___wakeup_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22427,7 +22427,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_1: *mut zend_string = attribute_NoDiscard_func_modify_0_arg0_str;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22471,7 +22471,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_2: *mut zend_string = attribute_NoDiscard_func_add_0_arg0_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info =
-        (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22515,7 +22515,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_3: *mut zend_string = attribute_NoDiscard_func_sub_0_arg0_str;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info =
-        (if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22562,7 +22562,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_4: *mut zend_string = attribute_NoDiscard_func_settimezone_0_arg0_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
     (*__z_4).u1.type_info =
-        (if zval_gc_flags((*__s_4).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22607,7 +22607,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_5: *mut zend_string = attribute_NoDiscard_func_settime_0_arg0_str;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info =
-        (if zval_gc_flags((*__s_5).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22652,7 +22652,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_6: *mut zend_string = attribute_NoDiscard_func_setdate_0_arg0_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
     (*__z_6).u1.type_info =
-        (if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22699,7 +22699,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_7: *mut zend_string = attribute_NoDiscard_func_setisodate_0_arg0_str;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info =
-        (if zval_gc_flags((*__s_7).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22747,7 +22747,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_8: *mut zend_string = attribute_NoDiscard_func_settimestamp_0_arg0_str;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
     (*__z_8).u1.type_info =
-        (if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -22794,7 +22794,7 @@ unsafe extern "C" fn register_class_DateTimeImmutable(
     let mut __s_9: *mut zend_string = attribute_NoDiscard_func_setmicrosecond_0_arg0_str;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info =
-        (if zval_gc_flags((*__s_9).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -23345,7 +23345,7 @@ unsafe extern "C" fn register_class_DateTimeZone() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z_13).value.str_0 = __s as *mut zend_string;
     (*__z_13).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -23372,7 +23372,7 @@ unsafe extern "C" fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __s_0: *mut zend_string = attribute_Deprecated_func___wakeup_0_arg1_str;
     (*__z_14).value.str_0 = __s_0 as *mut zend_string;
     (*__z_14).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -23559,7 +23559,7 @@ unsafe extern "C" fn register_class_DateInterval() -> *mut zend_class_entry {
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -23586,7 +23586,7 @@ unsafe extern "C" fn register_class_DateInterval() -> *mut zend_class_entry {
     let mut __s_0: *mut zend_string = attribute_Deprecated_func___wakeup_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -24041,7 +24041,7 @@ unsafe extern "C" fn register_class_DatePeriod(
         as *mut zend_string;
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -24068,7 +24068,7 @@ unsafe extern "C" fn register_class_DatePeriod(
     let mut __s_0: *mut zend_string = attribute_Deprecated_func___wakeup_0_arg1_str;
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
     (*__z_2).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX

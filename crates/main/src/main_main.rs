@@ -3312,14 +3312,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -3332,7 +3332,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -3347,7 +3347,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -5427,12 +5427,12 @@ unsafe extern "C" fn php_error_cb(
         core_globals.last_error_lineno = error_lineno as ::core::ffi::c_int;
     }
     if zend_alloc_in_memory_limit_error_reporting() as ::core::ffi::c_int != 0
-        && php_output_get_status() & PHP_OUTPUT_LOCKED == 0
+        && php_zend_type_core::flags_are_clear(php_output_get_status(), PHP_OUTPUT_LOCKED)
     {
         php_output_discard_all();
     }
     if display as ::core::ffi::c_int != 0
-        && (executor_globals.error_reporting & type_0 != 0 || type_0 & E_CORE != 0)
+        && (executor_globals.error_reporting & type_0 != 0 || php_zend_type_core::flags_any_set(type_0, E_CORE))
         && (core_globals.log_errors as ::core::ffi::c_int != 0
             || core_globals.display_errors as ::core::ffi::c_int != 0
             || !module_initialized)
@@ -5698,7 +5698,7 @@ unsafe extern "C" fn php_error_cb(
                         &raw mut ctr as *mut ::core::ffi::c_void,
                     );
                 }
-                if orig_type & E_DONT_BAIL == 0 {
+                if php_zend_type_core::flags_are_clear(orig_type, E_DONT_BAIL) {
                     zend_set_memory_limit(core_globals.memory_limit as size_t);
                     zend_objects_store_mark_destructed(&raw mut executor_globals.objects_store);
                     if compiler_globals.in_compilation as ::core::ffi::c_int != 0
@@ -6895,7 +6895,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
     {
         let mut realfile: [::core::ffi::c_char; 4096] = [0; 4096];
         core_globals.during_request_startup = 0 as ::core::ffi::c_int != 0;
-        if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && sapi_globals.options & SAPI_OPTION_NO_CHDIR == 0 {
+        if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && php_zend_type_core::flags_are_clear(sapi_globals.options, SAPI_OPTION_NO_CHDIR) {
             ({
                 let mut __x: *mut ::core::ffi::c_char = getcwd(
                     old_cwd,
@@ -7129,7 +7129,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
     ) == 0 as ::core::ffi::c_int
     {
         core_globals.during_request_startup = 0 as ::core::ffi::c_int != 0;
-        if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && sapi_globals.options & SAPI_OPTION_NO_CHDIR == 0 {
+        if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && php_zend_type_core::flags_are_clear(sapi_globals.options, SAPI_OPTION_NO_CHDIR) {
             ({
                 let mut __x: *mut ::core::ffi::c_char = getcwd(
                     old_cwd,

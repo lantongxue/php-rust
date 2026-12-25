@@ -2405,7 +2405,7 @@ unsafe extern "C" fn php_sockop_write(
     }
     match current_block {
         2370887241019905314 => {
-            if (*stream).flags & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t) {
                 estr = php_socket_strerror(
                     err as ::core::ffi::c_long,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2849,7 +2849,7 @@ unsafe extern "C" fn php_sockop_set_option(
             if (*sock).socket == -(1 as ::core::ffi::c_int) {
                 alive = 0 as ::core::ffi::c_int;
             } else if value == 0 as ::core::ffi::c_int
-                && (*stream).flags & PHP_STREAM_FLAG_NO_IO as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_IO as uint32_t)
                 && (MSG_DONTWAIT as ::core::ffi::c_int != 0 as ::core::ffi::c_int
                     || !(*sock).is_blocked)
                 || php_pollfd_for((*sock).socket, PHP_POLLREADABLE | POLLPRI, &raw mut tv)
