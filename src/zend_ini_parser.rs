@@ -1852,7 +1852,7 @@ unsafe extern "C" fn zend_string_fextend(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -1923,7 +1923,7 @@ unsafe extern "C" fn zend_string_fextend(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s).len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -1938,7 +1938,7 @@ unsafe extern "C" fn zend_string_extend(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -1951,7 +1951,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -1966,7 +1966,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2137,7 +2137,7 @@ unsafe extern "C" fn zend_ini_add_string(
             let mut __s_0: *mut zend_string = zval_get_string_func(op1 as *mut zval);
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info =
-                (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX

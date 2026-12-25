@@ -2659,7 +2659,7 @@ pub unsafe extern "C" fn virtual_open(
         new_state.cwd_length = 0 as size_t;
         return -(1 as ::core::ffi::c_int);
     }
-    if flags & O_CREAT != 0 {
+    if crate::zend_type_core::flags_any_set(flags, O_CREAT) {
         let mut mode: mode_t = 0;
         let mut arg: ::core::ffi::VaList<'_>;
         arg = args.clone();

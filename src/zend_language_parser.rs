@@ -2269,7 +2269,7 @@ pub const ZEND_IS_SMALLER_OR_EQUAL: ::core::ffi::c_int = 21 as ::core::ffi::c_in
 pub const ZEND_SPACESHIP: ::core::ffi::c_int = 170 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -34116,7 +34116,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
-                                if yyval.num & ZEND_ACC_PPP_MASK as zend_ulong == 0 {
+                                if crate::zend_type_core::flags_are_clear(yyval.num, ZEND_ACC_PPP_MASK as zend_ulong) {
                                     yyval.num |= ZEND_ACC_PUBLIC as zend_ulong;
                                 }
                                 current_block = 16604056683184469225;
@@ -34134,7 +34134,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             if crate::zend_type_core::value_is_zero(yyval.num) {
                                 current_block = 415881607444754689;
                             } else {
-                                if yyval.num & ZEND_ACC_PPP_MASK as zend_ulong == 0 {
+                                if crate::zend_type_core::flags_are_clear(yyval.num, ZEND_ACC_PPP_MASK as zend_ulong) {
                                     yyval.num |= ZEND_ACC_PUBLIC as zend_ulong;
                                 }
                                 current_block = 16604056683184469225;

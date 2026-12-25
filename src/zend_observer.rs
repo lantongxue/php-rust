@@ -2040,7 +2040,7 @@ pub unsafe extern "C" fn _zend_observer_function_declared_notify(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
 ) {
-    if compiler_globals.compiler_options & ZEND_COMPILE_IGNORE_OBSERVER as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
         return;
     }
     let mut element: *mut zend_llist_element = zend_observer_function_declared_callbacks.head;
@@ -2067,7 +2067,7 @@ pub unsafe extern "C" fn _zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
-    if compiler_globals.compiler_options & ZEND_COMPILE_IGNORE_OBSERVER as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
         return;
     }
     let mut element: *mut zend_llist_element = zend_observer_class_linked_callbacks.head;

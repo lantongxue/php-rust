@@ -1411,7 +1411,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_add(1);
     }
 }
@@ -1457,11 +1457,11 @@ unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags & IS_OBJ_LAZY_PROXY as uint32_t != 0;
+    return crate::zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags & IS_OBJ_LAZY_UNINITIALIZED as uint32_t == 0;
+    return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
@@ -1471,7 +1471,7 @@ unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> 
 unsafe extern "C" fn zend_class_default_properties_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut zval {
-    if (*ce).ce_flags & ZEND_ACC_HAS_AST_PROPERTIES as uint32_t != 0
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_PROPERTIES as uint32_t)
         && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
@@ -1705,7 +1705,7 @@ unsafe extern "C" fn zend_call_known_fcc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -1720,7 +1720,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -2080,7 +2080,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                 return ::core::ptr::null_mut::<zend_object>();
             }
             if flags as ::core::ffi::c_int & ZEND_LAZY_OBJECT_SKIP_DESTRUCTOR == 0
-                && zval_gc_flags((*obj).gc.u.type_info) & IS_OBJ_DESTRUCTOR_CALLED as uint32_t == 0
+                && crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t)
             {
                 if (*(*obj).handlers).dtor_obj
                     != Some(
@@ -2142,10 +2142,10 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                         as isize,
                 ) as *mut zval;
                 if zval_get_type(p_1) as ::core::ffi::c_int != IS_UNDEF {
-                    if (*prop_info_0).flags & ZEND_ACC_READONLY as uint32_t != 0
-                        && (*p_1).u2.extra & IS_PROP_REINITABLE as uint32_t == 0
+                    if crate::zend_type_core::flags_any_set((*prop_info_0).flags, ZEND_ACC_READONLY as uint32_t)
+                        && crate::zend_type_core::flags_are_clear((*p_1).u2.extra, IS_PROP_REINITABLE as uint32_t)
                         && ((*(*obj).ce).ce_flags & ZEND_ACC_FINAL as uint32_t != 0
-                            || (*prop_info_0).flags & ZEND_ACC_FINAL as uint32_t != 0)
+                            || crate::zend_type_core::flags_any_set((*prop_info_0).flags, ZEND_ACC_FINAL as uint32_t))
                     {
                         current_block_79 = 9512719473022792396;
                     } else {

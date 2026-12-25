@@ -1413,7 +1413,7 @@ unsafe extern "C" fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return s
     } else {
         return zend_string_init(

@@ -1106,7 +1106,7 @@ pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_u
 }
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_delref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -1574,7 +1574,7 @@ pub unsafe extern "C" fn zend_string_finit(
 }
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2268,7 +2268,7 @@ pub unsafe extern "C" fn zend_new_interned_string_permanent(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*str).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return str;
     }
     zend_string_hash_val(str as *mut zend_string);
@@ -2290,7 +2290,7 @@ pub unsafe extern "C" fn zend_new_interned_string_request(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*str).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return str;
     }
     zend_string_hash_val(str as *mut zend_string);
@@ -2564,7 +2564,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
     // C (zend_string.h): if (!ZSTR_IS_INTERNED(s)) { GC_ADDREF(s); } return s;
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*s).gc.refcount = (*s).gc.refcount.wrapping_add(1);
     }
     s
@@ -2577,7 +2577,7 @@ pub unsafe extern "C" fn zend_string_dup(
 ) -> *mut zend_string {
     // C (zend_string.h): if (ZSTR_IS_INTERNED(s)) return s;
     // else return zend_string_init(ZSTR_VAL(s), ZSTR_LEN(s), persistent);
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return s;
     }
     zend_string_init(

@@ -2777,7 +2777,7 @@ unsafe extern "C" fn zend_implement_traversable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if (*class_type).ce_flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*class_type).ce_flags, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t) {
         return SUCCESS as ::core::ffi::c_int;
     }
     if crate::zend_type_core::value_is_nonzero((*class_type).num_interfaces) {
@@ -3453,7 +3453,7 @@ unsafe extern "C" fn zend_implement_serializable(
                 ) -> ::core::ffi::c_int,
             >;
     }
-    if (*class_type).ce_flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t == 0
+    if crate::zend_type_core::flags_are_clear((*class_type).ce_flags, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
         && (crate::zend_type_core::ptr_is_absent((*class_type).__serialize.is_null()) || crate::zend_type_core::ptr_is_absent((*class_type).__unserialize.is_null()))
     {
         zend_error(

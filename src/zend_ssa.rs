@@ -1591,7 +1591,7 @@ unsafe extern "C" fn pi_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask: uin
     (*phi).constraint.type_0.type_mask =
         ((MAY_BE_REF | MAY_BE_RC1) as ::core::ffi::c_uint | MAY_BE_RCN) as uint32_t;
     (*phi).constraint.type_0.type_mask |= type_mask;
-    if type_mask & MAY_BE_NULL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_NULL as uint32_t) {
         (*phi).constraint.type_0.type_mask |= MAY_BE_UNDEF as uint32_t;
     }
 }
@@ -1603,7 +1603,7 @@ unsafe extern "C" fn pi_not_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask:
 }
 #[inline]
 unsafe extern "C" fn mask_for_type_check(mut type_0: uint32_t) -> uint32_t {
-    if type_0 & MAY_BE_ARRAY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_0, MAY_BE_ARRAY as uint32_t) {
         return type_0
             | (MAY_BE_ARRAY_KEY_ANY | MAY_BE_ARRAY_OF_ANY | MAY_BE_ARRAY_OF_REF) as uint32_t;
     } else {
@@ -1644,7 +1644,7 @@ unsafe extern "C" fn find_adjusted_tmp_var(
             if (*op).op1_type as ::core::ffi::c_int == IS_CV
                 && (*op).op2_type as ::core::ffi::c_int == IS_CONST
             {
-                zv = if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+                zv = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                     (op as *mut ::core::ffi::c_char).offset((*op).op2.constant as int32_t as isize)
                         as *mut zval
                 } else {
@@ -1662,7 +1662,7 @@ unsafe extern "C" fn find_adjusted_tmp_var(
             } else if (*op).op2_type as ::core::ffi::c_int == IS_CV
                 && (*op).op1_type as ::core::ffi::c_int == IS_CONST
             {
-                zv = if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+                zv = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                     (op as *mut ::core::ffi::c_char).offset((*op).op1.constant as int32_t as isize)
                         as *mut zval
                 } else {
@@ -1682,7 +1682,7 @@ unsafe extern "C" fn find_adjusted_tmp_var(
             if (*op).op1_type as ::core::ffi::c_int == IS_CV
                 && (*op).op2_type as ::core::ffi::c_int == IS_CONST
             {
-                zv = if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+                zv = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                     (op as *mut ::core::ffi::c_char).offset((*op).op2.constant as int32_t as isize)
                         as *mut zval
                 } else {
@@ -4891,7 +4891,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t as isize,
         );
     }
-    if build_flags & ZEND_SSA_USE_CV_RESULTS as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_USE_CV_RESULTS as uint32_t)
         && (*opline).result_type as ::core::ffi::c_int == IS_CV
         && (*opline).opcode as ::core::ffi::c_int != ZEND_RECV
     {
@@ -4903,7 +4903,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
     }
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_ASSIGN => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op2_type as ::core::ffi::c_int == IS_CV
             {
                 (*ssa_ops.offset(k as isize)).op2_def = ssa_vars_count;
@@ -4947,7 +4947,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
                         .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t
                         as isize,
                 );
-                if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                     && (*next).op1_type as ::core::ffi::c_int == IS_CV
                 {
                     (*ssa_ops.offset(k.wrapping_add(1 as uint32_t) as isize)).op1_def =
@@ -4974,7 +4974,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
             current_block = 4736343053266048700;
         }
         ZEND_ASSIGN_OBJ_REF => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
                 (*ssa_ops.offset(k as isize)).op1_def = ssa_vars_count;
@@ -5017,7 +5017,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
                         .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t
                         as isize,
                 );
-                if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                     && (*next).op1_type as ::core::ffi::c_int == IS_CV
                 {
                     (*ssa_ops.offset(k.wrapping_add(1 as uint32_t) as isize)).op1_def =
@@ -5125,7 +5125,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
         }
         ZEND_SEND_VAR | ZEND_CAST | ZEND_QM_ASSIGN | ZEND_JMP_SET | ZEND_COALESCE
         | ZEND_FE_RESET_R => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
                 current_block = 16861604856119533440;
@@ -5157,7 +5157,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
         ZEND_YIELD => {
             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
                 && ((*op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t != 0
-                    || build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0)
+                    || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t))
             {
                 current_block = 16861604856119533440;
             } else {
@@ -5190,7 +5190,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
         }
         ZEND_BIND_LEXICAL => {
             if (*opline).extended_value & ZEND_BIND_REF as uint32_t != 0
-                || build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
             {
                 (*ssa_ops.offset(k as isize)).op2_def = ssa_vars_count;
                 *var.offset(
@@ -5204,7 +5204,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
             current_block = 4736343053266048700;
         }
         ZEND_COPY_TMP => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t) {
                 (*ssa_ops.offset(k as isize)).op1_def = ssa_vars_count;
                 *var.offset(
                     ((*opline).op1.var as usize)
@@ -5217,7 +5217,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
             current_block = 4736343053266048700;
         }
         ZEND_FRAMELESS_ICALL_1 | ZEND_FRAMELESS_ICALL_2 | ZEND_FRAMELESS_ICALL_3 => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
                 (*ssa_ops.offset(k as isize)).op1_def = ssa_vars_count;
@@ -5229,7 +5229,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
                 ) = ssa_vars_count;
                 ssa_vars_count += 1;
             }
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op2_type as ::core::ffi::c_int == IS_CV
             {
                 (*ssa_ops.offset(k as isize)).op2_def = ssa_vars_count;
@@ -5251,7 +5251,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                    if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                    if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                         && (*next).op1_type as ::core::ffi::c_int == IS_CV
                     {
                         (*ssa_ops.offset(k.wrapping_add(1 as uint32_t) as isize)).op1_def =
@@ -5275,7 +5275,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
     match current_block {
         1335759588895155540 => {
             if (build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
-                || (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t != 0)
+                || crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t))
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
                 current_block = 16861604856119533440;
@@ -6489,7 +6489,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         .in_0
         .offset(set_size.wrapping_mul(blocks_count as uint32_t) as isize);
     zend_build_dfg(op_array, &raw mut (*ssa).cfg, &raw mut dfg, build_flags);
-    if build_flags & ZEND_SSA_DEBUG_LIVENESS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_DEBUG_LIVENESS as uint32_t) {
         zend_dump_dfg(op_array, &raw mut (*ssa).cfg, &raw mut dfg);
     }
     def = dfg.def;
@@ -6855,7 +6855,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         }
         j += 1;
     }
-    if build_flags & ZEND_SSA_DEBUG_PHI_PLACEMENT as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_DEBUG_PHI_PLACEMENT as uint32_t) {
         zend_dump_phi_placement(op_array, ssa);
     }
     (*ssa).ops = zend_arena_calloc(
@@ -7052,7 +7052,7 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
     }
     i = 0 as ::core::ffi::c_int;
     while i < (*op_array).last_var {
-        if (*ssa).cfg.flags & ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*ssa).cfg.flags, ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t) {
             let ref mut fresh19 = *ssa_vars.offset(i as isize);
             (*fresh19).set_alias(
                 SYMTABLE_ALIAS as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,

@@ -1628,7 +1628,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2022,12 +2022,12 @@ unsafe extern "C" fn zho_build_properties_ex(
                 != 0)
             {
                 prop_info = (*_z).value.ptr as *mut zend_property_info;
-                if !((*prop_info).flags & ZEND_ACC_STATIC as uint32_t != 0) {
+                if !(crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_STATIC as uint32_t)) {
                     if !(crate::zend_type_core::ptr_is_absent((*prop_info).hooks.is_null())
-                        && (*prop_info).flags & ZEND_ACC_VIRTUAL as uint32_t != 0)
+                        && crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t))
                     {
                         let mut property_name: *mut zend_string = (*prop_info).name;
-                        if (*prop_info).flags & ZEND_ACC_PROTECTED as uint32_t != 0 {
+                        if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_PROTECTED as uint32_t) {
                             let mut tmp: *const ::core::ffi::c_char =
                                 zend_get_unmangled_property_name(property_name);
                             let mut unmangled_name: *mut zend_string =
@@ -2039,7 +2039,7 @@ unsafe extern "C" fn zho_build_properties_ex(
                             )
                                 as *mut zend_property_info;
                             if crate::zend_type_core::ptr_is_present(child_prop_info.is_null())
-                                && (*child_prop_info).flags & ZEND_ACC_PUBLIC as uint32_t != 0
+                                && crate::zend_type_core::flags_any_set((*child_prop_info).flags, ZEND_ACC_PUBLIC as uint32_t)
                             {
                                 property_name = unmangled_name;
                             } else {
@@ -2189,12 +2189,12 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
         let mut get: *mut zend_function = *(*prop_info)
             .hooks
             .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
-        if crate::zend_type_core::ptr_is_absent(get.is_null()) && (*prop_info).flags & ZEND_ACC_VIRTUAL as uint32_t != 0 {
+        if crate::zend_type_core::ptr_is_absent(get.is_null()) && crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t) {
             return;
         }
         if (*hooked_iter).by_ref as ::core::ffi::c_int != 0
             && (crate::zend_type_core::ptr_is_absent(get.is_null())
-                || (*get).common.fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t == 0)
+                || crate::zend_type_core::flags_are_clear((*get).common.fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t))
         {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2379,7 +2379,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
                 as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -2388,7 +2388,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
         let mut __z_0: *mut zval = &raw mut (*hooked_iter).current_key;
         let mut __s_0: *mut zend_string = (*prop_info).name;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-        if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_0).gc);
@@ -2523,7 +2523,7 @@ unsafe extern "C" fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_ite
         let mut __z: *mut zval = &raw mut (*hooked_iter).current_key;
         let mut __s: *mut zend_string = (*bucket).key as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);

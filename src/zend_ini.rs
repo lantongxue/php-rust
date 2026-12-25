@@ -1752,14 +1752,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2379,7 +2379,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_chars(
 ) -> zend_result {
     let mut ret: zend_result = SUCCESS;
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    new_value = zend_string_init(value, value_length, stage & ZEND_INI_STAGE_IN_REQUEST == 0)
+    new_value = zend_string_init(value, value_length, crate::zend_type_core::flags_are_clear(stage, ZEND_INI_STAGE_IN_REQUEST))
         as *mut zend_string;
     ret = zend_alter_ini_entry_ex(
         name,
@@ -2402,7 +2402,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_chars_ex(
 ) -> zend_result {
     let mut ret: zend_result = SUCCESS;
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    new_value = zend_string_init(value, value_length, stage & ZEND_INI_STAGE_IN_REQUEST == 0)
+    new_value = zend_string_init(value, value_length, crate::zend_type_core::flags_are_clear(stage, ZEND_INI_STAGE_IN_REQUEST))
         as *mut zend_string;
     ret = zend_alter_ini_entry_ex(name, new_value, modify_type, stage, crate::zend_type_core::value_is_nonzero(force_change));
     zend_string_release(new_value as *mut zend_string);

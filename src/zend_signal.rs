@@ -375,7 +375,7 @@ unsafe extern "C" fn zend_signal_handler(
             ),
         )
     {
-        if p_sig.flags & SA_SIGINFO != 0 {
+        if crate::zend_type_core::flags_any_set(p_sig.flags, SA_SIGINFO) {
             if p_sig.flags as ::core::ffi::c_uint & SA_RESETHAND != 0 {
                 zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags =
                     0 as ::core::ffi::c_int;
@@ -434,7 +434,7 @@ pub unsafe extern "C" fn zend_sigaction(
     if crate::zend_type_core::ptr_is_present(act.is_null()) {
         zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags =
             (*act).sa_flags;
-        if (*act).sa_flags & SA_SIGINFO != 0 {
+        if crate::zend_type_core::flags_any_set((*act).sa_flags, SA_SIGINFO) {
             zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                 ::core::mem::transmute::<
                     Option<
@@ -555,12 +555,12 @@ unsafe extern "C" fn zend_signal_register(
         sa_restorer: None,
     };
     if sigaction(signo, ::core::ptr::null::<sigaction>(), &raw mut sa) == 0 as ::core::ffi::c_int {
-        if sa.sa_flags & SA_SIGINFO != 0 && sa.__sigaction_handler.sa_sigaction == handler {
+        if crate::zend_type_core::flags_any_set(sa.sa_flags, SA_SIGINFO) && sa.__sigaction_handler.sa_sigaction == handler {
             return FAILURE;
         }
         zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags =
             sa.sa_flags;
-        if sa.sa_flags & SA_SIGINFO != 0 {
+        if crate::zend_type_core::flags_any_set(sa.sa_flags, SA_SIGINFO) {
             zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                 ::core::mem::transmute::<
                     Option<
@@ -751,7 +751,7 @@ pub unsafe extern "C" fn zend_signal_init() {
             == 0 as ::core::ffi::c_int
         {
             global_orig_handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags = sa.sa_flags;
-            if sa.sa_flags & SA_SIGINFO != 0 {
+            if crate::zend_type_core::flags_any_set(sa.sa_flags, SA_SIGINFO) {
                 global_orig_handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                     ::core::mem::transmute::<
                         Option<
