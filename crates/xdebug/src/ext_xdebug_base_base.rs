@@ -2736,7 +2736,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2745,7 +2745,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3068,7 +3068,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3153,7 +3153,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -3167,7 +3167,7 @@ unsafe extern "C" fn zval_copy_ctor(mut zvalue: *mut zval) {
         let mut __z: *mut zval = zvalue;
         (*__z).value.arr = __arr;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    } else if (*zvalue).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    } else if php_zend_type_core::value_is_nonzero((*zvalue).u1.v.type_flags as ::core::ffi::c_int)
     {
         zval_addref_p(zvalue);
     }
@@ -3178,7 +3178,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
     if (*v).count.wrapping_add(1 as size_t) > (*v).capacity {
@@ -3814,7 +3814,7 @@ unsafe extern "C" fn collect_params_internal(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 name = __key;
@@ -4025,7 +4025,7 @@ unsafe extern "C" fn collect_params(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 name = __key;
@@ -4221,7 +4221,7 @@ unsafe extern "C" fn xdebug_execute_user_code_begin(
     if php_zend_type_core::flags_are_clear((*(*execute_data).func).op_array.fn_flags, ZEND_ACC_GENERATOR as uint32_t) {
         (*execute_data).opline = (*(*execute_data).func).op_array.opcodes;
     }
-    if xdebug_globals.globals.base.in_execution as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.base.in_execution as ::core::ffi::c_int)
         && php_zend_type_core::value_is_zero((*xdebug_globals.globals.base.stack).count)
         && php_zend_type_core::flags_are_clear(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN)
     {
@@ -4641,7 +4641,7 @@ unsafe extern "C" fn xdebug_execute_internal_end(
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
-    }) != 0 && (*fse).function_call_traced as ::core::ffi::c_int != 0
+    }) != 0 && php_zend_type_core::value_is_nonzero((*fse).function_call_traced as ::core::ffi::c_int)
     {
         xdebug_tracing_execute_internal_end(fse, return_value);
     }

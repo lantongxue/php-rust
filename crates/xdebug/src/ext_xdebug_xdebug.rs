@@ -2603,7 +2603,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2612,7 +2612,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2935,7 +2935,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3776,7 +3776,7 @@ pub unsafe extern "C" fn display_start_with_request(
         ::core::ffi::c_char,
     >();
     if type_0 == ZEND_INI_DISPLAY_ORIG
-        && (*ini_entry).modified as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
@@ -3821,7 +3821,7 @@ pub unsafe extern "C" fn display_start_upon_error(
         ::core::ffi::c_char,
     >();
     if type_0 == ZEND_INI_DISPLAY_ORIG
-        && (*ini_entry).modified as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {

@@ -1893,7 +1893,7 @@ pub unsafe extern "C" fn xdebug_nanotime_to_chars(
     >();
     let mut secs: time_t = 0;
     secs = nanotime.wrapping_div(NANOS_IN_SEC as uint64_t) as time_t;
-    if precision as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive(precision as ::core::ffi::c_int) {
         res = malloc(30 as size_t) as *mut ::core::ffi::c_char;
     } else {
         res = malloc(20 as size_t) as *mut ::core::ffi::c_char;
@@ -1904,7 +1904,7 @@ pub unsafe extern "C" fn xdebug_nanotime_to_chars(
         b"%Y-%m-%d %H:%M:%S\0" as *const u8 as *const ::core::ffi::c_char,
         gmtime(&raw mut secs),
     );
-    if precision as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive(precision as ::core::ffi::c_int) {
         sprintf(
             res.offset(19 as ::core::ffi::c_int as isize),
             b".%09u\0" as *const u8 as *const ::core::ffi::c_char,

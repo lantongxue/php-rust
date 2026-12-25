@@ -182,8 +182,8 @@ pub unsafe extern "C" fn xdebug_scan_mountinfo_for_private_tmp(
                                     as *const ::core::ffi::c_char,
                             )
                             .is_null();
-                        if tmpfs_present as ::core::ffi::c_int != 0
-                            || dev_mapper_system_tmplv_present as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(tmpfs_present as ::core::ffi::c_int)
+                            || php_zend_type_core::value_is_nonzero(dev_mapper_system_tmplv_present as ::core::ffi::c_int)
                         {
                             let mut tmp_path: xdebug_str = xdebug_str {
                                 l: 0 as size_t,

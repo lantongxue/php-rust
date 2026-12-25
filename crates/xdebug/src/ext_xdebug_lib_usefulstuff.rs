@@ -2916,7 +2916,7 @@ pub unsafe extern "C" fn xdebug_format_filename(
         .library
         .filename_format;
     let mut format: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(fmt.is_null())
-        && *fmt.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(*fmt.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
     {
         fmt as *const ::core::ffi::c_char
     } else {
