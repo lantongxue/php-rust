@@ -2533,7 +2533,7 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
     while (i as ::core::ffi::c_uint) < (*scoreboard_p).nprocs {
         proc_p = (&raw mut (*scoreboard_p).procs as *mut fpm_scoreboard_proc_s)
             .offset(i as isize) as *mut fpm_scoreboard_proc_s;
-        if !((*proc_p).used == 0) {
+        if !(php_zend_type_core::value_is_zero((*proc_p).used)) {
             if (*proc_p).cpu_duration.tv_sec == 0 as __time_t
                 && (*proc_p).cpu_duration.tv_usec == 0 as __suseconds_t
             {
@@ -2932,7 +2932,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             encode_html = true_0 != 0;
             short_syntax = b"<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n<head><title>PHP-FPM Status Page</title></head>\n<body>\n<table>\n<tr><th>pool</th><td>%s</td></tr>\n<tr><th>process manager</th><td>%s</td></tr>\n<tr><th>start time</th><td>%s</td></tr>\n<tr><th>start since</th><td>%lu</td></tr>\n<tr><th>accepted conn</th><td>%lu</td></tr>\n<tr><th>listen queue</th><td>%d</td></tr>\n<tr><th>max listen queue</th><td>%d</td></tr>\n<tr><th>listen queue len</th><td>%u</td></tr>\n<tr><th>idle processes</th><td>%d</td></tr>\n<tr><th>active processes</th><td>%d</td></tr>\n<tr><th>total processes</th><td>%d</td></tr>\n<tr><th>max active processes</th><td>%d</td></tr>\n<tr><th>max children reached</th><td>%u</td></tr>\n<tr><th>slow requests</th><td>%lu</td></tr>\n<tr><th>memory peak</th><td>%zu</td></tr>\n</table>\n\0"
                 as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-            if full == 0 {
+            if php_zend_type_core::value_is_zero(full) {
                 short_post = b"</body></html>\0" as *const u8
                     as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             } else {
@@ -2963,7 +2963,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             encode_html = true_0 != 0;
             short_syntax = b"<?xml version=\"1.0\" ?>\n<status>\n<pool>%s</pool>\n<process-manager>%s</process-manager>\n<start-time>%s</start-time>\n<start-since>%lu</start-since>\n<accepted-conn>%lu</accepted-conn>\n<listen-queue>%d</listen-queue>\n<max-listen-queue>%d</max-listen-queue>\n<listen-queue-len>%u</listen-queue-len>\n<idle-processes>%d</idle-processes>\n<active-processes>%d</active-processes>\n<total-processes>%d</total-processes>\n<max-active-processes>%d</max-active-processes>\n<max-children-reached>%u</max-children-reached>\n<slow-requests>%lu</slow-requests>\n<memory-peak>%zu</memory-peak>\n\0"
                 as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-            if full == 0 {
+            if php_zend_type_core::value_is_zero(full) {
                 short_post = b"</status>\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_char;
             } else {
@@ -2994,7 +2994,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             encode_json = true_0 != 0;
             short_syntax = b"{\"pool\":\"%s\",\"process manager\":\"%s\",\"start time\":%s,\"start since\":%lu,\"accepted conn\":%lu,\"listen queue\":%d,\"max listen queue\":%d,\"listen queue len\":%u,\"idle processes\":%d,\"active processes\":%d,\"total processes\":%d,\"max active processes\":%d,\"max children reached\":%u,\"slow requests\":%lu,\"memory peak\":%zu\0"
                 as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-            if full == 0 {
+            if php_zend_type_core::value_is_zero(full) {
                 short_post = b"}\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_char;
             } else {
@@ -3027,7 +3027,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             short_syntax = b"# HELP phpfpm_up Could pool %s using a %s PM on PHP-FPM be reached?\n# TYPE phpfpm_up gauge\nphpfpm_up 1\n# HELP phpfpm_start_since The number of seconds since FPM has started.\n# TYPE phpfpm_start_since counter\nphpfpm_start_since %lu\n# HELP phpfpm_accepted_connections The number of requests accepted by the pool.\n# TYPE phpfpm_accepted_connections counter\nphpfpm_accepted_connections %lu\n# HELP phpfpm_listen_queue The number of requests in the queue of pending connections.\n# TYPE phpfpm_listen_queue gauge\nphpfpm_listen_queue %d\n# HELP phpfpm_max_listen_queue The maximum number of requests in the queue of pending connections since FPM has started.\n# TYPE phpfpm_max_listen_queue counter\nphpfpm_max_listen_queue %d\n# TYPE phpfpm_listen_queue_length gauge\n# HELP phpfpm_listen_queue_length The size of the socket queue of pending connections.\nphpfpm_listen_queue_length %u\n# HELP phpfpm_idle_processes The number of idle processes.\n# TYPE phpfpm_idle_processes gauge\nphpfpm_idle_processes %d\n# HELP phpfpm_active_processes The number of active processes.\n# TYPE phpfpm_active_processes gauge\nphpfpm_active_processes %d\n# HELP phpfpm_total_processes The number of idle + active processes.\n# TYPE phpfpm_total_processes gauge\nphpfpm_total_processes %d\n# HELP phpfpm_max_active_processes The maximum number of active processes since FPM has started.\n# TYPE phpfpm_max_active_processes counter\nphpfpm_max_active_processes %d\n# HELP phpfpm_max_children_reached The number of times, the process limit has been reached, when pm tries to start more children (works only for pm 'dynamic' and 'ondemand').\n# TYPE phpfpm_max_children_reached counter\nphpfpm_max_children_reached %u\n# HELP phpfpm_slow_requests The number of requests that exceeded your 'request_slowlog_timeout' value.\n# TYPE phpfpm_slow_requests counter\nphpfpm_slow_requests %lu\n# HELP phpfpm_memory_peak The memory usage peak since FPM has started.\n# TYPE phpfpm_memory_peak gauge\nphpfpm_memory_peak %zu\n# EOF\n\0"
                 as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             has_start_time = 0 as ::core::ffi::c_int;
-            if full == 0 {
+            if php_zend_type_core::value_is_zero(full) {
                 short_post = b"\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_char;
             } else {
@@ -3052,14 +3052,14 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             short_syntax = b"pool:                 %s\nprocess manager:      %s\nstart time:           %s\nstart since:          %lu\naccepted conn:        %lu\nlisten queue:         %d\nmax listen queue:     %d\nlisten queue len:     %u\nidle processes:       %d\nactive processes:     %d\ntotal processes:      %d\nmax active processes: %d\nmax children reached: %u\nslow requests:        %lu\nmemory peak:          %zu\n\0"
                 as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-            if full != 0 {
+            if php_zend_type_core::value_is_nonzero(full) {
                 full_syntax = b"\n************************\npid:                  %d\nstate:                %s\nstart time:           %s\nstart since:          %lu\nrequests:             %lu\nrequest duration:     %lu\nrequest method:       %s\nrequest URI:          %s%s%s\ncontent length:       %zu\nuser:                 %s\nscript:               %s\nlast request cpu:     %.2f\nlast request memory:  %zu\n\0"
                     as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_char;
             }
         }
         now_epoch = time(::core::ptr::null_mut::<time_t>());
-        if has_start_time != 0 {
+        if php_zend_type_core::value_is_nonzero(has_start_time) {
             strftime(
                 &raw mut time_buffer as *mut ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 64]>() as size_t)
@@ -3182,7 +3182,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                     proc_0 = (&raw mut (*scoreboard_p).procs
                         as *mut fpm_scoreboard_proc_s)
                         .offset(i as isize) as *mut fpm_scoreboard_proc_s;
-                    if first != 0 {
+                    if php_zend_type_core::value_is_nonzero(first) {
                         first = 0 as ::core::ffi::c_int;
                     } else if php_zend_type_core::ptr_is_present(full_separator.is_null()) {
                         let mut __str_5: *const ::core::ffi::c_char = full_separator;

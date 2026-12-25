@@ -505,7 +505,7 @@ pub unsafe extern "C" fn fpm_init(
         || 0 as ::core::ffi::c_int > fpm_worker_pool_init_main()
         || 0 as ::core::ffi::c_int > fpm_event_init_main()
     {
-        if fpm_globals.test_successful != 0 {
+        if php_zend_type_core::value_is_nonzero(fpm_globals.test_successful) {
             return FPM_INIT_EXIT_OK
         } else {
             zlog_ex(
@@ -550,7 +550,7 @@ pub unsafe extern "C" fn fpm_run(
         }
         let mut is_parent: ::core::ffi::c_int = 0;
         is_parent = fpm_children_create_initial(wp);
-        if is_parent == 0 {
+        if php_zend_type_core::value_is_zero(is_parent) {
             current_block = 789600385044027694;
             break;
         }

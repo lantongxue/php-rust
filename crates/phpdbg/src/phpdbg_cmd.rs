@@ -2124,7 +2124,7 @@ pub unsafe extern "C" fn phpdbg_param_tostring(
             });
         }
         2 => {
-            if (*param).num != 0 {
+            if php_zend_type_core::value_is_nonzero((*param).num) {
                 ({
                     let mut __x: ::core::ffi::c_int = asprintf(
                         pointer,
@@ -2200,7 +2200,7 @@ pub unsafe extern "C" fn phpdbg_copy_param(
         3 | 2 => {
             (*dest).file.name = _estrdup((*src).file.name);
             (*dest).file.line = (*src).file.line;
-            if (*src).num != 0 {
+            if php_zend_type_core::value_is_nonzero((*src).num) {
                 (*dest).num = (*src).num;
             }
         }
@@ -2242,7 +2242,7 @@ pub unsafe extern "C" fn phpdbg_hash_param(
                     zend_hash_func((*param).file.name, strlen((*param).file.name)),
                 );
             hash = hash.wrapping_add((*param).file.line);
-            if (*param).num != 0 {
+            if php_zend_type_core::value_is_nonzero((*param).num) {
                 hash = hash.wrapping_add((*param).num as zend_ulong);
             }
         }
@@ -2265,7 +2265,7 @@ pub unsafe extern "C" fn phpdbg_hash_param(
                 .wrapping_add(
                     zend_hash_func((*param).method.name, strlen((*param).method.name)),
                 );
-            if (*param).num != 0 {
+            if php_zend_type_core::value_is_nonzero((*param).num) {
                 hash = hash.wrapping_add((*param).num as zend_ulong);
             }
         }
@@ -2304,7 +2304,7 @@ pub unsafe extern "C" fn phpdbg_match_param(
                         if lengths[0 as ::core::ffi::c_int as usize]
                             == lengths[1 as ::core::ffi::c_int as usize]
                         {
-                            if (*l).num == 0 && (*r).num == 0 || (*l).num == (*r).num {
+                            if php_zend_type_core::value_is_zero((*l).num) && php_zend_type_core::value_is_zero((*r).num) || (*l).num == (*r).num {
                                 return memcmp(
                                     (*l).file.name as *const ::core::ffi::c_void,
                                     (*r).file.name as *const ::core::ffi::c_void,
@@ -3858,7 +3858,7 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*stack).len == 0 {
+    if php_zend_type_core::value_is_zero((*stack).len) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,

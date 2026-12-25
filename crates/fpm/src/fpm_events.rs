@@ -638,7 +638,7 @@ unsafe extern "C" fn fpm_got_signal(
             }
             _ => {}
         }
-        if fpm_globals.is_child != 0 {
+        if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
             break;
         }
     };
@@ -934,7 +934,7 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
             NULL,
         );
     }
-    if err == 0 {
+    if php_zend_type_core::value_is_zero(err) {
         fpm_pctl_perform_idle_server_maintenance_heartbeat(
             ::core::ptr::null_mut::<fpm_event_s>(),
             0 as ::core::ffi::c_short,
@@ -973,7 +973,7 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         ms.tv_sec = ms.tv_usec as __time_t;
         q = fpm_event_queue_timer;
         while php_zend_type_core::ptr_is_present(q.is_null()) {
-            if !(ms.tv_sec != 0 || ms.tv_usec != 0) {
+            if !(php_zend_type_core::value_is_nonzero(ms.tv_sec) || php_zend_type_core::value_is_nonzero(ms.tv_usec)) {
                 ms = (*(*q).ev).timeout;
             } else if if (*(*q).ev).timeout.tv_sec == ms.tv_sec {
                 ((*(*q).ev).timeout.tv_usec < ms.tv_usec) as ::core::ffi::c_int
@@ -985,7 +985,7 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
             }
             q = (*q).next;
         }
-        if !(ms.tv_sec != 0 || ms.tv_usec != 0)
+        if !(php_zend_type_core::value_is_nonzero(ms.tv_sec) || php_zend_type_core::value_is_nonzero(ms.tv_usec))
             || (if ms.tv_sec == now.tv_sec {
                 (ms.tv_usec < now.tv_usec) as ::core::ffi::c_int
             } else {

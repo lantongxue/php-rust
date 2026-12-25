@@ -821,7 +821,7 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
     }
     proc_0 = *proc_p;
     fpm_scoreboard_proc_release(proc_p);
-    if (*child).slow_logged.tv_sec != 0 {
+    if php_zend_type_core::value_is_nonzero((*child).slow_logged.tv_sec) {
         if (*child).slow_logged.tv_sec != proc_0.accepted.tv_sec
             || (*child).slow_logged.tv_usec != proc_0.accepted.tv_usec
         {
@@ -833,7 +833,7 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
         > FPM_REQUEST_ACCEPTING as ::core::ffi::c_int as ::core::ffi::c_uint
         && ((proc_0.request_stage as ::core::ffi::c_uint)
             < FPM_REQUEST_END as ::core::ffi::c_int as ::core::ffi::c_uint
-            || track_finished != 0)
+            || php_zend_type_core::value_is_nonzero(track_finished))
     {
         let mut purified_script_filename: [::core::ffi::c_char; 512] = [0; 512];
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -843,7 +843,7 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
             tv.tv_sec -= 1;
             tv.tv_usec += 1000000 as __suseconds_t;
         }
-        if (*child).slow_logged.tv_sec == 0 as __time_t && slowlog_timeout != 0
+        if (*child).slow_logged.tv_sec == 0 as __time_t && php_zend_type_core::value_is_nonzero(slowlog_timeout)
             && proc_0.request_stage as ::core::ffi::c_uint
                 == FPM_REQUEST_EXECUTING as ::core::ffi::c_int as ::core::ffi::c_uint
             && tv.tv_sec >= slowlog_timeout as __time_t
@@ -881,7 +881,7 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
                 tv.tv_sec as ::core::ffi::c_int,
                 tv.tv_usec as ::core::ffi::c_int,
             );
-        } else if terminate_timeout != 0 && tv.tv_sec >= terminate_timeout as __time_t {
+        } else if php_zend_type_core::value_is_nonzero(terminate_timeout) && tv.tv_sec >= terminate_timeout as __time_t {
             str_purify_filename(
                 &raw mut purified_script_filename as *mut ::core::ffi::c_char,
                 &raw mut proc_0.script_filename as *mut ::core::ffi::c_char,

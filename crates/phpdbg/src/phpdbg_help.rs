@@ -2165,11 +2165,11 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
             && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '*' as i32
         {
-            if bold_escape_len != 0 {
-                in_bold = (in_bold == 0) as ::core::ffi::c_int;
+            if php_zend_type_core::value_is_nonzero(bold_escape_len) {
+                in_bold = (php_zend_type_core::value_is_zero(in_bold)) as ::core::ffi::c_int;
                 q = zend_mempcpy(
                     q as *mut ::core::ffi::c_void,
-                    (if in_bold != 0 { bold_on_escape } else { bold_off_escape })
+                    (if php_zend_type_core::value_is_nonzero(in_bold) { bold_on_escape } else { bold_off_escape })
                         as *const ::core::ffi::c_void,
                     bold_escape_len,
                 ) as *mut ::core::ffi::c_char;
@@ -2437,8 +2437,8 @@ pub unsafe extern "C" fn phpdbg_do_help_aliases(
                 len = ((20 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
                     .wrapping_sub((*c).name_len) as ::core::ffi::c_int;
                 c_sub = (*c).subs;
-                while (*c_sub).alias != 0 {
-                    if (*c_sub).alias != 0 {
+                while php_zend_type_core::value_is_nonzero((*c_sub).alias) {
+                    if php_zend_type_core::value_is_nonzero((*c_sub).alias) {
                         phpdbg_print(
                             P_WRITELN as ::core::ffi::c_int,
                             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2475,8 +2475,8 @@ pub unsafe extern "C" fn phpdbg_do_help_aliases(
     len = ((20 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
         .wrapping_sub((*c).name_len) as ::core::ffi::c_int;
     c_sub = (*c).subs;
-    while (*c_sub).alias != 0 {
-        if (*c_sub).alias != 0 {
+    while php_zend_type_core::value_is_nonzero((*c_sub).alias) {
+        if php_zend_type_core::value_is_nonzero((*c_sub).alias) {
             phpdbg_print(
                 P_WRITELN as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,

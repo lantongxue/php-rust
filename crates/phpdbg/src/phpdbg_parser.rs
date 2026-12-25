@@ -3129,7 +3129,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
                                 yyn = -yyn;
                                 current_block = 6804663370522722117;
                             } else {
-                                if yyerrstatus != 0 {
+                                if php_zend_type_core::value_is_nonzero(yyerrstatus) {
                                     yyerrstatus -= 1;
                                 }
                                 yystate = yyn as yy_state_fast_t;
@@ -3156,7 +3156,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
                         } else {
                             YYSYMBOL_YYUNDEF as ::core::ffi::c_int
                         }) as yysymbol_kind_t;
-                        if yyerrstatus == 0 {
+                        if php_zend_type_core::value_is_zero(yyerrstatus) {
                             phpdbg_nerrs += 1;
                             let mut yyctx: yypcontext_t = yypcontext_t {
                                 yyssp: yyssp,

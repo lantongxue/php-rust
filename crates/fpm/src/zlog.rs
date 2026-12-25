@@ -389,7 +389,7 @@ pub unsafe extern "C" fn zlog_set_fd(
 ) -> ::core::ffi::c_int {
     let mut old_fd: ::core::ffi::c_int = zlog_fd;
     zlog_fd = new_fd;
-    zlog_fd_is_stderr = is_stderr != 0;
+    zlog_fd_is_stderr = php_zend_type_core::value_is_nonzero(is_stderr);
     return old_fd;
 }
 #[no_mangle]
@@ -470,7 +470,7 @@ unsafe extern "C" fn zlog_buf_prefix(
 ) -> size_t {
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut len: size_t = 0 as size_t;
-    if use_syslog != 0 {
+    if php_zend_type_core::value_is_nonzero(use_syslog) {
         if zlog_level == ZLOG_DEBUG as ::core::ffi::c_int {
             len = len
                 .wrapping_add(
@@ -496,12 +496,12 @@ unsafe extern "C" fn zlog_buf_prefix(
                 );
         }
     } else {
-        if fpm_globals.is_child == 0 {
+        if php_zend_type_core::value_is_zero(fpm_globals.is_child) {
             gettimeofday(&raw mut tv, ::core::ptr::null_mut::<::core::ffi::c_void>());
             len = zlog_print_time(&raw mut tv, buf, buf_size);
         }
         if zlog_level == ZLOG_DEBUG as ::core::ffi::c_int {
-            if fpm_globals.is_child == 0 {
+            if php_zend_type_core::value_is_zero(fpm_globals.is_child) {
                 len = len
                     .wrapping_add(
                         ap_php_snprintf(
@@ -593,7 +593,7 @@ pub unsafe extern "C" fn vzlog(
             truncated = 1 as ::core::ffi::c_int;
         }
     }
-    if truncated == 0 {
+    if php_zend_type_core::value_is_zero(truncated) {
         if flags & ZLOG_HAVE_ERRNO != 0 {
             len = len
                 .wrapping_add(
@@ -610,7 +610,7 @@ pub unsafe extern "C" fn vzlog(
             }
         }
     }
-    if truncated != 0 {
+    if php_zend_type_core::value_is_nonzero(truncated) {
         len = zlog_truncate_buf(
             &raw mut buf as *mut ::core::ffi::c_char,
             if (zlog_limit as size_t) < buf_size {
@@ -647,7 +647,7 @@ pub unsafe extern "C" fn vzlog(
             ) as ssize_t;
         });
     }
-    if !zlog_fd_is_stderr && zlog_fd != -(1 as ::core::ffi::c_int) && launched == 0
+    if !zlog_fd_is_stderr && zlog_fd != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched)
         && flags & ZLOG_LEVEL_MASK >= ZLOG_NOTICE as ::core::ffi::c_int
     {
         ({
@@ -722,7 +722,7 @@ unsafe extern "C" fn zlog_stream_buf_alloc_ex(
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut size: size_t = if (*stream).buf.size != 0 {
+    let mut size: size_t = if php_zend_type_core::value_is_nonzero((*stream).buf.size) {
         (*stream).buf.size
     } else {
         (*stream).buf_init_size
@@ -1028,7 +1028,7 @@ unsafe extern "C" fn zlog_stream_buf_append(
     if zlog_stream_buf_copy_cstr(stream, str, available_len) < 0 as ssize_t {
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
-    if over_limit == 0 {
+    if php_zend_type_core::value_is_zero(over_limit) {
         return available_len as ssize_t;
     }
     if (*stream).wrap() != 0 {
@@ -1109,7 +1109,7 @@ unsafe extern "C" fn zlog_stream_init_internal(
         (*stream)
             .set_use_stderr(
                 (fd < 0 as ::core::ffi::c_int
-                    || fd != STDERR_FILENO && fd != STDOUT_FILENO && launched == 0
+                    || fd != STDERR_FILENO && fd != STDOUT_FILENO && php_zend_type_core::value_is_zero(launched)
                         && flags & ZLOG_LEVEL_MASK >= ZLOG_NOTICE as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
             );
@@ -1144,7 +1144,7 @@ pub unsafe extern "C" fn zlog_stream_set_decorating(
     mut stream: *mut zlog_stream,
     mut decorate: zlog_bool,
 ) {
-    if decorate != 0 {
+    if php_zend_type_core::value_is_nonzero(decorate) {
         (*stream).set_decorate(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     } else {
         (*stream).set_decorate(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
@@ -1246,7 +1246,7 @@ pub unsafe extern "C" fn zlog_stream_set_msg_prefix(
         (zlog_limit as size_t).wrapping_div(2 as size_t)
     };
     if (*stream).msg_prefix_len < len {
-        (*stream).msg_prefix = (if (*stream).msg_prefix_len != 0 {
+        (*stream).msg_prefix = (if php_zend_type_core::value_is_nonzero((*stream).msg_prefix_len) {
             realloc(
                 (*stream).msg_prefix as *mut ::core::ffi::c_void,
                 len.wrapping_add(1 as size_t),

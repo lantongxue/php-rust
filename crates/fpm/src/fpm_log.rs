@@ -2030,7 +2030,7 @@ pub unsafe extern "C" fn fpm_log_open(
                     (*(*wp).config).access_log,
                 );
             }
-            if reopen != 0 {
+            if php_zend_type_core::value_is_nonzero(reopen) {
                 dup2(fd, (*wp).log_fd);
                 close(fd);
                 fd = (*wp).log_fd;
@@ -2549,7 +2549,7 @@ pub unsafe extern "C" fn fpm_log_write(
                             let mut header: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
-                            if (*h).header_len == 0 {
+                            if php_zend_type_core::value_is_zero((*h).header_len) {
                                 h = zend_llist_get_next_ex(
                                     &raw mut (*sapi_headers).headers,
                                     &raw mut pos,
@@ -2599,7 +2599,7 @@ pub unsafe extern "C" fn fpm_log_write(
                                 break;
                             }
                         }
-                        if written == 0 {
+                        if php_zend_type_core::value_is_zero(written) {
                             zlog_stream_char(stream, '-' as i32 as ::core::ffi::c_char);
                         }
                     }

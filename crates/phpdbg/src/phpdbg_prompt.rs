@@ -4825,7 +4825,7 @@ pub unsafe extern "C" fn phpdbg_do_stdin(
     's_17: loop {
         phpdbg_globals.input_buflen += bytes;
         if !(phpdbg_globals.input_buflen <= 0 as ::core::ffi::c_int) {
-            if php_zend_type_core::ptr_is_present(sep.is_null()) && seplen != 0 {
+            if php_zend_type_core::ptr_is_present(sep.is_null()) && php_zend_type_core::value_is_nonzero(seplen) {
                 buf = &raw mut phpdbg_globals.input_buffer as *mut ::core::ffi::c_char;
                 let mut nl: *mut ::core::ffi::c_char = buf;
                 loop {
@@ -4867,7 +4867,7 @@ pub unsafe extern "C" fn phpdbg_do_stdin(
                     }
                     buf = buf.offset(1);
                     phpdbg_globals.input_buflen -= 1;
-                    if !(phpdbg_globals.input_buflen != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(phpdbg_globals.input_buflen)) {
                         break;
                     }
                 }
@@ -5943,7 +5943,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                     i = sapi_globals.request_info.argc;
                     loop {
                         i -= 1;
-                        if !(i != 0) {
+                        if !(php_zend_type_core::value_is_nonzero(i)) {
                             break;
                         }
                         _efree(
@@ -6460,7 +6460,7 @@ pub unsafe extern "C" fn phpdbg_do_info(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Variables  %d\0" as *const u8 as *const ::core::ffi::c_char,
-            if (*phpdbg_globals.ops).last_var != 0 {
+            if php_zend_type_core::value_is_nonzero((*phpdbg_globals.ops).last_var) {
                 (*phpdbg_globals.ops).last_var - 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int

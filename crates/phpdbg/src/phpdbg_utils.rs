@@ -3357,7 +3357,7 @@ pub unsafe extern "C" fn phpdbg_safe_class_lookup(
     mut ce: *mut *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
     if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER != 0 {
-        if php_zend_type_core::ptr_is_absent(name.is_null()) || name_length == 0 {
+        if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(name_length) {
             return FAILURE as ::core::ffi::c_int;
         }
         if *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -4133,7 +4133,7 @@ pub unsafe extern "C" fn phpdbg_check_caught_ex(
         let mut finally: uint32_t = (*(*op_array).try_catch_array.offset(i as isize))
             .finally_op;
         if op_num <= catch || op_num <= finally {
-            if finally != 0 {
+            if php_zend_type_core::value_is_nonzero(finally) {
                 return 1 as ::core::ffi::c_int != 0;
             }
             cur = (*op_array).opcodes.offset(catch as isize) as *mut zend_op;

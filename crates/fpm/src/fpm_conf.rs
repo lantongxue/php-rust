@@ -2533,7 +2533,7 @@ unsafe extern "C" fn fpm_conf_set_time(
     let mut len: ::core::ffi::c_int = strlen(val) as ::core::ffi::c_int;
     let mut suffix: ::core::ffi::c_char = 0;
     let mut seconds: ::core::ffi::c_int = 0;
-    if len == 0 {
+    if php_zend_type_core::value_is_zero(len) {
         return b"invalid time value\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
     }
@@ -3081,7 +3081,7 @@ unsafe extern "C" fn fpm_conf_set_array(
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         }
     }
-    if convert_to_bool != 0 {
+    if php_zend_type_core::value_is_nonzero(convert_to_bool) {
         let mut err: *mut ::core::ffi::c_char = fpm_conf_set_boolean(
             value,
             &raw mut subconf,
@@ -3093,7 +3093,7 @@ unsafe extern "C" fn fpm_conf_set_array(
             return err;
         }
         (*kv).value = strdup(
-            if b != 0 {
+            if php_zend_type_core::value_is_nonzero(b) {
                 b"1\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"0\0" as *const u8 as *const ::core::ffi::c_char
@@ -3419,7 +3419,7 @@ unsafe extern "C" fn fpm_evaluate_full_path(
             PHP_PREFIX.as_ptr()
         }) as *mut ::core::ffi::c_char;
     }
-    if expand != 0 {
+    if php_zend_type_core::value_is_nonzero(expand) {
         let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -3520,7 +3520,7 @@ unsafe extern "C" fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
             }
         }
         if (*(*wp).config).user.is_null() && geteuid() == 0
-            && fpm_globals.run_as_root == 0
+            && php_zend_type_core::value_is_zero(fpm_globals.run_as_root)
         {
             zlog_ex(
                 b"fpm_conf_process_all_pools\0" as *const u8
@@ -3927,7 +3927,7 @@ unsafe extern "C" fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
             }
         }
         if (*(*wp).config).request_terminate_timeout != 0 {
-            fpm_globals.heartbeat = if fpm_globals.heartbeat != 0 {
+            fpm_globals.heartbeat = if php_zend_type_core::value_is_nonzero(fpm_globals.heartbeat) {
                 if fpm_globals.heartbeat
                     < (*(*wp).config).request_terminate_timeout
                         * 1000 as ::core::ffi::c_int / 3 as ::core::ffi::c_int
@@ -3990,7 +3990,7 @@ unsafe extern "C" fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
                 }
                 close(fd);
             }
-            fpm_globals.heartbeat = if fpm_globals.heartbeat != 0 {
+            fpm_globals.heartbeat = if php_zend_type_core::value_is_nonzero(fpm_globals.heartbeat) {
                 if fpm_globals.heartbeat
                     < (*(*wp).config).request_slowlog_timeout
                         * 1000 as ::core::ffi::c_int / 3 as ::core::ffi::c_int
@@ -4470,7 +4470,7 @@ unsafe extern "C" fn fpm_conf_post_process(
             0 as ::core::ffi::c_int,
         );
     }
-    if fpm_global_config.daemonize == 0
+    if php_zend_type_core::value_is_zero(fpm_global_config.daemonize)
         && 0 as ::core::ffi::c_int > fpm_stdio_save_original_stderr()
     {
         return -(1 as ::core::ffi::c_int);
@@ -5151,7 +5151,7 @@ unsafe extern "C" fn fpm_conf_load_ini_file(
             &raw mut error as *mut ::core::ffi::c_void,
         ) as ::core::ffi::c_int;
         ini_filename = filename;
-        if error != 0 || tmp == FAILURE as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero(error) || tmp == FAILURE as ::core::ffi::c_int {
             if php_zend_type_core::ptr_is_present(ini_include.is_null()) {
                 free(ini_include as *mut ::core::ffi::c_void);
                 ini_include = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5174,7 +5174,7 @@ unsafe extern "C" fn fpm_conf_load_ini_file(
                 tmp_0,
                 &raw mut error as *mut ::core::ffi::c_void,
             );
-            if error != 0 {
+            if php_zend_type_core::value_is_nonzero(error) {
                 free(tmp_0 as *mut ::core::ffi::c_void);
                 ini_recursion -= 1;
                 close(fd);
@@ -5242,7 +5242,7 @@ unsafe extern "C" fn fpm_conf_dump() {
         1721 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tlog_buffering = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if fpm_global_config.log_buffering != 0 {
+        if php_zend_type_core::value_is_nonzero(fpm_global_config.log_buffering) {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"no\0" as *const u8 as *const ::core::ffi::c_char
@@ -5314,7 +5314,7 @@ unsafe extern "C" fn fpm_conf_dump() {
         1733 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tdaemonize = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if fpm_global_config.daemonize != 0 {
+        if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize) {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"no\0" as *const u8 as *const ::core::ffi::c_char
@@ -5889,7 +5889,7 @@ pub unsafe extern "C" fn fpm_conf_init_main(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if test_conf != 0 {
+    if php_zend_type_core::value_is_nonzero(test_conf) {
         let mut wp: *mut fpm_worker_pool_s = fpm_worker_all_pools;
         while php_zend_type_core::ptr_is_present(wp.is_null()) {
             if !fpm_unix_test_config(wp) {

@@ -2923,7 +2923,7 @@ pub unsafe extern "C" fn phpdbg_list_file(
         let mut buffer: *mut ::core::ffi::c_char = (*data)
             .buf
             .offset(linestart as isize);
-        if highlight == 0 {
+        if php_zend_type_core::value_is_zero(highlight) {
             phpdbg_print(
                 P_WRITE as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2952,7 +2952,7 @@ pub unsafe extern "C" fn phpdbg_list_file(
             );
         }
         if *buffer.offset(linelen as isize).offset(-(1 as ::core::ffi::c_int as isize))
-            as ::core::ffi::c_int != '\n' as i32 || linelen == 0
+            as ::core::ffi::c_int != '\n' as i32 || php_zend_type_core::value_is_zero(linelen)
         {
             phpdbg_out_internal(
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,

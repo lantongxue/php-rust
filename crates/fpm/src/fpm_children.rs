@@ -587,12 +587,12 @@ unsafe extern "C" fn fpm_child_close(
     mut in_event_loop: ::core::ffi::c_int,
 ) {
     if (*child).fd_stdout != -(1 as ::core::ffi::c_int) {
-        if in_event_loop != 0 {
+        if php_zend_type_core::value_is_nonzero(in_event_loop) {
             (*child).postponed_free = true_0 != 0;
             fpm_event_fire(&raw mut (*child).ev_stdout);
         }
         if (*child).fd_stdout != -(1 as ::core::ffi::c_int) {
-            if in_event_loop != 0 {
+            if php_zend_type_core::value_is_nonzero(in_event_loop) {
                 fpm_event_del(&raw mut (*child).ev_stdout);
             }
             close((*child).fd_stdout);
@@ -600,19 +600,19 @@ unsafe extern "C" fn fpm_child_close(
         }
     }
     if (*child).fd_stderr != -(1 as ::core::ffi::c_int) {
-        if in_event_loop != 0 {
+        if php_zend_type_core::value_is_nonzero(in_event_loop) {
             (*child).postponed_free = true_0 != 0;
             fpm_event_fire(&raw mut (*child).ev_stderr);
         }
         if (*child).fd_stderr != -(1 as ::core::ffi::c_int) {
-            if in_event_loop != 0 {
+            if php_zend_type_core::value_is_nonzero(in_event_loop) {
                 fpm_event_del(&raw mut (*child).ev_stderr);
             }
             close((*child).fd_stderr);
             (*child).fd_stderr = -(1 as ::core::ffi::c_int);
         }
     }
-    if in_event_loop != 0 && (*child).postponed_free as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(in_event_loop) && (*child).postponed_free as ::core::ffi::c_int != 0 {
         fpm_event_set(
             &raw mut (*child).ev_free,
             -(1 as ::core::ffi::c_int),
@@ -827,7 +827,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                 tv2.tv_sec -= 1;
                 tv2.tv_usec += 1000000 as __suseconds_t;
             }
-            if restart_child != 0 {
+            if php_zend_type_core::value_is_nonzero(restart_child) {
                 if fpm_pctl_can_spawn_children() == 0 {
                     severity = ZLOG_DEBUG as ::core::ffi::c_int;
                 }
@@ -882,7 +882,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                         i += 1;
                     }
                 }
-                if restart_condition != 0 {
+                if php_zend_type_core::value_is_nonzero(restart_condition) {
                     zlog_ex(
                         b"fpm_children_bury\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -899,7 +899,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                     );
                 }
             }
-            if !(restart_child != 0) {
+            if !(php_zend_type_core::value_is_nonzero(restart_child)) {
                 continue;
             }
             fpm_children_make(
@@ -908,7 +908,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                 1 as ::core::ffi::c_int,
                 0 as ::core::ffi::c_int,
             );
-            if fpm_globals.is_child != 0 {
+            if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
                 break;
             }
         } else if fpm_globals.parent_pid == 1 as ::core::ffi::c_int {
@@ -998,13 +998,13 @@ pub unsafe extern "C" fn fpm_children_make(
     let mut max: ::core::ffi::c_int = 0;
     static mut warned: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*(*wp).config).pm == PM_STYLE_DYNAMIC as ::core::ffi::c_int {
-        if in_event_loop == 0 {
+        if php_zend_type_core::value_is_zero(in_event_loop) {
             max = (*(*wp).config).pm_start_servers;
         } else {
             max = (*wp).running_children + nb_to_spawn;
         }
     } else if (*(*wp).config).pm == PM_STYLE_ONDEMAND as ::core::ffi::c_int {
-        if in_event_loop == 0 {
+        if php_zend_type_core::value_is_zero(in_event_loop) {
             max = 0 as ::core::ffi::c_int;
         } else {
             max = (*wp).running_children + nb_to_spawn;
@@ -1076,7 +1076,7 @@ pub unsafe extern "C" fn fpm_children_make(
                 zlog_ex(
                     b"fpm_children_make\0" as *const u8 as *const ::core::ffi::c_char,
                     487 as ::core::ffi::c_int,
-                    if is_debug != 0 {
+                    if php_zend_type_core::value_is_nonzero(is_debug) {
                         ZLOG_DEBUG as ::core::ffi::c_int
                     } else {
                         ZLOG_NOTICE as ::core::ffi::c_int
@@ -1089,7 +1089,7 @@ pub unsafe extern "C" fn fpm_children_make(
             }
         }
     }
-    if warned == 0 && fpm_global_config.process_max > 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_zero(warned) && fpm_global_config.process_max > 0 as ::core::ffi::c_int
         && fpm_globals.running_children >= fpm_global_config.process_max
     {
         if (*wp).running_children < max {
@@ -1159,8 +1159,8 @@ pub unsafe extern "C" fn fpm_children_create_initial(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_children_init_main() -> ::core::ffi::c_int {
-    if fpm_global_config.emergency_restart_threshold != 0
-        && fpm_global_config.emergency_restart_interval != 0
+    if php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_threshold)
+        && php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_interval)
     {
         last_faults = malloc(
             (::core::mem::size_of::<time_t>() as size_t)

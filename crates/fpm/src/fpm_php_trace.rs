@@ -2185,7 +2185,7 @@ unsafe extern "C" fn fpm_php_trace_dump(
         return -(1 as ::core::ffi::c_int);
     }
     execute_data = l;
-    while execute_data != 0 {
+    while php_zend_type_core::value_is_nonzero(execute_data) {
         let mut function: ::core::ffi::c_long = 0;
         let mut function_name: ::core::ffi::c_long = 0;
         let mut file_name: ::core::ffi::c_long = 0;
@@ -2201,7 +2201,7 @@ unsafe extern "C" fn fpm_php_trace_dump(
             return -(1 as ::core::ffi::c_int);
         }
         function = l;
-        if function != 0
+        if php_zend_type_core::value_is_nonzero(function)
             && 0 as usize
                 == function as usize
                     & (::core::mem::size_of::<::core::ffi::c_long>() as usize)
@@ -2286,7 +2286,7 @@ unsafe extern "C" fn fpm_php_trace_dump(
         }
         prev = l;
         execute_data = prev;
-        while prev != 0 {
+        while php_zend_type_core::value_is_nonzero(prev) {
             let mut type_0: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
             if 0 as ::core::ffi::c_int
                 > fpm_trace_get_long(
@@ -2298,7 +2298,7 @@ unsafe extern "C" fn fpm_php_trace_dump(
                 return -(1 as ::core::ffi::c_int);
             }
             function = l;
-            if !(function != 0
+            if !(php_zend_type_core::value_is_nonzero(function)
                 && 0 as usize
                     == function as usize
                         & (::core::mem::size_of::<::core::ffi::c_long>() as usize)
@@ -2349,7 +2349,7 @@ unsafe extern "C" fn fpm_php_trace_dump(
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
-                if l != 0
+                if php_zend_type_core::value_is_nonzero(l)
                     && 0 as usize
                         == l as usize
                             & (::core::mem::size_of::<::core::ffi::c_long>() as usize)

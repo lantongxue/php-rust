@@ -2862,7 +2862,7 @@ unsafe extern "C" fn phpdbg_append_individual_arg(
     let mut arg_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if i != 0 {
+    if php_zend_type_core::value_is_nonzero(i) {
         smart_str_appends(s, b", \0" as *const u8 as *const ::core::ffi::c_char);
     }
     if i < (*func).common.num_args {
@@ -2993,7 +2993,7 @@ pub unsafe extern "C" fn phpdbg_restore_frame() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
-    let mut execute_data: *mut zend_execute_data = if phpdbg_globals.frame.num != 0 {
+    let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero(phpdbg_globals.frame.num) {
         phpdbg_globals.frame.execute_data
     } else {
         executor_globals.current_execute_data as *mut zend_execute_data
@@ -3193,13 +3193,13 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 argstmp = _z;
-                if j != 0 {
+                if php_zend_type_core::value_is_nonzero(j) {
                     phpdbg_out_internal(
                         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                         b", \0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                if m != 0 && j < m {
+                if php_zend_type_core::value_is_nonzero(m) && j < m {
                     let mut arg_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();

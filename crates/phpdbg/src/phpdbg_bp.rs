@@ -5241,7 +5241,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
         filename: ::core::ptr::null::<::core::ffi::c_char>(),
         line: 0,
     };
-    if path_len == 0 {
+    if php_zend_type_core::value_is_zero(path_len) {
         if !tsrm_realpath(path, &raw mut realpath as *mut ::core::ffi::c_char).is_null()
         {
             path = &raw mut realpath as *mut ::core::ffi::c_char;
@@ -5436,7 +5436,7 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break_ex(
             .offset(
                 (filelen as size_t).wrapping_sub((*cur).len).wrapping_sub(1 as size_t)
                     as isize,
-            ) as ::core::ffi::c_int == '/' as i32 || WIN32_PATH_CHECK != 0)
+            ) as ::core::ffi::c_int == '/' as i32 || php_zend_type_core::value_is_nonzero(WIN32_PATH_CHECK))
         || filelen as size_t == (*cur).len)
         && memcmp(
             file.offset(filelen as isize).offset(-((*cur).len as isize))

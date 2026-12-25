@@ -3586,7 +3586,7 @@ unsafe extern "C" fn phpdbg_change_watchpoint_access(
         (*watch).addr.ptr,
     );
     let mut size: size_t = phpdbg_get_total_page_size((*watch).addr.ptr, (*watch).size);
-    if phpdbg_globals.watch_userfaultfd != 0 {
+    if php_zend_type_core::value_is_nonzero(phpdbg_globals.watch_userfaultfd) {
         let mut range: uffdio_range = uffdio_range {
             start: page_addr as uintptr_t as __u64,
             len: size as __u64,
@@ -6333,7 +6333,7 @@ pub unsafe extern "C" fn phpdbg_reenable_memory_watches() {
                     < ((*watch).addr.ptr as *mut ::core::ffi::c_char)
                         .offset((*watch).size as isize)
                 {
-                    if phpdbg_globals.watch_userfaultfd != 0 {
+                    if php_zend_type_core::value_is_nonzero(phpdbg_globals.watch_userfaultfd) {
                         let mut protect: uffdio_writeprotect = uffdio_writeprotect {
                             range: uffdio_range {
                                 start: page as __u64,
@@ -7236,7 +7236,7 @@ pub unsafe extern "C" fn phpdbg_destroy_watchpoints() {
         _p = _p.offset(1);
     }
     phpdbg_purge_watchpoint_tree();
-    if phpdbg_globals.watch_userfaultfd != 0 {
+    if php_zend_type_core::value_is_nonzero(phpdbg_globals.watch_userfaultfd) {
         pthread_cancel(phpdbg_globals.watch_userfault_thread);
         close(phpdbg_globals.watch_userfaultfd);
     }

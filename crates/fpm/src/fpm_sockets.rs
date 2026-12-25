@@ -696,7 +696,7 @@ unsafe extern "C" fn fpm_array_push(
         ::core::ffi::c_void,
     >();
     if (*a).used == (*a).allocated {
-        let mut new_allocated: size_t = if (*a).allocated != 0 {
+        let mut new_allocated: size_t = if php_zend_type_core::value_is_nonzero((*a).allocated) {
             (*a).allocated.wrapping_mul(2 as size_t)
         } else {
             20 as size_t
@@ -737,7 +737,7 @@ unsafe extern "C" fn fpm_sockets_get_env_name(
     mut envname_length: size_t,
     mut idx: ::core::ffi::c_uint,
 ) {
-    if idx == 0 {
+    if php_zend_type_core::value_is_zero(idx) {
         strcpy(envname, b"FPM_SOCKETS\0" as *const u8 as *const ::core::ffi::c_char);
     } else {
         ap_php_snprintf(
@@ -779,7 +779,7 @@ unsafe extern "C" fn fpm_sockets_cleanup(
             );
             socket_set_buf = (if i
                 .wrapping_rem(FPM_ENV_SOCKET_SET_SIZE as ::core::ffi::c_uint)
-                == 0 as ::core::ffi::c_uint && i != 0
+                == 0 as ::core::ffi::c_uint && php_zend_type_core::value_is_nonzero(i)
             {
                 1 as ::core::ffi::c_int
             } else {
@@ -788,7 +788,7 @@ unsafe extern "C" fn fpm_sockets_cleanup(
             tmpenv_value = realloc(
                 env_value as *mut ::core::ffi::c_void,
                 ((p
-                    + (if p != 0 {
+                    + (if php_zend_type_core::value_is_nonzero(p) {
                         1 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
@@ -818,7 +818,7 @@ unsafe extern "C" fn fpm_sockets_cleanup(
                     socket_set[socket_set_count as usize] = (p as ::core::ffi::c_uint)
                         .wrapping_add(socket_set_buf);
                     socket_set_count = socket_set_count.wrapping_add(1);
-                    if i != 0 {
+                    if php_zend_type_core::value_is_nonzero(i) {
                         *env_value
                             .offset(p as isize)
                             .offset(1 as ::core::ffi::c_int as isize) = 0
@@ -829,7 +829,7 @@ unsafe extern "C" fn fpm_sockets_cleanup(
                     += sprintf(
                         env_value.offset(p as isize).offset(socket_set_buf as isize),
                         b"%s%s=%s\0" as *const u8 as *const ::core::ffi::c_char,
-                        if p != 0 && socket_set_buf == 0 {
+                        if php_zend_type_core::value_is_nonzero(p) && php_zend_type_core::value_is_zero(socket_set_buf) {
                             b",\0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char

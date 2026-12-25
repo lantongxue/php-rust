@@ -2152,7 +2152,7 @@ pub unsafe extern "C" fn phpdbg_output_err_buf(
         strfmt,
         args_0.as_va_list(),
     );
-    phpdbg_globals.err_buf.active = errbuf_active != 0;
+    phpdbg_globals.err_buf.active = php_zend_type_core::value_is_nonzero(errbuf_active);
     phpdbg_free_err_buf();
     return len;
 }

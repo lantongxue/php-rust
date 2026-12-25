@@ -176,7 +176,7 @@ pub unsafe extern "C" fn phpdbg_btree_find(
         }
         let fresh1 = i;
         i = i - 1;
-        if !(fresh1 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh1)) {
             break;
         }
     }
@@ -224,7 +224,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
                 loop {
                     let fresh2 = i;
                     i = i - 1;
-                    if !(fresh2 != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(fresh2)) {
                         break;
                     }
                     branch = (*branch)
@@ -246,7 +246,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
             loop {
                 let fresh3 = i;
                 i = i - 1;
-                if !(fresh3 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh3)) {
                     break;
                 }
                 branch = (*branch)
@@ -258,7 +258,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
         }
         let fresh4 = i;
         i = i - 1;
-        if !(fresh4 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh4)) {
             break;
         }
     }
@@ -310,7 +310,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
             as *mut *mut phpdbg_btree_branch;
         let fresh7 = i;
         i = i - 1;
-        if !(fresh7 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh7)) {
             break;
         }
     }
@@ -516,7 +516,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
             node = node.offset(1);
             let fresh8 = i;
             i = i - 1;
-            if !(fresh8 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh8)) {
                 break;
             }
         }
@@ -575,7 +575,7 @@ pub unsafe extern "C" fn phpdbg_btree_delete(
         }
         let fresh5 = i;
         i = i - 1;
-        if !(fresh5 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh5)) {
             break;
         }
     }
@@ -592,12 +592,12 @@ pub unsafe extern "C" fn phpdbg_btree_delete(
             == last_dual_branch.offset(1 as ::core::ffi::c_int as isize)
         {
             let mut original_branch: *mut phpdbg_btree_branch = (*last_dual_branch)
-                .branches[(last_dual_branch_branch == 0) as ::core::ffi::c_int as usize];
+                .branches[(php_zend_type_core::value_is_zero(last_dual_branch_branch)) as ::core::ffi::c_int as usize];
             memcpy(
                 last_dual_branch.offset(1 as ::core::ffi::c_int as isize)
                     as *mut ::core::ffi::c_void,
                 (*last_dual_branch)
-                    .branches[(last_dual_branch_branch == 0) as ::core::ffi::c_int
+                    .branches[(php_zend_type_core::value_is_zero(last_dual_branch_branch)) as ::core::ffi::c_int
                     as usize] as *const ::core::ffi::c_void,
                 ((i_last_dual_branch + 1 as ::core::ffi::c_int) as size_t)
                     .wrapping_mul(
@@ -607,26 +607,26 @@ pub unsafe extern "C" fn phpdbg_btree_delete(
             if (*tree).persistent as ::core::ffi::c_int != 0 {
                 free(
                     (*last_dual_branch)
-                        .branches[(last_dual_branch_branch == 0) as ::core::ffi::c_int
+                        .branches[(php_zend_type_core::value_is_zero(last_dual_branch_branch)) as ::core::ffi::c_int
                         as usize] as *mut ::core::ffi::c_void,
                 );
             } else {
                 _efree(
                     (*last_dual_branch)
-                        .branches[(last_dual_branch_branch == 0) as ::core::ffi::c_int
+                        .branches[(php_zend_type_core::value_is_zero(last_dual_branch_branch)) as ::core::ffi::c_int
                         as usize] as *mut ::core::ffi::c_void,
                 );
             };
             (*last_dual_branch)
-                .branches[(last_dual_branch_branch == 0) as ::core::ffi::c_int
+                .branches[(php_zend_type_core::value_is_zero(last_dual_branch_branch)) as ::core::ffi::c_int
                 as usize] = last_dual_branch.offset(1 as ::core::ffi::c_int as isize);
             branch = (*last_dual_branch)
-                .branches[(last_dual_branch_branch == 0) as ::core::ffi::c_int as usize];
+                .branches[(php_zend_type_core::value_is_zero(last_dual_branch_branch)) as ::core::ffi::c_int as usize];
             i = i_last_dual_branch;
             loop {
                 let fresh6 = i;
                 i = i - 1;
-                if !(fresh6 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh6)) {
                     break;
                 }
                 // Round 550 hand fix: C computes the branch index
@@ -674,7 +674,7 @@ pub unsafe extern "C" fn phpdbg_btree_clean_recursive(
     loop {
         let fresh0 = depth;
         depth = depth.wrapping_sub(1);
-        if !(fresh0 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
         let mut use_branch: bool = branch.offset(1 as ::core::ffi::c_int as isize)
@@ -710,7 +710,7 @@ pub unsafe extern "C" fn phpdbg_btree_branch_dump(
     if php_zend_type_core::ptr_is_present(branch.is_null()) {
         let fresh9 = depth;
         depth = depth.wrapping_sub(1);
-        if fresh9 != 0 {
+        if php_zend_type_core::value_is_nonzero(fresh9) {
             phpdbg_btree_branch_dump(
                 (*branch).branches[0 as ::core::ffi::c_int as usize],
                 depth,

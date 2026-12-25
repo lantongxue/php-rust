@@ -481,7 +481,7 @@ unsafe extern "C" fn fd_set_blocked(
     if flags < 0 as ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
-    if blocked != 0 {
+    if php_zend_type_core::value_is_nonzero(blocked) {
         flags &= !O_NONBLOCK;
     } else {
         flags |= O_NONBLOCK;
@@ -524,8 +524,8 @@ pub unsafe extern "C" fn fpm_stdio_init_main() -> ::core::ffi::c_int {
 }
 #[inline]
 unsafe extern "C" fn fpm_use_error_log() -> ::core::ffi::c_int {
-    if fpm_global_config.daemonize != 0
-        || isatty(STDERR_FILENO) == 0 && fpm_globals.force_stderr == 0
+    if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize)
+        || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero(fpm_globals.force_stderr)
     {
         return 1 as ::core::ffi::c_int;
     }
@@ -586,7 +586,7 @@ pub unsafe extern "C" fn fpm_stdio_restore_original_stderr(
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return -(1 as ::core::ffi::c_int);
-        } else if close_after_restore != 0 {
+        } else if php_zend_type_core::value_is_nonzero(close_after_restore) {
             close(fd_stderr_original);
         }
     }
@@ -668,13 +668,13 @@ unsafe extern "C" fn fpm_stdio_child_said(
     }
     child = arg as *mut fpm_child_s;
     is_stdout = (fd == (*child).fd_stdout) as ::core::ffi::c_int;
-    if is_stdout != 0 {
+    if php_zend_type_core::value_is_nonzero(is_stdout) {
         event = &raw mut (*child).ev_stdout;
     } else {
         event = &raw mut (*child).ev_stderr;
     }
     create_log_stream = php_zend_type_core::ptr_is_absent((*child).log_stream.is_null()) as ::core::ffi::c_int;
-    if create_log_stream != 0 {
+    if php_zend_type_core::value_is_nonzero(create_log_stream) {
         (*child).log_stream = malloc(::core::mem::size_of::<zlog_stream>() as size_t)
             as *mut zlog_stream;
         log_stream = (*child).log_stream;
@@ -693,7 +693,7 @@ unsafe extern "C" fn fpm_stdio_child_said(
             STREAM_SET_MSG_PREFIX_FMT.as_ptr(),
             (*(*(*child).wp).config).name,
             (*child).pid,
-            if is_stdout != 0 {
+            if php_zend_type_core::value_is_nonzero(is_stdout) {
                 b"stdout\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"stderr\0" as *const u8 as *const ::core::ffi::c_char
@@ -713,7 +713,7 @@ unsafe extern "C" fn fpm_stdio_child_said(
                 STREAM_SET_MSG_PREFIX_FMT.as_ptr(),
                 (*(*(*child).wp).config).name,
                 (*child).pid,
-                if is_stdout != 0 {
+                if php_zend_type_core::value_is_nonzero(is_stdout) {
                     b"stdout\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"stderr\0" as *const u8 as *const ::core::ffi::c_char
@@ -837,8 +837,8 @@ unsafe extern "C" fn fpm_stdio_child_said(
             }
         }
     }
-    if read_fail != 0 {
-        if create_log_stream != 0 {
+    if php_zend_type_core::value_is_nonzero(read_fail) {
+        if php_zend_type_core::value_is_nonzero(create_log_stream) {
             zlog_stream_set_msg_suffix(
                 log_stream,
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -854,7 +854,7 @@ unsafe extern "C" fn fpm_stdio_child_said(
                 b"unable to read what child %d said into %s\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*child).pid,
-                if is_stdout != 0 {
+                if php_zend_type_core::value_is_nonzero(is_stdout) {
                     b"stdout\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"stderr\0" as *const u8 as *const ::core::ffi::c_char
@@ -863,7 +863,7 @@ unsafe extern "C" fn fpm_stdio_child_said(
         }
         fpm_event_del(event);
         (*child).postponed_free = true_0 != 0;
-        if is_stdout != 0 {
+        if php_zend_type_core::value_is_nonzero(is_stdout) {
             close((*child).fd_stdout);
             (*child).fd_stdout = -(1 as ::core::ffi::c_int);
         } else {
@@ -1032,7 +1032,7 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if reopen != 0 {
+    if php_zend_type_core::value_is_nonzero(reopen) {
         dup2(fd, fpm_globals.error_log_fd);
         close(fd);
         fd = fpm_globals.error_log_fd;

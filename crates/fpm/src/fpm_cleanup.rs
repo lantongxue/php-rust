@@ -66,7 +66,7 @@ pub unsafe extern "C" fn fpm_cleanups_run(mut type_0: ::core::ffi::c_int) {
     loop {
         let fresh0 = cl;
         cl = cl - 1;
-        if !(fresh0 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
         if (*c).type_0 & type_0 != 0 {
@@ -102,7 +102,7 @@ unsafe extern "C" fn fpm_array_push(
         ::core::ffi::c_void,
     >();
     if (*a).used == (*a).allocated {
-        let mut new_allocated: size_t = if (*a).allocated != 0 {
+        let mut new_allocated: size_t = if php_zend_type_core::value_is_nonzero((*a).allocated) {
             (*a).allocated.wrapping_mul(2 as size_t)
         } else {
             20 as size_t

@@ -901,7 +901,7 @@ pub unsafe extern "C" fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
         }
         wp = (*wp).next;
     }
-    if alive_children != 0 {
+    if php_zend_type_core::value_is_nonzero(alive_children) {
         zlog_ex(
             b"fpm_pctl_kill_all\0" as *const u8 as *const ::core::ffi::c_char,
             174 as ::core::ffi::c_int,
@@ -914,7 +914,7 @@ pub unsafe extern "C" fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
 unsafe extern "C" fn fpm_pctl_action_next() {
     let mut sig: ::core::ffi::c_int = 0;
     let mut timeout: ::core::ffi::c_int = 0;
-    if fpm_globals.running_children == 0 {
+    if php_zend_type_core::value_is_zero(fpm_globals.running_children) {
         fpm_pctl_action_last();
     }
     if fpm_signal_sent == 0 as ::core::ffi::c_int {
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     if fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
-    if fpm_globals.running_children == 0 {
+    if php_zend_type_core::value_is_zero(fpm_globals.running_children) {
         fpm_pctl(
             FPM_PCTL_STATE_UNSPECIFIED as ::core::ffi::c_int,
             FPM_PCTL_ACTION_LAST_CHILD_EXITED as ::core::ffi::c_int,
@@ -1091,7 +1091,7 @@ unsafe extern "C" fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
         let mut slowlog_timeout: ::core::ffi::c_int = (*(*wp).config)
             .request_slowlog_timeout;
         let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
-        if terminate_timeout != 0 || slowlog_timeout != 0 {
+        if php_zend_type_core::value_is_nonzero(terminate_timeout) || php_zend_type_core::value_is_nonzero(slowlog_timeout) {
             child = (*wp).children;
             while php_zend_type_core::ptr_is_present(child.is_null()) {
                 fpm_request_check_timed_out(
@@ -1222,7 +1222,7 @@ unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut time
                     (*wp).idle_spawn_rate = 1 as ::core::ffi::c_int;
                 } else if idle < (*(*wp).config).pm_min_spare_servers {
                     if (*wp).running_children >= (*(*wp).config).pm_max_children {
-                        if (*wp).warn_max_children == 0 && php_zend_type_core::ptr_is_absent((*wp).shared.is_null()) {
+                        if php_zend_type_core::value_is_zero((*wp).warn_max_children) && php_zend_type_core::ptr_is_absent((*wp).shared.is_null()) {
                             fpm_scoreboard_update(
                                 0 as ::core::ffi::c_int,
                                 0 as ::core::ffi::c_int,
@@ -1278,7 +1278,7 @@ unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut time
                             (*(*wp).config).pm_max_children - (*wp).running_children
                         };
                         if children_to_fork <= 0 as ::core::ffi::c_int {
-                            if (*wp).warn_max_children == 0 && php_zend_type_core::ptr_is_absent((*wp).shared.is_null()) {
+                            if php_zend_type_core::value_is_zero((*wp).warn_max_children) && php_zend_type_core::ptr_is_absent((*wp).shared.is_null()) {
                                 fpm_scoreboard_update(
                                     0 as ::core::ffi::c_int,
                                     0 as ::core::ffi::c_int,
@@ -1312,7 +1312,7 @@ unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut time
                                 children_to_fork,
                                 1 as ::core::ffi::c_int,
                             );
-                            if fpm_globals.is_child != 0 {
+                            if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
                                 return;
                             }
                             zlog_ex(
@@ -1417,7 +1417,7 @@ pub unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
         fpm_clock_get(&raw mut now);
         if fpm_pctl_can_spawn_children() != 0 {
             fpm_pctl_perform_idle_server_maintenance(&raw mut now);
-            if fpm_globals.is_child != 0 {
+            if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
                 return;
             }
         }
@@ -1455,7 +1455,7 @@ pub unsafe extern "C" fn fpm_pctl_on_socket_accept(
     }
     (*wp).socket_event_set = 0 as ::core::ffi::c_int;
     if (*wp).running_children >= (*(*wp).config).pm_max_children {
-        if (*wp).warn_max_children == 0 && php_zend_type_core::ptr_is_absent((*wp).shared.is_null()) {
+        if php_zend_type_core::value_is_zero((*wp).warn_max_children) && php_zend_type_core::ptr_is_absent((*wp).shared.is_null()) {
             fpm_scoreboard_update(
                 0 as ::core::ffi::c_int,
                 0 as ::core::ffi::c_int,
@@ -1496,7 +1496,7 @@ pub unsafe extern "C" fn fpm_pctl_on_socket_accept(
         1 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
-    if fpm_globals.is_child != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
         return;
     }
     zlog_ex(

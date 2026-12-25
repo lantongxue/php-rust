@@ -2011,7 +2011,7 @@ pub unsafe extern "C" fn phpdbg_do_set_pagination(
     } else {
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
-                if (*param).num != 0 {
+                if php_zend_type_core::value_is_nonzero((*param).num) {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_HAS_PAGINATION) as uint64_t;
                 } else {
@@ -2137,7 +2137,7 @@ pub unsafe extern "C" fn phpdbg_do_set_breaks(
     } else {
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
-                if (*param).num != 0 {
+                if php_zend_type_core::value_is_nonzero((*param).num) {
                     phpdbg_enable_breakpoints();
                 } else {
                     phpdbg_disable_breakpoints();
@@ -2250,7 +2250,7 @@ pub unsafe extern "C" fn phpdbg_do_set_colors(
     } else {
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
-                if (*param).num != 0 {
+                if php_zend_type_core::value_is_nonzero((*param).num) {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_COLOURED) as uint64_t;
                 } else {
@@ -2291,7 +2291,7 @@ pub unsafe extern "C" fn phpdbg_do_set_quiet(
     } else {
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
-                if (*param).num != 0 {
+                if php_zend_type_core::value_is_nonzero((*param).num) {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_QUIET) as uint64_t;
                 } else {
@@ -2401,7 +2401,7 @@ pub unsafe extern "C" fn phpdbg_do_set_refcount(
     } else {
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
-                if (*param).num != 0 {
+                if php_zend_type_core::value_is_nonzero((*param).num) {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_SHOW_REFCOUNTS) as uint64_t;
                 } else {

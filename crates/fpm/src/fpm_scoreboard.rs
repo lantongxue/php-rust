@@ -629,7 +629,7 @@ unsafe extern "C" fn fpm_spinlock(
     mut lock: *mut atomic_t,
     mut try_once: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if try_once != 0 {
+    if php_zend_type_core::value_is_nonzero(try_once) {
         return if // Stable equivalent of the nightly atomic_cxchg intrinsic
                 // (C __sync_bool_compare_and_swap, fpm_atomic.h).
                 ::core::sync::atomic::AtomicU64::from_ptr(lock)
@@ -1035,7 +1035,7 @@ pub unsafe extern "C" fn fpm_scoreboard_acquire(
     let mut retries: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     loop {
         fpm_spinlock(&raw mut (*s).c2rust_unnamed.lock, 1 as ::core::ffi::c_int);
-        if (*s).writer_active == 0 {
+        if php_zend_type_core::value_is_zero((*s).writer_active) {
             (*s).reader_count = (*s).reader_count.wrapping_add(1 as ::core::ffi::c_uint);
             ::core::ptr::write_volatile(
                 &mut (*s).c2rust_unnamed.lock as *mut atomic_t,
@@ -1092,7 +1092,7 @@ pub unsafe extern "C" fn fpm_scoreboard_copy(
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard_get();
     }
-    if copy_procs != 0 {
+    if php_zend_type_core::value_is_nonzero(copy_procs) {
         scoreboard_size = ::core::mem::size_of::<fpm_scoreboard_s>() as usize as size_t;
         scoreboard_nprocs_size = (::core::mem::size_of::<fpm_scoreboard_proc_s>()
             as usize)
@@ -1125,7 +1125,7 @@ pub unsafe extern "C" fn fpm_scoreboard_copy(
         return ::core::ptr::null_mut::<fpm_scoreboard_s>();
     }
     *scoreboard_copy = *scoreboard;
-    if copy_procs != 0 {
+    if php_zend_type_core::value_is_nonzero(copy_procs) {
         mem = mem.offset(scoreboard_size as isize);
         i = 0 as ::core::ffi::c_int;
         while (i as ::core::ffi::c_uint) < (*scoreboard).nprocs {

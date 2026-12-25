@@ -1914,7 +1914,7 @@ pub unsafe extern "C" fn phpdbg_consume_stdin_line(
 ) -> ::core::ffi::c_int {
     let mut bytes: ::core::ffi::c_int = phpdbg_globals.input_buflen;
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if phpdbg_globals.input_buflen != 0 {
+    if php_zend_type_core::value_is_nonzero(phpdbg_globals.input_buflen) {
         memcpy(
             buf as *mut ::core::ffi::c_void,
             &raw mut phpdbg_globals.input_buffer as *mut ::core::ffi::c_char
@@ -1944,7 +1944,7 @@ pub unsafe extern "C" fn phpdbg_consume_stdin_line(
                 } else if *buf.offset(i as isize) as ::core::ffi::c_int == '\n' as i32 {
                     phpdbg_globals.input_buflen = len + bytes - 1 as ::core::ffi::c_int
                         - i;
-                    if phpdbg_globals.input_buflen != 0 {
+                    if php_zend_type_core::value_is_nonzero(phpdbg_globals.input_buflen) {
                         memcpy(
                             &raw mut phpdbg_globals.input_buffer
                                 as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -2068,7 +2068,7 @@ unsafe extern "C" fn phpdbg_output_pager(
             ) as ssize_t;
         });
     }
-    if bytes != 0
+    if php_zend_type_core::value_is_nonzero(bytes)
         && (count as zend_ulong).wrapping_rem(phpdbg_globals.lines) != 0 as zend_ulong
     {
         bytes = (bytes as ssize_t
@@ -2077,7 +2077,7 @@ unsafe extern "C" fn phpdbg_output_pager(
                 ptr.offset(bytes as isize) as *const ::core::ffi::c_void,
                 (len - bytes) as size_t,
             )) as ::core::ffi::c_int;
-    } else if bytes == 0 {
+    } else if php_zend_type_core::value_is_zero(bytes) {
         bytes = (bytes as ssize_t
             + write(fd, ptr as *const ::core::ffi::c_void, len as size_t))
             as ::core::ffi::c_int;

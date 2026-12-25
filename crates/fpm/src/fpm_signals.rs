@@ -240,7 +240,7 @@ unsafe extern "C" fn fd_set_blocked(
     if flags < 0 as ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
-    if blocked != 0 {
+    if php_zend_type_core::value_is_nonzero(blocked) {
         flags &= !O_NONBLOCK;
     } else {
         flags |= O_NONBLOCK;

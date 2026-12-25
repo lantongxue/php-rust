@@ -3418,7 +3418,7 @@ unsafe extern "C" fn sapi_cgibin_single_write(
     mut str_length: uint32_t,
 ) -> size_t {
     let mut ret: ssize_t = 0;
-    if fpm_is_running != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_is_running) {
         let mut request: *mut fcgi_request = sapi_globals.server_context
             as *mut fcgi_request;
         ret = fcgi_write(request, FCGI_STDOUT, str, str_length as ::core::ffi::c_int)
@@ -3443,7 +3443,7 @@ unsafe extern "C" fn sapi_cgibin_ub_write(
     let mut ret: size_t = 0;
     while remaining > 0 as uint32_t {
         ret = sapi_cgibin_single_write(ptr, remaining);
-        if ret == 0 {
+        if php_zend_type_core::value_is_zero(ret) {
             php_handle_aborted_connection();
             return str_length.wrapping_sub(remaining as size_t);
         }
@@ -3453,9 +3453,9 @@ unsafe extern "C" fn sapi_cgibin_ub_write(
     return str_length;
 }
 unsafe extern "C" fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
-    if fpm_is_running != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_is_running) {
         let mut request: *mut fcgi_request = server_context as *mut fcgi_request;
-        if parent == 0 && php_zend_type_core::ptr_is_present(request.is_null()) {
+        if php_zend_type_core::value_is_zero(parent) && php_zend_type_core::ptr_is_present(request.is_null()) {
             sapi_send_headers();
             if fcgi_flush(request, 0 as ::core::ffi::c_int) == 0 {
                 php_handle_aborted_connection();
@@ -3604,7 +3604,7 @@ unsafe extern "C" fn sapi_cgi_send_headers(
     h = zend_llist_get_first_ex(&raw mut (*sapi_headers).headers, &raw mut pos)
         as *mut sapi_header_struct;
     while php_zend_type_core::ptr_is_present(h.is_null()) {
-        if (*h).header_len != 0 {
+        if php_zend_type_core::value_is_nonzero((*h).header_len) {
             if (*h).header_len
                 > (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                     .wrapping_sub(1 as usize)
@@ -3776,7 +3776,7 @@ unsafe extern "C" fn sapi_cgibin_getenv(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut ::core::ffi::c_char {
-    if fpm_is_running != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_is_running) {
         let mut request: *mut fcgi_request = sapi_globals.server_context
             as *mut fcgi_request;
         return fcgi_getenv(request, name, name_len as ::core::ffi::c_int);
@@ -4686,7 +4686,7 @@ unsafe extern "C" fn sapi_cgi_activate() -> ::core::ffi::c_int {
 }
 unsafe extern "C" fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
     if sapi_globals.sapi_started {
-        if parent == 0
+        if php_zend_type_core::value_is_zero(parent)
             && fcgi_finish_request(
                 sapi_globals.server_context as *mut fcgi_request,
                 0 as ::core::ffi::c_int,
@@ -5421,7 +5421,7 @@ unsafe extern "C" fn init_request_info() {
                 *p_0 = 0 as ::core::ffi::c_char;
             }
         }
-        if apache_was_here != 0 && !php_cgi_globals.fcgi_script_path_encoded {
+        if php_zend_type_core::value_is_nonzero(apache_was_here) && !php_cgi_globals.fcgi_script_path_encoded {
             php_raw_url_decode(env_script_filename, strlen(env_script_filename));
         }
         if php_cgi_globals.fix_pathinfo {
@@ -5598,7 +5598,7 @@ unsafe extern "C" fn init_request_info() {
                     core_globals.doc_root,
                 );
             }
-            if apache_was_here == 0 && php_zend_type_core::ptr_is_present(env_path_translated.is_null())
+            if php_zend_type_core::value_is_zero(apache_was_here) && php_zend_type_core::ptr_is_present(env_path_translated.is_null())
                 && php_zend_type_core::ptr_is_present(env_redirect_url.is_null())
                 && env_path_translated != script_path_translated
                 && strcmp(env_path_translated, script_path_translated)
@@ -5663,7 +5663,7 @@ unsafe extern "C" fn init_request_info() {
                         let mut path_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                             ::core::ffi::c_char,
                         >();
-                        if apache_was_here != 0 {
+                        if php_zend_type_core::value_is_nonzero(apache_was_here) {
                             path_info = script_path_translated.offset(ptlen as isize);
                             tflag = (slen != 0 as ::core::ffi::c_int
                                 && (php_zend_type_core::ptr_is_absent(orig_path_info.is_null())
@@ -5680,7 +5680,7 @@ unsafe extern "C" fn init_request_info() {
                             tflag = (php_zend_type_core::ptr_is_present(path_info.is_null()) && orig_path_info != path_info)
                                 as ::core::ffi::c_int;
                         }
-                        if tflag != 0 {
+                        if php_zend_type_core::value_is_nonzero(tflag) {
                             let mut decoded_path_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
@@ -5855,7 +5855,7 @@ unsafe extern "C" fn init_request_info() {
                                     sapi_globals.request_info.request_uri = orig_script_name;
                                 }
                                 *path_info.offset(0 as ::core::ffi::c_int as isize) = old;
-                            } else if apache_was_here != 0 && php_zend_type_core::ptr_is_present(env_script_name.is_null())
+                            } else if php_zend_type_core::value_is_nonzero(apache_was_here) && php_zend_type_core::ptr_is_present(env_script_name.is_null())
                             {
                                 let mut decoded_path_info_len: size_t = 0 as size_t;
                                 if php_cgi_globals.fcgi_script_path_encoded
@@ -6229,7 +6229,7 @@ unsafe extern "C" fn init_request_info() {
                             let mut path_translated: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
-                            if l != 0
+                            if php_zend_type_core::value_is_nonzero(l)
                                 && *env_document_root
                                     .offset((l - 1 as ::core::ffi::c_int) as isize)
                                     as ::core::ffi::c_int == '/' as i32
@@ -7133,7 +7133,7 @@ unsafe extern "C" fn init_request_info() {
                         script_path_translated,
                     );
                 }
-                if apache_was_here == 0 && php_zend_type_core::ptr_is_present(env_redirect_url.is_null()) {
+                if php_zend_type_core::value_is_zero(apache_was_here) && php_zend_type_core::ptr_is_present(env_redirect_url.is_null()) {
                     if php_zend_type_core::ptr_is_present(orig_path_info.is_null()) {
                         fcgi_quick_putenv(
                             request,
@@ -8249,7 +8249,7 @@ unsafe fn main_0(
     match current_block {
         2706659501864706830 => {
             cgi_sapi_module.ini_entries = php_ini_builder_finish(&raw mut ini_builder);
-            if php_information != 0 {
+            if php_zend_type_core::value_is_nonzero(php_information) {
                 cgi_sapi_module.phpinfo_as_text = 1 as ::core::ffi::c_int;
                 cgi_sapi_module
                     .startup
@@ -8293,7 +8293,7 @@ unsafe fn main_0(
                 {
                     return FPM_EXIT_SOFTWARE;
                 }
-                if use_extended_info != 0 {
+                if php_zend_type_core::value_is_nonzero(use_extended_info) {
                     compiler_globals.compiler_options
                         |= ZEND_COMPILE_EXTENDED_INFO as uint32_t;
                 }
@@ -8552,7 +8552,7 @@ unsafe fn main_0(
                             {
                                 if php_zend_type_core::ptr_is_present(php_cgi_globals.error_header.is_null())
                                     && *php_cgi_globals.error_header as ::core::ffi::c_int != 0
-                                    && sapi_globals.headers_sent == 0
+                                    && php_zend_type_core::value_is_zero(sapi_globals.headers_sent)
                                 {
                                     let mut ctr: sapi_header_line = sapi_header_line {
                                         line: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8585,7 +8585,7 @@ unsafe fn main_0(
                             );
                             fpm_stdio_flush_child();
                             requests += 1;
-                            if !((max_requests != 0 && requests == max_requests)
+                            if !((php_zend_type_core::value_is_nonzero(max_requests) && requests == max_requests)
                                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                             {
                                 continue;
@@ -8615,7 +8615,7 @@ unsafe fn main_0(
     }
     sapi_globals.server_context = NULL_2;
     php_module_shutdown();
-    if parent != 0 {
+    if php_zend_type_core::value_is_nonzero(parent) {
         sapi_shutdown();
     }
     return exit_status;

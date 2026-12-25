@@ -52,7 +52,7 @@ pub unsafe extern "C" fn fpm_clock_init() -> ::core::ffi::c_int {
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_clock_get(mut tv: *mut timeval) -> ::core::ffi::c_int {
-    if monotonic_works != 0 {
+    if php_zend_type_core::value_is_nonzero(monotonic_works) {
         let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
         if 0 as ::core::ffi::c_int > clock_gettime(CLOCK_MONOTONIC, &raw mut ts) {
             zlog_ex(

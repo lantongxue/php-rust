@@ -628,7 +628,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
 ) -> ::core::ffi::c_int {
     let mut pwd: *mut passwd = ::core::ptr::null_mut::<passwd>();
     let mut is_root: ::core::ffi::c_int = (geteuid() == 0) as ::core::ffi::c_int;
-    if is_root != 0 {
+    if php_zend_type_core::value_is_nonzero(is_root) {
         if !(*(*wp).config).user.is_null()
             && *(*(*wp).config).user as ::core::ffi::c_int != 0
         {
@@ -685,7 +685,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
                 (*wp).set_gid = (*grp).gr_gid as gid_t;
             }
         }
-        if fpm_globals.run_as_root == 0 {
+        if php_zend_type_core::value_is_zero(fpm_globals.run_as_root) {
             if (*wp).set_uid == 0 as uid_t || (*wp).set_gid == 0 as gid_t {
                 zlog_ex(
                     b"fpm_unix_conf_wp\0" as *const u8 as *const ::core::ffi::c_char,
@@ -795,7 +795,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
             );
         }
     }
-    if is_root != 0 && !(*(*wp).config).chroot.is_null()
+    if php_zend_type_core::value_is_nonzero(is_root) && !(*(*wp).config).chroot.is_null()
         && *(*(*wp).config).chroot as ::core::ffi::c_int != 0
     {
         if 0 as ::core::ffi::c_int > chroot((*(*wp).config).chroot) {
@@ -827,7 +827,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
             );
             return -(1 as ::core::ffi::c_int);
         }
-    } else if made_chroot != 0 {
+    } else if php_zend_type_core::value_is_nonzero(made_chroot) {
         if 0 as ::core::ffi::c_int
             > chdir(b"/\0" as *const u8 as *const ::core::ffi::c_char)
         {
@@ -841,7 +841,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
             );
         }
     }
-    if is_root != 0 {
+    if php_zend_type_core::value_is_nonzero(is_root) {
         if (*(*wp).config).process_priority != 64 as ::core::ffi::c_int {
             if setpriority(PRIO_PROCESS, 0 as id_t, (*(*wp).config).process_priority)
                 < 0 as ::core::ffi::c_int
@@ -857,7 +857,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
                 return -(1 as ::core::ffi::c_int);
             }
         }
-        if (*wp).set_gid != 0 {
+        if php_zend_type_core::value_is_nonzero((*wp).set_gid) {
             if 0 as ::core::ffi::c_int > setgid((*wp).set_gid as __gid_t) {
                 zlog_ex(
                     b"fpm_unix_init_child\0" as *const u8 as *const ::core::ffi::c_char,
@@ -871,7 +871,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
                 return -(1 as ::core::ffi::c_int);
             }
         }
-        if (*wp).set_uid != 0 {
+        if php_zend_type_core::value_is_nonzero((*wp).set_uid) {
             if 0 as ::core::ffi::c_int
                 > initgroups(
                     (if php_zend_type_core::ptr_is_present((*wp).set_user.is_null()) {
@@ -910,7 +910,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
     }
     if (*(*wp).config).process_dumpable != 0 {
         let mut dumpable: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-        if dumpable != 0
+        if php_zend_type_core::value_is_nonzero(dumpable)
             && 0 as ::core::ffi::c_int
                 > prctl(
                     PR_SET_DUMPABLE,
@@ -939,7 +939,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
 pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut is_root: ::core::ffi::c_int = (geteuid() == 0) as ::core::ffi::c_int;
-    if fpm_global_config.rlimit_files != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_global_config.rlimit_files) {
         let mut r: rlimit = rlimit { rlim_cur: 0, rlim_max: 0 };
         r.rlim_cur = fpm_global_config.rlimit_files as rlim_t;
         r.rlim_max = r.rlim_cur;
@@ -955,7 +955,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if fpm_global_config.rlimit_core != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_global_config.rlimit_core) {
         let mut r_0: rlimit = rlimit { rlim_cur: 0, rlim_max: 0 };
         r_0.rlim_cur = if fpm_global_config.rlimit_core == -(1 as ::core::ffi::c_int) {
             RLIM_INFINITY
@@ -976,7 +976,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
         }
     }
     fpm_pagesize = getpagesize() as size_t;
-    if fpm_global_config.daemonize != 0 {
+    if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize) {
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut rfds: fd_set = fd_set { fds_bits: [0; 16] };
         let mut ret: ::core::ffi::c_int = 0;
@@ -1052,7 +1052,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                     );
                     exit(FPM_EXIT_SOFTWARE);
                 }
-                if ret != 0 {
+                if php_zend_type_core::value_is_nonzero(ret) {
                     let mut readval: ::core::ffi::c_int = 0;
                     ret = read(
                         fpm_globals.send_config_pipe[0 as ::core::ffi::c_int as usize],
@@ -1122,7 +1122,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     if fpm_global_config.process_priority != 64 as ::core::ffi::c_int {
-        if is_root != 0 {
+        if php_zend_type_core::value_is_nonzero(is_root) {
             if setpriority(PRIO_PROCESS, 0 as id_t, fpm_global_config.process_priority)
                 < 0 as ::core::ffi::c_int
             {
