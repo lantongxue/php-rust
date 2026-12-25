@@ -2807,7 +2807,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3114,7 +3114,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3190,16 +3190,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -3405,7 +3405,7 @@ pub unsafe extern "C" fn phpdbg_print_watch_diff(
     mut newPtr: *mut ::core::ffi::c_void,
 ) {
     let mut elementDiff: int32_t = 0;
-    phpdbg_globals.watchpoint_hit = 1 as ::core::ffi::c_int != 0;
+    phpdbg_globals.watchpoint_hit = true;
     phpdbg_print(
         P_NOTICE as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3733,7 +3733,7 @@ pub unsafe extern "C" fn phpdbg_set_addr_watchpoint(
         &raw mut (*watch).elements,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -3793,7 +3793,7 @@ pub unsafe extern "C" fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpo
                     .offset(24 as ::core::ffi::c_ulong as isize)
                     .offset(-(16 as ::core::ffi::c_ulong as isize)),
                 *((*watch).addr.ptr as *mut size_t),
-                1 as ::core::ffi::c_int != 0,
+                true,
             ) as *mut zend_string;
         }
         1 => {
@@ -3868,7 +3868,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoi
             (*watch).ref_0 as zend_ulong,
         ) as *mut phpdbg_watch_collision;
         if php_zend_type_core::ptr_is_absent(coll.is_null()) {
-            coll = (if 0 != 0 {
+            coll = (if false {
                 if ::core::mem::size_of::<phpdbg_watch_collision>() as usize
                     <= 8 as usize
                 {
@@ -4047,7 +4047,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoi
                 &raw mut (*coll).parents,
                 8 as uint32_t,
                 None,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             zend_hash_index_add_ptr(
                 &raw mut phpdbg_globals.watch_collisions,
@@ -4073,7 +4073,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoi
             (*watch).ref_0 as zend_ulong,
         ) as *mut phpdbg_watch_collision;
         if php_zend_type_core::ptr_is_absent(coll.is_null()) {
-            coll = (if 0 != 0 {
+            coll = (if false {
                 if ::core::mem::size_of::<phpdbg_watch_collision>() as usize
                     <= 8 as usize
                 {
@@ -4221,7 +4221,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoi
                 &raw mut (*coll).parents,
                 8 as uint32_t,
                 None,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             zend_hash_index_add_ptr(
                 &raw mut phpdbg_globals.watch_collisions,
@@ -4322,7 +4322,7 @@ pub unsafe extern "C" fn phpdbg_add_watch_element(
         (*watch).addr.ptr as zend_ulong,
     );
     if php_zend_type_core::ptr_is_absent(res.is_null()) {
-        let mut mem: *mut phpdbg_watchpoint_t = (if 0 != 0 {
+        let mut mem: *mut phpdbg_watchpoint_t = (if false {
             if ::core::mem::size_of::<phpdbg_watchpoint_t>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<phpdbg_watchpoint_t>() as usize
@@ -4675,7 +4675,7 @@ pub unsafe extern "C" fn phpdbg_add_recursive_watch_from_ht(
     if phpdbg_is_recursively_watched(zv as *mut ::core::ffi::c_void, element) {
         return;
     }
-    child = (if 0 != 0 {
+    child = (if false {
         if ::core::mem::size_of::<phpdbg_watch_element>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<phpdbg_watch_element>() as usize <= 16 as usize
@@ -4889,7 +4889,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
         if php_zend_type_core::ptr_is_present((*element).child.is_null()) {
             child = (*element).child as *mut phpdbg_watch_element;
         } else {
-            child = (if 0 != 0 {
+            child = (if false {
                 if ::core::mem::size_of::<phpdbg_watch_element>() as usize <= 8 as usize
                 {
                     _emalloc_8()
@@ -5044,7 +5044,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
             &raw mut (*child).child_container,
             8 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         phpdbg_add_ht_watch_element(zv, child, ::core::ptr::null_mut::<bool>());
     } else if zend_hash_num_elements(&raw mut (*element).child_container)
@@ -5086,7 +5086,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -5122,7 +5122,7 @@ pub unsafe extern "C" fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_e
             (*element).parent_container as zend_ulong,
         );
         if php_zend_type_core::ptr_is_absent(res.is_null()) {
-            hti = (if 0 != 0 {
+            hti = (if false {
                 if ::core::mem::size_of::<phpdbg_watch_ht_info>() as usize <= 8 as usize
                 {
                     _emalloc_8()
@@ -5261,7 +5261,7 @@ pub unsafe extern "C" fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_e
                 &raw mut (*hti).watches,
                 0 as uint32_t,
                 Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             phpdbg_btree_insert_or_update(
                 &raw mut phpdbg_globals.watch_HashTables,
@@ -5504,7 +5504,7 @@ pub unsafe extern "C" fn phpdbg_automatic_dequeue_free(
     {
         child = (*child).child as *mut phpdbg_watch_element;
     }
-    phpdbg_globals.watchpoint_hit = 1 as ::core::ffi::c_int != 0;
+    phpdbg_globals.watchpoint_hit = true;
     if zend_hash_index_del(
         &raw mut phpdbg_globals.watch_elements,
         (*child).id as zend_ulong,
@@ -5542,7 +5542,7 @@ pub unsafe extern "C" fn phpdbg_dequeue_elements_for_recreation() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -5633,7 +5633,7 @@ pub unsafe extern "C" fn phpdbg_remove_watch_element_recursively(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -5803,7 +5803,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_collision_elements(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -5826,7 +5826,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_collision_elements(
                     .offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
@@ -5869,7 +5869,7 @@ pub unsafe extern "C" fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpo
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -5921,7 +5921,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_change_collision_name(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -5950,7 +5950,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_change_collision_name(
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
@@ -6015,7 +6015,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -6076,7 +6076,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                             _z_0 = __z;
                             __h = (*_p_0).h;
                             __key = (*_p_0).key as *mut zend_string;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -6117,7 +6117,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                                     .offset((*__ht_1).nNumUsed as isize);
                                 while _p_1 != _end_0 as *mut Bucket {
                                     let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-                                    if 0 as ::core::ffi::c_int != 0
+                                    if false
                                         && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                                     {
                                         _z_1 = (*_z_1).value.zv as *mut zval;
@@ -6205,7 +6205,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                 .offset((*__ht_2).nNumUsed as isize);
             while _p_2 != _end_1 as *mut Bucket {
                 let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_2 = (*_z_2).value.zv as *mut zval;
@@ -6270,7 +6270,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
             .offset((*__ht_3).nNumUsed as isize);
         while _p_3 != _end_2 as *mut Bucket {
             let mut _z_3: *mut zval = &raw mut (*_p_3).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_3 = (*_z_3).value.zv as *mut zval;
@@ -6309,7 +6309,7 @@ pub unsafe extern "C" fn phpdbg_reenable_memory_watches() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -6385,7 +6385,7 @@ pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -6435,7 +6435,7 @@ pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
     } else {
         FAILURE as ::core::ffi::c_int
     };
-    phpdbg_globals.watchpoint_hit = 0 as ::core::ffi::c_int != 0;
+    phpdbg_globals.watchpoint_hit = false;
     return ret;
 }
 #[no_mangle]
@@ -6472,7 +6472,7 @@ pub unsafe extern "C" fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
                     .offset((*__ht).nNumUsed as isize);
                 while _p != _end as *mut Bucket {
                     let mut _z: *mut zval = &raw mut (*_p).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z = (*_z).value.zv as *mut zval;
@@ -6662,12 +6662,12 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_wrapper(
         1 as size_t,
         ::core::mem::size_of::<phpdbg_watch_element>() as size_t,
     ) as *mut phpdbg_watch_element;
-    (*element).str_0 = zend_string_init(name, namelen, 0 as ::core::ffi::c_int != 0)
+    (*element).str_0 = zend_string_init(name, namelen, false)
         as *mut zend_string;
     (*element).name_in_parent = zend_string_init(
         key,
         keylen,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*element).parent_container = parent;
     (*element).parent = phpdbg_globals.watch_tmp as *mut _phpdbg_watch_element;
@@ -6779,7 +6779,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_parse_input(
             ),
         ),
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
         info as *mut ::core::ffi::c_void,
     );
 }
@@ -6815,7 +6815,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_step(
     (*element).name_in_parent = zend_string_init(
         key,
         keylen,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*element).parent_container = parent;
     (*element).parent = phpdbg_globals.watch_tmp as *mut _phpdbg_watch_element;
@@ -6878,7 +6878,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
             input,
         );
     } else {
-        info.str_0 = zend_string_init(input, len, 0 as ::core::ffi::c_int != 0)
+        info.str_0 = zend_string_init(input, len, false)
             as *mut zend_string;
     }
     info.callback = callback;
@@ -6889,7 +6889,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
             &raw mut executor_globals.symbol_table,
             0 as size_t,
             &raw mut info,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) != FAILURE as ::core::ffi::c_int
     {
         zend_string_release(info.str_0 as *mut zend_string);
@@ -6954,7 +6954,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
                     ) -> ::core::ffi::c_int,
             ),
         ),
-        0 as ::core::ffi::c_int != 0,
+        false,
         &raw mut info as *mut ::core::ffi::c_void,
     );
     zend_string_release(info.str_0 as *mut zend_string);
@@ -7106,25 +7106,25 @@ pub unsafe extern "C" fn phpdbg_setup_watchpoints() {
         &raw mut phpdbg_globals.watch_elements,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     _zend_hash_init(
         &raw mut phpdbg_globals.watch_collisions,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     _zend_hash_init(
         &raw mut phpdbg_globals.watch_recreation,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     _zend_hash_init(
         &raw mut phpdbg_globals.watch_free,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     phpdbg_globals.watchlist_mem = malloc(
         if phpdbg_pagesize as usize > ::core::mem::size_of::<HashTable>() as usize {
@@ -7142,7 +7142,7 @@ pub unsafe extern "C" fn phpdbg_setup_watchpoints() {
                     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize),
             ) as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     phpdbg_globals.watchlist_mem_backup = malloc(
         if phpdbg_pagesize as usize > ::core::mem::size_of::<HashTable>() as usize {
@@ -7159,7 +7159,7 @@ pub unsafe extern "C" fn phpdbg_setup_watchpoints() {
                     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize),
             ) as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     phpdbg_globals.watch_tmp = ::core::ptr::null_mut::<phpdbg_watch_element>();
     phpdbg_globals.watchpoint_hit = false_0 != 0;
@@ -7217,7 +7217,7 @@ pub unsafe extern "C" fn phpdbg_destroy_watchpoints() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -7264,7 +7264,7 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -7323,28 +7323,28 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
         &raw mut phpdbg_globals.watch_elements,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_hash_destroy(&raw mut phpdbg_globals.watch_recreation);
     _zend_hash_init(
         &raw mut phpdbg_globals.watch_recreation,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_hash_destroy(&raw mut phpdbg_globals.watch_free);
     _zend_hash_init(
         &raw mut phpdbg_globals.watch_free,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_hash_destroy(&raw mut phpdbg_globals.watch_collisions);
     _zend_hash_init(
         &raw mut phpdbg_globals.watch_collisions,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -7473,7 +7473,7 @@ unsafe extern "C" fn run_static_initializers() {
             args: b"s\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"delete\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7492,7 +7492,7 @@ unsafe extern "C" fn run_static_initializers() {
             args: b"n\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"recursive\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7512,7 +7512,7 @@ unsafe extern "C" fn run_static_initializers() {
             args: b"s\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7524,7 +7524,7 @@ unsafe extern "C" fn run_static_initializers() {
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
     ];
 }

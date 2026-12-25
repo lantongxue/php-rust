@@ -1122,7 +1122,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1429,7 +1429,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1608,7 +1608,7 @@ unsafe extern "C" fn php_sodium_argon2_hash(
     }
     ret = zend_string_alloc(
         crypto_pwhash_STRBYTES.wrapping_sub(1 as ::core::ffi::c_uint) as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     if crypto_pwhash_str_alg(
         &raw mut (*ret).val as *mut ::core::ffi::c_char,
@@ -1638,7 +1638,7 @@ unsafe extern "C" fn php_sodium_argon2_verify(
     if (*password).len >= 0xffffffff as ::core::ffi::c_uint as size_t
         || (*hash).len >= 0xffffffff as ::core::ffi::c_uint as size_t
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     return crypto_pwhash_str_verify(
         &raw const (*hash).val as *const ::core::ffi::c_char,
@@ -1655,7 +1655,7 @@ unsafe extern "C" fn php_sodium_argon2_needs_rehash(
     if get_options(options, &raw mut memlimit, &raw mut opslimit)
         == FAILURE as ::core::ffi::c_int
     {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     return crypto_pwhash_str_needs_rehash(
         &raw const (*hash).val as *const ::core::ffi::c_char,
@@ -1806,7 +1806,7 @@ pub unsafe extern "C" fn zm_startup_sodium_password_hash(
     let mut argon2i: *mut zend_string = zend_string_init(
         b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"argon2i\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     if !php_password_algo_find(argon2i).is_null() {
         zend_string_release(argon2i as *mut zend_string);

@@ -2025,7 +2025,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2332,7 +2332,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2535,7 +2535,7 @@ unsafe extern "C" fn apc_cache_wlocked_move_entry(
     mut new: *mut apc_cache_entry_t,
 ) -> zend_bool {
     if php_zend_type_core::value_is_positive((*old).ref_count) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     (*(((*cache).header as uintptr_t).wrapping_add((*old).prev)
         as *mut apc_cache_entry_t))
@@ -2545,7 +2545,7 @@ unsafe extern "C" fn apc_cache_wlocked_move_entry(
             as *mut apc_cache_entry_t))
             .prev = (new as uintptr_t).wrapping_sub((*cache).header as uintptr_t);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn apc_cache_wlocked_link_entry(
     mut cache: *mut apc_cache_t,
@@ -2709,9 +2709,9 @@ pub unsafe extern "C" fn apc_cache_create(
             (*sma).size.wrapping_div(2048 as size_t)
         }) as ::core::ffi::c_int,
     ) as size_t;
-    cache = (if 1 as ::core::ffi::c_int != 0 {
+    cache = (if true {
         __zend_malloc(::core::mem::size_of::<apc_cache_t>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<apc_cache_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<apc_cache_t>() as usize <= 16 as usize {
@@ -2842,7 +2842,7 @@ unsafe extern "C" fn apc_cache_wlocked_insert(
             if php_zend_type_core::value_is_nonzero(exclusive as ::core::ffi::c_int)
                 && !apc_cache_entry_hard_expired(entry, t)
             {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             apc_cache_wlocked_remove_entry(cache, entry);
             break;
@@ -2856,7 +2856,7 @@ unsafe extern "C" fn apc_cache_wlocked_insert(
     (*(*cache).header).mem_size += (*new_entry).mem_size;
     (*(*cache).header).nentries += 1;
     (*(*cache).header).ninserts += 1;
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn apc_cache_set_entry_values(
     mut entry: *mut apc_cache_entry_t,
@@ -2882,7 +2882,7 @@ unsafe extern "C" fn apc_cache_wlocked_store_internal(
 ) -> zend_bool {
     let mut t: time_t = apc_time();
     if apc_cache_defense(cache, key, t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut entry: *mut apc_cache_entry_t = apc_persist(
         (*cache).sma,
@@ -2891,15 +2891,15 @@ unsafe extern "C" fn apc_cache_wlocked_store_internal(
         val,
     );
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     apc_cache_set_entry_values(entry, ttl, t);
     if !apc_cache_wlocked_insert(cache, entry, exclusive) {
         free_entry(cache, entry);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     apc_cache_entry_release(cache, entry);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn apc_cache_rlocked_find_nostat(
@@ -2981,12 +2981,12 @@ pub unsafe extern "C" fn apc_cache_store(
     exclusive: zend_bool,
 ) -> zend_bool {
     let mut t: time_t = apc_time();
-    let mut ret: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut ret: zend_bool = false;
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if apc_cache_defense(cache, key, t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut entry: *mut apc_cache_entry_t = apc_persist(
         (*cache).sma,
@@ -2995,12 +2995,12 @@ pub unsafe extern "C" fn apc_cache_store(
         val,
     );
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     apc_cache_set_entry_values(entry, ttl, t);
     if !apc_cache_wlock(cache) {
         free_entry(cache, entry);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut zb: *mut sigjmp_buf = executor_globals.bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
@@ -3008,14 +3008,14 @@ pub unsafe extern "C" fn apc_cache_store(
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    let mut _bailout: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut _bailout: zend_bool = false;
     executor_globals.bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
         ret = apc_cache_wlocked_insert(cache, entry, exclusive);
     } else {
-        _bailout = 1 as ::core::ffi::c_int != 0;
+        _bailout = true;
         executor_globals.bailout = zb;
     }
     apc_cache_wunlock(cache);
@@ -7234,14 +7234,14 @@ unsafe extern "C" fn apc_load_data(
                 let mut name: *mut zend_string = zend_string_init(
                     &raw mut key as *mut ::core::ffi::c_char,
                     key_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 apc_cache_store(
                     cache,
                     name,
                     &raw mut data,
                     0 as zend_long,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 );
                 zend_string_release(name as *mut zend_string);
                 zval_ptr_dtor_nogc(&raw mut data);
@@ -7256,7 +7256,7 @@ pub unsafe extern "C" fn apc_cache_preload(
     mut cache: *mut apc_cache_t,
     mut path: *const ::core::ffi::c_char,
 ) -> zend_bool {
-    let mut result: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut result: zend_bool = false;
     let mut file: [::core::ffi::c_char; 4096] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_char,
         0,
@@ -11396,7 +11396,7 @@ pub unsafe extern "C" fn apc_cache_preload(
                         as *mut ::core::ffi::c_char,
                 );
                 if apc_load_data(cache, &raw mut file as *mut ::core::ffi::c_char) != 0 {
-                    result = 1 as ::core::ffi::c_int != 0;
+                    result = true;
                 }
                 free(*namelist.offset(i as isize) as *mut ::core::ffi::c_void);
             }
@@ -11481,16 +11481,16 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
     let mut t: time_t = 0;
     let mut i: size_t = 0;
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     let mut ncleanups: zend_long = (*(*cache).header).ncleanups;
     t = apc_time();
     if !apc_cache_wlock(cache) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if ncleanups < (*(*cache).header).ncleanups {
         apc_cache_wunlock(cache);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     size = (size as ::core::ffi::c_double
         + (*(*cache).sma).size.wrapping_div(100 as size_t) as ::core::ffi::c_double
@@ -11555,7 +11555,7 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
     }
     (*(*cache).header).ncleanups += 1;
     apc_cache_wunlock(cache);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_fetch(
@@ -11565,17 +11565,17 @@ pub unsafe extern "C" fn apc_cache_fetch(
     mut dst: *mut zval,
 ) -> zend_bool {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
-    let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut retval: zend_bool = false;
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if !apc_cache_rlock(cache) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     entry = apc_cache_rlocked_find_incref(cache, key, t);
     apc_cache_runlock(cache);
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut zb: *mut sigjmp_buf = executor_globals.bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
@@ -11583,14 +11583,14 @@ pub unsafe extern "C" fn apc_cache_fetch(
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    let mut _bailout: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut _bailout: zend_bool = false;
     executor_globals.bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
         retval = apc_cache_entry_fetch_zval(cache, entry, dst);
     } else {
-        _bailout = 1 as ::core::ffi::c_int != 0;
+        _bailout = true;
         executor_globals.bailout = zb;
     }
     apc_cache_entry_release(cache, entry);
@@ -11612,10 +11612,10 @@ pub unsafe extern "C" fn apc_cache_exists(
 ) -> zend_bool {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if !apc_cache_rlock(cache) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     entry = apc_cache_rlocked_find(cache, key, t);
     apc_cache_runlock(cache);
@@ -11631,14 +11631,14 @@ pub unsafe extern "C" fn apc_cache_update(
     mut ttl: zend_long,
 ) -> zend_bool {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
-    let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut retval: zend_bool = false;
     let mut t: time_t = apc_time();
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     loop {
         if !apc_cache_wlock(cache) {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         entry = apc_cache_rlocked_find_nostat(cache, key, t);
         if php_zend_type_core::ptr_is_present(entry.is_null()) {
@@ -11661,10 +11661,10 @@ pub unsafe extern "C" fn apc_cache_update(
         let mut __z: *mut zval = &raw mut val;
         (*__z).value.lval = 0 as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
-        apc_cache_store(cache, key, &raw mut val, ttl, 1 as ::core::ffi::c_int != 0);
-        insert_if_not_found = 0 as ::core::ffi::c_int != 0;
+        apc_cache_store(cache, key, &raw mut val, ttl, true);
+        insert_if_not_found = false;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_atomic_update_long(
@@ -11676,14 +11676,14 @@ pub unsafe extern "C" fn apc_cache_atomic_update_long(
     mut ttl: zend_long,
 ) -> zend_bool {
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
-    let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut retval: zend_bool = false;
     let mut t: time_t = apc_time();
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     loop {
         if !apc_cache_rlock(cache) {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         entry = apc_cache_rlocked_find_nostat(cache, key, t);
         if php_zend_type_core::ptr_is_present(entry.is_null()) {
@@ -11709,10 +11709,10 @@ pub unsafe extern "C" fn apc_cache_atomic_update_long(
         let mut __z: *mut zval = &raw mut val;
         (*__z).value.lval = 0 as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
-        apc_cache_store(cache, key, &raw mut val, ttl, 1 as ::core::ffi::c_int != 0);
-        insert_if_not_found = 0 as ::core::ffi::c_int != 0;
+        apc_cache_store(cache, key, &raw mut val, ttl, true);
+        insert_if_not_found = false;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_delete(
@@ -11721,11 +11721,11 @@ pub unsafe extern "C" fn apc_cache_delete(
 ) -> zend_bool {
     let mut s: size_t = 0;
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     apc_cache_hash_slot(cache, key, &raw mut s);
     if !apc_cache_wlock(cache) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut entry_offset: *mut uintptr_t = (*cache).slots.offset(s as isize)
         as *mut uintptr_t;
@@ -11735,12 +11735,12 @@ pub unsafe extern "C" fn apc_cache_delete(
         if apc_entry_key_equals(entry, key) {
             apc_cache_wlocked_remove_entry(cache, entry);
             apc_cache_wunlock(cache);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         entry_offset = &raw mut (*entry).next;
     }
     apc_cache_wunlock(cache);
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_entry_fetch_zval(
@@ -11804,7 +11804,7 @@ unsafe extern "C" fn apc_cache_link_info(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -11819,7 +11819,7 @@ unsafe extern "C" fn apc_cache_link_info(
     let mut __z_0: *mut zval = &raw mut zv;
     let mut __s: *mut zend_string = zend_string_dup(
         &raw mut (*p).key,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -11872,10 +11872,10 @@ pub unsafe extern "C" fn apc_cache_info(
     let mut j: zend_ulong = 0;
     (*info).u1.type_info = IS_NULL as uint32_t;
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if !apc_cache_rlock(cache) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut zb: *mut sigjmp_buf = executor_globals.bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
@@ -11883,12 +11883,12 @@ pub unsafe extern "C" fn apc_cache_info(
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    let mut _bailout: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut _bailout: zend_bool = false;
     executor_globals.bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -11960,7 +11960,7 @@ pub unsafe extern "C" fn apc_cache_info(
         );
         if !limited {
             let mut i: size_t = 0;
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -11972,7 +11972,7 @@ pub unsafe extern "C" fn apc_cache_info(
             let mut __z_0: *mut zval = &raw mut list;
             (*__z_0).value.arr = __arr_0 as *mut zend_array;
             (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-            let mut __arr_1: *mut zend_array = if 0 != 0 {
+            let mut __arr_1: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -12002,7 +12002,7 @@ pub unsafe extern "C" fn apc_cache_info(
                 }
                 i = i.wrapping_add(1);
             }
-            let mut __arr_2: *mut zend_array = if 0 != 0 {
+            let mut __arr_2: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -12039,7 +12039,7 @@ pub unsafe extern "C" fn apc_cache_info(
             );
         }
     } else {
-        _bailout = 1 as ::core::ffi::c_int != 0;
+        _bailout = true;
         executor_globals.bailout = zb;
     }
     apc_cache_runlock(cache);
@@ -12051,7 +12051,7 @@ pub unsafe extern "C" fn apc_cache_info(
             1154 as uint32_t,
         );
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_stat(
@@ -12074,7 +12074,7 @@ pub unsafe extern "C" fn apc_cache_stat(
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    let mut _bailout: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut _bailout: zend_bool = false;
     executor_globals.bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
@@ -12084,7 +12084,7 @@ pub unsafe extern "C" fn apc_cache_stat(
             let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
                 .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
             if apc_entry_key_equals(entry, key) {
-                let mut __arr: *mut zend_array = if 0 != 0 {
+                let mut __arr: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -12117,7 +12117,7 @@ pub unsafe extern "C" fn apc_cache_stat(
             }
         }
     } else {
-        _bailout = 1 as ::core::ffi::c_int != 0;
+        _bailout = true;
         executor_globals.bailout = zb;
     }
     apc_cache_runlock(cache);
@@ -12143,14 +12143,14 @@ pub unsafe extern "C" fn apc_cache_defense(
             && (*last).len == (*key).len && (*last).mtime == t
             && (*last).owner_pid != owner_pid
         {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         (*last).hash = zend_string_hash_val(key as *mut zend_string);
         (*last).len = (*key).len;
         (*last).mtime = t;
         (*last).owner_pid = owner_pid;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_cache_serializer(
@@ -12185,7 +12185,7 @@ pub unsafe extern "C" fn apc_cache_entry(
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    let mut _bailout: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut _bailout: zend_bool = false;
     executor_globals.bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
@@ -12224,7 +12224,7 @@ pub unsafe extern "C" fn apc_cache_entry(
                     key,
                     return_value,
                     ttl,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 );
             }
         } else {
@@ -12232,7 +12232,7 @@ pub unsafe extern "C" fn apc_cache_entry(
             apc_cache_entry_release(cache, entry);
         }
     } else {
-        _bailout = 1 as ::core::ffi::c_int != 0;
+        _bailout = true;
         executor_globals.bailout = zb;
     }
     apcu_globals.entry_level = apcu_globals.entry_level.wrapping_sub(1);
@@ -12251,7 +12251,7 @@ unsafe extern "C" fn apc_cache_wlock(mut cache: *mut apc_cache_t) -> zend_bool {
     if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         return apc_lock_wlock(&raw mut (*(*cache).header).lock);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
@@ -12269,7 +12269,7 @@ unsafe extern "C" fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
     if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         return apc_lock_rlock(&raw mut (*(*cache).header).lock);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {

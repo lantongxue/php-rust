@@ -2001,7 +2001,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2308,7 +2308,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2469,7 +2469,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -2654,7 +2654,7 @@ unsafe extern "C" fn phar_dir_close(
     let mut data: *mut HashTable = (*stream).abstract_0 as *mut HashTable;
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         zend_hash_destroy(data);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(data as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2848,7 +2848,7 @@ unsafe extern "C" fn phar_make_dirstream(
     let mut entry: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    data = (if 0 != 0 {
+    data = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2918,7 +2918,7 @@ unsafe extern "C" fn phar_make_dirstream(
     } else {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
-    _zend_hash_init(data, 64 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+    _zend_hash_init(data, 64 as uint32_t, None, false);
     if *dir as ::core::ffi::c_int == '/' as i32 && php_zend_type_core::value_is_one(dirlen)
         && php_zend_type_core::value_is_zero((*manifest).nNumOfElements)
         || phar_path_is_magic_phar_ex(dir, dirlen) as ::core::ffi::c_int != 0
@@ -2949,7 +2949,7 @@ unsafe extern "C" fn phar_make_dirstream(
     let mut current_block_37: u64;
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -3112,7 +3112,7 @@ unsafe extern "C" fn phar_make_dirstream(
                         *mut Bucket,
                     ) -> ::core::ffi::c_int,
             ),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         return _php_stream_alloc(
             &raw const phar_dir_ops,
@@ -3288,7 +3288,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3817,7 +3817,7 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3862,7 +3862,7 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;

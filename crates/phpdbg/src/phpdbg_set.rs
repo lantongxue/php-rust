@@ -2444,7 +2444,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"pagination\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2464,7 +2464,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"color\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2484,7 +2484,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"colors\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2504,7 +2504,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"break\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2524,7 +2524,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"breaks\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2544,7 +2544,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"quiet\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"stepping\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2584,7 +2584,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"refcount\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2604,7 +2604,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"lines\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2624,7 +2624,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2636,7 +2636,7 @@ unsafe extern "C" fn run_static_initializers() {
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
     ];
 }

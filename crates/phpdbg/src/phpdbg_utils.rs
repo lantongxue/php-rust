@@ -2492,7 +2492,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2799,7 +2799,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2868,16 +2868,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -3069,7 +3069,7 @@ pub unsafe extern "C" fn phpdbg_get_function(
     let mut lfname: *mut zend_string = zend_string_init(
         fname,
         strlen(fname),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut tmp: *mut zend_string = zend_string_tolower(lfname);
     zend_string_release(lfname as *mut zend_string);
@@ -3079,7 +3079,7 @@ pub unsafe extern "C" fn phpdbg_get_function(
         let mut lcname: *mut zend_string = zend_string_init(
             cname,
             strlen(cname),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         tmp = zend_string_tolower(lcname);
         zend_string_release(lcname as *mut zend_string);
@@ -3397,7 +3397,7 @@ pub unsafe extern "C" fn phpdbg_safe_class_lookup(
         let mut str_name: *mut zend_string = zend_string_init(
             name,
             name_length as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         *ce = zend_lookup_class(str_name);
         _efree(str_name as *mut ::core::ffi::c_void);
@@ -3492,7 +3492,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
-    let mut new_index: bool = 1 as ::core::ffi::c_int != 0;
+    let mut new_index: bool = true;
     let mut last_index: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3518,19 +3518,19 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                 i = i.wrapping_add(1);
                 if fresh0 < len {
                     if i == len {
-                        new_index = 1 as ::core::ffi::c_int != 0;
+                        new_index = true;
                     } else {
                         match *input.offset(i as isize) as ::core::ffi::c_int {
                             91 => {
                                 current_block = 2904935780059874614;
                                 match current_block {
                                     2904935780059874614 => {
-                                        new_index = 1 as ::core::ffi::c_int != 0;
+                                        new_index = true;
                                     }
                                     987986481018586535 => {
                                         if new_index {
                                             last_index = input.offset(i as isize);
-                                            new_index = 0 as ::core::ffi::c_int != 0;
+                                            new_index = false;
                                         }
                                         if *input.offset(i.wrapping_sub(1 as size_t) as isize)
                                             as ::core::ffi::c_int == ']' as i32
@@ -3549,7 +3549,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                             .offset(index_len.wrapping_sub(1 as size_t) as isize)
                                             as ::core::ffi::c_int == '-' as i32
                                         {
-                                            new_index = 1 as ::core::ffi::c_int != 0;
+                                            new_index = true;
                                             index_len = index_len.wrapping_sub(1);
                                         }
                                     }
@@ -3560,12 +3560,12 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                 current_block = 5866581941865648217;
                                 match current_block {
                                     2904935780059874614 => {
-                                        new_index = 1 as ::core::ffi::c_int != 0;
+                                        new_index = true;
                                     }
                                     987986481018586535 => {
                                         if new_index {
                                             last_index = input.offset(i as isize);
-                                            new_index = 0 as ::core::ffi::c_int != 0;
+                                            new_index = false;
                                         }
                                         if *input.offset(i.wrapping_sub(1 as size_t) as isize)
                                             as ::core::ffi::c_int == ']' as i32
@@ -3584,7 +3584,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                             .offset(index_len.wrapping_sub(1 as size_t) as isize)
                                             as ::core::ffi::c_int == '-' as i32
                                         {
-                                            new_index = 1 as ::core::ffi::c_int != 0;
+                                            new_index = true;
                                             index_len = index_len.wrapping_sub(1);
                                         }
                                     }
@@ -3594,12 +3594,12 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                 current_block = 987986481018586535;
                                 match current_block {
                                     2904935780059874614 => {
-                                        new_index = 1 as ::core::ffi::c_int != 0;
+                                        new_index = true;
                                     }
                                     987986481018586535 => {
                                         if new_index {
                                             last_index = input.offset(i as isize);
-                                            new_index = 0 as ::core::ffi::c_int != 0;
+                                            new_index = false;
                                         }
                                         if *input.offset(i.wrapping_sub(1 as size_t) as isize)
                                             as ::core::ffi::c_int == ']' as i32
@@ -3618,7 +3618,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                             .offset(index_len.wrapping_sub(1 as size_t) as isize)
                                             as ::core::ffi::c_int == '-' as i32
                                         {
-                                            new_index = 1 as ::core::ffi::c_int != 0;
+                                            new_index = true;
                                             index_len = index_len.wrapping_sub(1);
                                         }
                                     }
@@ -3667,7 +3667,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                     .val as *mut zval;
                                 __h = (*_p).h;
                                 __key = (*_p).key as *mut zend_string;
-                                if 1 as ::core::ffi::c_int != 0
+                                if true
                                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                                 {
                                     _z = (*_z).value.zv as *mut zval;
@@ -3713,7 +3713,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                                     }
                                     propkey = phpdbg_get_property_key(key);
                                     namelen = i.wrapping_add(keylen).wrapping_add(2 as size_t);
-                                    name = (if 0 != 0 {
+                                    name = (if false {
                                         if namelen <= 8 as size_t {
                                             _emalloc_8()
                                         } else if namelen <= 16 as size_t {
@@ -4133,7 +4133,7 @@ pub unsafe extern "C" fn phpdbg_check_caught_ex(
             .finally_op;
         if op_num <= catch || op_num <= finally {
             if php_zend_type_core::value_is_nonzero(finally) {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
             cur = (*op_array).opcodes.offset(catch as isize) as *mut zend_op;
             loop {
@@ -4177,10 +4177,10 @@ pub unsafe extern "C" fn phpdbg_check_caught_ex(
                         && instanceof_function((*exception).ce, ce) as ::core::ffi::c_int
                             != 0
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if php_zend_type_core::flags_any_set((*cur).extended_value, ZEND_LAST_CATCH as uint32_t) {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 cur = (cur as *mut ::core::ffi::c_char)
                     .offset((*cur).op2.jmp_offset as ::core::ffi::c_int as isize)
@@ -4232,7 +4232,7 @@ pub unsafe extern "C" fn phpdbg_short_zval_print(
                 && strchr(decode, '.' as i32).is_null()
             {
                 let mut len: size_t = strlen(decode);
-                let mut decode2: *mut ::core::ffi::c_char = (if 0 != 0 {
+                let mut decode2: *mut ::core::ffi::c_char = (if false {
                     if len
                         .wrapping_add(
                             strlen(b".0\0" as *const u8 as *const ::core::ffi::c_char),

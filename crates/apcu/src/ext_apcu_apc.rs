@@ -1028,7 +1028,7 @@ pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTab
     let mut __z: *mut zval = &raw mut data;
     (*__z).value.lval = 1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    new_hash = (if 0 != 0 {
+    new_hash = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1102,7 +1102,7 @@ pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTab
         new_hash,
         zend_hash_num_elements(hash),
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut __ht: *const HashTable = hash;
     let mut _count: uint32_t = (*__ht).nNumUsed;

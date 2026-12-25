@@ -43,8 +43,8 @@ pub unsafe extern "C" fn bc_int2num(mut num: *mut bc_num, mut val: ::core::ffi::
         val = val / BASE;
         ix += 1;
     }
-    _bc_free_num_ex(num, 0 as ::core::ffi::c_int != 0);
-    *num = _bc_new_num_ex(ix as size_t, 0 as size_t, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(num, false);
+    *num = _bc_new_num_ex(ix as size_t, 0 as size_t, false);
     if php_zend_type_core::value_is_nonzero(neg) {
         (**num).n_sign = MINUS;
     }

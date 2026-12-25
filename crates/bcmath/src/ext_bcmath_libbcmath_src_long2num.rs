@@ -64,7 +64,7 @@ pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
             0 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         let mut ptr: *const ::core::ffi::c_char = LONG_MIN_DIGITS.as_ptr();
         bc_copy_and_toggle_bcd(
@@ -83,7 +83,7 @@ pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
         tmp /= BASE as zend_long;
         len = len.wrapping_add(1);
     }
-    num = _bc_new_num_nonzeroed_ex(len, 0 as size_t, 0 as ::core::ffi::c_int != 0);
+    num = _bc_new_num_nonzeroed_ex(len, 0 as size_t, false);
     let mut ptr_0: *mut ::core::ffi::c_char = (*num)
         .n_value
         .offset(len as isize)

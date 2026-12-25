@@ -58,7 +58,7 @@ pub unsafe extern "C" fn bc_round(
 ) -> size_t {
     let mut count: size_t = 0;
     let mut current_block: u64;
-    _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(result, false);
     if php_zend_type_core::value_is_negative(precision)
         && (*num).n_len
             < (-(precision + 1 as zend_long) as size_t).wrapping_add(1 as size_t)
@@ -97,7 +97,7 @@ pub unsafe extern "C" fn bc_round(
         *result = _bc_new_num_ex(
             (magnitude as size_t).wrapping_add(1 as size_t),
             0 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         *(**result).n_value.offset(0 as ::core::ffi::c_int as isize) = 1
             as ::core::ffi::c_char;
@@ -111,7 +111,7 @@ pub unsafe extern "C" fn bc_round(
             *result = _bc_new_num_ex(
                 (*num).n_len,
                 precision as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (**result).n_sign = (*num).n_sign;
             memcpy(
@@ -124,13 +124,13 @@ pub unsafe extern "C" fn bc_round(
     }
     let mut rounded_len: size_t = (*num).n_len.wrapping_add(precision as size_t);
     if php_zend_type_core::value_is_zero(rounded_len) {
-        *result = _bc_new_num_ex(1 as size_t, 0 as size_t, 0 as ::core::ffi::c_int != 0);
+        *result = _bc_new_num_ex(1 as size_t, 0 as size_t, false);
     } else {
         *result = _bc_new_num_ex(
             (*num).n_len,
             (if php_zend_type_core::value_is_positive(precision) { precision } else { 0 as zend_long })
                 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         memcpy(
             (**result).n_value as *mut ::core::ffi::c_void,
@@ -332,7 +332,7 @@ pub unsafe extern "C" fn bc_round(
                 tmp = _bc_new_num_ex(
                     (*num).n_len.wrapping_add(1 as size_t),
                     0 as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 *(*tmp).n_value.offset(0 as ::core::ffi::c_int as isize) = 1
                     as ::core::ffi::c_char;
@@ -341,7 +341,7 @@ pub unsafe extern "C" fn bc_round(
                 let mut scaled_one: bc_num = _bc_new_num_ex(
                     (**result).n_len,
                     (**result).n_scale,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 *(*scaled_one)
                     .n_value
@@ -349,9 +349,9 @@ pub unsafe extern "C" fn bc_round(
                     as ::core::ffi::c_char;
                 tmp = _bc_do_add(*result, scaled_one);
                 (*tmp).n_sign = (**result).n_sign;
-                _bc_free_num_ex(&raw mut scaled_one, 0 as ::core::ffi::c_int != 0);
+                _bc_free_num_ex(&raw mut scaled_one, false);
             }
-            _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
+            _bc_free_num_ex(result, false);
             *result = tmp;
         }
         _ => {}

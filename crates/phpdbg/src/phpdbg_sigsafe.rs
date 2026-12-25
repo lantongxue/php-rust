@@ -2134,7 +2134,7 @@ unsafe extern "C" fn zend_mm_mem_alloc(
             .wrapping_mul(2 as size_t) && !phpdbg_globals.sigsafe_mem.allocated)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        phpdbg_globals.sigsafe_mem.allocated = 1 as ::core::ffi::c_int != 0;
+        phpdbg_globals.sigsafe_mem.allocated = true;
         return (phpdbg_globals.sigsafe_mem.mem as size_t
             & !alignment.wrapping_sub(1 as size_t))
             .wrapping_add(alignment) as *mut ::core::ffi::c_void;
@@ -2194,7 +2194,7 @@ pub unsafe extern "C" fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_
         chunk_extend: None,
     };
     (*mem).mem = buffer;
-    (*mem).allocated = 0 as ::core::ffi::c_int != 0;
+    (*mem).allocated = false;
     (*mem).heap = zend_mm_startup_ex(&raw const phpdbg_handlers, NULL, 0 as size_t);
     (*mem).old_heap = zend_mm_set_heap((*mem).heap);
 }

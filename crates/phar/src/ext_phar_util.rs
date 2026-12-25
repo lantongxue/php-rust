@@ -2354,7 +2354,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2661,7 +2661,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2821,7 +2821,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -3876,7 +3876,7 @@ pub unsafe extern "C" fn phar_get_entry_data(
                 (*entry).set_is_deleted(0 as uint32_t as uint32_t);
             }
             if (*entry).is_dir() != 0 {
-                *ret = (if 0 != 0 {
+                *ret = (if false {
                     if ::core::mem::size_of::<phar_entry_data>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<phar_entry_data>() as usize
@@ -4067,7 +4067,7 @@ pub unsafe extern "C" fn phar_get_entry_data(
             {
                 return FAILURE
             }
-            *ret = (if 0 != 0 {
+            *ret = (if false {
                 if ::core::mem::size_of::<phar_entry_data>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<phar_entry_data>() as usize
@@ -4342,7 +4342,7 @@ pub unsafe extern "C" fn phar_get_or_create_entry_data(
         }
         return ::core::ptr::null_mut::<phar_entry_data>();
     }
-    ret = (if 0 != 0 {
+    ret = (if false {
         if ::core::mem::size_of::<phar_entry_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<phar_entry_data>() as usize <= 16 as usize {
@@ -4791,13 +4791,13 @@ pub unsafe extern "C" fn phar_open_entry_fp(
                 (*phar).fname,
                 &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char,
             );
-            php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+            php_stream_filter_remove(filter, true);
             return FAILURE;
         }
     }
-    _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
+    _php_stream_filter_flush(filter, true);
     _php_stream_flush(ufp, 0 as ::core::ffi::c_int);
-    php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+    php_stream_filter_remove(filter, true);
     if _php_stream_tell(ufp) - loc != (*entry).uncompressed_filesize as zend_off_t {
         zend_spprintf(
             error,
@@ -5441,7 +5441,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -5744,7 +5744,7 @@ pub unsafe extern "C" fn phar_verify_signature(
                     pubkey = _php_stream_copy_to_mem(
                         pfp,
                         -(1 as ::core::ffi::c_int) as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     php_zend_type_core::ptr_is_absent(pubkey.is_null())
                 } || php_zend_type_core::value_is_zero((*pubkey).len)
@@ -5771,7 +5771,7 @@ pub unsafe extern "C" fn phar_verify_signature(
             if php_zend_type_core::ptr_is_absent(in_0.is_null()) {
                 zend_string_release_ex(
                     pubkey as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 if php_zend_type_core::ptr_is_present(error.is_null()) {
                     zend_spprintf(
@@ -5792,7 +5792,7 @@ pub unsafe extern "C" fn phar_verify_signature(
             BIO_free(in_0);
             zend_string_release_ex(
                 pubkey as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             if php_zend_type_core::ptr_is_absent(key.is_null()) {
                 if php_zend_type_core::ptr_is_present(error.is_null()) {
@@ -6337,7 +6337,7 @@ pub unsafe extern "C" fn phar_create_signature(
                 return FAILURE;
             }
             siglen = EVP_PKEY_get_size(key) as ::core::ffi::c_uint;
-            sigbuf = (if 0 != 0 {
+            sigbuf = (if false {
                 if siglen.wrapping_add(1 as ::core::ffi::c_uint)
                     <= 8 as ::core::ffi::c_uint
                 {
@@ -6696,10 +6696,10 @@ pub unsafe extern "C" fn phar_add_virtual_dirs(
             str = zend_string_init_interned
                 .expect(
                     "non-null function pointer",
-                )(filename, filename_len, 1 as ::core::ffi::c_int != 0)
+                )(filename, filename_len, true)
                 as *mut zend_string;
         } else {
-            str = zend_string_init(filename, filename_len, 0 as ::core::ffi::c_int != 0)
+            str = zend_string_init(filename, filename_len, false)
                 as *mut zend_string;
         }
         ret = zend_hash_add_empty_element(
@@ -6730,7 +6730,7 @@ unsafe extern "C" fn phar_update_cached_entry(
     return ZEND_HASH_APPLY_KEEP;
 }
 unsafe extern "C" fn phar_manifest_copy_ctor(mut zv: *mut zval) {
-    let mut info: *mut phar_entry_info = (if 0 != 0 {
+    let mut info: *mut phar_entry_info = (if false {
         if ::core::mem::size_of::<phar_entry_info>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<phar_entry_info>() as usize <= 16 as usize {
@@ -6840,7 +6840,7 @@ unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_dat
     let mut objphar: *mut phar_archive_object = ::core::ptr::null_mut::<
         phar_archive_object,
     >();
-    phar = (if 0 != 0 {
+    phar = (if false {
         if ::core::mem::size_of::<phar_archive_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<phar_archive_data>() as usize <= 16 as usize {
@@ -6929,7 +6929,7 @@ unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_dat
         &raw mut newmanifest,
         ::core::mem::size_of::<phar_entry_info>() as uint32_t,
         Some(destroy_phar_manifest_entry as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_hash_copy(
         &raw mut newmanifest,
@@ -6952,13 +6952,13 @@ unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_dat
         &raw mut (*phar).mounted_dirs,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     _zend_hash_init(
         &raw mut (*phar).virtual_dirs,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_hash_copy(&raw mut (*phar).virtual_dirs, &raw mut (**pphar).virtual_dirs, None);
     *pphar = phar;
@@ -6973,7 +6973,7 @@ unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_dat
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;

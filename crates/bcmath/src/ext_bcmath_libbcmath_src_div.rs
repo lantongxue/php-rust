@@ -377,7 +377,7 @@ unsafe extern "C" fn bc_divide_by_one(
     *quot = _bc_new_num_nonzeroed_ex(
         (*numerator).n_len,
         quot_scale,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut qptr: *mut ::core::ffi::c_char = (**quot).n_value;
     memcpy(
@@ -455,7 +455,7 @@ pub unsafe extern "C" fn bc_divide(
     if bc_is_zero(divisor) {
         return false_0 != 0;
     }
-    _bc_free_num_ex(quot, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(quot, false);
     let mut quot_scale: size_t = scale;
     if !bc_is_zero(numerator) {
         if _bc_do_compare(
@@ -528,13 +528,13 @@ pub unsafe extern "C" fn bc_divide(
                         *quot = _bc_new_num_nonzeroed_ex(
                             quot_size.wrapping_sub(quot_scale),
                             quot_scale,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                     } else {
                         *quot = _bc_new_num_nonzeroed_ex(
                             1 as size_t,
                             quot_scale,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                     }
                     numerator_readable_size = (*numerator)

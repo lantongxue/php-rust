@@ -1346,7 +1346,7 @@ unsafe extern "C" fn zend_hash_str_update_mem(
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -1464,7 +1464,7 @@ static mut ancillary_registry: C2RustUnnamed_18 = C2RustUnnamed_18 {
     },
 };
 unsafe extern "C" fn ancillary_registery_free_elem(mut el: *mut zval) {
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free((*el).value.ptr);
     } else {
         _efree((*el).value.ptr);
@@ -1487,7 +1487,7 @@ unsafe extern "C" fn init_ancillary_registry() {
         &raw mut ancillary_registry.ht,
         32 as uint32_t,
         Some(ancillary_registery_free_elem as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     entry.size = ::core::mem::size_of::<in6_pktinfo>() as socklen_t;
     entry.var_el_size = 0 as socklen_t;

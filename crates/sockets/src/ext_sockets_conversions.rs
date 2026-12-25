@@ -1877,7 +1877,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2184,7 +2184,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2254,16 +2254,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2395,13 +2395,13 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     return _try_convert_to_string(op);
 }
@@ -2498,7 +2498,7 @@ unsafe extern "C" fn accounted_emalloc(
     mut alloc_size: size_t,
     mut ctx: *mut ser_context,
 ) -> *mut ::core::ffi::c_void {
-    let mut ret: *mut ::core::ffi::c_void = if 0 != 0 {
+    let mut ret: *mut ::core::ffi::c_void = if false {
         if alloc_size <= 8 as size_t {
             _emalloc_8()
         } else if alloc_size <= 16 as size_t {
@@ -2921,7 +2921,7 @@ unsafe extern "C" fn from_zval_integer_common(
                     (*lzval.value.str_0).len,
                     &raw mut lval,
                     &raw mut dval,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int
                 {
                     IS_DOUBLE => {
@@ -3317,7 +3317,7 @@ unsafe extern "C" fn to_zval_read_sin_addr(
     let mut size: socklen_t = INET_ADDRSTRLEN as socklen_t;
     let mut str: *mut zend_string = zend_string_alloc(
         size.wrapping_sub(1 as socklen_t) as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     memset(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -3509,7 +3509,7 @@ unsafe extern "C" fn to_zval_read_sin6_addr(
     let mut size: socklen_t = INET6_ADDRSTRLEN as socklen_t;
     let mut str: *mut zend_string = zend_string_alloc(
         size.wrapping_sub(1 as socklen_t) as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     memset(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -3756,7 +3756,7 @@ unsafe extern "C" fn to_zval_read_sun_path(
         &raw mut (*saddr).sun_path as *mut ::core::ffi::c_char,
         nul_pos.offset_from(&raw mut (*saddr).sun_path as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3767,7 +3767,7 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = unsafe {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
             name_size: ::core::mem::size_of::<[::core::ffi::c_char; 7]>()
                 as ::core::ffi::c_uint,
-            required: 0 as ::core::ffi::c_int != 0,
+            required: false,
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sa_family
@@ -3790,7 +3790,7 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = unsafe {
             name: b"path\0" as *const u8 as *const ::core::ffi::c_char,
             name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                 as ::core::ffi::c_uint,
-            required: 0 as ::core::ffi::c_int != 0,
+            required: false,
             field_offset: 0 as size_t,
             from_zval: Some(
                 from_zval_write_sun_path
@@ -4005,7 +4005,7 @@ unsafe extern "C" fn to_zval_read_sockaddr_aux(
         (*zv).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4060,7 +4060,7 @@ unsafe extern "C" fn from_zval_write_control(
                 name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 6]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_int
@@ -4088,7 +4088,7 @@ unsafe extern "C" fn from_zval_write_control(
                 name: b"type\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_int
@@ -4115,7 +4115,7 @@ unsafe extern "C" fn from_zval_write_control(
             name: b"data\0" as *const u8 as *const ::core::ffi::c_char,
             name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                 as ::core::ffi::c_uint,
-            required: 0 as ::core::ffi::c_int != 0,
+            required: false,
             field_offset: 0 as size_t,
             from_zval: None,
             to_zval: None,
@@ -4440,7 +4440,7 @@ unsafe extern "C" fn to_zval_read_control(
                 name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 6]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 8 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -4456,7 +4456,7 @@ unsafe extern "C" fn to_zval_read_control(
                 name: b"type\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 12 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -4472,7 +4472,7 @@ unsafe extern "C" fn to_zval_read_control(
                 name: b"data\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -4494,7 +4494,7 @@ unsafe extern "C" fn to_zval_read_control(
             },
         ]
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 3 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4523,7 +4523,7 @@ unsafe extern "C" fn to_zval_read_control_array(
     let mut buf: [::core::ffi::c_char; 20] = [0; 20];
     let mut bufp: *mut ::core::ffi::c_char = &raw mut buf as *mut ::core::ffi::c_char;
     let mut i: uint32_t = 1 as uint32_t;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4740,7 +4740,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
                 name: b"name\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_name
@@ -4756,7 +4756,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
                 name: b"iov\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 4]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_iov_array
@@ -4772,7 +4772,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_send(
                 name: b"control\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 8]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_control_array
@@ -4813,7 +4813,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
                 name: b"name\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_name
@@ -4829,7 +4829,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
                 name: b"buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_msghdr_buffer_size
@@ -4845,7 +4845,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
                 name: b"controllen\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 11]>()
                     as ::core::ffi::c_uint,
-                required: 1 as ::core::ffi::c_int != 0,
+                required: true,
                 field_offset: 0 as size_t,
                 from_zval: Some(
                     from_zval_write_controllen
@@ -4935,7 +4935,7 @@ unsafe extern "C" fn to_zval_read_iov(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if iovlen as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4978,7 +4978,7 @@ unsafe extern "C" fn to_zval_read_iov(
         };
         let mut buf: *mut zend_string = zend_string_alloc(
             len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         memcpy(
             &raw mut (*buf).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -5008,7 +5008,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 name: b"name\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 5]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -5024,7 +5024,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 name: b"control\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 8]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -5040,7 +5040,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 name: b"iov\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 4]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -5056,7 +5056,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 name: b"flags\0" as *const u8 as *const ::core::ffi::c_char,
                 name_size: ::core::mem::size_of::<[::core::ffi::c_char; 6]>()
                     as ::core::ffi::c_uint,
-                required: 0 as ::core::ffi::c_int != 0,
+                required: false,
                 field_offset: 48 as size_t,
                 from_zval: None,
                 to_zval: Some(
@@ -5078,7 +5078,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
             },
         ]
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 4 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5217,7 +5217,7 @@ pub unsafe extern "C" fn to_zval_read_in6_pktinfo(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5336,7 +5336,7 @@ pub unsafe extern "C" fn to_zval_read_ucred(
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 3 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5516,7 +5516,7 @@ pub unsafe extern "C" fn to_zval_read_fd_array(
         .wrapping_sub(data_offset)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as size_t)
         as uint32_t;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if num_elems <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5678,7 +5678,7 @@ pub unsafe extern "C" fn from_zval_run_conversions(
         &raw mut ctx.params,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_llist_init(
         &raw mut ctx.keys,
@@ -5711,7 +5711,7 @@ pub unsafe extern "C" fn from_zval_run_conversions(
         structure = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *err = ctx.err;
     } else {
-        *allocations = (if 0 != 0 {
+        *allocations = (if false {
             if ::core::mem::size_of::<zend_llist>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_llist>() as usize <= 16 as usize {
@@ -5861,7 +5861,7 @@ pub unsafe extern "C" fn to_zval_run_conversions(
         &raw mut ctx.params,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     kv = key_value_pairs;
     while php_zend_type_core::ptr_is_present((*kv).key.is_null()) {
@@ -5910,7 +5910,7 @@ unsafe extern "C" fn smart_str_falloc(
         12454567488504559551 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -5920,7 +5920,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -5962,7 +5962,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;

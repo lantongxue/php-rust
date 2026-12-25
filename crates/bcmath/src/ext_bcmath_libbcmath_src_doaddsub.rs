@@ -58,9 +58,9 @@ pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     let mut sumptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut carry: bool = 0 as ::core::ffi::c_int != 0;
+    let mut carry: bool = false;
     let mut count: size_t = 0;
-    sum = _bc_new_num_nonzeroed_ex(sum_len, sum_scale, 0 as ::core::ffi::c_int != 0);
+    sum = _bc_new_num_nonzeroed_ex(sum_len, sum_scale, false);
     let mut n1ptr: *const ::core::ffi::c_char = (*n1)
         .n_value
         .offset((*n1).n_len as isize)
@@ -166,9 +166,9 @@ pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
             + carry as ::core::ffi::c_int) as ::core::ffi::c_char;
         if *sumptr as ::core::ffi::c_int >= BASE {
             *sumptr = (*sumptr as ::core::ffi::c_int - BASE) as ::core::ffi::c_char;
-            carry = 1 as ::core::ffi::c_int != 0;
+            carry = true;
         } else {
-            carry = 0 as ::core::ffi::c_int != 0;
+            carry = false;
         }
         sumptr = sumptr.offset(-1);
         count = count.wrapping_add(1);
@@ -185,9 +185,9 @@ pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
                 as ::core::ffi::c_char;
             if *sumptr as ::core::ffi::c_int >= BASE {
                 *sumptr = (*sumptr as ::core::ffi::c_int - BASE) as ::core::ffi::c_char;
-                carry = 1 as ::core::ffi::c_int != 0;
+                carry = true;
             } else {
-                carry = 0 as ::core::ffi::c_int != 0;
+                carry = false;
             }
             sumptr = sumptr.offset(-1);
             count = count.wrapping_sub(1);
@@ -229,7 +229,7 @@ pub unsafe extern "C" fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     let mut diffptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    diff = _bc_new_num_nonzeroed_ex(diff_len, diff_scale, 0 as ::core::ffi::c_int != 0);
+    diff = _bc_new_num_nonzeroed_ex(diff_len, diff_scale, false);
     let mut n1ptr: *const ::core::ffi::c_char = (*n1)
         .n_value
         .offset((*n1).n_len as isize)

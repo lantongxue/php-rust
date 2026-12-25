@@ -144,7 +144,7 @@ unsafe extern "C" fn _bc_new_num_nonzeroed_ex_internal(
     } else {
         temp = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             __zend_malloc(required_size)
-        } else if 0 != 0 {
+        } else if false {
             if required_size <= 8 as size_t {
                 _emalloc_8()
             } else if required_size <= 16 as size_t {
@@ -264,26 +264,26 @@ pub unsafe extern "C" fn bc_init_numbers() {
     bcmath_globals._zero_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     bcmath_globals._one_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     *(*bcmath_globals._one_).n_value.offset(0 as ::core::ffi::c_int as isize) = 1
         as ::core::ffi::c_char;
     bcmath_globals._two_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     *(*bcmath_globals._two_).n_value.offset(0 as ::core::ffi::c_int as isize) = 2
         as ::core::ffi::c_char;
 }
 #[no_mangle]
 pub unsafe extern "C" fn bc_force_free_number(mut num: *mut bc_num) {
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free(*num as *mut ::core::ffi::c_void);
     } else {
         _efree(*num as *mut ::core::ffi::c_void);

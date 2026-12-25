@@ -1552,7 +1552,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1859,7 +1859,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2625,7 +2625,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -2682,7 +2682,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
             let mut str: *mut zend_string = zend_string_init(
                 start,
                 ptr.offset_from(start) as ::core::ffi::c_long as size_t,
-                1 as ::core::ffi::c_int != 0,
+                true,
             ) as *mut zend_string;
             zend_hash_add_empty_element(*p, str as *mut zend_string);
             zend_string_release(str as *mut zend_string);
@@ -2693,7 +2693,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
             (&raw mut (*new_value).val as *mut ::core::ffi::c_char)
                 .offset((*new_value).len as isize)
                 .offset_from(start) as ::core::ffi::c_long as size_t,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as *mut zend_string;
         zend_hash_add_empty_element(*p, str_0 as *mut zend_string);
         zend_string_release(str_0 as *mut zend_string);
@@ -2729,7 +2729,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
                         as *mut zval;
                     __h_0 = (*_p_0).h;
                     __key_0 = (*_p_0).key as *mut zend_string;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
@@ -2922,7 +2922,7 @@ pub unsafe extern "C" fn zend_test_observer_ginit(
         (*zend_test_globals_0).observer_observe_function_names as *mut HashTable,
         8 as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
 }
 #[no_mangle]
@@ -2955,7 +2955,7 @@ unsafe extern "C" fn smart_str_falloc(
         16197146833075487753 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2965,7 +2965,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3027,7 +3027,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;

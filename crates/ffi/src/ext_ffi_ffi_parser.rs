@@ -11806,10 +11806,10 @@ unsafe extern "C" fn parse_struct_or_union_specifier(
         >();
         let mut name_len: size_t = 0;
         sym = parse_ID(sym, &raw mut name, &raw mut name_len);
-        zend_ffi_declare_tag(name, name_len, dcl, 1 as ::core::ffi::c_int != 0);
+        zend_ffi_declare_tag(name, name_len, dcl, true);
         if sym == YY__LBRACE {
             sym = parse_struct_contents(sym, dcl);
-            zend_ffi_declare_tag(name, name_len, dcl, 0 as ::core::ffi::c_int != 0);
+            zend_ffi_declare_tag(name, name_len, dcl, false);
         }
     } else if sym == YY__LBRACE {
         zend_ffi_make_struct_type(dcl);
@@ -12064,7 +12064,7 @@ unsafe extern "C" fn parse_enum_specifier(
         let mut name_len: size_t = 0;
         sym = parse_ID(sym, &raw mut name, &raw mut name_len);
         if sym == YY__LBRACE {
-            zend_ffi_declare_tag(name, name_len, dcl, 0 as ::core::ffi::c_int != 0);
+            zend_ffi_declare_tag(name, name_len, dcl, false);
             sym = get_sym();
             sym = parse_enumerator_list(sym, dcl);
             if sym != YY__RBRACE {
@@ -12092,7 +12092,7 @@ unsafe extern "C" fn parse_enum_specifier(
         )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
         {
-            zend_ffi_declare_tag(name, name_len, dcl, 1 as ::core::ffi::c_int != 0);
+            zend_ffi_declare_tag(name, name_len, dcl, true);
         } else {
             yy_error_sym(
                 b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12227,7 +12227,7 @@ unsafe extern "C" fn parse_declarator(
         abi: 0 as uint16_t,
         type_0: ::core::ptr::null_mut::<zend_ffi_type>(),
     };
-    let mut nested: bool = 0 as ::core::ffi::c_int != 0;
+    let mut nested: bool = false;
     if sym == YY__STAR {
         sym = parse_pointer(sym, dcl);
     }
@@ -12253,7 +12253,7 @@ unsafe extern "C" fn parse_declarator(
             );
         }
         sym = get_sym();
-        nested = 1 as ::core::ffi::c_int != 0;
+        nested = true;
     } else {
         yy_error_sym(b"unexpected\0" as *const u8 as *const ::core::ffi::c_char, sym);
     }
@@ -12276,7 +12276,7 @@ unsafe extern "C" fn parse_abstract_declarator(
         abi: 0 as uint16_t,
         type_0: ::core::ptr::null_mut::<zend_ffi_type>(),
     };
-    let mut nested: bool = 0 as ::core::ffi::c_int != 0;
+    let mut nested: bool = false;
     if sym == YY__STAR {
         sym = parse_pointer(sym, dcl);
     }
@@ -12300,7 +12300,7 @@ unsafe extern "C" fn parse_abstract_declarator(
             );
         }
         sym = get_sym();
-        nested = 1 as ::core::ffi::c_int != 0;
+        nested = true;
     }
     if sym == YY__LBRACK || sym == YY__LPAREN {
         sym = parse_array_or_function_declarators(sym, dcl, &raw mut nested_dcl);
@@ -12323,7 +12323,7 @@ unsafe extern "C" fn parse_parameter_declarator(
         abi: 0 as uint16_t,
         type_0: ::core::ptr::null_mut::<zend_ffi_type>(),
     };
-    let mut nested: bool = 0 as ::core::ffi::c_int != 0;
+    let mut nested: bool = false;
     if sym == YY__STAR {
         sym = parse_pointer(sym, dcl);
     }
@@ -12347,7 +12347,7 @@ unsafe extern "C" fn parse_parameter_declarator(
             );
         }
         sym = get_sym();
-        nested = 1 as ::core::ffi::c_int != 0;
+        nested = true;
     } else if sym == YY_ID {
         sym = parse_ID(sym, name, name_len);
     } else if !(sym == YY__LBRACK || sym == YY__LPAREN || sym == YY__RPAREN
@@ -12725,7 +12725,7 @@ unsafe extern "C" fn parse_parameter_declaration(
     >();
     let mut name_len: size_t = 0 as size_t;
     let mut old_allow_vla: bool = ffi_globals.allow_vla;
-    ffi_globals.allow_vla = 1 as ::core::ffi::c_int != 0;
+    ffi_globals.allow_vla = true;
     let mut param_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: 0 as uint32_t,
         align: 0 as uint32_t,
@@ -12911,7 +12911,7 @@ unsafe extern "C" fn parse_attrib(
             } else if sym == YY__LPAREN {
                 sym = get_sym();
                 orig_attribute_parsing = ffi_globals.attribute_parsing;
-                ffi_globals.attribute_parsing = 1 as ::core::ffi::c_int != 0;
+                ffi_globals.attribute_parsing = true;
                 sym = parse_assignment_expression(sym, &raw mut val);
                 zend_ffi_add_attribute_value(
                     dcl,
@@ -13788,19 +13788,19 @@ pub unsafe extern "C" fn zend_ffi_parse_decl(
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        ffi_globals.allow_vla = 0 as ::core::ffi::c_int != 0;
-        ffi_globals.attribute_parsing = 0 as ::core::ffi::c_int != 0;
+        ffi_globals.allow_vla = false;
+        ffi_globals.attribute_parsing = false;
         ffi_globals.buf = str as *mut ::core::ffi::c_uchar;
         ffi_globals.end = ffi_globals.buf.offset(len as isize);
-        ffi_globals.parse_failed = 0 as ::core::ffi::c_int != 0;
+        ffi_globals.parse_failed = false;
         parse();
         if ffi_globals.parse_failed {
-            ffi_globals.parse_failed = 0 as ::core::ffi::c_int != 0;
+            ffi_globals.parse_failed = false;
             return FAILURE;
         }
         return SUCCESS;
     } else {
-        ffi_globals.parse_failed = 0 as ::core::ffi::c_int != 0;
+        ffi_globals.parse_failed = false;
         return FAILURE;
     };
 }
@@ -13816,14 +13816,14 @@ pub unsafe extern "C" fn zend_ffi_parse_type(
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        ffi_globals.allow_vla = 0 as ::core::ffi::c_int != 0;
-        ffi_globals.attribute_parsing = 0 as ::core::ffi::c_int != 0;
+        ffi_globals.allow_vla = false;
+        ffi_globals.attribute_parsing = false;
         ffi_globals.buf = str as *mut ::core::ffi::c_uchar;
         ffi_globals.text = ffi_globals.buf;
         ffi_globals.pos = ffi_globals.text;
         ffi_globals.end = ffi_globals.buf.offset(len as isize);
         ffi_globals.line = 1 as ::core::ffi::c_int;
-        ffi_globals.parse_failed = 0 as ::core::ffi::c_int != 0;
+        ffi_globals.parse_failed = false;
         sym = parse_type_name(get_sym(), dcl);
         if sym != YY_EOF {
             yy_error_sym(
@@ -13833,12 +13833,12 @@ pub unsafe extern "C" fn zend_ffi_parse_type(
         }
         zend_ffi_validate_type_name(dcl);
         if ffi_globals.parse_failed {
-            ffi_globals.parse_failed = 0 as ::core::ffi::c_int != 0;
+            ffi_globals.parse_failed = false;
             return FAILURE;
         }
         return SUCCESS;
     } else {
-        ffi_globals.parse_failed = 0 as ::core::ffi::c_int != 0;
+        ffi_globals.parse_failed = false;
         return FAILURE;
     };
 }

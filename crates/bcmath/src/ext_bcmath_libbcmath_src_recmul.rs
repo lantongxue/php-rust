@@ -71,7 +71,7 @@ unsafe extern "C" fn bc_fast_mul(
     let mut n2_vector: BC_VECTOR = bc_partial_convert_to_vector(n2end, n2len);
     let mut prod_vector: BC_VECTOR = n1_vector.wrapping_mul(n2_vector);
     let mut prodlen: size_t = n1len.wrapping_add(n2len);
-    *prod = _bc_new_num_nonzeroed_ex(prodlen, 0 as size_t, 0 as ::core::ffi::c_int != 0);
+    *prod = _bc_new_num_nonzeroed_ex(prodlen, 0 as size_t, false);
     let mut pptr: *mut ::core::ffi::c_char = (**prod).n_value;
     let mut pend: *mut ::core::ffi::c_char = pptr
         .offset(prodlen as isize)
@@ -179,7 +179,7 @@ unsafe extern "C" fn bc_standard_mul(
         prod_vector,
         prod_arr_size,
     );
-    *prod = _bc_new_num_nonzeroed_ex(prodlen, 0 as size_t, 0 as ::core::ffi::c_int != 0);
+    *prod = _bc_new_num_nonzeroed_ex(prodlen, 0 as size_t, false);
     let mut pptr: *mut ::core::ffi::c_char = (**prod).n_value;
     let mut pend: *mut ::core::ffi::c_char = pptr
         .offset(prodlen as isize)

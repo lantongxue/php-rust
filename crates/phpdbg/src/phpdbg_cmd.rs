@@ -2282,7 +2282,7 @@ pub unsafe extern "C" fn phpdbg_match_param(
         if (*l).type_0 as ::core::ffi::c_uint == (*r).type_0 as ::core::ffi::c_uint {
             let mut current_block_25: u64;
             match (*l).type_0 as ::core::ffi::c_uint {
-                9 => return 1 as ::core::ffi::c_int != 0,
+                9 => return true,
                 7 => {
                     if (*l).num != (*r).num {
                         current_block_25 = 16924917904204750491;
@@ -2325,7 +2325,7 @@ pub unsafe extern "C" fn phpdbg_match_param(
                 4 => {
                     current_block_25 = 3771478441772017746;
                 }
-                0 => return 1 as ::core::ffi::c_int != 0,
+                0 => return true,
                 _ => {
                     current_block_25 = 16924917904204750491;
                 }
@@ -2375,7 +2375,7 @@ pub unsafe extern "C" fn phpdbg_match_param(
             }
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_param_debug(
@@ -2708,7 +2708,7 @@ pub unsafe extern "C" fn phpdbg_stack_verify(
         let mut least: zend_ulong = 0 as zend_ulong;
         let mut received: zend_ulong = 0 as zend_ulong;
         let mut current: zend_ulong = 0 as zend_ulong;
-        let mut optional: bool = 0 as ::core::ffi::c_int != 0;
+        let mut optional: bool = false;
         if php_zend_type_core::ptr_is_absent(arg.is_null()) || *arg == 0 {
             if php_zend_type_core::ptr_is_absent(top.is_null())
                 || (*top).type_0 as ::core::ffi::c_uint
@@ -2747,7 +2747,7 @@ pub unsafe extern "C" fn phpdbg_stack_verify(
             match *arg as ::core::ffi::c_int {
                 124 => {
                     current = current.wrapping_sub(1);
-                    optional = 1 as ::core::ffi::c_int != 0;
+                    optional = true;
                     arg = arg.offset(1);
                     continue;
                 }
@@ -3183,7 +3183,7 @@ pub unsafe extern "C" fn phpdbg_stack_resolve(
             let mut pos: size_t = 0 as size_t;
             while (it as zend_ulong) < matches {
                 if php_zend_type_core::ptr_is_absent(list.is_null()) {
-                    list = (if 0 != 0 {
+                    list = (if false {
                         if (*matched[it as usize])
                             .name_len
                             .wrapping_add(1 as size_t)
@@ -3770,7 +3770,7 @@ unsafe extern "C" fn phpdbg_internal_stack_execute(
     let mut top: *mut phpdbg_param_t = (*stack).next;
     match (*top).type_0 as ::core::ffi::c_uint {
         10 => {
-            phpdbg_activate_err_buf(0 as ::core::ffi::c_int != 0);
+            phpdbg_activate_err_buf(false);
             phpdbg_free_err_buf();
             return phpdbg_do_ev(top);
         }
@@ -3783,7 +3783,7 @@ unsafe extern "C" fn phpdbg_internal_stack_execute(
                         as *const ::core::ffi::c_char,
                 );
             }
-            phpdbg_activate_err_buf(0 as ::core::ffi::c_int != 0);
+            phpdbg_activate_err_buf(false);
             phpdbg_free_err_buf();
             return phpdbg_do_run(top);
         }
@@ -3797,7 +3797,7 @@ unsafe extern "C" fn phpdbg_internal_stack_execute(
                 );
                 return FAILURE as ::core::ffi::c_int;
             }
-            phpdbg_activate_err_buf(0 as ::core::ffi::c_int != 0);
+            phpdbg_activate_err_buf(false);
             phpdbg_free_err_buf();
             return phpdbg_do_sh(top);
         }
@@ -3823,7 +3823,7 @@ unsafe extern "C" fn phpdbg_internal_stack_execute(
                 if phpdbg_stack_verify(handler, &raw mut top)
                     == SUCCESS as ::core::ffi::c_int
                 {
-                    phpdbg_activate_err_buf(0 as ::core::ffi::c_int != 0);
+                    phpdbg_activate_err_buf(false);
                     phpdbg_free_err_buf();
                     return (*handler).handler.expect("non-null function pointer")(top);
                 }

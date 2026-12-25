@@ -1626,7 +1626,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1933,7 +1933,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2136,7 +2136,7 @@ unsafe extern "C" fn php_zip_ops_stat(
     if php_check_open_basedir(&raw mut file_dirname as *mut ::core::ffi::c_char) != 0 {
         zend_string_release_ex(
             file_basename as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         return -(1 as ::core::ffi::c_int);
     }
@@ -2161,7 +2161,7 @@ unsafe extern "C" fn php_zip_ops_stat(
             zip_close(za as *mut zip_t);
             zend_string_release_ex(
                 file_basename as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             return -(1 as ::core::ffi::c_int);
         }
@@ -2186,13 +2186,13 @@ unsafe extern "C" fn php_zip_ops_stat(
     } else {
         zend_string_release_ex(
             file_basename as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         return -(1 as ::core::ffi::c_int);
     }
     zend_string_release_ex(
         file_basename as *mut zend_string,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return 0 as ::core::ffi::c_int;
 }
@@ -2263,7 +2263,7 @@ pub unsafe extern "C" fn php_stream_zip_open(
     if php_zend_type_core::ptr_is_present(arch.is_null()) {
         zf = zip_fopen_index(arch as *mut zip_t, (*sb).index, flags) as *mut zip_file;
         if php_zend_type_core::ptr_is_present(zf.is_null()) {
-            self_0 = (if 0 != 0 {
+            self_0 = (if false {
                 if ::core::mem::size_of::<php_zip_stream_data_t>() as usize <= 8 as usize
                 {
                     _emalloc_8()
@@ -2474,7 +2474,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
     if php_check_open_basedir(&raw mut file_dirname as *mut ::core::ffi::c_char) != 0 {
         zend_string_release_ex(
             file_basename as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
@@ -2511,7 +2511,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
         }
         zf = zip_fopen(za as *mut zip_t, fragment, 0 as zip_flags_t) as *mut zip_file;
         if php_zend_type_core::ptr_is_present(zf.is_null()) {
-            self_0 = (if 0 != 0 {
+            self_0 = (if false {
                 if ::core::mem::size_of::<php_zip_stream_data_t>() as usize <= 8 as usize
                 {
                     _emalloc_8()
@@ -2660,7 +2660,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
                 *opened_path = zend_string_init(
                     path,
                     strlen(path),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
             }
         } else {
@@ -2669,7 +2669,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
     }
     zend_string_release_ex(
         file_basename as *mut zend_string,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return ::core::ptr::null_mut::<php_stream>()

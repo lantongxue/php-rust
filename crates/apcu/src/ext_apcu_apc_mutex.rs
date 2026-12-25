@@ -192,46 +192,46 @@ pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
 pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
 pub const PTHREAD_PROCESS_PRIVATE: C2RustUnnamed_10 = 0;
 pub type apc_mutex_t = pthread_mutex_t;
-static mut apc_mutex_ready: zend_bool = 0 as ::core::ffi::c_int != 0;
+static mut apc_mutex_ready: zend_bool = false;
 static mut apc_mutex_attr: pthread_mutexattr_t = pthread_mutexattr_t {
     __size: [0; 4],
 };
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_init() -> zend_bool {
     if apc_mutex_ready {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    apc_mutex_ready = 1 as ::core::ffi::c_int != 0;
+    apc_mutex_ready = true;
     if pthread_mutexattr_init(&raw mut apc_mutex_attr) != SUCCESS as ::core::ffi::c_int {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if pthread_mutexattr_setpshared(
         &raw mut apc_mutex_attr,
         PTHREAD_PROCESS_SHARED as ::core::ffi::c_int,
     ) != SUCCESS as ::core::ffi::c_int
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_cleanup() {
     if !apc_mutex_ready {
         return;
     }
-    apc_mutex_ready = 0 as ::core::ffi::c_int != 0;
+    apc_mutex_ready = false;
     pthread_mutexattr_destroy(&raw mut apc_mutex_attr);
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_create(mut lock: *mut apc_mutex_t) -> zend_bool {
     pthread_mutex_init(lock as *mut pthread_mutex_t, &raw mut apc_mutex_attr);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool {
     zend_signal_globals.depth += 1;
     if pthread_mutex_lock(lock as *mut pthread_mutex_t) == 0 as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     let fresh0 = zend_signal_globals.depth;
     zend_signal_globals.depth = zend_signal_globals.depth - 1;
@@ -243,7 +243,7 @@ pub unsafe extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool
         E_WARNING,
         b"Failed to acquire lock\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bool {
@@ -253,7 +253,7 @@ pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bo
     if fresh1 == zend_signal_globals.blocked {
         zend_signal_handler_unblock();
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_destroy(mut lock: *mut apc_mutex_t) {

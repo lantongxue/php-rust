@@ -1957,7 +1957,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
                     (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                         .wrapping_sub(1 as usize) as ::core::ffi::c_int,
                 );
-                phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
+                phpdbg_globals.last_was_newline = true;
             }
             if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
             {
@@ -1989,7 +1989,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
                     (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                         .wrapping_sub(1 as usize) as ::core::ffi::c_int,
                 );
-                phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
+                phpdbg_globals.last_was_newline = true;
             }
             if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
             {
@@ -2025,11 +2025,11 @@ pub unsafe extern "C" fn phpdbg_process_print(
                 msgoutlen = 1 as ::core::ffi::c_int;
                 msgout = strdup(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
             }
-            phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
+            phpdbg_globals.last_was_newline = true;
         }
         4 => {
             if php_zend_type_core::ptr_is_present(msg.is_null()) {
-                msgout = if 1 as ::core::ffi::c_int != 0 {
+                msgout = if true {
                     zend_strndup(msg, msglen as size_t)
                 } else {
                     _estrndup(msg, msglen as size_t)
@@ -2144,7 +2144,7 @@ pub unsafe extern "C" fn phpdbg_output_err_buf(
     if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_DISCARD_OUTPUT) {
         return 0 as ::core::ffi::c_int;
     }
-    phpdbg_globals.err_buf.active = 0 as ::core::ffi::c_int != 0;
+    phpdbg_globals.err_buf.active = false;
     args_0 = crate::valist::VaListImpl::from_va_list(args.clone());
     len = phpdbg_vprint(
         phpdbg_globals.err_buf.type_0,

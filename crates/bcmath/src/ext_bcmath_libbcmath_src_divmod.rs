@@ -45,14 +45,14 @@ pub unsafe extern "C" fn bc_divmod(
         quotient = bc_copy_num(temp);
     }
     let mut mul_ex: bc_num = bc_multiply(temp, num2, rscale);
-    _bc_free_num_ex(&raw mut temp, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(&raw mut temp, false);
     temp = mul_ex;
     let mut sub_ex: bc_num = bc_sub(num1, temp, rscale);
-    _bc_free_num_ex(rem, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(rem, false);
     *rem = sub_ex;
-    _bc_free_num_ex(&raw mut temp, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(&raw mut temp, false);
     if php_zend_type_core::ptr_is_present(quot.is_null()) {
-        _bc_free_num_ex(quot, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(quot, false);
         *quot = quotient;
     }
     (**rem).n_scale = if scale > (**rem).n_scale { (**rem).n_scale } else { scale };

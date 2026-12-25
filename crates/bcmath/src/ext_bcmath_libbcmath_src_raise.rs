@@ -136,7 +136,7 @@ unsafe extern "C" fn bc_fast_raise(
     let mut power: bc_num = _bc_new_num_nonzeroed_ex(
         power_len,
         power_scale,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut pptr: *mut ::core::ffi::c_char = (*power).n_value;
     let mut pend: *mut ::core::ffi::c_char = pptr
@@ -225,7 +225,7 @@ unsafe extern "C" fn bc_standard_raise(
     let mut power: bc_num = _bc_new_num_nonzeroed_ex(
         power_len,
         power_scale,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut pptr: *mut ::core::ffi::c_char = (*power).n_value;
     let mut pend: *mut ::core::ffi::c_char = pptr
@@ -251,7 +251,7 @@ pub unsafe extern "C" fn bc_raise(
     let mut rscale: size_t = 0;
     let mut is_neg: bool = false;
     if exponent == 0 as ::core::ffi::c_long {
-        _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(result, false);
         *result = bc_copy_num(bcmath_globals._one_);
         return BC_RAISE_STATUS_OK;
     }
@@ -273,7 +273,7 @@ pub unsafe extern "C" fn bc_raise(
         if is_neg {
             return BC_RAISE_STATUS_DIVIDE_BY_ZERO;
         }
-        _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(result, false);
         *result = bc_copy_num(bcmath_globals._zero_);
         return BC_RAISE_STATUS_OK;
     }
@@ -343,12 +343,12 @@ pub unsafe extern "C" fn bc_raise(
         if bc_divide(bcmath_globals._one_, power, result, rscale) as ::core::ffi::c_int
             == false_0
         {
-            _bc_free_num_ex(&raw mut power, 0 as ::core::ffi::c_int != 0);
+            _bc_free_num_ex(&raw mut power, false);
             return BC_RAISE_STATUS_DIVIDE_BY_ZERO;
         }
-        _bc_free_num_ex(&raw mut power, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut power, false);
     } else {
-        _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(result, false);
         *result = power;
         (**result).n_scale = if scale > (**result).n_scale {
             (**result).n_scale

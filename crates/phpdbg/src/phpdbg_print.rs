@@ -2278,7 +2278,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2585,7 +2585,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2679,7 +2679,7 @@ unsafe extern "C" fn zend_arena_alloc(
             (*arena).end.offset_from(arena as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as size_t
         };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -2810,7 +2810,7 @@ pub unsafe extern "C" fn phpdbg_do_print_opline(
             phpdbg_user_execute_data(
                 executor_globals.current_execute_data as *mut zend_execute_data,
             ),
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
     } else {
         phpdbg_print(
@@ -3014,7 +3014,7 @@ pub unsafe extern "C" fn phpdbg_do_print_class(
                 .offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -3053,7 +3053,7 @@ pub unsafe extern "C" fn phpdbg_do_print_method(
         let mut fbc: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
         let mut lcname: *mut zend_string = zend_string_alloc(
             strlen((*param).method.name),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         zend_str_tolower_copy(
             &raw mut (*lcname).val as *mut ::core::ffi::c_char,
@@ -3139,7 +3139,7 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
     } else {
         func_table = executor_globals.function_table;
     }
-    lcname = zend_string_alloc(func_name_len, 0 as ::core::ffi::c_int != 0)
+    lcname = zend_string_alloc(func_name_len, false)
         as *mut zend_string;
     zend_str_tolower_copy(
         &raw mut (*lcname).val as *mut ::core::ffi::c_char,
@@ -3286,7 +3286,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes_method(
 }
 unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
     let mut method: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    let mut first: bool = 1 as ::core::ffi::c_int != 0;
+    let mut first: bool = true;
     phpdbg_out_internal(
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"%s %s: %s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3323,7 +3323,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -3333,7 +3333,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         {
             method = (*_z).value.ptr as *mut zend_function;
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 phpdbg_out_internal(
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3370,7 +3370,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
@@ -3427,7 +3427,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3457,7 +3457,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -3578,7 +3578,7 @@ unsafe extern "C" fn run_static_initializers() {
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"opline\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3597,7 +3597,7 @@ unsafe extern "C" fn run_static_initializers() {
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"class\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3617,7 +3617,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"method\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3637,7 +3637,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"func\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3657,7 +3657,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: b"stack\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3676,7 +3676,7 @@ unsafe extern "C" fn run_static_initializers() {
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
                 .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: 1 as ::core::ffi::c_int != 0,
+            flags: true,
         },
         _phpdbg_command_t {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3688,7 +3688,7 @@ unsafe extern "C" fn run_static_initializers() {
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
     ];
 }

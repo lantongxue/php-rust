@@ -54,7 +54,7 @@ pub struct apc_stack_t {
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_stack_t {
-    let mut stack: *mut apc_stack_t = (if 0 != 0 {
+    let mut stack: *mut apc_stack_t = (if false {
         if ::core::mem::size_of::<apc_stack_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<apc_stack_t>() as usize <= 16 as usize {
@@ -127,7 +127,7 @@ pub unsafe extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_sta
     }) as *mut apc_stack_t;
     (*stack).capacity = if php_zend_type_core::value_is_positive(size_hint) { size_hint } else { 10 as size_t };
     (*stack).size = 0 as size_t;
-    (*stack).data = (if 0 != 0 {
+    (*stack).data = (if false {
         if (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
             .wrapping_mul((*stack).capacity as usize) <= 8 as usize
         {

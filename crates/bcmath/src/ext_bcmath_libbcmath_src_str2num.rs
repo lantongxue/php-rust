@@ -225,7 +225,7 @@ pub unsafe extern "C" fn bc_str2num(
                     *num = _bc_new_num_nonzeroed_ex(
                         digits,
                         str_scale,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (**num).n_sign = (if *str as ::core::ffi::c_int == '-' as i32 {
                         MINUS as ::core::ffi::c_int

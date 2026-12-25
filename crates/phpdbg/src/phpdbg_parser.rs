@@ -2702,7 +2702,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
         while yyx < yyxend {
             if yycheck[(yyx + yyn) as usize] as ::core::ffi::c_int == yyx
                 && yyx != YYSYMBOL_YYerror as ::core::ffi::c_int
-                && 0 as ::core::ffi::c_int == 0
+                && true
             {
                 if php_zend_type_core::ptr_is_absent(yyarg.is_null()) {
                     yycount += 1;
@@ -3001,7 +3001,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
     let mut yylen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     yychar = PHPDBG_EMPTY as ::core::ffi::c_int;
     's_60: loop {
-        (0 as ::core::ffi::c_int != 0
+        (false
             && (0 as ::core::ffi::c_int <= yystate
                 && yystate < 46 as ::core::ffi::c_int)) as ::core::ffi::c_int;
         *yyssp = yystate as yy_state_t;

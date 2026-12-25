@@ -1228,7 +1228,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1535,7 +1535,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1635,8 +1635,8 @@ unsafe extern "C" fn apc_persist_init_context(
 ) {
     (*ctxt).serializer = serializer;
     (*ctxt).size = 0 as size_t;
-    (*ctxt).memoization_needed = 0 as ::core::ffi::c_int != 0;
-    (*ctxt).use_serialization = 0 as ::core::ffi::c_int != 0;
+    (*ctxt).memoization_needed = false;
+    (*ctxt).use_serialization = false;
     (*ctxt).serialized_str = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     (*ctxt).serialized_str_len = 0 as size_t;
     (*ctxt).alloc = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1662,15 +1662,15 @@ unsafe extern "C" fn apc_persist_calc_memoize(
     };
     let mut key: zend_ulong = 0;
     if !(*ctxt).memoization_needed {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     key = apc_shr3(ptr as uintptr_t as zend_ulong);
     if zend_hash_index_exists(&raw mut (*ctxt).already_counted, key) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     tmp.u1.type_info = IS_NULL as uint32_t;
     zend_hash_index_add_new(&raw mut (*ctxt).already_counted, key, &raw mut tmp);
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn apc_persist_calc_ht(
     mut ctxt: *mut apc_persist_context_t,
@@ -1678,7 +1678,7 @@ unsafe extern "C" fn apc_persist_calc_ht(
 ) -> zend_bool {
     let mut idx: uint32_t = 0;
     if php_zend_type_core::value_is_zero((*ht).nNumOfElements) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     (*ctxt).size = ((*ctxt).size as ::core::ffi::c_ulong)
         .wrapping_add(
@@ -1704,7 +1704,7 @@ unsafe extern "C" fn apc_persist_calc_ht(
         while idx < (*ht).nNumUsed {
             let mut val: *mut zval = (*ht).c2rust_unnamed.arPacked.offset(idx as isize);
             if !apc_persist_calc_zval(ctxt, val) {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             idx = idx.wrapping_add(1);
         }
@@ -1727,8 +1727,8 @@ unsafe extern "C" fn apc_persist_calc_ht(
             if !(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int == IS_UNDEF) {
                 if zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int == IS_INDIRECT
                 {
-                    (*ctxt).use_serialization = 1 as ::core::ffi::c_int != 0;
-                    return 0 as ::core::ffi::c_int != 0;
+                    (*ctxt).use_serialization = true;
+                    return false;
                 }
                 if php_zend_type_core::ptr_is_present((*p).key.is_null()) {
                     (*ctxt).size = ((*ctxt).size as ::core::ffi::c_ulong)
@@ -1742,13 +1742,13 @@ unsafe extern "C" fn apc_persist_calc_ht(
                         ) as size_t as size_t;
                 }
                 if !apc_persist_calc_zval(ctxt, &raw mut (*p).val) {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             idx = idx.wrapping_add(1);
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn apc_persist_calc_serialize(
     mut ctxt: *mut apc_persist_context_t,
@@ -1776,7 +1776,7 @@ unsafe extern "C" fn apc_persist_calc_serialize(
         .expect("non-null function pointer")(&raw mut buf, &raw mut buf_len, zv, config)
         == 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     (*ctxt).serialized_str = buf;
     (*ctxt).serialized_str_len = buf_len;
@@ -1789,20 +1789,20 @@ unsafe extern "C" fn apc_persist_calc_serialize(
                 .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK)
                 as ::core::ffi::c_ulong,
         ) as size_t as size_t;
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn apc_persist_calc_zval(
     mut ctxt: *mut apc_persist_context_t,
     mut zv: *const zval,
 ) -> zend_bool {
     if (zval_get_type(zv) as ::core::ffi::c_int) < IS_STRING {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if (*ctxt).use_serialization {
         return apc_persist_calc_serialize(ctxt, zv);
     }
     if apc_persist_calc_memoize(ctxt, (*zv).value.counted as *mut ::core::ffi::c_void) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     match zval_get_type(zv) as ::core::ffi::c_int {
         IS_STRING => {
@@ -1815,7 +1815,7 @@ unsafe extern "C" fn apc_persist_calc_zval(
                         .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK)
                         as ::core::ffi::c_ulong,
                 ) as size_t as size_t;
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         IS_ARRAY => return apc_persist_calc_ht(ctxt, (*zv).value.arr),
         IS_REFERENCE => {
@@ -1829,8 +1829,8 @@ unsafe extern "C" fn apc_persist_calc_zval(
             return apc_persist_calc_zval(ctxt, &raw mut (*(*zv).value.ref_0).val);
         }
         IS_OBJECT => {
-            (*ctxt).use_serialization = 1 as ::core::ffi::c_int != 0;
-            return 0 as ::core::ffi::c_int != 0;
+            (*ctxt).use_serialization = true;
+            return false;
         }
         IS_RESOURCE => {
             php_error_docref(
@@ -1839,7 +1839,7 @@ unsafe extern "C" fn apc_persist_calc_zval(
                 b"Cannot store resources in apcu cache\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         _ => {
             unreachable!();
@@ -2302,24 +2302,24 @@ pub unsafe extern "C" fn apc_persist(
     let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
     apc_persist_init_context(&raw mut ctxt, serializer);
     if php_zend_type_core::ptr_is_absent(serializer.is_null()) && zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
-        ctxt.memoization_needed = 1 as ::core::ffi::c_int != 0;
+        ctxt.memoization_needed = true;
         _zend_hash_init(
             &raw mut ctxt.already_counted,
             0 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         _zend_hash_init(
             &raw mut ctxt.already_allocated,
             0 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         || php_zend_type_core::ptr_is_present(serializer.is_null()) && zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY
     {
-        ctxt.use_serialization = 1 as ::core::ffi::c_int != 0;
+        ctxt.use_serialization = true;
     }
     if !apc_persist_calc(&raw mut ctxt, key, val) {
         if !ctxt.use_serialization {
@@ -2328,7 +2328,7 @@ pub unsafe extern "C" fn apc_persist(
         }
         apc_persist_destroy_context(&raw mut ctxt);
         apc_persist_init_context(&raw mut ctxt, serializer);
-        ctxt.use_serialization = 1 as ::core::ffi::c_int != 0;
+        ctxt.use_serialization = true;
         if !apc_persist_calc(&raw mut ctxt, key, val) {
             apc_persist_destroy_context(&raw mut ctxt);
             return ::core::ptr::null_mut::<apc_cache_entry_t>();
@@ -2423,10 +2423,10 @@ unsafe extern "C" fn apc_unpersist_serialized(
         config,
     ) != 0
     {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     (*dst).u1.type_info = IS_NULL as uint32_t;
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[inline]
 unsafe extern "C" fn apc_unpersist_get_already_copied(
@@ -2462,7 +2462,7 @@ unsafe extern "C" fn apc_unpersist_zstr(
     let mut str: *mut zend_string = zend_string_init(
         &raw const (*orig_str).val as *const ::core::ffi::c_char,
         (*orig_str).len,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*str).h = (*orig_str).h;
     apc_unpersist_add_already_copied(
@@ -2476,7 +2476,7 @@ unsafe extern "C" fn apc_unpersist_ref(
     mut ctxt: *mut apc_unpersist_context_t,
     mut orig_ref: *const zend_reference,
 ) -> *mut zend_reference {
-    let mut ref_0: *mut zend_reference = (if 0 != 0 {
+    let mut ref_0: *mut zend_reference = (if false {
         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -2585,7 +2585,7 @@ unsafe extern "C" fn apc_unpersist_ht(
     mut ctxt: *mut apc_unpersist_context_t,
     mut orig_ht: *const HashTable,
 ) -> *mut zend_array {
-    let mut ht: *mut HashTable = (if 0 != 0 {
+    let mut ht: *mut HashTable = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2666,7 +2666,7 @@ unsafe extern "C" fn apc_unpersist_ht(
         ::core::mem::size_of::<HashTable>() as size_t,
     );
     (*ht).gc.u.type_info = GC_ARRAY as uint32_t;
-    (*ht).c2rust_unnamed.arData = ((if 0 != 0 {
+    (*ht).c2rust_unnamed.arData = ((if false {
         (if apc_compute_ht_data_size(ht) <= 8 as size_t {
             _emalloc_8()
         } else {
@@ -2869,7 +2869,7 @@ unsafe extern "C" fn apc_unpersist_ht(
                             (*q_1).key as *mut ::core::ffi::c_void,
                             ctxt,
                         ) as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                 } else {
                     (*p_1).key = ::core::ptr::null_mut::<zend_string>();
@@ -2962,14 +2962,14 @@ pub unsafe extern "C" fn apc_unpersist(
             serializer,
         );
     }
-    ctxt.memoization_needed = 0 as ::core::ffi::c_int != 0;
+    ctxt.memoization_needed = false;
     if zval_get_type(&raw const (*entry).val) as ::core::ffi::c_int == IS_ARRAY {
-        ctxt.memoization_needed = 1 as ::core::ffi::c_int != 0;
+        ctxt.memoization_needed = true;
         _zend_hash_init(
             &raw mut ctxt.already_copied,
             0 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     let mut _z1: *mut zval = dst;
@@ -2982,7 +2982,7 @@ pub unsafe extern "C" fn apc_unpersist(
     if ctxt.memoization_needed {
         zend_hash_destroy(&raw mut ctxt.already_copied);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

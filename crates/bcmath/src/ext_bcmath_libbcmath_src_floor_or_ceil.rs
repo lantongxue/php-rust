@@ -48,7 +48,7 @@ pub unsafe extern "C" fn bc_floor_or_ceil(
     let mut result: bc_num = _bc_new_num_ex(
         (*num).n_len,
         0 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     (*result).n_sign = (*num).n_sign;
     memcpy(
@@ -75,7 +75,7 @@ pub unsafe extern "C" fn bc_floor_or_ceil(
         if !(php_zend_type_core::value_is_zero(count)) {
             tmp = _bc_do_add(result, bcmath_globals._one_);
             (*tmp).n_sign = (*result).n_sign;
-            _bc_free_num_ex(&raw mut result, 0 as ::core::ffi::c_int != 0);
+            _bc_free_num_ex(&raw mut result, false);
             result = tmp;
         }
     }

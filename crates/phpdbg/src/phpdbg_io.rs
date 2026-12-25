@@ -1922,7 +1922,7 @@ pub unsafe extern "C" fn phpdbg_consume_stdin_line(
             bytes as size_t,
         );
     }
-    phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
+    phpdbg_globals.last_was_newline = true;
     loop {
         let mut i: ::core::ffi::c_int = 0;
         if !(bytes <= 0 as ::core::ffi::c_int) {

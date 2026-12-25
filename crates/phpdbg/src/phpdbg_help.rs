@@ -2069,7 +2069,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
     size = (size as ::core::ffi::c_long
         + (p.offset_from(text) as ::core::ffi::c_long + 1 as ::core::ffi::c_long))
         as uint32_t;
-    new = (if 0 != 0 {
+    new = (if false {
         if size <= 8 as uint32_t {
             _emalloc_8()
         } else if size <= 16 as uint32_t {
@@ -2715,7 +2715,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"options\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2730,7 +2730,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"overview\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2745,7 +2745,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"phpdbginit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2760,7 +2760,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: b"syntax\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
         _phpdbg_command_t {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2787,7 +2787,7 @@ unsafe extern "C" fn run_static_initializers() {
             subs: ::core::ptr::null::<phpdbg_command_t>(),
             args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: 0 as ::core::ffi::c_int != 0,
+            flags: false,
         },
     ];
 }

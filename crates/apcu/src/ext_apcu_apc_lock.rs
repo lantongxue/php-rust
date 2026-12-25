@@ -192,34 +192,34 @@ pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
 pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
 pub const PTHREAD_PROCESS_PRIVATE: C2RustUnnamed_10 = 0;
 pub type apc_lock_t = pthread_rwlock_t;
-static mut apc_lock_ready: zend_bool = 0 as ::core::ffi::c_int != 0;
+static mut apc_lock_ready: zend_bool = false;
 static mut apc_lock_attr: pthread_rwlockattr_t = pthread_rwlockattr_t {
     __size: [0; 8],
 };
 #[no_mangle]
 pub unsafe extern "C" fn apc_lock_init() -> zend_bool {
     if apc_lock_ready {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    apc_lock_ready = 1 as ::core::ffi::c_int != 0;
+    apc_lock_ready = true;
     if pthread_rwlockattr_init(&raw mut apc_lock_attr) != SUCCESS as ::core::ffi::c_int {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if pthread_rwlockattr_setpshared(
         &raw mut apc_lock_attr,
         PTHREAD_PROCESS_SHARED as ::core::ffi::c_int,
     ) != SUCCESS as ::core::ffi::c_int
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_lock_cleanup() {
     if !apc_lock_ready {
         return;
     }
-    apc_lock_ready = 0 as ::core::ffi::c_int != 0;
+    apc_lock_ready = false;
     pthread_rwlockattr_destroy(&raw mut apc_lock_attr);
 }
 #[no_mangle]
@@ -240,12 +240,12 @@ unsafe extern "C" fn apc_lock_wlock_impl(mut lock: *mut apc_lock_t) -> zend_bool
 #[no_mangle]
 pub unsafe extern "C" fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_lock_destroy(mut lock: *mut apc_lock_t) {
@@ -255,7 +255,7 @@ pub unsafe extern "C" fn apc_lock_destroy(mut lock: *mut apc_lock_t) {
 pub unsafe extern "C" fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
     zend_signal_globals.depth += 1;
     if apc_lock_wlock_impl(lock) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     let fresh1 = zend_signal_globals.depth;
     zend_signal_globals.depth = zend_signal_globals.depth - 1;
@@ -267,13 +267,13 @@ pub unsafe extern "C" fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool 
         E_WARNING,
         b"Failed to acquire write lock\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
     zend_signal_globals.depth += 1;
     if apc_lock_rlock_impl(lock) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     let fresh0 = zend_signal_globals.depth;
     zend_signal_globals.depth = zend_signal_globals.depth - 1;
@@ -285,7 +285,7 @@ pub unsafe extern "C" fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool 
         E_WARNING,
         b"Failed to acquire read lock\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

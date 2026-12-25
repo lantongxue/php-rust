@@ -1366,7 +1366,7 @@ unsafe extern "C" fn apc_register_signal(
                 __sighandler_t,
                 *mut ::core::ffi::c_void,
             >(sa.__sigaction_handler.sa_handler);
-            apc_signal_info.prev = (if 1 as ::core::ffi::c_int != 0 {
+            apc_signal_info.prev = (if true {
                 __zend_realloc(
                     apc_signal_info.prev as *mut ::core::ffi::c_void,
                     ((apc_signal_info.installed + 1 as ::core::ffi::c_int) as size_t)
@@ -1386,9 +1386,9 @@ unsafe extern "C" fn apc_register_signal(
             let ref mut fresh0 = *apc_signal_info
                 .prev
                 .offset(apc_signal_info.installed as isize);
-            *fresh0 = (if 1 as ::core::ffi::c_int != 0 {
+            *fresh0 = (if true {
                 __zend_malloc(::core::mem::size_of::<apc_signal_entry_t>() as size_t)
-            } else if 0 != 0 {
+            } else if false {
                 if ::core::mem::size_of::<apc_signal_entry_t>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<apc_signal_entry_t>() as usize

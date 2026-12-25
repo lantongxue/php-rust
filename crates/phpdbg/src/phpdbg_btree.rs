@@ -145,7 +145,7 @@ pub unsafe extern "C" fn phpdbg_btree_init(
 ) {
     (*tree).depth = depth;
     (*tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
-    (*tree).persistent = 0 as ::core::ffi::c_int != 0;
+    (*tree).persistent = false;
     (*tree).count = 0 as zend_ulong;
 }
 #[no_mangle]
@@ -163,14 +163,14 @@ pub unsafe extern "C" fn phpdbg_btree_find(
         if (idx >> i).wrapping_rem(2 as zend_ulong) == 1 as zend_ulong {
             if !(*branch).branches[1 as ::core::ffi::c_int as usize].is_null() {
                 branch = (*branch)
-                    .branches[(1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int
+                    .branches[(true) as ::core::ffi::c_int
                     as usize];
             } else {
                 return ::core::ptr::null_mut::<phpdbg_btree_result>()
             }
         } else if !(*branch).branches[0 as ::core::ffi::c_int as usize].is_null() {
             branch = (*branch)
-                .branches[(0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as usize];
+                .branches[(false) as ::core::ffi::c_int as usize];
         } else {
             return ::core::ptr::null_mut::<phpdbg_btree_result>()
         }
@@ -198,7 +198,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
         if (idx >> i).wrapping_rem(2 as zend_ulong) == 0 as zend_ulong {
             if !(*branch).branches[0 as ::core::ffi::c_int as usize].is_null() {
                 branch = (*branch)
-                    .branches[(0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int
+                    .branches[(false) as ::core::ffi::c_int
                     as usize];
             } else {
                 if last_superior_i == -(1 as ::core::ffi::c_int) {
@@ -219,7 +219,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
                     }
                 }
                 branch = (*branch)
-                    .branches[(0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int
+                    .branches[(false) as ::core::ffi::c_int
                     as usize];
                 loop {
                     let fresh2 = i;
@@ -239,10 +239,10 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
                 last_superior_i = i;
             }
             branch = (*branch)
-                .branches[(1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as usize];
+                .branches[(true) as ::core::ffi::c_int as usize];
         } else {
             branch = (*branch)
-                .branches[(0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as usize];
+                .branches[(false) as ::core::ffi::c_int as usize];
             loop {
                 let fresh3 = i;
                 i = i - 1;
@@ -327,7 +327,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
                         ::core::mem::size_of::<phpdbg_btree_branch>() as size_t,
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if ((i + 2 as ::core::ffi::c_int) as usize)
                 .wrapping_mul(::core::mem::size_of::<phpdbg_btree_branch>() as usize)
                 <= 8 as usize

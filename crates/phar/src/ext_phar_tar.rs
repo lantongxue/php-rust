@@ -2088,7 +2088,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2395,7 +2395,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2573,7 +2573,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -2659,7 +2659,7 @@ unsafe extern "C" fn zend_hash_update_mem(
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -4819,7 +4819,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             entry.filename = zend_string_init(
                 b".phar/alias.txt\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b".phar/alias.txt\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             zend_hash_update_mem(
                 &raw mut (*phar).manifest,
@@ -4907,7 +4907,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             entry.filename = zend_string_init(
                 b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             zend_hash_update_mem(
                 &raw mut (*phar).manifest,
@@ -4965,7 +4965,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             entry.filename = zend_string_init(
                 b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             if !is_default_stub {
                 if !zend_hash_exists(
@@ -5112,7 +5112,7 @@ pub unsafe extern "C" fn phar_tar_flush(
                 strlen(
                     b".phar/.metadata.bin\0" as *const u8 as *const ::core::ffi::c_char,
                 ),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             newentry.phar = phar;
             newentry.tar_type = TAR_FILE as ::core::ffi::c_char;
@@ -5275,7 +5275,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0;
         entry.filename = (if use_heap as ::core::ffi::c_int != 0 {
-            if 0 != 0 {
+            if false {
                 if (24 as usize)
                     .wrapping_add(
                         ::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize,
@@ -5805,7 +5805,7 @@ pub unsafe extern "C" fn phar_tar_flush(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -5854,8 +5854,8 @@ pub unsafe extern "C" fn phar_tar_flush(
                 -(1 as ::core::ffi::c_int) as size_t,
                 ::core::ptr::null_mut::<size_t>(),
             );
-            _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
-            php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+            _php_stream_filter_flush(filter, true);
+            php_stream_filter_remove(filter, true);
             _php_stream_free((*phar).fp, PHP_STREAM_FREE_CLOSE);
             (*phar).fp = newfile;
         } else if php_zend_type_core::flags_any_set((*phar).flags, PHAR_FILE_COMPRESSED_BZ2 as uint32_t) {
@@ -5874,8 +5874,8 @@ pub unsafe extern "C" fn phar_tar_flush(
                 -(1 as ::core::ffi::c_int) as size_t,
                 ::core::ptr::null_mut::<size_t>(),
             );
-            _php_stream_filter_flush(filter_0, 1 as ::core::ffi::c_int != 0);
-            php_stream_filter_remove(filter_0, 1 as ::core::ffi::c_int != 0);
+            _php_stream_filter_flush(filter_0, true);
+            php_stream_filter_remove(filter_0, true);
             _php_stream_free((*phar).fp, PHP_STREAM_FREE_CLOSE);
             (*phar).fp = newfile;
         } else {

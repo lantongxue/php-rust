@@ -2178,7 +2178,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2485,7 +2485,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2719,7 +2719,7 @@ pub unsafe extern "C" fn zif_phar_opendir(
                                     php_le_stream_context(),
                                 )
                             } else {
-                                (if 0 as ::core::ffi::c_int != 0 {
+                                (if false {
                                     ::core::ptr::null_mut::<php_stream_context>()
                                 } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                     file_globals.default_context
@@ -2883,10 +2883,10 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
 ) {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut contents: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut use_include_path: bool = 0 as ::core::ffi::c_int != 0;
+    let mut use_include_path: bool = false;
     let mut offset: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut maxlen: zend_long = 0;
-    let mut maxlen_is_null: bool = 1 as ::core::ffi::c_int != 0;
+    let mut maxlen_is_null: bool = true;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
@@ -2945,7 +2945,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                                     php_le_stream_context(),
                                 )
                             } else {
-                                (if 0 as ::core::ffi::c_int != 0 {
+                                (if false {
                                     ::core::ptr::null_mut::<php_stream_context>()
                                 } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                     file_globals.default_context
@@ -2988,7 +2988,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                         contents = _php_stream_copy_to_mem(
                             stream,
                             maxlen as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         if php_zend_type_core::ptr_is_present(contents.is_null()) && php_zend_type_core::value_is_positive((*contents).len) {
                             let mut __z: *mut zval = return_value;
@@ -3005,7 +3005,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                         } else if php_zend_type_core::ptr_is_present(contents.is_null()) {
                             zend_string_release_ex(
                                 contents as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let mut __z_0: *mut zval = return_value;
                             let mut __s_0: *mut zend_string = zend_empty_string
@@ -3032,7 +3032,7 @@ pub unsafe extern "C" fn zif_phar_readfile(
     mut return_value: *mut zval,
 ) {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut use_include_path: bool = 0 as ::core::ffi::c_int != 0;
+    let mut use_include_path: bool = false;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
@@ -3076,7 +3076,7 @@ pub unsafe extern "C" fn zif_phar_readfile(
                                 php_le_stream_context(),
                             )
                         } else {
-                            (if 0 as ::core::ffi::c_int != 0 {
+                            (if false {
                                 ::core::ptr::null_mut::<php_stream_context>()
                             } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                 file_globals.default_context
@@ -3122,7 +3122,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
         ::core::ffi::c_char,
     >();
     let mut mode_len: size_t = 0;
-    let mut use_include_path: bool = 0 as ::core::ffi::c_int != 0;
+    let mut use_include_path: bool = false;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
@@ -3168,7 +3168,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
                                 php_le_stream_context(),
                             )
                         } else {
-                            (if 0 as ::core::ffi::c_int != 0 {
+                            (if false {
                                 ::core::ptr::null_mut::<php_stream_context>()
                             } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                 file_globals.default_context
@@ -3397,7 +3397,7 @@ unsafe extern "C" fn phar_fancy_stat(
                 let mut __s: *mut zend_string = zend_string_init(
                     _s,
                     strlen(_s),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_7).value.str_0 = __s as *mut zend_string;
                 (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3411,7 +3411,7 @@ unsafe extern "C" fn phar_fancy_stat(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_8).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3424,7 +3424,7 @@ unsafe extern "C" fn phar_fancy_stat(
                     let mut __s_1: *mut zend_string = zend_string_init(
                         _s_1,
                         strlen(_s_1),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_9).value.str_0 = __s_1 as *mut zend_string;
                     (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3444,7 +3444,7 @@ unsafe extern "C" fn phar_fancy_stat(
             let mut __s_2: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_10).value.str_0 = __s_2 as *mut zend_string;
             (*__z_10).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3516,7 +3516,7 @@ unsafe extern "C" fn phar_fancy_stat(
             return;
         }
         FS_LSTAT | FS_STAT => {
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4835,11 +4835,11 @@ pub unsafe extern "C" fn phar_intercept_functions() {
         phar_globals.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
         phar_globals.cwd_len = 0 as uint32_t;
     }
-    phar_globals.intercepted = 1 as ::core::ffi::c_int != 0;
+    phar_globals.intercepted = true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn phar_release_functions() {
-    phar_globals.intercepted = 0 as ::core::ffi::c_int != 0;
+    phar_globals.intercepted = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn phar_intercept_functions_init() {
@@ -5152,7 +5152,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
                 as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
         ) as zif_handler;
     }
-    phar_globals.intercepted = 0 as ::core::ffi::c_int != 0;
+    phar_globals.intercepted = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
@@ -5465,7 +5465,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
         (*orig).internal_function.handler = phar_globals.orig_readfile;
     }
     phar_globals.orig_readfile = None;
-    phar_globals.intercepted = 0 as ::core::ffi::c_int != 0;
+    phar_globals.intercepted = false;
 }
 static mut phar_orig_functions: _phar_orig_functions = _phar_orig_functions {
     orig_fopen: None,

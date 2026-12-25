@@ -2099,7 +2099,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2406,7 +2406,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2548,7 +2548,7 @@ pub unsafe extern "C" fn ftp_open(
     );
     if !((*ftp).fd == -(1 as ::core::ffi::c_int)) {
         (*ftp).timeout_sec = timeout_sec;
-        (*ftp).nb = 0 as ::core::ffi::c_int != 0;
+        (*ftp).nb = false;
         size = ::core::mem::size_of::<php_sockaddr_storage>() as socklen_t;
         memset(
             &raw mut (*ftp).localaddr as *mut ::core::ffi::c_void,
@@ -2701,8 +2701,8 @@ pub unsafe extern "C" fn ftp_login(
             if (*ftp).resp != 334 as ::core::ffi::c_int {
                 return false_0 != 0
             } else {
-                (*ftp).old_ssl = 1 as ::core::ffi::c_int != 0;
-                (*ftp).use_ssl_for_data = 1 as ::core::ffi::c_int != 0;
+                (*ftp).old_ssl = true;
+                (*ftp).use_ssl_for_data = true;
             }
         }
         ctx = SSL_CTX_new(TLS_client_method());
@@ -2871,7 +2871,7 @@ pub unsafe extern "C" fn ftp_reinit(mut ftp: *mut ftpbuf_t) -> bool {
         return false_0 != 0;
     }
     ftp_gc(ftp);
-    (*ftp).nb = 0 as ::core::ffi::c_int != 0;
+    (*ftp).nb = false;
     if !ftp_putcmd(
         ftp,
         b"REIN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3012,7 +3012,7 @@ pub unsafe extern "C" fn ftp_raw(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3140,7 +3140,7 @@ pub unsafe extern "C" fn ftp_mkdir(
     }
     mkd = strchr(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char, '"' as i32);
     if php_zend_type_core::ptr_is_absent(mkd.is_null()) {
-        return zend_string_init(dir, dir_len, 0 as ::core::ffi::c_int != 0)
+        return zend_string_init(dir, dir_len, false)
             as *mut zend_string;
     }
     mkd = mkd.offset(1);
@@ -3152,7 +3152,7 @@ pub unsafe extern "C" fn ftp_mkdir(
     ret = zend_string_init(
         mkd,
         end.offset_from(mkd) as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     *end = '"' as i32 as ::core::ffi::c_char;
     return ret;
@@ -3260,7 +3260,7 @@ pub unsafe extern "C" fn ftp_alloc(
         *response = zend_string_init(
             &raw mut (*ftp).inbuf as *mut ::core::ffi::c_char,
             strlen(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     if (*ftp).resp < 200 as ::core::ffi::c_int
@@ -3355,7 +3355,7 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
         sp.offset(1 as ::core::ffi::c_int as isize),
         (end.offset_from(sp) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
             as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3405,7 +3405,7 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
             eq.offset(1 as ::core::ffi::c_int as isize),
             (semi.offset_from(eq) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
                 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4271,7 +4271,7 @@ unsafe extern "C" fn ftp_putcmd(
         }
         if !strpbrk(args, b"\r\n\0" as *const u8 as *const ::core::ffi::c_char).is_null()
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         size = ap_php_slprintf(
             &raw mut data as *mut ::core::ffi::c_char,
@@ -4498,7 +4498,7 @@ unsafe extern "C" fn single_send(
     mut size: size_t,
 ) -> ::core::ffi::c_int {
     let mut err: ::core::ffi::c_int = 0;
-    let mut retry: bool = 0 as ::core::ffi::c_int != 0;
+    let mut retry: bool = false;
     let mut handle: *mut SSL = ::core::ptr::null_mut::<SSL>();
     let mut fd: php_socket_t = 0;
     let mut sent: size_t = 0;
@@ -4522,10 +4522,10 @@ unsafe extern "C" fn single_send(
         err = SSL_get_error(handle, sent as ::core::ffi::c_int);
         match err {
             SSL_ERROR_NONE => {
-                retry = 0 as ::core::ffi::c_int != 0;
+                retry = false;
             }
             SSL_ERROR_ZERO_RETURN => {
-                retry = 0 as ::core::ffi::c_int != 0;
+                retry = false;
                 SSL_shutdown(handle);
             }
             SSL_ERROR_WANT_READ | SSL_ERROR_WANT_CONNECT => {
@@ -4639,7 +4639,7 @@ unsafe extern "C" fn my_recv(
     let mut n: ::core::ffi::c_int = 0;
     let mut nr_bytes: ::core::ffi::c_int = 0;
     let mut err: ::core::ffi::c_int = 0;
-    let mut retry: bool = 0 as ::core::ffi::c_int != 0;
+    let mut retry: bool = false;
     let mut handle: *mut SSL = ::core::ptr::null_mut::<SSL>();
     let mut fd: php_socket_t = 0;
     n = my_poll(
@@ -4682,10 +4682,10 @@ unsafe extern "C" fn my_recv(
             err = SSL_get_error(handle, nr_bytes);
             match err {
                 SSL_ERROR_NONE => {
-                    retry = 0 as ::core::ffi::c_int != 0;
+                    retry = false;
                 }
                 SSL_ERROR_ZERO_RETURN => {
-                    retry = 0 as ::core::ffi::c_int != 0;
+                    retry = false;
                     SSL_shutdown(handle);
                 }
                 SSL_ERROR_WANT_READ | SSL_ERROR_WANT_CONNECT => {
@@ -5096,10 +5096,10 @@ unsafe extern "C" fn data_accept(
             err = SSL_get_error((*data).ssl_handle, res);
             match err {
                 SSL_ERROR_NONE => {
-                    retry = 0 as ::core::ffi::c_int != 0;
+                    retry = false;
                 }
                 SSL_ERROR_ZERO_RETURN => {
-                    retry = 0 as ::core::ffi::c_int != 0;
+                    retry = false;
                     SSL_shutdown((*data).ssl_handle);
                 }
                 SSL_ERROR_WANT_READ | SSL_ERROR_WANT_WRITE => {
@@ -5492,7 +5492,7 @@ pub unsafe extern "C" fn ftp_nb_get(
                                         (*ftp).data = data;
                                         (*ftp).stream = outstream;
                                         (*ftp).lastch = 0 as ::core::ffi::c_char;
-                                        (*ftp).nb = 1 as ::core::ffi::c_int != 0;
+                                        (*ftp).nb = true;
                                         return ftp_nb_continue_read(ftp);
                                     }
                                 }
@@ -5593,12 +5593,12 @@ pub unsafe extern "C" fn ftp_nb_continue_read(
             || (*ftp).resp != 226 as ::core::ffi::c_int
                 && (*ftp).resp != 250 as ::core::ffi::c_int)
         {
-            (*ftp).nb = 0 as ::core::ffi::c_int != 0;
+            (*ftp).nb = false;
             (*ftp).in_use = false_0 != 0;
             return PHP_FTP_FINISHED;
         }
     }
-    (*ftp).nb = 0 as ::core::ffi::c_int != 0;
+    (*ftp).nb = false;
     (*ftp).in_use = false_0 != 0;
     data_close(ftp);
     return PHP_FTP_FAILED;
@@ -5676,7 +5676,7 @@ pub unsafe extern "C" fn ftp_nb_put(
                                 (*ftp).data = data;
                                 (*ftp).stream = instream;
                                 (*ftp).lastch = 0 as ::core::ffi::c_char;
-                                (*ftp).nb = 1 as ::core::ffi::c_int != 0;
+                                (*ftp).nb = true;
                                 return ftp_nb_continue_write(ftp);
                             }
                         }
@@ -5722,13 +5722,13 @@ pub unsafe extern "C" fn ftp_nb_continue_write(
             || (*ftp).resp != 226 as ::core::ffi::c_int
                 && (*ftp).resp != 250 as ::core::ffi::c_int)
         {
-            (*ftp).nb = 0 as ::core::ffi::c_int != 0;
+            (*ftp).nb = false;
             (*ftp).in_use = false_0 != 0;
             return PHP_FTP_FINISHED;
         }
     }
     data_close(ftp);
-    (*ftp).nb = 0 as ::core::ffi::c_int != 0;
+    (*ftp).nb = false;
     (*ftp).in_use = false_0 != 0;
     return PHP_FTP_FAILED;
 }

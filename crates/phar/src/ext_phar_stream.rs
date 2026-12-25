@@ -2040,7 +2040,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2347,7 +2347,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2531,7 +2531,7 @@ unsafe extern "C" fn zend_hash_str_update_mem(
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -2855,12 +2855,12 @@ pub unsafe extern "C" fn phar_parse_url(
     (*resource).scheme = zend_string_init(
         b"phar\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"phar\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
-    (*resource).host = zend_string_init(arch, arch_len, 0 as ::core::ffi::c_int != 0)
+    (*resource).host = zend_string_init(arch, arch_len, false)
         as *mut zend_string;
     _efree(arch as *mut ::core::ffi::c_void);
-    (*resource).path = zend_string_init(entry, entry_len, 0 as ::core::ffi::c_int != 0)
+    (*resource).path = zend_string_init(entry, entry_len, false)
         as *mut zend_string;
     _efree(entry as *mut ::core::ffi::c_void);
     if *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'w' as i32
@@ -2906,7 +2906,7 @@ pub unsafe extern "C" fn phar_parse_url(
             (*(*resource).host).len,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             0 as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
             options as uint32_t,
             &raw mut phar,
             &raw mut error,
@@ -3354,7 +3354,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
                 let mut cwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
-                phar_globals.cwd_init = 1 as ::core::ffi::c_int != 0;
+                phar_globals.cwd_init = true;
                 if ((*(*idata).phar).is_tar() as ::core::ffi::c_int != 0
                     || (*(*idata).phar).is_zip() as ::core::ffi::c_int != 0)
                     && zend_string_equals_cstr(
@@ -3364,7 +3364,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
                             .wrapping_sub(1 as size_t),
                     ) as ::core::ffi::c_int != 0
                 {
-                    phar_globals.cwd_init = 0 as ::core::ffi::c_int != 0;
+                    phar_globals.cwd_init = false;
                 } else {
                     cwd = strrchr(entry_0, '/' as i32);
                     if php_zend_type_core::ptr_is_present(cwd.is_null()) {
@@ -3638,7 +3638,7 @@ unsafe extern "C" fn phar_stream_stat(
     if php_zend_type_core::ptr_is_absent(ssb.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    phar_dostat((*data).phar, (*data).internal_file, ssb, 0 as ::core::ffi::c_int != 0);
+    phar_dostat((*data).phar, (*data).internal_file, ssb, false);
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn phar_wrapper_stat(
@@ -3714,7 +3714,7 @@ unsafe extern "C" fn phar_wrapper_stat(
             phar,
             ::core::ptr::null_mut::<phar_entry_info>(),
             ssb,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         php_url_free(resource);
         return SUCCESS as ::core::ffi::c_int;
@@ -3731,7 +3731,7 @@ unsafe extern "C" fn phar_wrapper_stat(
         internal_file_len,
     ) as *mut phar_entry_info;
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
-        phar_dostat(phar, entry, ssb, 0 as ::core::ffi::c_int != 0);
+        phar_dostat(phar, entry, ssb, false);
         php_url_free(resource);
         return SUCCESS as ::core::ffi::c_int;
     }
@@ -3744,7 +3744,7 @@ unsafe extern "C" fn phar_wrapper_stat(
             phar,
             ::core::ptr::null_mut::<phar_entry_info>(),
             ssb,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         php_url_free(resource);
         return SUCCESS as ::core::ffi::c_int;
@@ -3763,7 +3763,7 @@ unsafe extern "C" fn phar_wrapper_stat(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3849,7 +3849,7 @@ unsafe extern "C" fn phar_wrapper_stat(
                         if php_zend_type_core::ptr_is_absent(entry.is_null()) {
                             break;
                         }
-                        phar_dostat(phar, entry, ssb, 0 as ::core::ffi::c_int != 0);
+                        phar_dostat(phar, entry, ssb, false);
                         php_url_free(resource);
                         return SUCCESS as ::core::ffi::c_int;
                     }
@@ -4410,7 +4410,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -4436,7 +4436,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                 {
                     new_str_key = zend_string_alloc(
                         (*str_key).len.wrapping_add(to_len).wrapping_sub(from_len),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     memcpy(
                         &raw mut (*new_str_key).val as *mut ::core::ffi::c_char
@@ -4462,7 +4462,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                         as *mut zend_string;
                     zend_string_release_ex(
                         str_key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*b).h = zend_string_hash_val(new_str_key as *mut zend_string);
                     (*b).key = new_str_key as *mut zend_string;
@@ -4482,7 +4482,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -4505,7 +4505,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                 {
                     new_str_key = zend_string_alloc(
                         (*str_key).len.wrapping_add(to_len).wrapping_sub(from_len),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     memcpy(
                         &raw mut (*new_str_key).val as *mut ::core::ffi::c_char
@@ -4526,7 +4526,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                         .offset((*new_str_key).len as isize) = 0 as ::core::ffi::c_char;
                     zend_string_release_ex(
                         str_key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*b).h = zend_string_hash_val(new_str_key as *mut zend_string);
                     (*b).key = new_str_key as *mut zend_string;
@@ -4546,7 +4546,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             .offset((*__ht_1).nNumUsed as isize);
         while _p_1 != _end_1 as *mut Bucket {
             let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
@@ -4569,7 +4569,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                 {
                     new_str_key = zend_string_alloc(
                         (*str_key).len.wrapping_add(to_len).wrapping_sub(from_len),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     memcpy(
                         &raw mut (*new_str_key).val as *mut ::core::ffi::c_char
@@ -4590,7 +4590,7 @@ unsafe extern "C" fn phar_wrapper_rename(
                         .offset((*new_str_key).len as isize) = 0 as ::core::ffi::c_char;
                     zend_string_release_ex(
                         str_key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*b).h = zend_string_hash_val(new_str_key as *mut zend_string);
                     (*b).key = new_str_key as *mut zend_string;

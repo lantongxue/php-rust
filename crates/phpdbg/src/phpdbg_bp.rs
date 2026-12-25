@@ -2600,7 +2600,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2907,7 +2907,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3025,7 +3025,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -3121,7 +3121,7 @@ unsafe extern "C" fn zend_hash_str_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -3208,7 +3208,7 @@ unsafe extern "C" fn zend_hash_str_update_mem(
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -3336,7 +3336,7 @@ unsafe extern "C" fn zend_hash_index_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -3422,7 +3422,7 @@ unsafe extern "C" fn zend_hash_index_update_mem(
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -3699,7 +3699,7 @@ pub unsafe extern "C" fn phpdbg_export_breakpoints_to_string(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -5228,7 +5228,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
     };
     let mut realpath: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut original_path: *const ::core::ffi::c_char = path;
-    let mut pending: bool = 0 as ::core::ffi::c_int != 0;
+    let mut pending: bool = false;
     let mut path_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut broken: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut file_breaks: *mut HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
@@ -5272,7 +5272,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
                 .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable;
             path = original_path;
             path_len = strlen(path);
-            pending = 1 as ::core::ffi::c_int != 0;
+            pending = true;
         } else if ssb.sb.st_mode & (S_IFREG | S_IFLNK) as __mode_t == 0 {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
@@ -5284,7 +5284,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
             return;
         }
     }
-    path_str = zend_string_init(path, path_len, 0 as ::core::ffi::c_int != 0)
+    path_str = zend_string_init(path, path_len, false)
         as *mut zend_string;
     broken = zend_hash_find_ptr(file_breaks, path_str as *mut zend_string)
         as *mut HashTable;
@@ -5317,7 +5317,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
             &raw mut breaks,
             8 as uint32_t,
             Some(phpdbg_file_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         broken = zend_hash_add_mem(
             file_breaks,
@@ -5336,7 +5336,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
         phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
         new_break.id = fresh0;
         new_break.type_0 = 0 as uint8_t;
-        new_break.disabled = 0 as ::core::ffi::c_int != 0;
+        new_break.disabled = false;
         new_break.hits = 0 as zend_ulong;
         new_break.filename = _estrndup(path, path_len);
         new_break.line = line_num;
@@ -5360,7 +5360,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
                 .offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -5495,7 +5495,7 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break_ex(
                 &raw mut new_ht,
                 8 as uint32_t,
                 Some(phpdbg_file_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             master = zend_hash_str_add_mem(
                 (&raw mut phpdbg_globals.bp as *mut HashTable)
@@ -5581,7 +5581,7 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -5633,7 +5633,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_symbol(
         phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
         new_break.id = fresh1;
         new_break.type_0 = 2 as uint8_t;
-        new_break.disabled = 0 as ::core::ffi::c_int != 0;
+        new_break.disabled = false;
         new_break.hits = 0 as zend_ulong;
         new_break.symbol = _estrndup(name, name_len);
         zend_hash_str_update_mem(
@@ -5721,7 +5721,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method(
             &raw mut class_breaks,
             8 as uint32_t,
             Some(phpdbg_class_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         class_table = zend_hash_str_update_mem(
             (&raw mut phpdbg_globals.bp as *mut HashTable)
@@ -5754,7 +5754,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method(
         phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
         new_break.id = fresh2;
         new_break.type_0 = 4 as uint8_t;
-        new_break.disabled = 0 as ::core::ffi::c_int != 0;
+        new_break.disabled = false;
         new_break.hits = 0 as zend_ulong;
         new_break.class_name = _estrndup(class_name, class_len);
         new_break.class_len = class_len;
@@ -5816,7 +5816,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
         phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
         new_break.id = fresh4;
         new_break.type_0 = 3 as uint8_t;
-        new_break.disabled = 0 as ::core::ffi::c_int != 0;
+        new_break.disabled = false;
         new_break.hits = 0 as zend_ulong;
         new_break.name = ::core::ptr::null::<::core::ffi::c_char>();
         new_break.opline = opline;
@@ -5898,7 +5898,7 @@ pub unsafe extern "C" fn phpdbg_resolve_op_array_break(
         }
         return FAILURE as ::core::ffi::c_int;
     }
-    opline_break.disabled = 0 as ::core::ffi::c_int != 0;
+    opline_break.disabled = false;
     opline_break.hits = 0 as zend_ulong;
     opline_break.id = (*brake).id;
     (*brake).opline = (*op_array).opcodes.offset((*brake).opline_num as isize)
@@ -5977,7 +5977,7 @@ pub unsafe extern "C" fn phpdbg_resolve_op_array_breaks(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -6228,7 +6228,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method_opline(
     phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
     new_break.id = fresh6;
     new_break.type_0 = 8 as uint8_t;
-    new_break.disabled = 0 as ::core::ffi::c_int != 0;
+    new_break.disabled = false;
     new_break.hits = 0 as zend_ulong;
     new_break.func_len = strlen(method);
     new_break.func_name = _estrndup(method, new_break.func_len);
@@ -6277,7 +6277,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method_opline(
             Some(
                 phpdbg_opline_class_breaks_dtor as unsafe extern "C" fn(*mut zval) -> (),
             ),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         class_table = zend_hash_str_update_mem(
             (&raw mut phpdbg_globals.bp as *mut HashTable)
@@ -6298,7 +6298,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_method_opline(
             &raw mut method_breaks,
             8 as uint32_t,
             Some(phpdbg_opline_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         method_table = zend_hash_str_update_mem(
             class_table,
@@ -6388,7 +6388,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_function_opline(
     phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
     new_break.id = fresh7;
     new_break.type_0 = 7 as uint8_t;
-    new_break.disabled = 0 as ::core::ffi::c_int != 0;
+    new_break.disabled = false;
     new_break.hits = 0 as zend_ulong;
     new_break.func_len = strlen(function);
     new_break.func_name = _estrndup(function, new_break.func_len);
@@ -6433,7 +6433,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_function_opline(
             &raw mut func_breaks,
             8 as uint32_t,
             Some(phpdbg_opline_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         func_table = zend_hash_str_update_mem(
             (&raw mut phpdbg_globals.bp as *mut HashTable)
@@ -6520,7 +6520,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file_opline(
     phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
     new_break.id = fresh8;
     new_break.type_0 = 9 as uint8_t;
-    new_break.disabled = 0 as ::core::ffi::c_int != 0;
+    new_break.disabled = false;
     new_break.hits = 0 as zend_ulong;
     new_break.func_len = 0 as size_t;
     new_break.func_name = ::core::ptr::null::<::core::ffi::c_char>();
@@ -6565,7 +6565,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file_opline(
             &raw mut file_breaks,
             8 as uint32_t,
             Some(phpdbg_opline_breaks_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         file_table = zend_hash_str_update_mem(
             (&raw mut phpdbg_globals.bp as *mut HashTable)
@@ -6637,7 +6637,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opcode(
     phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
     new_break.id = fresh3;
     new_break.type_0 = 6 as uint8_t;
-    new_break.disabled = 0 as ::core::ffi::c_int != 0;
+    new_break.disabled = false;
     new_break.hits = 0 as zend_ulong;
     new_break.hash = hash;
     new_break.name = _estrndup(name, name_len);
@@ -6692,7 +6692,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opline_ex(
         phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
         new_break.id = fresh5;
         new_break.type_0 = 3 as uint8_t;
-        new_break.disabled = 0 as ::core::ffi::c_int != 0;
+        new_break.disabled = false;
         new_break.hits = 0 as zend_ulong;
         new_break.opline = opline as zend_ulong;
         new_break.base = ::core::ptr::null_mut::<phpdbg_breakopline_t>();
@@ -6786,11 +6786,11 @@ unsafe extern "C" fn phpdbg_create_conditional_break(
     phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
     new_break.id = fresh9;
     new_break.type_0 = 5 as uint8_t;
-    new_break.disabled = 0 as ::core::ffi::c_int != 0;
+    new_break.disabled = false;
     new_break.hits = 0 as zend_ulong;
     new_break.hash = hash;
     if php_zend_type_core::ptr_is_present(param.is_null()) {
-        new_break.paramed = 1 as ::core::ffi::c_int != 0;
+        new_break.paramed = true;
         phpdbg_copy_param(param, &raw mut new_break.param);
         if new_break.param.type_0 as ::core::ffi::c_uint
             == FILE_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -6821,7 +6821,7 @@ unsafe extern "C" fn phpdbg_create_conditional_break(
             }
         }
     } else {
-        new_break.paramed = 0 as ::core::ffi::c_int != 0;
+        new_break.paramed = false;
     }
     cops = compiler_globals.compiler_options;
     compiler_globals.compiler_options = ZEND_COMPILE_DEFAULT_FOR_EVAL as uint32_t;
@@ -7122,7 +7122,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_param(
     match (*param).type_0 as ::core::ffi::c_uint {
         7 | 5 => {
             if (*function).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             let mut str: *const ::core::ffi::c_char = ::core::ptr::null::<
                 ::core::ffi::c_char,
@@ -7173,7 +7173,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_param(
         }
         8 | 4 => {
             if (*function).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             let mut ops_0: *mut zend_op_array = function as *mut zend_op_array;
             if php_zend_type_core::ptr_is_present((*ops_0).scope.is_null()) {
@@ -7217,7 +7217,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_param(
         }
         _ => {}
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[inline]
 unsafe extern "C" fn phpdbg_find_conditional_breakpoint(
@@ -7238,7 +7238,7 @@ unsafe extern "C" fn phpdbg_find_conditional_breakpoint(
     let mut current_block_24: u64;
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -7276,7 +7276,7 @@ unsafe extern "C" fn phpdbg_find_conditional_breakpoint(
                 match current_block_24 {
                     17778012151635330486 => {}
                     _ => {
-                        executor_globals.no_extensions = 1 as ::core::ffi::c_int != 0;
+                        executor_globals.no_extensions = true;
                         zend_rebuild_symbol_table();
                         let mut __orig_bailout: *mut sigjmp_buf = executor_globals
                             .bailout;
@@ -7300,7 +7300,7 @@ unsafe extern "C" fn phpdbg_find_conditional_breakpoint(
                             }
                         }
                         executor_globals.bailout = __orig_bailout;
-                        executor_globals.no_extensions = 1 as ::core::ffi::c_int != 0;
+                        executor_globals.no_extensions = true;
                         (*executor_globals.current_execute_data).opline = orig_opline;
                         (*executor_globals.current_execute_data).func = orig_func;
                         (*executor_globals.current_execute_data).return_value = orig_retval
@@ -8954,14 +8954,14 @@ pub unsafe extern "C" fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbas
 pub unsafe extern "C" fn phpdbg_enable_breakpoint(mut id: zend_ulong) {
     let mut brake: *mut phpdbg_breakbase_t = phpdbg_find_breakbase(id);
     if php_zend_type_core::ptr_is_present(brake.is_null()) {
-        (*brake).disabled = 0 as ::core::ffi::c_int != 0;
+        (*brake).disabled = false;
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_disable_breakpoint(mut id: zend_ulong) {
     let mut brake: *mut phpdbg_breakbase_t = phpdbg_find_breakbase(id);
     if php_zend_type_core::ptr_is_present(brake.is_null()) {
-        (*brake).disabled = 1 as ::core::ffi::c_int != 0;
+        (*brake).disabled = true;
     }
 }
 #[no_mangle]
@@ -9033,7 +9033,7 @@ pub unsafe extern "C" fn phpdbg_find_breakbase_ex(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -9087,7 +9087,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht).nNumUsed as isize);
                 while _p != _end as *mut Bucket {
                     let mut _z: *mut zval = &raw mut (*_p).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z = (*_z).value.zv as *mut zval;
@@ -9144,7 +9144,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
@@ -9168,7 +9168,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             .offset((*__ht_1).nNumUsed as isize);
                         while _p_1 != _end_1 as *mut Bucket {
                             let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_1 = (*_z_1).value.zv as *mut zval;
@@ -9228,7 +9228,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_2).nNumUsed as isize);
                 while _p_2 != _end_2 as *mut Bucket {
                     let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_2 = (*_z_2).value.zv as *mut zval;
@@ -9252,7 +9252,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             .offset((*__ht_3).nNumUsed as isize);
                         while _p_3 != _end_3 as *mut Bucket {
                             let mut _z_3: *mut zval = &raw mut (*_p_3).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_3 = (*_z_3).value.zv as *mut zval;
@@ -9311,7 +9311,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_4).nNumUsed as isize);
                 while _p_4 != _end_4 as *mut Bucket {
                     let mut _z_4: *mut zval = &raw mut (*_p_4).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_4 = (*_z_4).value.zv as *mut zval;
@@ -9335,7 +9335,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             .offset((*__ht_5).nNumUsed as isize);
                         while _p_5 != _end_5 as *mut Bucket {
                             let mut _z_5: *mut zval = &raw mut (*_p_5).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_5 = (*_z_5).value.zv as *mut zval;
@@ -9397,7 +9397,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_6).nNumUsed as isize);
                 while _p_6 != _end_6 as *mut Bucket {
                     let mut _z_6: *mut zval = &raw mut (*_p_6).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_6) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_6 = (*_z_6).value.zv as *mut zval;
@@ -9519,7 +9519,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_7).nNumUsed as isize);
                 while _p_7 != _end_7 as *mut Bucket {
                     let mut _z_7: *mut zval = &raw mut (*_p_7).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_7) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_7 = (*_z_7).value.zv as *mut zval;
@@ -9540,7 +9540,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             .offset((*__ht_8).nNumUsed as isize);
                         while _p_8 != _end_8 as *mut Bucket {
                             let mut _z_8: *mut zval = &raw mut (*_p_8).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_8) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_8 = (*_z_8).value.zv as *mut zval;
@@ -9564,7 +9564,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                     .offset((*__ht_9).nNumUsed as isize);
                                 while _p_9 != _end_9 as *mut Bucket {
                                     let mut _z_9: *mut zval = &raw mut (*_p_9).val;
-                                    if 0 as ::core::ffi::c_int != 0
+                                    if false
                                         && zval_get_type(_z_9) as ::core::ffi::c_int == IS_INDIRECT
                                     {
                                         _z_9 = (*_z_9).value.zv as *mut zval;
@@ -9631,7 +9631,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_10).nNumUsed as isize);
                 while _p_10 != _end_10 as *mut Bucket {
                     let mut _z_10: *mut zval = &raw mut (*_p_10).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_10) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_10 = (*_z_10).value.zv as *mut zval;
@@ -9655,7 +9655,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             .offset((*__ht_11).nNumUsed as isize);
                         while _p_11 != _end_11 as *mut Bucket {
                             let mut _z_11: *mut zval = &raw mut (*_p_11).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_11) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_11 = (*_z_11).value.zv as *mut zval;
@@ -9718,7 +9718,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_12).nNumUsed as isize);
                 while _p_12 != _end_12 as *mut Bucket {
                     let mut _z_12: *mut zval = &raw mut (*_p_12).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_12) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_12 = (*_z_12).value.zv as *mut zval;
@@ -9742,7 +9742,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             .offset((*__ht_13).nNumUsed as isize);
                         while _p_13 != _end_13 as *mut Bucket {
                             let mut _z_13: *mut zval = &raw mut (*_p_13).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_13) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_13 = (*_z_13).value.zv as *mut zval;
@@ -9805,7 +9805,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_14).nNumUsed as isize);
                 while _p_14 != _end_14 as *mut Bucket {
                     let mut _z_14: *mut zval = &raw mut (*_p_14).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_14) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_14 = (*_z_14).value.zv as *mut zval;
@@ -9990,7 +9990,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     .offset((*__ht_15).nNumUsed as isize);
                 while _p_15 != _end_15 as *mut Bucket {
                     let mut _z_15: *mut zval = &raw mut (*_p_15).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_15) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_15 = (*_z_15).value.zv as *mut zval;

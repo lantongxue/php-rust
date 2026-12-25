@@ -66,7 +66,7 @@ pub unsafe extern "C" fn bc_sub(
                 diff = _bc_new_num_ex(
                     1 as size_t,
                     res_scale,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             1 => {

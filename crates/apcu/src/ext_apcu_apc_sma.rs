@@ -371,7 +371,7 @@ pub unsafe extern "C" fn apc_sma_init(
     if (*sma).initialized {
         return;
     }
-    (*sma).initialized = 1 as ::core::ffi::c_int != 0;
+    (*sma).initialized = true;
     (*sma).expunge = expunge;
     (*sma).data = data;
     (*sma).size = (if php_zend_type_core::value_is_positive(size) {
@@ -474,7 +474,7 @@ pub unsafe extern "C" fn apc_sma_detach(mut sma: *mut apc_sma_t) {
             );
         }
     };
-    (*sma).initialized = 0 as ::core::ffi::c_int != 0;
+    (*sma).initialized = false;
     apc_unmap((*sma).shmaddr, (*sma).size);
 }
 #[no_mangle]
@@ -484,7 +484,7 @@ pub unsafe extern "C" fn apc_sma_malloc(
     mut init_callback: apc_sma_malloc_init_f,
 ) -> *mut ::core::ffi::c_void {
     let mut off: size_t = 0;
-    let mut nuked: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut nuked: zend_bool = false;
     loop {
         '_c2rust_label: {
             if (*sma).initialized {} else {
@@ -573,7 +573,7 @@ pub unsafe extern "C" fn apc_sma_info(
     if !(*sma).initialized {
         return ::core::ptr::null_mut::<apc_sma_info_t>();
     }
-    let mut info: *mut apc_sma_info_t = (if 0 != 0 {
+    let mut info: *mut apc_sma_info_t = (if false {
         if ::core::mem::size_of::<apc_sma_info_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<apc_sma_info_t>() as usize <= 16 as usize {
@@ -681,7 +681,7 @@ pub unsafe extern "C" fn apc_sma_info(
     cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
         as *mut block_t;
     while php_zend_type_core::value_is_nonzero((*cur).fnext) {
-        *link = (if 0 != 0 {
+        *link = (if false {
             if ::core::mem::size_of::<apc_sma_link_t>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<apc_sma_link_t>() as usize <= 16 as usize {
@@ -820,10 +820,10 @@ pub unsafe extern "C" fn apc_sma_check_avail_contiguous(
         .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
     let mut smaheader: *mut sma_header_t = (*sma).shmaddr as *mut sma_header_t;
     if (*smaheader).avail < realsize {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if !apc_mutex_lock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut cur: *mut block_t = (smaheader as *mut ::core::ffi::c_char)
         .offset(
@@ -837,11 +837,11 @@ pub unsafe extern "C" fn apc_sma_check_avail_contiguous(
             as *mut block_t;
         if (*cur).size >= realsize {
             apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
     }
     apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_sma_defrag(

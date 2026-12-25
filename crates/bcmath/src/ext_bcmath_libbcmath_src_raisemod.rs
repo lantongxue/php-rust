@@ -88,8 +88,8 @@ pub unsafe extern "C" fn bc_raisemod(
     if _bc_do_compare(mod_0, bcmath_globals._one_, (*mod_0).n_scale, false_0 != 0)
         as ::core::ffi::c_int == BCMATH_EQUAL as ::core::ffi::c_int
     {
-        _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
-        *result = _bc_new_num_ex(1 as size_t, scale, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(result, false);
+        *result = _bc_new_num_ex(1 as size_t, scale, false);
         return OK;
     }
     power = bc_copy_num(base);
@@ -107,20 +107,20 @@ pub unsafe extern "C" fn bc_raisemod(
         );
         if !bc_is_zero(parity) {
             let mut mul_ex: bc_num = bc_multiply(temp, power, scale);
-            _bc_free_num_ex(&raw mut temp, 0 as ::core::ffi::c_int != 0);
+            _bc_free_num_ex(&raw mut temp, false);
             temp = mul_ex;
             bc_modulo(temp, modulus, &raw mut temp, scale);
         }
         let mut mul_ex_0: bc_num = bc_multiply(power, power, scale);
-        _bc_free_num_ex(&raw mut power, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut power, false);
         power = mul_ex_0;
         bc_modulo(power, modulus, &raw mut power, scale);
     }
-    _bc_free_num_ex(&raw mut power, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(&raw mut exponent, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(&raw mut modulus, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(result, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(&raw mut parity, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(&raw mut power, false);
+    _bc_free_num_ex(&raw mut exponent, false);
+    _bc_free_num_ex(&raw mut modulus, false);
+    _bc_free_num_ex(result, false);
+    _bc_free_num_ex(&raw mut parity, false);
     *result = temp;
     return OK;
 }

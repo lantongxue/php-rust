@@ -55,7 +55,7 @@ pub unsafe extern "C" fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> boo
         return false_0 != 0;
     }
     if bc_is_zero(local_num) {
-        _bc_free_num_ex(num, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(num, false);
         *num = bc_copy_num(bcmath_globals._zero_);
         return true_0 != 0;
     }
@@ -65,7 +65,7 @@ pub unsafe extern "C" fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> boo
         (*local_num).n_scale,
     );
     if num_cmp_one as ::core::ffi::c_int == BCMATH_EQUAL as ::core::ffi::c_int {
-        _bc_free_num_ex(num, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(num, false);
         *num = bc_copy_num(bcmath_globals._one_);
         return true_0 != 0;
     }
@@ -81,7 +81,7 @@ pub unsafe extern "C" fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> boo
     };
     bc_init_num(&raw mut guess1);
     bc_init_num(&raw mut diff);
-    point5 = _bc_new_num_ex(1 as size_t, 1 as size_t, 0 as ::core::ffi::c_int != 0);
+    point5 = _bc_new_num_ex(1 as size_t, 1 as size_t, false);
     *(*point5).n_value.offset(1 as ::core::ffi::c_int as isize) = 5
         as ::core::ffi::c_char;
     if num_cmp_one as ::core::ffi::c_int == BCMATH_RIGHT_GREATER as ::core::ffi::c_int {
@@ -92,26 +92,26 @@ pub unsafe extern "C" fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> boo
         bc_int2num(&raw mut guess, 10 as ::core::ffi::c_int);
         bc_int2num(&raw mut guess1, (*local_num).n_len as ::core::ffi::c_int);
         let mut mul_ex: bc_num = bc_multiply(guess1, point5, 0 as size_t);
-        _bc_free_num_ex(&raw mut guess1, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut guess1, false);
         guess1 = mul_ex;
         (*guess1).n_scale = 0 as size_t;
         bc_raise_bc_exponent(guess, guess1, &raw mut guess, 0 as size_t);
-        _bc_free_num_ex(&raw mut guess1, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut guess1, false);
         cscale = 3 as size_t;
     }
     let mut done: bool = false_0 != 0;
     while !done {
-        _bc_free_num_ex(&raw mut guess1, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut guess1, false);
         guess1 = bc_copy_num(guess);
         bc_divide(*num, guess, &raw mut guess, cscale);
         let mut add_ex: bc_num = bc_add(guess, guess1, 0 as size_t);
-        _bc_free_num_ex(&raw mut guess, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut guess, false);
         guess = add_ex;
         let mut mul_ex_0: bc_num = bc_multiply(guess, point5, cscale);
-        _bc_free_num_ex(&raw mut guess, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut guess, false);
         guess = mul_ex_0;
         let mut sub_ex: bc_num = bc_sub(guess, guess1, cscale.wrapping_add(1 as size_t));
-        _bc_free_num_ex(&raw mut diff, 0 as ::core::ffi::c_int != 0);
+        _bc_free_num_ex(&raw mut diff, false);
         diff = sub_ex;
         if bc_is_near_zero(diff, cscale) {
             if cscale < rscale.wrapping_add(1 as size_t) {
@@ -127,12 +127,12 @@ pub unsafe extern "C" fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> boo
             }
         }
     }
-    _bc_free_num_ex(num, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(num, false);
     bc_divide(guess, bcmath_globals._one_, num, rscale);
-    _bc_free_num_ex(&raw mut guess, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(&raw mut guess1, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(&raw mut point5, 0 as ::core::ffi::c_int != 0);
-    _bc_free_num_ex(&raw mut diff, 0 as ::core::ffi::c_int != 0);
+    _bc_free_num_ex(&raw mut guess, false);
+    _bc_free_num_ex(&raw mut guess1, false);
+    _bc_free_num_ex(&raw mut point5, false);
+    _bc_free_num_ex(&raw mut diff, false);
     return true_0 != 0;
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

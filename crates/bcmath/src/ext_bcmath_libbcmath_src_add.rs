@@ -59,7 +59,7 @@ pub unsafe extern "C" fn bc_add(
                     } else {
                         (*n2).n_scale
                     },
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             1 => {

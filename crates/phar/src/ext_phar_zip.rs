@@ -2208,7 +2208,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2515,7 +2515,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2681,7 +2681,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -2767,7 +2767,7 @@ unsafe extern "C" fn zend_hash_update_mem(
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -4196,7 +4196,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                     entry.offset as zend_off_t,
                     0 as ::core::ffi::c_int,
                 );
-                sig = (if 0 != 0 {
+                sig = (if false {
                     if entry.uncompressed_filesize <= 8 as uint32_t {
                         _emalloc_8()
                     } else if entry.uncompressed_filesize <= 16 as uint32_t {
@@ -5595,7 +5595,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                         let mut str: *mut zend_string = _php_stream_copy_to_mem(
                             fp,
                             entry.uncompressed_filesize as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         if php_zend_type_core::ptr_is_present(str.is_null()) {
                             entry.uncompressed_filesize = (*str).len as uint32_t;
@@ -5605,7 +5605,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                             );
                             zend_string_release_ex(
                                 str as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         } else {
                             actual_alias = ::core::ptr::null_mut::<
@@ -5616,7 +5616,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                         if php_zend_type_core::value_is_zero(entry.uncompressed_filesize) {
                             php_stream_filter_remove(
                                 filter,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                             );
                             zend_string_release_ex(
                                 entry.filename as *mut zend_string,
@@ -5670,8 +5670,8 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                             };
                             return FAILURE as ::core::ffi::c_int;
                         }
-                        _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
-                        php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+                        _php_stream_filter_flush(filter, true);
+                        php_stream_filter_remove(filter, true);
                     } else if php_zend_type_core::flags_any_set(entry.flags, PHAR_ENT_COMPRESSED_BZ2 as uint32_t) {
                         filter = php_stream_filter_create(
                             b"bzip2.decompress\0" as *const u8
@@ -5736,7 +5736,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                         let mut str_0: *mut zend_string = _php_stream_copy_to_mem(
                             fp,
                             entry.uncompressed_filesize as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         if php_zend_type_core::ptr_is_present(str_0.is_null()) {
                             entry.uncompressed_filesize = (*str_0).len as uint32_t;
@@ -5746,7 +5746,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                             );
                             zend_string_release_ex(
                                 str_0 as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         } else {
                             actual_alias = ::core::ptr::null_mut::<
@@ -5757,7 +5757,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                         if php_zend_type_core::value_is_zero(entry.uncompressed_filesize) {
                             php_stream_filter_remove(
                                 filter,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                             );
                             zend_string_release_ex(
                                 entry.filename as *mut zend_string,
@@ -5811,13 +5811,13 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                             };
                             return FAILURE as ::core::ffi::c_int;
                         }
-                        _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
-                        php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+                        _php_stream_filter_flush(filter, true);
+                        php_stream_filter_remove(filter, true);
                     } else {
                         let mut str_1: *mut zend_string = _php_stream_copy_to_mem(
                             fp,
                             entry.uncompressed_filesize as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         if php_zend_type_core::ptr_is_present(str_1.is_null()) {
                             entry.uncompressed_filesize = (*str_1).len as uint32_t;
@@ -5827,7 +5827,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                             );
                             zend_string_release_ex(
                                 str_1 as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         } else {
                             actual_alias = ::core::ptr::null_mut::<
@@ -6023,7 +6023,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
                 }
             }
             (*mydata).alias = if entry.is_persistent() as ::core::ffi::c_int != 0 {
-                if 1 as ::core::ffi::c_int != 0 {
+                if true {
                     zend_strndup(actual_alias, (*mydata).alias_len as size_t)
                 } else {
                     _estrndup(actual_alias, (*mydata).alias_len as size_t)
@@ -6539,7 +6539,7 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
                             ::core::ptr::null_mut::<size_t>(),
                         ) as ::core::ffi::c_int
                     {
-                        php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+                        php_stream_filter_remove(filter, true);
                         zend_spprintf(
                             (*p).error,
                             0 as size_t,
@@ -6551,9 +6551,9 @@ unsafe extern "C" fn phar_zip_changed_apply_int(
                         );
                         return ZEND_HASH_APPLY_STOP;
                     }
-                    _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
+                    _php_stream_filter_flush(filter, true);
                     _php_stream_flush((*entry).cfp, 0 as ::core::ffi::c_int);
-                    php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
+                    php_stream_filter_remove(filter, true);
                     _php_stream_seek(
                         (*entry).cfp,
                         0 as zend_off_t,
@@ -7121,7 +7121,7 @@ unsafe extern "C" fn phar_zip_applysignature(
             > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0;
         entry.filename = (if use_heap as ::core::ffi::c_int != 0 {
-            if 0 != 0 {
+            if false {
                 if (24 as usize)
                     .wrapping_add(
                         ::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize,
@@ -7738,7 +7738,7 @@ pub unsafe extern "C" fn phar_zip_flush(
             entry.filename = zend_string_init(
                 b".phar/alias.txt\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b".phar/alias.txt\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             zend_hash_update_mem(
                 &raw mut (*phar).manifest,
@@ -7839,7 +7839,7 @@ pub unsafe extern "C" fn phar_zip_flush(
             entry.filename = zend_string_init(
                 b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             zend_hash_update_mem(
                 &raw mut (*phar).manifest,
@@ -7897,7 +7897,7 @@ pub unsafe extern "C" fn phar_zip_flush(
             entry.filename = zend_string_init(
                 b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             if !is_default_stub {
                 if !zend_hash_exists(

@@ -2459,7 +2459,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2766,7 +2766,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2964,7 +2964,7 @@ pub unsafe extern "C" fn phpdbg_print_cur_frame_info() {
     let mut file: *mut zend_string = zend_string_init(
         file_chr,
         strlen(file_chr),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     phpdbg_list_file(
         file,
@@ -3148,7 +3148,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
     if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut func: *const zend_function = ::core::ptr::null::<zend_function>();
         let mut arginfo: *const zend_arg_info = ::core::ptr::null::<zend_arg_info>();
-        let mut is_variadic: bool = 0 as ::core::ffi::c_int != 0;
+        let mut is_variadic: bool = false;
         let mut j: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut m: ::core::ffi::c_int = 0;
         let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
@@ -3480,7 +3480,7 @@ unsafe extern "C" fn smart_str_falloc(
         8210996691416936779 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3490,7 +3490,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3540,7 +3540,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;
