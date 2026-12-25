@@ -11267,7 +11267,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
     loop {
         match sym {
             YY_TYPEDEF => {
-                if (*dcl).flags & ZEND_FFI_DCL_STORAGE_CLASS as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STORAGE_CLASS as uint32_t) {
                     yy_error_sym(
                         b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                         sym,
@@ -11277,7 +11277,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                 (*dcl).flags |= ZEND_FFI_DCL_TYPEDEF as uint32_t;
             }
             YY_EXTERN => {
-                if (*dcl).flags & ZEND_FFI_DCL_STORAGE_CLASS as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STORAGE_CLASS as uint32_t) {
                     yy_error_sym(
                         b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                         sym,
@@ -11287,7 +11287,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                 (*dcl).flags |= ZEND_FFI_DCL_EXTERN as uint32_t;
             }
             YY_STATIC => {
-                if (*dcl).flags & ZEND_FFI_DCL_STORAGE_CLASS as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STORAGE_CLASS as uint32_t) {
                     yy_error_sym(
                         b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                         sym,
@@ -11297,7 +11297,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                 (*dcl).flags |= ZEND_FFI_DCL_STATIC as uint32_t;
             }
             YY_AUTO => {
-                if (*dcl).flags & ZEND_FFI_DCL_STORAGE_CLASS as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STORAGE_CLASS as uint32_t) {
                     yy_error_sym(
                         b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                         sym,
@@ -11307,7 +11307,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
                 (*dcl).flags |= ZEND_FFI_DCL_AUTO as uint32_t;
             }
             YY_REGISTER => {
-                if (*dcl).flags & ZEND_FFI_DCL_STORAGE_CLASS as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STORAGE_CLASS as uint32_t) {
                     yy_error_sym(
                         b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                         sym,
@@ -11438,7 +11438,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
         )[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             && (sym != YY_ID
-                || (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t == 0))
+                || php_zend_type_core::flags_are_clear((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t)))
         {
             break;
         }
@@ -11582,7 +11582,7 @@ unsafe extern "C" fn parse_type_specifier(
     let mut name_len: size_t = 0;
     match sym {
         YY_VOID => {
-            if (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t) {
                 yy_error_sym(
                     b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                     sym,
@@ -11633,7 +11633,7 @@ unsafe extern "C" fn parse_type_specifier(
             (*dcl).flags |= ZEND_FFI_DCL_INT as uint32_t;
         }
         YY_LONG => {
-            if (*dcl).flags & ZEND_FFI_DCL_LONG as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_LONG as uint32_t) {
                 if (*dcl).flags
                     & (ZEND_FFI_DCL_TYPE_SPECIFIERS
                         - (ZEND_FFI_DCL_LONG | ZEND_FFI_DCL_SIGNED
@@ -11718,7 +11718,7 @@ unsafe extern "C" fn parse_type_specifier(
             (*dcl).flags |= ZEND_FFI_DCL_UNSIGNED as uint32_t;
         }
         YY__BOOL => {
-            if (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t) {
                 yy_error_sym(
                     b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                     sym,
@@ -11742,7 +11742,7 @@ unsafe extern "C" fn parse_type_specifier(
             (*dcl).flags |= ZEND_FFI_DCL_COMPLEX as uint32_t;
         }
         YY_STRUCT | YY_UNION => {
-            if (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t) {
                 yy_error_sym(
                     b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                     sym,
@@ -11751,7 +11751,7 @@ unsafe extern "C" fn parse_type_specifier(
             sym = parse_struct_or_union_specifier(sym, dcl);
         }
         YY_ENUM => {
-            if (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t) {
                 yy_error_sym(
                     b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                     sym,
@@ -11760,7 +11760,7 @@ unsafe extern "C" fn parse_type_specifier(
             sym = parse_enum_specifier(sym, dcl);
         }
         YY_ID => {
-            if (*dcl).flags & ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t) {
                 yy_error_sym(
                     b"unexpected\0" as *const u8 as *const ::core::ffi::c_char,
                     sym,

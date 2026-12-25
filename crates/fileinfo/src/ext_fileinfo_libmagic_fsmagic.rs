@@ -202,13 +202,13 @@ unsafe extern "C" fn handle_mime(
     mut mime: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if mime & MAGIC_MIME_TYPE != 0 {
+    if php_zend_type_core::flags_any_set(mime, MAGIC_MIME_TYPE) {
         if file_printf(ms, b"inode/%s\0" as *const u8 as *const ::core::ffi::c_char, str)
             == -(1 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
-        if mime & MAGIC_MIME_ENCODING != 0
+        if php_zend_type_core::flags_any_set(mime, MAGIC_MIME_ENCODING)
             && file_printf(
                 ms,
                 b"; charset=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -217,7 +217,7 @@ unsafe extern "C" fn handle_mime(
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if mime & MAGIC_MIME_ENCODING != 0
+    if php_zend_type_core::flags_any_set(mime, MAGIC_MIME_ENCODING)
         && file_printf(ms, b"binary\0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
     {
@@ -240,7 +240,7 @@ pub unsafe extern "C" fn file_fsmagic(
     }
     ret = stat(fn_0, sb as *mut stat);
     if php_zend_type_core::value_is_nonzero(ret) {
-        if (*ms).flags & MAGIC_ERROR != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_ERROR) {
             file_error(
                 ms,
                 *__errno_location(),
@@ -262,7 +262,7 @@ pub unsafe extern "C" fn file_fsmagic(
     }
     ret = 1 as ::core::ffi::c_int;
     if php_zend_type_core::value_is_zero(mime) && php_zend_type_core::value_is_zero(silent) {
-        if (*sb).st_mode & S_ISUID as __mode_t != 0 {
+        if php_zend_type_core::flags_any_set((*sb).st_mode, S_ISUID as __mode_t) {
             let fresh0 = did;
             did = did + 1;
             if file_printf(
@@ -278,7 +278,7 @@ pub unsafe extern "C" fn file_fsmagic(
                 return -(1 as ::core::ffi::c_int);
             }
         }
-        if (*sb).st_mode & S_ISGID as __mode_t != 0 {
+        if php_zend_type_core::flags_any_set((*sb).st_mode, S_ISGID as __mode_t) {
             let fresh1 = did;
             did = did + 1;
             if file_printf(
@@ -294,7 +294,7 @@ pub unsafe extern "C" fn file_fsmagic(
                 return -(1 as ::core::ffi::c_int);
             }
         }
-        if (*sb).st_mode & S_ISVTX as __mode_t != 0 {
+        if php_zend_type_core::flags_any_set((*sb).st_mode, S_ISVTX as __mode_t) {
             let fresh2 = did;
             did = did + 1;
             if file_printf(
@@ -376,7 +376,7 @@ pub unsafe extern "C" fn file_fsmagic(
             }
         }
         40960 => {
-            if (*ms).flags & MAGIC_ERROR != 0 {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_ERROR) {
                 file_error(
                     ms,
                     *__errno_location(),

@@ -886,7 +886,7 @@ unsafe extern "C" fn cdf_file_property_info(
         }
         i = i.wrapping_add(1);
     }
-    if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
         if php_zend_type_core::ptr_is_absent(str.is_null()) {
             return 0 as ::core::ffi::c_int;
         }
@@ -947,7 +947,7 @@ unsafe extern "C" fn cdf_file_catalog(
             i = i.wrapping_add(1);
         }
         _efree(cat as *mut ::core::ffi::c_void);
-    } else if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+    } else if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
         if file_printf(
             ms,
             b"application/CDFV2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1155,7 +1155,7 @@ unsafe extern "C" fn cdf_check_summary_info(
             }
             i = 1 as ::core::ffi::c_int;
         }
-    } else if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+    } else if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
         if php_zend_type_core::ptr_is_absent(str.is_null()) {
             str = b"vnd.ms-office\0" as *const u8 as *const ::core::ffi::c_char;
         }
@@ -1318,7 +1318,7 @@ unsafe extern "C" fn cdf_file_dir_info(
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
-            } else if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+            } else if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
                 if file_printf(
                     ms,
                     b"application/%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1463,7 +1463,7 @@ pub unsafe extern "C" fn file_trycdf(
                                 {
                                     return -(1 as ::core::ffi::c_int);
                                 }
-                            } else if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+                            } else if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
                                 if file_printf(
                                     ms,
                                     b"application/x-hwp\0" as *const u8
@@ -1584,7 +1584,7 @@ pub unsafe extern "C" fn file_trycdf(
                 return -(1 as ::core::ffi::c_int);
             }
         }
-    } else if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+    } else if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
         if file_printf(
             ms,
             b"application/x-ole-storage\0" as *const u8 as *const ::core::ffi::c_char,

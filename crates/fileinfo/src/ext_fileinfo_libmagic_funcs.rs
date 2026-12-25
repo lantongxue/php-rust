@@ -2102,7 +2102,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2270,7 +2270,7 @@ pub unsafe extern "C" fn file_vprintf(
         ::core::ffi::c_char,
     >();
     let mut tbuf: [::core::ffi::c_char; 1024] = [0; 1024];
-    if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return 0 as ::core::ffi::c_int;
     }
     if file_checkfmt(
@@ -2344,7 +2344,7 @@ unsafe extern "C" fn file_error_core(
     mut va: ::core::ffi::VaList,
     mut lineno: size_t,
 ) {
-    if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return;
     }
     if php_zend_type_core::value_is_nonzero(lineno) {
@@ -2460,8 +2460,8 @@ pub unsafe extern "C" fn file_default(
     mut ms: *mut magic_set,
     mut nb: size_t,
 ) -> ::core::ffi::c_int {
-    if (*ms).flags & MAGIC_MIME != 0 {
-        if (*ms).flags & MAGIC_MIME_TYPE != 0
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME) {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE)
             && file_printf(
                 ms,
                 b"application/%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2476,7 +2476,7 @@ pub unsafe extern "C" fn file_default(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if (*ms).flags & MAGIC_APPLE != 0 {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_APPLE) {
         if file_printf(ms, b"UNKNUNKN\0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {
@@ -2484,7 +2484,7 @@ pub unsafe extern "C" fn file_default(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if (*ms).flags & MAGIC_EXTENSION != 0 {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_EXTENSION) {
         if file_printf(ms, b"???\0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {
@@ -2813,7 +2813,7 @@ pub unsafe extern "C" fn file_buffer(
     }
     trim_separator(ms);
     if (*ms).flags & MAGIC_MIME_ENCODING != 0 as ::core::ffi::c_int {
-        if (*ms).flags & MAGIC_MIME_TYPE != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
             if file_printf(
                 ms,
                 b"; charset=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2872,10 +2872,10 @@ pub unsafe extern "C" fn file_getbuffer(
     >();
     let mut psize: size_t = 0;
     let mut len: size_t = 0;
-    if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if (*ms).flags & MAGIC_RAW != 0 {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_RAW) {
         return (*ms).o.buf;
     }
     if php_zend_type_core::ptr_is_absent((*ms).o.buf.is_null()) {
@@ -3088,7 +3088,7 @@ pub unsafe extern "C" fn file_push_buffer(
     mut ms: *mut magic_set,
 ) -> *mut file_pushbuf_t {
     let mut pb: *mut file_pushbuf_t = ::core::ptr::null_mut::<file_pushbuf_t>();
-    if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return ::core::ptr::null_mut::<file_pushbuf_t>();
     }
     pb = (if 0 != 0 {
@@ -3186,7 +3186,7 @@ pub unsafe extern "C" fn file_pop_buffer(
     let mut rbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         _efree((*pb).buf as *mut ::core::ffi::c_void);
         _efree(pb as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<::core::ffi::c_char>();

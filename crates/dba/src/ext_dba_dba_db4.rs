@@ -5217,7 +5217,7 @@ pub unsafe extern "C" fn dba_open_db4(
     if gmode == -(1 as ::core::ffi::c_int) {
         return FAILURE;
     }
-    if (*info).flags & DBA_PERSISTENT != 0 {
+    if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
         gmode |= DB_THREAD;
     }
     err = db_create(&raw mut dbp, ::core::ptr::null_mut::<DB_ENV>(), 0 as u_int32_t);
@@ -5426,7 +5426,7 @@ pub unsafe extern "C" fn dba_fetch_db4(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<DBT>() as size_t,
     );
-    if (*info).flags & DBA_PERSISTENT != 0 {
+    if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
         gval.flags |= DB_DBT_MALLOC as u_int32_t;
     }
     if (*(*dba).dbp)
@@ -5446,7 +5446,7 @@ pub unsafe extern "C" fn dba_fetch_db4(
             gval.size as size_t,
             false_0 != 0,
         ) as *mut zend_string;
-        if (*info).flags & DBA_PERSISTENT != 0 {
+        if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
             free(gval.data);
         }
     }
@@ -5551,7 +5551,7 @@ pub unsafe extern "C" fn dba_exists_db4(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<DBT>() as size_t,
     );
-    if (*info).flags & DBA_PERSISTENT != 0 {
+    if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
         gval.flags |= DB_DBT_MALLOC as u_int32_t;
     }
     if (*(*dba).dbp)
@@ -5566,7 +5566,7 @@ pub unsafe extern "C" fn dba_exists_db4(
         0 as u_int32_t,
     ) == 0
     {
-        if (*info).flags & DBA_PERSISTENT != 0 {
+        if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
             free(gval.data);
         }
         return SUCCESS;
@@ -5662,7 +5662,7 @@ pub unsafe extern "C" fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_s
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<DBT>() as size_t,
     );
-    if (*info).flags & DBA_PERSISTENT != 0 {
+    if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
         gkey.flags |= DB_DBT_MALLOC as u_int32_t;
         gval.flags |= DB_DBT_MALLOC as u_int32_t;
     }
@@ -5681,7 +5681,7 @@ pub unsafe extern "C" fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_s
                 false_0 != 0,
             ) as *mut zend_string;
         }
-        if (*info).flags & DBA_PERSISTENT != 0 {
+        if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
             if php_zend_type_core::ptr_is_present(gkey.data.is_null()) {
                 free(gkey.data);
             }

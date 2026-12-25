@@ -2011,7 +2011,7 @@ unsafe extern "C" fn cdf_copy_info(
     mut e: *const ::core::ffi::c_void,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
-    if (*inp).pi_type & CDF_VECTOR as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*inp).pi_type, CDF_VECTOR as uint32_t) {
         return 0 as ::core::ffi::c_int;
     }
     if ((e as *const ::core::ffi::c_char).offset_from(p as *const ::core::ffi::c_char)

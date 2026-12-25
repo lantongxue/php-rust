@@ -1819,7 +1819,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -1836,7 +1836,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2855,7 +2855,7 @@ unsafe extern "C" fn mprint(
                             ) as isize,
                         ) = '\0' as i32 as ::core::ffi::c_char;
                 }
-                if (*m)._u._s._flags & STRING_TRIM as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_TRIM as uint32_t) {
                     str = file_strtrim(str);
                 }
                 if file_printf(
@@ -3025,7 +3025,7 @@ unsafe extern "C" fn mprint(
                 file_oomem(ms, (*ms).search.rm_len);
                 return -(1 as ::core::ffi::c_int);
             }
-            scp = if (*m)._u._s._flags & STRING_TRIM as uint32_t != 0 {
+            scp = if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_TRIM as uint32_t) {
                 file_strtrim(cp)
             } else {
                 cp
@@ -3922,7 +3922,7 @@ unsafe extern "C" fn mcopy(
                     (*ms).search.s = ::core::ptr::null::<::core::ffi::c_char>();
                     return 0 as ::core::ffi::c_int;
                 }
-                if (*m)._u._s._flags & REGEX_LINE_COUNT as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*m)._u._s._flags, REGEX_LINE_COUNT as uint32_t) {
                     linecnt = (*m)._u._s._count as size_t;
                     bytecnt = linecnt.wrapping_mul(80 as size_t);
                 } else {
@@ -5254,7 +5254,7 @@ unsafe extern "C" fn mget(
             }
         }
         FILE_INDIRECT => {
-            if (*m)._u._s._flags & INDIRECT_RELATIVE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, INDIRECT_RELATIVE as uint32_t) {
                 offset = offset.wrapping_add(o as uint32_t);
             }
             if php_zend_type_core::value_is_zero(offset) {
@@ -5309,7 +5309,7 @@ unsafe extern "C" fn mget(
                 );
             }
             rbuf = file_pop_buffer(ms, pb);
-            if php_zend_type_core::ptr_is_absent(rbuf.is_null()) && (*ms).event_flags & EVENT_HAD_ERR != 0 {
+            if php_zend_type_core::ptr_is_absent(rbuf.is_null()) && php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
                 return -(1 as ::core::ffi::c_int);
             }
             if rv == 1 as ::core::ffi::c_int {
@@ -5406,7 +5406,7 @@ unsafe extern "C" fn mget(
             return (php_zend_type_core::value_is_nonzero(rv) || *found_match != 0) as ::core::ffi::c_int;
         }
         FILE_NAME => {
-            if (*ms).flags & MAGIC_NODESC != 0 {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_NODESC) {
                 return 1 as ::core::ffi::c_int;
             }
             if file_printf(
@@ -5469,7 +5469,7 @@ unsafe extern "C" fn file_strncmp(
             if b >= eb {
                 v = 1 as uint64_t;
                 break;
-            } else if flags & STRING_IGNORE_LOWERCASE as uint32_t != 0
+            } else if php_zend_type_core::flags_any_set(flags, STRING_IGNORE_LOWERCASE as uint32_t)
                 && *(*__ctype_b_loc()).offset(*a as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
                     & _ISlower as ::core::ffi::c_int as ::core::ffi::c_ushort
@@ -5511,7 +5511,7 @@ unsafe extern "C" fn file_strncmp(
                 if v != '\0' as i32 as uint64_t {
                     break;
                 }
-            } else if flags & STRING_IGNORE_UPPERCASE as uint32_t != 0
+            } else if php_zend_type_core::flags_any_set(flags, STRING_IGNORE_UPPERCASE as uint32_t)
                 && *(*__ctype_b_loc()).offset(*a as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
                     & _ISupper as ::core::ffi::c_int as ::core::ffi::c_ushort
@@ -5553,7 +5553,7 @@ unsafe extern "C" fn file_strncmp(
                 if v != '\0' as i32 as uint64_t {
                     break;
                 }
-            } else if flags & STRING_COMPACT_WHITESPACE as uint32_t != 0
+            } else if php_zend_type_core::flags_any_set(flags, STRING_COMPACT_WHITESPACE as uint32_t)
                 && *(*__ctype_b_loc()).offset(*a as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
                     & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
@@ -5593,7 +5593,7 @@ unsafe extern "C" fn file_strncmp(
                     v = 1 as uint64_t;
                     break;
                 }
-            } else if flags & STRING_COMPACT_OPTIONAL_WHITESPACE as uint32_t != 0
+            } else if php_zend_type_core::flags_any_set(flags, STRING_COMPACT_OPTIONAL_WHITESPACE as uint32_t)
                 && *(*__ctype_b_loc()).offset(*a as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
                     & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
@@ -5621,7 +5621,7 @@ unsafe extern "C" fn file_strncmp(
             }
         }
         if php_zend_type_core::value_is_zero(len) && php_zend_type_core::value_is_zero(v)
-            && flags & STRING_FULL_WORD as uint32_t != 0
+            && php_zend_type_core::flags_any_set(flags, STRING_FULL_WORD as uint32_t)
         {
             if *b as ::core::ffi::c_int != 0
                 && *(*__ctype_b_loc()).offset(*b as ::core::ffi::c_int as isize)
@@ -5875,7 +5875,7 @@ unsafe extern "C" fn magiccheck(
                 pcre_cache_entry,
             >();
             options = (options as ::core::ffi::c_uint | PCRE2_MULTILINE) as uint32_t;
-            if (*m)._u._s._flags & STRING_IGNORE_CASE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_IGNORE_CASE as uint32_t) {
                 options = (options as ::core::ffi::c_uint | PCRE2_CASELESS) as uint32_t;
             }
             pattern = convert_libmagic_pattern(
@@ -6161,7 +6161,7 @@ unsafe extern "C" fn handle_annotation(
     mut m: *mut magic,
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*ms).flags & MAGIC_APPLE != 0
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_APPLE)
         && (*m).apple[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
     {
         if print_sep(ms, firstline) == -(1 as ::core::ffi::c_int) {
@@ -6177,7 +6177,7 @@ unsafe extern "C" fn handle_annotation(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if (*ms).flags & MAGIC_EXTENSION != 0
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_EXTENSION)
         && (*m).ext[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
     {
         if print_sep(ms, firstline) == -(1 as ::core::ffi::c_int) {
@@ -6193,7 +6193,7 @@ unsafe extern "C" fn handle_annotation(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if (*ms).flags & MAGIC_MIME_TYPE != 0
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE)
         && (*m).mimetype[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
     {
         let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];

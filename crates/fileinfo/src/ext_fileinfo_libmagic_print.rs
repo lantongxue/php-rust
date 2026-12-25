@@ -490,43 +490,43 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
     {
         if php_zend_type_core::value_is_nonzero((*m)._u._s._flags) {
             fputc('/' as i32, stderr);
-            if (*m)._u._s._flags & STRING_COMPACT_WHITESPACE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_COMPACT_WHITESPACE as uint32_t) {
                 fputc(CHAR_COMPACT_WHITESPACE, stderr);
             }
-            if (*m)._u._s._flags & STRING_COMPACT_OPTIONAL_WHITESPACE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_COMPACT_OPTIONAL_WHITESPACE as uint32_t) {
                 fputc(CHAR_COMPACT_OPTIONAL_WHITESPACE, stderr);
             }
-            if (*m)._u._s._flags & STRING_IGNORE_LOWERCASE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_IGNORE_LOWERCASE as uint32_t) {
                 fputc(CHAR_IGNORE_LOWERCASE, stderr);
             }
-            if (*m)._u._s._flags & STRING_IGNORE_UPPERCASE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_IGNORE_UPPERCASE as uint32_t) {
                 fputc(CHAR_IGNORE_UPPERCASE, stderr);
             }
-            if (*m)._u._s._flags & REGEX_OFFSET_START as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, REGEX_OFFSET_START as uint32_t) {
                 fputc(CHAR_REGEX_OFFSET_START, stderr);
             }
-            if (*m)._u._s._flags & STRING_TEXTTEST as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_TEXTTEST as uint32_t) {
                 fputc(CHAR_TEXTTEST, stderr);
             }
-            if (*m)._u._s._flags & STRING_BINTEST as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_BINTEST as uint32_t) {
                 fputc(CHAR_BINTEST, stderr);
             }
-            if (*m)._u._s._flags & PSTRING_1_BE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_1_BE as uint32_t) {
                 fputc(CHAR_PSTRING_1_BE, stderr);
             }
-            if (*m)._u._s._flags & PSTRING_2_BE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_2_BE as uint32_t) {
                 fputc(CHAR_PSTRING_2_BE, stderr);
             }
-            if (*m)._u._s._flags & PSTRING_2_LE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_2_LE as uint32_t) {
                 fputc(CHAR_PSTRING_2_LE, stderr);
             }
-            if (*m)._u._s._flags & PSTRING_4_BE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_4_BE as uint32_t) {
                 fputc(CHAR_PSTRING_4_BE, stderr);
             }
-            if (*m)._u._s._flags & PSTRING_4_LE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_4_LE as uint32_t) {
                 fputc(CHAR_PSTRING_4_LE, stderr);
             }
-            if (*m)._u._s._flags & PSTRING_LENGTH_INCLUDES_ITSELF as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_LENGTH_INCLUDES_ITSELF as uint32_t) {
                 fputc(CHAR_PSTRING_LENGTH_INCLUDES_ITSELF, stderr);
             }
         }
@@ -835,7 +835,7 @@ pub unsafe extern "C" fn file_fmtdatetime(
         tm_gmtoff: 0,
         tm_zone: ::core::ptr::null::<::core::ffi::c_char>(),
     };
-    if flags & FILE_T_WINDOWS != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILE_T_WINDOWS) {
         let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
         cdf_timestamp_to_timespec(&raw mut ts, v as cdf_timestamp_t);
         t = ts.tv_sec as time_t;
@@ -849,7 +849,7 @@ pub unsafe extern "C" fn file_fmtdatetime(
             0x7fffffff as ::core::ffi::c_ulonglong
         }) as time_t)
     {
-        if flags & FILE_T_LOCAL != 0 {
+        if php_zend_type_core::flags_any_set(flags, FILE_T_LOCAL) {
             tzset();
             tm = localtime_r(&raw mut t, &raw mut tmz);
         } else {

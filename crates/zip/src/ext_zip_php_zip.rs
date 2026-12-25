@@ -2806,7 +2806,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -3185,7 +3185,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -3633,7 +3633,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3650,7 +3650,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3819,7 +3819,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -4557,7 +4557,7 @@ unsafe extern "C" fn php_zip_add_file(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if flags & ZIP_FL_OPEN_FILE_NOW as zip_flags_t != 0 {
+    if php_zend_type_core::flags_any_set(flags, ZIP_FL_OPEN_FILE_NOW as zip_flags_t) {
         let mut fd: *mut FILE = ::core::ptr::null_mut::<FILE>();
         fd = fopen(
             &raw mut resolved_path as *mut ::core::ffi::c_char,
@@ -4951,7 +4951,7 @@ pub unsafe extern "C" fn php_zip_glob(
     let mut current_block_28: u64;
     n = 0 as size_t;
     while n < globbuf.gl_pathc {
-        if flags & PHP_GLOB_ONLYDIR as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(flags, PHP_GLOB_ONLYDIR as zend_long) {
             let mut s: zend_stat_t = stat {
                 st_dev: 0 as __dev_t,
                 st_ino: 0,
@@ -9426,7 +9426,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9508,7 +9508,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -11346,7 +11346,7 @@ unsafe extern "C" fn register_php_zip_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_10: *mut zend_string = attribute_Deprecated_func_zip_read_0_arg1_str;
     (*__z_10).value.str_0 = __s_10 as *mut zend_string;
-    if zval_gc_flags((*__s_10).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_10).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_10).gc);
@@ -11396,7 +11396,7 @@ unsafe extern "C" fn register_php_zip_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_12: *mut zend_string = attribute_Deprecated_func_zip_read_0_arg1_str;
     (*__z_12).value.str_0 = __s_12 as *mut zend_string;
-    if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_12).gc);
@@ -11446,7 +11446,7 @@ unsafe extern "C" fn register_php_zip_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_14: *mut zend_string = attribute_Deprecated_func_zip_read_0_arg1_str;
     (*__z_14).value.str_0 = __s_14 as *mut zend_string;
-    if zval_gc_flags((*__s_14).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_14).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_14).gc);
@@ -11496,7 +11496,7 @@ unsafe extern "C" fn register_php_zip_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_16: *mut zend_string = attribute_Deprecated_func_zip_read_0_arg1_str;
     (*__z_16).value.str_0 = __s_16 as *mut zend_string;
-    if zval_gc_flags((*__s_16).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_16).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_16).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_16).gc);

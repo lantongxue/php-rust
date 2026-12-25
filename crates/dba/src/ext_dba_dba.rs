@@ -2318,7 +2318,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2856,7 +2856,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -2866,7 +2866,7 @@ unsafe extern "C" fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return s
     } else {
         return zend_string_init(
@@ -2881,7 +2881,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2959,7 +2959,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -4022,11 +4022,11 @@ unsafe extern "C" fn dba_close_info(mut info: *mut dba_info) {
     }
     zend_string_release_ex(
         (*info).path as *mut zend_string,
-        (*info).flags & DBA_PERSISTENT != 0,
+        php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT),
     );
     (*info).path = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present((*info).fp.is_null()) && (*info).fp != (*info).lock.fp {
-        if (*info).flags & DBA_PERSISTENT != 0 {
+        if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
             _php_stream_free((*info).fp, PHP_STREAM_FREE_CLOSE_PERSISTENT);
         } else {
             _php_stream_free(
@@ -4037,7 +4037,7 @@ unsafe extern "C" fn dba_close_info(mut info: *mut dba_info) {
         }
     }
     if php_zend_type_core::ptr_is_present((*info).lock.fp.is_null()) {
-        if (*info).flags & DBA_PERSISTENT != 0 {
+        if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) {
             _php_stream_free((*info).lock.fp, PHP_STREAM_FREE_CLOSE_PERSISTENT);
         } else {
             _php_stream_free(
@@ -4374,7 +4374,7 @@ unsafe extern "C" fn php_dba_update(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4498,7 +4498,7 @@ unsafe extern "C" fn php_dba_update(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -4621,7 +4621,7 @@ unsafe extern "C" fn php_dba_zend_string_dup_safe(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         && !persistent
     {
         return s
@@ -4923,7 +4923,7 @@ unsafe extern "C" fn php_dba_open(
     {
         114 => {
             modenr = DBA_READER;
-            lock_mode = if lock_flag & DBA_LOCK_READER != 0 {
+            lock_mode = if php_zend_type_core::flags_any_set(lock_flag, DBA_LOCK_READER) {
                 LOCK_SH
             } else {
                 0 as ::core::ffi::c_int
@@ -4932,7 +4932,7 @@ unsafe extern "C" fn php_dba_open(
         }
         119 => {
             modenr = DBA_WRITER;
-            lock_mode = if lock_flag & DBA_LOCK_WRITER != 0 {
+            lock_mode = if php_zend_type_core::flags_any_set(lock_flag, DBA_LOCK_WRITER) {
                 LOCK_EX
             } else {
                 0 as ::core::ffi::c_int
@@ -4941,7 +4941,7 @@ unsafe extern "C" fn php_dba_open(
         }
         99 => {
             modenr = DBA_CREAT;
-            lock_mode = if lock_flag & DBA_LOCK_CREAT != 0 {
+            lock_mode = if php_zend_type_core::flags_any_set(lock_flag, DBA_LOCK_CREAT) {
                 LOCK_EX
             } else {
                 0 as ::core::ffi::c_int
@@ -4960,7 +4960,7 @@ unsafe extern "C" fn php_dba_open(
         }
         110 => {
             modenr = DBA_TRUNC;
-            lock_mode = if lock_flag & DBA_LOCK_TRUNC != 0 {
+            lock_mode = if php_zend_type_core::flags_any_set(lock_flag, DBA_LOCK_TRUNC) {
                 LOCK_EX
             } else {
                 0 as ::core::ffi::c_int
@@ -5072,12 +5072,12 @@ unsafe extern "C" fn php_dba_open(
             (*return_value).value.obj as *mut zend_object,
         );
     }
-    if (*hptr).flags & DBA_LOCK_ALL != 0 {
+    if php_zend_type_core::flags_any_set((*hptr).flags, DBA_LOCK_ALL) {
         let mut other: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
         other = php_dba_find((*(*connection_0).info).path);
         if php_zend_type_core::ptr_is_present(other.is_null()) {
-            if lock_mode & LOCK_EX != 0 && (*other).lock.mode & (LOCK_EX | LOCK_SH) != 0
-                || (*other).lock.mode & LOCK_EX != 0
+            if php_zend_type_core::flags_any_set(lock_mode, LOCK_EX) && (*other).lock.mode & (LOCK_EX | LOCK_SH) != 0
+                || php_zend_type_core::flags_any_set((*other).lock.mode, LOCK_EX)
                     && lock_mode & (LOCK_EX | LOCK_SH) != 0
             {
                 error = b"Unable to establish lock (database file already open)\0"
@@ -5378,7 +5378,7 @@ pub unsafe extern "C" fn zif_dba_close(
     }
     let mut info: *mut dba_info = (*connection).info;
     let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
-    if (*info).flags & DBA_PERSISTENT != 0 && php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
+    if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) && php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         le = zend_hash_find_ptr(
             &raw mut executor_globals.persistent_list,
             (*connection).hash as *mut zend_string,
@@ -5428,7 +5428,7 @@ pub unsafe extern "C" fn zif_dba_exists(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5518,7 +5518,7 @@ pub unsafe extern "C" fn zif_dba_exists(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5583,7 +5583,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
             || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
             }
             _error_code = ZPP_ERROR_FAILURE;
@@ -5708,7 +5708,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
         if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
                     _error_code,
                     _i,
@@ -5756,7 +5756,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                 || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
             {
-                if _flags_0 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                     zend_wrong_parameters_count_error(_min_num_args_0, _max_num_args_0);
                 }
                 _error_code_0 = ZPP_ERROR_FAILURE;
@@ -5885,7 +5885,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
             if (_error_code_0 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
-                if _flags_0 & ZEND_PARSE_PARAMS_QUIET == 0 {
+                if php_zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                     zend_wrong_parameter_error(
                         _error_code_0,
                         _i_0,
@@ -6193,7 +6193,7 @@ pub unsafe extern "C" fn zif_dba_delete(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6283,7 +6283,7 @@ pub unsafe extern "C" fn zif_dba_delete(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;

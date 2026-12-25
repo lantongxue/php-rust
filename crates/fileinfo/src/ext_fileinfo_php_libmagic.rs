@@ -506,13 +506,13 @@ pub unsafe extern "C" fn convert_libmagic_pattern(
     j = j.wrapping_add(1);
     *(&raw mut (*t).val as *mut ::core::ffi::c_char).offset(fresh5 as isize) = '~' as i32
         as ::core::ffi::c_char;
-    if options & PCRE2_CASELESS as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(options, PCRE2_CASELESS as uint32_t) {
         let fresh6 = j;
         j = j.wrapping_add(1);
         *(&raw mut (*t).val as *mut ::core::ffi::c_char).offset(fresh6 as isize) = 'i'
             as i32 as ::core::ffi::c_char;
     }
-    if options & PCRE2_MULTILINE as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(options, PCRE2_MULTILINE as uint32_t) {
         let fresh7 = j;
         j = j.wrapping_add(1);
         *(&raw mut (*t).val as *mut ::core::ffi::c_char).offset(fresh7 as isize) = 'm'

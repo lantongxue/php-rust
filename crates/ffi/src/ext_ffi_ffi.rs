@@ -2581,7 +2581,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -3070,7 +3070,7 @@ unsafe extern "C" fn zend_parse_arg_obj_or_str(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -3447,14 +3447,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3471,7 +3471,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4361,7 +4361,7 @@ unsafe extern "C" fn zend_ffi_face_struct_add_fields(
                     *fresh28 = &raw mut ffi_type_void as *mut _ffi_type;
                 }
             }
-            if (*type_0).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
                 break;
             }
         }
@@ -4971,16 +4971,16 @@ unsafe extern "C" fn zend_ffi_cdata_to_zval(
                                 *(ptr as *mut *mut ::core::ffi::c_void),
                             );
                             (*__z_11).value.str_0 = __s_0 as *mut zend_string;
-                            (*__z_11).u1.type_info = (if zval_gc_flags(
+                            (*__z_11).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags(
                                 (*__s_0).gc.u.type_info,
-                            ) & IS_STR_INTERNED as uint32_t != 0
+                            ), IS_STR_INTERNED as uint32_t)
                             {
                                 IS_INTERNED_STRING_EX
                             } else {
                                 IS_STRING_EX
                             }) as uint32_t;
                             return;
-                        } else if (*type_0).attr & ZEND_FFI_ATTR_CONST as uint32_t != 0
+                        } else if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_CONST as uint32_t)
                             && (*(((*type_0).c2rust_unnamed.pointer.type_0 as uintptr_t
                                 & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type))
                                 .kind as ::core::ffi::c_uint
@@ -5707,7 +5707,7 @@ unsafe extern "C" fn zend_ffi_create_callback(
     let mut callback_data: *mut zend_ffi_callback_data = ::core::ptr::null_mut::<
         zend_ffi_callback_data,
     >();
-    if (*type_0).attr & ZEND_FFI_ATTR_VARIADIC as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VARIADIC as uint32_t) {
         zend_throw_error(
             zend_ffi_exception_ce as *mut zend_class_entry,
             b"Variadic function closures are not supported\0" as *const u8
@@ -6419,7 +6419,7 @@ unsafe extern "C" fn zend_ffi_cdata_cast_object(
         }
         match current_block_70 {
             3580086814630675314 => {
-                if (*ctype).attr & ZEND_FFI_ATTR_CONST as uint32_t != 0
+                if php_zend_type_core::flags_any_set((*ctype).attr, ZEND_FFI_ATTR_CONST as uint32_t)
                     && (*(((*ctype).c2rust_unnamed.pointer.type_0 as uintptr_t
                         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type))
                         .kind as ::core::ffi::c_uint
@@ -6536,7 +6536,7 @@ unsafe extern "C" fn zend_ffi_cdata_read_field(
         if field_type as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             field_type = (field_type as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*field_type).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0
+            if php_zend_type_core::flags_are_clear((*field_type).attr, ZEND_FFI_ATTR_STORED as uint32_t)
                 && (*field_type).kind as ::core::ffi::c_uint
                     == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -6719,7 +6719,7 @@ unsafe extern "C" fn zend_ffi_cdata_read_dim(
         if dim_type as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             dim_type = (dim_type as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*dim_type).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0
+            if php_zend_type_core::flags_are_clear((*dim_type).attr, ZEND_FFI_ATTR_STORED as uint32_t)
                 && (*dim_type).kind as ::core::ffi::c_uint
                     == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -6742,7 +6742,7 @@ unsafe extern "C" fn zend_ffi_cdata_read_dim(
         if dim_type as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             dim_type = (dim_type as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*dim_type).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0
+            if php_zend_type_core::flags_are_clear((*dim_type).attr, ZEND_FFI_ATTR_STORED as uint32_t)
                 && (*dim_type).kind as ::core::ffi::c_uint
                     == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -7040,7 +7040,7 @@ unsafe extern "C" fn zend_ffi_ctype_name(
                 ) {
                     return 0 as ::core::ffi::c_int != 0;
                 }
-                if (*type_0).attr & ZEND_FFI_ATTR_VLA as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VLA as uint32_t) {
                     if !zend_ffi_ctype_name_append(
                         buf,
                         b"*\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7076,7 +7076,7 @@ unsafe extern "C" fn zend_ffi_ctype_name(
                     & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
             }
             18 => {
-                if (*type_0).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
                     if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.record.tag_name.is_null()) {
                         zend_ffi_ctype_name_prepend(
                             buf,
@@ -7452,7 +7452,7 @@ unsafe extern "C" fn zend_ffi_add(
         == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         if (*base_cdata).type_0 as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
-            if (*base_type).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*base_type).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
                 if zend_gc_refcount(&raw mut (*base_cdata).std.gc) == 1 as uint32_t {
                     (*base_cdata).type_0 = base_type;
                     base_type = (base_type as uintptr_t
@@ -7553,7 +7553,7 @@ unsafe extern "C" fn zend_ffi_add(
         if ptr_type as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             ptr_type = (ptr_type as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*ptr_type).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*ptr_type).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
                 if zend_gc_refcount(&raw mut (*base_cdata).std.gc) == 1 as uint32_t {
                     (*base_type).c2rust_unnamed.array.type_0 = ptr_type;
                     ptr_type = (ptr_type as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -7762,7 +7762,7 @@ unsafe extern "C" fn zend_ffi_cdata_it_get_current_data(
     if dim_type as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
         dim_type = (dim_type as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type;
-        if (*dim_type).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0
+        if php_zend_type_core::flags_are_clear((*dim_type).attr, ZEND_FFI_ATTR_STORED as uint32_t)
             && (*dim_type).kind as ::core::ffi::c_uint
                 == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -8174,7 +8174,7 @@ unsafe extern "C" fn zend_ffi_cdata_get_debug_info(
                                 &raw mut tmp,
                                 ZEND_FFI_FLAG_CONST,
                                 0 as ::core::ffi::c_int != 0,
-                                (*type_0).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0,
+                                php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_UNION as uint32_t),
                             );
                             zend_hash_add(ht, key as *mut zend_string, &raw mut tmp);
                         } else {
@@ -9508,7 +9508,7 @@ unsafe extern "C" fn zif_ffi_trampoline(
     } else {
         0 as uint32_t
     };
-    if (*type_0).attr & ZEND_FFI_ATTR_VARIADIC as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VARIADIC as uint32_t) {
         if arg_count > (*execute_data).This.u2.num_args {
             zend_throw_error(
                 zend_ffi_exception_ce as *mut zend_class_entry,
@@ -11950,7 +11950,7 @@ unsafe extern "C" fn zend_ffi_validate_api_restriction(
             || php_zend_type_core::ptr_is_present((*execute_data).prev_execute_data.is_null())
                 && (*(*(*execute_data).prev_execute_data).func).common.fn_flags
                     & ZEND_ACC_PRELOADED as uint32_t != 0
-            || compiler_globals.compiler_options & ZEND_COMPILE_PRELOAD as uint32_t != 0
+            || php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t)
         {
             return 1 as ::core::ffi::c_int != 0;
         }
@@ -11995,7 +11995,7 @@ pub unsafe extern "C" fn zim_FFI_cdef(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -12075,7 +12075,7 @@ pub unsafe extern "C" fn zim_FFI_cdef(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -13399,7 +13399,7 @@ pub unsafe extern "C" fn zim_FFI_load(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13444,12 +13444,12 @@ pub unsafe extern "C" fn zim_FFI_load(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
     }
-    if compiler_globals.compiler_options & ZEND_COMPILE_PRELOAD_IN_CHILD as uint32_t != 0
+    if php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD_IN_CHILD as uint32_t)
     {
         zend_throw_error(
             zend_ffi_exception_ce as *mut zend_class_entry,
@@ -13501,7 +13501,7 @@ pub unsafe extern "C" fn zim_FFI_scope(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -13546,7 +13546,7 @@ pub unsafe extern "C" fn zim_FFI_scope(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -13603,7 +13603,7 @@ unsafe extern "C" fn zend_ffi_throw_parser_error(
 unsafe extern "C" fn zend_ffi_validate_vla(
     mut type_0: *const zend_ffi_type,
 ) -> zend_result {
-    if !ffi_globals.allow_vla && (*type_0).attr & ZEND_FFI_ATTR_VLA as uint32_t != 0 {
+    if !ffi_globals.allow_vla && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VLA as uint32_t) {
         zend_ffi_throw_parser_error(
             b"\"[*]\" is not allowed in other than function prototype scope at line %d\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -13619,7 +13619,7 @@ unsafe extern "C" fn zend_ffi_validate_incomplete_type(
     mut allow_incomplete_array: bool,
 ) -> zend_result {
     if !allow_incomplete_tag
-        && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t)
     {
         if php_zend_type_core::ptr_is_present(ffi_globals.tags.is_null()) {
             let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -13658,7 +13658,7 @@ unsafe extern "C" fn zend_ffi_validate_incomplete_type(
                                 &raw mut (*key).val as *mut ::core::ffi::c_char,
                                 ffi_globals.line,
                             );
-                        } else if (*type_0).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+                        } else if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
                             zend_ffi_throw_parser_error(
                                 b"Incomplete union \"%s\" at line %d\0" as *const u8
                                     as *const ::core::ffi::c_char,
@@ -13729,7 +13729,7 @@ unsafe extern "C" fn zend_ffi_validate_incomplete_type(
         );
         return FAILURE;
     } else if !allow_incomplete_array
-        && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t)
     {
         zend_ffi_throw_parser_error(
             b"\"[]\" is not allowed at line %d\0" as *const u8
@@ -13738,7 +13738,7 @@ unsafe extern "C" fn zend_ffi_validate_incomplete_type(
         );
         return FAILURE;
     } else if !ffi_globals.allow_vla
-        && (*type_0).attr & ZEND_FFI_ATTR_VLA as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VLA as uint32_t)
     {
         zend_ffi_throw_parser_error(
             b"\"[*]\" is not allowed in other than function prototype scope at line %d\0"
@@ -13980,7 +13980,7 @@ pub unsafe extern "C" fn zim_FFI_new(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14108,7 +14108,7 @@ pub unsafe extern "C" fn zim_FFI_new(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -14203,7 +14203,7 @@ pub unsafe extern "C" fn zim_FFI_new(
         if type_0 as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*type_0).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
                 if zend_gc_refcount(&raw mut (*ctype).std.gc) == 1 as uint32_t {
                     (*ctype).type_0 = type_0;
                 } else {
@@ -14349,7 +14349,7 @@ pub unsafe extern "C" fn zim_FFI_free(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14410,7 +14410,7 @@ pub unsafe extern "C" fn zim_FFI_free(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -14520,7 +14520,7 @@ pub unsafe extern "C" fn zim_FFI_cast(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -14602,7 +14602,7 @@ pub unsafe extern "C" fn zim_FFI_cast(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -14685,7 +14685,7 @@ pub unsafe extern "C" fn zim_FFI_cast(
         if type_0 as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*type_0).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
                 if zend_gc_refcount(&raw mut (*ctype).std.gc) == 1 as uint32_t {
                     (*ctype).type_0 = type_0;
                 } else {
@@ -14979,7 +14979,7 @@ pub unsafe extern "C" fn zim_FFI_type(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15024,7 +15024,7 @@ pub unsafe extern "C" fn zim_FFI_type(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -15117,7 +15117,7 @@ pub unsafe extern "C" fn zim_FFI_typeof(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15153,7 +15153,7 @@ pub unsafe extern "C" fn zim_FFI_typeof(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -15172,7 +15172,7 @@ pub unsafe extern "C" fn zim_FFI_typeof(
         if type_0 as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
             type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
-            if (*type_0).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
                 if zend_gc_refcount(&raw mut (*cdata).std.gc) == 1 as uint32_t
                     && zval_refcount_p(arg) == 1 as uint32_t
                 {
@@ -15232,7 +15232,7 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15322,7 +15322,7 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -15341,7 +15341,7 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
         return;
     } else if (*type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t)
     {
         zend_throw_error(
             zend_ffi_exception_ce as *mut zend_class_entry,
@@ -15358,7 +15358,7 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
                 as *const ::core::ffi::c_char,
         );
         return;
-    } else if (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t != 0 {
+    } else if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t) {
         zend_throw_error(
             zend_ffi_exception_ce as *mut zend_class_entry,
             b"Array of incomplete type is not allowed\0" as *const u8
@@ -15367,7 +15367,7 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
         return;
     }
     if (*ctype).type_0 as uintptr_t & ZEND_FFI_TYPE_OWNED as uintptr_t != 0 {
-        if (*type_0).attr & ZEND_FFI_ATTR_STORED as uint32_t == 0 {
+        if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
             if zend_gc_refcount(&raw mut (*ctype).std.gc) == 1 as uint32_t {
                 (*ctype).type_0 = type_0;
                 type_0 = (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -15605,7 +15605,7 @@ pub unsafe extern "C" fn zim_FFI_addr(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15641,7 +15641,7 @@ pub unsafe extern "C" fn zim_FFI_addr(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -15821,7 +15821,7 @@ pub unsafe extern "C" fn zim_FFI_sizeof(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15857,7 +15857,7 @@ pub unsafe extern "C" fn zim_FFI_sizeof(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -15921,7 +15921,7 @@ pub unsafe extern "C" fn zim_FFI_alignof(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -15957,7 +15957,7 @@ pub unsafe extern "C" fn zim_FFI_alignof(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -16032,7 +16032,7 @@ pub unsafe extern "C" fn zim_FFI_memcpy(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16152,7 +16152,7 @@ pub unsafe extern "C" fn zim_FFI_memcpy(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -16278,7 +16278,7 @@ pub unsafe extern "C" fn zim_FFI_memcmp(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16371,7 +16371,7 @@ pub unsafe extern "C" fn zim_FFI_memcmp(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -16531,7 +16531,7 @@ pub unsafe extern "C" fn zim_FFI_memset(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16662,7 +16662,7 @@ pub unsafe extern "C" fn zim_FFI_memset(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -16734,7 +16734,7 @@ pub unsafe extern "C" fn zim_FFI_string(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16831,7 +16831,7 @@ pub unsafe extern "C" fn zim_FFI_string(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -16943,7 +16943,7 @@ pub unsafe extern "C" fn zim_FFI_isNull(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -16979,7 +16979,7 @@ pub unsafe extern "C" fn zim_FFI_isNull(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -17056,7 +17056,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getName(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*(*(*execute_data).This.value.obj).ce).name;
         (*__z).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);
@@ -17408,7 +17408,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldNames(
             let mut __z_0: *mut zval = &raw mut zv;
             let mut __s: *mut zend_string = name;
             (*__z_0).value.str_0 = __s as *mut zend_string;
-            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s).gc);
@@ -17447,7 +17447,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldOffset(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -17492,7 +17492,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldOffset(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -17552,7 +17552,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldType(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -17597,7 +17597,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldType(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -17770,7 +17770,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getFuncParameterType(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -17816,7 +17816,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getFuncParameterType(
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -19981,7 +19981,7 @@ pub unsafe extern "C" fn zend_ffi_make_enum_type(mut dcl: *mut zend_ffi_dcl) {
     (*type_0).c2rust_unnamed.enumeration.tag_name = ::core::ptr::null_mut::<
         zend_string,
     >();
-    if (*type_0).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
         (*type_0).size = zend_ffi_type_uint8.size;
         (*type_0).align = zend_ffi_type_uint8.align;
         (*type_0).c2rust_unnamed.enumeration.kind = ZEND_FFI_TYPE_UINT8;
@@ -20098,13 +20098,13 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
     if is_signed {
         *min = if *min < value { *min } else { value };
         *max = if *max > value { *max } else { value };
-        if (*enum_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0
+        if php_zend_type_core::flags_any_set((*enum_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && *min as ::core::ffi::c_longlong
                 >= -(0x7f as ::core::ffi::c_longlong) - 1 as ::core::ffi::c_longlong
             && *max as ::core::ffi::c_longlong <= 0x7f as ::core::ffi::c_longlong
         {
             sym_type = &raw const zend_ffi_type_sint8;
-        } else if (*enum_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0
+        } else if php_zend_type_core::flags_any_set((*enum_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && *min as ::core::ffi::c_longlong
                 >= -(0x7fff as ::core::ffi::c_longlong) - 1 as ::core::ffi::c_longlong
             && *max as ::core::ffi::c_longlong <= 0x7fff as ::core::ffi::c_longlong
@@ -20129,12 +20129,12 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
         } else {
             value as uint64_t
         }) as int64_t;
-        if (*enum_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0
+        if php_zend_type_core::flags_any_set((*enum_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && *max as uint64_t as ::core::ffi::c_ulonglong
                 <= 0xff as ::core::ffi::c_ulonglong
         {
             sym_type = &raw const zend_ffi_type_uint8;
-        } else if (*enum_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0
+        } else if php_zend_type_core::flags_any_set((*enum_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && *max as uint64_t as ::core::ffi::c_ulonglong
                 <= 0xffff as ::core::ffi::c_ulonglong
         {
@@ -20440,7 +20440,7 @@ pub unsafe extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
     } else {
         1 as uint32_t
     };
-    if (*dcl).flags & ZEND_FFI_DCL_UNION as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_UNION as uint32_t) {
         (*type_0).attr |= ZEND_FFI_ATTR_UNION as uint32_t;
     }
     (*dcl).type_0 = (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -20524,8 +20524,8 @@ unsafe extern "C" fn zend_ffi_validate_field_type(
         as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return FAILURE
-    } else if (*struct_type).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
-        if (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t != 0 {
+    } else if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
+        if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t) {
             zend_ffi_throw_parser_error(
                 b"Flexible array member in union at line %d\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -20632,7 +20632,7 @@ pub unsafe extern "C" fn zend_ffi_add_field(
     } else {
         _emalloc(::core::mem::size_of::<zend_ffi_field>() as size_t)
     }) as *mut zend_ffi_field;
-    if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t == 0
+    if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
         && (*field_dcl).attr as ::core::ffi::c_int & ZEND_FFI_ATTR_PACKED == 0
     {
         (*struct_type).align = if (*struct_type).align
@@ -20649,7 +20649,7 @@ pub unsafe extern "C" fn zend_ffi_add_field(
             (*field_dcl).align
         };
     }
-    if (*struct_type).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
         (*field).offset = 0 as size_t;
         (*struct_type).size = if (*struct_type).size > (*field_type).size {
             (*struct_type).size
@@ -20657,7 +20657,7 @@ pub unsafe extern "C" fn zend_ffi_add_field(
             (*field_type).size
         };
     } else {
-        if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t == 0
+        if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && (*field_dcl).attr as ::core::ffi::c_int & ZEND_FFI_ATTR_PACKED == 0
         {
             let mut field_align: uint32_t = if (*field_type).align > (*field_dcl).align {
@@ -20727,7 +20727,7 @@ pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
             ffi_globals.line,
         );
     }
-    if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t == 0
+    if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
         && (*field_dcl).attr as ::core::ffi::c_int & ZEND_FFI_ATTR_PACKED == 0
     {
         (*struct_type).align = if (*struct_type).align
@@ -20744,7 +20744,7 @@ pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
             (*field_dcl).align
         };
     }
-    if (*struct_type).attr & ZEND_FFI_ATTR_UNION as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
         if zend_ffi_validate_prev_field_type(struct_type) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
@@ -20754,7 +20754,7 @@ pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
                 FAILURE as ::core::ffi::c_int,
             );
         }
-        if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t == 0
+        if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t)
             && (*field_dcl).attr as ::core::ffi::c_int & ZEND_FFI_ATTR_PACKED == 0
         {
             let mut field_align: uint32_t = if (*field_type).align > (*field_dcl).align {
@@ -20923,7 +20923,7 @@ pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
             } else {
                 _emalloc(::core::mem::size_of::<zend_ffi_field>() as size_t)
             }) as *mut zend_ffi_field;
-            if (*struct_type).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
                 (*new_field).offset = (*field).offset;
             } else {
                 (*new_field).offset = (*struct_type).size.wrapping_add((*field).offset);
@@ -20965,7 +20965,7 @@ pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
         }
         _p = _p.offset(1);
     }
-    if (*struct_type).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
         (*struct_type).size = if (*struct_type).size > (*field_type).size {
             (*struct_type).size
         } else {
@@ -21228,7 +21228,7 @@ pub unsafe extern "C" fn zend_ffi_add_bit_field(
     } else {
         _emalloc(::core::mem::size_of::<zend_ffi_field>() as size_t)
     }) as *mut zend_ffi_field;
-    if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
         (*struct_type).align = (if (*struct_type).align as usize
             > ::core::mem::size_of::<uint32_t>() as usize
         {
@@ -21237,11 +21237,11 @@ pub unsafe extern "C" fn zend_ffi_add_bit_field(
             ::core::mem::size_of::<uint32_t>() as usize
         }) as uint32_t;
     }
-    if (*struct_type).attr & ZEND_FFI_ATTR_UNION as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_UNION as uint32_t) {
         (*field).offset = 0 as size_t;
         (*field).first_bit = 0 as uint8_t;
         (*field).bits = (*bits).c2rust_unnamed.u64_0 as uint8_t;
-        if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
             (*struct_type).size = if (*struct_type).size
                 > ((*bits).c2rust_unnamed.u64_0 as size_t)
                     .wrapping_add(7 as size_t)
@@ -21314,7 +21314,7 @@ pub unsafe extern "C" fn zend_ffi_add_bit_field(
             (*field).first_bit = 0 as uint8_t;
             (*field).bits = (*bits).c2rust_unnamed.u64_0 as uint8_t;
         }
-        if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
             (*struct_type).size = (*field)
                 .offset
                 .wrapping_add(
@@ -21374,7 +21374,7 @@ pub unsafe extern "C" fn zend_ffi_adjust_struct_size(mut dcl: *mut zend_ffi_dcl)
     if (*dcl).align > (*struct_type).align {
         (*struct_type).align = (*dcl).align;
     }
-    if (*struct_type).attr & ZEND_FFI_ATTR_PACKED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
         (*struct_type).size = (*struct_type)
             .size
             .wrapping_add((*struct_type).align.wrapping_sub(1 as uint32_t) as size_t)
@@ -21500,7 +21500,7 @@ unsafe extern "C" fn zend_ffi_validate_array_element_type(
         return FAILURE;
     } else if (*type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t)
     {
         zend_ffi_throw_parser_error(
             b"Only the leftmost array can be undimensioned at line %d\0" as *const u8
@@ -22937,7 +22937,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
     if php_zend_type_core::ptr_is_present(tag.is_null()) {
         let mut type_0: *mut zend_ffi_type = ((*tag).type_0 as uintptr_t
             & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
-        if (*dcl).flags & ZEND_FFI_DCL_STRUCT as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STRUCT as uint32_t) {
             if (*tag).kind as ::core::ffi::c_uint
                 != ZEND_FFI_TAG_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -22949,7 +22949,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
                     ffi_globals.line,
                 );
             } else if !incomplete
-                && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t)
             {
                 zend_ffi_parser_error(
                     b"Redefinition of \"struct %.*s\" at line %d\0" as *const u8
@@ -22959,7 +22959,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
                     ffi_globals.line,
                 );
             }
-        } else if (*dcl).flags & ZEND_FFI_DCL_UNION as uint32_t != 0 {
+        } else if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_UNION as uint32_t) {
             if (*tag).kind as ::core::ffi::c_uint
                 != ZEND_FFI_TAG_UNION as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -22971,7 +22971,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
                     ffi_globals.line,
                 );
             } else if !incomplete
-                && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t)
             {
                 zend_ffi_parser_error(
                     b"Redefinition of \"union %.*s\" at line %d\0" as *const u8
@@ -22981,7 +22981,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
                     ffi_globals.line,
                 );
             }
-        } else if (*dcl).flags & ZEND_FFI_DCL_ENUM as uint32_t != 0 {
+        } else if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_ENUM as uint32_t) {
             if (*tag).kind as ::core::ffi::c_uint
                 != ZEND_FFI_TAG_ENUM as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -22993,7 +22993,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
                     ffi_globals.line,
                 );
             } else if !incomplete
-                && (*type_0).attr & ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t == 0
+                && php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t)
             {
                 zend_ffi_parser_error(
                     b"Redefinition of \"enum %.*s\" at line %d\0" as *const u8
@@ -23090,7 +23090,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
         } else {
             _emalloc(::core::mem::size_of::<zend_ffi_tag>() as size_t)
         }) as *mut zend_ffi_tag;
-        if (*dcl).flags & ZEND_FFI_DCL_STRUCT as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_STRUCT as uint32_t) {
             (*tag).kind = ZEND_FFI_TAG_STRUCT;
             zend_ffi_make_struct_type(dcl);
             type_1 = ((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -23098,7 +23098,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
             (*type_1).c2rust_unnamed.record.tag_name = zend_string_copy(
                 tag_name as *mut zend_string,
             ) as *mut zend_string;
-        } else if (*dcl).flags & ZEND_FFI_DCL_UNION as uint32_t != 0 {
+        } else if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_UNION as uint32_t) {
             (*tag).kind = ZEND_FFI_TAG_UNION;
             zend_ffi_make_struct_type(dcl);
             type_1 = ((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -23106,7 +23106,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
             (*type_1).c2rust_unnamed.record.tag_name = zend_string_copy(
                 tag_name as *mut zend_string,
             ) as *mut zend_string;
-        } else if (*dcl).flags & ZEND_FFI_DCL_ENUM as uint32_t != 0 {
+        } else if php_zend_type_core::flags_any_set((*dcl).flags, ZEND_FFI_DCL_ENUM as uint32_t) {
             (*tag).kind = ZEND_FFI_TAG_ENUM;
             zend_ffi_make_enum_type(dcl);
             type_1 = ((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)

@@ -2549,7 +2549,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3076,7 +3076,7 @@ unsafe extern "C" fn php_fileinfo_from_path(
         ::core::ffi::c_char,
     >();
     if _php_stream_stat(stream, &raw mut ssb) == SUCCESS as ::core::ffi::c_int {
-        if ssb.sb.st_mode & S_IFDIR as __mode_t != 0 {
+        if php_zend_type_core::flags_any_set(ssb.sb.st_mode, S_IFDIR as __mode_t) {
             ret_val = b"directory\0" as *const u8 as *const ::core::ffi::c_char;
         } else {
             ret_val = magic_stream(magic as magic_t, stream);

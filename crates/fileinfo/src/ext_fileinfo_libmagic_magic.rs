@@ -2119,7 +2119,7 @@ unsafe extern "C" fn file_or_stream(
                         if _php_stream_stat(stream, &raw mut ssb)
                             < 0 as ::core::ffi::c_int
                         {
-                            if (*ms).flags & MAGIC_ERROR != 0 {
+                            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_ERROR) {
                                 file_error(
                                     ms,
                                     *__errno_location(),
@@ -2229,7 +2229,7 @@ pub unsafe extern "C" fn magic_error(
         return b"Magic database is not open\0" as *const u8
             as *const ::core::ffi::c_char;
     }
-    return if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    return if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         (*ms).o.buf
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -2240,7 +2240,7 @@ pub unsafe extern "C" fn magic_errno(mut ms: *mut magic_set) -> ::core::ffi::c_i
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return EINVAL;
     }
-    return if (*ms).event_flags & EVENT_HAD_ERR != 0 {
+    return if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         (*ms).error
     } else {
         0 as ::core::ffi::c_int

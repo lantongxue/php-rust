@@ -1822,7 +1822,7 @@ unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2314,7 +2314,7 @@ unsafe extern "C" fn apprentice_1(
     }
     map = apprentice_map(ms, fn_0);
     if php_zend_type_core::ptr_is_absent(map.is_null()) {
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"using regular magic file `%s'\0" as *const u8
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn set_test_type(mut mstart: *mut magic, mut m: *mut magic) {
             (*mstart).flag = ((*mstart).flag as ::core::ffi::c_int | BINTEST) as uint8_t;
         }
         FILE_STRING | FILE_PSTRING | FILE_BESTRING16 | FILE_LESTRING16 => {
-            if (*mstart)._u._s._flags & STRING_TEXTTEST as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*mstart)._u._s._flags, STRING_TEXTTEST as uint32_t) {
                 (*mstart).flag = ((*mstart).flag as ::core::ffi::c_int | TEXTTEST)
                     as uint8_t;
             } else {
@@ -3074,11 +3074,11 @@ unsafe extern "C" fn set_test_type(mut mstart: *mut magic, mut m: *mut magic) {
             }
         }
         FILE_REGEX | FILE_SEARCH => {
-            if (*mstart)._u._s._flags & STRING_BINTEST as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*mstart)._u._s._flags, STRING_BINTEST as uint32_t) {
                 (*mstart).flag = ((*mstart).flag as ::core::ffi::c_int | BINTEST)
                     as uint8_t;
             }
-            if (*mstart)._u._s._flags & STRING_TEXTTEST as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*mstart)._u._s._flags, STRING_TEXTTEST as uint32_t) {
                 (*mstart).flag = ((*mstart).flag as ::core::ffi::c_int | TEXTTEST)
                     as uint8_t;
             }
@@ -4005,7 +4005,7 @@ pub unsafe extern "C" fn file_signextend(
             | FILE_GUID
             | FILE_OCTAL => {}
             _ => {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"cannot happen: m->type=%d\n\0" as *const u8
@@ -4193,7 +4193,7 @@ unsafe extern "C" fn check_cond(
     match cond {
         COND_IF => {
             if last_cond != COND_NONE && last_cond != COND_ELIF {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"syntax error: `if'\0" as *const u8
@@ -4206,7 +4206,7 @@ unsafe extern "C" fn check_cond(
         }
         COND_ELIF => {
             if last_cond != COND_IF && last_cond != COND_ELIF {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"syntax error: `elif'\0" as *const u8
@@ -4219,7 +4219,7 @@ unsafe extern "C" fn check_cond(
         }
         COND_ELSE => {
             if last_cond != COND_IF && last_cond != COND_ELIF {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"syntax error: `else'\0" as *const u8
@@ -4259,7 +4259,7 @@ unsafe extern "C" fn parse_indirect_modifier(
                 (*m)._u._s._flags |= INDIRECT_RELATIVE as uint32_t;
             }
             _ => {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"indirect modifier `%c' invalid\0" as *const u8
@@ -4314,7 +4314,7 @@ unsafe extern "C" fn parse_string_modifier(
         }
         match *l as ::core::ffi::c_int {
             48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
-                if php_zend_type_core::value_is_nonzero(have_range) && (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::value_is_nonzero(have_range) && php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"multiple ranges\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4449,7 +4449,7 @@ unsafe extern "C" fn parse_string_modifier(
                 }
             }
             _ => {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"string modifier `%c' invalid\0" as *const u8
@@ -4673,7 +4673,7 @@ unsafe extern "C" fn parse(
     if (*m).cont_level as ::core::ffi::c_int == 0 as ::core::ffi::c_int
         && (*m).flag as ::core::ffi::c_int & (OFFADD | INDIROFFADD) != 0
     {
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"relative offset at level 0\0" as *const u8
@@ -4688,7 +4688,7 @@ unsafe extern "C" fn parse(
     }
     (*m).offset = strtol(l, &raw mut t, 0 as ::core::ffi::c_int) as int32_t;
     if l == t as *const ::core::ffi::c_char {
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"offset `%s' invalid\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4751,7 +4751,7 @@ unsafe extern "C" fn parse(
                     (*m).in_type = FILE_BEQUAD as uint8_t;
                 }
                 _ => {
-                    if (*ms).flags & MAGIC_CHECK != 0 {
+                    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                         file_magwarn(
                             ms,
                             b"indirect offset type `%c' invalid\0" as *const u8
@@ -4785,7 +4785,7 @@ unsafe extern "C" fn parse(
         {
             (*m).in_offset = strtol(l, &raw mut t, 0 as ::core::ffi::c_int) as int32_t;
             if l == t as *const ::core::ffi::c_char {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"in_offset `%s' invalid\0" as *const u8
@@ -4807,7 +4807,7 @@ unsafe extern "C" fn parse(
                     *fresh8 as ::core::ffi::c_int != ')' as i32
                 }
         {
-            if (*ms).flags & MAGIC_CHECK != 0 {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                 file_magwarn(
                     ms,
                     b"missing ')' in indirect offset\0" as *const u8
@@ -4883,7 +4883,7 @@ unsafe extern "C" fn parse(
         ) as uint8_t;
     }
     if (*m).type_0 as ::core::ffi::c_int == FILE_INVALID {
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"type `%s' invalid\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4893,7 +4893,7 @@ unsafe extern "C" fn parse(
         return -(1 as ::core::ffi::c_int);
     }
     if (*m).type_0 as ::core::ffi::c_int == FILE_NAME && php_zend_type_core::value_is_nonzero(cont_level) {
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"`name%s' entries can only be declared at top level\0" as *const u8
@@ -4918,7 +4918,7 @@ unsafe extern "C" fn parse(
         {
             (*m).mask_op = ((*m).mask_op as ::core::ffi::c_int | FILE_OPINVERSE)
                 as uint8_t;
-        } else if (*ms).flags & MAGIC_CHECK != 0 {
+        } else if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"'~' invalid for string types\0" as *const u8
@@ -4948,7 +4948,7 @@ unsafe extern "C" fn parse(
         {
             let mut r: ::core::ffi::c_int = 0;
             if op != FILE_OPDIVIDE {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"invalid string/indirect op: `%c'\0" as *const u8
@@ -4985,7 +4985,7 @@ unsafe extern "C" fn parse(
             (*m).reln = *l as uint8_t;
             l = l.offset(1);
             if *l as ::core::ffi::c_int == '=' as i32 {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"%c= not supported\0" as *const u8
@@ -5081,7 +5081,7 @@ unsafe extern "C" fn parse(
         (*m)
             .desc[(::core::mem::size_of::<[::core::ffi::c_char; 64]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"description `%s' truncated\0" as *const u8
@@ -5090,7 +5090,7 @@ unsafe extern "C" fn parse(
             );
         }
     }
-    if (*ms).flags & MAGIC_CHECK != 0 {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
         if check_format(ms, m) == -(1 as ::core::ffi::c_int) {
             return -(1 as ::core::ffi::c_int);
         }
@@ -5305,7 +5305,7 @@ unsafe extern "C" fn parse_extra(
             *buf.offset(len_0.wrapping_sub(1 as size_t) as isize) = '\0' as i32
                 as ::core::ffi::c_char;
         }
-        if (*ms).flags & MAGIC_CHECK != 0 {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
             file_magwarn(
                 ms,
                 b"%s type `%s' truncated %zu\0" as *const u8
@@ -5767,7 +5767,7 @@ unsafe extern "C" fn getvalue(
         | FILE_OCTAL => {
             *p = getstr(ms, m, *p, (action == FILE_COMPILE) as ::core::ffi::c_int);
             if php_zend_type_core::ptr_is_absent((*p).is_null()) {
-                if (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
                     file_magwarn(
                         ms,
                         b"cannot get string from `%s'\0" as *const u8
@@ -7050,7 +7050,7 @@ unsafe extern "C" fn mkdbname(
         }
     }
     q = q.offset(1);
-    if (*ms).flags & MAGIC_MIME != 0 {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME) {
         zend_spprintf(
             &raw mut buf,
             MAXPATHLEN as size_t,
@@ -7282,7 +7282,7 @@ pub unsafe extern "C" fn file_pstring_get_length(
             return FILE_BADSIZE;
         }
     }
-    if (*m_0)._u._s._flags & PSTRING_LENGTH_INCLUDES_ITSELF as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*m_0)._u._s._flags, PSTRING_LENGTH_INCLUDES_ITSELF as uint32_t) {
         let mut l: size_t = file_pstring_length_size(ms, m_0);
         if l == FILE_BADSIZE {
             return l;
