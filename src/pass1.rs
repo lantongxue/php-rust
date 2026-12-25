@@ -1479,7 +1479,7 @@ unsafe extern "C" fn zend_memnstr(
                 *needle as ::core::ffi::c_int,
                 (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
             ) as *const ::core::ffi::c_char;
-            if !p.is_null() {
+            if crate::zend_type_core::ptr_is_present(p.is_null()) {
                 if ne as ::core::ffi::c_int
                     == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
@@ -1744,7 +1744,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     );
-                    if !offset.is_null() {
+                    if crate::zend_type_core::ptr_is_present(offset.is_null()) {
                         zval_ptr_dtor_nogc(
                             (*op_array).literals.offset((*opline).op2.constant as isize)
                                 as *mut zval,
@@ -1769,7 +1769,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                         &raw mut result,
                         1 as ::core::ffi::c_int,
                     ) {
-                        if (*ctx).constants.is_null()
+                        if crate::zend_type_core::ptr_is_absent((*ctx).constants.is_null())
                             || !zend_optimizer_get_collected_constant(
                                 (*ctx).constants,
                                 (*op_array).literals.offset((*opline).op2.constant as isize)
@@ -1805,7 +1805,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                     opline,
                     &raw mut is_prototype,
                 );
-                if cc.is_null() || is_prototype as ::core::ffi::c_int != 0 {
+                if crate::zend_type_core::ptr_is_absent(cc.is_null()) || is_prototype as ::core::ffi::c_int != 0 {
                     current_block_253 = 15712984148872257586;
                 } else {
                     let mut c: *const zval = &raw const (*cc).value;
@@ -1945,7 +1945,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                             as *mut zval,
                                     ) as ::core::ffi::c_int
                                         == IS_STRING
-                                        && !send2_opline.is_null()
+                                        && crate::zend_type_core::ptr_is_present(send2_opline.is_null())
                                     {
                                         if collect_constants {
                                             zend_optimizer_collect_constant(
@@ -2051,7 +2051,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                 match current_block_253 {
                                     15712984148872257586 => {}
                                     _ => {
-                                        if send2_opline.is_null()
+                                        if crate::zend_type_core::ptr_is_absent(send2_opline.is_null())
                                             && zval_get_type(
                                                 (*op_array)
                                                     .literals

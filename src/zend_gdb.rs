@@ -103,7 +103,7 @@ pub unsafe extern "C" fn zend_gdb_register_code(
     let mut entry: *mut zend_gdbjit_code_entry = ::core::ptr::null_mut::<zend_gdbjit_code_entry>();
     entry = malloc((::core::mem::size_of::<zend_gdbjit_code_entry>() as size_t).wrapping_add(size))
         as *mut zend_gdbjit_code_entry;
-    if entry.is_null() {
+    if crate::zend_type_core::ptr_is_absent(entry.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     (*entry).symfile_addr = (entry as *mut ::core::ffi::c_char)
@@ -116,7 +116,7 @@ pub unsafe extern "C" fn zend_gdb_register_code(
     );
     (*entry).prev_entry = ::core::ptr::null_mut::<_zend_gdbjit_code_entry>();
     (*entry).next_entry = __jit_debug_descriptor.first_entry;
-    if !(*entry).next_entry.is_null() {
+    if crate::zend_type_core::ptr_is_present((*entry).next_entry.is_null()) {
         (*(*entry).next_entry).prev_entry = entry as *mut _zend_gdbjit_code_entry;
     }
     __jit_debug_descriptor.first_entry = entry as *mut _zend_gdbjit_code_entry;
@@ -131,11 +131,11 @@ pub unsafe extern "C" fn zend_gdb_unregister_all() {
     __jit_debug_descriptor.action_flag = ZEND_GDBJIT_UNREGISTER as ::core::ffi::c_int as uint32_t;
     loop {
         entry = __jit_debug_descriptor.first_entry as *mut zend_gdbjit_code_entry;
-        if entry.is_null() {
+        if crate::zend_type_core::ptr_is_absent(entry.is_null()) {
             break;
         }
         __jit_debug_descriptor.first_entry = (*entry).next_entry;
-        if !(*entry).next_entry.is_null() {
+        if crate::zend_type_core::ptr_is_present((*entry).next_entry.is_null()) {
             (*(*entry).next_entry).prev_entry = ::core::ptr::null_mut::<_zend_gdbjit_code_entry>();
         }
         __jit_debug_descriptor.relevant_entry = entry as *mut _zend_gdbjit_code_entry;
@@ -166,7 +166,7 @@ pub unsafe extern "C" fn zend_gdb_present() -> bool {
                 &raw mut buf as *mut ::core::ffi::c_char,
                 b"TracerPid:\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            if !s.is_null() {
+            if crate::zend_type_core::ptr_is_present(s.is_null()) {
                 s = s.offset(
                     (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
                         .wrapping_sub(1 as usize) as isize,

@@ -82,7 +82,7 @@ pub fn save_ps_args() -> Vec<String> {
             .collect::<Vec<String>>()
     };
     unsafe {
-        if program_invocation_name.is_null() || environ.is_null() {
+        if crate::zend_type_core::ptr_is_absent(program_invocation_name.is_null()) || crate::zend_type_core::ptr_is_absent(environ.is_null()) {
             return fallback();
         }
         // Locate the argv array: scan pointer words down from environ
@@ -92,7 +92,7 @@ pub fn save_ps_args() -> Vec<String> {
         let mut argv: *mut *mut c_char = std::ptr::null_mut();
         let mut p = environ.sub(1);
         for _ in 0..8192 {
-            if (*p).is_null() {
+            if crate::zend_type_core::ptr_is_absent((*p).is_null()) {
                 // The NULL separator between argv and envp — keep going
                 // down; argv[0] is below it.
             } else if *p == program_invocation_name {
@@ -101,7 +101,7 @@ pub fn save_ps_args() -> Vec<String> {
             }
             p = p.sub(1);
         }
-        if argv.is_null() {
+        if crate::zend_type_core::ptr_is_absent(argv.is_null()) {
             return fallback();
         }
         // argc = pointers from argv[0] to the NULL separator.
@@ -138,7 +138,7 @@ pub fn save_ps_args() -> Vec<String> {
                 }
             }
         }
-        if !is_contiguous || end_of_area.is_null() {
+        if !is_contiguous || crate::zend_type_core::ptr_is_absent(end_of_area.is_null()) {
             return fallback();
         }
         let buffer = *argv;

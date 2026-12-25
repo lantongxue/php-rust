@@ -1425,7 +1425,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1717,7 +1717,7 @@ unsafe extern "C" fn add_static_slot(
     (*key).h = zend_string_hash_func(key as *mut zend_string);
     (*key).h = (*key).h.wrapping_add(kind as zend_ulong);
     pos = zend_hash_find(hash, key as *mut zend_string) as *mut zval;
-    if !pos.is_null() {
+    if crate::zend_type_core::ptr_is_present(pos.is_null()) {
         ret = (*pos).value.lval as uint32_t;
     } else {
         ret = *cache_size;
@@ -2055,7 +2055,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                                 &raw mut hash,
                                 (*(*op_array).literals.offset(i as isize)).value.lval as zend_ulong,
                             ) as *mut zval;
-                            if !pos.is_null() {
+                            if crate::zend_type_core::ptr_is_present(pos.is_null()) {
                                 *map.offset(i as isize) = (*pos).value.lval as ::core::ffi::c_int;
                             } else {
                                 *map.offset(i as isize) = j;
@@ -2101,7 +2101,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                             );
                             pos =
                                 zend_hash_find(&raw mut hash, key as *mut zend_string) as *mut zval;
-                            if !pos.is_null() {
+                            if crate::zend_type_core::ptr_is_present(pos.is_null()) {
                                 *map.offset(i as isize) = (*pos).value.lval as ::core::ffi::c_int;
                                 zval_ptr_dtor_nogc(
                                     (*op_array)
@@ -2151,7 +2151,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                         ) as *mut zend_string;
                         bias_key(key, 200 as uint32_t);
                         pos = zend_hash_find(&raw mut hash, key as *mut zend_string) as *mut zval;
-                        if !pos.is_null() {
+                        if crate::zend_type_core::ptr_is_present(pos.is_null()) {
                             *map.offset(i as isize) = (*pos).value.lval as ::core::ffi::c_int;
                         } else {
                             *map.offset(i as isize) = j;
@@ -2178,7 +2178,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                             (*info.offset(i as isize)).num_related,
                         );
                         pos = zend_hash_find(&raw mut hash, key as *mut zend_string) as *mut zval;
-                        if !pos.is_null() {
+                        if crate::zend_type_core::ptr_is_present(pos.is_null()) {
                             zend_string_release_ex(
                                 key as *mut zend_string,
                                 0 as ::core::ffi::c_int != 0,

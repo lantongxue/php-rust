@@ -1593,7 +1593,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1738,7 +1738,7 @@ unsafe extern "C" fn init_ini_scanner(
     ini_scanner_globals.lineno = 1 as ::core::ffi::c_int;
     ini_scanner_globals.scanner_mode = scanner_mode;
     ini_scanner_globals.yy_in = fh as *mut zend_file_handle;
-    if !fh.is_null() {
+    if crate::zend_type_core::ptr_is_present(fh.is_null()) {
         ini_scanner_globals.filename = zend_string_copy((*fh).filename) as *mut zend_string;
     } else {
         ini_scanner_globals.filename = ::core::ptr::null_mut::<zend_string>();
@@ -1753,7 +1753,7 @@ unsafe extern "C" fn init_ini_scanner(
 #[no_mangle]
 pub unsafe extern "C" fn shutdown_ini_scanner() {
     zend_stack_destroy(&raw mut ini_scanner_globals.state_stack);
-    if !ini_scanner_globals.filename.is_null() {
+    if crate::zend_type_core::ptr_is_present(ini_scanner_globals.filename.is_null()) {
         zend_string_release(ini_scanner_globals.filename as *mut zend_string);
     }
 }
@@ -1763,7 +1763,7 @@ pub unsafe extern "C" fn zend_ini_scanner_get_lineno() -> ::core::ffi::c_int {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ini_scanner_get_filename() -> *const ::core::ffi::c_char {
-    return if !ini_scanner_globals.filename.is_null() {
+    return if crate::zend_type_core::ptr_is_present(ini_scanner_globals.filename.is_null()) {
         &raw mut (*ini_scanner_globals.filename).val as *mut ::core::ffi::c_char
             as *const ::core::ffi::c_char
     } else {
@@ -45077,7 +45077,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         break;
                     }
                     59 => {
-                        if sc.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(sc.is_null()) {
                             sc = ini_scanner_globals.yy_cursor;
                         }
                         ini_scanner_globals.yy_cursor = ini_scanner_globals.yy_cursor.offset(1);
@@ -45097,7 +45097,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     }
                 }
             }
-            if !sc.is_null() {
+            if crate::zend_type_core::ptr_is_present(sc.is_null()) {
                 ini_scanner_globals.yy_leng = sc.offset_from(ini_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;

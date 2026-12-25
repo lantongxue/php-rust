@@ -1247,7 +1247,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1938,7 +1938,7 @@ unsafe extern "C" fn zend_mark_reachable_blocks(
                     if zend_optimizer_is_loop_var_free(opline) {
                         let mut def_opline: *mut zend_op =
                             zend_optimizer_get_loop_var_def(op_array, opline);
-                        if !def_opline.is_null() {
+                        if crate::zend_type_core::ptr_is_present(def_opline.is_null()) {
                             let mut def_block: uint32_t = *block_map_0
                                 .offset(def_opline.offset_from((*op_array).opcodes)
                                     as ::core::ffi::c_long
@@ -2098,7 +2098,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                     executor_globals.function_table,
                     (*zv).value.str_0 as *mut zend_string,
                 ) as *mut zend_function;
-                if !fn_0.is_null() {
+                if crate::zend_type_core::ptr_is_present(fn_0.is_null()) {
                     if (*fn_0).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
                         flags |= zend_optimizer_classify_function(
                             (*zv).value.str_0 as *mut zend_string,
@@ -2377,7 +2377,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                 } else if (*opline).extended_value
                     & (ZEND_FETCH_GLOBAL | ZEND_FETCH_GLOBAL_LOCK) as uint32_t
                     != 0
-                    && (*op_array).function_name.is_null()
+                    && crate::zend_type_core::ptr_is_absent((*op_array).function_name.is_null())
                 {
                     flags |= ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t;
                 }
