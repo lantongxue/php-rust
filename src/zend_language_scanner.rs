@@ -2984,13 +2984,13 @@ unsafe extern "C" fn zend_multibyte_detect_utf_encoding(
         }
     }
     if wchar_size == 2 as ::core::ffi::c_int {
-        return if le != 0 {
+        return if crate::zend_type_core::value_is_nonzero(le) {
             zend_multibyte_encoding_utf16le
         } else {
             zend_multibyte_encoding_utf16be
         };
     } else {
-        return if le != 0 {
+        return if crate::zend_type_core::value_is_nonzero(le) {
             zend_multibyte_encoding_utf32le
         } else {
             zend_multibyte_encoding_utf32be
@@ -4788,7 +4788,7 @@ unsafe extern "C" fn report_bad_nesting(
             opening_lineno,
         ) as size_t);
     }
-    if closing != 0 {
+    if crate::zend_type_core::value_is_nonzero(closing) {
         used = used.wrapping_add(snprintf(
             (&raw mut buf as *mut ::core::ffi::c_char).offset(used as isize),
             (::core::mem::size_of::<[::core::ffi::c_char; 256]>() as size_t).wrapping_sub(used),
@@ -92110,7 +92110,7 @@ pub unsafe extern "C" fn lex_scan(
                                     }
                                     p = p.offset(1);
                                 }
-                                if doc_com != 0 {
+                                if crate::zend_type_core::value_is_nonzero(doc_com) {
                                     compiler_globals.doc_comment = zend_string_init(
                                         language_scanner_globals.yy_text
                                             as *mut ::core::ffi::c_char,
@@ -92446,7 +92446,7 @@ pub unsafe extern "C" fn lex_scan(
                                                     }
                                                     p_1 = p_1.offset(1);
                                                 }
-                                                if doc_com_0 != 0 {
+                                                if crate::zend_type_core::value_is_nonzero(doc_com_0) {
                                                     compiler_globals.doc_comment = zend_string_init(
                                                         language_scanner_globals.yy_text
                                                             as *mut ::core::ffi::c_char,
@@ -93904,7 +93904,7 @@ pub unsafe extern "C" fn lex_scan(
                             .offset_from(language_scanner_globals.yy_text)
                             as ::core::ffi::c_long
                             as ::core::ffi::c_uint;
-                        if language_scanner_globals.scanned_string_len != 0 {
+                        if crate::zend_type_core::value_is_nonzero(language_scanner_globals.scanned_string_len) {
                             language_scanner_globals.yy_cursor =
                                 language_scanner_globals.yy_cursor.offset(
                                     (language_scanner_globals.scanned_string_len
@@ -98541,7 +98541,7 @@ pub unsafe extern "C" fn lex_scan(
                                 ),
                             );
                             zend_exception_save();
-                            while heredoc_nesting_level != 0 {
+                            while crate::zend_type_core::value_is_nonzero(heredoc_nesting_level) {
                                 let mut zv: zval = _zval_struct {
                                     value: _zend_value { lval: 0 },
                                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -98579,7 +98579,7 @@ pub unsafe extern "C" fn lex_scan(
                             if (first_token == T_VARIABLE as ::core::ffi::c_int
                                 || first_token == T_DOLLAR_OPEN_CURLY_BRACES as ::core::ffi::c_int
                                 || first_token == T_CURLY_OPEN as ::core::ffi::c_int)
-                                && language_scanner_globals.heredoc_indentation != 0
+                                && crate::zend_type_core::value_is_nonzero(language_scanner_globals.heredoc_indentation)
                             {
                                 zend_throw_exception_ex(
                                     zend_ce_parse_error,
@@ -98600,7 +98600,7 @@ pub unsafe extern "C" fn lex_scan(
                             compiler_globals.increment_lineno = 0 as ::core::ffi::c_int != 0;
                             compiler_globals.doc_comment = saved_doc_comment;
                             if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                                && error != 0
+                                && crate::zend_type_core::value_is_nonzero(error)
                             {
                                 token = T_ERROR as ::core::ffi::c_int;
                                 current_block = 112195778610454779;

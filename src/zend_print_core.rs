@@ -29,7 +29,7 @@ pub enum PrintObjectSuffix {
 pub fn print_object_suffix(is_enum: bool, backing_type: u32) -> PrintObjectSuffix {
     if !is_enum {
         PrintObjectSuffix::Object
-    } else if backing_type != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(backing_type) {
         // IS_UNDEF == 0
         PrintObjectSuffix::EnumBacked
     } else {

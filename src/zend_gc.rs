@@ -2250,7 +2250,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                                 p = p.offset(1);
                                 loop {
                                     n = n.wrapping_sub(1);
-                                    if !(n != 0) {
+                                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                                         break;
                                     }
                                     zv = &raw mut (*p).val as *mut zval;
@@ -2317,7 +2317,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                             zv = zv.offset(1);
                             loop {
                                 n = n.wrapping_sub(1);
-                                if !(n != 0) {
+                                if !(crate::zend_type_core::value_is_nonzero(n)) {
                                     break;
                                 }
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
@@ -2548,7 +2548,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                                 p = p.offset(1);
                                 loop {
                                     n = n.wrapping_sub(1);
-                                    if !(n != 0) {
+                                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                                         break;
                                     }
                                     zv = &raw mut (*p).val as *mut zval;
@@ -2613,7 +2613,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                             zv = zv.offset(1);
                             loop {
                                 n = n.wrapping_sub(1);
-                                if !(n != 0) {
+                                if !(crate::zend_type_core::value_is_nonzero(n)) {
                                     break;
                                 }
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
@@ -2646,7 +2646,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
 }
 unsafe extern "C" fn gc_compact() {
     if gc_globals.num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t) != gc_globals.first_unused {
-        if gc_globals.num_roots != 0 {
+        if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) {
             let mut free_0: *mut gc_root_buffer =
                 gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
             let mut scan: *mut gc_root_buffer = gc_globals
@@ -2887,7 +2887,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                                 p = p.offset(1);
                                                 loop {
                                                     n = n.wrapping_sub(1);
-                                                    if !(n != 0) {
+                                                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                                                         break;
                                                     }
                                                     zv = &raw mut (*p).val as *mut zval;
@@ -2953,7 +2953,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                             zv = zv.offset(1);
                                             loop {
                                                 n = n.wrapping_sub(1);
-                                                if !(n != 0) {
+                                                if !(crate::zend_type_core::value_is_nonzero(n)) {
                                                     break;
                                                 }
                                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int
@@ -3290,7 +3290,7 @@ unsafe extern "C" fn gc_collect_white(
                                 p = p.offset(1);
                                 loop {
                                     n = n.wrapping_sub(1);
-                                    if !(n != 0) {
+                                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                                         break;
                                     }
                                     zv = &raw mut (*p).val as *mut zval;
@@ -3357,7 +3357,7 @@ unsafe extern "C" fn gc_collect_white(
                             zv = zv.offset(1);
                             loop {
                                 n = n.wrapping_sub(1);
-                                if !(n != 0) {
+                                if !(crate::zend_type_core::value_is_nonzero(n)) {
                                     break;
                                 }
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
@@ -3577,7 +3577,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                             p = p.offset(1);
                                             loop {
                                                 n = n.wrapping_sub(1);
-                                                if !(n != 0) {
+                                                if !(crate::zend_type_core::value_is_nonzero(n)) {
                                                     break;
                                                 }
                                                 zv = &raw mut (*p).val as *mut zval;
@@ -3623,7 +3623,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                         zv = zv.offset(1);
                                         loop {
                                             n = n.wrapping_sub(1);
-                                            if !(n != 0) {
+                                            if !(crate::zend_type_core::value_is_nonzero(n)) {
                                                 break;
                                             }
                                             if (*zv).u1.v.type_flags as ::core::ffi::c_int
@@ -3792,11 +3792,11 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut should_rerun_gc: bool = 0 as ::core::ffi::c_int != 0;
     let mut did_rerun_gc: bool = 0 as ::core::ffi::c_int != 0;
     let mut start_time: zend_hrtime_t = zend_hrtime();
-    if gc_globals.num_roots != 0 && !gc_globals.gc_active {
+    if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) && !gc_globals.gc_active {
         zend_gc_remove_root_tmpvars();
     }
     loop {
-        if gc_globals.num_roots != 0 {
+        if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) {
             let mut count: ::core::ffi::c_int = 0;
             let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
             let mut last: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();

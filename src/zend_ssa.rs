@@ -1508,8 +1508,8 @@ unsafe extern "C" fn pi_range(
     (*constraint).max_ssa_var = -(1 as ::core::ffi::c_int);
     (*constraint).range.min = min;
     (*constraint).range.max = max;
-    (*constraint).range.underflow = underflow != 0;
-    (*constraint).range.overflow = overflow != 0;
+    (*constraint).range.underflow = crate::zend_type_core::value_is_nonzero(underflow);
+    (*constraint).range.overflow = crate::zend_type_core::value_is_nonzero(overflow);
     (*constraint).negative = (if negative as ::core::ffi::c_int != 0 {
         NEG_INIT as ::core::ffi::c_int
     } else {
@@ -5870,7 +5870,7 @@ unsafe extern "C" fn zend_ssa_rename(
     }) as *mut *mut ::core::ffi::c_int;
     let ref mut fresh8 = *save_vars.offset(0 as ::core::ffi::c_int as isize);
     *fresh8 = var;
-    while work.len != 0 {
+    while crate::zend_type_core::value_is_nonzero(work.len) {
         n = zend_worklist_stack_pop(&raw mut work);
         let mut current_block_36: u64;
         if n > 0 as ::core::ffi::c_int {
@@ -6546,7 +6546,7 @@ pub unsafe extern "C" fn zend_build_ssa(
             }
             j += 1;
         }
-        if !(changed != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(changed)) {
             break;
         }
     }
@@ -6766,7 +6766,7 @@ pub unsafe extern "C" fn zend_build_ssa(
                         break;
                     }
                     let mut _x: zend_ulong = *_set.offset(_i as isize);
-                    if _x != 0 {
+                    if crate::zend_type_core::value_is_nonzero(_x) {
                         i = (ZEND_BITSET_ELM_SIZE as usize)
                             .wrapping_mul(8 as usize)
                             .wrapping_mul(_i.wrapping_add(1 as uint32_t) as usize)

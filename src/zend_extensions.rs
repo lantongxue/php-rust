@@ -1649,7 +1649,7 @@ pub unsafe extern "C" fn zend_internal_run_time_cache_reserved_size() -> size_t 
 #[no_mangle]
 pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
     let mut rt_size: size_t = zend_internal_run_time_cache_reserved_size();
-    if rt_size != 0 {
+    if crate::zend_type_core::value_is_nonzero(rt_size) {
         let mut functions: size_t =
             zend_hash_num_elements(compiler_globals.function_table) as size_t;
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -1934,7 +1934,7 @@ unsafe extern "C" fn zend_extension_op_array_persist_handler(
             (*data).op_array,
             (*data).mem as *mut ::core::ffi::c_void,
         );
-        if size != 0 {
+        if crate::zend_type_core::value_is_nonzero(size) {
             (*data).mem = (*data).mem.offset(size as isize) as *mut ::core::ffi::c_void
                 as *mut ::core::ffi::c_char;
             (*data).size = (*data).size.wrapping_add(size);

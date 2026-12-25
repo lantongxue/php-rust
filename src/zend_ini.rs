@@ -1880,7 +1880,7 @@ unsafe extern "C" fn zend_restore_ini_entry_cb(
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
     let mut result: zend_result = FAILURE;
-    if (*ini_entry).modified != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ini_entry).modified) {
         if (*ini_entry).on_modify.is_some() {
             let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
             let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -2404,7 +2404,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_chars_ex(
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     new_value = zend_string_init(value, value_length, stage & ZEND_INI_STAGE_IN_REQUEST == 0)
         as *mut zend_string;
-    ret = zend_alter_ini_entry_ex(name, new_value, modify_type, stage, force_change != 0);
+    ret = zend_alter_ini_entry_ex(name, new_value, modify_type, stage, crate::zend_type_core::value_is_nonzero(force_change));
     zend_string_release(new_value as *mut zend_string);
     return ret;
 }
@@ -2426,7 +2426,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_ex(
         return FAILURE;
     }
     modifiable = (*ini_entry).modifiable;
-    modified = (*ini_entry).modified != 0;
+    modified = crate::zend_type_core::value_is_nonzero((*ini_entry).modified);
     if stage == ZEND_INI_STAGE_ACTIVATE && modify_type == ZEND_INI_SYSTEM {
         (*ini_entry).modifiable = ZEND_INI_SYSTEM as uint8_t;
     }
@@ -2602,7 +2602,7 @@ pub unsafe extern "C" fn zend_ini_long(
     ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
-        if orig != 0 && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(orig) && (*ini_entry).modified as ::core::ffi::c_int != 0 {
             return (if crate::zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
                 strtoll(
                     &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char,
@@ -2636,7 +2636,7 @@ pub unsafe extern "C" fn zend_ini_double(
     ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
-        if orig != 0 && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(orig) && (*ini_entry).modified as ::core::ffi::c_int != 0 {
             return if crate::zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
                 zend_strtod(
                     &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char,
@@ -2665,7 +2665,7 @@ pub unsafe extern "C" fn zend_ini_string_ex(
     mut orig: ::core::ffi::c_int,
     mut exists: *mut bool,
 ) -> *mut ::core::ffi::c_char {
-    let mut str: *mut zend_string = zend_ini_str_ex(name, name_length, orig != 0, exists);
+    let mut str: *mut zend_string = zend_ini_str_ex(name, name_length, crate::zend_type_core::value_is_nonzero(orig), exists);
     return if crate::zend_type_core::ptr_is_present(str.is_null()) {
         &raw mut (*str).val as *mut ::core::ffi::c_char
     } else {
@@ -2678,7 +2678,7 @@ pub unsafe extern "C" fn zend_ini_string(
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    let mut str: *mut zend_string = zend_ini_str(name, name_length, orig != 0);
+    let mut str: *mut zend_string = zend_ini_str(name, name_length, crate::zend_type_core::value_is_nonzero(orig));
     return if crate::zend_type_core::ptr_is_present(str.is_null()) {
         &raw mut (*str).val as *mut ::core::ffi::c_char
     } else {
@@ -2879,7 +2879,7 @@ pub unsafe extern "C" fn zend_ini_boolean_displayer_cb(
     } else {
         value = 0 as ::core::ffi::c_int;
     }
-    if value != 0 {
+    if crate::zend_type_core::value_is_nonzero(value) {
         zend_write.expect("non-null function pointer")(
             b"On\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"On\0" as *const u8 as *const ::core::ffi::c_char),

@@ -3867,7 +3867,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         j += 1;
     }
     let mut current_block_24: u64;
-    if (*ssa).sccs != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ssa).sccs) {
         current_block_24 = 4956146061682418353;
     } else {
         current_block_24 = 11298138898191919651;
@@ -4654,7 +4654,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         while _i < _len {
             let mut _x: zend_ulong = *_set.offset(_i as isize);
             let mut current_block_41: u64;
-            if _x != 0 {
+            if crate::zend_type_core::value_is_nonzero(_x) {
                 current_block_41 = 18317007320854588510;
             } else {
                 current_block_41 = 15004371738079956865;
@@ -5741,7 +5741,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                     let (fresh171, fresh172) = op1_min.overflowing_mul(op2_min);
                     *&raw mut __tmpvar = fresh171;
                     t1_overflow = fresh172 as zend_long;
-                    if t1_overflow != 0 {
+                    if crate::zend_type_core::value_is_nonzero(t1_overflow) {
                         current_block_45 = 7828949454673616476;
                     } else {
                         current_block_45 = 17184638872671510253;
@@ -5760,7 +5760,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                     let (fresh173, fresh174) = op1_min.overflowing_mul(op2_max);
                     *&raw mut __tmpvar_0 = fresh173;
                     t2_overflow = fresh174 as zend_long;
-                    if t2_overflow != 0 {
+                    if crate::zend_type_core::value_is_nonzero(t2_overflow) {
                         current_block_51 = 572715077006366937;
                     } else {
                         current_block_51 = 17784502470059252271;
@@ -5779,7 +5779,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                     let (fresh175, fresh176) = op1_max.overflowing_mul(op2_min);
                     *&raw mut __tmpvar_1 = fresh175;
                     t3_overflow = fresh176 as zend_long;
-                    if t3_overflow != 0 {
+                    if crate::zend_type_core::value_is_nonzero(t3_overflow) {
                         current_block_57 = 3160140712158701372;
                     } else {
                         current_block_57 = 6174974146017752131;
@@ -5798,7 +5798,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                     let (fresh177, fresh178) = op1_max.overflowing_mul(op2_max);
                     *&raw mut __tmpvar_2 = fresh177;
                     t4_overflow = fresh178 as zend_long;
-                    if t4_overflow != 0 {
+                    if crate::zend_type_core::value_is_nonzero(t4_overflow) {
                         current_block_63 = 2516253395664191498;
                     } else {
                         current_block_63 = 5892776923941496671;
@@ -5820,8 +5820,8 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                         || _ssa_op1_range_overflow(op_array, ssa, opline, ssa_op)
                             as ::core::ffi::c_int != 0
                         || _ssa_op2_range_overflow(op_array, ssa, opline, ssa_op)
-                            as ::core::ffi::c_int != 0 || t1_overflow != 0
-                        || t2_overflow != 0 || t3_overflow != 0 || t4_overflow != 0
+                            as ::core::ffi::c_int != 0 || crate::zend_type_core::value_is_nonzero(t1_overflow)
+                        || crate::zend_type_core::value_is_nonzero(t2_overflow) || crate::zend_type_core::value_is_nonzero(t3_overflow) || crate::zend_type_core::value_is_nonzero(t4_overflow)
                     {
                         current_block_75 = 5235537862154438448;
                     } else {
@@ -6361,7 +6361,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                         match current_block_100 {
                             17485376261910781866 => {
                                 let mut current_block_99: u64;
-                                if narrowing != 0 {
+                                if crate::zend_type_core::value_is_nonzero(narrowing) {
                                     current_block_99 = 8716029205547827362;
                                 } else {
                                     current_block_99 = 16789764818708874114;
@@ -6452,7 +6452,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                             match current_block_84 {
                                 2569451025026770673 => {
                                     let mut current_block_83: u64;
-                                    if narrowing != 0 {
+                                    if crate::zend_type_core::value_is_nonzero(narrowing) {
                                         current_block_83 = 16738040538446813684;
                                     } else {
                                         current_block_83 = 8834769789432328951;
@@ -6468,7 +6468,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                             match current_block_65 {
                                                 3689906465960840878 => {
                                                     let mut current_block_64: u64;
-                                                    if narrowing != 0
+                                                    if crate::zend_type_core::value_is_nonzero(narrowing)
                                                         && (*(*ssa)
                                                             .var_info
                                                             .offset((*constraint).min_ssa_var as isize))
@@ -6532,7 +6532,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                             match current_block_81 {
                                                 3392087639489470149 => {
                                                     let mut current_block_80: u64;
-                                                    if narrowing != 0
+                                                    if crate::zend_type_core::value_is_nonzero(narrowing)
                                                         && (*(*ssa)
                                                             .var_info
                                                             .offset((*constraint).max_ssa_var as isize))
@@ -6608,7 +6608,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                     match current_block_38 {
                                         18377268871191777778 => {
                                             let mut current_block_37: u64;
-                                            if narrowing != 0
+                                            if crate::zend_type_core::value_is_nonzero(narrowing)
                                                 && (*(*ssa)
                                                     .var_info
                                                     .offset((*constraint).min_ssa_var as isize))
@@ -6682,7 +6682,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                     match current_block_48 {
                                         3934796541983872331 => {
                                             let mut current_block_47: u64;
-                                            if narrowing != 0
+                                            if crate::zend_type_core::value_is_nonzero(narrowing)
                                                 && (*(*ssa)
                                                     .var_info
                                                     .offset((*constraint).max_ssa_var as isize))
@@ -6763,7 +6763,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                             match current_block_26 {
                                 10886091980245723256 => {
                                     let mut current_block_25: u64;
-                                    if narrowing != 0 {
+                                    if crate::zend_type_core::value_is_nonzero(narrowing) {
                                         current_block_25 = 7172762164747879670;
                                     } else {
                                         current_block_25 = 16924917904204750491;
@@ -8736,7 +8736,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
             while _i < _len {
                 let mut _x: zend_ulong = *_set.offset(_i as isize);
                 let mut current_block_107: u64;
-                if _x != 0 {
+                if crate::zend_type_core::value_is_nonzero(_x) {
                     current_block_107 = 17833034027772472439;
                 } else {
                     current_block_107 = 6074735043880891984;
@@ -10157,7 +10157,7 @@ unsafe extern "C" fn zend_infer_ranges(
                     while _i < _len {
                         let mut _x: zend_ulong = *_set.offset(_i as isize);
                         let mut current_block_131: u64;
-                        if _x != 0 {
+                        if crate::zend_type_core::value_is_nonzero(_x) {
                             current_block_131 = 572715077006366937;
                         } else {
                             current_block_131 = 2842329915678116242;
@@ -11212,7 +11212,7 @@ unsafe extern "C" fn zend_infer_ranges(
                     while _i_0 < _len_0 {
                         let mut _x_0: zend_ulong = *_set_0.offset(_i_0 as isize);
                         let mut current_block_323: u64;
-                        if _x_0 != 0 {
+                        if crate::zend_type_core::value_is_nonzero(_x_0) {
                             current_block_323 = 8288085890650723895;
                         } else {
                             current_block_323 = 5139268850024890665;
@@ -11775,7 +11775,7 @@ unsafe extern "C" fn zend_infer_ranges(
                     while _i_1 < _len_1 {
                         let mut _x_1: zend_ulong = *_set_1.offset(_i_1 as isize);
                         let mut current_block_442: u64;
-                        if _x_1 != 0 {
+                        if crate::zend_type_core::value_is_nonzero(_x_1) {
                             current_block_442 = 13878384739916089420;
                         } else {
                             current_block_442 = 16438646162350502520;
@@ -12818,7 +12818,7 @@ pub unsafe extern "C" fn zend_array_element_type(
                 }
             }
             let mut current_block_6: u64;
-            if write != 0 {
+            if crate::zend_type_core::value_is_nonzero(write) {
                 current_block_6 = 7095457783677275021;
             } else {
                 current_block_6 = 4906268039856690917;
@@ -12841,7 +12841,7 @@ pub unsafe extern "C" fn zend_array_element_type(
     match current_block_34 {
         13513818773234778473 => {
             let mut current_block_29: u64;
-            if insert != 0 {
+            if crate::zend_type_core::value_is_nonzero(insert) {
                 current_block_29 = 13183875560443969876;
             } else {
                 current_block_29 = 1394248824506584008;
@@ -12931,7 +12931,7 @@ pub unsafe extern "C" fn zend_array_element_type(
                 }
             }
             let mut current_block_32: u64;
-            if write != 0 {
+            if crate::zend_type_core::value_is_nonzero(write) {
                 current_block_32 = 7056779235015430508;
             } else {
                 current_block_32 = 14648156034262866959;
@@ -12955,7 +12955,7 @@ pub unsafe extern "C" fn zend_array_element_type(
         11932355480408055363 => {
             tmp |= (MAY_BE_STRING | MAY_BE_RC1) as uint32_t;
             let mut current_block_38: u64;
-            if write != 0 {
+            if crate::zend_type_core::value_is_nonzero(write) {
                 current_block_38 = 17281240262373992796;
             } else {
                 current_block_38 = 11913429853522160501;
@@ -12979,7 +12979,7 @@ pub unsafe extern "C" fn zend_array_element_type(
         7333393191927787629 => {
             tmp |= MAY_BE_NULL as uint32_t;
             let mut current_block_44: u64;
-            if write != 0 {
+            if crate::zend_type_core::value_is_nonzero(write) {
                 current_block_44 = 10692455896603418738;
             } else {
                 current_block_44 = 14832935472441733737;
@@ -41309,7 +41309,7 @@ unsafe extern "C" fn zend_infer_types_ex(
                             match current_block_141 {
                                 11162283542402356847 => {
                                     let mut current_block_139: u64;
-                                    if first != 0 {
+                                    if crate::zend_type_core::value_is_nonzero(first) {
                                         current_block_139 = 5636883459695696059;
                                     } else {
                                         current_block_139 = 1069630499025798221;
@@ -41464,7 +41464,7 @@ unsafe extern "C" fn zend_infer_types_ex(
                                         match current_block_13 {
                                             10599921512955367680 => {
                                                 let mut current_block_12: u64;
-                                                if is_instanceof != 0
+                                                if crate::zend_type_core::value_is_nonzero(is_instanceof)
                                                     && safe_instanceof((*constraint).ce, ce)
                                                         as ::core::ffi::c_int != 0
                                                 {
@@ -41674,7 +41674,7 @@ unsafe extern "C" fn zend_infer_types_ex(
                                 match current_block_81 {
                                     10067844863897285902 => {
                                         let mut __ce_0: *mut zend_class_entry = ce;
-                                        let mut __is_instanceof_0: bool = is_instanceof != 0;
+                                        let mut __is_instanceof_0: bool = crate::zend_type_core::value_is_nonzero(is_instanceof);
                                         let mut current_block_72: u64;
                                         if crate::zend_type_core::ptr_is_present(__ce_0.is_null())
                                             && (*__ce_0).ce_flags & ZEND_ACC_FINAL as uint32_t != 0
@@ -42553,7 +42553,7 @@ unsafe extern "C" fn zend_type_narrowing(
                                                 while _i < _len {
                                                     let mut _x: zend_ulong = *_set.offset(_i as isize);
                                                     let mut current_block_13: u64;
-                                                    if _x != 0 {
+                                                    if crate::zend_type_core::value_is_nonzero(_x) {
                                                         current_block_13 = 15976848397966268834;
                                                     } else {
                                                         current_block_13 = 5634871135123216486;
@@ -43128,7 +43128,7 @@ unsafe extern "C" fn zend_func_return_info(
                                                                 match current_block_81 {
                                                                     14001958660280927786 => {
                                                                         let mut current_block_80: u64;
-                                                                        if tmp_has_range != 0 {
+                                                                        if crate::zend_type_core::value_is_nonzero(tmp_has_range) {
                                                                             current_block_80 = 6243635450180130569;
                                                                         } else {
                                                                             current_block_80 = 11796148217846552555;
@@ -43245,7 +43245,7 @@ unsafe extern "C" fn zend_func_return_info(
                                                         match current_block_58 {
                                                             6174974146017752131 => {
                                                                 let mut current_block_57: u64;
-                                                                if tmp_has_range != 0 {
+                                                                if crate::zend_type_core::value_is_nonzero(tmp_has_range) {
                                                                     current_block_57 = 9627623479216730126;
                                                                 } else {
                                                                     current_block_57 = 13325891313334703151;
@@ -43345,13 +43345,13 @@ unsafe extern "C" fn zend_func_return_info(
                 _ => {}
             }
             (*ret).ce = tmp_ce;
-            (*ret).set_is_instanceof((tmp_is_instanceof != 0) as bool);
+            (*ret).set_is_instanceof((crate::zend_type_core::value_is_nonzero(tmp_is_instanceof)) as bool);
         }
         _ => {}
     }
     (*ret).type_0 &= tmp;
     (*ret).range = tmp_range;
-    (*ret).set_has_range((tmp_has_range != 0) as bool);
+    (*ret).set_has_range((crate::zend_type_core::value_is_nonzero(tmp_has_range)) as bool);
 }
 unsafe extern "C" fn zend_infer_types(
     mut op_array: *const zend_op_array,
@@ -44079,7 +44079,7 @@ unsafe extern "C" fn zend_mark_cv_references(
         while _i < _len {
             let mut _x: zend_ulong = *_set.offset(_i as isize);
             let mut current_block_52: u64;
-            if _x != 0 {
+            if crate::zend_type_core::value_is_nonzero(_x) {
                 current_block_52 = 5141539773904409130;
             } else {
                 current_block_52 = 12705158477165241210;
@@ -45183,7 +45183,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                 _ => {}
             }
             let mut current_block_137: u64;
-            if (*ssa_op).op1_use != 0 {
+            if crate::zend_type_core::value_is_nonzero((*ssa_op).op1_use) {
                 current_block_137 = 17623951255125923504;
             } else {
                 current_block_137 = 13932507243822716336;

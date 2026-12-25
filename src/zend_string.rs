@@ -1098,7 +1098,7 @@ pub const ZSTR_COPYABLE_CONCAT_PROPERTIES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s as *mut zend_string)

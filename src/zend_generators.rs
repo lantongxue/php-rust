@@ -1938,7 +1938,7 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
             i_zval_ptr_dtor(p as *mut zval);
             p = p.offset(1);
             count = count.wrapping_sub(1);
-            if !(count != 0) {
+            if !(crate::zend_type_core::value_is_nonzero(count)) {
                 break;
             }
         }
@@ -3965,7 +3965,7 @@ unsafe extern "C" fn zend_generator_get_iterator(
         );
         return ::core::ptr::null_mut::<zend_object_iterator>();
     }
-    if (by_ref != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (crate::zend_type_core::value_is_nonzero(by_ref)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (*(*(*generator).execute_data).func).op_array.fn_flags
             & ZEND_ACC_RETURN_REFERENCE as uint32_t
             == 0

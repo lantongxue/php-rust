@@ -1804,7 +1804,7 @@ unsafe extern "C" fn zend_mark_reachable_blocks(
     let mut blocks: *mut zend_basic_block = (*cfg).blocks;
     (*blocks.offset(start as isize)).flags = ZEND_BB_START as uint32_t;
     zend_mark_reachable((*op_array).opcodes, cfg, blocks.offset(start as isize));
-    if (*op_array).last_try_catch != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
         let mut b: *mut zend_basic_block = ::core::ptr::null_mut::<zend_basic_block>();
         let mut j: ::core::ffi::c_int = 0;
         let mut changed: ::core::ffi::c_int = 0;
@@ -1919,7 +1919,7 @@ unsafe extern "C" fn zend_mark_reachable_blocks(
                 }
                 j += 1;
             }
-            if !(changed != 0) {
+            if !(crate::zend_type_core::value_is_nonzero(changed)) {
                 break;
             }
         }
@@ -2436,7 +2436,7 @@ pub unsafe extern "C" fn zend_build_cfg(
     {
         extra_entry_block = 1 as ::core::ffi::c_int != 0;
     }
-    if (*op_array).last_try_catch != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
         j = 0 as ::core::ffi::c_int;
         while j < (*op_array).last_try_catch {
             if *block_map.offset((*(*op_array).try_catch_array.offset(j as isize)).try_op as isize)
@@ -3080,7 +3080,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
             }
             j += 1;
         }
-        if !(changed != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(changed)) {
             break;
         }
     }

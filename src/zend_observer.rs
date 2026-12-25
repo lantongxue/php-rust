@@ -1480,7 +1480,7 @@ pub unsafe extern "C" fn zend_observer_startup() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_observer_post_startup() {
-    if zend_observers_fcall_list.count != 0 {
+    if crate::zend_type_core::value_is_nonzero(zend_observers_fcall_list.count) {
         zend_observer_fcall_op_array_extension = zend_get_op_array_extension_handles(
             b"Zend Observer\0" as *const u8 as *const ::core::ffi::c_char,
             zend_observers_fcall_list.count as ::core::ffi::c_int * 2 as ::core::ffi::c_int,

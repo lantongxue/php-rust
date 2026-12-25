@@ -249,20 +249,20 @@ fn smart_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
     if crate::zend_type_core::value_is_zero(a.type_) || crate::zend_type_core::value_is_zero(b.type_) {
         return None;
     }
-    if a.oflow != 0 && a.oflow == b.oflow && a.dval - b.dval == 0.0 {
+    if crate::zend_type_core::value_is_nonzero(a.oflow) && a.oflow == b.oflow && a.dval - b.dval == 0.0 {
         return None;
     }
     if a.type_ == IS_DOUBLE || b.type_ == IS_DOUBLE {
         let (mut d1, mut d2) = (a.dval, b.dval);
         if a.type_ != IS_DOUBLE {
-            if b.oflow != 0 {
+            if crate::zend_type_core::value_is_nonzero(b.oflow) {
                 // streq: false; strcmp: -oflow2. Encoded as
                 // the strcmp value; streq reads it as non-zero.
                 return Some(-b.oflow);
             }
             d1 = a.lval as f64;
         } else if b.type_ != IS_DOUBLE {
-            if a.oflow != 0 {
+            if crate::zend_type_core::value_is_nonzero(a.oflow) {
                 return Some(a.oflow);
             }
             d2 = b.lval as f64;
@@ -372,7 +372,7 @@ pub fn numeric_compare(d1: f64, d2: f64) -> i32 {
 /// Sign of a binary strcmp result, as compare_*_to_string
 /// normalizes it on the non-numeric arm.
 pub fn cmp_sign(cmp_result: i32) -> i32 {
-    if cmp_result != 0 {
+    if crate::zend_type_core::value_is_nonzero(cmp_result) {
         if cmp_result < 0 {
             -1
         } else {
@@ -481,7 +481,7 @@ mod tests {
         assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, 1e30, 1), &side(IS_DOUBLE, 0, 1e30, 1)), None);
         // equal non-finite doubles: fall back
         assert_eq!(smart_streq_decision(&side(IS_DOUBLE, 0, f64::INFINITY, 0), &side(IS_DOUBLE, 0, f64::INFINITY, 0)), None);
-        // NaN diff is not != 0 in the C code path taken here:
+        // NaN diff is crate::zend_type_core::value_is_nonzero(not) in the C code path taken here:
         // d1-d2 is NaN, NaN != 0.0 is true, NaN < 0 is false.
         assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, f64::NAN, 0), &side(IS_DOUBLE, 0, 1.0, 0)), Some(1));
     }

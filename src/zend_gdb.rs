@@ -177,7 +177,7 @@ pub unsafe extern "C" fn zend_gdb_present() -> bool {
                     s = s.offset(1);
                 }
                 pid = atoi(s) as pid_t;
-                if pid != 0 {
+                if crate::zend_type_core::value_is_nonzero(pid) {
                     let mut out: [::core::ffi::c_char; 1024] = [0; 1024];
                     snprintf(
                         &raw mut buf as *mut ::core::ffi::c_char,

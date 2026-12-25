@@ -45056,7 +45056,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                 as ::core::ffi::c_long
                 as ::core::ffi::c_uint;
             let mut sc: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-            while ini_scanner_globals.yy_leng != 0 {
+            while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng) {
                 if !(*(ini_scanner_globals.yy_text as *const ::core::ffi::c_char)
                     .offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
@@ -45108,7 +45108,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
             }
-            while ini_scanner_globals.yy_leng != 0
+            while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng)
                 && ('X' as i32 != 'X' as i32
                     && *(ini_scanner_globals.yy_text as *const ::core::ffi::c_char).offset(
                         ini_scanner_globals
@@ -45245,7 +45245,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         as ::core::ffi::c_uint;
                     break;
                 }
-                while ini_scanner_globals.yy_leng != 0 {
+                while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng) {
                     if !(*(ini_scanner_globals.yy_text as *const ::core::ffi::c_char)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int
@@ -45260,7 +45260,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     ini_scanner_globals.yy_text = ini_scanner_globals.yy_text.offset(1);
                     ini_scanner_globals.yy_leng = ini_scanner_globals.yy_leng.wrapping_sub(1);
                 }
-                while ini_scanner_globals.yy_leng != 0
+                while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng)
                     && ('X' as i32 != 'X' as i32
                         && *(ini_scanner_globals.yy_text as *const ::core::ffi::c_char).offset(
                             ini_scanner_globals
@@ -46049,7 +46049,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     .offset_from(ini_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
-                while ini_scanner_globals.yy_leng != 0 {
+                while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng) {
                     if !(*(ini_scanner_globals.yy_text as *const ::core::ffi::c_char)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int
@@ -46064,7 +46064,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     ini_scanner_globals.yy_text = ini_scanner_globals.yy_text.offset(1);
                     ini_scanner_globals.yy_leng = ini_scanner_globals.yy_leng.wrapping_sub(1);
                 }
-                while ini_scanner_globals.yy_leng != 0
+                while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng)
                     && ('X' as i32 != 'X' as i32
                         && *(ini_scanner_globals.yy_text as *const ::core::ffi::c_char).offset(
                             ini_scanner_globals
@@ -46165,7 +46165,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     .offset_from(ini_scanner_globals.yy_text)
                     as ::core::ffi::c_long
                     as ::core::ffi::c_uint;
-                while ini_scanner_globals.yy_leng != 0 {
+                while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng) {
                     if !(*(ini_scanner_globals.yy_text as *const ::core::ffi::c_char)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int
@@ -46180,7 +46180,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                     ini_scanner_globals.yy_text = ini_scanner_globals.yy_text.offset(1);
                     ini_scanner_globals.yy_leng = ini_scanner_globals.yy_leng.wrapping_sub(1);
                 }
-                while ini_scanner_globals.yy_leng != 0
+                while crate::zend_type_core::value_is_nonzero(ini_scanner_globals.yy_leng)
                     && ('[' as i32 != 'X' as i32
                         && *(ini_scanner_globals.yy_text as *const ::core::ffi::c_char).offset(
                             ini_scanner_globals

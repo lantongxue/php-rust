@@ -3113,7 +3113,7 @@ unsafe extern "C" fn zend_closure_call_magic(
             }
             _p = _p.offset(1);
         }
-    } else if (*execute_data).This.u2.num_args != 0 {
+    } else if crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args) {
         let mut __arr_0: *mut zend_array = if 0 != 0 {
             if (*execute_data).This.u2.num_args <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -3583,7 +3583,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
         );
     }
     if crate::zend_type_core::ptr_is_present(arg_info.is_null())
-        && ((*closure).func.common.num_args != 0
+        && (crate::zend_type_core::value_is_nonzero((*closure).func.common.num_args)
             || (*closure).func.common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0)
     {
         let mut i: uint32_t = 0;

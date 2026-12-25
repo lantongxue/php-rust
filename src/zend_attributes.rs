@@ -3360,7 +3360,7 @@ pub unsafe extern "C" fn zend_get_attribute_object(
     let mut named_params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut result: zend_result = FAILURE;
     let mut argc: uint32_t = 0 as uint32_t;
-    if (*attribute_data).argc != 0 {
+    if crate::zend_type_core::value_is_nonzero((*attribute_data).argc) {
         args = (if 0 != 0 {
             if ((*attribute_data).argc as usize)
                 .wrapping_mul(::core::mem::size_of::<zval>() as usize)

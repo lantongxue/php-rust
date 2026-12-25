@@ -2296,7 +2296,7 @@ unsafe extern "C" fn zend_lazy_object_revert_init(
     mut properties_snapshot: *mut HashTable,
 ) {
     let mut ce: *mut zend_class_entry = (*obj).ce as *mut zend_class_entry;
-    if (*ce).default_properties_count != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
         let mut properties_table: *mut zval = &raw mut (*obj).properties_table as *mut zval;
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*ce).default_properties_count {
@@ -2510,7 +2510,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
         zend_gc_try_addref(&raw mut (*properties_snapshot).gc);
     }
     let mut properties_table_snapshot: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (*ce).default_properties_count != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
         let mut default_properties_table: *mut zval = zend_class_default_properties_table(ce);
         let mut properties_table: *mut zval = &raw mut (*obj).properties_table as *mut zval;
         properties_table_snapshot = (if 0 != 0 {

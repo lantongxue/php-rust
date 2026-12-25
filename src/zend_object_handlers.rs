@@ -1919,7 +1919,7 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -2511,7 +2511,7 @@ pub unsafe extern "C" fn rebuild_object_properties_internal(
         } else {
             _zend_new_array((*ce).default_properties_count as uint32_t)
         };
-        if (*ce).default_properties_count != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
             zend_hash_real_init_mixed((*zobj).properties);
             i = 0 as ::core::ffi::c_int;
             while i < (*ce).default_properties_count {
@@ -2559,7 +2559,7 @@ pub unsafe extern "C" fn zend_std_build_object_properties_array(
     } else {
         _zend_new_array((*ce).default_properties_count as uint32_t)
     };
-    if (*ce).default_properties_count != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
         zend_hash_real_init_mixed(ht);
         i = 0 as ::core::ffi::c_int;
         while i < (*ce).default_properties_count {
@@ -5013,7 +5013,7 @@ pub unsafe extern "C" fn zend_std_has_dimension(
         );
         result = i_zend_is_true(&raw mut retval);
         zval_ptr_dtor(&raw mut retval);
-        if check_empty != 0
+        if crate::zend_type_core::value_is_nonzero(check_empty)
             && result as ::core::ffi::c_int != 0
             && crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -5353,7 +5353,7 @@ pub unsafe extern "C" fn zend_std_unset_property(
             if (zval_get_type(slot) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && (ZEND_DEBUG != 0 || !(*(*slot).value.ref_0).sources.ptr.is_null())
+                && (crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) || !(*(*slot).value.ref_0).sources.ptr.is_null())
             {
                 if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     zend_ref_del_type_source(&raw mut (*(*slot).value.ref_0).sources, prop_info);
@@ -6508,7 +6508,7 @@ pub unsafe extern "C" fn zend_std_get_static_method(
 pub unsafe extern "C" fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
     let mut i: ::core::ffi::c_int = 0;
     let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (*class_type).default_static_members_count != 0
+    if crate::zend_type_core::value_is_nonzero((*class_type).default_static_members_count)
         && ((if (*class_type).static_members_table__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0

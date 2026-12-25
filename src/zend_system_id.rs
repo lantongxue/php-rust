@@ -1315,7 +1315,7 @@ pub unsafe extern "C" fn zend_add_system_entropy(
                 strlen(hook_name),
             );
             let mut current_block_3: u64;
-            if size != 0 {
+            if crate::zend_type_core::value_is_nonzero(size) {
                 current_block_3 = 16559507199688588974;
             } else {
                 current_block_3 = 10680521327981672866;

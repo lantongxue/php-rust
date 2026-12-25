@@ -2238,7 +2238,7 @@ unsafe extern "C" fn zend_ast_create_cast(
 #[inline(always)]
 unsafe extern "C" fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
     let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
-    if (*list).children != 0
+    if crate::zend_type_core::value_is_nonzero((*list).children)
         && (*(&raw mut (*list).child as *mut *mut zend_ast)
             .offset((*list).children.wrapping_sub(1 as uint32_t) as isize))
         .is_null()
@@ -32107,7 +32107,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                     current_block = 9138260502982421265;
                                 }
                             } else {
-                                if yyerrstatus != 0 {
+                                if crate::zend_type_core::value_is_nonzero(yyerrstatus) {
                                     yyerrstatus -= 1;
                                 }
                                 yystate = yyn as yy_state_fast_t;

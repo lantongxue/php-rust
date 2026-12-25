@@ -3745,7 +3745,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 *(&raw mut (*ast).child as *mut *mut zend_ast)
                     .offset(1 as ::core::ffi::c_int as isize),
             );
-            if (*args_ast).attr != 0 {
+            if crate::zend_type_core::value_is_nonzero((*args_ast).attr) {
                 let mut args: *mut HashTable = if 0 != 0 {
                     if (*args_ast).children <= HT_MIN_SIZE as uint32_t {
                         _zend_new_array_0()
@@ -4661,7 +4661,7 @@ pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
             break;
         } else if zend_ast_is_list(ast) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             let mut list: *const zend_ast_list = zend_ast_get_list(ast);
-            if !((*list).children != 0) {
+            if !(crate::zend_type_core::value_is_nonzero((*list).children)) {
                 break;
             }
             let mut i_0: uint32_t = 0;
@@ -5406,7 +5406,7 @@ unsafe extern "C" fn zend_ast_export_attribute_group(
     while i < (*list).children {
         let mut attr: *const zend_ast =
             *(&raw const (*list).child as *const *mut zend_ast).offset(i as isize);
-        if i != 0 {
+        if crate::zend_type_core::value_is_nonzero(i) {
             smart_str_appends(str, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
         zend_ast_export_ns_name(
@@ -6705,7 +6705,7 @@ unsafe extern "C" fn zend_ast_export_ex(
                     );
                     smart_str_appends(str, b" => \0" as *const u8 as *const ::core::ffi::c_char);
                 }
-                if (*ast).attr != 0 {
+                if crate::zend_type_core::value_is_nonzero((*ast).attr) {
                     smart_str_appendc(str, '&' as i32 as ::core::ffi::c_char);
                 }
                 zend_ast_export_ex(

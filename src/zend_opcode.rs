@@ -2737,7 +2737,7 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
             zval_ptr_dtor_nogc(literal as *mut zval);
             literal = literal.offset(1);
         }
-        if ZEND_USE_ABS_CONST_ADDR != 0
+        if crate::zend_type_core::value_is_nonzero(ZEND_USE_ABS_CONST_ADDR)
             || (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t == 0
         {
             _efree((*op_array).literals as *mut ::core::ffi::c_void);
@@ -2807,7 +2807,7 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
         zend_array_destroy((*op_array).static_variables);
     }
-    if (*op_array).num_dynamic_func_defs != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).num_dynamic_func_defs) {
         i = 0 as uint32_t;
         while i < (*op_array).num_dynamic_func_defs {
             destroy_op_array(*(*op_array).dynamic_func_defs.offset(i as isize));

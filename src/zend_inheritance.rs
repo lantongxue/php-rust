@@ -2107,7 +2107,7 @@ unsafe extern "C" fn zend_get_object_type_uc(
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -3086,7 +3086,7 @@ unsafe extern "C" fn unlinked_instanceof(
             return 1 as ::core::ffi::c_int != 0;
         }
     }
-    if (*ce1).num_interfaces != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce1).num_interfaces) {
         let mut i: uint32_t = 0;
         if (*ce1).ce_flags & ZEND_ACC_RESOLVED_INTERFACES as uint32_t != 0 {
             i = 0 as uint32_t;
@@ -3574,7 +3574,7 @@ pub unsafe extern "C" fn zend_perform_covariant_type_check(
     let mut fe_type_mask: uint32_t = fe_type.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t;
     let mut proto_type_mask: uint32_t = proto_type.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t;
     let mut added_types: uint32_t = fe_type_mask & !proto_type_mask;
-    if added_types != 0 {
+    if crate::zend_type_core::value_is_nonzero(added_types) {
         if added_types & MAY_BE_STATIC as uint32_t != 0
             && zend_type_permits_self(proto_type, proto_scope, fe_scope) as ::core::ffi::c_int != 0
         {
@@ -3583,7 +3583,7 @@ pub unsafe extern "C" fn zend_perform_covariant_type_check(
         if added_types == MAY_BE_NEVER as uint32_t {
             return INHERITANCE_SUCCESS;
         }
-        if added_types != 0 {
+        if crate::zend_type_core::value_is_nonzero(added_types) {
             return INHERITANCE_ERROR;
         }
     }
@@ -5179,7 +5179,7 @@ unsafe extern "C" fn zend_do_inherit_interfaces(
     loop {
         let fresh3 = if_num;
         if_num = if_num.wrapping_sub(1);
-        if !(fresh3 != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(fresh3)) {
             break;
         }
         let mut entry: *mut zend_class_entry =
@@ -5806,11 +5806,11 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
     (*ce).c2rust_unnamed.parent = parent_ce as *mut zend_class_entry;
     (*ce).default_object_handlers = (*parent_ce).default_object_handlers;
     (*ce).ce_flags |= ZEND_ACC_RESOLVED_PARENT as uint32_t;
-    if (*parent_ce).default_properties_count != 0 {
+    if crate::zend_type_core::value_is_nonzero((*parent_ce).default_properties_count) {
         let mut src: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut dst: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
-        if (*ce).default_properties_count != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
             let mut table: *mut zval =
                 (if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
                     __zend_malloc((::core::mem::size_of::<zval>() as size_t).wrapping_mul(
@@ -6263,11 +6263,11 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
         }
         (*ce).default_properties_count += (*parent_ce).default_properties_count;
     }
-    if (*parent_ce).default_static_members_count != 0 {
+    if crate::zend_type_core::value_is_nonzero((*parent_ce).default_static_members_count) {
         let mut src_0: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut dst_0: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end_0: *mut zval = ::core::ptr::null_mut::<zval>();
-        if (*ce).default_static_members_count != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).default_static_members_count) {
             let mut table_0: *mut zval = (if (*ce).type_0 as ::core::ffi::c_int
                 == 1 as ::core::ffi::c_int
             {
@@ -6787,7 +6787,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             _p_0 = _p_0.offset(1);
         }
     }
-    if (*ce).num_hooked_props != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce).num_hooked_props) {
         let mut __ht_1: *const HashTable = &raw mut (*ce).properties_info;
         let mut _p_1: *mut Bucket = (*__ht_1)
             .c2rust_unnamed
@@ -6897,7 +6897,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
     }
     do_inherit_parent_constructor(ce);
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
-        if (*parent_ce).num_interfaces != 0 {
+        if crate::zend_type_core::value_is_nonzero((*parent_ce).num_interfaces) {
             zend_do_inherit_interfaces(ce, parent_ce);
         }
         if (*ce).ce_flags & ZEND_ACC_IMPLICIT_ABSTRACT_CLASS as uint32_t != 0 {
@@ -7312,7 +7312,7 @@ unsafe extern "C" fn do_interface_implementation(
         _count = _count.wrapping_sub(1);
     }
     do_implement_interface(ce, iface);
-    if (*iface).num_interfaces != 0 {
+    if crate::zend_type_core::value_is_nonzero((*iface).num_interfaces) {
         zend_do_inherit_interfaces(ce, iface);
     }
 }
@@ -9154,7 +9154,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
             _count = _count.wrapping_sub(1);
         }
     }
-    if ai.cnt != 0 {
+    if crate::zend_type_core::value_is_nonzero(ai.cnt) {
         if !is_explicit_abstract && can_be_abstract as ::core::ffi::c_int != 0 {
             zend_error_noreturn(
                 E_ERROR,
@@ -11856,7 +11856,7 @@ pub unsafe extern "C" fn zend_do_link_class(
             is_cacheable &= (*parent).ce_flags;
         }
     }
-    if (*ce).num_traits != 0 || (*ce).num_interfaces != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce).num_traits) || crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) {
         use_heap = ((::core::mem::size_of::<*mut zend_class_entry>() as usize)
             .wrapping_mul((*ce).num_traits.wrapping_add((*ce).num_interfaces) as usize)
             > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
@@ -12112,7 +12112,7 @@ pub unsafe extern "C" fn zend_do_link_class(
             i = i.wrapping_add(1);
         }
     }
-    if (*ce).num_interfaces != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) {
         i = 0 as uint32_t;
         while i < (*ce).num_interfaces {
             let mut iface: *mut zend_class_entry = zend_fetch_class_by_name(
@@ -12143,7 +12143,7 @@ pub unsafe extern "C" fn zend_do_link_class(
     if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
         is_cacheable = false_0 as uint32_t;
     }
-    if (*ce).ce_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0 && is_cacheable != 0 {
+    if (*ce).ce_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0 && crate::zend_type_core::value_is_nonzero(is_cacheable) {
         if zend_inheritance_cache_get.is_some() && zend_inheritance_cache_add.is_some() {
             let mut ret: *mut zend_class_entry = zend_inheritance_cache_get
                 .expect("non-null function pointer")(
@@ -12202,7 +12202,7 @@ pub unsafe extern "C" fn zend_do_link_class(
             );
         }
         orig_linking_class = compiler_globals.current_linking_class;
-        compiler_globals.current_linking_class = if is_cacheable != 0 {
+        compiler_globals.current_linking_class = if crate::zend_type_core::value_is_nonzero(is_cacheable) {
             ce
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
@@ -12215,7 +12215,7 @@ pub unsafe extern "C" fn zend_do_link_class(
         let mut trait_aliases: *mut *mut zend_class_entry =
             ::core::ptr::null_mut::<*mut zend_class_entry>();
         let mut trait_contains_abstract_methods: bool = false_0 != 0;
-        if (*ce).num_traits != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).num_traits) {
             zend_traits_init_trait_structures(
                 ce,
                 traits_and_interfaces,
@@ -12265,7 +12265,7 @@ pub unsafe extern "C" fn zend_do_link_class(
             }
             zend_do_inheritance(ce, parent);
         }
-        if (*ce).num_traits != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).num_traits) {
             if trait_contains_abstract_methods {
                 zend_do_traits_method_binding(
                     ce,
@@ -12486,7 +12486,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 _efree(trait_aliases as *mut ::core::ffi::c_void);
             }
         }
-        if (*ce).num_interfaces != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) {
             let mut num_parent_interfaces: uint32_t = if crate::zend_type_core::ptr_is_present(parent.is_null()) {
                 (*parent).num_interfaces
             } else {
@@ -12667,7 +12667,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 )
             })
                 as *mut *mut zend_class_entry;
-            if num_parent_interfaces != 0 {
+            if crate::zend_type_core::value_is_nonzero(num_parent_interfaces) {
                 memcpy(
                     interfaces as *mut ::core::ffi::c_void,
                     (*parent).c2rust_unnamed_1.interfaces as *const ::core::ffi::c_void,
@@ -12683,7 +12683,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                     .wrapping_mul((*ce).num_interfaces as size_t),
             );
             zend_do_implement_interfaces(ce, interfaces);
-        } else if crate::zend_type_core::ptr_is_present(parent.is_null()) && (*parent).num_interfaces != 0 {
+        } else if crate::zend_type_core::ptr_is_present(parent.is_null()) && crate::zend_type_core::value_is_nonzero((*parent).num_interfaces) {
             zend_do_inherit_interfaces(ce, parent);
         }
         if (*ce).ce_flags & (ZEND_ACC_INTERFACE | ZEND_ACC_TRAIT) as uint32_t == 0
@@ -12696,7 +12696,7 @@ pub unsafe extern "C" fn zend_do_link_class(
         if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
             zend_verify_enum(ce);
         }
-        if (*ce).num_hooked_prop_variance_checks != 0 {
+        if crate::zend_type_core::value_is_nonzero((*ce).num_hooked_prop_variance_checks) {
             let mut prop_info: *const zend_property_info =
                 ::core::ptr::null::<zend_property_info>();
             let mut __ht_1: *const HashTable = &raw mut (*ce).properties_info;
@@ -12825,12 +12825,12 @@ pub unsafe extern "C" fn zend_do_link_class(
             compiler_globals.current_linking_class = ::core::ptr::null_mut::<zend_class_entry>();
         }
     }
-    let mut was_cacheable: bool = is_cacheable != 0;
+    let mut was_cacheable: bool = crate::zend_type_core::value_is_nonzero(is_cacheable);
     if crate::zend_type_core::ptr_is_absent(compiler_globals.current_linking_class.is_null()) {
         is_cacheable = 0 as uint32_t;
     }
     compiler_globals.current_linking_class = orig_linking_class;
-    if is_cacheable != 0 {
+    if crate::zend_type_core::value_is_nonzero(is_cacheable) {
         let mut ht: *mut HashTable = (*ce).inheritance_cache as *mut HashTable;
         let mut new_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         (*ce).inheritance_cache = ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
@@ -13264,7 +13264,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
     if (*parent_ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         is_cacheable &= (*parent_ce).ce_flags;
     }
-    if is_cacheable != 0 {
+    if crate::zend_type_core::value_is_nonzero(is_cacheable) {
         if zend_inheritance_cache_get.is_some() && zend_inheritance_cache_add.is_some() {
             let mut ret: *mut zend_class_entry = zend_inheritance_cache_get
                 .expect("non-null function pointer")(
@@ -13308,7 +13308,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
             return ::core::ptr::null_mut::<zend_class_entry>();
         }
         orig_linking_class = compiler_globals.current_linking_class;
-        compiler_globals.current_linking_class = if is_cacheable != 0 {
+        compiler_globals.current_linking_class = if crate::zend_type_core::value_is_nonzero(is_cacheable) {
             ce
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
@@ -13335,7 +13335,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
                 parent_ce,
                 status as ::core::ffi::c_int == INHERITANCE_SUCCESS as ::core::ffi::c_int,
             );
-            if crate::zend_type_core::ptr_is_present(parent_ce.is_null()) && (*parent_ce).num_interfaces != 0 {
+            if crate::zend_type_core::ptr_is_present(parent_ce.is_null()) && crate::zend_type_core::value_is_nonzero((*parent_ce).num_interfaces) {
                 zend_do_inherit_interfaces(ce, parent_ce);
             }
             zend_build_properties_info_table(ce);
@@ -13364,7 +13364,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
             );
         }
         executor_globals.bailout = __orig_bailout;
-        if is_cacheable != 0 {
+        if crate::zend_type_core::value_is_nonzero(is_cacheable) {
             let mut ht: *mut HashTable = (*ce).inheritance_cache as *mut HashTable;
             let mut new_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             (*ce).inheritance_cache = ::core::ptr::null_mut::<zend_inheritance_cache_entry>();

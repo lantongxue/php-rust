@@ -2153,7 +2153,7 @@ unsafe extern "C" fn zend_call_known_instance_method(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -2696,7 +2696,7 @@ unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
             zval_ptr_dtor_nogc(p as *mut zval);
             p = p.offset(1);
             num_args = num_args.wrapping_sub(1);
-            if !(num_args != 0) {
+            if !(crate::zend_type_core::value_is_nonzero(num_args)) {
                 break;
             }
         }
@@ -3272,7 +3272,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             {
                 zv = _z_1;
                 let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
-                if (*ce).default_static_members_count != 0 {
+                if crate::zend_type_core::value_is_nonzero((*ce).default_static_members_count) {
                     zend_cleanup_internal_class_data(ce);
                 }
                 if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) {
@@ -3404,7 +3404,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
                         }
                         _p_3 = _p_3.offset(1);
                     }
-                    if (*ce).num_hooked_props != 0 {
+                    if crate::zend_type_core::value_is_nonzero((*ce).num_hooked_props) {
                         let mut prop_info: *mut zend_property_info =
                             ::core::ptr::null_mut::<zend_property_info>();
                         let mut __ht_4: *const HashTable = &raw mut (*ce).properties_info;
@@ -5565,7 +5565,7 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
         zend_string_release_ex(lc_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
     if crate::zend_type_core::ptr_is_present(ce.is_null()) {
-        if ce_cache != 0 {
+        if crate::zend_type_core::value_is_nonzero(ce_cache) {
             let ref mut fresh2 = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset(ce_cache as isize)
                 as *mut *mut ::core::ffi::c_void
@@ -6012,7 +6012,7 @@ unsafe extern "C" fn zend_set_timeout_ex(mut seconds: zend_long, mut reset_signa
     if seconds < 0 as zend_long || seconds > 999999999 as zend_long {
         seconds = 0 as zend_long;
     }
-    if seconds != 0 {
+    if crate::zend_type_core::value_is_nonzero(seconds) {
         t_r.it_value.tv_sec = seconds as __time_t;
         t_r.it_interval.tv_usec = 0 as __suseconds_t;
         t_r.it_interval.tv_sec = t_r.it_interval.tv_usec as __time_t;
@@ -6039,7 +6039,7 @@ pub unsafe extern "C" fn zend_set_timeout(mut seconds: zend_long, mut reset_sign
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_unset_timeout() {
-    if executor_globals.timeout_seconds != 0 {
+    if crate::zend_type_core::value_is_nonzero(executor_globals.timeout_seconds) {
         let mut no_timeout: itimerval = itimerval {
             it_interval: timeval {
                 tv_sec: 0,

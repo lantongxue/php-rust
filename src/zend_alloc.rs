@@ -2821,7 +2821,7 @@ unsafe extern "C" fn zend_mm_free_pages_ex(
     if (*chunk).free_tail == page_num.wrapping_add(pages_count) {
         (*chunk).free_tail = page_num;
     }
-    if free_chunk != 0 && chunk != (*heap).main_chunk
+    if crate::zend_type_core::value_is_nonzero(free_chunk) && chunk != (*heap).main_chunk
         && (*chunk).free_pages as size_t
             == ZEND_MM_PAGES.wrapping_sub(ZEND_MM_FIRST_PAGE as size_t)
     {
@@ -2867,7 +2867,7 @@ unsafe extern "C" fn zend_mm_small_size_to_bin(mut size: size_t) -> ::core::ffi:
     let mut t1: ::core::ffi::c_uint = 0;
     let mut t2: ::core::ffi::c_uint = 0;
     if size <= 64 as size_t {
-        return (size.wrapping_sub((size != 0) as ::core::ffi::c_int as size_t)
+        return (size.wrapping_sub((crate::zend_type_core::value_is_nonzero(size)) as ::core::ffi::c_int as size_t)
             >> 3 as ::core::ffi::c_int) as ::core::ffi::c_int
     } else {
         t1 = size.wrapping_sub(1 as size_t) as ::core::ffi::c_uint;
@@ -3717,7 +3717,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
     let mut free_counter: uint32_t = 0;
     let mut has_free_pages: bool = false;
     let mut collected: size_t = 0 as size_t;
-    if (*heap).use_custom_heap != 0 {
+    if crate::zend_type_core::value_is_nonzero((*heap).use_custom_heap) {
         let mut gc: Option<unsafe extern "C" fn() -> size_t> = (*heap).custom_heap._gc;
         if gc.is_some() {
             return gc.expect("non-null function pointer")();
@@ -3907,7 +3907,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
 ) {
     let mut p: *mut zend_mm_chunk = ::core::ptr::null_mut::<zend_mm_chunk>();
     let mut list: *mut zend_mm_huge_list = ::core::ptr::null_mut::<zend_mm_huge_list>();
-    if (*heap).use_custom_heap != 0 {
+    if crate::zend_type_core::value_is_nonzero((*heap).use_custom_heap) {
         if (*heap).custom_heap._malloc
             == Some(
                 tracked_malloc
@@ -4076,7 +4076,7 @@ pub unsafe extern "C" fn _zend_mm_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
-    if ((*heap).use_custom_heap != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero((*heap).use_custom_heap)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*heap).custom_heap._malloc
             == Some(
                 tracked_malloc
@@ -4110,7 +4110,7 @@ pub unsafe extern "C" fn is_zend_mm() -> bool {
 }
 #[no_mangle]
 pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> bool {
-    if (*alloc_globals.mm_heap).use_custom_heap != 0 {
+    if crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap) {
         if (*alloc_globals.mm_heap).custom_heap._malloc
             == Some(
                 tracked_malloc
@@ -4161,7 +4161,7 @@ pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> boo
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_160() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4176,7 +4176,7 @@ pub unsafe extern "C" fn _emalloc_160() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_640() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4191,7 +4191,7 @@ pub unsafe extern "C" fn _emalloc_640() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_896() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4206,7 +4206,7 @@ pub unsafe extern "C" fn _emalloc_896() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_3072() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4221,7 +4221,7 @@ pub unsafe extern "C" fn _emalloc_3072() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_16() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4236,7 +4236,7 @@ pub unsafe extern "C" fn _emalloc_16() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_2560() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4251,7 +4251,7 @@ pub unsafe extern "C" fn _emalloc_2560() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_2048() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4266,7 +4266,7 @@ pub unsafe extern "C" fn _emalloc_2048() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_1792() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4281,7 +4281,7 @@ pub unsafe extern "C" fn _emalloc_1792() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_1536() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4296,7 +4296,7 @@ pub unsafe extern "C" fn _emalloc_1536() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_1280() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4311,7 +4311,7 @@ pub unsafe extern "C" fn _emalloc_1280() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_1024() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4326,7 +4326,7 @@ pub unsafe extern "C" fn _emalloc_1024() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_768() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4341,7 +4341,7 @@ pub unsafe extern "C" fn _emalloc_768() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_512() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4356,7 +4356,7 @@ pub unsafe extern "C" fn _emalloc_512() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_448() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4371,7 +4371,7 @@ pub unsafe extern "C" fn _emalloc_448() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_384() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4386,7 +4386,7 @@ pub unsafe extern "C" fn _emalloc_384() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_320() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4401,7 +4401,7 @@ pub unsafe extern "C" fn _emalloc_320() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_256() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4416,7 +4416,7 @@ pub unsafe extern "C" fn _emalloc_256() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_224() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4431,7 +4431,7 @@ pub unsafe extern "C" fn _emalloc_224() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_192() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4446,7 +4446,7 @@ pub unsafe extern "C" fn _emalloc_192() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_128() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4461,7 +4461,7 @@ pub unsafe extern "C" fn _emalloc_128() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_112() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4476,7 +4476,7 @@ pub unsafe extern "C" fn _emalloc_112() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_96() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4491,7 +4491,7 @@ pub unsafe extern "C" fn _emalloc_96() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_80() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4506,7 +4506,7 @@ pub unsafe extern "C" fn _emalloc_80() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_64() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4521,7 +4521,7 @@ pub unsafe extern "C" fn _emalloc_64() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_56() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4536,7 +4536,7 @@ pub unsafe extern "C" fn _emalloc_56() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_48() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4551,7 +4551,7 @@ pub unsafe extern "C" fn _emalloc_48() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_40() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4566,7 +4566,7 @@ pub unsafe extern "C" fn _emalloc_40() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_32() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4581,7 +4581,7 @@ pub unsafe extern "C" fn _emalloc_32() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_24() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4596,7 +4596,7 @@ pub unsafe extern "C" fn _emalloc_24() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_8() -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4611,7 +4611,7 @@ pub unsafe extern "C" fn _emalloc_8() -> *mut ::core::ffi::c_void {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_large(mut size: size_t) -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4623,7 +4623,7 @@ pub unsafe extern "C" fn _emalloc_large(mut size: size_t) -> *mut ::core::ffi::c
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc_huge(mut size: size_t) -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -4635,7 +4635,7 @@ pub unsafe extern "C" fn _emalloc_huge(mut size: size_t) -> *mut ::core::ffi::c_
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_192(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4663,7 +4663,7 @@ pub unsafe extern "C" fn _efree_192(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_56(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4691,7 +4691,7 @@ pub unsafe extern "C" fn _efree_56(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_64(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4719,7 +4719,7 @@ pub unsafe extern "C" fn _efree_64(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_80(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4747,7 +4747,7 @@ pub unsafe extern "C" fn _efree_80(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_96(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4775,7 +4775,7 @@ pub unsafe extern "C" fn _efree_96(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_112(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4803,7 +4803,7 @@ pub unsafe extern "C" fn _efree_112(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_128(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4831,7 +4831,7 @@ pub unsafe extern "C" fn _efree_128(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_160(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4859,7 +4859,7 @@ pub unsafe extern "C" fn _efree_160(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_224(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4887,7 +4887,7 @@ pub unsafe extern "C" fn _efree_224(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_256(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4915,7 +4915,7 @@ pub unsafe extern "C" fn _efree_256(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_320(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4943,7 +4943,7 @@ pub unsafe extern "C" fn _efree_320(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_384(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4971,7 +4971,7 @@ pub unsafe extern "C" fn _efree_384(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_448(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -4999,7 +4999,7 @@ pub unsafe extern "C" fn _efree_448(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_512(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5027,7 +5027,7 @@ pub unsafe extern "C" fn _efree_512(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_640(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5055,7 +5055,7 @@ pub unsafe extern "C" fn _efree_640(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_768(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5083,7 +5083,7 @@ pub unsafe extern "C" fn _efree_768(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_896(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5111,7 +5111,7 @@ pub unsafe extern "C" fn _efree_896(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_1024(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5139,7 +5139,7 @@ pub unsafe extern "C" fn _efree_1024(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_1280(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5167,7 +5167,7 @@ pub unsafe extern "C" fn _efree_1280(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_48(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5195,7 +5195,7 @@ pub unsafe extern "C" fn _efree_48(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_1792(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5223,7 +5223,7 @@ pub unsafe extern "C" fn _efree_1792(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_2048(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5251,7 +5251,7 @@ pub unsafe extern "C" fn _efree_2048(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_2560(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5279,7 +5279,7 @@ pub unsafe extern "C" fn _efree_2560(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_3072(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5307,7 +5307,7 @@ pub unsafe extern "C" fn _efree_3072(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_8(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5335,7 +5335,7 @@ pub unsafe extern "C" fn _efree_8(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_16(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5363,7 +5363,7 @@ pub unsafe extern "C" fn _efree_16(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_24(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5391,7 +5391,7 @@ pub unsafe extern "C" fn _efree_24(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_32(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5419,7 +5419,7 @@ pub unsafe extern "C" fn _efree_32(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_40(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5447,7 +5447,7 @@ pub unsafe extern "C" fn _efree_40(mut ptr: *mut ::core::ffi::c_void) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree_1536(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5478,7 +5478,7 @@ pub unsafe extern "C" fn _efree_large(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5527,7 +5527,7 @@ pub unsafe extern "C" fn _efree_huge(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5540,7 +5540,7 @@ pub unsafe extern "C" fn _efree_huge(
 }
 #[no_mangle]
 pub unsafe extern "C" fn _emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -5552,7 +5552,7 @@ pub unsafe extern "C" fn _emalloc(mut size: size_t) -> *mut ::core::ffi::c_void 
 }
 #[no_mangle]
 pub unsafe extern "C" fn _efree(mut ptr: *mut ::core::ffi::c_void) {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         (*alloc_globals.mm_heap)
@@ -5568,7 +5568,7 @@ pub unsafe extern "C" fn _erealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -5590,7 +5590,7 @@ pub unsafe extern "C" fn _erealloc2(
     mut size: size_t,
     mut copy_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if ((*alloc_globals.mm_heap).use_custom_heap != 0) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         return (*alloc_globals.mm_heap)
@@ -5834,7 +5834,7 @@ pub unsafe extern "C" fn zend_strndup(
     if crate::zend_type_core::ptr_is_absent(p.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_out_of_memory();
     }
-    if (length != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(length)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         memcpy(p as *mut ::core::ffi::c_void, s as *const ::core::ffi::c_void, length);
     }
     *p.offset(length as isize) = 0 as ::core::ffi::c_char;
@@ -6020,7 +6020,7 @@ pub unsafe extern "C" fn zend_set_memory_hard_limit_percent(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_alloc_in_memory_limit_error_reporting() -> bool {
-    return (*alloc_globals.mm_heap).overflow != 0;
+    return crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).overflow);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_memory_usage(mut real_usage: bool) -> size_t {
@@ -6193,7 +6193,7 @@ unsafe extern "C" fn tracked_check_max_allocs(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
-    if ((*heap).max_allocs != 0
+    if (crate::zend_type_core::value_is_nonzero((*heap).max_allocs)
         && {
             (*heap).max_allocs = (*heap).max_allocs.wrapping_sub(1);
             crate::zend_type_core::value_is_zero((*heap).max_allocs)
@@ -6741,7 +6741,7 @@ pub unsafe extern "C" fn zend_mm_set_fallible(mut fallible: bool) {
 pub unsafe extern "C" fn zend_mm_is_custom_heap(
     mut new_heap: *mut zend_mm_heap,
 ) -> bool {
-    return (*alloc_globals.mm_heap).use_custom_heap != 0;
+    return crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_mm_set_custom_handlers(
@@ -6819,7 +6819,7 @@ pub unsafe extern "C" fn zend_mm_get_custom_handlers_ex(
     mut _shutdown: *mut Option<unsafe extern "C" fn(bool, bool) -> ()>,
 ) {
     let mut _heap: *mut zend_mm_heap = heap;
-    if (*heap).use_custom_heap != 0 {
+    if crate::zend_type_core::value_is_nonzero((*heap).use_custom_heap) {
         *_malloc = (*_heap).custom_heap._malloc;
         *_free = (*_heap).custom_heap._free;
         *_realloc = (*_heap).custom_heap._realloc;

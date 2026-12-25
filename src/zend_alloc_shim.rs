@@ -275,7 +275,7 @@ unsafe fn sapi_remove_header(
         let next = (*current).next;
         if (*header).header_len > len
             && (*(*header).header.add(len) == b':' as ::core::ffi::c_char
-                || (prefix_len != 0 && len > prefix_len))
+                || (crate::zend_type_core::value_is_nonzero(prefix_len) && len > prefix_len))
             && libc::strncasecmp((*header).header, name, len) == 0
         {
             if crate::zend_type_core::ptr_is_present((*current).prev.is_null()) {
@@ -386,7 +386,7 @@ pub unsafe extern "C" fn sapi_header_op(
     // SUCCESS = 0, FAILURE = -1 (Zend/zend_types.h ZEND_RESULT_CODE).
     // Faithful port of main/SAPI.c sapi_header_op (SAPI.c:682-863).
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    if (*sg).headers_sent != 0 && !(*sg).request_info.no_headers {
+    if crate::zend_type_core::value_is_nonzero((*sg).headers_sent) && !(*sg).request_info.no_headers {
         let filename = crate::main_output::php_output_get_start_filename();
         if crate::zend_type_core::ptr_is_absent(filename.is_null()) {
             crate::zend::zend_error(
@@ -460,7 +460,7 @@ pub unsafe extern "C" fn sapi_header_op(
     }
 
     // Cut off trailing spaces, linefeeds and carriage-returns.
-    if header_line_len != 0
+    if crate::zend_type_core::value_is_nonzero(header_line_len)
         && libc::isspace(
             *header_line.add(header_line_len - 1) as u8 as ::core::ffi::c_int,
         ) != 0
@@ -591,7 +591,7 @@ pub unsafe extern "C" fn sapi_header_op(
                         libc::strlen(mimetype) + 1,
                     );
                 }
-                if newlen != 0 {
+                if crate::zend_type_core::value_is_nonzero(newlen) {
                     // "Content-type: " is 14 bytes; the new header is
                     // 14 + newlen chars, plus the NUL.
                     let new_header_len = newlen + 14;
@@ -640,7 +640,7 @@ pub unsafe extern "C" fn sapi_header_op(
                     || (*sg).sapi_headers.http_response_code > 399)
                     && (*sg).sapi_headers.http_response_code != 201
                 {
-                    if http_response_code != 0 {
+                    if crate::zend_type_core::value_is_nonzero(http_response_code) {
                         sapi_update_response_code(http_response_code);
                     } else if (*sg).request_info.proto_num > 1000
                         && crate::zend_type_core::ptr_is_present((*sg).request_info.request_method.is_null())
@@ -667,7 +667,7 @@ pub unsafe extern "C" fn sapi_header_op(
             }
         }
     }
-    if http_response_code != 0 {
+    if crate::zend_type_core::value_is_nonzero(http_response_code) {
         sapi_update_response_code(http_response_code);
     }
     sapi_header_add_op(op, &raw mut sapi_header);
@@ -744,7 +744,7 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     // SUCCESS = 0, FAILURE = -1.
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
-    if (*sg).headers_sent != 0 || (*sg).request_info.no_headers {
+    if crate::zend_type_core::value_is_nonzero((*sg).headers_sent) || (*sg).request_info.no_headers {
         return 0;
     }
 
@@ -752,12 +752,12 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     // loop in case of an error situation — but the C sets it only
     // after the default-content-type + callback steps, so this block
     // mirrors that order exactly.
-    if (*sg).sapi_headers.send_default_content_type != 0
+    if crate::zend_type_core::value_is_nonzero((*sg).sapi_headers.send_default_content_type)
         && (*module).send_headers.is_some()
     {
         let mut len: u32 = 0;
         let default_mimetype = sapi_get_default_content_type(&raw mut len);
-        if crate::zend_type_core::ptr_is_present(default_mimetype.is_null()) && len != 0 {
+        if crate::zend_type_core::ptr_is_present(default_mimetype.is_null()) && crate::zend_type_core::value_is_nonzero(len) {
             (*sg).sapi_headers.mimetype = default_mimetype;
             let mut default_header =
                 crate::ext_opcache_zend_accelerator::sapi_header_struct {

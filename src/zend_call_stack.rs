@@ -1270,11 +1270,11 @@ unsafe extern "C" fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call
     let mut addr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut max_size: size_t = 0;
     error = pthread_getattr_np(pthread_self(), &raw mut attr);
-    if (error != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(error)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return false_0 != 0;
     }
     error = pthread_attr_getstack(&raw mut attr, &raw mut addr, &raw mut max_size);
-    if (error != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(error)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         pthread_attr_destroy(&raw mut attr);
         return false_0 != 0;
     }
@@ -1329,7 +1329,7 @@ unsafe extern "C" fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_ca
         return false_0 != 0;
     }
     error = getrlimit(RLIMIT_STACK, &raw mut rlim);
-    if error != 0 || rlim.rlim_cur == RLIM_INFINITY {
+    if crate::zend_type_core::value_is_nonzero(error) || rlim.rlim_cur == RLIM_INFINITY {
         return false_0 != 0;
     }
     max_size = rlim.rlim_cur as size_t;

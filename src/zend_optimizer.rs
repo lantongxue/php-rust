@@ -2024,7 +2024,7 @@ pub const ZEND_INI_SYSTEM: ::core::ffi::c_int =
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -4924,7 +4924,7 @@ unsafe extern "C" fn zend_revert_pass_two(mut op_array: *mut zend_op_array) {
 unsafe extern "C" fn zend_redo_pass_two(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if (*op_array).last_literal != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_literal) {
         (*op_array).opcodes = _erealloc(
             (*op_array).opcodes as *mut ::core::ffi::c_void,
             ((::core::mem::size_of::<zend_op>() as size_t)
@@ -5035,7 +5035,7 @@ unsafe extern "C" fn zend_redo_pass_two_ex(
 ) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if (*op_array).last_literal != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_literal) {
         (*op_array).opcodes = _erealloc(
             (*op_array).opcodes as *mut ::core::ffi::c_void,
             ((::core::mem::size_of::<zend_op>() as size_t)

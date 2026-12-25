@@ -1695,7 +1695,7 @@ unsafe extern "C" fn zend_dump_type_info(
             b"class\0" as *const u8 as *const ::core::ffi::c_char,
         );
         if crate::zend_type_core::ptr_is_present(ce.is_null()) {
-            if is_instanceof != 0 {
+            if crate::zend_type_core::value_is_nonzero(is_instanceof) {
                 fprintf(
                     stderr,
                     b" (instanceof %s)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2001,7 +2001,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 b"object\0" as *const u8 as *const ::core::ffi::c_char,
             );
             if crate::zend_type_core::ptr_is_present(ce.is_null()) {
-                if is_instanceof != 0 {
+                if crate::zend_type_core::value_is_nonzero(is_instanceof) {
                     fprintf(
                         stderr,
                         b" (instanceof %s)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3072,7 +3072,7 @@ unsafe extern "C" fn zend_dump_block_info(
         );
     }
     fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
-    if (*b).predecessors_count != 0 {
+    if crate::zend_type_core::value_is_nonzero((*b).predecessors_count) {
         let mut p: *mut ::core::ffi::c_int =
             (*cfg).predecessors.offset((*b).predecessor_offset as isize);
         let mut end: *mut ::core::ffi::c_int = p.offset((*b).predecessors_count as isize);
@@ -3425,7 +3425,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             }
             n += 1;
         }
-        if (*op_array).last_live_range != 0 && dump_flags & ZEND_DUMP_LIVE_RANGES as uint32_t != 0 {
+        if crate::zend_type_core::value_is_nonzero((*op_array).last_live_range) && dump_flags & ZEND_DUMP_LIVE_RANGES as uint32_t != 0 {
             fprintf(
                 stderr,
                 b"LIVE RANGES:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3481,7 +3481,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
                 i_0 += 1;
             }
         }
-        if (*op_array).last_try_catch != 0 {
+        if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
             fprintf(
                 stderr,
                 b"EXCEPTION TABLE:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3548,7 +3548,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             );
             opline_0 = opline_0.offset(1);
         }
-        if (*op_array).last_live_range != 0 && dump_flags & ZEND_DUMP_LIVE_RANGES as uint32_t != 0 {
+        if crate::zend_type_core::value_is_nonzero((*op_array).last_live_range) && dump_flags & ZEND_DUMP_LIVE_RANGES as uint32_t != 0 {
             fprintf(
                 stderr,
                 b"LIVE RANGES:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3604,7 +3604,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
                 i_2 += 1;
             }
         }
-        if (*op_array).last_try_catch != 0 {
+        if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
             fprintf(
                 stderr,
                 b"EXCEPTION TABLE:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3827,7 +3827,7 @@ pub unsafe extern "C" fn zend_dump_phi_placement(
                 );
             }
             loop {
-                if first != 0 {
+                if crate::zend_type_core::value_is_nonzero(first) {
                     first = 0 as ::core::ffi::c_int;
                 } else {
                     fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);

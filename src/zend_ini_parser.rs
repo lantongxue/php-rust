@@ -4002,7 +4002,7 @@ unsafe extern "C" fn ini_parse() -> ::core::ffi::c_int {
                                 yyn = -yyn;
                                 current_block = 7308836423429800257;
                             } else {
-                                if yyerrstatus != 0 {
+                                if crate::zend_type_core::value_is_nonzero(yyerrstatus) {
                                     yyerrstatus -= 1;
                                 }
                                 yystate = yyn as yy_state_fast_t;

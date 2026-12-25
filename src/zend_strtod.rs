@@ -1258,7 +1258,7 @@ unsafe extern "C" fn multadd(
             break;
         }
     }
-    if carry != 0 {
+    if crate::zend_type_core::value_is_nonzero(carry) {
         if wds >= (*b).maxwds {
             b1 = Balloc((*b).k + 1 as ::core::ffi::c_int);
             memcpy(
@@ -1461,7 +1461,7 @@ unsafe extern "C" fn mult(
         let fresh30 = xb;
         xb = xb.offset(1);
         y = *fresh30;
-        if y != 0 {
+        if crate::zend_type_core::value_is_nonzero(y) {
             x = xa;
             xc = xc0;
             carry = 0 as ::core::ffi::c_ulonglong;
@@ -1517,7 +1517,7 @@ unsafe extern "C" fn pow5mult(
         125 as ::core::ffi::c_int,
     ];
     i = k & 3 as ::core::ffi::c_int;
-    if i != 0 {
+    if crate::zend_type_core::value_is_nonzero(i) {
         b = multadd(
             b,
             p05[(i - 1 as ::core::ffi::c_int) as usize],
@@ -1590,7 +1590,7 @@ unsafe extern "C" fn lshift(
     x = &raw mut (*b).x as *mut uint32_t;
     xe = x.offset((*b).wds as isize);
     k &= 0x1f as ::core::ffi::c_int;
-    if k != 0 {
+    if crate::zend_type_core::value_is_nonzero(k) {
         k1 = 32 as ::core::ffi::c_int - k;
         z = 0 as uint32_t;
         loop {
@@ -1637,7 +1637,7 @@ unsafe extern "C" fn cmp(
     i = (*a).wds;
     j = (*b).wds;
     i -= j;
-    if i != 0 {
+    if crate::zend_type_core::value_is_nonzero(i) {
         return i;
     }
     xa0 = &raw mut (*a).x as *mut uint32_t;
@@ -1782,7 +1782,7 @@ unsafe extern "C" fn b2d(
             0 as uint32_t
         };
         k -= Ebits;
-        if k != 0 {
+        if crate::zend_type_core::value_is_nonzero(k) {
             d.L[1 as ::core::ffi::c_int as usize] = Exp_1 as uint32_t | y << k
                 | z >> 32 as ::core::ffi::c_int - k;
             y = if xa > xa0 {
@@ -1817,13 +1817,13 @@ unsafe extern "C" fn d2b(
     z = (*d).L[1 as ::core::ffi::c_int as usize] & Frac_mask as uint32_t;
     (*d).L[1 as ::core::ffi::c_int as usize] &= 0x7fffffff as uint32_t;
     de = ((*d).L[1 as ::core::ffi::c_int as usize] >> Exp_shift) as ::core::ffi::c_int;
-    if de != 0 {
+    if crate::zend_type_core::value_is_nonzero(de) {
         z |= Exp_msk1 as uint32_t;
     }
     y = (*d).L[0 as ::core::ffi::c_int as usize];
-    if y != 0 {
+    if crate::zend_type_core::value_is_nonzero(y) {
         k = lo0bits(&raw mut y);
-        if k != 0 {
+        if crate::zend_type_core::value_is_nonzero(k) {
             *x.offset(0 as ::core::ffi::c_int as isize) = y
                 | z << 32 as ::core::ffi::c_int - k;
             z >>= k;
@@ -1845,7 +1845,7 @@ unsafe extern "C" fn d2b(
         i = (*b).wds;
         k += 32 as ::core::ffi::c_int;
     }
-    if de != 0 {
+    if crate::zend_type_core::value_is_nonzero(de) {
         *e = de - Bias - (P - 1 as ::core::ffi::c_int) + k;
         *bits = P - k;
     } else {
@@ -1958,7 +1958,7 @@ unsafe extern "C" fn quorem(
     bx = &raw mut (*b).x as *mut uint32_t;
     bxe = bx.offset(n as isize);
     q = (*bxe).wrapping_div((*sxe).wrapping_add(1 as uint32_t));
-    if q != 0 {
+    if crate::zend_type_core::value_is_nonzero(q) {
         borrow = 0 as ::core::ffi::c_ulonglong;
         carry = 0 as ::core::ffi::c_ulonglong;
         loop {
@@ -2137,7 +2137,7 @@ unsafe extern "C" fn bigcomp(
         let fresh61 = i;
         i = i + 1;
         dd = *s0.offset(fresh61 as isize) as ::core::ffi::c_int - '0' as i32 - dig;
-        if dd != 0 {
+        if crate::zend_type_core::value_is_nonzero(dd) {
             current_block = 11728910710048678347;
             break;
         }
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn bigcomp(
                 j = j + 1;
                 dd = *s0.offset(fresh63 as isize) as ::core::ffi::c_int - '0' as i32
                     - dig;
-                if dd != 0 {
+                if crate::zend_type_core::value_is_nonzero(dd) {
                     current_block = 11728910710048678347;
                     break;
                 }
@@ -2203,7 +2203,7 @@ unsafe extern "C" fn bigcomp(
     }
     Bfree(b);
     Bfree(d);
-    if speccase != 0 {
+    if crate::zend_type_core::value_is_nonzero(speccase) {
         if dd <= 0 as ::core::ffi::c_int {
             (*rv).d = 0.0f64;
         }
@@ -2216,7 +2216,7 @@ unsafe extern "C" fn bigcomp(
             }
         } else {
             if dd > 0 as ::core::ffi::c_int {
-                if dsign != 0 {
+                if crate::zend_type_core::value_is_nonzero(dsign) {
                     current_block = 13861577757973400115;
                 } else {
                     current_block = 12961834331865314435;
@@ -2252,7 +2252,7 @@ unsafe extern "C" fn bigcomp(
                 match current_block {
                     12961834331865314435 => {}
                     _ => {
-                        if dsign != 0 {
+                        if crate::zend_type_core::value_is_nonzero(dsign) {
                             current_block = 13861577757973400115;
                         } else {
                             current_block = 12693251684698060229;
@@ -2485,7 +2485,7 @@ pub unsafe extern "C" fn zend_strtod(
                                         _ => {
                                             nz += 1;
                                             c -= '0' as i32;
-                                            if c != 0 {
+                                            if crate::zend_type_core::value_is_nonzero(c) {
                                                 nf += nz;
                                                 i = 1 as ::core::ffi::c_int;
                                                 while i < nz {
@@ -2581,7 +2581,7 @@ pub unsafe extern "C" fn zend_strtod(
                                     } else {
                                         e = L as ::core::ffi::c_int;
                                     }
-                                    if esign != 0 {
+                                    if crate::zend_type_core::value_is_nonzero(esign) {
                                         e = -e;
                                     }
                                 } else {
@@ -2656,11 +2656,11 @@ pub unsafe extern "C" fn zend_strtod(
                                         bc.scale = 0 as ::core::ffi::c_int;
                                         if e1 > 0 as ::core::ffi::c_int {
                                             i = e1 & 15 as ::core::ffi::c_int;
-                                            if i != 0 {
+                                            if crate::zend_type_core::value_is_nonzero(i) {
                                                 rv.d *= tens[i as usize];
                                             }
                                             e1 &= !(15 as ::core::ffi::c_int);
-                                            if e1 != 0 {
+                                            if crate::zend_type_core::value_is_nonzero(e1) {
                                                 if e1 > DBL_MAX_10_EXP {
                                                     current_block = 2395852607639144691;
                                                 } else {
@@ -2703,11 +2703,11 @@ pub unsafe extern "C" fn zend_strtod(
                                         } else if e1 < 0 as ::core::ffi::c_int {
                                             e1 = -e1;
                                             i = e1 & 15 as ::core::ffi::c_int;
-                                            if i != 0 {
+                                            if crate::zend_type_core::value_is_nonzero(i) {
                                                 rv.d /= tens[i as usize];
                                             }
                                             e1 >>= 4 as ::core::ffi::c_int;
-                                            if e1 != 0 {
+                                            if crate::zend_type_core::value_is_nonzero(e1) {
                                                 if e1 >= (1 as ::core::ffi::c_int) << n_bigtens {
                                                     current_block = 10045522243039434087;
                                                 } else {
@@ -2722,7 +2722,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                         j += 1;
                                                         e1 >>= 1 as ::core::ffi::c_int;
                                                     }
-                                                    if bc.scale != 0
+                                                    if crate::zend_type_core::value_is_nonzero(bc.scale)
                                                         && {
                                                             j = ((2 as ::core::ffi::c_int * P + 1 as ::core::ffi::c_int)
                                                                 as uint32_t)
@@ -2911,7 +2911,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                     (*delta).sign = 0 as ::core::ffi::c_int;
                                                     i = cmp(delta, bs);
                                                     if bc.nd > nd && i <= 0 as ::core::ffi::c_int {
-                                                        if bc.dsign != 0 {
+                                                        if crate::zend_type_core::value_is_nonzero(bc.dsign) {
                                                             req_bigcomp = 1 as ::core::ffi::c_int;
                                                             current_block = 11165373645405170214;
                                                             break;
@@ -2920,7 +2920,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                         }
                                                     }
                                                     if i < 0 as ::core::ffi::c_int {
-                                                        if bc.dsign != 0
+                                                        if crate::zend_type_core::value_is_nonzero(bc.dsign)
                                                             || rv.L[0 as ::core::ffi::c_int as usize] != 0
                                                             || rv.L[1 as ::core::ffi::c_int as usize]
                                                                 & Bndry_mask as uint32_t != 0
@@ -2946,11 +2946,11 @@ pub unsafe extern "C" fn zend_strtod(
                                                         }
                                                         current_block = 13132612089906370832;
                                                     } else if i == 0 as ::core::ffi::c_int {
-                                                        if bc.dsign != 0 {
+                                                        if crate::zend_type_core::value_is_nonzero(bc.dsign) {
                                                             if rv.L[1 as ::core::ffi::c_int as usize]
                                                                 & Bndry_mask1 as uint32_t == Bndry_mask1 as uint32_t
                                                                 && rv.L[0 as ::core::ffi::c_int as usize]
-                                                                    == (if bc.scale != 0
+                                                                    == (if crate::zend_type_core::value_is_nonzero(bc.scale)
                                                                         && {
                                                                             y = rv.L[1 as ::core::ffi::c_int as usize]
                                                                                 & Exp_mask as uint32_t;
@@ -2995,7 +2995,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                         match current_block {
                                                             13132612089906370832 => {}
                                                             _ => {
-                                                                if Lsb1 != 0 {
+                                                                if crate::zend_type_core::value_is_nonzero(Lsb1) {
                                                                     if rv.L[1 as ::core::ffi::c_int as usize] & Lsb1 == 0 {
                                                                         current_block = 11165373645405170214;
                                                                         break;
@@ -3005,7 +3005,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                                     current_block = 11165373645405170214;
                                                                     break;
                                                                 }
-                                                                if bc.dsign != 0 {
+                                                                if crate::zend_type_core::value_is_nonzero(bc.dsign) {
                                                                     rv.d += sulp(&raw mut rv, &raw mut bc);
                                                                 } else {
                                                                     rv.d -= sulp(&raw mut rv, &raw mut bc);
@@ -3033,7 +3033,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                             ::core::ffi::c_double,
                                                         >(&aadj as *const ::core::ffi::c_double) <= 2.0f64
                                                         {
-                                                            if bc.dsign != 0 {
+                                                            if crate::zend_type_core::value_is_nonzero(bc.dsign) {
                                                                 ::core::ptr::write_volatile(
                                                                     &mut aadj1 as *mut ::core::ffi::c_double,
                                                                     1.0f64,
@@ -3097,7 +3097,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                             );
                                                             ::core::ptr::write_volatile(
                                                                 &mut aadj1 as *mut ::core::ffi::c_double,
-                                                                if bc.dsign != 0 { aadj } else { -aadj },
+                                                                if crate::zend_type_core::value_is_nonzero(bc.dsign) { aadj } else { -aadj },
                                                             );
                                                             if 1i32 == 0 as ::core::ffi::c_int {
                                                                 ::core::ptr::write_volatile(
@@ -3143,7 +3143,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                                 current_block = 958128786106592581;
                                                             }
                                                         } else {
-                                                            if bc.scale != 0
+                                                            if crate::zend_type_core::value_is_nonzero(bc.scale)
                                                                 && y <= (2 as ::core::ffi::c_int * P * Exp_msk1) as uint32_t
                                                             {
                                                                 if aadj
@@ -3159,7 +3159,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                                     );
                                                                     ::core::ptr::write_volatile(
                                                                         &mut aadj1 as *mut ::core::ffi::c_double,
-                                                                        if bc.dsign != 0 { aadj } else { -aadj },
+                                                                        if crate::zend_type_core::value_is_nonzero(bc.dsign) { aadj } else { -aadj },
                                                                     );
                                                                 }
                                                                 aadj2.d = aadj1;
@@ -3203,7 +3203,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                                                 >(&aadj as *const ::core::ffi::c_double)
                                                                                     - L as ::core::ffi::c_double,
                                                                             );
-                                                                            if bc.dsign != 0
+                                                                            if crate::zend_type_core::value_is_nonzero(bc.dsign)
                                                                                 || rv.L[0 as ::core::ffi::c_int as usize] != 0
                                                                                 || rv.L[1 as ::core::ffi::c_int as usize]
                                                                                     & Bndry_mask as uint32_t != 0
@@ -3233,7 +3233,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                     }
                                                     match current_block {
                                                         13132612089906370832 => {
-                                                            if bc.scale != 0 {
+                                                            if crate::zend_type_core::value_is_nonzero(bc.scale) {
                                                                 L = (rv.L[1 as ::core::ffi::c_int as usize]
                                                                     & Exp_mask as uint32_t) as int32_t;
                                                                 if L
@@ -3281,7 +3281,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                         Bfree(bs);
                                                         Bfree(bd0);
                                                         Bfree(delta);
-                                                        if req_bigcomp != 0 {
+                                                        if crate::zend_type_core::value_is_nonzero(req_bigcomp) {
                                                             bd0 = ::core::ptr::null_mut::<_zend_strtod_bigint>();
                                                             bc.e0 += nz1;
                                                             bigcomp(&raw mut rv, s0, &raw mut bc);
@@ -3301,7 +3301,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                             10045522243039434087 => {}
                                                             2395852607639144691 => {}
                                                             _ => {
-                                                                if bc.scale != 0 {
+                                                                if crate::zend_type_core::value_is_nonzero(bc.scale) {
                                                                     rv0.L[1 as ::core::ffi::c_int as usize] = (Exp_1
                                                                         - 2 as ::core::ffi::c_int * P * Exp_msk1) as uint32_t;
                                                                     rv0.L[0 as ::core::ffi::c_int as usize] = 0 as uint32_t;
@@ -3358,7 +3358,7 @@ pub unsafe extern "C" fn zend_strtod(
     if crate::zend_type_core::ptr_is_present(se.is_null()) {
         *se = s as *mut ::core::ffi::c_char;
     }
-    return if sign != 0 { -rv.d } else { rv.d };
+    return if crate::zend_type_core::value_is_nonzero(sign) { -rv.d } else { rv.d };
 }
 unsafe extern "C" fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
     let mut j: ::core::ffi::c_int = 0;
@@ -3524,7 +3524,7 @@ pub unsafe extern "C" fn zend_dtoa(
     b = d2b(&raw mut u, &raw mut be, &raw mut bbits);
     i = (u.L[1 as ::core::ffi::c_int as usize] >> Exp_shift1
         & (Exp_mask >> Exp_shift1) as uint32_t) as ::core::ffi::c_int;
-    if i != 0 {
+    if crate::zend_type_core::value_is_nonzero(i) {
         d2.d = u.d;
         d2.L[1 as ::core::ffi::c_int as usize] &= Frac_mask1 as uint32_t;
         d2.L[1 as ::core::ffi::c_int as usize] |= Exp_11 as uint32_t;
@@ -3635,7 +3635,7 @@ pub unsafe extern "C" fn zend_dtoa(
     }
     s0 = rv_alloc(i);
     s = s0;
-    if ilim >= 0 as ::core::ffi::c_int && ilim <= Quick_max && try_quick != 0 {
+    if ilim >= 0 as ::core::ffi::c_int && ilim <= Quick_max && crate::zend_type_core::value_is_nonzero(try_quick) {
         i = 0 as ::core::ffi::c_int;
         d2.d = u.d;
         k0 = k;
@@ -3649,7 +3649,7 @@ pub unsafe extern "C" fn zend_dtoa(
                 u.d /= bigtens[(n_bigtens - 1 as ::core::ffi::c_int) as usize];
                 ieps += 1;
             }
-            while j != 0 {
+            while crate::zend_type_core::value_is_nonzero(j) {
                 if j & 1 as ::core::ffi::c_int != 0 {
                     ieps += 1;
                     ds *= bigtens[i as usize];
@@ -3660,10 +3660,10 @@ pub unsafe extern "C" fn zend_dtoa(
             u.d /= ds;
         } else {
             j1 = -k;
-            if j1 != 0 {
+            if crate::zend_type_core::value_is_nonzero(j1) {
                 u.d *= tens[(j1 & 0xf as ::core::ffi::c_int) as usize];
                 j = j1 >> 4 as ::core::ffi::c_int;
-                while j != 0 {
+                while crate::zend_type_core::value_is_nonzero(j) {
                     if j & 1 as ::core::ffi::c_int != 0 {
                         ieps += 1;
                         u.d *= bigtens[i as usize];
@@ -3673,7 +3673,7 @@ pub unsafe extern "C" fn zend_dtoa(
                 }
             }
         }
-        if k_check != 0 && u.d < 1.0f64 && ilim > 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::value_is_nonzero(k_check) && u.d < 1.0f64 && ilim > 0 as ::core::ffi::c_int {
             if ilim1 <= 0 as ::core::ffi::c_int {
                 current_block = 10836278028507960697;
             } else {
@@ -3705,7 +3705,7 @@ pub unsafe extern "C" fn zend_dtoa(
                     } else {
                         current_block = 10836278028507960697;
                     }
-                } else if leftright != 0 {
+                } else if crate::zend_type_core::value_is_nonzero(leftright) {
                     eps.d = 0.5f64 / tens[(ilim - 1 as ::core::ffi::c_int) as usize]
                         - eps.d;
                     if k0 < 0 as ::core::ffi::c_int && j1 >= 307 as ::core::ffi::c_int {
@@ -3719,7 +3719,7 @@ pub unsafe extern "C" fn zend_dtoa(
                         eps1.d *= tens[(j1 & 0xf as ::core::ffi::c_int) as usize];
                         i = 0 as ::core::ffi::c_int;
                         j = j1 - 256 as ::core::ffi::c_int >> 4 as ::core::ffi::c_int;
-                        while j != 0 {
+                        while crate::zend_type_core::value_is_nonzero(j) {
                             if j & 1 as ::core::ffi::c_int != 0 {
                                 eps1.d *= bigtens[i as usize];
                             }
@@ -3857,8 +3857,8 @@ pub unsafe extern "C" fn zend_dtoa(
                 m5 = b5;
                 mlo = ::core::ptr::null_mut::<_zend_strtod_bigint>();
                 mhi = mlo;
-                if leftright != 0 {
-                    i = if denorm != 0 {
+                if crate::zend_type_core::value_is_nonzero(leftright) {
+                    i = if crate::zend_type_core::value_is_nonzero(denorm) {
                         be
                             + (Bias + (P - 1 as ::core::ffi::c_int)
                                 - 1 as ::core::ffi::c_int + 1 as ::core::ffi::c_int)
@@ -3876,7 +3876,7 @@ pub unsafe extern "C" fn zend_dtoa(
                     s2 -= i;
                 }
                 if b5 > 0 as ::core::ffi::c_int {
-                    if leftright != 0 {
+                    if crate::zend_type_core::value_is_nonzero(leftright) {
                         if m5 > 0 as ::core::ffi::c_int {
                             mhi = pow5mult(mhi, m5);
                             b1 = mult(mhi, b);
@@ -3884,7 +3884,7 @@ pub unsafe extern "C" fn zend_dtoa(
                             b = b1;
                         }
                         j = b5 - m5;
-                        if j != 0 {
+                        if crate::zend_type_core::value_is_nonzero(j) {
                             b = pow5mult(b, j);
                         }
                     } else {
@@ -3896,7 +3896,7 @@ pub unsafe extern "C" fn zend_dtoa(
                     S = pow5mult(S, s5);
                 }
                 spec_case = 0 as ::core::ffi::c_int;
-                if mode < 2 as ::core::ffi::c_int || leftright != 0 {
+                if mode < 2 as ::core::ffi::c_int || crate::zend_type_core::value_is_nonzero(leftright) {
                     if u.L[0 as ::core::ffi::c_int as usize] == 0
                         && u.L[1 as ::core::ffi::c_int as usize] & Bndry_mask as uint32_t
                             == 0
@@ -3918,7 +3918,7 @@ pub unsafe extern "C" fn zend_dtoa(
                 if s2 > 0 as ::core::ffi::c_int {
                     S = lshift(S, s2);
                 }
-                if k_check != 0 {
+                if crate::zend_type_core::value_is_nonzero(k_check) {
                     if cmp(b, S) < 0 as ::core::ffi::c_int {
                         k -= 1;
                         b = multadd(
@@ -3926,7 +3926,7 @@ pub unsafe extern "C" fn zend_dtoa(
                             10 as ::core::ffi::c_int,
                             0 as ::core::ffi::c_int,
                         );
-                        if leftright != 0 {
+                        if crate::zend_type_core::value_is_nonzero(leftright) {
                             mhi = multadd(
                                 mhi,
                                 10 as ::core::ffi::c_int,
@@ -3955,12 +3955,12 @@ pub unsafe extern "C" fn zend_dtoa(
                         current_block = 1304847908531748313;
                     }
                 } else {
-                    if leftright != 0 {
+                    if crate::zend_type_core::value_is_nonzero(leftright) {
                         if m2 > 0 as ::core::ffi::c_int {
                             mhi = lshift(mhi, m2);
                         }
                         mlo = mhi;
-                        if spec_case != 0 {
+                        if crate::zend_type_core::value_is_nonzero(spec_case) {
                             mhi = Balloc((*mhi).k);
                             memcpy(
                                 &raw mut (*mhi).sign as *mut ::core::ffi::c_char
@@ -3983,7 +3983,7 @@ pub unsafe extern "C" fn zend_dtoa(
                             dig = quorem(b, S) + '0' as i32;
                             j = cmp(b, mlo);
                             delta = diff(S, mhi);
-                            j1 = if (*delta).sign != 0 {
+                            j1 = if crate::zend_type_core::value_is_nonzero((*delta).sign) {
                                 1 as ::core::ffi::c_int
                             } else {
                                 cmp(b, delta)
@@ -4256,7 +4256,7 @@ pub unsafe extern "C" fn zend_hex_strtod(
         let fresh66 = s;
         s = s.offset(1);
         c = *fresh66;
-        if !(c != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(c)) {
             break;
         }
         if c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32
@@ -4281,7 +4281,7 @@ pub unsafe extern "C" fn zend_hex_strtod(
             + c as ::core::ffi::c_int as ::core::ffi::c_double;
     }
     if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
-        *endptr = if any != 0 {
+        *endptr = if crate::zend_type_core::value_is_nonzero(any) {
             s.offset(-(1 as ::core::ffi::c_int as isize))
         } else {
             str
@@ -4310,7 +4310,7 @@ pub unsafe extern "C" fn zend_oct_strtod(
         let fresh67 = s;
         s = s.offset(1);
         c = *fresh67;
-        if !(c != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(c)) {
             break;
         }
         if (c as ::core::ffi::c_int) < '0' as i32 || c as ::core::ffi::c_int > '7' as i32
@@ -4323,7 +4323,7 @@ pub unsafe extern "C" fn zend_oct_strtod(
         any = 1 as ::core::ffi::c_int;
     }
     if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
-        *endptr = if any != 0 {
+        *endptr = if crate::zend_type_core::value_is_nonzero(any) {
             s.offset(-(1 as ::core::ffi::c_int as isize))
         } else {
             str
@@ -4353,7 +4353,7 @@ pub unsafe extern "C" fn zend_bin_strtod(
         let fresh68 = s;
         s = s.offset(1);
         c = *fresh68;
-        if !(c != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(c)) {
             break;
         }
         if !('0' as i32 == c as ::core::ffi::c_int
@@ -4367,7 +4367,7 @@ pub unsafe extern "C" fn zend_bin_strtod(
         any = 1 as ::core::ffi::c_int;
     }
     if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
-        *endptr = (if any != 0 {
+        *endptr = (if crate::zend_type_core::value_is_nonzero(any) {
             s.offset(-(1 as ::core::ffi::c_int as isize))
         } else {
             str

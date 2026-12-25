@@ -2019,7 +2019,7 @@ pub unsafe extern "C" fn zend_fiber_switch_unblock() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_fiber_switch_blocked() -> bool {
-    return zend_fiber_switch_blocking != 0;
+    return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_fiber_init_context(

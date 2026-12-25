@@ -1302,7 +1302,7 @@ pub unsafe extern "C" fn zend_highlight(
             &raw mut token,
             ::core::ptr::null_mut::<zend_parser_stack_elem>(),
         );
-        if !(token_type != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(token_type)) {
             break;
         }
         match crate::zend_highlight_core::highlight_class(token_type) {
@@ -1383,7 +1383,7 @@ pub unsafe extern "C" fn zend_strip() {
             &raw mut token,
             ::core::ptr::null_mut::<zend_parser_stack_elem>(),
         );
-        if !(token_type != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(token_type)) {
             break;
         }
         match crate::zend_highlight_core::strip_action(token_type) {

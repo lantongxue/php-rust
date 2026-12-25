@@ -2627,7 +2627,7 @@ unsafe extern "C" fn zend_user_it_get_iterator(
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
     let mut iterator: *mut zend_user_iterator = ::core::ptr::null_mut::<zend_user_iterator>();
-    if by_ref != 0 {
+    if crate::zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -2780,7 +2780,7 @@ unsafe extern "C" fn zend_implement_traversable(
     if (*class_type).ce_flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0 {
         return SUCCESS as ::core::ffi::c_int;
     }
-    if (*class_type).num_interfaces != 0 {
+    if crate::zend_type_core::value_is_nonzero((*class_type).num_interfaces) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*class_type).num_interfaces {
             if *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_aggregate

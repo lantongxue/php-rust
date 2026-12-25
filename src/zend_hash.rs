@@ -1304,7 +1304,7 @@ pub unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -6972,7 +6972,7 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
             current_block = 1847472278776910194;
         }
     } else {
-        if flag & HASH_ADD_NEW as uint32_t == 0 as uint32_t || ZEND_DEBUG != 0 {
+        if flag & HASH_ADD_NEW as uint32_t == 0 as uint32_t || crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) {
             p = zend_hash_find_bucket(ht, key);
             if crate::zend_type_core::ptr_is_present(p.is_null()) {
                 let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -7509,7 +7509,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
             current_block = 14648606000749551097;
         }
     } else {
-        if flag & HASH_ADD_NEW as uint32_t == 0 as uint32_t || ZEND_DEBUG != 0 {
+        if flag & HASH_ADD_NEW as uint32_t == 0 as uint32_t || crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) {
             p = zend_hash_index_find_bucket(ht, h);
             if crate::zend_type_core::ptr_is_present(p.is_null()) {
                 if flag & HASH_LOOKUP as uint32_t != 0 {
@@ -8866,7 +8866,7 @@ pub unsafe extern "C" fn zend_hash_index_del(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_hash_destroy(mut ht: *mut HashTable) {
-    if (*ht).nNumUsed != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             if (*ht).pDestructor.is_some() {
                 let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked as *mut zval;
@@ -9012,7 +9012,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
         gc_remove_from_buffer(_p);
     }
     (*ht).gc.u.type_info = GC_NULL as uint32_t;
-    if (*ht).nNumUsed != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if ((*ht).pDestructor != Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -9181,7 +9181,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_hash_clean(mut ht: *mut HashTable) {
-    if (*ht).nNumUsed != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked as *mut zval;
             let mut end: *mut zval = zv.offset((*ht).nNumUsed as isize);
@@ -9345,7 +9345,7 @@ pub unsafe extern "C" fn zend_hash_clean(mut ht: *mut HashTable) {
 pub unsafe extern "C" fn zend_symtable_clean(mut ht: *mut HashTable) {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut end: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
-    if (*ht).nNumUsed != 0 {
+    if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         p = (*ht).c2rust_unnamed.arData;
         end = p.offset((*ht).nNumUsed as isize);
         if (*ht).u.flags & (HASH_FLAG_PACKED | HASH_FLAG_STATIC_KEYS) as uint32_t != 0 as uint32_t {
@@ -13043,7 +13043,7 @@ pub unsafe extern "C" fn zend_hash_minmax(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
-                if flag != 0 {
+                if crate::zend_type_core::value_is_nonzero(flag) {
                     if compar.expect("non-null function pointer")(
                         res as *const ::core::ffi::c_void,
                         zv as *const ::core::ffi::c_void,
@@ -13083,7 +13083,7 @@ pub unsafe extern "C" fn zend_hash_minmax(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
-                if flag != 0 {
+                if crate::zend_type_core::value_is_nonzero(flag) {
                     if compar.expect("non-null function pointer")(
                         res as *const ::core::ffi::c_void,
                         &raw mut (*p).val as *const ::core::ffi::c_void,

@@ -6817,7 +6817,7 @@ unsafe extern "C" fn zend_emit_op_tmp(
 }
 unsafe extern "C" fn zend_emit_tick() {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if (*compiler_globals.active_op_array).last != 0
+    if crate::zend_type_core::value_is_nonzero((*compiler_globals.active_op_array).last)
         && (*(*compiler_globals.active_op_array).opcodes.offset(
             (*compiler_globals.active_op_array)
                 .last
@@ -8230,7 +8230,7 @@ unsafe extern "C" fn zend_compile_list_assign(
     let mut i: uint32_t = 0;
     let mut has_elems: bool = crate::zend_type_core::c_bool_is_true(0);
     let mut is_keyed: bool = list_is_keyed(list);
-    if (*list).children != 0
+    if crate::zend_type_core::value_is_nonzero((*list).children)
         && (*expr_node).op_type as ::core::ffi::c_int == IS_CONST
         && zval_get_type(&raw mut (*expr_node).u.constant) as ::core::ffi::c_int == IS_STRING
     {
@@ -8334,7 +8334,7 @@ unsafe extern "C" fn zend_compile_list_assign(
                 if dim_node.op_type as ::core::ffi::c_int == IS_CONST {
                     zend_handle_numeric_dim(opline, &raw mut dim_node);
                 }
-                if (*elem_ast).attr != 0 {
+                if crate::zend_type_core::value_is_nonzero((*elem_ast).attr) {
                     zend_emit_op(
                         &raw mut fetch_result,
                         ZEND_MAKE_REF as uint8_t,
@@ -8349,7 +8349,7 @@ unsafe extern "C" fn zend_compile_list_assign(
                         &raw mut fetch_result,
                         (*var_ast).attr,
                     );
-                } else if (*elem_ast).attr != 0 {
+                } else if crate::zend_type_core::value_is_nonzero((*elem_ast).attr) {
                     zend_emit_assign_ref_znode(var_ast, &raw mut fetch_result);
                 } else {
                     zend_emit_assign_znode(var_ast, &raw mut fetch_result);
@@ -12740,7 +12740,7 @@ pub unsafe extern "C" fn zend_resolve_goto_label(
         if (*elem).try_op > opnum {
             break;
         }
-        if (*elem).finally_op != 0
+        if crate::zend_type_core::value_is_nonzero((*elem).finally_op)
             && opnum < (*elem).finally_op.wrapping_sub(1 as uint32_t)
             && ((*dest).opline_num > (*elem).finally_end || (*dest).opline_num < (*elem).try_op)
         {
@@ -12760,7 +12760,7 @@ pub unsafe extern "C" fn zend_resolve_goto_label(
     loop {
         let fresh37 = remove_oplines;
         remove_oplines = remove_oplines - 1;
-        if !(fresh37 != 0) {
+        if !(crate::zend_type_core::value_is_nonzero(fresh37)) {
             break;
         }
         opline = opline.offset(-1);
@@ -15384,7 +15384,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
                 }
                 let mut type_mask_overlap: uint32_t =
                     type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t & single_type_mask;
-                if type_mask_overlap != 0 {
+                if crate::zend_type_core::value_is_nonzero(type_mask_overlap) {
                     let mut overlap_type: zend_type = zend_type {
                         ptr: NULL,
                         type_mask: type_mask_overlap,
@@ -15451,7 +15451,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
             }
             i = i.wrapping_add(1);
         }
-        if (*type_list).num_types != 0 {
+        if crate::zend_type_core::value_is_nonzero((*type_list).num_types) {
             let mut list_0: *mut zend_type_list = zend_arena_alloc(
                 &raw mut compiler_globals.arena,
                 (::core::mem::size_of::<zend_type_list>() as size_t).wrapping_add(
@@ -16092,7 +16092,7 @@ unsafe extern "C" fn zend_compile_params(
     let mut i: uint32_t = 0;
     let mut op_array: *mut zend_op_array = compiler_globals.active_op_array;
     let mut arg_infos: *mut zend_arg_info = ::core::ptr::null_mut::<zend_arg_info>();
-    if crate::zend_type_core::ptr_is_present(return_type_ast.is_null()) || fallback_return_type != 0 {
+    if crate::zend_type_core::ptr_is_present(return_type_ast.is_null()) || crate::zend_type_core::value_is_nonzero(fallback_return_type) {
         arg_infos = _safe_emalloc(
             ::core::mem::size_of::<zend_arg_info>() as size_t,
             (*list).children.wrapping_add(1 as uint32_t) as size_t,
@@ -16222,7 +16222,7 @@ unsafe extern "C" fn zend_compile_params(
             & ZEND_PARAM_VARIADIC
             != 0 as ::core::ffi::c_int;
         let mut property_flags: uint32_t = (*param_ast_0).attr as uint32_t & promotion_flags;
-        let mut is_promoted: bool = property_flags != 0 || crate::zend_type_core::ptr_is_present(hooks_ast.is_null());
+        let mut is_promoted: bool = crate::zend_type_core::value_is_nonzero(property_flags) || crate::zend_type_core::ptr_is_present(hooks_ast.is_null());
         compiler_globals.zend_lineno = (*param_ast_0).lineno as ::core::ffi::c_int;
         let mut var_node: znode = _znode {
             op_type: 0,
@@ -16602,7 +16602,7 @@ unsafe extern "C" fn zend_compile_params(
         let mut is_ref_0: bool =
             (*param_ast_1).attr as ::core::ffi::c_int & ZEND_PARAM_REF != 0 as ::core::ffi::c_int;
         let mut flags: uint32_t = (*param_ast_1).attr as uint32_t & promotion_flags;
-        let mut is_promoted_0: bool = flags != 0 || crate::zend_type_core::ptr_is_present(hooks_ast_0.is_null());
+        let mut is_promoted_0: bool = crate::zend_type_core::value_is_nonzero(flags) || crate::zend_type_core::ptr_is_present(hooks_ast_0.is_null());
         if is_promoted_0 {
             compiler_globals.zend_lineno = (*param_ast_1).lineno as ::core::ffi::c_int;
             let mut name_0: *mut zend_string = zend_ast_get_str(
@@ -16920,7 +16920,7 @@ unsafe extern "C" fn zend_compile_closure_uses(mut ast: *mut zend_ast) {
             i_0 += 1;
         }
         compiler_globals.zend_lineno = zend_ast_get_lineno(var_ast) as ::core::ffi::c_int;
-        if (*var_ast).attr != 0 {
+        if crate::zend_type_core::value_is_nonzero((*var_ast).attr) {
             mode |= ZEND_BIND_REF as uint32_t;
         }
         zend_compile_static_var_common(var_name, &raw mut zv, mode);
@@ -22640,7 +22640,7 @@ unsafe extern "C" fn zend_compile_array(mut result: *mut znode, mut ast: *mut ze
         } else {
             key_ast = *(&raw mut (*elem_ast).child as *mut *mut zend_ast)
                 .offset(1 as ::core::ffi::c_int as isize);
-            by_ref = (*elem_ast).attr != 0;
+            by_ref = crate::zend_type_core::value_is_nonzero((*elem_ast).attr);
             if crate::zend_type_core::ptr_is_present(key_ast.is_null()) {
                 zend_compile_expr(&raw mut key_node, key_ast);
                 zend_handle_numeric_op(&raw mut key_node);
@@ -23822,7 +23822,7 @@ unsafe extern "C" fn zend_compile_stmt(mut ast: *mut zend_ast) {
             zend_do_free(&raw mut result);
         }
     }
-    if compiler_globals.file_context.declarables.ticks != 0 && !zend_is_unticked_stmt(ast) {
+    if crate::zend_type_core::value_is_nonzero(compiler_globals.file_context.declarables.ticks) && !zend_is_unticked_stmt(ast) {
         zend_emit_tick();
     }
 }
@@ -25514,7 +25514,7 @@ unsafe extern "C" fn zend_vm_calc_used_stack(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)

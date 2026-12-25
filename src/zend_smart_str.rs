@@ -1800,7 +1800,7 @@ pub unsafe extern "C" fn smart_str_append_double(
     let mut buf: [::core::ffi::c_char; 1077] = [0; 1077];
     zend_gcvt(
         num,
-        if precision != 0 {
+        if crate::zend_type_core::value_is_nonzero(precision) {
             precision
         } else {
             1 as ::core::ffi::c_int

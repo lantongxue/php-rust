@@ -1362,7 +1362,7 @@ pub unsafe extern "C" fn zend_get_func_info(
     *ce_is_instanceof = 0 as ::core::ffi::c_int != 0;
     if (*callee_func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
         let mut internal_ret: uint32_t = zend_get_internal_func_info(callee_func, call_info, ssa);
-        if internal_ret != 0 {
+        if crate::zend_type_core::value_is_nonzero(internal_ret) {
             return internal_ret;
         }
         ret = zend_get_return_info_from_signature_only(

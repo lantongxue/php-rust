@@ -1297,7 +1297,7 @@ unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -1545,7 +1545,7 @@ pub unsafe extern "C" fn zend_object_dtor_property(mut object: *mut zend_object,
         if (zval_get_type(p) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
-            && (ZEND_DEBUG != 0 || !(*(*p).value.ref_0).sources.ptr.is_null())
+            && (crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) || !(*(*p).value.ref_0).sources.ptr.is_null())
         {
             let mut prop_info: *mut zend_property_info =
                 zend_get_property_info_for_slot_self(object, p);
@@ -2157,7 +2157,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
             if (zval_get_type(dst) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
-                && (ZEND_DEBUG != 0 || !(*(*dst).value.ref_0).sources.ptr.is_null())
+                && (crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) || !(*(*dst).value.ref_0).sources.ptr.is_null())
             {
                 let mut prop_info: *mut zend_property_info =
                     zend_get_property_info_for_slot_self(new_object, dst);

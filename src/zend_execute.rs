@@ -12605,7 +12605,7 @@ unsafe extern "C" fn cleanup_live_vars(
                 let mut var: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                     .offset(var_num as ::core::ffi::c_int as isize)
                     as *mut zval;
-                if catch_op_num != 0 {
+                if crate::zend_type_core::value_is_nonzero(catch_op_num) {
                     let mut final_op: *mut zend_op = (*(*execute_data).func)
                         .op_array
                         .opcodes
@@ -12693,7 +12693,7 @@ unsafe extern "C" fn cleanup_live_vars(
                                     );
                                     let fresh12 = j;
                                     j = j - 1;
-                                    if !(fresh12 != 0) {
+                                    if !(crate::zend_type_core::value_is_nonzero(fresh12)) {
                                         break;
                                     }
                                 }
@@ -43551,7 +43551,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
         skip = 0 as uint32_t;
         result_size = arg_count;
     }
-    if result_size != 0 {
+    if crate::zend_type_core::value_is_nonzero(result_size) {
         (*execute_data).opline = opline as *const zend_op;
         let mut first_extra_arg: uint32_t = (*(*execute_data).func).op_array.num_args;
         ht = (if 0 != 0 {
@@ -122041,7 +122041,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
         skip = 0 as uint32_t;
         result_size = arg_count;
     }
-    if result_size != 0 {
+    if crate::zend_type_core::value_is_nonzero(result_size) {
         (*execute_data).opline = opline as *const zend_op;
         let mut first_extra_arg: uint32_t = (*(*execute_data).func).op_array.num_args;
         ht = (if 0 != 0 {

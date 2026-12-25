@@ -2498,7 +2498,7 @@ unsafe extern "C" fn zend_parse_arg_obj_or_class_name(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -3937,7 +3937,7 @@ pub unsafe extern "C" fn zif_func_get_args(
         return;
     }
     arg_count = (*ex).This.u2.num_args;
-    if arg_count != 0 {
+    if crate::zend_type_core::value_is_nonzero(arg_count) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if arg_count <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -8855,7 +8855,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
 ) -> bool {
     let mut current_block: u64;
     let mut num_args: uint32_t = (*call).This.u2.num_args;
-    if num_args != 0 {
+    if crate::zend_type_core::value_is_nonzero(num_args) {
         let mut i: uint32_t = 0 as uint32_t;
         let mut p: *mut zval = (call as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
@@ -9465,7 +9465,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
         executor_globals.filename_override = filename_override;
         executor_globals.lineno_override = lineno_override;
     }
-    if skip_last != 0 {
+    if crate::zend_type_core::value_is_nonzero(skip_last) {
         last_call = call;
         call = (*call).prev_execute_data;
     }

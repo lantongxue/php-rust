@@ -1740,7 +1740,7 @@ unsafe extern "C" fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_vo
     return -(1 as ::core::ffi::c_int) as size_t;
 }
 unsafe extern "C" fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
-    if (*file_handle).handle.stream.isatty != 0 {
+    if crate::zend_type_core::value_is_nonzero((*file_handle).handle.stream.isatty) {
         return 0 as size_t;
     }
     return (*file_handle)
@@ -1837,7 +1837,7 @@ unsafe extern "C" fn zend_stream_read(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ssize_t {
-    if (*file_handle).handle.stream.isatty != 0 {
+    if crate::zend_type_core::value_is_nonzero((*file_handle).handle.stream.isatty) {
         let mut c: ::core::ffi::c_int = '*' as i32;
         let mut n: size_t = 0;
         n = 0 as size_t;
@@ -1945,7 +1945,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
     if file_size == -(1 as ::core::ffi::c_int) as size_t {
         return FAILURE;
     }
-    if file_size != 0 {
+    if crate::zend_type_core::value_is_nonzero(file_size) {
         let mut read: ssize_t = 0;
         let mut size: size_t = 0 as size_t;
         *buf = _safe_emalloc(1 as size_t, file_size, 32 as size_t) as *mut ::core::ffi::c_char;
@@ -2061,7 +2061,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
             return FAILURE;
         }
         (*file_handle).len = size_0;
-        if size_0 != 0 && remain < ZEND_MMAP_AHEAD as size_t {
+        if crate::zend_type_core::value_is_nonzero(size_0) && remain < ZEND_MMAP_AHEAD as size_t {
             *buf = _safe_erealloc(
                 *buf as *mut ::core::ffi::c_void,
                 size_0,

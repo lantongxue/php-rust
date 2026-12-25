@@ -2779,7 +2779,7 @@ pub unsafe extern "C" fn zend_hooked_object_get_iterator(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).it.funcs = &raw const zend_hooked_object_it_funcs;
-    (*iterator).by_ref = by_ref != 0;
+    (*iterator).by_ref = crate::zend_type_core::value_is_nonzero(by_ref);
     let mut properties: *mut zend_array =
         zho_build_properties_ex(zobj, true_0 != 0, true_0 != 0, false_0 != 0);
     let mut __arr: *mut zend_array = properties;

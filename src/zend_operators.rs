@@ -5648,7 +5648,7 @@ pub unsafe extern "C" fn mod_function(
         zval_ptr_dtor(result as *mut zval);
     }
     // pure-Rust line: long mod in forbid zend_arith_core
-    // (op2_lval != 0 checked above).
+    // (crate::zend_type_core::value_is_nonzero(op2_lval) checked above).
     let mut __z: *mut zval = result;
     (*__z).value.lval = crate::zend_arith_core::mod_long(op1_lval, op2_lval).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
@@ -9040,7 +9040,7 @@ pub unsafe extern "C" fn zendi_smart_strcmp(
         &raw mut (*s2).val as *mut ::core::ffi::c_char,
         (*s2).len,
     );
-    return if strcmp_ret != 0 {
+    return if crate::zend_type_core::value_is_nonzero(strcmp_ret) {
         if strcmp_ret < 0 as ::core::ffi::c_int {
             -(1 as ::core::ffi::c_int)
         } else {
@@ -9279,7 +9279,7 @@ pub unsafe extern "C" fn zend_double_to_str(
         as ::core::ffi::c_int;
     zend_gcvt(
         num,
-        if precision != 0 { precision } else { 1 as ::core::ffi::c_int },
+        if crate::zend_type_core::value_is_nonzero(precision) { precision } else { 1 as ::core::ffi::c_int },
         '.' as i32 as ::core::ffi::c_char,
         'E' as i32 as ::core::ffi::c_char,
         &raw mut buf as *mut ::core::ffi::c_char,

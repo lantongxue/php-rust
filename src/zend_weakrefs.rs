@@ -2792,7 +2792,7 @@ unsafe extern "C" fn zend_weakmap_has_dimension(
     if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if check_empty != 0 {
+    if crate::zend_type_core::value_is_nonzero(check_empty) {
         return i_zend_is_true(zv) as ::core::ffi::c_int;
     }
     return (zval_get_type(zv) as ::core::ffi::c_int != IS_NULL) as ::core::ffi::c_int;
