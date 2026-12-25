@@ -2520,7 +2520,7 @@ unsafe extern "C" fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> boo
     return true_0 != 0;
 }
 unsafe extern "C" fn spl_fixedarray_resize_in_progress(mut array: *const spl_fixedarray) -> bool {
-    return (*array).cached_resize >= 0 as zend_long;
+    return php_zend_type_core::value_is_nonnegative((*array).cached_resize);
 }
 unsafe extern "C" fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
     (*array).size = 0 as zend_long;
@@ -2573,7 +2573,7 @@ unsafe extern "C" fn spl_fixedarray_init(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
-    if size > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(size) {
         if (spl_fixedarray_init_non_empty_struct(array, size) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -2621,7 +2621,7 @@ unsafe extern "C" fn spl_fixedarray_copy_ctor(
     {
         return FAILURE;
     }
-    if size != 0 as zend_long {
+    if php_zend_type_core::value_is_nonzero(size) {
         let mut begin: *mut zval = (*from).elements;
         let mut end: *mut zval = (*from).elements.offset(size as isize);
         spl_fixedarray_copy_range(to, 0 as zend_long, begin, end);
@@ -2662,16 +2662,16 @@ unsafe extern "C" fn spl_fixedarray_resize(
     if size == (*array).size {
         return SUCCESS;
     }
-    if ((*array).cached_resize >= 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (php_zend_type_core::value_is_nonnegative((*array).cached_resize)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*array).cached_resize = size;
         return SUCCESS;
     }
-    if (*array).size == 0 as zend_long {
+    if php_zend_type_core::value_is_zero((*array).size) {
         return spl_fixedarray_init(array, size);
     }
     (*array).cached_resize = size;
-    if size == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(size) {
         spl_fixedarray_dtor(array);
     } else if size > (*array).size {
         let mut elements: *mut zval = (if 1 as ::core::ffi::c_int != 0 {
@@ -2739,7 +2739,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
         ::core::ptr::null_mut::<HashTable>()
     };
     let size: zend_long = (*intern).array.size;
-    if size == 0 as zend_long
+    if php_zend_type_core::value_is_zero(size)
         && (php_zend_type_core::ptr_is_absent(source_properties.is_null()) || zend_hash_num_elements(source_properties) == 0)
     {
         return ::core::ptr::null_mut::<HashTable>();
@@ -3203,7 +3203,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___construct(
     {
         return;
     }
-    if size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3235,7 +3235,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
     let mut intern_ht: *mut HashTable =
         zend_std_get_properties((*execute_data).This.value.obj as *mut zend_object);
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3247,7 +3247,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
     {
         return;
     }
-    if ((*intern).array.size == 0 as zend_long
+    if (php_zend_type_core::value_is_zero((*intern).array.size)
         && !spl_fixedarray_resize_in_progress(&raw mut (*intern).array))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -3271,7 +3271,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
         spl_fixed_array_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut current: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3360,7 +3360,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_0;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_0 = __z_0.offset(1);
@@ -3423,7 +3423,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
     {
         return;
     }
-    if ((*intern).array.size == 0 as zend_long
+    if (php_zend_type_core::value_is_zero((*intern).array.size)
         && !spl_fixedarray_resize_in_progress(&raw mut (*intern).array))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -3468,7 +3468,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_0;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_0 = __z_0.offset(1);
@@ -3558,7 +3558,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_count(
 ) {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_fixedarray_object = ::core::ptr::null_mut::<spl_fixedarray_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3581,7 +3581,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_toArray(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_fixedarray_object = ::core::ptr::null_mut::<spl_fixedarray_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3716,7 +3716,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
                 _p = _p.offset(1);
             }
             tmp = max_index.wrapping_add(1 as zend_ulong) as zend_long;
-            if tmp <= 0 as zend_long {
+            if php_zend_type_core::value_is_nonpositive(tmp) {
                 zend_throw_exception_ex(
                     spl_ce_InvalidArgumentException,
                     0 as zend_long,
@@ -3747,7 +3747,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -3813,7 +3813,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
             ),
         );
         let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked as *mut zval;
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -3861,7 +3861,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_getSize(
 ) {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_fixedarray_object = ::core::ptr::null_mut::<spl_fixedarray_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3895,7 +3895,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_setSize(
     {
         return;
     }
-    if size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4020,7 +4020,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4044,7 +4044,7 @@ unsafe extern "C" fn spl_fixedarray_it_valid(mut iter: *mut zend_object_iterator
     let mut iterator: *mut spl_fixedarray_it = iter as *mut spl_fixedarray_it;
     let mut object: *mut spl_fixedarray_object =
         spl_fixed_array_from_obj((*iter).data.value.obj as *mut zend_object);
-    if (*iterator).current >= 0 as zend_long && (*iterator).current < (*object).array.size {
+    if php_zend_type_core::value_is_nonnegative((*iterator).current) && (*iterator).current < (*object).array.size {
         return SUCCESS;
     }
     return FAILURE;

@@ -6949,7 +6949,7 @@ pub unsafe extern "C" fn zif_pg_query(
     let mut pgsql: *mut PGconn = ::core::ptr::null_mut::<PGconn>();
     let mut pgsql_result: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut status: ExecStatusType = PGRES_EMPTY_QUERY;
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args: uint32_t = 1 as uint32_t;
         let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -7640,7 +7640,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -8521,7 +8521,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -9226,7 +9226,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
         );
         return;
     }
-    if fnum < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(fnum) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -9464,7 +9464,7 @@ unsafe extern "C" fn php_pgsql_get_field_info(
         );
         return;
     }
-    if field < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(field) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -9712,7 +9712,7 @@ unsafe extern "C" fn field_arg_to_offset(
             result,
             &raw mut (*field_name).val as *mut ::core::ffi::c_char,
         ) as zend_long;
-        if field_offset < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(field_offset) {
             zend_value_error(
                 b"Argument #%d must be a field name from this result set\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -9721,7 +9721,7 @@ unsafe extern "C" fn field_arg_to_offset(
             return -(1 as ::core::ffi::c_int) as zend_long;
         }
     } else {
-        if field_offset < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(field_offset) {
             zend_value_error(
                 b"Argument #%d must be greater than or equal to 0\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10135,7 +10135,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
         }
         (*pg_result).row += 1;
     } else {
-        if row < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(row) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8
@@ -10163,7 +10163,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
         field_offset,
         (*execute_data).This.u2.num_args as ::core::ffi::c_int,
     );
-    if field_offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(field_offset) {
         return;
     }
     if PQgetisnull(pgsql_result, pgsql_row, field_offset as ::core::ffi::c_int) != 0 {
@@ -10551,7 +10551,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
             return;
         }
     }
-    if !row_is_null && row < 0 as zend_long {
+    if !row_is_null && php_zend_type_core::value_is_negative(row) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -11045,7 +11045,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all_columns(
         );
         return;
     }
-    if colno < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(colno) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -11230,7 +11230,7 @@ pub unsafe extern "C" fn zif_pg_result_seek(
         );
         return;
     }
-    if row < 0 as zend_long || row >= PQntuples((*pg_result).result) as zend_long {
+    if php_zend_type_core::value_is_negative(row) || row >= PQntuples((*pg_result).result) as zend_long {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -11623,7 +11623,7 @@ unsafe extern "C" fn php_pgsql_data_info(
             return;
         }
     } else {
-        if row < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(row) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8
@@ -11651,7 +11651,7 @@ unsafe extern "C" fn php_pgsql_data_info(
         field_offset,
         (*execute_data).This.u2.num_args as ::core::ffi::c_int,
     );
-    if field_offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(field_offset) {
         return;
     }
     match entry_type {
@@ -12172,7 +12172,7 @@ pub unsafe extern "C" fn zif_pg_trace(
     }
     (*stream).set___exposed(1 as uint16_t as uint16_t);
     PQtrace(pgsql, fp);
-    if trace_mode > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(trace_mode) {
         if trace_mode & (PQTRACE_SUPPRESS_TIMESTAMPS | PQTRACE_REGRESS_MODE) as zend_long
             == 0
         {
@@ -12404,7 +12404,7 @@ pub unsafe extern "C" fn zif_pg_lo_create(
         }
         return;
     }
-    if (*execute_data).This.u2.num_args == 1 as uint32_t
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args)
         && zval_get_type(pgsql_link) as ::core::ffi::c_int != IS_OBJECT
     {
         oid = pgsql_link;
@@ -12849,7 +12849,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
     if pgsql_lofd == -(1 as ::core::ffi::c_int) {
         if create {
             oid = lo_creat(pgsql, INV_READ | INV_WRITE);
-            if oid == 0 as Oid {
+            if php_zend_type_core::value_is_zero(oid) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -13137,7 +13137,7 @@ pub unsafe extern "C" fn zif_pg_lo_read(
         );
         return;
     }
-    if buffer_length < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(buffer_length) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater or equal than 0\0" as *const u8
@@ -13331,7 +13331,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
         return;
     }
     if !z_len_is_null {
-        if z_len < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(z_len) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8
@@ -14224,7 +14224,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
     let mut verbosity: zend_long = 0;
     let mut pgsql: *mut PGconn = ::core::ptr::null_mut::<PGconn>();
     let mut link: *mut pgsql_link_handle = ::core::ptr::null_mut::<pgsql_link_handle>();
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args: uint32_t = 1 as uint32_t;
         let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -14737,7 +14737,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
     let mut pgsql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pgsql: *mut PGconn = ::core::ptr::null_mut::<PGconn>();
     let mut link: *mut pgsql_link_handle = ::core::ptr::null_mut::<pgsql_link_handle>();
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args: uint32_t = 1 as uint32_t;
         let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -15254,7 +15254,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
     let mut pgsql: *mut PGconn = ::core::ptr::null_mut::<PGconn>();
     let mut link: *mut pgsql_link_handle = ::core::ptr::null_mut::<pgsql_link_handle>();
     let mut result: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args: uint32_t = 1 as uint32_t;
         let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -15719,7 +15719,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
     pgsql = (*link).conn;
     if php_zend_type_core::ptr_is_absent(pg_delimiter.is_null()) {
         pg_delimiter = zend_one_char_string['\t' as i32 as usize] as *mut zend_string;
-    } else if (*pg_delimiter).len != 1 as size_t {
+    } else if php_zend_type_core::value_is_not_one((*pg_delimiter).len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be one character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15855,7 +15855,7 @@ unsafe extern "C" fn pgsql_copy_from_query(
         (*tmp).len.wrapping_add(1 as size_t),
     );
     (*zquery).len = (*tmp).len;
-    if (*tmp).len > 0 as size_t
+    if php_zend_type_core::value_is_positive((*tmp).len)
         && *(&raw mut (*zquery).val as *mut ::core::ffi::c_char)
             .offset((*tmp).len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
             != '\n' as i32
@@ -16130,7 +16130,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
     pgsql = (*link).conn;
     if php_zend_type_core::ptr_is_absent(pg_delimiter.is_null()) {
         pg_delimiter = zend_one_char_string['\t' as i32 as usize] as *mut zend_string;
-    } else if (*pg_delimiter).len != 1 as size_t {
+    } else if php_zend_type_core::value_is_not_one((*pg_delimiter).len) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be one character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16186,7 +16186,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                                 ),
                         );
                     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         if !((zval_get_type(_z) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -18509,7 +18509,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -19112,7 +19112,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -20273,13 +20273,13 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
     if extended {
         smart_str_appends(
             &raw mut querystr,
-            b"SELECT a.attname, a.attnum, t.typname, a.attlen, a.attnotNULL, a.atthasdef, a.attndims, t.typtype, d.description FROM pg_class as c  JOIN pg_attribute a ON (a.attrelid = c.oid)  JOIN pg_type t ON (a.atttypid = t.oid)  JOIN pg_namespace n ON (c.relnamespace = n.oid)  LEFT JOIN pg_description d ON (d.objoid=a.attrelid AND d.objsubid=a.attnum AND c.oid=d.objoid) WHERE a.attnum > 0  AND c.relname = '\0"
+            b"SELECT a.attname, a.attnum, t.typname, a.attlen, a.attnotNULL, a.atthasdef, a.attndims, t.typtype, d.description FROM pg_class as c  JOIN pg_attribute a ON (a.attrelid = c.oid)  JOIN pg_type t ON (a.atttypid = t.oid)  JOIN pg_namespace n ON (c.relnamespace = n.oid)  LEFT JOIN pg_description d ON (d.objoid=a.attrelid AND d.objsubid=a.attnum AND c.oid=d.objoid) WHERE php_zend_type_core::value_is_positive(a.attnum)  AND c.relname = '\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
     } else {
         smart_str_appends(
             &raw mut querystr,
-            b"SELECT a.attname, a.attnum, t.typname, a.attlen, a.attnotnull, a.atthasdef, a.attndims, t.typtype FROM pg_class as c  JOIN pg_attribute a ON (a.attrelid = c.oid)  JOIN pg_type t ON (a.atttypid = t.oid)  JOIN pg_namespace n ON (c.relnamespace = n.oid) WHERE a.attnum > 0 AND c.relname = '\0"
+            b"SELECT a.attname, a.attnum, t.typname, a.attlen, a.attnotnull, a.atthasdef, a.attndims, t.typtype FROM pg_class as c  JOIN pg_attribute a ON (a.attrelid = c.oid)  JOIN pg_type t ON (a.atttypid = t.oid)  JOIN pg_namespace n ON (c.relnamespace = n.oid) WHERE php_zend_type_core::value_is_positive(a.attnum) AND c.relname = '\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
@@ -20641,7 +20641,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
         return;
     }
     pgsql = (*link).conn;
-    if (*table_name).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*table_name).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -21157,7 +21157,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_0;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_0 = __z_0.offset(1);
@@ -23143,7 +23143,7 @@ pub unsafe extern "C" fn zif_pg_convert(
         }
         return;
     }
-    if (*table_name).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*table_name).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -23415,7 +23415,7 @@ pub unsafe extern "C" fn php_pgsql_insert(
                         as *mut zval;
                     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
                     loop {
-                        if !(_count > 0 as uint32_t) {
+                        if !(php_zend_type_core::value_is_positive(_count)) {
                             current_block = 5891011138178424807;
                             break;
                         }
@@ -23516,7 +23516,7 @@ pub unsafe extern "C" fn php_pgsql_insert(
                                 .nNumUsed
                                 .wrapping_sub(_idx_0);
                             loop {
-                                if !(_count_0 > 0 as uint32_t) {
+                                if !(php_zend_type_core::value_is_positive(_count_0)) {
                                     current_block = 9505035279996566320;
                                     break;
                                 }
@@ -23874,7 +23874,7 @@ pub unsafe extern "C" fn zif_pg_insert(
         }
         return;
     }
-    if (*table).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*table).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -24024,7 +24024,7 @@ unsafe extern "C" fn build_assignment_string(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -24571,7 +24571,7 @@ pub unsafe extern "C" fn zif_pg_update(
         }
         return;
     }
-    if (*table).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*table).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -24923,7 +24923,7 @@ pub unsafe extern "C" fn zif_pg_delete(
         }
         return;
     }
-    if (*table).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*table).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -25415,7 +25415,7 @@ pub unsafe extern "C" fn zif_pg_select(
         }
         return;
     }
-    if (*table).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*table).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -25653,11 +25653,11 @@ pub unsafe extern "C" fn zif_pg_change_password(
         }
         return;
     }
-    if (*user).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*user).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if (*passwd).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*passwd).len) {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
@@ -25954,7 +25954,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_present(error.is_null()) && (*error).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(error.is_null()) && php_zend_type_core::value_is_nonzero((*error).len) {
         err = &raw mut (*error).val as *mut ::core::ffi::c_char;
     }
     let mut __z_1: *mut zval = return_value;

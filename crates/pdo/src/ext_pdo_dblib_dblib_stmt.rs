@@ -2570,8 +2570,8 @@ unsafe extern "C" fn pdo_dblib_stmt_stringify_col(
         tmp_data as *mut BYTE,
         tmp_data_len,
     );
-    if data_len > 0 as DBINT {
-        while data_len > 0 as DBINT
+    if php_zend_type_core::value_is_positive(data_len) {
+        while php_zend_type_core::value_is_positive(data_len)
             && *tmp_data.offset((data_len - 1 as DBINT) as isize) as ::core::ffi::c_int
                 == ' ' as i32
         {
@@ -2610,7 +2610,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
     coltype = dbcoltype((*H).link, colno + 1 as ::core::ffi::c_int);
     data = dbdata((*H).link, colno + 1 as ::core::ffi::c_int) as LPBYTE;
     data_len = dbdatlen((*H).link, colno + 1 as ::core::ffi::c_int);
-    if data_len != 0 as DBINT || php_zend_type_core::ptr_is_present(data.is_null()) {
+    if php_zend_type_core::value_is_nonzero(data_len) || php_zend_type_core::ptr_is_present(data.is_null()) {
         if pdo_dblib_stmt_should_stringify_col(stmt, coltype) != 0
             && dbwillconvert(coltype, SYBCHAR as ::core::ffi::c_int)
                 as ::core::ffi::c_int != 0
@@ -2797,7 +2797,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_column_meta(
     let mut H: *mut pdo_dblib_db_handle = (*S).H;
     let mut dbtypeinfo: *mut DBTYPEINFO = ::core::ptr::null_mut::<DBTYPEINFO>();
     let mut coltype: ::core::ffi::c_int = 0;
-    if colno >= (*stmt).column_count as zend_long || colno < 0 as zend_long {
+    if colno >= (*stmt).column_count as zend_long || php_zend_type_core::value_is_negative(colno) {
         return FAILURE as ::core::ffi::c_int;
     }
     dbsetuserdata((*H).link, &raw mut (*S).err as *mut BYTE);

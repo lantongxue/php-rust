@@ -4865,7 +4865,7 @@ pub unsafe extern "C" fn zim_Imagick_pingImageBlob(
     {
         return;
     }
-    if image_string_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(image_string_len) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Empty image string passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4967,7 +4967,7 @@ pub unsafe extern "C" fn zim_Imagick_transposeImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5015,7 +5015,7 @@ pub unsafe extern "C" fn zim_Imagick_transverseImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5118,7 +5118,7 @@ pub unsafe extern "C" fn zim_Imagick_uniqueImageColors(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5223,7 +5223,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMatte(
         php_imagick_object,
     >();
     let mut matte: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5503,7 +5503,7 @@ pub unsafe extern "C" fn zim_Imagick_getSizeOffset(
     >();
     let mut offset: ssize_t = 0;
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5970,7 +5970,7 @@ pub unsafe extern "C" fn zim_Imagick_getIteratorIndex(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6492,7 +6492,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageInterpolateMethod(
         php_imagick_object,
     >();
     let mut interpolate: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6633,7 +6633,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageLength(
     >();
     let mut length: MagickSizeType = 0;
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6741,7 +6741,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageOrientation(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7497,7 +7497,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageClipMask(
     let mut intern_return: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7749,7 +7749,7 @@ pub unsafe extern "C" fn zim_Imagick_setFont(
     {
         return;
     }
-    if font_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(font_len) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Can not set empty font\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7811,7 +7811,7 @@ pub unsafe extern "C" fn zim_Imagick_getFont(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7901,7 +7901,7 @@ pub unsafe extern "C" fn zim_Imagick_getPointSize(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8498,7 +8498,7 @@ pub unsafe extern "C" fn zim_Imagick_getGravity(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8598,7 +8598,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageAlphaChannel(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8713,7 +8713,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGravity(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8849,7 +8849,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
     {
         return;
     }
-    if x < 0 as zend_long || y < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(x) || php_zend_type_core::value_is_negative(y) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The coordinates must be non-negative\0" as *const u8
@@ -8857,7 +8857,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
         );
         return;
     }
-    if width <= 0 as zend_long || height <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(width) || php_zend_type_core::value_is_nonpositive(height) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The width and height must be greater than zero\0" as *const u8
@@ -9265,7 +9265,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
     {
         return;
     }
-    if x < 0 as zend_long || y < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(x) || php_zend_type_core::value_is_negative(y) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The coordinates must be non-negative\0" as *const u8
@@ -9273,7 +9273,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
         );
         return;
     }
-    if width <= 0 as zend_long || height <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(width) || php_zend_type_core::value_is_nonpositive(height) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The width and height must be greater than zero\0" as *const u8
@@ -11227,7 +11227,7 @@ pub unsafe extern "C" fn zim_Imagick_getColorspace(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -11482,7 +11482,7 @@ pub unsafe extern "C" fn zim_Imagick___construct(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -11555,7 +11555,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
         ::core::ffi::c_char,
     >();
     let mut image_size: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -11987,7 +11987,7 @@ pub unsafe extern "C" fn zim_Imagick_valid(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12025,7 +12025,7 @@ pub unsafe extern "C" fn zim_Imagick_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12179,7 +12179,7 @@ pub unsafe extern "C" fn zim_Imagick_readImages(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -12620,7 +12620,7 @@ pub unsafe extern "C" fn zim_Imagick_clear(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -12881,7 +12881,7 @@ pub unsafe extern "C" fn zim_Imagick_stripImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13033,7 +13033,7 @@ pub unsafe extern "C" fn zim_Imagick_clipImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13140,7 +13140,7 @@ pub unsafe extern "C" fn zim_Imagick_coalesceImages(
     let mut intern_return: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13398,7 +13398,7 @@ pub unsafe extern "C" fn zim_Imagick_getImage(
     let mut intern_return: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13554,7 +13554,7 @@ pub unsafe extern "C" fn zim_Imagick_newImage(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_present(format.is_null()) && format_len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(format.is_null()) && php_zend_type_core::value_is_positive(format_len) {
         status = MagickSetImageFormat((*intern).magick_wand, format);
         if status as ::core::ffi::c_uint
             == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -13607,14 +13607,14 @@ pub unsafe extern "C" fn zim_Imagick_newPseudoImage(
     if imagick_globals.allow_zero_dimension_images as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
-        if columns == 0 as zend_long {
+        if php_zend_type_core::value_is_zero(columns) {
             zend_error(
                 E_DEPRECATED,
                 b"Creating images with zero columns is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if rows == 0 as zend_long {
+        if php_zend_type_core::value_is_zero(rows) {
             zend_error(
                 E_DEPRECATED,
                 b"Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues\0"
@@ -13677,7 +13677,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageTotalInkDensity(
         php_imagick_object,
     >();
     let mut ink_density: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -13882,7 +13882,7 @@ pub unsafe extern "C" fn zim_Imagick_magnifyImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -14274,7 +14274,7 @@ pub unsafe extern "C" fn zim_Imagick_optimizeImageLayers(
     let mut intern_return: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16071,7 +16071,7 @@ pub unsafe extern "C" fn zim_Imagick_deconstructImages(
     let mut intern_return: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16184,7 +16184,7 @@ pub unsafe extern "C" fn zim_Imagick_despeckleImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16326,7 +16326,7 @@ pub unsafe extern "C" fn zim_Imagick_enhanceImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16374,7 +16374,7 @@ pub unsafe extern "C" fn zim_Imagick_equalizeImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16593,7 +16593,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGeometry(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16719,7 +16719,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBackgroundColor(
     >();
     let mut status: MagickBooleanType = MagickFalse;
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16784,7 +16784,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBluePrimary(
     let mut status: MagickBooleanType = MagickFalse;
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -16850,7 +16850,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBorderColor(
     >();
     let mut status: MagickBooleanType = MagickFalse;
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17203,7 +17203,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelStatistics(
     >();
     let mut i: ::core::ffi::c_uint = 0;
     let mut elements: ::core::ffi::c_uint = 10 as ::core::ffi::c_uint;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17365,7 +17365,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageColorspace(
         php_imagick_object,
     >();
     let mut colorSpace: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17406,7 +17406,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageCompose(
         php_imagick_object,
     >();
     let mut composite: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17447,7 +17447,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDelay(
         php_imagick_object,
     >();
     let mut delay: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17488,7 +17488,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDepth(
         php_imagick_object,
     >();
     let mut depth: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17605,7 +17605,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageExtrema(
         b"Imagick\0" as *const u8 as *const ::core::ffi::c_char,
         b"getImageExtrema\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17674,7 +17674,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDispose(
         php_imagick_object,
     >();
     let mut dispose: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17715,7 +17715,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGamma(
         php_imagick_object,
     >();
     let mut gamma: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17758,7 +17758,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGreenPrimary(
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17820,7 +17820,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageHeight(
         php_imagick_object,
     >();
     let mut height: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17871,7 +17871,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageHistogram(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17937,7 +17937,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageInterlaceScheme(
         php_imagick_object,
     >();
     let mut interlace: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -17979,7 +17979,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageIterations(
         php_imagick_object,
     >();
     let mut iterations: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18024,7 +18024,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMatteColor(
     >();
     let mut status: MagickBooleanType = MagickFalse;
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18090,7 +18090,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagePage(
     let mut height: size_t = 0;
     let mut x: ssize_t = 0;
     let mut y: ssize_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18311,7 +18311,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRedPrimary(
     let mut status: MagickBooleanType = MagickFalse;
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18373,7 +18373,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRenderingIntent(
         php_imagick_object,
     >();
     let mut renderingIntent: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18417,7 +18417,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageResolution(
     let mut status: MagickBooleanType = MagickFalse;
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18479,7 +18479,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageScene(
         php_imagick_object,
     >();
     let mut scene: ::core::ffi::c_ulong = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18522,7 +18522,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageSignature(
     let mut signature: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18573,7 +18573,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageTicksPerSecond(
         php_imagick_object,
     >();
     let mut ticks: ::core::ffi::c_ulong = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18614,7 +18614,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageType(
         php_imagick_object,
     >();
     let mut imageType: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18655,7 +18655,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageUnits(
         php_imagick_object,
     >();
     let mut resolutionType: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18696,7 +18696,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageVirtualPixelMethod(
         php_imagick_object,
     >();
     let mut pixelMethod: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18740,7 +18740,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageWhitePoint(
     let mut status: MagickBooleanType = MagickFalse;
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18802,7 +18802,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageWidth(
         php_imagick_object,
     >();
     let mut width: ::core::ffi::c_ulong = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -18843,7 +18843,7 @@ pub unsafe extern "C" fn zim_Imagick_getNumberImages(
         php_imagick_object,
     >();
     let mut num_images: ::core::ffi::c_ulong = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19094,8 +19094,8 @@ pub unsafe extern "C" fn zim_Imagick_calculateCrop(
     {
         return;
     }
-    if orig_width <= 0 as zend_long || orig_height <= 0 as zend_long
-        || desired_width <= 0 as zend_long || desired_height <= 0 as zend_long
+    if php_zend_type_core::value_is_nonpositive(orig_width) || php_zend_type_core::value_is_nonpositive(orig_height)
+        || php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height)
     {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
@@ -19270,7 +19270,7 @@ pub unsafe extern "C" fn zim_Imagick_resetIterator(
             .value
             .obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19306,7 +19306,7 @@ pub unsafe extern "C" fn zim_Imagick_rewind(
             .value
             .obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19342,7 +19342,7 @@ pub unsafe extern "C" fn zim_Imagick_setFirstIterator(
             .value
             .obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19380,7 +19380,7 @@ pub unsafe extern "C" fn zim_Imagick_setLastIterator(
             .value
             .obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19408,7 +19408,7 @@ pub unsafe extern "C" fn zim_Imagick_previousImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19449,7 +19449,7 @@ pub unsafe extern "C" fn zim_Imagick_next(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19487,7 +19487,7 @@ pub unsafe extern "C" fn zim_Imagick_nextImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19528,7 +19528,7 @@ pub unsafe extern "C" fn zim_Imagick_hasPreviousImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19568,7 +19568,7 @@ pub unsafe extern "C" fn zim_Imagick_hasNextImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19608,7 +19608,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageIndex(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19686,7 +19686,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImage(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19738,7 +19738,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFilename(
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19836,7 +19836,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBlob(
         ::core::ffi::c_uchar,
     >();
     let mut image_size: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19906,7 +19906,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
     let mut image_size: size_t = 0;
     let mut current: ::core::ffi::c_int = 0;
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -19988,7 +19988,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFormat(
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -20051,7 +20051,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMimeType(
     let mut mime_type: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -20412,7 +20412,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageColors(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -20718,7 +20718,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageCompression(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -21100,7 +21100,7 @@ pub unsafe extern "C" fn zim_Imagick_flattenImages(
         php_imagick_object,
     >();
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -21151,7 +21151,7 @@ pub unsafe extern "C" fn zim_Imagick_flipImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -21199,7 +21199,7 @@ pub unsafe extern "C" fn zim_Imagick_flopImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -22650,7 +22650,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageCompressionQuality(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -23034,7 +23034,7 @@ pub unsafe extern "C" fn zim_Imagick_averageImages(
     let mut intern_return: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -23546,7 +23546,7 @@ pub unsafe extern "C" fn zim_Imagick_clone(
         php_imagick_object,
     >();
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -23878,7 +23878,7 @@ pub unsafe extern "C" fn zim_Imagick_mosaicImages(
         b"Imagick\0" as *const u8 as *const ::core::ffi::c_char,
         b"mosaicImages\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -23980,7 +23980,7 @@ pub unsafe extern "C" fn zim_Imagick_minifyImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24541,7 +24541,7 @@ pub unsafe extern "C" fn zim_Imagick_getPixelIterator(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24644,7 +24644,7 @@ pub unsafe extern "C" fn zim_Imagick_getCompression(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24678,7 +24678,7 @@ pub unsafe extern "C" fn zim_Imagick_getCompressionQuality(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24712,7 +24712,7 @@ pub unsafe extern "C" fn zim_Imagick_getCopyright(
     let mut copyright: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24790,7 +24790,7 @@ pub unsafe extern "C" fn zim_Imagick_getFeatures(
     let mut features: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24823,7 +24823,7 @@ pub unsafe extern "C" fn zim_Imagick_getFilename(
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24873,7 +24873,7 @@ pub unsafe extern "C" fn zim_Imagick_getFormat(
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24920,7 +24920,7 @@ pub unsafe extern "C" fn zim_Imagick_getHomeURL(
     let mut home_url: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -24956,7 +24956,7 @@ pub unsafe extern "C" fn zim_Imagick_getInterlaceScheme(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25042,7 +25042,7 @@ pub unsafe extern "C" fn zim_Imagick_getPackageName(
     let mut package_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25077,7 +25077,7 @@ pub unsafe extern "C" fn zim_Imagick_getPage(
     let mut height: size_t = 0;
     let mut x: ssize_t = 0;
     let mut y: ssize_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25153,7 +25153,7 @@ pub unsafe extern "C" fn zim_Imagick_getHdriEnabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25172,7 +25172,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantum(
     mut return_value: *mut zval,
 ) {
     let mut range: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25197,7 +25197,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantumDepth(
         ::core::ffi::c_char,
     >();
     let mut depth: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25241,7 +25241,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantumRange(
         ::core::ffi::c_char,
     >();
     let mut range: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25284,7 +25284,7 @@ pub unsafe extern "C" fn zim_Imagick_getReleaseDate(
     let mut release_date: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25356,7 +25356,7 @@ pub unsafe extern "C" fn zim_Imagick_getSamplingFactors(
     >();
     let mut i: ::core::ffi::c_ulong = 0;
     let mut number_factors: size_t = 0 as size_t;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25412,7 +25412,7 @@ pub unsafe extern "C" fn zim_Imagick_getSize(
     let mut columns: size_t = 0;
     let mut rows: size_t = 0;
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -25476,7 +25476,7 @@ pub unsafe extern "C" fn zim_Imagick_getVersion(
         ::core::ffi::c_char,
     >();
     let mut version_number: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -26901,7 +26901,7 @@ pub unsafe extern "C" fn zim_Imagick_listRegistry(
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -27130,7 +27130,7 @@ pub unsafe extern "C" fn zim_Imagick_getAntialias(
         php_imagick_object,
     >();
     let mut antialias: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -27221,7 +27221,7 @@ pub unsafe extern "C" fn zim_Imagick_optimizeImageTransparency(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -27314,7 +27314,7 @@ pub unsafe extern "C" fn zim_Imagick_autoOrient(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

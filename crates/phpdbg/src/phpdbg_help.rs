@@ -2269,7 +2269,7 @@ unsafe extern "C" fn get_command(
 ) -> ::core::ffi::c_int {
     let mut c: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut num_matches: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if len == 1 as size_t {
+    if php_zend_type_core::value_is_one(len) {
         c = commands;
         while php_zend_type_core::ptr_is_present((*c).name.is_null()) {
             if (*c).alias as ::core::ffi::c_int

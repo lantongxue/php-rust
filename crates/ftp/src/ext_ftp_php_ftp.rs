@@ -3269,7 +3269,7 @@ pub unsafe extern "C" fn zif_ftp_connect(
     {
         return;
     }
-    if timeout_sec <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(timeout_sec) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3322,7 +3322,7 @@ pub unsafe extern "C" fn zif_ftp_ssl_connect(
     {
         return;
     }
-    if timeout_sec <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(timeout_sec) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5362,7 +5362,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
     if (*ftp).autoseek != 0 && startpos != 0 {
         if startpos == PHP_FTP_AUTORESUME as zend_long {
             startpos = ftp_size(ftp, remote, remote_len);
-            if startpos < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(startpos) {
                 startpos = 0 as zend_long;
             }
         }
@@ -5648,7 +5648,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
     if (*ftp).autoseek != 0 && startpos != 0 {
         if startpos == PHP_FTP_AUTORESUME as zend_long {
             startpos = ftp_size(ftp, remote, remote_len);
-            if startpos < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(startpos) {
                 startpos = 0 as zend_long;
             }
         }
@@ -5763,7 +5763,7 @@ pub unsafe extern "C" fn zif_ftp_put(
     if (*ftp).autoseek != 0 && startpos != 0 {
         if startpos == PHP_FTP_AUTORESUME as zend_long {
             startpos = ftp_size(ftp, remote, remote_len);
-            if startpos < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(startpos) {
                 startpos = 0 as zend_long;
             }
         }
@@ -5948,7 +5948,7 @@ pub unsafe extern "C" fn zif_ftp_nb_put(
     if (*ftp).autoseek != 0 && startpos != 0 {
         if startpos == PHP_FTP_AUTORESUME as zend_long {
             startpos = ftp_size(ftp, remote, remote_len);
-            if startpos < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(startpos) {
                 startpos = 0 as zend_long;
             }
         }
@@ -6280,7 +6280,7 @@ pub unsafe extern "C" fn zif_ftp_set_option(
                 );
                 return;
             }
-            if (*z_value).value.lval <= 0 as zend_long {
+            if php_zend_type_core::value_is_nonpositive((*z_value).value.lval) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be greater than 0 for the FTP_TIMEOUT_SEC option\0"

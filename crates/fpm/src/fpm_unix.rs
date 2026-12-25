@@ -686,7 +686,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
             }
         }
         if php_zend_type_core::value_is_zero(fpm_globals.run_as_root) {
-            if (*wp).set_uid == 0 as uid_t || (*wp).set_gid == 0 as gid_t {
+            if php_zend_type_core::value_is_zero((*wp).set_uid) || php_zend_type_core::value_is_zero((*wp).set_gid) {
                 zlog_ex(
                     b"fpm_unix_conf_wp\0" as *const u8 as *const ::core::ffi::c_char,
                     456 as ::core::ffi::c_int,

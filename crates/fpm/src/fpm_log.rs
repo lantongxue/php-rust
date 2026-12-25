@@ -2851,7 +2851,7 @@ unsafe extern "C" fn fpm_access_log_suppress(
     {
         return 0 as ::core::ffi::c_int;
     }
-    if sapi_globals.request_info.content_length > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(sapi_globals.request_info.content_length) {
         return 0 as ::core::ffi::c_int;
     }
     let mut kv: *mut key_value_s = fpm_access_suppress_paths;

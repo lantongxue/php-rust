@@ -3075,7 +3075,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
                     &raw mut s,
                 ) as ssize_t;
                 php_zend_type_core::value_is_nonzero(tmp_len)
-            } && tmp_len > 0 as ssize_t
+            } && php_zend_type_core::value_is_positive(tmp_len)
         {
             read_len = read_len.wrapping_add(tmp_len as size_t);
             let fresh0 = read_len;
@@ -3734,7 +3734,7 @@ unsafe extern "C" fn firebird_handle_quoter(
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut quotedlen: size_t = 0;
     let mut quoted_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (*unquoted).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*unquoted).len) {
         return zend_string_init(
             b"''\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"''\0" as *const u8 as *const ::core::ffi::c_char),

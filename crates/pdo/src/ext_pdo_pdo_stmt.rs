@@ -3825,7 +3825,7 @@ unsafe extern "C" fn rewrite_name_to_position(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -3834,7 +3834,7 @@ unsafe extern "C" fn rewrite_name_to_position(
                 if !zend_string_equals(name, (*param).name) {
                     position += 1;
                 } else {
-                    if (*param).paramno >= 0 as zend_long {
+                    if php_zend_type_core::value_is_nonnegative((*param).paramno) {
                         pdo_raise_impl_error(
                             (*stmt).dbh,
                             stmt,
@@ -3904,7 +3904,7 @@ unsafe extern "C" fn dispatch_param_event(
                 ),
             );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
@@ -4162,7 +4162,7 @@ unsafe extern "C" fn really_register_bound_param(
     }
     if (*param).param_type as ::core::ffi::c_uint & !PDO_PARAM_FLAGS
         == PDO_PARAM_STR as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*param).max_value_len <= 0 as zend_long
+        && php_zend_type_core::value_is_nonpositive((*param).max_value_len)
         && !(zval_get_type(parameter) as ::core::ffi::c_int == IS_NULL)
     {
         if !try_convert_to_string(parameter as *mut zval) {
@@ -4274,7 +4274,7 @@ unsafe extern "C" fn really_register_bound_param(
             return 0 as ::core::ffi::c_int != 0;
         }
     }
-    if (*param).paramno >= 0 as zend_long {
+    if php_zend_type_core::value_is_nonnegative((*param).paramno) {
         zend_hash_index_del(hash, (*param).paramno as zend_ulong);
     }
     if php_zend_type_core::ptr_is_present((*param).name.is_null()) {
@@ -4530,7 +4530,7 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_0;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_0 = __z_0.offset(1);
@@ -4808,13 +4808,13 @@ unsafe extern "C" fn do_fetch_common(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
                 param = (*_z).value.ptr as *mut pdo_bound_param_data;
-                if (*param).paramno >= 0 as zend_long {
+                if php_zend_type_core::value_is_nonnegative((*param).paramno) {
                     if zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int
                         == IS_REFERENCE
                     {
@@ -5462,7 +5462,7 @@ unsafe extern "C" fn pdo_verify_fetch_mode(
     mut mode_arg_num: uint32_t,
     mut fetch_all: bool,
 ) -> bool {
-    if mode_and_flags < 0 as zend_long || mode_and_flags >= PDO_FIRST_INVALID_FLAG as zend_long {
+    if php_zend_type_core::value_is_negative(mode_and_flags) || mode_and_flags >= PDO_FIRST_INVALID_FLAG as zend_long {
         zend_argument_value_error(
             mode_arg_num,
             b"must be a bitmask of PDO::FETCH_* constants\0" as *const u8
@@ -5480,7 +5480,7 @@ unsafe extern "C" fn pdo_verify_fetch_mode(
         flags = default_mode_and_flags & PDO_FETCH_FLAGS as uint32_t;
         mode = (default_mode_and_flags & !(PDO_FETCH_FLAGS as uint32_t)) as pdo_fetch_type;
     }
-    if flags != 0 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(flags) {
         let mut has_class_flags: bool = flags
             & (PDO_FETCH_CLASSTYPE as uint32_t
                 | PDO_FETCH_PROPS_LATE as uint32_t
@@ -6311,7 +6311,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
                     );
                     return;
                 }
-                if (*arg2).value.lval < 0 as zend_long {
+                if php_zend_type_core::value_is_negative((*arg2).value.lval) {
                     zend_argument_value_error(
                         2 as uint32_t,
                         b"must be greater than or equal to 0\0" as *const u8
@@ -6721,12 +6721,12 @@ unsafe extern "C" fn register_bound_param(
     }
     param.param_type = param_type as ::core::ffi::c_int as pdo_param_type;
     if php_zend_type_core::ptr_is_present(param.name.is_null()) {
-        if (*param.name).len == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*param.name).len) {
             zend_argument_must_not_be_empty_error(1 as uint32_t);
             return;
         }
         param.paramno = -(1 as ::core::ffi::c_int) as zend_long;
-    } else if param.paramno > 0 as zend_long {
+    } else if php_zend_type_core::value_is_positive(param.paramno) {
         param.paramno -= 1;
     } else {
         zend_argument_value_error(
@@ -6940,12 +6940,12 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
     }
     param.param_type = param_type as ::core::ffi::c_int as pdo_param_type;
     if php_zend_type_core::ptr_is_present(param.name.is_null()) {
-        if (*param.name).len == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*param.name).len) {
             zend_argument_must_not_be_empty_error(1 as uint32_t);
             return;
         }
         param.paramno = -(1 as ::core::ffi::c_int) as zend_long;
-    } else if param.paramno > 0 as zend_long {
+    } else if php_zend_type_core::value_is_positive(param.paramno) {
         param.paramno -= 1;
     } else {
         zend_argument_value_error(
@@ -6992,7 +6992,7 @@ pub unsafe extern "C" fn zim_PDOStatement_rowCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7019,7 +7019,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7057,7 +7057,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorInfo(
     let mut error_count: ::core::ffi::c_int = 0;
     let mut error_count_diff: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut error_expected_count: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7410,7 +7410,7 @@ pub unsafe extern "C" fn zim_PDOStatement_columnCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7514,7 +7514,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getColumnMeta(
         );
         return;
     }
-    if colno < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(colno) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7633,7 +7633,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
     }
     match fetch_type {
         0 | 1 | 2 | 3 | 4 | 5 | 6 | 11 | 12 => {
-            if variadic_num_args != 0 as uint32_t {
+            if php_zend_type_core::value_is_nonzero(variadic_num_args) {
                 let mut func: *mut zend_string = get_active_function_or_method_name();
                 zend_argument_count_error(
                     b"%s() expects exactly %d arguments for the fetch mode provided, %d given\0"
@@ -7647,7 +7647,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
             }
         }
         7 => {
-            if variadic_num_args != 1 as uint32_t {
+            if php_zend_type_core::value_is_not_one(variadic_num_args) {
                 let mut func_0: *mut zend_string = get_active_function_or_method_name();
                 zend_argument_count_error(
                     b"%s() expects exactly %d arguments for the fetch mode provided, %d given\0"
@@ -7682,7 +7682,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
         }
         8 => {
             if flags as ::core::ffi::c_uint & PDO_FETCH_CLASSTYPE == PDO_FETCH_CLASSTYPE {
-                if variadic_num_args != 0 as uint32_t {
+                if php_zend_type_core::value_is_nonzero(variadic_num_args) {
                     let mut func_1: *mut zend_string = get_active_function_or_method_name();
                     zend_argument_count_error(
                         b"%s() expects exactly %d arguments for the fetch mode provided, %d given\0"
@@ -7696,7 +7696,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
                 }
             } else {
                 let mut cep: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-                if variadic_num_args == 0 as uint32_t {
+                if php_zend_type_core::value_is_zero(variadic_num_args) {
                     let mut func_2: *mut zend_string = get_active_function_or_method_name();
                     zend_argument_count_error(
                         b"%s() expects at least %d arguments for the fetch mode provided, %d given\0"
@@ -7928,7 +7928,7 @@ pub unsafe extern "C" fn zim_PDOStatement_nextRowset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7980,7 +7980,7 @@ pub unsafe extern "C" fn zim_PDOStatement_closeCursor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8048,7 +8048,7 @@ pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8063,7 +8063,7 @@ pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
     let mut param: *mut pdo_bound_param_data = ::core::ptr::null_mut::<pdo_bound_param_data>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8145,7 +8145,7 @@ pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -8219,7 +8219,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8371,7 +8371,7 @@ unsafe extern "C" fn dbstmt_get_gc(
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -8398,7 +8398,7 @@ unsafe extern "C" fn dbstmt_get_gc(
             ),
         );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count_0 > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count_0) {
             if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -8909,7 +8909,7 @@ unsafe extern "C" fn row_read_column_number(
     mut column: zend_long,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if column >= 0 as zend_long && column < (*stmt).column_count as zend_long {
+    if php_zend_type_core::value_is_nonnegative(column) && column < (*stmt).column_count as zend_long {
         fetch_value(
             stmt,
             rv,
@@ -8978,7 +8978,7 @@ unsafe extern "C" fn row_dim_read(
         let mut row: *mut pdo_row_t = php_pdo_row_fetch_object(object);
         let mut stmt: *mut pdo_stmt_t = (*row).stmt;
         (*rv).u1.type_info = IS_NULL as uint32_t;
-        if (*offset).value.lval >= 0 as zend_long
+        if php_zend_type_core::value_is_nonnegative((*offset).value.lval)
             && (*offset).value.lval < (*stmt).column_count as zend_long
         {
             fetch_value(
@@ -9083,7 +9083,7 @@ unsafe extern "C" fn row_dim_exists(
         let mut stmt: *mut pdo_stmt_t = (*row).stmt;
         let mut column: zend_long = (*offset).value.lval;
         if php_zend_type_core::value_is_zero(check_empty) {
-            return (column >= 0 as zend_long && column < (*stmt).column_count as zend_long)
+            return (php_zend_type_core::value_is_nonnegative(column) && column < (*stmt).column_count as zend_long)
                 as ::core::ffi::c_int;
         }
         let mut tmp_val: zval = _zval_struct {

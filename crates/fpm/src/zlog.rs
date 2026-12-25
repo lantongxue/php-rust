@@ -797,7 +797,7 @@ unsafe extern "C" fn zlog_stream_direct_write_ex(
                 len,
             ) as ssize_t;
         });
-        if append_len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(append_len) {
             ({
                 let mut __x: ssize_t = write(
                     (*stream).fd,
@@ -815,7 +815,7 @@ unsafe extern "C" fn zlog_stream_direct_write_ex(
                 len,
             ) as ssize_t;
         });
-        if append_len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(append_len) {
             ({
                 let mut __x: ssize_t = write(
                     2 as ::core::ffi::c_int,
@@ -853,7 +853,7 @@ unsafe extern "C" fn zlog_stream_unbuffered_write(
     let mut required_len: size_t = 0;
     let mut reserved_len: size_t = 0;
     let mut written: ssize_t = 0;
-    if (*stream).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*stream).len) {
         (*stream).len = zlog_stream_prefix_ex(stream, (*stream).function, (*stream).line)
             as size_t;
     }
@@ -899,7 +899,7 @@ unsafe extern "C" fn zlog_stream_unbuffered_write(
                 buf.offset(available_len as isize),
                 len.wrapping_sub(available_len),
             );
-            if written > 0 as ssize_t {
+            if php_zend_type_core::value_is_positive(written) {
                 return available_len.wrapping_add(written as size_t) as ssize_t;
             }
             return written;
@@ -917,7 +917,7 @@ unsafe extern "C" fn zlog_stream_unbuffered_write(
         }
     }
     written = zlog_stream_direct_write_ex(stream, buf, len, append, append_len);
-    if written > 0 as ssize_t {
+    if php_zend_type_core::value_is_positive(written) {
         (*stream).len = (*stream).len.wrapping_add(written as size_t);
     }
     return written;
@@ -1004,7 +1004,7 @@ unsafe extern "C" fn zlog_stream_buf_append(
     let mut required_len: size_t = 0;
     let mut reserved_len: size_t = 0;
     let mut over_limit: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if (*stream).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*stream).len) {
         (*stream).len = zlog_stream_prefix_ex(stream, (*stream).function, (*stream).line)
             as size_t;
     }
@@ -1479,7 +1479,7 @@ pub unsafe extern "C" fn zlog_stream_str(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> ssize_t {
-    if str_len == 0 as size_t || (*stream).full() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_zero(str_len) || (*stream).full() as ::core::ffi::c_int != 0 {
         return 0 as ssize_t;
     }
     if (*stream).finished() != 0 {
@@ -1630,7 +1630,7 @@ unsafe extern "C" fn zlog_stream_finish_direct_suffix(mut stream: *mut zlog_stre
 }
 #[no_mangle]
 pub unsafe extern "C" fn zlog_stream_finish(mut stream: *mut zlog_stream) -> zlog_bool {
-    if (*stream).finished() as ::core::ffi::c_int != 0 || (*stream).len == 0 as size_t {
+    if (*stream).finished() as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_zero((*stream).len) {
         return ZLOG_TRUE as zlog_bool;
     }
     if (*stream).use_buffer() != 0 {

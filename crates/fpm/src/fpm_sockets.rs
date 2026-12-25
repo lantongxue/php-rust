@@ -1562,7 +1562,7 @@ pub unsafe extern "C" fn fpm_socket_get_listening_queue(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if info.tcpi_sacked == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(info.tcpi_sacked) {
         return -(1 as ::core::ffi::c_int);
     }
     if php_zend_type_core::ptr_is_present(cur_lq.is_null()) {

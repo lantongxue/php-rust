@@ -3708,7 +3708,7 @@ unsafe extern "C" fn php_sqlite3_collation_callback(
             return FAILURE as ::core::ffi::c_int;
         }
         ret = if php_zend_type_core::value_is_nonzero(retval.value.lval) {
-            if retval.value.lval < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(retval.value.lval) {
                 -(1 as ::core::ffi::c_int)
             } else {
                 1 as ::core::ffi::c_int

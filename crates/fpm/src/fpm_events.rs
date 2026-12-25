@@ -1001,7 +1001,7 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         } else {
             tmp.tv_sec = ms.tv_sec - now.tv_sec;
             tmp.tv_usec = ms.tv_usec - now.tv_usec;
-            if tmp.tv_usec < 0 as __suseconds_t {
+            if php_zend_type_core::value_is_negative(tmp.tv_usec) {
                 tmp.tv_sec -= 1;
                 tmp.tv_usec += 1000000 as __suseconds_t;
             }

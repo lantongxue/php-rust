@@ -2731,7 +2731,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
         return zend_one_char_string[*str as zend_uchar as usize];
@@ -3431,7 +3431,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_set_attribute(
                 );
                 return 0 as ::core::ffi::c_int;
             }
-            if (*zval).value.lval < 0 as zend_long || (*zval).value.lval > 2 as zend_long {
+            if php_zend_type_core::value_is_negative((*zval).value.lval) || (*zval).value.lval > 2 as zend_long {
                 zend_value_error(
                     b"explain mode must be one of the Pdo\\Sqlite::EXPLAIN_MODE_* constants\0"
                         as *const u8 as *const ::core::ffi::c_char,

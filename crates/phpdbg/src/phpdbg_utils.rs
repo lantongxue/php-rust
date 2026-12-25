@@ -3131,7 +3131,7 @@ pub unsafe extern "C" fn phpdbg_trim(
     {
         len = len.wrapping_sub(1);
     }
-    if len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(len) {
         new = _estrndup(
             b"\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 1]>() as size_t,
@@ -3626,7 +3626,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                             }
                         }
                     }
-                    if new_index as ::core::ffi::c_int != 0 && index_len == 0 as size_t {
+                    if new_index as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(index_len) {
                         let mut numkey: zend_ulong = 0;
                         let mut strkey: *mut zend_string = ::core::ptr::null_mut::<
                             zend_string,
@@ -3653,7 +3653,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                             .offset((_idx as size_t).wrapping_mul(_size) as isize)
                             as *mut zval;
                         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-                        while _count > 0 as uint32_t {
+                        while php_zend_type_core::value_is_positive(_count) {
                             let mut _z: *mut zval = __z;
                             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
                                 != 0 as uint32_t

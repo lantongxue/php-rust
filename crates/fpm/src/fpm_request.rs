@@ -702,13 +702,13 @@ pub unsafe extern "C" fn fpm_request_end() {
     (*proc_0).tv = now;
     (*proc_0).duration.tv_sec = now.tv_sec - (*proc_0).accepted.tv_sec;
     (*proc_0).duration.tv_usec = now.tv_usec - (*proc_0).accepted.tv_usec;
-    if (*proc_0).duration.tv_usec < 0 as __suseconds_t {
+    if php_zend_type_core::value_is_negative((*proc_0).duration.tv_usec) {
         (*proc_0).duration.tv_sec -= 1;
         (*proc_0).duration.tv_usec += 1000000 as __suseconds_t;
     }
     (*proc_0).cpu_duration.tv_sec = (*proc_0).tv.tv_sec - (*proc_0).accepted.tv_sec;
     (*proc_0).cpu_duration.tv_usec = (*proc_0).tv.tv_usec - (*proc_0).accepted.tv_usec;
-    if (*proc_0).cpu_duration.tv_usec < 0 as __suseconds_t {
+    if php_zend_type_core::value_is_negative((*proc_0).cpu_duration.tv_usec) {
         (*proc_0).cpu_duration.tv_sec -= 1;
         (*proc_0).cpu_duration.tv_usec += 1000000 as __suseconds_t;
     }
@@ -839,11 +839,11 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         tv.tv_sec = (*now).tv_sec - proc_0.accepted.tv_sec;
         tv.tv_usec = (*now).tv_usec - proc_0.accepted.tv_usec;
-        if tv.tv_usec < 0 as __suseconds_t {
+        if php_zend_type_core::value_is_negative(tv.tv_usec) {
             tv.tv_sec -= 1;
             tv.tv_usec += 1000000 as __suseconds_t;
         }
-        if (*child).slow_logged.tv_sec == 0 as __time_t && php_zend_type_core::value_is_nonzero(slowlog_timeout)
+        if php_zend_type_core::value_is_zero((*child).slow_logged.tv_sec) && php_zend_type_core::value_is_nonzero(slowlog_timeout)
             && proc_0.request_stage as ::core::ffi::c_uint
                 == FPM_REQUEST_EXECUTING as ::core::ffi::c_int as ::core::ffi::c_uint
             && tv.tv_sec >= slowlog_timeout as __time_t

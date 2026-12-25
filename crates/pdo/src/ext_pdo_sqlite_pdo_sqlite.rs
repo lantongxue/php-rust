@@ -3215,7 +3215,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_loadExtension(
     {
         return;
     }
-    if extension_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(extension_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -3370,7 +3370,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_seek(
         (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     match whence {
         SEEK_CUR => {
-            if offset < 0 as zend_off_t {
+            if php_zend_type_core::value_is_negative(offset) {
                 if (*sqlite3_stream).position < -offset as size_t {
                     (*sqlite3_stream).position = 0 as size_t;
                     *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
@@ -3409,7 +3409,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_seek(
             }
         }
         SEEK_END => {
-            if offset > 0 as zend_off_t {
+            if php_zend_type_core::value_is_positive(offset) {
                 (*sqlite3_stream).position = (*sqlite3_stream).size;
                 *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
                 return -(1 as ::core::ffi::c_int);
@@ -3650,7 +3650,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
     (*sqlite3_stream).flags = flags as ::core::ffi::c_int;
     (*sqlite3_stream).position = 0 as size_t;
     (*sqlite3_stream).size = sqlite3_blob_bytes(blob) as size_t;
-    if sqlite_flags != 0 as zend_long {
+    if php_zend_type_core::value_is_nonzero(sqlite_flags) {
         mode = b"r+b\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     }
     stream = _php_stream_alloc(
@@ -3784,7 +3784,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_setAuthorizer(
         if php_zend_type_core::ptr_is_present((*db_handle).authorizer_fcc.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut (*db_handle).authorizer_fcc);
         }
-        if fci.size != 0 as size_t {
+        if php_zend_type_core::value_is_nonzero(fci.size) {
             zend_fcc_dup(&raw mut (*db_handle).authorizer_fcc, &raw mut fcc);
         }
         return;
@@ -3854,7 +3854,7 @@ unsafe extern "C" fn php_sqlite_collation_callback(
             return FAILURE as ::core::ffi::c_int;
         }
         ret = if php_zend_type_core::value_is_nonzero(retval.value.lval) {
-            if retval.value.lval < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(retval.value.lval) {
                 -(1 as ::core::ffi::c_int)
             } else {
                 1 as ::core::ffi::c_int

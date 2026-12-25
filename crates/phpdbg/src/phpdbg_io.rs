@@ -2092,7 +2092,7 @@ pub unsafe extern "C" fn phpdbg_mixed_write(
 ) -> ::core::ffi::c_int {
     if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_PAGINATION != 0
         && phpdbg_globals.io[PHPDBG_STDOUT as usize].fd == fd
-        && phpdbg_globals.lines > 0 as zend_ulong
+        && php_zend_type_core::value_is_positive(phpdbg_globals.lines)
     {
         return phpdbg_output_pager(fd, ptr, len);
     }

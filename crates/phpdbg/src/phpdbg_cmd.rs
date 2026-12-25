@@ -3120,8 +3120,8 @@ pub unsafe extern "C" fn phpdbg_stack_resolve(
     while php_zend_type_core::ptr_is_present(command.is_null()) && php_zend_type_core::ptr_is_present((*command).name.is_null())
         && (*command).handler.is_some()
     {
-        if (*name).len == 1 as size_t || (*command).name_len >= (*name).len {
-            if (*command).alias as ::core::ffi::c_int != 0 && (*name).len == 1 as size_t
+        if php_zend_type_core::value_is_one((*name).len) || (*command).name_len >= (*name).len {
+            if (*command).alias as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_one((*name).len)
             {
                 if (*command).alias as ::core::ffi::c_int
                     == *(*name).str_0 as ::core::ffi::c_int

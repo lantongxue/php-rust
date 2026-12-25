@@ -2815,7 +2815,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_pop(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2844,7 +2844,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_shift(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2874,7 +2874,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_top(
 ) {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2924,7 +2924,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_bottom(
 ) {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2975,7 +2975,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_count(
     let mut count: zend_long = 0;
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2998,7 +2998,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_isEmpty(
     mut return_value: *mut zval,
 ) {
     let mut count: zend_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3014,7 +3014,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_isEmpty(
         (*execute_data).This.value.obj as *mut zend_object,
         &raw mut count,
     );
-    (*return_value).u1.type_info = (if count == 0 as zend_long {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(count) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -3062,7 +3062,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_getIteratorMode(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3097,7 +3097,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetExists(
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
     (*return_value).u1.type_info =
-        (if index >= 0 as zend_long && index < (*(*intern).llist).count as zend_long {
+        (if php_zend_type_core::value_is_nonnegative(index) && index < (*(*intern).llist).count as zend_long {
             IS_TRUE
         } else {
             IS_FALSE
@@ -3121,7 +3121,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetGet(
         return;
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if index < 0 as zend_long || index >= (*(*intern).llist).count as zend_long {
+    if php_zend_type_core::value_is_negative(index) || index >= (*(*intern).llist).count as zend_long {
         zend_argument_error(
             spl_ce_OutOfRangeException,
             1 as uint32_t,
@@ -3185,7 +3185,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetSet(
     } else {
         let mut element: *mut spl_ptr_llist_element =
             ::core::ptr::null_mut::<spl_ptr_llist_element>();
-        if index < 0 as zend_long || index >= (*(*intern).llist).count as zend_long {
+        if php_zend_type_core::value_is_negative(index) || index >= (*(*intern).llist).count as zend_long {
             zend_argument_error(
                 spl_ce_OutOfRangeException,
                 1 as uint32_t,
@@ -3248,7 +3248,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetUnset(
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
     llist = (*intern).llist;
-    if index < 0 as zend_long || index >= (*(*intern).llist).count as zend_long {
+    if php_zend_type_core::value_is_negative(index) || index >= (*(*intern).llist).count as zend_long {
         zend_argument_error(
             spl_ce_OutOfRangeException,
             1 as uint32_t,
@@ -3438,7 +3438,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_key(
 ) {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3461,7 +3461,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_prev(
 ) {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3487,7 +3487,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_next(
 ) {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3513,7 +3513,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_valid(
 ) {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3538,7 +3538,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_rewind(
 ) {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3565,7 +3565,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_current(
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut element: *mut spl_ptr_llist_element = (*intern).traverse_pointer;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3625,7 +3625,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_serialize(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut var_hash: php_serialize_data_t = ::core::ptr::null_mut::<php_serialize_data>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3695,7 +3695,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_unserialize(
     {
         return;
     }
-    if buf_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(buf_len) {
         return;
     }
     while (*(*intern).llist).count > 0 as ::core::ffi::c_int {
@@ -3772,7 +3772,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___serialize(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3880,7 +3880,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___unserialize(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -3916,7 +3916,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_add(
         return;
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if index < 0 as zend_long || index > (*(*intern).llist).count as zend_long {
+    if php_zend_type_core::value_is_negative(index) || index > (*(*intern).llist).count as zend_long {
         zend_argument_error(
             spl_ce_OutOfRangeException,
             1 as uint32_t,
@@ -4026,7 +4026,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

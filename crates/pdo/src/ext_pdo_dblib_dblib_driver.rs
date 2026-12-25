@@ -2447,7 +2447,7 @@ pub unsafe extern "C" fn dblib_handle_last_id(
         ::core::mem::size_of::<[BYTE; 40]>() as DBINT,
     );
     dbcancel((*H).link);
-    if len < 0 as DBINT {
+    if php_zend_type_core::value_is_negative(len) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zend_string_init(

@@ -3627,7 +3627,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (i == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(i)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         tmp = (if php_zend_type_core::value_is_nonzero(persistent) {
             __zend_malloc(1 as size_t)
         } else if 0 != 0 {
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
     {
         i = i.wrapping_sub(1);
     }
-    while i > 0 as size_t
+    while php_zend_type_core::value_is_positive(i)
         && (*message.offset(i as isize) as ::core::ffi::c_int == '\r' as i32
             || *message.offset(i as isize) as ::core::ffi::c_int == '\n' as i32)
     {
@@ -4002,7 +4002,7 @@ unsafe extern "C" fn pgsql_lob_seek(
         whence,
     ) as zend_off_t;
     *newoffset = pos;
-    return if pos >= 0 as zend_off_t {
+    return if php_zend_type_core::value_is_nonnegative(pos) {
         0 as ::core::ffi::c_int
     } else {
         -(1 as ::core::ffi::c_int)
@@ -4109,7 +4109,7 @@ pub unsafe extern "C" fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
         let mut _z: *mut zval = ((*__ht).c2rust_unnamed.arPacked
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
-        while _idx > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_idx) {
             _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
@@ -4824,7 +4824,7 @@ unsafe extern "C" fn _pdo_pgsql_send_copy_data(
         query_len.wrapping_add(1 as size_t),
     );
     (*query).len = query_len;
-    if query_len > 0 as size_t
+    if php_zend_type_core::value_is_positive(query_len)
         && *(&raw mut (*query).val as *mut ::core::ffi::c_char)
             .offset(query_len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
             != '\n' as i32
@@ -5183,7 +5183,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -6140,7 +6140,7 @@ pub unsafe extern "C" fn pgsqlLOBCreate_internal(
     let mut dbh: *mut pdo_dbh_t = ::core::ptr::null_mut::<pdo_dbh_t>();
     let mut H: *mut pdo_pgsql_db_handle = ::core::ptr::null_mut::<pdo_pgsql_db_handle>();
     let mut lfd: Oid = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -6246,7 +6246,7 @@ pub unsafe extern "C" fn pgsqlLOBOpen_internal(
         return;
     }
     oid = strtoul(oidstr, &raw mut end_ptr, 10 as ::core::ffi::c_int) as Oid;
-    if oid == 0 as Oid
+    if php_zend_type_core::value_is_zero(oid)
         && (*__errno_location() == ERANGE || *__errno_location() == EINVAL)
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -6345,7 +6345,7 @@ pub unsafe extern "C" fn pgsqlLOBUnlink_internal(
         return;
     }
     oid = strtoul(oidstr, &raw mut end_ptr, 10 as ::core::ffi::c_int) as Oid;
-    if oid == 0 as Oid
+    if php_zend_type_core::value_is_zero(oid)
         && (*__errno_location() == ERANGE || *__errno_location() == EINVAL)
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -6448,7 +6448,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
         );
         return;
     }
-    if ms_timeout < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(ms_timeout) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -6588,7 +6588,7 @@ pub unsafe extern "C" fn pgsqlGetPid_internal(
 ) {
     let mut dbh: *mut pdo_dbh_t = ::core::ptr::null_mut::<pdo_dbh_t>();
     let mut H: *mut pdo_pgsql_db_handle = ::core::ptr::null_mut::<pdo_pgsql_db_handle>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

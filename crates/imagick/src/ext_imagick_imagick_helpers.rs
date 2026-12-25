@@ -2247,7 +2247,7 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
     if bestfit {
         let mut ratio_x: ::core::ffi::c_double = 0.;
         let mut ratio_y: ::core::ffi::c_double = 0.;
-        if desired_width <= 0 as zend_long || desired_height <= 0 as zend_long {
+        if php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height) {
             return 0 as ::core::ffi::c_int != 0;
         }
         ratio_x = desired_width as ::core::ffi::c_double
@@ -2290,11 +2290,11 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
         };
     } else {
         let mut ratio: ::core::ffi::c_double = 0.;
-        if desired_width <= 0 as zend_long && desired_height <= 0 as zend_long {
+        if php_zend_type_core::value_is_nonpositive(desired_width) && php_zend_type_core::value_is_nonpositive(desired_height) {
             return 0 as ::core::ffi::c_int != 0;
         }
-        if desired_width <= 0 as zend_long || desired_height <= 0 as zend_long {
-            if desired_width <= 0 as zend_long {
+        if php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height) {
+            if php_zend_type_core::value_is_nonpositive(desired_width) {
                 ratio = orig_height as ::core::ffi::c_double
                     / desired_height as ::core::ffi::c_double;
                 if legacy {
@@ -2395,7 +2395,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_double_array(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -2441,7 +2441,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_long_array(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -2489,7 +2489,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_char_array(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -2830,7 +2830,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {

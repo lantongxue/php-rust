@@ -823,7 +823,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
             fpm_clock_get(&raw mut tv1);
             tv2.tv_sec = tv1.tv_sec - (*child).started.tv_sec;
             tv2.tv_usec = tv1.tv_usec - (*child).started.tv_usec;
-            if tv2.tv_usec < 0 as __suseconds_t {
+            if php_zend_type_core::value_is_negative(tv2.tv_usec) {
                 tv2.tv_sec -= 1;
                 tv2.tv_usec += 1000000 as __suseconds_t;
             }

@@ -2779,7 +2779,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
         return zend_one_char_string[*str as zend_uchar as usize]
@@ -3160,7 +3160,7 @@ unsafe extern "C" fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -3471,7 +3471,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                     precision = 4000 as SQLUINTEGER;
                     scale = 5 as SQLSMALLINT;
                     nullable = 1 as SQLSMALLINT;
-                    if (*param).max_value_len > 0 as zend_long {
+                    if php_zend_type_core::value_is_positive((*param).max_value_len) {
                         precision = (*param).max_value_len as SQLUINTEGER;
                     }
                 }
@@ -3631,7 +3631,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                     == PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
                 {
                     (*P).paramtype = SQL_PARAM_INPUT_OUTPUT as SQLSMALLINT;
-                } else if (*param).max_value_len <= 0 as zend_long {
+                } else if php_zend_type_core::value_is_nonpositive((*param).max_value_len) {
                     (*P).paramtype = SQL_PARAM_INPUT as SQLSMALLINT;
                 } else {
                     (*P).paramtype = SQL_PARAM_OUTPUT as SQLSMALLINT;
@@ -3640,7 +3640,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                     if (*param).param_type as ::core::ffi::c_uint & !PDO_PARAM_FLAGS
                         != PDO_PARAM_NULL as ::core::ffi::c_int as ::core::ffi::c_uint
                     {
-                        (*P).len = (if (*param).max_value_len > 0 as zend_long {
+                        (*P).len = (if php_zend_type_core::value_is_positive((*param).max_value_len) {
                             (*param).max_value_len as SQLUINTEGER
                         } else {
                             precision
@@ -4285,7 +4285,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                         parameter = &raw mut (*param).parameter;
                     }
                     zval_ptr_dtor(parameter as *mut zval);
-                    if (*P).len >= 0 as SQLINTEGER {
+                    if php_zend_type_core::value_is_nonnegative((*P).len) {
                         if (*P).len > (*P).outbuflen {
                             (*P).len = (*P).outbuflen;
                         }
@@ -4985,7 +4985,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
             && (*C).fetched_len < LONG_COLUMN_BUFFER_SIZE
         {
             current_block = 672906888926799900;
-        } else if (*C).fetched_len < 0 as SQLINTEGER
+        } else if php_zend_type_core::value_is_negative((*C).fetched_len)
             && (*C).fetched_len != SQL_NO_TOTAL as SQLINTEGER
         {
             current_block = 672906888926799900;
@@ -4999,7 +4999,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                         > (LONG_COLUMN_BUFFER_SIZE - 1 as SQLINTEGER) as zend_ulong
                 {
                     to_fetch_len = (*C).datalen as ssize_t;
-                } else if orig_fetched_len > 0 as SQLINTEGER {
+                } else if php_zend_type_core::value_is_positive(orig_fetched_len) {
                     to_fetch_len = orig_fetched_len as ssize_t;
                 } else {
                     to_fetch_len = (LONG_COLUMN_BUFFER_SIZE - 1 as SQLINTEGER)
@@ -5102,8 +5102,8 @@ unsafe extern "C" fn odbc_stmt_get_col(
                         to_fetch_byte as SQLINTEGER,
                         &raw mut (*C).fetched_len,
                     ) as RETCODE;
-                    if orig_fetched_len >= 0 as SQLINTEGER
-                        && (*C).fetched_len >= 0 as SQLINTEGER
+                    if php_zend_type_core::value_is_nonnegative(orig_fetched_len)
+                        && php_zend_type_core::value_is_nonnegative((*C).fetched_len)
                     {
                         let mut fixed_used: SQLINTEGER = orig_fetched_len
                             - (*C).fetched_len;
@@ -5129,7 +5129,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                         used = used.wrapping_add(to_fetch_len as size_t);
                     } else {
                         if !(rc as ::core::ffi::c_int == SQL_SUCCESS
-                            && (*C).fetched_len != 0 as SQLINTEGER)
+                            && php_zend_type_core::value_is_nonzero((*C).fetched_len))
                         {
                             break;
                         }
@@ -5176,7 +5176,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
             if (*C).fetched_len == SQL_NULL_DATA as SQLINTEGER {
                 (*result).u1.type_info = IS_NULL as uint32_t;
                 return 1 as ::core::ffi::c_int;
-            } else if (*C).fetched_len >= 0 as SQLINTEGER {
+            } else if php_zend_type_core::value_is_nonnegative((*C).fetched_len) {
                 let mut data_len: SQLINTEGER = (*C).fetched_len;
                 if php_zend_type_core::value_is_zero((*C).is_long) {
                     let mut max_len: SQLINTEGER = if (*C).is_unicode()

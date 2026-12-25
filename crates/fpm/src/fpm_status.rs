@@ -2534,8 +2534,8 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
         proc_p = (&raw mut (*scoreboard_p).procs as *mut fpm_scoreboard_proc_s)
             .offset(i as isize) as *mut fpm_scoreboard_proc_s;
         if !(php_zend_type_core::value_is_zero((*proc_p).used)) {
-            if (*proc_p).cpu_duration.tv_sec == 0 as __time_t
-                && (*proc_p).cpu_duration.tv_usec == 0 as __suseconds_t
+            if php_zend_type_core::value_is_zero((*proc_p).cpu_duration.tv_sec)
+                && php_zend_type_core::value_is_zero((*proc_p).cpu_duration.tv_usec)
             {
                 cpu = 0.0f64;
             } else {
@@ -2592,7 +2592,7 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
             } else {
                 duration.tv_sec = now.tv_sec - (*proc_p).accepted.tv_sec;
                 duration.tv_usec = now.tv_usec - (*proc_p).accepted.tv_usec;
-                if duration.tv_usec < 0 as __suseconds_t {
+                if php_zend_type_core::value_is_negative(duration.tv_usec) {
                     duration.tv_sec -= 1;
                     duration.tv_usec += 1000000 as __suseconds_t;
                 }
@@ -3218,8 +3218,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                         encode_json,
                         &raw mut tmp_script_filename_string,
                     );
-                    if (*proc_0).cpu_duration.tv_sec == 0 as __time_t
-                        && (*proc_0).cpu_duration.tv_usec == 0 as __suseconds_t
+                    if php_zend_type_core::value_is_zero((*proc_0).cpu_duration.tv_sec)
+                        && php_zend_type_core::value_is_zero((*proc_0).cpu_duration.tv_usec)
                     {
                         cpu = 0.0f32;
                     } else {
@@ -3241,7 +3241,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                     } else {
                         duration.tv_sec = now.tv_sec - (*proc_0).accepted.tv_sec;
                         duration.tv_usec = now.tv_usec - (*proc_0).accepted.tv_usec;
-                        if duration.tv_usec < 0 as __suseconds_t {
+                        if php_zend_type_core::value_is_negative(duration.tv_usec) {
                             duration.tv_sec -= 1;
                             duration.tv_usec += 1000000 as __suseconds_t;
                         }

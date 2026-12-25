@@ -2683,7 +2683,7 @@ pub unsafe extern "C" fn zif_spl_classes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3946,7 +3946,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
         );
         zend_hash_real_init_mixed(spl_autoload_functions);
     }
-    if fci.size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(fci.size) {
         if php_zend_type_core::ptr_is_absent(fcc.function_handler.is_null()) {
             zend_is_callable_ex(
                 &raw mut fci.function_name,
@@ -4318,7 +4318,7 @@ pub unsafe extern "C" fn zif_spl_autoload_functions(
     mut return_value: *mut zval,
 ) {
     let mut alfi: *mut autoload_func_info = ::core::ptr::null_mut::<autoload_func_info>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

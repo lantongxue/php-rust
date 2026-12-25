@@ -1556,7 +1556,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_getHSL(
     let mut hue: ::core::ffi::c_double = 0.;
     let mut saturation: ::core::ffi::c_double = 0.;
     let mut luminosity: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1812,7 +1812,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_getIndex(
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1995,7 +1995,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_clear(
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2426,7 +2426,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_getColorQuantum(
     let mut green: Quantum = 0;
     let mut blue: Quantum = 0;
     let mut alpha: Quantum = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2501,7 +2501,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_getColorAsString(
     let mut color_string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2555,7 +2555,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_clone(
         php_imagickpixel_object,
     >();
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2606,7 +2606,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_getColorCount(
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

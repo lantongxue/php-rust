@@ -3354,7 +3354,7 @@ pub unsafe extern "C" fn spl_filesystem_object_get_path(
         let mut len: size_t = 0 as size_t;
         let mut tmp: *mut ::core::ffi::c_char =
             _php_glob_stream_get_path((*intern).u.dir.dirp, &raw mut len);
-        if len == 0 as size_t {
+        if php_zend_type_core::value_is_zero(len) {
             return ::core::ptr::null_mut::<zend_string>();
         }
         return zend_string_init(tmp, len, false_0 != 0) as *mut zend_string;
@@ -4164,7 +4164,7 @@ unsafe extern "C" fn spl_filesystem_object_construct(
     if parsed as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         return;
     }
-    if (*path).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*path).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -4219,7 +4219,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_rewind(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4249,7 +4249,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_key(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4277,7 +4277,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4319,7 +4319,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
     } else {
         0 as ::core::ffi::c_int
     } != 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4429,7 +4429,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_valid(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4465,7 +4465,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPath(
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4505,7 +4505,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4558,7 +4558,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getFilename(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4598,7 +4598,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut idx: size_t = 0;
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4677,7 +4677,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getExtension(
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut idx: size_t = 0;
     let mut fname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4835,7 +4835,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathname(
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4874,7 +4874,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_key(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4920,7 +4920,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_current(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4977,7 +4977,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_isDot(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5036,7 +5036,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPerms(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5072,7 +5072,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getInode(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5108,7 +5108,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getSize(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5144,7 +5144,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getOwner(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5180,7 +5180,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getGroup(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5216,7 +5216,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getATime(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5252,7 +5252,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getMTime(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5288,7 +5288,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getCTime(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5324,7 +5324,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getType(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5360,7 +5360,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isWritable(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5396,7 +5396,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isReadable(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5432,7 +5432,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isExecutable(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5468,7 +5468,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isFile(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5504,7 +5504,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isDir(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5540,7 +5540,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isLink(
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5574,7 +5574,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getLinkTarget(
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut ret: ssize_t = 0;
     let mut buff: [::core::ffi::c_char; 4096] = [0; 4096];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5663,7 +5663,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut buff: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5838,7 +5838,7 @@ pub unsafe extern "C" fn zim_SplFileInfo___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5862,7 +5862,7 @@ pub unsafe extern "C" fn zim_SplFileInfo__bad_state_ex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5903,7 +5903,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
     } else {
         0 as ::core::ffi::c_int
     } != 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5938,7 +5938,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_getFlags(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6111,7 +6111,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getChildren(
     } else {
         DEFAULT_SLASH
     }) as ::core::ffi::c_char;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6215,7 +6215,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPath(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6263,7 +6263,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPathname(
     } else {
         DEFAULT_SLASH
     }) as ::core::ffi::c_char;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6323,7 +6323,7 @@ pub unsafe extern "C" fn zim_GlobIterator_count(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6672,7 +6672,7 @@ unsafe extern "C" fn spl_filesystem_file_read_ex(
         }
         return FAILURE;
     }
-    if (*intern).u.file.max_line_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*intern).u.file.max_line_len) {
         buf = _safe_emalloc(
             (*intern).u.file.max_line_len.wrapping_add(1 as size_t),
             ::core::mem::size_of::<::core::ffi::c_char>() as size_t,
@@ -6709,12 +6709,12 @@ unsafe extern "C" fn spl_filesystem_file_read_ex(
                 0 as ::core::ffi::c_int
             }) != 0
         {
-            if line_len > 0 as size_t
+            if php_zend_type_core::value_is_positive(line_len)
                 && *buf.offset(line_len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                     == '\n' as i32
             {
                 line_len = line_len.wrapping_sub(1);
-                if line_len > 0 as size_t
+                if php_zend_type_core::value_is_positive(line_len)
                     && *buf.offset(line_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
                         == '\r' as i32
@@ -6748,7 +6748,7 @@ unsafe extern "C" fn is_line_empty(mut intern: *const spl_filesystem_object) -> 
     let mut current_line: *const ::core::ffi::c_char =
         &raw mut (*(*intern).u.file.current_line).val as *mut ::core::ffi::c_char;
     let mut current_line_len: size_t = (*(*intern).u.file.current_line).len;
-    return current_line_len == 0 as size_t
+    return php_zend_type_core::value_is_zero(current_line_len)
         || (if (*intern).flags & 0x8 as zend_long != 0 {
             1 as ::core::ffi::c_int
         } else {
@@ -6759,7 +6759,7 @@ unsafe extern "C" fn is_line_empty(mut intern: *const spl_filesystem_object) -> 
             } else {
                 0 as ::core::ffi::c_int
             }) != 0
-            && (current_line_len == 1 as size_t
+            && (php_zend_type_core::value_is_one(current_line_len)
                 && *current_line.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '\n' as i32
                 || current_line_len == 2 as size_t
@@ -7054,7 +7054,7 @@ pub unsafe extern "C" fn zim_SplTempFileObject___construct(
         );
         return;
     }
-    if max_memory < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_memory) {
         file_name = zend_string_init(
             b"php://memory\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"php://memory\0" as *const u8 as *const ::core::ffi::c_char),
@@ -7099,7 +7099,7 @@ pub unsafe extern "C" fn zim_SplFileObject_rewind(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7120,7 +7120,7 @@ pub unsafe extern "C" fn zim_SplFileObject_eof(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7153,7 +7153,7 @@ pub unsafe extern "C" fn zim_SplFileObject_valid(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7198,7 +7198,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgets(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7240,7 +7240,7 @@ pub unsafe extern "C" fn zim_SplFileObject_current(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7306,7 +7306,7 @@ pub unsafe extern "C" fn zim_SplFileObject_key(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7329,7 +7329,7 @@ pub unsafe extern "C" fn zim_SplFileObject_next(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7383,7 +7383,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getFlags(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7416,7 +7416,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setMaxLineLen(
     {
         return;
     }
-    if max_len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_len) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7432,7 +7432,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getMaxLineLen(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7453,7 +7453,7 @@ pub unsafe extern "C" fn zim_SplFileObject_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7472,7 +7472,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7544,7 +7544,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delim.is_null()) {
-        if d_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(d_len) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7554,7 +7554,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclo.is_null()) {
-        if e_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(e_len) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7622,7 +7622,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delim.is_null()) {
-        if d_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(d_len) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7632,7 +7632,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclo.is_null()) {
-        if e_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(e_len) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7654,7 +7654,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
         escape_char,
         eol,
     ) as zend_long;
-    if ret < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(ret) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7690,7 +7690,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
         return;
     }
     if php_zend_type_core::ptr_is_present(delim.is_null()) {
-        if d_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(d_len) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7700,7 +7700,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclo.is_null()) {
-        if e_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(e_len) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7731,7 +7731,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getCsvControl(
     let mut delimiter: [::core::ffi::c_char; 2] = [0; 2];
     let mut enclosure: [::core::ffi::c_char; 2] = [0; 2];
     let mut escape: [::core::ffi::c_char; 2] = [0; 2];
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7811,7 +7811,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fflush(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7845,7 +7845,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftell(
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut ret: zend_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7917,7 +7917,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetc(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7962,7 +7962,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fpassthru(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8152,7 +8152,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
         return;
     }
     if !length_is_null {
-        if length >= 0 as zend_long {
+        if php_zend_type_core::value_is_nonnegative(length) {
             str_len = if (length as size_t) < str_len {
                 length as size_t
             } else {
@@ -8169,7 +8169,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
         return;
     }
     written = _php_stream_write((*intern).u.file.stream, str, str_len);
-    if written < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(written) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -8202,7 +8202,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fread(
         );
         return;
     }
-    if length <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(length) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8231,7 +8231,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fstat(
 ) {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8276,7 +8276,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftruncate(
         );
         return;
     }
-    if size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8336,7 +8336,7 @@ pub unsafe extern "C" fn zim_SplFileObject_seek(
         );
         return;
     }
-    if line_pos < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(line_pos) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8354,7 +8354,7 @@ pub unsafe extern "C" fn zim_SplFileObject_seek(
         }
         i += 1;
     }
-    if line_pos > 0 as zend_long
+    if php_zend_type_core::value_is_positive(line_pos)
         && (if (*intern).flags & 0x2 as zend_long != 0 {
             1 as ::core::ffi::c_int
         } else {
@@ -8370,7 +8370,7 @@ pub unsafe extern "C" fn zim_SplFileObject___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

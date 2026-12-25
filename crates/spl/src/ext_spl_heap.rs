@@ -2066,7 +2066,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_max_cmp(
                 return 0 as ::core::ffi::c_int;
             }
             return if php_zend_type_core::value_is_nonzero(lval) {
-                if lval < 0 as zend_long {
+                if php_zend_type_core::value_is_negative(lval) {
                     -(1 as ::core::ffi::c_int)
                 } else {
                     1 as ::core::ffi::c_int
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_min_cmp(
                 return 0 as ::core::ffi::c_int;
             }
             return if php_zend_type_core::value_is_nonzero(lval) {
-                if lval < 0 as zend_long {
+                if php_zend_type_core::value_is_negative(lval) {
                     -(1 as ::core::ffi::c_int)
                 } else {
                     1 as ::core::ffi::c_int
@@ -2141,7 +2141,7 @@ unsafe extern "C" fn spl_ptr_pqueue_elem_cmp(
                 return 0 as ::core::ffi::c_int;
             }
             return if php_zend_type_core::value_is_nonzero(lval) {
-                if lval < 0 as zend_long {
+                if php_zend_type_core::value_is_negative(lval) {
                     -(1 as ::core::ffi::c_int)
                 } else {
                     1 as ::core::ffi::c_int
@@ -2287,7 +2287,7 @@ unsafe extern "C" fn spl_ptr_heap_insert(
     (*heap).flags |= SPL_HEAP_WRITE_LOCKED;
     let mut pos: size_t = 0;
     pos = (*heap).count;
-    while pos > 0 as size_t
+    while php_zend_type_core::value_is_positive(pos)
         && (*heap).cmp.expect("non-null function pointer")(
             spl_heap_elem(
                 heap,
@@ -2315,7 +2315,7 @@ unsafe extern "C" fn spl_ptr_heap_insert(
     spl_heap_elem_copy(heap, spl_heap_elem(heap, pos), elem);
 }
 unsafe extern "C" fn spl_ptr_heap_top(mut heap: *mut spl_ptr_heap) -> *mut ::core::ffi::c_void {
-    if (*heap).count == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*heap).count) {
         return NULL_0;
     }
     return (*heap).elements;
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn spl_ptr_heap_delete_top(
         .wrapping_sub(1 as size_t)
         .wrapping_div(2 as size_t);
     let mut bottom: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if (*heap).count == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*heap).count) {
         return FAILURE;
     }
     (*heap).flags |= SPL_HEAP_WRITE_LOCKED;
@@ -2776,7 +2776,7 @@ pub unsafe extern "C" fn zim_SplHeap_count(
     let mut count: zend_long = 0;
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2800,7 +2800,7 @@ pub unsafe extern "C" fn zim_SplHeap_isEmpty(
 ) {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2923,7 +2923,7 @@ pub unsafe extern "C" fn zim_SplHeap_extract(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3144,7 +3144,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_extract(
         },
     };
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3188,7 +3188,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_top(
 ) {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     let mut elem: *mut spl_pqueue_elem = ::core::ptr::null_mut::<spl_pqueue_elem>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3256,7 +3256,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_getExtractFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3279,7 +3279,7 @@ pub unsafe extern "C" fn zim_SplHeap_recoverFromCorruption(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3301,7 +3301,7 @@ pub unsafe extern "C" fn zim_SplHeap_isCorrupted(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3352,7 +3352,7 @@ pub unsafe extern "C" fn zim_SplHeap_top(
 ) {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn zim_SplHeap_key(
 ) {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3564,7 +3564,7 @@ pub unsafe extern "C" fn zim_SplHeap_next(
 ) {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3596,7 +3596,7 @@ pub unsafe extern "C" fn zim_SplHeap_valid(
 ) {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3619,7 +3619,7 @@ pub unsafe extern "C" fn zim_SplHeap_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3639,7 +3639,7 @@ pub unsafe extern "C" fn zim_SplHeap_current(
 ) {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3686,7 +3686,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_current(
 ) {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3712,7 +3712,7 @@ pub unsafe extern "C" fn zim_SplHeap___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3737,7 +3737,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3888,7 +3888,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
         if php_zend_type_core::value_is_zero(flags_value) {
             return FAILURE;
         }
-    } else if flags_value != 0 as zend_long {
+    } else if php_zend_type_core::value_is_nonzero(flags_value) {
         return FAILURE;
     }
     (*intern).flags = flags_value as ::core::ffi::c_int;
@@ -3913,7 +3913,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -4013,7 +4013,7 @@ unsafe extern "C" fn spl_heap_serialize_internal(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

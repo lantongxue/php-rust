@@ -2188,7 +2188,7 @@ unsafe extern "C" fn zend_memnistr(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
@@ -2209,7 +2209,7 @@ unsafe extern "C" fn zend_memnistr(
         ::core::ffi::c_char,
     >();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
-        let mut upper_search_length: size_t = (if needle_len == 1 as size_t
+        let mut upper_search_length: size_t = (if php_zend_type_core::value_is_one(needle_len)
             && php_zend_type_core::ptr_is_present(p_lower.is_null())
         {
             p_lower.offset_from(haystack) as ::core::ffi::c_long
@@ -2229,7 +2229,7 @@ unsafe extern "C" fn zend_memnistr(
     } else {
         p_upper
     };
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return p;
     }
     let needle_end_lower: ::core::ffi::c_char = zend_tolower_map[*needle

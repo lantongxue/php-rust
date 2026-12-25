@@ -2857,7 +2857,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_resetVectorGraphics(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2890,7 +2890,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextKerning(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -2955,7 +2955,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextInterwordSpacing(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3020,7 +3020,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextInterlineSpacing(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -3687,7 +3687,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFont(
     {
         return;
     }
-    if font_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(font_len) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Can not set empty font\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3765,7 +3765,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontFamily(
     {
         return;
     }
-    if font_family_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(font_family_len) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Can not set empty font family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4150,7 +4150,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFont(
     let mut font: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4203,7 +4203,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontFamily(
     let mut font_family: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4254,7 +4254,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontSize(
         php_imagickdraw_object,
     >();
     let mut font_size: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4290,7 +4290,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontStyle(
         php_imagickdraw_object,
     >();
     let mut font_style: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4326,7 +4326,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontWeight(
         php_imagickdraw_object,
     >();
     let mut weight: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4361,7 +4361,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_clear(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4395,7 +4395,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextDecoration(
         php_imagickdraw_object,
     >();
     let mut decoration: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4433,7 +4433,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextEncoding(
     let mut encoding: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4764,7 +4764,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_clone(
         php_imagickdraw_object,
     >();
     let mut tmp_wand: *mut DrawingWand = ::core::ptr::null_mut::<DrawingWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5079,7 +5079,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipPath(
     let mut clip_path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5130,7 +5130,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipRule(
         php_imagickdraw_object,
     >();
     let mut clip_rule: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5166,7 +5166,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipUnits(
         php_imagickdraw_object,
     >();
     let mut units: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5205,7 +5205,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFillColor(
         php_imagickdraw_object,
     >();
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5244,7 +5244,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFillOpacity(
         php_imagickdraw_object,
     >();
     let mut opacity: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5280,7 +5280,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFillRule(
         php_imagickdraw_object,
     >();
     let mut fill_rule: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5316,7 +5316,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getGravity(
         php_imagickdraw_object,
     >();
     let mut gravity: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5352,7 +5352,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeAntialias(
         php_imagickdraw_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5397,7 +5397,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeColor(
         php_imagickdraw_object,
     >();
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5440,7 +5440,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashArray(
     >();
     let mut i: ::core::ffi::c_ulong = 0;
     let mut num_elements: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5566,7 +5566,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashOffset(
         php_imagickdraw_object,
     >();
     let mut offset: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5602,7 +5602,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeLineCap(
         php_imagickdraw_object,
     >();
     let mut line_cap: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5638,7 +5638,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeLineJoin(
         php_imagickdraw_object,
     >();
     let mut line_join: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5674,7 +5674,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeMiterLimit(
         php_imagickdraw_object,
     >();
     let mut miter_limit: ::core::ffi::c_ulong = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5711,7 +5711,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeOpacity(
         php_imagickdraw_object,
     >();
     let mut opacity: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5747,7 +5747,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeWidth(
         php_imagickdraw_object,
     >();
     let mut width: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5783,7 +5783,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextAlignment(
         php_imagickdraw_object,
     >();
     let mut align_type: ::core::ffi::c_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5819,7 +5819,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextAntialias(
         php_imagickdraw_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5863,7 +5863,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getVectorGraphics(
     let mut vector: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5912,7 +5912,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextUnderColor(
         php_imagickdraw_object,
     >();
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5958,7 +5958,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathClose(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6391,7 +6391,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathFinish(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6680,7 +6680,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathStart(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6759,7 +6759,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_popClipPath(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6792,7 +6792,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_popDefs(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6826,7 +6826,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_popPattern(
         php_imagickdraw_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6904,7 +6904,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pushDefs(
     let mut internd: *mut php_imagickdraw_object = ::core::ptr::null_mut::<
         php_imagickdraw_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6984,7 +6984,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_render(
     let mut old_locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7590,7 +7590,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pop(
         php_imagickdraw_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7634,7 +7634,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_push(
         php_imagickdraw_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7678,7 +7678,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getOpacity(
         php_imagickdraw_object,
     >();
     let mut opacity: ::core::ffi::c_double = 0.;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7747,7 +7747,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontResolution(
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
     let mut status: MagickBooleanType = MagickFalse;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7851,7 +7851,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getBorderColor(
         php_imagickdraw_object,
     >();
     let mut tmp_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7935,7 +7935,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextDirection(
         php_imagickdraw_object,
     >();
     let mut direction: zend_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -8050,7 +8050,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getDensity(
     let mut density: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

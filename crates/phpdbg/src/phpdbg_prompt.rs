@@ -4342,7 +4342,7 @@ unsafe extern "C" fn phpdbg_line_init(
 ) {
     let mut cmd_len: size_t = strlen(cmd);
     (*state).line += 1;
-    while cmd_len > 0 as size_t
+    while php_zend_type_core::value_is_positive(cmd_len)
         && *(*__ctype_b_loc())
             .offset(
                 *cmd.offset(cmd_len.wrapping_sub(1 as size_t) as isize)
@@ -4354,7 +4354,7 @@ unsafe extern "C" fn phpdbg_line_init(
         cmd_len = cmd_len.wrapping_sub(1);
     }
     *cmd.offset(cmd_len as isize) = '\0' as i32 as ::core::ffi::c_char;
-    if *cmd as ::core::ffi::c_int != 0 && cmd_len > 0 as size_t
+    if *cmd as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_positive(cmd_len)
         && *cmd.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '#' as i32
     {
@@ -5405,7 +5405,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                 if php_zend_type_core::ptr_is_present(param.is_null())
                     && (*param).type_0 as ::core::ffi::c_uint
                         != EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
-                    && (*param).len != 0 as size_t
+                    && php_zend_type_core::value_is_nonzero((*param).len)
                 {
                     let mut argv: *mut *mut ::core::ffi::c_char = (if 0 != 0 {
                         if (5 as usize)

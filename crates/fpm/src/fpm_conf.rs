@@ -2427,7 +2427,7 @@ unsafe extern "C" fn fpm_conf_set_boolean(
                 .wrapping_sub(1 as size_t),
         ) as ::core::ffi::c_int != 0;
     let mut value_n: bool = value_y as ::core::ffi::c_int != 0
-        || (*val).len == 0 as size_t
+        || php_zend_type_core::value_is_zero((*val).len)
         || zend_string_equals_cstr(
             val,
             b"0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4551,7 +4551,7 @@ unsafe extern "C" fn fpm_conf_ini_parser_include(
     let mut filename: *const ::core::ffi::c_char = ini_filename;
     g.gl_offs = 0 as size_t;
     i = php_glob(inc, PHP_GLOB_ERR | PHP_GLOB_MARK, None, &raw mut g) as size_t;
-    if i != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(i) {
         if i == PHP_GLOB_NOMATCH as size_t {
             zlog_ex(
                 b"fpm_conf_ini_parser_include\0" as *const u8

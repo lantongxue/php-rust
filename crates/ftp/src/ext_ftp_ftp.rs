@@ -3192,7 +3192,7 @@ pub unsafe extern "C" fn ftp_chmod(
         ::core::ffi::c_char,
     >();
     let mut buffer_len: size_t = 0;
-    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || filename_len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || php_zend_type_core::value_is_zero(filename_len) {
         return false_0 != 0;
     }
     buffer_len = zend_spprintf(
@@ -3230,7 +3230,7 @@ pub unsafe extern "C" fn ftp_alloc(
 ) -> bool {
     let mut buffer: [::core::ffi::c_char; 64] = [0; 64];
     let mut buffer_len: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || size <= 0 as zend_long {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || php_zend_type_core::value_is_nonpositive(size) {
         return false_0 != 0;
     }
     buffer_len = ap_php_snprintf(
@@ -3630,7 +3630,7 @@ pub unsafe extern "C" fn ftp_get(
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
         if php_zend_type_core::ptr_is_present(data.is_null()) {
-            if resumepos > 0 as zend_long {
+            if php_zend_type_core::value_is_positive(resumepos) {
                 let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                     &raw mut arg as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t,
@@ -3852,10 +3852,10 @@ unsafe extern "C" fn ftp_send_stream_to_data_socket(
                 &raw mut (*data).buf as *mut ::core::ffi::c_char,
                 4096 as size_t,
             );
-            if size == 0 as ssize_t {
+            if php_zend_type_core::value_is_zero(size) {
                 break;
             }
-            if (size < 0 as ssize_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (php_zend_type_core::value_is_negative(size)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 return FAILURE;
             }
             if (my_send(
@@ -3903,7 +3903,7 @@ pub unsafe extern "C" fn ftp_put(
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
         if php_zend_type_core::ptr_is_present(data.is_null()) {
-            if startpos > 0 as zend_long {
+            if php_zend_type_core::value_is_positive(startpos) {
                 let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                     &raw mut arg as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t,
@@ -4576,7 +4576,7 @@ unsafe extern "C" fn my_poll(
         }
         let mut delta_ns: zend_hrtime_t = zend_hrtime().wrapping_sub(start_ns);
         if delta_ns > timeout_hr
-            || (delta_ns == 0 as zend_hrtime_t) as ::core::ffi::c_int
+            || (php_zend_type_core::value_is_zero(delta_ns)) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
             *__errno_location() = ETIMEDOUT;
@@ -5441,7 +5441,7 @@ pub unsafe extern "C" fn ftp_nb_get(
             if ftp_type(ftp, type_0) {
                 data = ftp_getdata(ftp);
                 if php_zend_type_core::ptr_is_present(data.is_null()) {
-                    if resumepos > 0 as zend_long {
+                    if php_zend_type_core::value_is_positive(resumepos) {
                         let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                             &raw mut arg as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 20]>()
@@ -5630,7 +5630,7 @@ pub unsafe extern "C" fn ftp_nb_put(
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
         if php_zend_type_core::ptr_is_present(data.is_null()) {
-            if startpos > 0 as zend_long {
+            if php_zend_type_core::value_is_positive(startpos) {
                 let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                     &raw mut arg as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t,

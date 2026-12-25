@@ -2724,12 +2724,12 @@ pub unsafe extern "C" fn phpdbg_do_list_lines(
             ) as *mut zend_string;
             phpdbg_list_file(
                 file,
-                (if (*param).num < 0 as zend_long {
+                (if php_zend_type_core::value_is_negative((*param).num) {
                     1 as zend_long - (*param).num
                 } else {
                     (*param).num
                 }) as uint32_t,
-                ((if (*param).num < 0 as zend_long {
+                ((if php_zend_type_core::value_is_negative((*param).num) {
                     (*param).num
                 } else {
                     0 as zend_long

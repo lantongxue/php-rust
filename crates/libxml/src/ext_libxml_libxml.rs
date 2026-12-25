@@ -7525,7 +7525,7 @@ pub unsafe extern "C" fn zif_libxml_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7549,7 +7549,7 @@ pub unsafe extern "C" fn zif_libxml_get_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7599,7 +7599,7 @@ pub unsafe extern "C" fn zif_libxml_clear_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7806,7 +7806,7 @@ pub unsafe extern "C" fn zif_libxml_set_external_entity_loader(
     if php_zend_type_core::ptr_is_present(libxml_globals.entity_loader_callback.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut libxml_globals.entity_loader_callback);
     }
-    if fci.size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(fci.size) {
         zend_fcc_dup(&raw mut libxml_globals.entity_loader_callback, &raw mut fcc);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -7816,7 +7816,7 @@ pub unsafe extern "C" fn zif_libxml_get_external_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

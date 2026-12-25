@@ -4617,7 +4617,7 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_3;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_3 = __z_3.offset(1);
@@ -4882,7 +4882,7 @@ pub unsafe extern "C" fn zim_PDO_prepare(
         );
         return;
     }
-    if (*statement).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*statement).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -5031,7 +5031,7 @@ pub unsafe extern "C" fn zim_PDO_beginTransaction(
 ) {
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5085,7 +5085,7 @@ pub unsafe extern "C" fn zim_PDO_commit(
 ) {
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5130,7 +5130,7 @@ pub unsafe extern "C" fn zim_PDO_rollBack(
 ) {
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5178,7 +5178,7 @@ pub unsafe extern "C" fn zim_PDO_inTransaction(
 ) {
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5898,7 +5898,7 @@ pub unsafe extern "C" fn zim_PDO_exec(
         }
         return;
     }
-    if (*statement).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*statement).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -6068,7 +6068,7 @@ pub unsafe extern "C" fn zim_PDO_errorCode(
 ) {
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6117,7 +6117,7 @@ pub unsafe extern "C" fn zim_PDO_errorInfo(
     let mut error_expected_count: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6235,7 +6235,7 @@ pub unsafe extern "C" fn zim_PDO_query(
         );
         return;
     }
-    if (*statement).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*statement).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -6511,7 +6511,7 @@ pub unsafe extern "C" fn zim_PDO_getAvailableDrivers(
     mut return_value: *mut zval,
 ) {
     let mut pdriver: *mut pdo_driver_t = ::core::ptr::null_mut::<pdo_driver_t>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

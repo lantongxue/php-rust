@@ -3681,7 +3681,7 @@ unsafe extern "C" fn spl_object_storage_debug_info(mut obj: *mut zend_object) ->
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -3760,7 +3760,7 @@ unsafe extern "C" fn spl_object_storage_get_gc(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -4582,7 +4582,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_count(
     }
     if mode == PHP_COUNT_RECURSIVE as zend_long {
         let mut count: zend_long = php_count_recursive(&raw mut (*intern).storage);
-        if (count < 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (php_zend_type_core::value_is_negative(count)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return;
         }
         let mut __z: *mut zval = return_value;
@@ -4601,7 +4601,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_rewind(
 ) {
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4623,7 +4623,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_valid(
 ) {
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4652,7 +4652,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_key(
 ) {
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4677,7 +4677,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_current(
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4714,7 +4714,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getInfo(
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4796,7 +4796,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_next(
 ) {
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4828,7 +4828,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_seek(
     {
         return;
     }
-    if position < 0 as zend_long
+    if php_zend_type_core::value_is_negative(position)
         || position >= zend_hash_num_elements(&raw mut (*intern).storage) as zend_long
     {
         zend_throw_exception_ex(
@@ -4839,7 +4839,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_seek(
         );
         return;
     }
-    if position == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(position) {
         zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
         (*intern).index = 0 as zend_long;
     } else if position > (*intern).index {
@@ -4897,7 +4897,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5013,7 +5013,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_unserialize(
     {
         return;
     }
-    if buf_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(buf_len) {
         return;
     }
     p = buf as *const ::core::ffi::c_uchar;
@@ -5035,11 +5035,11 @@ pub unsafe extern "C" fn zim_SplObjectStorage_unserialize(
         {
             p = p.offset(-1);
             count = (*pcount).value.lval;
-            if !(count < 0 as zend_long) {
+            if !(php_zend_type_core::value_is_negative(count)) {
                 loop {
                     let fresh6 = count;
                     count = count - 1;
-                    if !(fresh6 > 0 as zend_long) {
+                    if !(php_zend_type_core::value_is_positive(fresh6)) {
                         current_block = 12497913735442871383;
                         break;
                     }
@@ -5194,7 +5194,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5246,7 +5246,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -5338,7 +5338,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -5378,7 +5378,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5426,7 +5426,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_getFlags(
 ) {
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5685,7 +5685,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_countIterators(
 ) {
     let mut intern: *mut spl_SplObjectStorage =
         spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5710,7 +5710,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_rewind(
     let mut element: *mut spl_SplObjectStorageElement =
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     intern = spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5750,7 +5750,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_next(
     let mut element: *mut spl_SplObjectStorageElement =
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     intern = spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5797,7 +5797,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_valid(
     let mut expect: zend_long = 0;
     let mut valid: zend_long = 0;
     intern = spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6013,7 +6013,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_current(
 ) {
     let mut intern: *mut spl_SplObjectStorage = ::core::ptr::null_mut::<spl_SplObjectStorage>();
     intern = spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6034,7 +6034,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_key(
 ) {
     let mut intern: *mut spl_SplObjectStorage = ::core::ptr::null_mut::<spl_SplObjectStorage>();
     intern = spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

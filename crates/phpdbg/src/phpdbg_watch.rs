@@ -3476,7 +3476,7 @@ pub unsafe extern "C" fn phpdbg_print_watch_diff(
                             .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable,
                     ),
                 ) as int32_t;
-            if elementDiff > 0 as int32_t {
+            if php_zend_type_core::value_is_positive(elementDiff) {
                 phpdbg_print(
                     P_WRITELN as ::core::ffi::c_int,
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3484,7 +3484,7 @@ pub unsafe extern "C" fn phpdbg_print_watch_diff(
                         as *const ::core::ffi::c_char,
                     elementDiff as ::core::ffi::c_int,
                 );
-            } else if elementDiff < 0 as int32_t {
+            } else if php_zend_type_core::value_is_negative(elementDiff) {
                 phpdbg_print(
                     P_WRITELN as ::core::ffi::c_int,
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -5074,7 +5074,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -6064,7 +6064,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                         as *mut ::core::ffi::c_char)
                         .offset((_idx as size_t).wrapping_mul(_size) as isize)
                         as *mut zval;
-                    while _idx > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_idx) {
                         if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
                             != 0 as uint32_t
                         {
@@ -6489,7 +6489,7 @@ pub unsafe extern "C" fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
                             &raw mut (*hti).watches,
                         ) as zend_ulong;
                         phpdbg_remove_watchpoint((*element).watch);
-                        if num == 1 as zend_ulong {
+                        if php_zend_type_core::value_is_one(num) {
                             break;
                         }
                     }
@@ -6533,7 +6533,7 @@ pub unsafe extern "C" fn phpdbg_list_watchpoints() {
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -7289,7 +7289,7 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
         && {
             let fresh0 = guard;
             guard = guard.wrapping_sub(1);
-            fresh0 > 0 as uint32_t
+            php_zend_type_core::value_is_positive(fresh0)
         }
     {
         let mut __ht_0: *const HashTable = &raw mut phpdbg_globals.watch_elements;
@@ -7304,7 +7304,7 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
                     ),
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if (zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {

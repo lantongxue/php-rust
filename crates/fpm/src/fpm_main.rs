@@ -3423,13 +3423,13 @@ unsafe extern "C" fn sapi_cgibin_single_write(
             as *mut fcgi_request;
         ret = fcgi_write(request, FCGI_STDOUT, str, str_length as ::core::ffi::c_int)
             as ssize_t;
-        if ret <= 0 as ssize_t {
+        if php_zend_type_core::value_is_nonpositive(ret) {
             return 0 as size_t;
         }
         return ret as size_t;
     }
     ret = write(STDOUT_FILENO, str as *const ::core::ffi::c_void, str_length as size_t);
-    if ret <= 0 as ssize_t {
+    if php_zend_type_core::value_is_nonpositive(ret) {
         return 0 as size_t;
     }
     return ret as size_t;
@@ -3441,7 +3441,7 @@ unsafe extern "C" fn sapi_cgibin_ub_write(
     let mut ptr: *const ::core::ffi::c_char = str;
     let mut remaining: uint32_t = str_length as uint32_t;
     let mut ret: size_t = 0;
-    while remaining > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(remaining) {
         ret = sapi_cgibin_single_write(ptr, remaining);
         if php_zend_type_core::value_is_zero(ret) {
             php_handle_aborted_connection();
@@ -4102,7 +4102,7 @@ unsafe extern "C" fn sapi_cgi_log_fastcgi(
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
     if php_cgi_globals.fcgi_logging as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(request.is_null())
-        && php_zend_type_core::ptr_is_present(message.is_null()) && len > 0 as size_t
+        && php_zend_type_core::ptr_is_present(message.is_null()) && php_zend_type_core::value_is_positive(len)
     {
         if php_cgi_globals.fcgi_logging_request_started {
             fcgi_write(
@@ -4662,7 +4662,7 @@ unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
             );
             if php_zend_type_core::ptr_is_present(doc_root.is_null()) {
                 doc_root_len = strlen(doc_root) as uint32_t;
-                if doc_root_len > 0 as uint32_t
+                if php_zend_type_core::value_is_positive(doc_root_len)
                     && *doc_root
                         .offset(doc_root_len.wrapping_sub(1 as uint32_t) as isize)
                         as ::core::ffi::c_int == '/' as i32
@@ -7911,7 +7911,7 @@ pub unsafe extern "C" fn zif_fastcgi_finish_request(
 ) {
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7938,7 +7938,7 @@ pub unsafe extern "C" fn zif_apache_request_headers(
     mut return_value: *mut zval,
 ) {
     let mut request: *mut fcgi_request = ::core::ptr::null_mut::<fcgi_request>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7984,7 +7984,7 @@ pub unsafe extern "C" fn zif_fpm_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

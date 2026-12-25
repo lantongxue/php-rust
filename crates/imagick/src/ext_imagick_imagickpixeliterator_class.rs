@@ -1165,7 +1165,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_rewind(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_resetIterator(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1246,7 +1246,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_syncIterator(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1287,7 +1287,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorFirstRow(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorLastRow(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1629,7 +1629,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getIteratorRow(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1759,7 +1759,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPreviousIteratorRow(
     >();
     let mut wand_array: *mut *mut PixelWand = ::core::ptr::null_mut::<*mut PixelWand>();
     let mut num_wands: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1809,7 +1809,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getCurrentIteratorRow(
     >();
     let mut wand_array: *mut *mut PixelWand = ::core::ptr::null_mut::<*mut PixelWand>();
     let mut num_wands: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1858,7 +1858,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_next(
         php_imagickpixeliterator_object,
     >();
     let mut num_wands: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1900,7 +1900,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getNextIteratorRow(
     >();
     let mut wand_array: *mut *mut PixelWand = ::core::ptr::null_mut::<*mut PixelWand>();
     let mut num_wands: size_t = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1948,7 +1948,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_clear(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -1989,7 +1989,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_valid(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

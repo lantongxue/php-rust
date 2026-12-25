@@ -2779,7 +2779,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
         return zend_one_char_string[*str as zend_uchar as usize]
@@ -3630,7 +3630,7 @@ unsafe extern "C" fn php_firebird_fetch_blob(
                         }) as uint32_t;
                         if (*H).isc_status[0 as ::core::ffi::c_int as usize]
                             == 1 as ::core::ffi::c_int as ISC_STATUS
-                            && (stat != 0 as ISC_STATUS
+                            && (php_zend_type_core::value_is_nonzero(stat)
                                 && stat != isc_segstr_eof as ISC_STATUS
                                 && stat != isc_segment as ISC_STATUS)
                         {
@@ -3741,7 +3741,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
                 -((*var).sqlscale as ::core::ffi::c_int),
                 php_get_double_from_sqldata((*var).sqldata),
             );
-        } else if n >= 0 as ISC_INT64 {
+        } else if php_zend_type_core::value_is_nonnegative(n) {
             str = zend_strpprintf(
                 0 as size_t,
                 b"%lld.%0*lld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4019,7 +4019,7 @@ unsafe extern "C" fn php_firebird_bind_blob(
         (*_z1).u1.type_info = _t;
     }
     rem_cnt = (*data.value.str_0).len as zend_ulong;
-    while rem_cnt > 0 as zend_ulong {
+    while php_zend_type_core::value_is_positive(rem_cnt) {
         chunk_size = (if rem_cnt > USHRT_MAX as zend_ulong {
             USHRT_MAX
         } else {

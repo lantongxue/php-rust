@@ -4379,7 +4379,7 @@ pub unsafe extern "C" fn zif_phpdbg_break_next(
     mut return_value: *mut zval,
 ) {
     let mut ex: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4476,7 +4476,7 @@ pub unsafe extern "C" fn zif_phpdbg_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4587,7 +4587,7 @@ pub unsafe extern "C" fn zif_phpdbg_start_oplog(
     mut return_value: *mut zval,
 ) {
     let mut prev: *mut phpdbg_oplog_list = ::core::ptr::null_mut::<phpdbg_oplog_list>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4903,7 +4903,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {

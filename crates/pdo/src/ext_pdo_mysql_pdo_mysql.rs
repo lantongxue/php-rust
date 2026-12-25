@@ -3999,7 +3999,7 @@ pub unsafe extern "C" fn zim_Pdo_Mysql_getWarningCount(
 ) {
     let mut dbh: *mut pdo_dbh_t = ::core::ptr::null_mut::<pdo_dbh_t>();
     let mut H: *mut pdo_mysql_db_handle = ::core::ptr::null_mut::<pdo_mysql_db_handle>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

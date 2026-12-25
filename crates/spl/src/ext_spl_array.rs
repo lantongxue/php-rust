@@ -3761,7 +3761,7 @@ pub unsafe extern "C" fn zim_ArrayObject_getArrayCopy(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4280,7 +4280,7 @@ pub unsafe extern "C" fn zim_ArrayObject___construct(
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ar_flags: zend_long = 0 as zend_long;
     let mut ce_get_iterator: *mut zend_class_entry = spl_ce_ArrayIterator;
-    if (*execute_data).This.u2.num_args == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
         return;
     }
     if zend_parse_parameters(
@@ -4304,7 +4304,7 @@ pub unsafe extern "C" fn zim_ArrayObject___construct(
         intern,
         array,
         ar_flags,
-        (*execute_data).This.u2.num_args == 1 as uint32_t,
+        php_zend_type_core::value_is_one((*execute_data).This.u2.num_args),
     );
 }
 #[no_mangle]
@@ -4384,7 +4384,7 @@ pub unsafe extern "C" fn zim_ArrayObject_getIteratorClass(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4415,7 +4415,7 @@ pub unsafe extern "C" fn zim_ArrayObject_getFlags(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4501,7 +4501,7 @@ pub unsafe extern "C" fn zim_ArrayObject_getIterator(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4545,7 +4545,7 @@ unsafe extern "C" fn spl_array_object_count_elements_helper(
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         let mut current_block_18: u64;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -4634,7 +4634,7 @@ pub unsafe extern "C" fn zim_ArrayObject_count(
 ) {
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4764,7 +4764,7 @@ unsafe extern "C" fn spl_array_method(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_gc_addref(&raw mut (*aht).gc);
     if use_arg as ::core::ffi::c_uint == SPL_NAT_SORT as ::core::ffi::c_int as ::core::ffi::c_uint {
-        if !((if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+        if !((if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -4965,7 +4965,7 @@ pub unsafe extern "C" fn zim_ArrayObject_serialize(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5041,7 +5041,7 @@ pub unsafe extern "C" fn zim_ArrayObject_unserialize(
     {
         return;
     }
-    if buf_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(buf_len) {
         return;
     }
     if (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
@@ -5195,7 +5195,7 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5371,7 +5371,7 @@ pub unsafe extern "C" fn zim_ArrayObject___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5706,7 +5706,7 @@ pub unsafe extern "C" fn zim_ArrayIterator___construct(
     let mut intern: *mut spl_array_object = ::core::ptr::null_mut::<spl_array_object>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ar_flags: zend_long = 0 as zend_long;
-    if (*execute_data).This.u2.num_args == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
         return;
     }
     if zend_parse_parameters(
@@ -5726,7 +5726,7 @@ pub unsafe extern "C" fn zim_ArrayIterator___construct(
         intern,
         array,
         ar_flags,
-        (*execute_data).This.u2.num_args == 1 as uint32_t,
+        php_zend_type_core::value_is_one((*execute_data).This.u2.num_args),
     );
 }
 #[no_mangle]
@@ -5737,7 +5737,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_rewind(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5773,13 +5773,13 @@ pub unsafe extern "C" fn zim_ArrayIterator_seek(
         return;
     }
     opos = position;
-    if position >= 0 as zend_long {
+    if php_zend_type_core::value_is_nonnegative(position) {
         spl_array_rewind(intern);
         result = SUCCESS as ::core::ffi::c_int;
         loop {
             let fresh0 = position;
             position = position - 1;
-            if !(fresh0 > 0 as zend_long && {
+            if !(php_zend_type_core::value_is_positive(fresh0) && {
                 result = spl_array_next(intern) as ::core::ffi::c_int;
                 result == SUCCESS as ::core::ffi::c_int
             }) {
@@ -5811,7 +5811,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_current(
         spl_array_from_obj((*object).value.obj as *mut zend_object);
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5875,7 +5875,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5898,7 +5898,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_next(
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5921,7 +5921,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_valid(
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5953,7 +5953,7 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_hasChildren(
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6019,7 +6019,7 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_getChildren(
     let mut intern: *mut spl_array_object =
         spl_array_from_obj((*object).value.obj as *mut zend_object);
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

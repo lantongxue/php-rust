@@ -1975,10 +1975,10 @@ unsafe extern "C" fn is_empty_string_or_does_not_solely_contain_http_token_code_
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
-    if len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(len) {
         return true_0 != 0;
     }
-    while len > 0 as size_t {
+    while php_zend_type_core::value_is_positive(len) {
         if !is_http_token(*start) {
             return true_0 != 0;
         }
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn solely_contains_http_quoted_string_tokens(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
-    while len > 0 as size_t {
+    while php_zend_type_core::value_is_positive(len) {
         if !is_http_quoted_string_token(*start as ::core::ffi::c_uchar) {
             return false_0 != 0;
         }
@@ -2101,7 +2101,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
                 false_0 != 0,
             ) as *mut zend_string;
             start = start.offset(parameter_value_length as isize);
-            while (*parameter_value).len > 0 as size_t
+            while php_zend_type_core::value_is_positive((*parameter_value).len)
                 && is_http_whitespace(
                     *(&raw mut (*parameter_value).val as *mut ::core::ffi::c_char)
                         .offset(
@@ -2114,7 +2114,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
             *(&raw mut (*parameter_value).val as *mut ::core::ffi::c_char)
                 .offset((*parameter_value).len as isize) = '\0' as i32
                 as ::core::ffi::c_char;
-            if (*parameter_value).len == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*parameter_value).len) {
                 zend_string_release_ex(
                     parameter_value as *mut zend_string,
                     false_0 != 0,
@@ -2163,7 +2163,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_stream(
         let mut __z: *mut zval = ((*__ht).c2rust_unnamed.arPacked
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
-        while _idx > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_idx) {
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(-1);
                 _z = __z;

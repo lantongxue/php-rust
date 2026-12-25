@@ -2730,7 +2730,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
         return zend_one_char_string[*str as zend_uchar as usize]
@@ -3451,7 +3451,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
                         ::core::mem::size_of::<Oid>() as size_t,
                     ) as *mut Oid;
                 }
-                if (*param).paramno >= 0 as zend_long {
+                if php_zend_type_core::value_is_nonnegative((*param).paramno) {
                     let mut parameter: *mut zval = ::core::ptr::null_mut::<zval>();
                     if zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int
                         == IS_REFERENCE

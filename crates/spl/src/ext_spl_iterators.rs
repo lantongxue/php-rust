@@ -4191,7 +4191,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_rewind(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4207,7 +4207,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_valid(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4231,7 +4231,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_key(
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut iterator: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4268,7 +4268,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_current(
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut iterator: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4319,7 +4319,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_next(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4335,7 +4335,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getDepth(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4368,7 +4368,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getSubIterator(
     }
     if level_is_null {
         level = (*object).level as zend_long;
-    } else if level < 0 as zend_long || level > (*object).level as zend_long {
+    } else if php_zend_type_core::value_is_negative(level) || level > (*object).level as zend_long {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -4410,7 +4410,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getInnerIterator(
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut zobject: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4452,7 +4452,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_beginIteration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4465,7 +4465,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_endIteration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4482,7 +4482,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_callHasChildren(
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut zobject: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4529,7 +4529,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_callGetChildren(
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut zobject: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4568,7 +4568,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_beginChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4581,7 +4581,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_endChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4594,7 +4594,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_nextElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4637,7 +4637,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getMaxDepth(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4939,7 +4939,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_getPrefix(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4992,7 +4992,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_getEntry(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5029,7 +5029,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_getPostfix(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5061,7 +5061,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_current(
 ) {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5157,7 +5157,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_key(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5321,7 +5321,7 @@ unsafe extern "C" fn spl_dual_it_construct(
             {
                 return ::core::ptr::null_mut::<spl_dual_it_object>();
             }
-            if (*intern).u.limit.offset < 0 as zend_long {
+            if php_zend_type_core::value_is_negative((*intern).u.limit.offset) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than or equal to 0\0" as *const u8
@@ -5422,7 +5422,7 @@ unsafe extern "C" fn spl_dual_it_construct(
             }
         }
         7 => {
-            if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+            if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -5471,7 +5471,7 @@ unsafe extern "C" fn spl_dual_it_construct(
             {
                 return ::core::ptr::null_mut::<spl_dual_it_object>();
             }
-            if mode < 0 as zend_long || mode >= REGIT_MODE_MAX as ::core::ffi::c_int as zend_long {
+            if php_zend_type_core::value_is_negative(mode) || mode >= REGIT_MODE_MAX as ::core::ffi::c_int as zend_long {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be RegexIterator::MATCH, RegexIterator::GET_MATCH, RegexIterator::ALL_MATCHES, RegexIterator::SPLIT, or RegexIterator::REPLACE\0"
@@ -5590,7 +5590,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_getInnerIterator(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5776,7 +5776,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5803,7 +5803,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5836,7 +5836,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_key(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5887,7 +5887,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_current(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5938,7 +5938,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6016,7 +6016,7 @@ pub unsafe extern "C" fn zim_FilterIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6042,7 +6042,7 @@ pub unsafe extern "C" fn zim_FilterIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6094,7 +6094,7 @@ pub unsafe extern "C" fn zim_RecursiveFilterIterator_hasChildren(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6126,7 +6126,7 @@ pub unsafe extern "C" fn zim_RecursiveFilterIterator_getChildren(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6177,7 +6177,7 @@ pub unsafe extern "C" fn zim_RecursiveCallbackFilterIterator_getChildren(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6267,7 +6267,7 @@ pub unsafe extern "C" fn zim_CallbackFilterIterator_accept(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6354,7 +6354,7 @@ pub unsafe extern "C" fn zim_RegexIterator_accept(
     let mut match_data: *mut pcre2_match_data_8 = ::core::ptr::null_mut::<pcre2_match_data_8>();
     let mut re: *mut pcre2_code_8 = ::core::ptr::null_mut::<pcre2_code_8>();
     let mut rc: ::core::ffi::c_int = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6425,7 +6425,7 @@ pub unsafe extern "C" fn zim_RegexIterator_accept(
                 (*intern).u.regex.preg_flags,
                 0 as zend_off_t,
             );
-            (*return_value).u1.type_info = (if zcount.value.lval > 0 as zend_long {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_positive(zcount.value.lval) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -6499,7 +6499,7 @@ pub unsafe extern "C" fn zim_RegexIterator_accept(
                     }) as uint32_t;
             }
             zend_string_release(replacement_str as *mut zend_string);
-            (*return_value).u1.type_info = (if count > 0 as size_t {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_positive(count) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -6523,7 +6523,7 @@ pub unsafe extern "C" fn zim_RegexIterator_getRegex(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6557,7 +6557,7 @@ pub unsafe extern "C" fn zim_RegexIterator_getMode(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6595,7 +6595,7 @@ pub unsafe extern "C" fn zim_RegexIterator_setMode(
     {
         return;
     }
-    if mode < 0 as zend_long || mode >= REGIT_MODE_MAX as ::core::ffi::c_int as zend_long {
+    if php_zend_type_core::value_is_negative(mode) || mode >= REGIT_MODE_MAX as ::core::ffi::c_int as zend_long {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be RegexIterator::MATCH, RegexIterator::GET_MATCH, RegexIterator::ALL_MATCHES, RegexIterator::SPLIT, or RegexIterator::REPLACE\0"
@@ -6622,7 +6622,7 @@ pub unsafe extern "C" fn zim_RegexIterator_getFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6679,7 +6679,7 @@ pub unsafe extern "C" fn zim_RegexIterator_getPregFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6754,7 +6754,7 @@ pub unsafe extern "C" fn zim_RecursiveRegexIterator_getChildren(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6840,7 +6840,7 @@ pub unsafe extern "C" fn zim_RecursiveRegexIterator_accept(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7075,7 +7075,7 @@ pub unsafe extern "C" fn zim_LimitIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7102,7 +7102,7 @@ pub unsafe extern "C" fn zim_LimitIterator_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7137,7 +7137,7 @@ pub unsafe extern "C" fn zim_LimitIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7200,7 +7200,7 @@ pub unsafe extern "C" fn zim_LimitIterator_getPosition(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7380,7 +7380,7 @@ pub unsafe extern "C" fn zim_CachingIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7406,7 +7406,7 @@ pub unsafe extern "C" fn zim_CachingIterator_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7437,7 +7437,7 @@ pub unsafe extern "C" fn zim_CachingIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7463,7 +7463,7 @@ pub unsafe extern "C" fn zim_CachingIterator_hasNext(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7494,7 +7494,7 @@ pub unsafe extern "C" fn zim_CachingIterator___toString(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7800,7 +7800,7 @@ pub unsafe extern "C" fn zim_CachingIterator_getCache(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7845,7 +7845,7 @@ pub unsafe extern "C" fn zim_CachingIterator_getFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7942,7 +7942,7 @@ pub unsafe extern "C" fn zim_CachingIterator_count(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7994,7 +7994,7 @@ pub unsafe extern "C" fn zim_RecursiveCachingIterator_hasChildren(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8027,7 +8027,7 @@ pub unsafe extern "C" fn zim_RecursiveCachingIterator_getChildren(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8104,7 +8104,7 @@ pub unsafe extern "C" fn zim_NoRewindIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8118,7 +8118,7 @@ pub unsafe extern "C" fn zim_NoRewindIterator_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8154,7 +8154,7 @@ pub unsafe extern "C" fn zim_NoRewindIterator_key(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8194,7 +8194,7 @@ pub unsafe extern "C" fn zim_NoRewindIterator_current(
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8247,7 +8247,7 @@ pub unsafe extern "C" fn zim_NoRewindIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8290,7 +8290,7 @@ pub unsafe extern "C" fn zim_InfiniteIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8323,7 +8323,7 @@ pub unsafe extern "C" fn zim_EmptyIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8336,7 +8336,7 @@ pub unsafe extern "C" fn zim_EmptyIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8350,7 +8350,7 @@ pub unsafe extern "C" fn zim_EmptyIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8368,7 +8368,7 @@ pub unsafe extern "C" fn zim_EmptyIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8386,7 +8386,7 @@ pub unsafe extern "C" fn zim_EmptyIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8553,7 +8553,7 @@ pub unsafe extern "C" fn zim_AppendIterator_current(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8605,7 +8605,7 @@ pub unsafe extern "C" fn zim_AppendIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8638,7 +8638,7 @@ pub unsafe extern "C" fn zim_AppendIterator_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8671,7 +8671,7 @@ pub unsafe extern "C" fn zim_AppendIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8697,7 +8697,7 @@ pub unsafe extern "C" fn zim_AppendIterator_getIteratorIndex(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8735,7 +8735,7 @@ pub unsafe extern "C" fn zim_AppendIterator_getArrayIterator(
 ) {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
