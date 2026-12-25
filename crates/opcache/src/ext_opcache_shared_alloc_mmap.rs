@@ -981,7 +981,7 @@ unsafe extern "C" fn find_preferred_mmap_base(
         b"/proc/self/maps\0" as *const u8 as *const ::core::ffi::c_char,
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut FILE;
-    if f.is_null() {
+    if php_zend_type_core::ptr_is_absent(f.is_null()) {
         return MAP_FAILED;
     }
     while !fgets(&raw mut buffer as *mut ::core::ffi::c_char, MAXPATHLEN, f).is_null()
@@ -1087,7 +1087,7 @@ unsafe extern "C" fn create_segments(
     let mut p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut hint: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     if jit_globals.enabled as ::core::ffi::c_int != 0
-        && jit_globals.buffer_size != 0
+        && php_zend_type_core::value_is_nonzero(jit_globals.buffer_size)
         && zend_jit_check_support() == SUCCESS as ::core::ffi::c_int
     {
         hint = find_preferred_mmap_base(requested_size);
@@ -1235,7 +1235,7 @@ unsafe extern "C" fn create_segments(
         (::core::mem::size_of::<zend_shared_segment>() as size_t)
             .wrapping_add(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
     ) as *mut *mut zend_shared_segment;
-    if (*shared_segments_p).is_null() {
+    if php_zend_type_core::ptr_is_absent((*shared_segments_p).is_null()) {
         munmap(p, requested_size);
         *error_in = b"calloc\0" as *const u8 as *const ::core::ffi::c_char;
         return ALLOC_FAILURE;

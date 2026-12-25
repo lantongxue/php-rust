@@ -1176,7 +1176,7 @@ unsafe extern "C" fn no_memory_bailout(
         b"Unable to allocate shared memory segment of %zu bytes: %s: %s (%d)\0" as *const u8
             as *const ::core::ffi::c_char,
         allocate_size,
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             error
         } else {
             b"unknown\0" as *const u8 as *const ::core::ffi::c_char
@@ -1232,10 +1232,10 @@ unsafe extern "C" fn zend_shared_alloc_try(
         shared_segments_count,
         error_in,
     );
-    if res != 0 {
+    if php_zend_type_core::value_is_nonzero(res) {
         return res;
     }
-    if !(*shared_segments_p).is_null() {
+    if php_zend_type_core::ptr_is_present((*shared_segments_p).is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
         while i < *shared_segments_count {
@@ -1289,7 +1289,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
     smm_shared_globals = &raw mut tmp_shared_globals;
     (*smm_shared_globals).shared_free = requested_size.wrapping_sub(reserved_size);
     zend_shared_alloc_create_lock(accel_globals.accel_directives.lockfile_path);
-    if !accel_globals.accel_directives.memory_model.is_null()
+    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.memory_model.is_null())
         && *accel_globals
             .accel_directives
             .memory_model
@@ -1306,7 +1306,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
             model = b"shm\0" as *const u8 as *const ::core::ffi::c_char;
         }
         he = &raw const handler_table as *const zend_shared_memory_handler_entry;
-        while !(*he).name.is_null() {
+        while php_zend_type_core::ptr_is_present((*he).name.is_null()) {
             if strcmp(model, (*he).name) == 0 as ::core::ffi::c_int {
                 res = zend_shared_alloc_try(
                     he,
@@ -1315,7 +1315,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
                     &raw mut (*smm_shared_globals).shared_segments_count,
                     &raw mut error_in,
                 );
-                if res != 0 {
+                if php_zend_type_core::value_is_nonzero(res) {
                     break;
                 }
             }
@@ -1326,7 +1326,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
         smm_shared_globals = ::core::ptr::null_mut::<zend_smm_shared_globals>();
         return res;
     }
-    if g_shared_alloc_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(g_shared_alloc_handler.is_null()) {
         if (*(&raw const handler_table as *const zend_shared_memory_handler_entry))
             .name
             .is_null()
@@ -1335,7 +1335,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
             return NO_SHM_BACKEND;
         }
         he = &raw const handler_table as *const zend_shared_memory_handler_entry;
-        while !(*he).name.is_null() {
+        while php_zend_type_core::ptr_is_present((*he).name.is_null()) {
             res = zend_shared_alloc_try(
                 he,
                 requested_size,
@@ -1343,13 +1343,13 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
                 &raw mut (*smm_shared_globals).shared_segments_count,
                 &raw mut error_in,
             );
-            if res != 0 {
+            if php_zend_type_core::value_is_nonzero(res) {
                 break;
             }
             he = he.offset(1);
         }
     }
-    if g_shared_alloc_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(g_shared_alloc_handler.is_null()) {
         no_memory_bailout(requested_size, error_in);
         return ALLOC_FAILURE;
     }
@@ -1370,7 +1370,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
     p_tmp_shared_globals =
         zend_shared_alloc(::core::mem::size_of::<zend_smm_shared_globals>() as size_t)
             as *mut zend_smm_shared_globals;
-    if p_tmp_shared_globals.is_null() {
+    if php_zend_type_core::ptr_is_absent(p_tmp_shared_globals.is_null()) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"Insufficient shared memory!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1387,7 +1387,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
         ),
     ) as *mut *mut zend_shared_segment;
-    if tmp_shared_segments.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_shared_segments.is_null()) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"Insufficient shared memory!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1421,7 +1421,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
             b"Insufficient shared memory!\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if reserved_size != 0 {
+    if php_zend_type_core::value_is_nonzero(reserved_size) {
         i = (*smm_shared_globals).shared_segments_count - 1 as ::core::ffi::c_int;
         if (**(*smm_shared_globals).shared_segments.offset(i as isize))
             .size
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn zend_shared_memdup_size(
     let mut key: zend_ulong = source as zend_ulong;
     key = zend_rotr3(key);
     old_p = zend_hash_index_find_ptr(&raw mut accel_globals.xlat_table, key);
-    if !old_p.is_null() {
+    if php_zend_type_core::ptr_is_present(old_p.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     zend_hash_index_add_new_ptr(&raw mut accel_globals.xlat_table, key, source);
@@ -1647,7 +1647,7 @@ unsafe extern "C" fn _zend_shared_memdup(
         key = source as zend_ulong;
         key = zend_rotr3(key);
         old_p = zend_hash_index_find_ptr(&raw mut accel_globals.xlat_table, key);
-        if !old_p.is_null() {
+        if php_zend_type_core::ptr_is_present(old_p.is_null()) {
             return old_p;
         }
     }
@@ -1823,7 +1823,7 @@ pub unsafe extern "C" fn zend_shared_alloc_get_xlat_entry(
     let mut key: zend_ulong = key_pointer as zend_ulong;
     key = zend_rotr3(key);
     retval = zend_hash_index_find_ptr(&raw mut accel_globals.xlat_table, key);
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         return NULL_0;
     }
     return retval;
@@ -1867,7 +1867,7 @@ pub unsafe extern "C" fn zend_accel_get_shared_model() -> *const ::core::ffi::c_
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
     let mut i: ::core::ffi::c_int = 0;
-    if smm_shared_globals.is_null() {
+    if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {
         return;
     }
     let mode: ::core::ffi::c_int = if protected as ::core::ffi::c_int != 0 {
@@ -1888,7 +1888,7 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_in_shm(mut ptr: *mut ::core::ffi::c_void) -> bool {
     let mut i: ::core::ffi::c_int = 0;
-    if smm_shared_globals.is_null() {
+    if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {
         return false_0 != 0;
     }
     i = 0 as ::core::ffi::c_int;
@@ -1945,7 +1945,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -1954,7 +1954,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;

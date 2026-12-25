@@ -162,7 +162,7 @@ unsafe extern "C" fn create_segments(
                     .wrapping_mul(*shared_segments_count as size_t),
             ),
     ) as *mut *mut zend_shared_segment_shm;
-    if (*shared_segments_p).is_null() {
+    if php_zend_type_core::ptr_is_absent((*shared_segments_p).is_null()) {
         *error_in = b"calloc\0" as *const u8 as *const ::core::ffi::c_char;
         return ALLOC_FAILURE;
     }

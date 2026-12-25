@@ -1083,7 +1083,7 @@ pub unsafe extern "C" fn zend_accel_hash_init(
         (::core::mem::size_of::<uintptr_t>() as size_t)
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     ) as *mut uintptr_t;
-    if (*accel_hash).hash_table.is_null() {
+    if php_zend_type_core::ptr_is_absent((*accel_hash).hash_table.is_null()) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"Insufficient shared memory!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1093,7 +1093,7 @@ pub unsafe extern "C" fn zend_accel_hash_init(
         (::core::mem::size_of::<zend_accel_hash_entry>() as size_t)
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     ) as *mut zend_accel_hash_entry;
-    if (*accel_hash).hash_entries.is_null() {
+    if php_zend_type_core::ptr_is_absent((*accel_hash).hash_entries.is_null()) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"Insufficient shared memory!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1119,7 +1119,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     let mut indirect_bucket: *mut zend_accel_hash_entry =
         ::core::ptr::null_mut::<zend_accel_hash_entry>();
     debug_assert!(
-        !data.is_null() && data as uintptr_t & ZEND_ACCEL_HASH_INDIRECT == 0
+        php_zend_type_core::ptr_is_present(data.is_null()) && data as uintptr_t & ZEND_ACCEL_HASH_INDIRECT == 0
     );
     if indirect {
         let mut target: uintptr_t = 0;
@@ -1135,12 +1135,12 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
     /* try to see if the element already exists in the hash */
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
             let mut old_data: uintptr_t = zend_accel_hash_load_data(entry);
-            if !indirect_bucket.is_null() {
+            if php_zend_type_core::ptr_is_present(indirect_bucket.is_null()) {
                 /* The target was resolved under the writer lock. Do not
                  * create a self-reference when an existing alias resolves
                  * back to us. */
@@ -1200,7 +1200,7 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
@@ -1209,7 +1209,7 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
                 entry = zend_accel_hash_indirect_target(value);
                 value = zend_accel_hash_load_data(entry);
             }
-            return if data != 0 {
+            return if php_zend_type_core::value_is_nonzero(data) {
                 value as *mut ::core::ffi::c_void
             } else {
                 entry as *mut ::core::ffi::c_void
@@ -1248,7 +1248,7 @@ pub unsafe extern "C" fn zend_accel_hash_unlink(
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
@@ -1256,7 +1256,7 @@ pub unsafe extern "C" fn zend_accel_hash_unlink(
                 (*accel_hash).num_direct_entries =
                     (*accel_hash).num_direct_entries.wrapping_sub(1);
             }
-            if !last_entry.is_null() {
+            if php_zend_type_core::ptr_is_present(last_entry.is_null()) {
                 (*last_entry).next = (*entry).next;
             } else {
                 zend_accel_hash_store_entry(
@@ -1275,7 +1275,7 @@ pub const ACCEL_LOG_FATAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if php_zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)

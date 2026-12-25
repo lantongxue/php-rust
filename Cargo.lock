@@ -469,6 +469,7 @@ dependencies = [
 name = "php-c2rust-opcache"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "libc",
  "php-zend-numeric-core",
 ]

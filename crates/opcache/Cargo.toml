@@ -10,5 +10,6 @@ name = "php_c2rust_opcache"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 63
 php-zend-numeric-core = { path = "../zend-numeric-core" }
 libc = "0.2"

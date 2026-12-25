@@ -2950,7 +2950,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3027,7 +3027,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL_0;
@@ -3100,11 +3100,11 @@ static mut orig_file_exists: zif_handler = None;
 static mut orig_is_file: zif_handler = None;
 static mut orig_is_readable: zif_handler = None;
 unsafe extern "C" fn validate_api_restriction() -> ::core::ffi::c_int {
-    if !accel_globals.accel_directives.restrict_api.is_null()
+    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.restrict_api.is_null())
         && *accel_globals.accel_directives.restrict_api as ::core::ffi::c_int != 0
     {
         let mut len: size_t = strlen(accel_globals.accel_directives.restrict_api);
-        if sapi_globals.request_info.path_translated.is_null()
+        if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.path_translated.is_null())
             || strlen(sapi_globals.request_info.path_translated) < len
             || memcmp(
                 sapi_globals.request_info.path_translated as *const ::core::ffi::c_void,
@@ -3207,7 +3207,7 @@ unsafe extern "C" fn OnUpdateInternedStringsBuffer(
     let mut p: *mut zend_long =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut zend_long;
     let mut size: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(size) {
         zend_accel_error(
             ACCEL_LOG_WARNING,
             b"opcache.interned_strings_buffer must be greater than or equal to 0, %ld given.\n\0"
@@ -3387,7 +3387,7 @@ unsafe extern "C" fn OnUpdateMaxWastedPercentage(
         as *mut ::core::ffi::c_double;
     let mut percentage: zend_long =
         atoi(&raw mut (*new_value).val as *mut ::core::ffi::c_char) as zend_long;
-    if percentage <= 0 as zend_long || percentage > 50 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(percentage) || percentage > 50 as zend_long {
         zend_accel_error(
             ACCEL_LOG_WARNING,
             b"opcache.max_wasted_percentage must be set between 1 and 50.\n\0" as *const u8
@@ -3459,8 +3459,8 @@ unsafe extern "C" fn OnUpdateFileCache(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() {
-        if (*new_value).len == 0 {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) {
+        if php_zend_type_core::value_is_zero((*new_value).len) {
             new_value = ::core::ptr::null_mut::<zend_string>();
         }
     }
@@ -3506,7 +3506,7 @@ unsafe extern "C" fn OnUpdateCounter(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut val: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if val >= 0 as zend_long && val < 256 as zend_long {
+    if php_zend_type_core::value_is_nonnegative(val) && val < 256 as zend_long {
         let mut p: *mut zend_long = (mh_arg2 as *mut ::core::ffi::c_char)
             .offset(mh_arg1 as size_t as isize)
             as *mut zend_long;
@@ -3530,7 +3530,7 @@ unsafe extern "C" fn OnUpdateUnrollC(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut val: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if val > 0 as zend_long && val < ZEND_JIT_TRACE_MAX_CALL_DEPTH as zend_long {
+    if php_zend_type_core::value_is_positive(val) && val < ZEND_JIT_TRACE_MAX_CALL_DEPTH as zend_long {
         let mut p: *mut zend_long = (mh_arg2 as *mut ::core::ffi::c_char)
             .offset(mh_arg1 as size_t as isize)
             as *mut zend_long;
@@ -3555,7 +3555,7 @@ unsafe extern "C" fn OnUpdateUnrollR(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut val: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if val >= 0 as zend_long && val < ZEND_JIT_TRACE_MAX_RET_DEPTH as zend_long {
+    if php_zend_type_core::value_is_nonnegative(val) && val < ZEND_JIT_TRACE_MAX_RET_DEPTH as zend_long {
         let mut p: *mut zend_long = (mh_arg2 as *mut ::core::ffi::c_char)
             .offset(mh_arg1 as size_t as isize)
             as *mut zend_long;
@@ -3580,7 +3580,7 @@ unsafe extern "C" fn OnUpdateUnrollL(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut val: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if val > 0 as zend_long && val < ZEND_JIT_TRACE_MAX_LOOPS_UNROLL as zend_long {
+    if php_zend_type_core::value_is_positive(val) && val < ZEND_JIT_TRACE_MAX_LOOPS_UNROLL as zend_long {
         let mut p: *mut zend_long = (mh_arg2 as *mut ::core::ffi::c_char)
             .offset(mh_arg1 as size_t as isize)
             as *mut zend_long;
@@ -3642,11 +3642,11 @@ unsafe extern "C" fn filename_is_in_cache(mut filename: *mut zend_string) -> ::c
         return 0 as ::core::ffi::c_int;
     }
     key = accel_make_persistent_key(filename);
-    if !key.is_null() {
+    if php_zend_type_core::ptr_is_present(key.is_null()) {
         let mut persistent_script: *mut zend_persistent_script =
             zend_accel_hash_find(&raw mut (*accel_shared_globals).hash, key)
                 as *mut zend_persistent_script;
-        if !persistent_script.is_null() && !(*persistent_script).corrupted {
+        if php_zend_type_core::ptr_is_present(persistent_script.is_null()) && !(*persistent_script).corrupted {
             if accel_globals.accel_directives.validate_timestamps {
                 let mut handle: zend_file_handle = _zend_file_handle {
                     handle: C2RustUnnamed_15 {
@@ -3683,7 +3683,7 @@ unsafe extern "C" fn filename_is_in_file_cache(
 ) -> ::core::ffi::c_int {
     let mut realpath: *mut zend_string =
         zend_resolve_path.expect("non-null function pointer")(filename);
-    if realpath.is_null() {
+    if php_zend_type_core::ptr_is_absent(realpath.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     let mut handle: zend_file_handle = _zend_file_handle {
@@ -3709,7 +3709,7 @@ unsafe extern "C" fn accel_file_in_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         let mut zv: *mut zval = (execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
@@ -3795,7 +3795,7 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function;
-        if !old_function.is_null() {
+        if php_zend_type_core::ptr_is_present(old_function.is_null()) {
             // Round 517 (harness): the function table is rebuilt per
             // request and this override re-runs on it; on the first
             // request accel_post_startup already installed it, and
@@ -3815,7 +3815,7 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function;
-        if !old_function.is_null() {
+        if php_zend_type_core::ptr_is_present(old_function.is_null()) {
             // Round 517 (harness): the function table is rebuilt per
             // request and this override re-runs on it; on the first
             // request accel_post_startup already installed it, and
@@ -3835,7 +3835,7 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function;
-        if !old_function.is_null() {
+        if php_zend_type_core::ptr_is_present(old_function.is_null()) {
             // Round 517 (harness): the function table is rebuilt per
             // request and this override re-runs on it; on the first
             // request accel_post_startup already installed it, and
@@ -3879,7 +3879,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
     }
     if accel_globals.enabled as ::core::ffi::c_int != 0
         && accel_startup_ok as ::core::ffi::c_int != 0
-        && accel_globals.accel_directives.optimization_level != 0
+        && php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.optimization_level)
     {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
@@ -3906,7 +3906,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
             b"Disabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !accel_globals.accel_directives.file_cache.is_null() {
+    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"File Cache\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3941,7 +3941,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
         );
     }
     if file_cache_only {
-        if !accel_startup_ok || !zps_api_failure_reason.is_null() {
+        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Startup Failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3955,7 +3955,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
             );
         }
     } else if accel_globals.enabled {
-        if !accel_startup_ok || !zps_api_failure_reason.is_null() {
+        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Startup Failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4044,8 +4044,8 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
                 b"Wasted memory\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut buf as *mut ::core::ffi::c_char,
             );
-            if !(*accel_shared_globals).interned_strings.start.is_null()
-                && !(*accel_shared_globals).interned_strings.end.is_null()
+            if php_zend_type_core::ptr_is_present((*accel_shared_globals).interned_strings.start.is_null())
+                && php_zend_type_core::ptr_is_present((*accel_shared_globals).interned_strings.end.is_null())
             {
                 ap_php_snprintf(
                     &raw mut buf as *mut ::core::ffi::c_char,
@@ -4156,7 +4156,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
                 &raw mut (*start_time).val as *mut ::core::ffi::c_char,
             );
             zend_string_release(start_time as *mut zend_string);
-            if (*accel_shared_globals).last_restart_time != 0 {
+            if php_zend_type_core::value_is_nonzero((*accel_shared_globals).last_restart_time) {
                 restart_time = php_format_date(
                     &raw mut (*(*date_ISO8601).value.str_0).val as *mut ::core::ffi::c_char,
                     (*(*date_ISO8601).value.str_0).len,
@@ -4176,7 +4176,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
                     b"none\0" as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            if (*accel_shared_globals).force_restart_time != 0 {
+            if php_zend_type_core::value_is_nonzero((*accel_shared_globals).force_restart_time) {
                 force_restart_time = php_format_date(
                     &raw mut (*(*date_ISO8601).value.str_0).val as *mut ::core::ffi::c_char,
                     (*(*date_ISO8601).value.str_0).len,
@@ -4271,14 +4271,14 @@ unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::c
         cache_entry = zend_accel_hash_load_entry(
             (*accel_shared_globals).hash.hash_table.offset(i as isize),
         );
-        while !cache_entry.is_null() {
+        while php_zend_type_core::ptr_is_present(cache_entry.is_null()) {
             let mut script: *mut zend_persistent_script =
                 ::core::ptr::null_mut::<zend_persistent_script>();
             let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut len: size_t = 0;
             script = zend_accel_hash_direct_data(cache_entry)
                 as *mut zend_persistent_script;
-            if !script.is_null() {
+            if php_zend_type_core::ptr_is_present(script.is_null()) {
                 let mut __arr_0: *mut zend_array = if 0 != 0 {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
@@ -4312,7 +4312,7 @@ unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::c
                 ta = localtime(&raw mut (*script).dynamic_members.last_used);
                 str = asctime(ta);
                 len = strlen(str);
-                if len > 0 as size_t
+                if php_zend_type_core::value_is_positive(len)
                     && *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                         == '\n' as i32
                 {
@@ -4385,7 +4385,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
     {
         return;
     }
-    if validate_api_restriction() == 0 {
+    if php_zend_type_core::value_is_zero(validate_api_restriction()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4410,7 +4410,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         b"opcache_enabled\0" as *const u8 as *const ::core::ffi::c_char,
         accel_globals.accelerator_enabled,
     );
-    if !accel_globals.accel_directives.file_cache.is_null() {
+    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
         add_assoc_string(
             return_value,
             b"file_cache\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4481,8 +4481,8 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         b"memory_usage\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut memory_usage,
     );
-    if !(*accel_shared_globals).interned_strings.start.is_null()
-        && !(*accel_shared_globals).interned_strings.end.is_null()
+    if php_zend_type_core::ptr_is_present((*accel_shared_globals).interned_strings.start.is_null())
+        && php_zend_type_core::ptr_is_present((*accel_shared_globals).interned_strings.end.is_null())
     {
         let mut interned_strings_usage: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -4614,7 +4614,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
     add_assoc_double(
         &raw mut statistics,
         b"blacklist_miss_ratio\0" as *const u8 as *const ::core::ffi::c_char,
-        if reqs != 0 {
+        if php_zend_type_core::value_is_nonzero(reqs) {
             (*accel_shared_globals).blacklist_misses as ::core::ffi::c_double
                 / reqs as ::core::ffi::c_double
                 * 100.0f64
@@ -4625,7 +4625,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
     add_assoc_double(
         &raw mut statistics,
         b"opcache_hit_rate\0" as *const u8 as *const ::core::ffi::c_char,
-        if reqs != 0 {
+        if php_zend_type_core::value_is_nonzero(reqs) {
             (*accel_shared_globals).hits as ::core::ffi::c_double / reqs as ::core::ffi::c_double
                 * 100.0f64
         } else {
@@ -4637,7 +4637,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         b"opcache_statistics\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut statistics,
     );
-    if !(*accel_shared_globals).preload_script.is_null() {
+    if php_zend_type_core::ptr_is_present((*accel_shared_globals).preload_script.is_null()) {
         let mut __arr_3: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -4764,7 +4764,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 &raw mut scripts,
             );
         }
-        if !(*accel_shared_globals).saved_scripts.is_null() {
+        if php_zend_type_core::ptr_is_present((*accel_shared_globals).saved_scripts.is_null()) {
             let mut p: *mut *mut zend_persistent_script = (*accel_shared_globals).saved_scripts;
             let mut __arr_6: *mut zend_array = if 0 != 0 {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -4778,7 +4778,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
             let mut __z_6: *mut zval = &raw mut scripts;
             (*__z_6).value.arr = __arr_6 as *mut zend_array;
             (*__z_6).u1.type_info = IS_ARRAY_EX as uint32_t;
-            while !(*p).is_null() {
+            while php_zend_type_core::ptr_is_present((*p).is_null()) {
                 add_next_index_str(&raw mut scripts, (**p).script.filename);
                 p = p.offset(1);
             }
@@ -4832,7 +4832,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4844,7 +4844,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     {
         return;
     }
-    if validate_api_restriction() == 0 {
+    if php_zend_type_core::value_is_zero(validate_api_restriction()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4950,7 +4950,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.preferred_memory_model\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals.accel_directives.memory_model.is_null() {
+        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.memory_model.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             accel_globals.accel_directives.memory_model as *const ::core::ffi::c_char
@@ -4977,7 +4977,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.error_log\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals.accel_directives.error_log.is_null() {
+        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.error_log.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             accel_globals.accel_directives.error_log as *const ::core::ffi::c_char
@@ -5011,7 +5011,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.lockfile_path\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals.accel_directives.lockfile_path.is_null() {
+        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.lockfile_path.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             accel_globals.accel_directives.lockfile_path as *const ::core::ffi::c_char
@@ -5020,7 +5020,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.file_cache\0" as *const u8 as *const ::core::ffi::c_char,
-        if !accel_globals.accel_directives.file_cache.is_null() {
+        if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
             accel_globals.accel_directives.file_cache as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5054,7 +5054,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.restrict_api\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals.accel_directives.restrict_api.is_null() {
+        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.restrict_api.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             accel_globals.accel_directives.restrict_api as *const ::core::ffi::c_char
@@ -5068,7 +5068,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.preload\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals.accel_directives.preload.is_null() {
+        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.preload.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             accel_globals.accel_directives.preload as *const ::core::ffi::c_char
@@ -5077,7 +5077,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     add_assoc_string(
         &raw mut directives,
         b"opcache.preload_user\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals.accel_directives.preload_user.is_null() {
+        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.preload_user.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             accel_globals.accel_directives.preload_user as *const ::core::ffi::c_char
@@ -5241,7 +5241,7 @@ pub unsafe extern "C" fn zif_opcache_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5253,7 +5253,7 @@ pub unsafe extern "C" fn zif_opcache_reset(
     {
         return;
     }
-    if validate_api_restriction() == 0 {
+    if php_zend_type_core::value_is_zero(validate_api_restriction()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5283,7 +5283,7 @@ pub unsafe extern "C" fn zif_opcache_invalidate(
     {
         return;
     }
-    if validate_api_restriction() == 0 {
+    if php_zend_type_core::value_is_zero(validate_api_restriction()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5370,7 +5370,7 @@ pub unsafe extern "C" fn zif_opcache_compile_file(
         executor_globals.bailout = __orig_bailout;
     }
     compiler_globals.compiler_options = orig_compiler_options as uint32_t;
-    if !op_array.is_null() {
+    if php_zend_type_core::ptr_is_present(op_array.is_null()) {
         destroy_op_array(op_array);
         _efree(op_array as *mut ::core::ffi::c_void);
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5448,7 +5448,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
         }
         return;
     }
-    if validate_api_restriction() == 0 {
+    if php_zend_type_core::value_is_zero(validate_api_restriction()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5531,7 +5531,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
         }
         return;
     }
-    if validate_api_restriction() == 0 {
+    if php_zend_type_core::value_is_zero(validate_api_restriction()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5541,7 +5541,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if accel_globals.accel_directives.file_cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.file_cache.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7723,7 +7723,7 @@ pub unsafe extern "C" fn zif_opcache_jit_blacklist(
         if zend_func_info_rid >= 0 as ::core::ffi::c_int {
             jit_ext = (*func).op_array.reserved[zend_func_info_rid as usize];
         }
-        if !jit_ext.is_null()
+        if php_zend_type_core::ptr_is_present(jit_ext.is_null())
             && (*(jit_ext as *const ZendFuncInfoHead)).flags & (1 as uint32_t) << 16 != 0
         {
             zend_jit_blacklist_function(&raw const (*func).op_array as *mut zend_op_array);
