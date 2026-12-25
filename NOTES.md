@@ -24222,3 +24222,37 @@ Next: coverage, tracing, profiler, gcstats, debugger
 (+gdb DBGp breakpoint test, user 2026-12-25), then event.
 php-test refresh cancelled, not refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 612 (2026-12-26): Xdebug coverage submodule.
+Landed coverage/branch_info.c (472 C) and
+code_coverage.c (1,391 C), 1,863 C lines c2rust into
+crates/xdebug (two modules 8,440 Rust lines), two
+parallel parts integrated, no c2rust drops (exports
+15/15 and 24/24 vs gcc nm). 17 deferred stubs
+replaced by real bodies (5 zif, lifecycle/hooks,
+register_constants constants verified equal set
+XDEBUG_CC_UNUSED=1/DEAD_CODE=2/BRANCH_CHECK=4,
+record_if_active real signature). New e2e round612
+coverage start/get/stop passes. halt_op local test
+expectation updated to HYBRID real halt op (round
+604), now green; frameless/dl segfault, fiber_test_07
+and cli-server cross-request leak are develop-mode
+presence items, not reproduced under mode=off basis,
+not fixed this round, recorded.
+VPS validate-main r612: build 101s, local tests
+1239/1242 (A 811/814 incl round612, B 339/339,
+small 89/89; failures cli-server bad-ip + enchant
+provider known env, reflection pre-existing),
+phpt 19 chunks 1156s merge 22765/22804 oracle
+20879/375/1511 rust 20874/380 rust-only 10 (fixed
+7 + arginfo presence + pcntl_exec_2 +
+proc_open_array flake, in/out empty vs r611b),
+oracle-only 5, both-fail 370. Xdebug 895: oracle
+780/111/4, rust 292/111/492, diff 488 (debugger
+261, tracing 141, develop 43, profiler 28, gcstats
+11, base 4; coverage diff 0, was 93). VPS disk
+12G free. Next: tracing, profiler, gcstats,
+debugger (+gdb DBGp breakpoint test, user
+2026-12-25), then event. php-test refresh
+cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.

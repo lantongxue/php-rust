@@ -1,5 +1,6 @@
-//! Deferred submodule symbols (round 610): develop, coverage,
-//! tracing, profiler, gcstats and debugger are not yet
+//! Deferred submodule symbols (round 610, develop landed 611,
+//! coverage landed 612): tracing, profiler, gcstats and
+//! debugger are not yet
 //! translated. Policy, recorded honestly in NOTES:
 //! - PHP functions (zif_xdebug_*): loud abort stubs. Calling
 //!   one fails the test visibly; never faked.
@@ -10,8 +11,7 @@
 //!   PHP, not just Xdebug. The features behind them are
 //!   absent and their .phpt failures are classified as
 //!   unimplemented-submodule debt, not claimed working.
-//! - register_constants for coverage/tracing and the
-//!   XDEBUG_STACK_NO_DESC constant in develop_minit are
+//! - register_constants for tracing is a
 //!   pull-forward faithful registrations (values from the
 //!   upstream headers) so the 18 constants match the oracle.
 //! Each stub is replaced by the real translation when its
@@ -41,17 +41,6 @@ unsafe fn reg(name: &[u8], value: c_long, module_number: c_int) {
     );
 }
 
-/// coverage/code_coverage.c xdebug_coverage_register_constants,
-/// pull-forward faithful (round 610).
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_register_constants(
-    _type_0: c_int,
-    module_number: c_int,
-) {
-    reg(b"XDEBUG_CC_UNUSED\0", 1, module_number);
-    reg(b"XDEBUG_CC_DEAD_CODE\0", 2, module_number);
-    reg(b"XDEBUG_CC_BRANCH_CHECK\0", 4, module_number);
-}
 
 /// tracing/tracing.c xdebug_tracing_register_constants,
 /// pull-forward faithful (round 610).
@@ -114,11 +103,6 @@ pub unsafe extern "C" fn zif_xdebug_break(_execute_data: *mut c_void, return_val
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_code_coverage_started(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_code_coverage_started not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_connect_to_client(_execute_data: *mut c_void, _return_value: *mut c_void) {
@@ -129,18 +113,8 @@ pub unsafe extern "C" fn zif_xdebug_connect_to_client(_execute_data: *mut c_void
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_get_code_coverage(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_get_code_coverage not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_get_function_count(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_get_function_count not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 
 #[no_mangle]
@@ -190,11 +164,6 @@ pub unsafe extern "C" fn zif_xdebug_notify(_execute_data: *mut c_void, _return_v
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_start_code_coverage(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_start_code_coverage not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 
 
@@ -210,11 +179,6 @@ pub unsafe extern "C" fn zif_xdebug_start_trace(_execute_data: *mut c_void, _ret
     ::std::process::abort()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_stop_code_coverage(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_stop_code_coverage not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 
 
@@ -232,8 +196,6 @@ pub unsafe extern "C" fn zif_xdebug_stop_trace(_execute_data: *mut c_void, _retu
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_init_coverage_globals(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_init_debugger_globals(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
@@ -249,29 +211,13 @@ pub unsafe extern "C" fn xdebug_init_profiler_globals(_a: *mut c_void, _b: *mut 
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_init_tracing_globals(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_minit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_rinit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_post_deactivate(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_count_line_if_active(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_init_oparray(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_compile_file(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_execute_ex_end(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_count_line_if_branch_check_active(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_debugger_minit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
@@ -392,8 +338,6 @@ pub unsafe extern "C" fn xdebug_tracing_execute_ex_end(_a: *mut c_void, _b: *mut
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_tracing_execute_internal_end(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_execute_ex(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void) -> c_int { 0 }
 
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_tracing_execute_internal(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void) -> c_int { 0 }
@@ -422,11 +366,3 @@ pub unsafe extern "C" fn xdebug_debugger_error_cb(
 ) {
 }
 
-/// coverage/code_coverage.c xdebug_coverage_record_if_active:
-/// loud abort stub until coverage lands (round 611, referenced
-/// from develop silence handler path).
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_coverage_record_if_active() {
-    eprintln!("xdebug_coverage_record_if_active: unimplemented (coverage submodule)");
-    ::std::process::abort()
-}

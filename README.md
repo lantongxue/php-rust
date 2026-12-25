@@ -10,58 +10,46 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 611 轮）
+## 当前状态（2026-12-26，第 612 轮）
 
-- 第 611 轮完成：**Xdebug develop
-  子模块落地**。stack.c（1,363 行）、
-  develop.c（153）、monitor.c（176）、
-  php_functions.c（386）、
-  superglobals.c（210）共 2,288 行 C
-  c2rust 进 crates/xdebug（develop
-  五模块 16,631 行 Rust），30 个
-  deferred 占位换真身，var_dump 过载、
-  错误栈、xdebug_get_function_stack 等
-  develop 行为真启用；xdebug_break
-  mode guard 提前落地（非 step-debug
-  返回 false）。coverage/tracing/
-  profiler/gcstats/debugger 未翻译、
-  函数响亮 abort 不假装可用。
+- 第 612 轮完成：**Xdebug coverage
+  子模块落地**。branch_info.c（472 行）、
+  code_coverage.c（1,391）共 1,863 行 C
+  c2rust 进 crates/xdebug（两模块
+  8,440 行 Rust），17 个 deferred 占位
+  换真身，coverage 函数/生命周期/钩子
+  真启用，coverage 组 .phpt 差异归零。
+  tracing/profiler/gcstats/debugger
+  未翻译、函数响亮 abort 不假装可用。
   Xdebug 895 .phpt：oracle 780 过 /
-  111 跳 / 4 失败，Rust 195 / 111 /
-  534，差异 585（debugger 261、
-  tracing 142、coverage 93、develop
-  43、profiler 28、gcstats 11、base 5、
-  filter 2）。PECL 不计台账。
-- **对比口径（本轮定）**：php-src
-  .phpt 与本地测试以 XDEBUG_MODE=off
-  跑 Rust 侧（oracle 无 xdebug；
-  develop 的 var_dump/错误栈会淹没
-  EXPECT，oracle+xdebug 实测双边
-  同失败 13,590 不可读，已弃）；
-  Xdebug 套件单独 develop 真跑。
+  111 跳 / 4 失败，Rust 292 / 111 /
+  492，差异 488（debugger 261、
+  tracing 141、develop 43、profiler
+  28、gcstats 11、base 4）。PECL 不计台账。
+- **对比口径**：php-src .phpt 与本地
+  测试 Rust 侧 XDEBUG_MODE=off；
+  Xdebug 套件单独真跑。
 - **构建验证在香港 VPS**：本地测试
-  1,237/1,241（失败：cli-server
+  1,239/1,242（失败：cli-server
   坏地址文案、enchant provider 顺序
-  两环境差异，reflection 既有，
-  halt_op 与 xdebug silence handler
-  相关待查）。VPS 盘剩约 12G/39G。
+  两环境差异，reflection 既有；
+  halt_op 期望已按 HYBRID 更新转绿）。
+  VPS 盘剩约 12G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
-  20,880 过 / 375 失败 / 1,510 跳过，
-  Rust 版 20,875 / 380，Rust 独有
+  20,879 过 / 375 失败 / 1,511 跳过，
+  Rust 版 20,874 / 380，Rust 独有
   失败 **10** = 固定名单 7 + arginfo
   （xdebug 在场）+ pcntl_exec_2 +
-  proc_open_array 已知抖动；oracle
-  独有 5，双边同失败 370。R610 的
-  227（JIT 警告/在场差异）在
-  mode=off 口径下整批消失。
-- 下一步：coverage → tracing →
-  profiler → gcstats → debugger
-  （debugger 轮加 gdb 配合实测 DBGp
-  断点/单步/变量/eval，与 C oracle
-  对比），再 event。php-test 更新
-  已按用户决定取消。
+  proc_open_array 已知抖动，与上轮
+  进出全空；oracle 独有 5，
+  双边同失败 370。
+- 下一步：tracing → profiler →
+  gcstats → debugger（debugger 轮加
+  gdb 配合实测 DBGp 断点/单步/
+  变量/eval，与 C oracle 对比），
+  再 event。php-test 更新已取消。
 
 ## 已落地
 
