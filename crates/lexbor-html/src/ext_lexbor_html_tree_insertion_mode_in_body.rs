@@ -1208,7 +1208,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_text(
         data: ::core::ptr::null_mut::<lxb_char_t>(),
         length: 0,
     };
-    if (*token).null_count != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*token).null_count) {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_NUCH);
         (*tree).status = lxb_html_token_make_text_drop_null(
             token,
@@ -1225,7 +1225,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_text(
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return lxb_html_tree_process_abort(tree);
     }
-    if str.length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(str.length) {
         lexbor_str_destroy(
             &raw mut str,
             (*(*tree).document).dom_document.text,
@@ -1626,7 +1626,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_li(
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut idx: size_t = (*(*tree).open_elements).length;
     (*tree).frameset_ok = false_0 != 0;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         if lxb_html_tree_node_is(
@@ -1713,7 +1713,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_dd_dt(
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut idx: size_t = (*(*tree).open_elements).length;
     (*tree).frameset_ok = false_0 != 0;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         if lxb_html_tree_node_is(
@@ -2997,7 +2997,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_body_anything_else_closed(
     let mut list: *mut *mut lxb_dom_node_t = (*(*tree).open_elements).list
         as *mut *mut lxb_dom_node_t;
     let mut len: size_t = (*(*tree).open_elements).length;
-    while len != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         if lxb_html_tree_node_is(*list.offset(len as isize), (*token).tag_id) {
             lxb_html_tree_generate_implied_end_tags(

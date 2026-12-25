@@ -679,7 +679,7 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_remove_by_node(
     let mut delta: size_t = 0;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut len: size_t = (*(*tree).open_elements).length;
-    while len != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         if !(*list.offset(len as isize) == node as *mut ::core::ffi::c_void) {
             continue;
@@ -838,7 +838,7 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node_reverse(
 ) -> bool {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut len: size_t = (*(*tree).open_elements).length;
-    while len != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         if *list.offset(len as isize) == node as *mut ::core::ffi::c_void {
             if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
@@ -887,7 +887,7 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_reverse(
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
     let mut len: size_t = (*(*tree).open_elements).length;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    while len != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         node = *list.offset(len as isize) as *mut lxb_dom_node_t;
         if (*node).local_name == tag_id && (*node).ns == ns {

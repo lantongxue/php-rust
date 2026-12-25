@@ -1537,7 +1537,7 @@ pub unsafe extern "C" fn php_uri_property_read_helper(
     mut property_name: php_uri_property_name,
     mut component_read_mode: php_uri_component_read_mode,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

@@ -1360,7 +1360,7 @@ unsafe extern "C" fn lxb_unicode_entry_decomposition_hangul(
         uc,
         buf,
         end,
-        (2 as ::core::ffi::c_int + (tid != 0 as lxb_codepoint_t) as ::core::ffi::c_int)
+        (2 as ::core::ffi::c_int + (php_zend_type_core::value_is_nonzero(tid)) as ::core::ffi::c_int)
             as size_t,
     );
     if php_zend_type_core::ptr_is_absent((*buf).is_null()) {
@@ -1375,7 +1375,7 @@ unsafe extern "C" fn lxb_unicode_entry_decomposition_hangul(
     (*p).cp = lxb_unicode_vb.wrapping_add(x.wrapping_rem(lxb_unicode_vc));
     (*p).ccc = 0 as uint8_t;
     p = p.offset(1 as ::core::ffi::c_int as isize);
-    if tid != 0 as lxb_codepoint_t {
+    if php_zend_type_core::value_is_nonzero(tid) {
         (*p).cp = lxb_unicode_ts.wrapping_add(tid);
         (*p).ccc = 0 as uint8_t;
         p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -1548,7 +1548,7 @@ pub unsafe extern "C" fn lxb_unicode_composition_cp(
                     .wrapping_add(second)
                     .wrapping_sub((*comp).cp) as isize,
             ) as *const lxb_unicode_composition_cp_t;
-        return if (*cps).cp != 0 as lxb_codepoint_t {
+        return if php_zend_type_core::value_is_nonzero((*cps).cp) {
             cps
         } else {
             ::core::ptr::null::<lxb_unicode_composition_cp_t>()

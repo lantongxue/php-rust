@@ -2244,7 +2244,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
             return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
                 as lxb_status_t;
         }
-        if length != 0 as size_t {
+        if php_zend_type_core::value_is_nonzero(length) {
             status = cb
                 .expect(
                     "non-null function pointer",

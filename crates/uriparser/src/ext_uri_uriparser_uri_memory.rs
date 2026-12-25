@@ -98,7 +98,7 @@ unsafe extern "C" fn uriDefaultReallocarray(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let total_size: size_t = nmemb.wrapping_mul(size);
-    if nmemb != 0 as size_t && total_size.wrapping_div(nmemb) != size {
+    if php_zend_type_core::value_is_nonzero(nmemb) && total_size.wrapping_div(nmemb) != size {
         *__errno_location() = ENOMEM;
         return NULL;
     }
@@ -137,7 +137,7 @@ pub unsafe extern "C" fn uriEmulateCalloc(
         *__errno_location() = EINVAL;
         return NULL;
     }
-    if nmemb != 0 as size_t && total_size.wrapping_div(nmemb) != size {
+    if php_zend_type_core::value_is_nonzero(nmemb) && total_size.wrapping_div(nmemb) != size {
         *__errno_location() = ENOMEM;
         return NULL;
     }
@@ -164,7 +164,7 @@ pub unsafe extern "C" fn uriEmulateReallocarray(
         *__errno_location() = EINVAL;
         return NULL;
     }
-    if nmemb != 0 as size_t && total_size.wrapping_div(nmemb) != size {
+    if php_zend_type_core::value_is_nonzero(nmemb) && total_size.wrapping_div(nmemb) != size {
         *__errno_location() = ENOMEM;
         return NULL;
     }
@@ -238,7 +238,7 @@ unsafe extern "C" fn uriDecorateRealloc(
                 "non-null function pointer",
             )(memory as *mut UriMemoryManagerStruct, size);
     }
-    if size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(size) {
         (*memory)
             .free
             .expect(

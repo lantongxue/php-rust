@@ -89007,7 +89007,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
                 .offset_from(
                     (*tkz).start.offset((*tkz).entity_end as isize) as *mut lxb_char_t,
                 ) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t;
-            if tail_size != 0 as size_t {
+            if php_zend_type_core::value_is_nonzero(tail_size) {
                 if start.offset(size.wrapping_add(tail_size) as isize)
                     > (*tkz).end as *mut lxb_char_t
                 {
@@ -89242,7 +89242,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_numeric_end(
         }
         start = (*tkz).start.offset((*tkz).entity_start as isize) as *mut lxb_char_t;
     }
-    if (*tkz).entity_number == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero((*tkz).entity_number) {
         lxb_html_tokenizer_error_add(
             (*tkz).parse_errors,
             (*tkz).markup,

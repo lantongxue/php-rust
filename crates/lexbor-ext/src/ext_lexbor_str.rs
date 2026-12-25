@@ -2840,7 +2840,7 @@ pub unsafe extern "C" fn lexbor_str_append(
     mut length: size_t,
 ) -> *mut lxb_char_t {
     let mut data_begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         return (*str).data;
     }
     let mut tmp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -3111,7 +3111,7 @@ pub unsafe extern "C" fn lexbor_str_strip_collapse_whitespace(
     let mut offset: size_t = 0;
     let mut ws_i: size_t = 0;
     let mut data: *mut lxb_char_t = (*target).data;
-    if (*target).length == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*target).length) {
         return;
     }
     if *data as ::core::ffi::c_int == ' ' as i32
@@ -3151,7 +3151,7 @@ pub unsafe extern "C" fn lexbor_str_strip_collapse_whitespace(
         i = i.wrapping_add(1);
     }
     if offset != i {
-        if offset != 0 as size_t {
+        if php_zend_type_core::value_is_nonzero(offset) {
             if *data.offset(offset.wrapping_sub(1 as size_t) as isize)
                 as ::core::ffi::c_int == 0x20 as ::core::ffi::c_int
             {
@@ -3180,7 +3180,7 @@ pub unsafe extern "C" fn lexbor_str_crop_whitespace_from_begin(
         }
         i = i.wrapping_add(1);
     }
-    if i != 0 as size_t && i != (*target).length {
+    if php_zend_type_core::value_is_nonzero(i) && i != (*target).length {
         memmove(
             (*target).data as *mut ::core::ffi::c_void,
             (*target).data.offset(i as isize) as *mut lxb_char_t
@@ -3285,7 +3285,7 @@ pub unsafe extern "C" fn lexbor_str_data_ncasecmp_end(
     mut sec: *const lxb_char_t,
     mut size: size_t,
 ) -> bool {
-    while size != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(size) {
         size = size.wrapping_sub(1);
         if lexbor_str_res_map_lowercase[*first.offset(size as isize) as usize]
             as ::core::ffi::c_int
@@ -3396,7 +3396,7 @@ pub unsafe extern "C" fn lexbor_str_data_ncmp_end(
     mut sec: *const lxb_char_t,
     mut size: size_t,
 ) -> bool {
-    while size != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(size) {
         size = size.wrapping_sub(1);
         if *first.offset(size as isize) as ::core::ffi::c_int
             != *sec.offset(size as isize) as ::core::ffi::c_int

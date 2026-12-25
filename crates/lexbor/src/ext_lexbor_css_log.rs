@@ -412,7 +412,7 @@ pub unsafe extern "C" fn lxb_css_log_serialize(
     let mut msg: *mut lxb_css_log_message_t = ::core::ptr::null_mut::<
         lxb_css_log_message_t,
     >();
-    if (*log).messages.length == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*log).messages.length) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     i = 0 as size_t;

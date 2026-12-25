@@ -1147,7 +1147,7 @@ unsafe extern "C" fn lexbor_array_obj_length(
 unsafe extern "C" fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
-    if (*array).length == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*array).length) {
         return NULL;
     }
     return (*array)
@@ -1807,11 +1807,11 @@ pub unsafe extern "C" fn lxb_html_tree_ref(
 pub unsafe extern "C" fn lxb_html_tree_unref(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_html_tree_t {
-    if php_zend_type_core::ptr_is_absent(tree.is_null()) || (*tree).ref_count == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(tree.is_null()) || php_zend_type_core::value_is_zero((*tree).ref_count) {
         return ::core::ptr::null_mut::<lxb_html_tree_t>();
     }
     (*tree).ref_count = (*tree).ref_count.wrapping_sub(1);
-    if (*tree).ref_count == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*tree).ref_count) {
         lxb_html_tree_destroy(tree);
     }
     return ::core::ptr::null_mut::<lxb_html_tree_t>();
@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn lxb_html_tree_adjust_foreign_attributes(
                 (*adjust).name as *const lxb_char_t,
             ) as ::core::ffi::c_int != 0
         {
-            if (*adjust).prefix_len != 0 as size_t {
+            if php_zend_type_core::value_is_nonzero((*adjust).prefix_len) {
                 data = lxb_dom_attr_qualified_name_append(
                     attrs,
                     (*adjust).name as *const lxb_char_t,
@@ -2660,10 +2660,10 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut last: bool = false_0 != 0;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
-        if idx == 0 as size_t {
+        if php_zend_type_core::value_is_zero(idx) {
             last = true_0 != 0;
             if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) {
                 node = (*tree).fragment;
@@ -2825,7 +2825,7 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope(
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         if (*node).local_name == tag_id && (*node).ns == ns {
@@ -2850,7 +2850,7 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_by_node(
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         if node == by_node {
@@ -2873,7 +2873,7 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_h123456(
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         match (*node).local_name {
@@ -2901,7 +2901,7 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_tbody_thead_tfoot(
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         match (*node).local_name {
@@ -2930,7 +2930,7 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_td_th(
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         match (*node).local_name {
@@ -2959,7 +2959,7 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_option_optgroup(
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
         match (*node).local_name {
@@ -3143,7 +3143,7 @@ pub unsafe extern "C" fn lxb_html_tree_adoption_agency_algorithm(
         let mut inner_loop_counter: size_t = 0 as size_t;
         loop {
             inner_loop_counter = inner_loop_counter.wrapping_add(1);
-            if node_idx == 0 as size_t {
+            if php_zend_type_core::value_is_zero(node_idx) {
                 return false_0 != 0;
             }
             node_idx = node_idx.wrapping_sub(1);

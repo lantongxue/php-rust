@@ -2492,7 +2492,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_username_read(
             ':' as i32,
             length,
         ) as *const ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(c.is_null()) && length > 0 as size_t {
+        if php_zend_type_core::ptr_is_absent(c.is_null()) && php_zend_type_core::value_is_positive(length) {
             let mut __z: *mut zval = retval;
             let mut __s: *mut zend_string = zend_string_init(
                 (*uriparser_uri).userInfo.first,

@@ -2272,7 +2272,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
         return zend_one_char_string[*str as zend_uchar as usize];
@@ -2770,7 +2770,7 @@ unsafe extern "C" fn serialize_to_smart_str_callback(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut uri_str: *mut smart_str = ctx as *mut smart_str;
-    if php_zend_type_core::ptr_is_present(data.is_null()) && length > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(data.is_null()) && php_zend_type_core::value_is_positive(length) {
         smart_str_appendl(uri_str, data as *const ::core::ffi::c_char, length);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -2815,8 +2815,8 @@ unsafe extern "C" fn php_uri_parser_whatwg_scheme_write(
     return SUCCESS;
 }
 unsafe extern "C" fn includes_credentials(mut lexbor_uri: *const lxb_url_t) -> bool {
-    return (*lexbor_uri).username.length > 0 as size_t
-        || (*lexbor_uri).password.length > 0 as size_t;
+    return php_zend_type_core::value_is_positive((*lexbor_uri).username.length)
+        || php_zend_type_core::value_is_positive((*lexbor_uri).password.length);
 }
 unsafe extern "C" fn php_uri_parser_whatwg_username_read(
     mut uri: *mut ::core::ffi::c_void,
@@ -3122,7 +3122,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_path_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    if (*lexbor_uri).path.str_0.length > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*lexbor_uri).path.str_0.length) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = zend_string_init(
             (*lexbor_uri).path.str_0.data as *const ::core::ffi::c_char,

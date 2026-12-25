@@ -83,7 +83,7 @@ pub unsafe extern "C" fn lexbor_array_init(
     if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
-    if size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(size) {
         return LXB_STATUS_ERROR_TOO_SMALL_SIZE as ::core::ffi::c_int as lxb_status_t;
     }
     (*array).length = 0 as size_t;
@@ -166,7 +166,7 @@ pub unsafe extern "C" fn lexbor_array_push(
 pub unsafe extern "C" fn lexbor_array_pop(
     mut array: *mut lexbor_array_t,
 ) -> *mut ::core::ffi::c_void {
-    if (*array).length == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*array).length) {
         return NULL;
     }
     (*array).length = (*array).length.wrapping_sub(1);
@@ -254,7 +254,7 @@ pub unsafe extern "C" fn lexbor_array_delete(
     mut begin: size_t,
     mut length: size_t,
 ) {
-    if begin >= (*array).length || length == 0 as size_t {
+    if begin >= (*array).length || php_zend_type_core::value_is_zero(length) {
         return;
     }
     let mut end_len: size_t = begin.wrapping_add(length);

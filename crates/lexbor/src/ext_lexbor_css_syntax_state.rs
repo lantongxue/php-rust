@@ -912,7 +912,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_comment(
                         return ::core::ptr::null::<lxb_char_t>();
                     }
                 }
-                if lxb_css_syntax_replacement_length > 0 as size_t {
+                if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                     let mut status_4: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -947,7 +947,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_comment(
                                 return ::core::ptr::null::<lxb_char_t>();
                             }
                         }
-                        if lxb_css_syntax_replacement_length > 0 as size_t {
+                        if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                             let mut status_6: lxb_status_t = lxb_css_syntax_string_append(
                                 tkz,
                                 b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -1105,7 +1105,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
                         return ::core::ptr::null::<lxb_char_t>();
                     }
                 }
-                if lxb_css_syntax_replacement_length > 0 as size_t {
+                if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                     let mut status_0: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -1176,7 +1176,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
                                     return ::core::ptr::null::<lxb_char_t>();
                                 }
                             }
-                            if lxb_css_syntax_replacement_length > 0 as size_t {
+                            if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                                 let mut status_3: lxb_status_t = lxb_css_syntax_string_append(
                                     tkz,
                                     b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -1202,7 +1202,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
                                     end,
                                 );
                                 if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
-                                    if lxb_css_syntax_replacement_length > 0 as size_t {
+                                    if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                                         let mut status_4: lxb_status_t = lxb_css_syntax_string_append(
                                             tkz,
                                             b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -1266,7 +1266,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
                                 return ::core::ptr::null::<lxb_char_t>();
                             }
                         }
-                        if lxb_css_syntax_replacement_length > 0 as size_t {
+                        if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                             let mut status_7: lxb_status_t = lxb_css_syntax_string_append(
                                 tkz,
                                 b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -1985,7 +1985,7 @@ unsafe extern "C" fn lxb_css_syntax_state_consume_ident(
                             return ::core::ptr::null::<lxb_char_t>();
                         }
                     }
-                    if lxb_css_syntax_replacement_length > 0 as size_t {
+                    if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                         let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -2021,7 +2021,7 @@ unsafe extern "C" fn lxb_css_syntax_state_consume_ident(
                         return ::core::ptr::null::<lxb_char_t>();
                     }
                 }
-                if lxb_css_syntax_replacement_length > 0 as size_t {
+                if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                     let mut status_3: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -2284,7 +2284,7 @@ unsafe extern "C" fn lxb_css_syntax_state_url(
                         return ::core::ptr::null::<lxb_char_t>();
                     }
                 }
-                if lxb_css_syntax_replacement_length > 0 as size_t {
+                if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                     let mut status_0: lxb_status_t = lxb_css_syntax_string_append(
                         tkz,
                         b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -2422,7 +2422,7 @@ unsafe extern "C" fn lxb_css_syntax_state_url(
                                 return ::core::ptr::null::<lxb_char_t>();
                             }
                         }
-                        if lxb_css_syntax_replacement_length > 0 as size_t {
+                        if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                             let mut status_5: lxb_status_t = lxb_css_syntax_string_append(
                                 tkz,
                                 b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char
@@ -2547,7 +2547,7 @@ unsafe extern "C" fn lxb_css_syntax_state_bad_url(
                             return ::core::ptr::null::<lxb_char_t>();
                         }
                     }
-                    if lxb_css_syntax_replacement_length > 0 as size_t {
+                    if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                         let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
                             tkz,
                             b"\xEF\xBF\xBD\0" as *const u8 as *const ::core::ffi::c_char

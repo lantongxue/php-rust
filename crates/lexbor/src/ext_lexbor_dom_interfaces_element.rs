@@ -987,7 +987,7 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name_set(
 ) -> lxb_status_t {
     let mut key: *mut lxb_char_t = lname as *mut lxb_char_t;
     let mut tag_data: *const lxb_tag_data_t = ::core::ptr::null::<lxb_tag_data_t>();
-    if php_zend_type_core::ptr_is_present(prefix.is_null()) && prefix_len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(prefix.is_null()) && php_zend_type_core::value_is_nonzero(prefix_len) {
         key = lexbor_malloc(prefix_len.wrapping_add(lname_len).wrapping_add(2 as size_t))
             as *mut lxb_char_t;
         if php_zend_type_core::ptr_is_absent(key.is_null()) {
@@ -1093,7 +1093,7 @@ pub unsafe extern "C" fn lxb_dom_element_create(
             ) as *mut lxb_dom_element_t;
         }
     }
-    if is_len != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(is_len) {
         status = lxb_dom_element_is_set(element, is, is_len);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return lxb_dom_document_destroy_interface(
@@ -1104,7 +1104,7 @@ pub unsafe extern "C" fn lxb_dom_element_create(
     (*element).node.local_name = (*tag_data).tag_id as uintptr_t;
     (*element).node.ns = (*ns_data).ns_id as uintptr_t;
     if (*ns_data).ns_id == LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t
-        && is_len != 0 as size_t
+        && php_zend_type_core::value_is_nonzero(is_len)
     {
         (*element).custom_state = LXB_DOM_ELEMENT_CUSTOM_STATE_UNDEFINED;
     } else {
@@ -1545,7 +1545,7 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name(
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     let mut data: *const lxb_tag_data_t = ::core::ptr::null::<lxb_tag_data_t>();
-    if (*element).qualified_name != 0 as lxb_dom_attr_id_t {
+    if php_zend_type_core::value_is_nonzero((*element).qualified_name) {
         data = lxb_tag_data_by_id((*element).qualified_name as lxb_tag_id_t);
     } else {
         data = lxb_tag_data_by_id((*element).node.local_name as lxb_tag_id_t);

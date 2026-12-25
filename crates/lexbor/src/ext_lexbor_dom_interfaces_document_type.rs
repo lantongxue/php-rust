@@ -615,7 +615,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
         data = lxb_dom_attr_local_name_append((*document).attrs, name, name_len);
         if php_zend_type_core::ptr_is_present(data.is_null()) {
             (*doctype).name = (*data).attr_id;
-            if php_zend_type_core::ptr_is_present(pub_0.is_null()) && pub_len != 0 as size_t {
+            if php_zend_type_core::ptr_is_present(pub_0.is_null()) && php_zend_type_core::value_is_nonzero(pub_len) {
                 (*doctype).public_id.data = lxb_dom_document_create_text(
                     document,
                     pub_len.wrapping_add(1 as size_t),
@@ -636,7 +636,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
             match current_block {
                 174286710765549029 => {}
                 _ => {
-                    if php_zend_type_core::ptr_is_present(sys.is_null()) && sys_len != 0 as size_t {
+                    if php_zend_type_core::ptr_is_present(sys.is_null()) && php_zend_type_core::value_is_nonzero(sys_len) {
                         (*doctype).system_id.data = lxb_dom_document_create_text(
                             document,
                             sys_len.wrapping_add(1 as size_t),
@@ -682,7 +682,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_valid_name(
 ) -> bool {
     let mut c: lxb_char_t = 0;
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
         return false_0 != 0;
     }
     end = name.offset(length as isize);

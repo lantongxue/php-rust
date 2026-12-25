@@ -1136,14 +1136,14 @@ pub unsafe extern "C" fn lxb_html_tokenizer_ref(
 pub unsafe extern "C" fn lxb_html_tokenizer_unref(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lxb_html_tokenizer_t {
-    if php_zend_type_core::ptr_is_absent(tkz.is_null()) || (*tkz).ref_count == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) || php_zend_type_core::value_is_zero((*tkz).ref_count) {
         return ::core::ptr::null_mut::<lxb_html_tokenizer_t>();
     }
     if php_zend_type_core::ptr_is_present((*tkz).base.is_null()) {
         (*tkz).base = lxb_html_tokenizer_unref((*tkz).base);
     }
     (*tkz).ref_count = (*tkz).ref_count.wrapping_sub(1);
-    if (*tkz).ref_count == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*tkz).ref_count) {
         lxb_html_tokenizer_destroy(tkz);
     }
     return ::core::ptr::null_mut::<lxb_html_tokenizer_t>();

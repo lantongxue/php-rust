@@ -989,7 +989,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_frameset(
             }
             cur_len = str.length;
             lexbor_str_stay_only_whitespace(&raw mut str);
-            if str.length != 0 as size_t {
+            if php_zend_type_core::value_is_nonzero(str.length) {
                 (*tree).status = lxb_html_tree_insert_character_for_data(
                     tree,
                     &raw mut str,

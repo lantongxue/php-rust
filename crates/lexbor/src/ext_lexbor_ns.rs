@@ -470,7 +470,7 @@ pub unsafe extern "C" fn lxb_ns_append(
 ) -> *const lxb_ns_data_t {
     let mut data: *mut lxb_ns_data_t = ::core::ptr::null_mut::<lxb_ns_data_t>();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(link.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_ns_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn lxb_ns_data_by_link(
     mut length: size_t,
 ) -> *const lxb_ns_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(link.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_ns_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -553,7 +553,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_append(
         lxb_ns_prefix_data_t,
     >();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(prefix.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(prefix.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_ns_prefix_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -595,7 +595,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_data_by_name(
     mut length: size_t,
 ) -> *const lxb_ns_prefix_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(prefix.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(prefix.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_ns_prefix_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(

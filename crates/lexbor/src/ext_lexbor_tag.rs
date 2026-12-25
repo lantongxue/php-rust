@@ -3684,7 +3684,7 @@ pub unsafe extern "C" fn lxb_tag_data_by_name(
     mut len: size_t,
 ) -> *const lxb_tag_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(len) {
         return ::core::ptr::null::<lxb_tag_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(

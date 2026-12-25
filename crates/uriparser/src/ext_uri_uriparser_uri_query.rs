@@ -483,7 +483,7 @@ unsafe extern "C" fn uriAppendQueryItemA(
         return URI_FALSE;
     }
     *key.offset(keyLen as isize) = '\0' as i32 as ::core::ffi::c_char;
-    if keyLen > 0 as size_t {
+    if php_zend_type_core::value_is_positive(keyLen) {
         memcpy(
             key as *mut ::core::ffi::c_void,
             keyFirst as *const ::core::ffi::c_void,
@@ -548,7 +548,7 @@ unsafe extern "C" fn uriAppendQueryItemA(
             return URI_FALSE;
         }
         *value.offset(valueLen as isize) = '\0' as i32 as ::core::ffi::c_char;
-        if valueLen > 0 as size_t {
+        if php_zend_type_core::value_is_positive(valueLen) {
             memcpy(
                 value as *mut ::core::ffi::c_void,
                 valueFirst as *const ::core::ffi::c_void,
@@ -1123,7 +1123,7 @@ unsafe extern "C" fn uriAppendQueryItemW(
         return URI_FALSE;
     }
     *key.offset(keyLen as isize) = '\0' as i32 as wchar_t;
-    if keyLen > 0 as size_t {
+    if php_zend_type_core::value_is_positive(keyLen) {
         memcpy(
             key as *mut ::core::ffi::c_void,
             keyFirst as *const ::core::ffi::c_void,
@@ -1188,7 +1188,7 @@ unsafe extern "C" fn uriAppendQueryItemW(
             return URI_FALSE;
         }
         *value.offset(valueLen as isize) = '\0' as i32 as wchar_t;
-        if valueLen > 0 as size_t {
+        if php_zend_type_core::value_is_positive(valueLen) {
             memcpy(
                 value as *mut ::core::ffi::c_void,
                 valueFirst as *const ::core::ffi::c_void,

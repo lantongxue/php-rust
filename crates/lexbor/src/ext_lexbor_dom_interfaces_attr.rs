@@ -1356,7 +1356,7 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
     (*attr).qualified_name = data as lxb_dom_attr_id_t;
     (*attr).node.prefix = lxb_ns_prefix_append((*doc).ns, name, length)
         as lxb_ns_prefix_id_t as uintptr_t;
-    if (*attr).node.prefix == 0 as uintptr_t {
+    if php_zend_type_core::value_is_zero((*attr).node.prefix) {
         return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1531,7 +1531,7 @@ pub unsafe extern "C" fn lxb_dom_attr_local_name_append(
         lxb_dom_attr_data_t,
     >();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null_mut::<lxb_dom_attr_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
     let mut data: *mut lxb_dom_attr_data_t = ::core::ptr::null_mut::<
         lxb_dom_attr_data_t,
     >();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null_mut::<lxb_dom_attr_data_t>();
     }
     data = lexbor_hash_insert(hash, lexbor_hash_insert_raw, name, length)
@@ -1598,7 +1598,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
     mut length: size_t,
 ) -> *const lxb_dom_attr_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_dom_attr_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_qualified_name(
     mut length: size_t,
 ) -> *const lxb_dom_attr_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_dom_attr_data_t>();
     }
     entry = lexbor_shs_entry_get_static(
@@ -1641,7 +1641,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
     >();
-    if (*attr).qualified_name != 0 as lxb_dom_attr_id_t {
+    if php_zend_type_core::value_is_nonzero((*attr).qualified_name) {
         data = lxb_dom_attr_data_by_id(
             (*(*attr).node.owner_document).attrs,
             (*attr).qualified_name,

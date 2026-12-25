@@ -2373,7 +2373,7 @@ unsafe extern "C" fn lxb_url_path_shorten(mut url: *mut lxb_url_t) {
     str = &raw mut (*url).path.str_0;
     if (*url).scheme.type_0 as ::core::ffi::c_uint
         == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*url).path.length == 1 as size_t
+        && php_zend_type_core::value_is_one((*url).path.length)
     {
         if (*str).length >= 3 as size_t
             && (*(*str).data.offset(1 as ::core::ffi::c_int as isize)
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn lxb_url_path_shorten(mut url: *mut lxb_url_t) {
             return;
         }
     }
-    if (*url).path.length == 0 as size_t || php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
+    if php_zend_type_core::value_is_zero((*url).path.length) || php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         return;
     }
     (*url).path.length = (*url).path.length.wrapping_sub(1 as size_t);
@@ -2445,7 +2445,7 @@ unsafe extern "C" fn lxb_url_path_append(
     }
     begin = (*str).data.offset((*str).length as isize) as *mut lxb_char_t;
     *begin.offset(0 as ::core::ffi::c_int as isize) = '/' as i32 as lxb_char_t;
-    if length > 0 as size_t {
+    if php_zend_type_core::value_is_positive(length) {
         memcpy(
             begin.offset(1 as ::core::ffi::c_int as isize) as *mut lxb_char_t
                 as *mut ::core::ffi::c_void,
@@ -2585,12 +2585,12 @@ unsafe extern "C" fn lxb_url_host_is_empty(mut host: *const lxb_url_host_t) -> b
     if (*host).type_0 as ::core::ffi::c_uint
         == LXB_URL_HOST_TYPE_DOMAIN as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return (*host).u.domain.length == 0 as size_t;
+        return php_zend_type_core::value_is_zero((*host).u.domain.length);
     }
     if (*host).type_0 as ::core::ffi::c_uint
         == LXB_URL_HOST_TYPE_OPAQUE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return (*host).u.opaque.length == 0 as size_t;
+        return php_zend_type_core::value_is_zero((*host).u.opaque.length);
     }
     return false_0 != 0;
 }
@@ -2636,8 +2636,8 @@ pub unsafe extern "C" fn lxb_url_fragment_set_null(mut url: *mut lxb_url_t) {
 }
 #[inline]
 unsafe extern "C" fn lxb_url_includes_credentials(mut url: *const lxb_url_t) -> bool {
-    return (*url).username.length != 0 as size_t
-        || (*url).password.length != 0 as size_t;
+    return php_zend_type_core::value_is_nonzero((*url).username.length)
+        || php_zend_type_core::value_is_nonzero((*url).password.length);
 }
 #[inline]
 unsafe extern "C" fn lxb_url_encoding_init(
@@ -4809,7 +4809,7 @@ pub unsafe extern "C" fn lxb_url_path_slow_path(
     sbuf_end = (&raw mut sbuffer as *mut lxb_char_t)
         .offset(::core::mem::size_of::<[lxb_char_t; 1024]>() as usize as isize);
     c = '\0' as i32 as lxb_char_t;
-    if (*url).path.str_0.length != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*url).path.str_0.length) {
         str = &raw mut (*url).path.str_0;
         if sbuf.offset((*str).length.wrapping_add(2 as size_t) as isize)
             > sbuf_end as *mut lxb_char_t
@@ -5511,7 +5511,7 @@ unsafe extern "C" fn lxb_url_path_fix_windows_drive(
 ) {
     if (*url).scheme.type_0 as ::core::ffi::c_uint
         == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && count == 0 as size_t
+        && php_zend_type_core::value_is_zero(count)
         && (last.offset_from(sbuf) as ::core::ffi::c_long == 3 as ::core::ffi::c_long
             && *last.offset(-(1 as ::core::ffi::c_int) as isize) as ::core::ffi::c_int
                 == '/' as i32
@@ -6035,7 +6035,7 @@ unsafe extern "C" fn lxb_url_host_parse(
             return status;
         }
     }
-    if (*domain).length == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*domain).length) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
     p = (*domain).data;
@@ -6524,7 +6524,7 @@ unsafe extern "C" fn lxb_url_ipv6_parse(
                             current_block = 14276879753920984490;
                             break;
                         } else if *p as ::core::ffi::c_int == '.' as i32 {
-                            if i == 0 as size_t {
+                            if php_zend_type_core::value_is_zero(i) {
                                 err_type = LXB_URL_ERROR_TYPE_IPV4_IN_IPV6_INVALID_CODE_POINT;
                                 current_block = 1226269988661470003;
                                 break;
@@ -6580,7 +6580,7 @@ unsafe extern "C" fn lxb_url_ipv6_parse(
             if php_zend_type_core::ptr_is_present(compress.is_null()) {
                 num = piece.offset_from(compress) as ::core::ffi::c_long as uint16_t;
                 i = 7 as size_t;
-                while i != 0 as size_t
+                while php_zend_type_core::value_is_nonzero(i)
                     && num as ::core::ffi::c_int > 0 as ::core::ffi::c_int
                 {
                     idx = (compress.offset_from(ipv6) as ::core::ffi::c_long
@@ -6931,7 +6931,7 @@ unsafe extern "C" fn lxb_url_path_part_by_index(
     begin = 0 as size_t;
     while i < length {
         if *data.offset(i as isize) as ::core::ffi::c_int == '/' as i32 {
-            if index == 0 as size_t {
+            if php_zend_type_core::value_is_zero(index) {
                 *out_length = i.wrapping_sub(begin);
                 return data.offset(begin as isize) as *const lxb_char_t;
             }
@@ -7049,7 +7049,7 @@ pub unsafe extern "C" fn lxb_url_api_username_set(
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     (*url).username.length = 0 as size_t;
-    if php_zend_type_core::ptr_is_absent(username.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(username.is_null()) || php_zend_type_core::value_is_zero(length) {
         lexbor_str_destroy(&raw mut (*url).username, (*url).mraw, false_0 != 0);
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -7072,7 +7072,7 @@ pub unsafe extern "C" fn lxb_url_api_password_set(
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     (*url).password.length = 0 as size_t;
-    if php_zend_type_core::ptr_is_absent(password.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(password.is_null()) || php_zend_type_core::value_is_zero(length) {
         lexbor_str_destroy(&raw mut (*url).password, (*url).mraw, false_0 != 0);
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -7195,7 +7195,7 @@ pub unsafe extern "C" fn lxb_url_api_port_set(
     if lxb_url_cannot_have_user_pass_port(url) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    if php_zend_type_core::ptr_is_absent(port.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(port.is_null()) || php_zend_type_core::value_is_zero(length) {
         (*url).port = 0 as uint16_t;
         (*url).has_port = false_0 != 0;
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -7285,7 +7285,7 @@ pub unsafe extern "C" fn lxb_url_api_search_set(
     };
     lexbor_str_destroy(&raw mut (*url).query, (*url).mraw, false_0 != 0);
     (*url).query.length = 0 as size_t;
-    if php_zend_type_core::ptr_is_absent(search.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(search.is_null()) || php_zend_type_core::value_is_zero(length) {
         lexbor_str_destroy(&raw mut (*url).query, (*url).mraw, false_0 != 0);
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -7330,7 +7330,7 @@ pub unsafe extern "C" fn lxb_url_api_hash_set(
     };
     lexbor_str_destroy(&raw mut (*url).fragment, (*url).mraw, false_0 != 0);
     (*url).fragment.length = 0 as size_t;
-    if php_zend_type_core::ptr_is_absent(hash.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) || php_zend_type_core::value_is_zero(length) {
         lexbor_str_destroy(&raw mut (*url).fragment, (*url).mraw, false_0 != 0);
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -7395,7 +7395,7 @@ unsafe extern "C" fn lxb_url_serialize_body(
             if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                 return status;
             }
-            if (*url).password.length != 0 as size_t {
+            if php_zend_type_core::value_is_nonzero((*url).password.length) {
                 status = cb
                     .expect(
                         "non-null function pointer",
@@ -7765,7 +7765,7 @@ pub unsafe extern "C" fn lxb_url_serialize_host_ipv6(
                     let fresh31 = p;
                     p = p.offset(1);
                     *fresh31 = ':' as i32 as lxb_char_t;
-                    if i == 0 as size_t {
+                    if php_zend_type_core::value_is_zero(i) {
                         let fresh32 = p;
                         p = p.offset(1);
                         *fresh32 = ':' as i32 as lxb_char_t;
@@ -8020,7 +8020,7 @@ unsafe extern "C" fn lxb_url_search_params_parse(
     let mut entry: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
         lxb_url_search_entry_t,
     >();
-    if php_zend_type_core::ptr_is_absent(query.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(query.is_null()) || php_zend_type_core::value_is_zero(length) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     if *query as ::core::ffi::c_int == '?' as i32 {
@@ -8161,7 +8161,7 @@ unsafe extern "C" fn lxb_url_search_params_to_str(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
-    if php_zend_type_core::ptr_is_absent(data.is_null()) || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) || php_zend_type_core::value_is_zero(length) {
         lexbor_str_init(str, mraw, 0 as size_t);
     } else {
         lexbor_str_init_append(str, mraw, data, length);

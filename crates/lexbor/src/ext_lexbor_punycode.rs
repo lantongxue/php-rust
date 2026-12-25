@@ -462,7 +462,7 @@ unsafe extern "C" fn lxb_punycode_encode_body(
                     cp = *fresh4;
                     if (cp as size_t) < n {
                         delta = delta.wrapping_add(1);
-                        if delta == 0 as size_t {
+                        if php_zend_type_core::value_is_zero(delta) {
                             status = LXB_STATUS_ERROR_OVERFLOW as ::core::ffi::c_int
                                 as lxb_status_t;
                             current_block = 16776913357129292104;
@@ -988,7 +988,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cp(
                 }
                 h = (p.offset_from(buf) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long) as size_t;
-                bias = lxb_punycode_adapt(i.wrapping_sub(oldi), h, oldi == 0 as size_t);
+                bias = lxb_punycode_adapt(i.wrapping_sub(oldi), h, php_zend_type_core::value_is_zero(oldi));
                 if i.wrapping_div(h)
                     > (UINT32_MAX as lxb_codepoint_t).wrapping_sub(n) as size_t
                 {
@@ -1207,7 +1207,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cb_cp(
                 }
                 h = (p.offset_from(buf) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long) as size_t;
-                bias = lxb_punycode_adapt(i.wrapping_sub(oldi), h, oldi == 0 as size_t);
+                bias = lxb_punycode_adapt(i.wrapping_sub(oldi), h, php_zend_type_core::value_is_zero(oldi));
                 if i.wrapping_div(h)
                     > (UINT32_MAX as lxb_codepoint_t).wrapping_sub(n) as size_t
                 {

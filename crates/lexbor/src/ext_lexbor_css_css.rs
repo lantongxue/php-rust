@@ -795,7 +795,7 @@ pub unsafe extern "C" fn lxb_css_memory_ref_inc(
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_t) {
-    if (*memory).ref_count > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*memory).ref_count) {
         (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
     }
 }
@@ -803,10 +803,10 @@ pub unsafe extern "C" fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_
 pub unsafe extern "C" fn lxb_css_memory_ref_dec_destroy(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_memory_t {
-    if (*memory).ref_count > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*memory).ref_count) {
         (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
     }
-    if (*memory).ref_count == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*memory).ref_count) {
         return lxb_css_memory_destroy(memory, true_0 != 0);
     }
     return memory;

@@ -104,7 +104,7 @@ pub unsafe extern "C" fn lexbor_mem_init(
     if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
-    if min_chunk_size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(min_chunk_size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     (*mem).chunk_min_size = lexbor_mem_align(min_chunk_size);
@@ -230,7 +230,7 @@ pub unsafe extern "C" fn lexbor_mem_alloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         return NULL;
     }
     length = lexbor_mem_align(length);

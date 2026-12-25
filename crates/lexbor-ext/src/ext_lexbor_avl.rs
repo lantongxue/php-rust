@@ -128,13 +128,13 @@ pub unsafe extern "C" fn lexbor_avl_init(
     if php_zend_type_core::ptr_is_absent(avl.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
-    if chunk_len == 0 as size_t
-        || struct_size != 0 as size_t
+    if php_zend_type_core::value_is_zero(chunk_len)
+        || php_zend_type_core::value_is_nonzero(struct_size)
             && struct_size < ::core::mem::size_of::<lexbor_avl_node_t>() as usize
     {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
-    if struct_size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(struct_size) {
         struct_size = ::core::mem::size_of::<lexbor_avl_node_t>() as usize as size_t;
     }
     (*avl).last_right = ::core::ptr::null_mut::<lexbor_avl_node_t>();

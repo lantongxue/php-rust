@@ -44,21 +44,21 @@ pub unsafe extern "C" fn lexbor_conv_int64_to_data(
     let mut length: size_t = 0;
     static mut digits: *const lxb_char_t = b"0123456789\0" as *const u8
         as *const ::core::ffi::c_char as *const lxb_char_t;
-    if num != 0 as int64_t {
+    if php_zend_type_core::value_is_nonzero(num) {
         tmp = num;
         length = 0 as size_t;
         have_minus = 0 as size_t;
-        if num < 0 as int64_t {
+        if php_zend_type_core::value_is_negative(num) {
             length = 1 as size_t;
             num = -num;
             have_minus = 1 as size_t;
         }
-        while tmp != 0 as int64_t {
+        while php_zend_type_core::value_is_nonzero(tmp) {
             length = length.wrapping_add(1 as size_t);
             tmp /= 10 as int64_t;
         }
     } else {
-        if len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len) {
             *buf.offset(0 as ::core::ffi::c_int as isize) = '0' as i32 as lxb_char_t;
             return 1 as size_t;
         }
@@ -332,22 +332,22 @@ pub unsafe extern "C" fn lexbor_conv_dec_to_hex(
     } else {
         &raw const map_str_l as *const lxb_char_t
     };
-    if number != 0 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(number) {
         tmp = number;
         len = 0 as size_t;
-        while tmp != 0 as uint32_t {
+        while php_zend_type_core::value_is_nonzero(tmp) {
             len = len.wrapping_add(1 as size_t);
             tmp = tmp.wrapping_div(16 as uint32_t);
         }
     } else {
-        if length > 0 as size_t {
+        if php_zend_type_core::value_is_positive(length) {
             *out.offset(0 as ::core::ffi::c_int as isize) = '0' as i32 as lxb_char_t;
             return 1 as size_t;
         }
         return 0 as size_t;
     }
     length = len.wrapping_sub(1 as size_t);
-    while number != 0 as uint32_t {
+    while php_zend_type_core::value_is_nonzero(number) {
         c = number.wrapping_rem(16 as uint32_t) as lxb_char_t;
         number = number.wrapping_div(16 as uint32_t);
         let fresh2 = length;

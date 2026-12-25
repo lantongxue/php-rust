@@ -292,7 +292,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_big5(
             );
             (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add((*ctx).replace_len);
             current_block = 9520865839495247062;
-        } else if (*ctx).second_codepoint != 0 as lxb_codepoint_t {
+        } else if php_zend_type_core::value_is_nonzero((*ctx).second_codepoint) {
             if (*ctx).buffer_used.wrapping_add(2 as size_t) > (*ctx).buffer_length {
                 return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
             }
@@ -2922,7 +2922,7 @@ unsafe extern "C" fn lxb_encoding_decode_utf_16(
                         << 8 as ::core::ffi::c_int) as ::core::ffi::c_uint)
                         .wrapping_add(lead) as lxb_codepoint_t;
                 }
-                if (*ctx).second_codepoint != 0 as lxb_codepoint_t {
+                if php_zend_type_core::value_is_nonzero((*ctx).second_codepoint) {
                     if unit.wrapping_sub(0xdc00 as lxb_codepoint_t)
                         as ::core::ffi::c_uint
                         <= (0xdfff as ::core::ffi::c_int - 0xdc00 as ::core::ffi::c_int)
@@ -3509,7 +3509,7 @@ unsafe extern "C" fn lxb_encoding_decode_gb18030_range(
                 break;
             }
             right = mid.wrapping_sub(1 as size_t);
-            if !(right > 0 as size_t
+            if !(php_zend_type_core::value_is_positive(right)
                 && (*range.offset(right as isize)).index as uint32_t <= index)
             {
                 continue;
@@ -4716,7 +4716,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_big5_single(
     let mut lead: lxb_char_t = 0;
     let mut byte: lxb_char_t = 0;
     if (*ctx).u.lead != 0 as ::core::ffi::c_uint {
-        if (*ctx).second_codepoint != 0 as lxb_codepoint_t {
+        if php_zend_type_core::value_is_nonzero((*ctx).second_codepoint) {
             *data = (*data).offset(1);
             (*ctx).u.lead = 0 as ::core::ffi::c_uint;
             (*ctx).codepoint = (*ctx).second_codepoint;
@@ -5629,7 +5629,7 @@ unsafe extern "C" fn lxb_encoding_decode_utf_16_single(
                         << 8 as ::core::ffi::c_int) as ::core::ffi::c_uint)
                         .wrapping_add(lead) as lxb_codepoint_t;
                 }
-                if (*ctx).second_codepoint != 0 as lxb_codepoint_t {
+                if php_zend_type_core::value_is_nonzero((*ctx).second_codepoint) {
                     if unit.wrapping_sub(0xdc00 as lxb_codepoint_t)
                         as ::core::ffi::c_uint
                         <= (0xdfff as ::core::ffi::c_int - 0xdc00 as ::core::ffi::c_int)

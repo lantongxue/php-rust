@@ -1211,7 +1211,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype(
     let mut is_html: bool = (*doc_type).name
         == LXB_DOM_ATTR_HTML as ::core::ffi::c_int as lxb_dom_attr_id_t;
     if is_html as ::core::ffi::c_int == false_0
-        || (*doc_type).public_id.length != 0 as size_t
+        || php_zend_type_core::value_is_nonzero((*doc_type).public_id.length)
         || (*doc_type).system_id.length == 19 as size_t
             && strncmp(
                 b"about:legacy-compat\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1246,7 +1246,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
         & LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int != 0)
     {
         if !(is_html as ::core::ffi::c_int == false_0) {
-            if (*doc_type).public_id.length != 0 as size_t {
+            if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length) {
                 quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
                     doc_type,
                 );
@@ -1261,7 +1261,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
             match current_block {
                 7406377112604033714 => {}
                 _ => {
-                    if (*doc_type).system_id.length != 0 as size_t {
+                    if php_zend_type_core::value_is_nonzero((*doc_type).system_id.length) {
                         quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
                             doc_type,
                         );
@@ -1276,8 +1276,8 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
                     match current_block {
                         7406377112604033714 => {}
                         _ => {
-                            if (*doc_type).public_id.length != 0 as size_t
-                                && (*doc_type).system_id.length == 0 as size_t
+                            if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length)
+                                && php_zend_type_core::value_is_zero((*doc_type).system_id.length)
                             {
                                 quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
                                     doc_type,
@@ -1293,7 +1293,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
                             match current_block {
                                 7406377112604033714 => {}
                                 _ => {
-                                    if (*doc_type).public_id.length != 0 as size_t {
+                                    if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length) {
                                         quirks = lxb_html_tree_insertion_mode_initial_doctype_check_limq(
                                             doc_type,
                                         );
@@ -1431,7 +1431,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
     let mut str: *mut lxb_html_tree_insertion_mode_initial_str_t = ::core::ptr::null_mut::<
         lxb_html_tree_insertion_mode_initial_str_t,
     >();
-    if (*doc_type).system_id.length != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*doc_type).system_id.length) {
         quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(doc_type);
         if quirks {
             return true_0 != 0;

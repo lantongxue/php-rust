@@ -1168,7 +1168,7 @@ pub unsafe extern "C" fn lxb_css_syntax_codepoint_to_ascii(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut cp: lxb_codepoint_t,
 ) {
-    if cp == 0 as lxb_codepoint_t || cp > 0x10ffff as lxb_codepoint_t
+    if php_zend_type_core::value_is_zero(cp) || cp > 0x10ffff as lxb_codepoint_t
         || cp >= 0xd800 as lxb_codepoint_t && cp <= 0xdfff as lxb_codepoint_t
     {
         memcpy(

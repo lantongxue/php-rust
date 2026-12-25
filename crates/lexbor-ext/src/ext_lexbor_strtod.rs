@@ -42,7 +42,7 @@ pub const LEXBOR_DECIMAL_EXPONENT_MIN: ::core::ffi::c_int = -(348 as ::core::ffi
 #[inline]
 unsafe extern "C" fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     let mut n: uint64_t = 0;
-    if x == 0 as uint64_t {
+    if php_zend_type_core::value_is_zero(x) {
         return 64 as uint64_t;
     }
     n = 0 as uint64_t;
@@ -341,7 +341,7 @@ unsafe extern "C" fn lexbor_strtod_diyfp_strtod(
     value = lexbor_diyfp_mul(value, pow);
     error
         += (LEXBOR_DENOM
-            + (if error != 0 as int64_t {
+            + (if php_zend_type_core::value_is_nonzero(error) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -405,7 +405,7 @@ pub unsafe extern "C" fn lexbor_strtod_internal(
     right = (p.offset_from(b) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
         as size_t;
     length = right;
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         return 0.0f64;
     }
     exp += left.wrapping_sub(right) as ::core::ffi::c_int;

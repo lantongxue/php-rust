@@ -141,7 +141,7 @@ pub unsafe extern "C" fn lexbor_dobject_init(
     if php_zend_type_core::ptr_is_absent(dobject.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
-    if chunk_size == 0 as size_t || struct_size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(chunk_size) || php_zend_type_core::value_is_zero(struct_size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     (*dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;

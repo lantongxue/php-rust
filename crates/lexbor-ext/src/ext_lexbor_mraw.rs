@@ -245,7 +245,7 @@ pub unsafe extern "C" fn lexbor_mraw_init(
     if php_zend_type_core::ptr_is_absent(mraw.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
-    if chunk_size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(chunk_size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     (*mraw).mem = lexbor_mem_create();
@@ -310,7 +310,7 @@ unsafe extern "C" fn lexbor_mraw_mem_alloc(
 ) -> *mut ::core::ffi::c_void {
     let mut data: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
     let mut mem: *mut lexbor_mem_t = (*mraw).mem;
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         return NULL;
     }
     if (*(*mem).chunk).length.wrapping_add(length) > (*(*mem).chunk).size {
@@ -318,7 +318,7 @@ unsafe extern "C" fn lexbor_mraw_mem_alloc(
         if SIZE_MAX.wrapping_sub((*mem).chunk_length) == 0 as size_t {
             return NULL;
         }
-        if (*chunk).length == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*chunk).length) {
             lexbor_mem_chunk_destroy(mem, chunk, false_0 != 0);
             lexbor_mem_chunk_init(mem, chunk, length);
             (*chunk).length = length;
@@ -496,7 +496,7 @@ unsafe extern "C" fn lexbor_mraw_realloc_tail(
     let mut chunk: *mut lexbor_mem_chunk_t = (*(*mraw).mem).chunk;
     if (*chunk).size > begin_len.wrapping_add(new_size) {
         *is_valid = true_0 != 0;
-        if new_size == 0 as size_t {
+        if php_zend_type_core::value_is_zero(new_size) {
             (*chunk).length = begin_len
                 .wrapping_sub(
                     (if (::core::mem::size_of::<size_t>() as usize)
@@ -676,7 +676,7 @@ pub unsafe extern "C" fn lexbor_mraw_realloc(
         }
     }
     if new_size < size {
-        if new_size == 0 as size_t {
+        if php_zend_type_core::value_is_zero(new_size) {
             (*mraw).ref_count = (*mraw).ref_count.wrapping_sub(1);
             lexbor_bst_insert((*mraw).cache, &raw mut (*(*mraw).cache).root, size, data);
             return NULL;
@@ -756,7 +756,7 @@ pub unsafe extern "C" fn lexbor_mraw_realloc(
     if php_zend_type_core::ptr_is_absent(begin.is_null()) {
         return NULL;
     }
-    if size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(size) {
         memcpy(
             begin,
             data,

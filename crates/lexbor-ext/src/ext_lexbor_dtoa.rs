@@ -56,7 +56,7 @@ pub const LEXBOR_SIGNIFICAND_SHIFT: ::core::ffi::c_int = LEXBOR_DIYFP_SIGNIFICAN
 #[inline]
 unsafe extern "C" fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     let mut n: uint64_t = 0;
-    if x == 0 as uint64_t {
+    if php_zend_type_core::value_is_zero(x) {
         return 64 as uint64_t;
     }
     n = 0 as uint64_t;
@@ -293,7 +293,7 @@ unsafe extern "C" fn lexbor_grisu2_gen(
             }
             _ => return 0 as size_t,
         }
-        if d != 0 as uint32_t || p != begin {
+        if php_zend_type_core::value_is_nonzero(d) || p != begin {
             *p = ('0' as i32 as uint32_t).wrapping_add(d) as lxb_char_t;
             p = p.offset(1 as ::core::ffi::c_int as isize);
             if p == end {
@@ -492,7 +492,7 @@ unsafe extern "C" fn lexbor_write_exponent(
         *p = u32.wrapping_rem(10 as uint32_t).wrapping_add('0' as i32 as uint32_t)
             as ::core::ffi::c_char;
         u32 = u32.wrapping_div(10 as uint32_t);
-        if !(u32 != 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_nonzero(u32)) {
             break;
         }
     }
@@ -626,7 +626,7 @@ pub unsafe extern "C" fn lexbor_dtoa(
     let mut minus: ::core::ffi::c_int = 0;
     let mut length: size_t = 0;
     let mut end: *mut lxb_char_t = begin.offset(len as isize);
-    if len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(len) {
         return 0 as size_t;
     }
     minus = 0 as ::core::ffi::c_int;

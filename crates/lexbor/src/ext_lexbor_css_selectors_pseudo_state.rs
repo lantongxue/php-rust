@@ -1048,7 +1048,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_lexbor_co
         }
         data = (*token).types.ident.data;
         length = (*token).types.ident.length;
-        if length == 1 as size_t
+        if php_zend_type_core::value_is_one(length)
             && (*data as ::core::ffi::c_int == 'i' as i32
                 || *data as ::core::ffi::c_int == 'I' as i32)
         {

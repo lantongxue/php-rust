@@ -517,7 +517,7 @@ pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
 ) -> *const lxb_encoding_data_t {
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     end = name.offset(length as isize);
@@ -703,7 +703,7 @@ pub unsafe extern "C" fn lxb_encoding_data_by_name(
     mut length: size_t,
 ) -> *const lxb_encoding_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(

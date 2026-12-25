@@ -1311,7 +1311,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
             _ => {
                 if (*rule).block_end as ::core::ffi::c_uint
                     == (*token).type_0 as ::core::ffi::c_uint
-                    && (*rule).deep == 0 as size_t
+                    && php_zend_type_core::value_is_zero((*rule).deep)
                 {
                     current_block = 17806910910573613658;
                     break;
@@ -1501,7 +1501,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
         .wrapping_add((*(token as *mut lxb_css_syntax_token_base_t)).length as uintptr_t)
         as size_t;
     if (*rule).block_end as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
-        && (*rule).deep == 0 as size_t
+        && php_zend_type_core::value_is_zero((*rule).deep)
     {
         (*rule).phase = Some(
             lxb_css_syntax_parser_at_prelude_end
@@ -1528,7 +1528,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                 current_block = 2873832966593178012;
             }
             25 => {
-                if (*rule).deep == 0 as size_t {
+                if php_zend_type_core::value_is_zero((*rule).deep) {
                     (*rule).phase = Some(
                         lxb_css_syntax_parser_at_block
                             as unsafe extern "C" fn(
@@ -1555,7 +1555,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                 current_block = 2873832966593178012;
             }
             26 => {
-                if (*rule).deep != 0 as size_t {
+                if php_zend_type_core::value_is_nonzero((*rule).deep) {
                     if *(*parser).types_pos.offset(-(1 as ::core::ffi::c_int) as isize)
                         as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
                     {
@@ -1597,7 +1597,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                 }
             }
             22 | 24 => {
-                if (*rule).deep != 0 as size_t
+                if php_zend_type_core::value_is_nonzero((*rule).deep)
                     && *(*parser).types_pos.offset(-(1 as ::core::ffi::c_int) as isize)
                         as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
                 {
@@ -1607,7 +1607,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                 return token;
             }
             19 => {
-                if (*rule).deep == 0 as size_t {
+                if php_zend_type_core::value_is_zero((*rule).deep) {
                     (*rule).phase = Some(
                         lxb_css_syntax_parser_at_prelude_end_consule_token
                             as unsafe extern "C" fn(
@@ -1764,7 +1764,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
         .wrapping_add((*(token as *mut lxb_css_syntax_token_base_t)).length as uintptr_t)
         as size_t;
     if !((*rule).block_end as ::core::ffi::c_uint
-        == (*token).type_0 as ::core::ffi::c_uint && (*rule).deep == 0 as size_t)
+        == (*token).type_0 as ::core::ffi::c_uint && php_zend_type_core::value_is_zero((*rule).deep))
     {
         match (*token).type_0 as ::core::ffi::c_uint {
             21 => {
@@ -1772,7 +1772,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                 match current_block {
                     17014541118654010563 => return token,
                     7449063476455210692 => {
-                        if (*rule).deep != 0 as size_t {
+                        if php_zend_type_core::value_is_nonzero((*rule).deep) {
                             if *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -1809,7 +1809,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         }
                     }
                     5026192884532505437 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
                                     as unsafe extern "C" fn(
@@ -1853,7 +1853,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         current_block = 11932355480408055363;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -1883,7 +1883,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                 match current_block {
                     17014541118654010563 => return token,
                     7449063476455210692 => {
-                        if (*rule).deep != 0 as size_t {
+                        if php_zend_type_core::value_is_nonzero((*rule).deep) {
                             if *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -1920,7 +1920,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         }
                     }
                     5026192884532505437 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
                                     as unsafe extern "C" fn(
@@ -1964,7 +1964,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         current_block = 11932355480408055363;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -1994,7 +1994,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                 match current_block {
                     17014541118654010563 => return token,
                     7449063476455210692 => {
-                        if (*rule).deep != 0 as size_t {
+                        if php_zend_type_core::value_is_nonzero((*rule).deep) {
                             if *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         }
                     }
                     5026192884532505437 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
                                     as unsafe extern "C" fn(
@@ -2075,7 +2075,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         current_block = 11932355480408055363;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2105,7 +2105,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                 match current_block {
                     17014541118654010563 => return token,
                     7449063476455210692 => {
-                        if (*rule).deep != 0 as size_t {
+                        if php_zend_type_core::value_is_nonzero((*rule).deep) {
                             if *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2142,7 +2142,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         }
                     }
                     5026192884532505437 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
                                     as unsafe extern "C" fn(
@@ -2186,7 +2186,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         current_block = 11932355480408055363;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2216,7 +2216,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                 match current_block {
                     17014541118654010563 => return token,
                     7449063476455210692 => {
-                        if (*rule).deep != 0 as size_t {
+                        if php_zend_type_core::value_is_nonzero((*rule).deep) {
                             if *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2253,7 +2253,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         }
                     }
                     5026192884532505437 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
                                     as unsafe extern "C" fn(
@@ -2297,7 +2297,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         current_block = 11932355480408055363;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2328,7 +2328,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                 match current_block {
                     17014541118654010563 => return token,
                     7449063476455210692 => {
-                        if (*rule).deep != 0 as size_t {
+                        if php_zend_type_core::value_is_nonzero((*rule).deep) {
                             if *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2365,7 +2365,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         }
                     }
                     5026192884532505437 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_qualified_rule_block
                                     as unsafe extern "C" fn(
@@ -2409,7 +2409,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                         current_block = 11932355480408055363;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -2586,7 +2586,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block(
                 }
             }
             26 => {
-                if (*rule).deep == 0 as size_t {
+                if php_zend_type_core::value_is_zero((*rule).deep) {
                     current_block = 17216689946888361452;
                     break;
                 } else {
@@ -2933,14 +2933,14 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 (*(token as *mut lxb_css_syntax_token_base_t)).length as uintptr_t,
             ) as size_t;
         if (*rule).block_end as ::core::ffi::c_uint
-            == (*token).type_0 as ::core::ffi::c_uint && (*rule).deep == 0 as size_t
+            == (*token).type_0 as ::core::ffi::c_uint && php_zend_type_core::value_is_zero((*rule).deep)
         {
             current_block = 14528948964428215510;
             break;
         }
         match (*token).type_0 as ::core::ffi::c_uint {
             10 => {
-                if (*rule).deep != 0 as size_t {
+                if php_zend_type_core::value_is_nonzero((*rule).deep) {
                     return token;
                 }
                 imp = lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
@@ -3011,7 +3011,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 }
             }
             19 => {
-                if (*rule).deep == 0 as size_t {
+                if php_zend_type_core::value_is_zero((*rule).deep) {
                     (*rule).phase = Some(
                         lxb_css_syntax_parser_declarations_next
                             as unsafe extern "C" fn(
@@ -3023,7 +3023,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                     offset = (*token).offset as size_t;
                     (*parser).offset.value_begin = (*rule).begin;
                     (*parser).offset.end = offset;
-                    if (*parser).offset.value_end == 0 as size_t {
+                    if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                         (*parser).offset.value_end = offset;
                         (*parser).offset.important_begin = 0 as size_t;
                         (*parser).offset.important_end = 0 as size_t;
@@ -3112,7 +3112,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 break;
             }
             26 | 22 | 24 => {
-                if (*rule).deep != 0 as size_t
+                if php_zend_type_core::value_is_nonzero((*rule).deep)
                     && *(*parser).types_pos.offset(-(1 as ::core::ffi::c_int) as isize)
                         as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
                 {
@@ -3132,7 +3132,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
         14528948964428215510 => {
             (*parser).offset.value_begin = (*rule).begin;
             (*parser).offset.end = (*token).offset as size_t;
-            if (*parser).offset.value_end == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                 (*parser).offset.value_end = (*token).offset as size_t;
                 (*parser).offset.important_begin = 0 as size_t;
                 (*parser).offset.important_end = 0 as size_t;
@@ -3173,7 +3173,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
         .wrapping_add((*(token as *mut lxb_css_syntax_token_base_t)).length as uintptr_t)
         as size_t;
     if !((*rule).block_end as ::core::ffi::c_uint
-        == (*token).type_0 as ::core::ffi::c_uint && (*rule).deep == 0 as size_t)
+        == (*token).type_0 as ::core::ffi::c_uint && php_zend_type_core::value_is_zero((*rule).deep))
     {
         match (*token).type_0 as ::core::ffi::c_uint {
             19 => {
@@ -3181,7 +3181,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3205,7 +3205,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3217,7 +3217,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3249,7 +3249,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3279,7 +3279,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3303,7 +3303,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3315,7 +3315,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3347,7 +3347,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3377,7 +3377,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3401,7 +3401,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3413,7 +3413,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3445,7 +3445,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3475,7 +3475,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3499,7 +3499,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3511,7 +3511,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3543,7 +3543,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3573,7 +3573,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3597,7 +3597,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3609,7 +3609,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3641,7 +3641,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3671,7 +3671,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3695,7 +3695,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3707,7 +3707,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3739,7 +3739,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3770,7 +3770,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                 match current_block {
                     15946480809576314221 => return token,
                     12491576746588794161 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             if (*rule).nested {
                                 current_block = 5098113243332250217;
                             } else {
@@ -3794,7 +3794,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         }
                     }
                     5448432793071188214 => {
-                        if (*rule).deep == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*rule).deep) {
                             (*rule).phase = Some(
                                 lxb_css_syntax_parser_declarations_next
                                     as unsafe extern "C" fn(
@@ -3806,7 +3806,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                             offset = (*token).offset as size_t;
                             (*parser).offset.value_begin = (*rule).begin;
                             (*parser).offset.end = offset;
-                            if (*parser).offset.value_end == 0 as size_t {
+                            if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
                                 (*parser).offset.value_end = offset;
                                 (*parser).offset.important_begin = 0 as size_t;
                                 (*parser).offset.important_end = 0 as size_t;
@@ -3838,7 +3838,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                         current_block = 18377268871191777778;
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -3867,7 +3867,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
     }
     (*parser).offset.value_begin = (*rule).begin;
     (*parser).offset.end = (*token).offset as size_t;
-    if (*parser).offset.value_end == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*parser).offset.value_end) {
         (*parser).offset.value_end = (*token).offset as size_t;
         (*parser).offset.important_begin = 0 as size_t;
         (*parser).offset.important_end = 0 as size_t;
@@ -4135,7 +4135,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
         .wrapping_add((*(token as *mut lxb_css_syntax_token_base_t)).length as uintptr_t)
         as size_t;
     if !((*rule).block_end as ::core::ffi::c_uint
-        == (*token).type_0 as ::core::ffi::c_uint && (*rule).deep == 0 as size_t)
+        == (*token).type_0 as ::core::ffi::c_uint && php_zend_type_core::value_is_zero((*rule).deep))
     {
         match (*token).type_0 as ::core::ffi::c_uint {
             21 => {
@@ -4161,7 +4161,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
                         );
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -4203,7 +4203,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
                         );
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -4245,7 +4245,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
                         );
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -4287,7 +4287,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
                         );
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -4330,7 +4330,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
                         );
                     }
                     _ => {
-                        if (*rule).deep != 0 as size_t
+                        if php_zend_type_core::value_is_nonzero((*rule).deep)
                             && *(*parser)
                                 .types_pos
                                 .offset(-(1 as ::core::ffi::c_int) as isize)
@@ -4410,7 +4410,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_function(
             current_block = 224731115979188411;
         }
         24 => {
-            if (*rule).deep == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*rule).deep) {
                 (*rule).phase = Some(
                     lxb_css_syntax_parser_end_consume_token
                         as unsafe extern "C" fn(
@@ -4431,7 +4431,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_function(
             current_block = 3301674529067098861;
         }
         26 | 22 => {
-            if (*rule).deep != 0 as size_t
+            if php_zend_type_core::value_is_nonzero((*rule).deep)
                 && *(*parser).types_pos.offset(-(1 as ::core::ffi::c_int) as isize)
                     as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
             {
@@ -4490,7 +4490,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_pipe(
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
     if (*rule).block_end as ::core::ffi::c_uint == (*token).type_0 as ::core::ffi::c_uint
-        && (*rule).deep == 0 as size_t
+        && php_zend_type_core::value_is_zero((*rule).deep)
         || (*token).type_0 as ::core::ffi::c_uint
             == LXB_CSS_SYNTAX_TOKEN__EOF as ::core::ffi::c_int as ::core::ffi::c_uint
     {

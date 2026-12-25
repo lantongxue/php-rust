@@ -641,7 +641,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_remove_by_node(
     let mut delta: size_t = 0;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;
     let mut idx: size_t = (*(*tree).active_formatting).length;
-    while idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         if !(*list.offset(idx as isize) == node as *mut ::core::ffi::c_void) {
             continue;
@@ -693,7 +693,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node_reverse(
 ) -> bool {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;
     let mut len: size_t = (*(*tree).active_formatting).length;
-    while len != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         if *list.offset(len as isize) == node as *mut ::core::ffi::c_void {
             if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
@@ -728,7 +728,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
     {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-    while af_idx != 0 as size_t {
+    while php_zend_type_core::value_is_nonzero(af_idx) {
         af_idx = af_idx.wrapping_sub(1);
         if !(*list.offset(af_idx as isize)
             == &raw mut lxb_html_tree_active_formatting_marker_static

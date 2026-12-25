@@ -448,7 +448,7 @@ unsafe extern "C" fn uriLowercaseMallocA(
     }
     let lenInChars: size_t = (*afterLast).offset_from(*first) as ::core::ffi::c_long
         as size_t;
-    if lenInChars == 0 as size_t {
+    if php_zend_type_core::value_is_zero(lenInChars) {
         return URI_TRUE;
     }
     if lenInChars
@@ -564,7 +564,7 @@ unsafe extern "C" fn uriFixPercentEncodingMallocA(
     }
     let lenInChars: size_t = (*afterLast).offset_from(*first) as ::core::ffi::c_long
         as size_t;
-    if lenInChars == 0 as size_t {
+    if php_zend_type_core::value_is_zero(lenInChars) {
         return URI_TRUE;
     }
     if lenInChars
@@ -1486,7 +1486,7 @@ unsafe extern "C" fn uriLowercaseMallocW(
     }
     let lenInChars: size_t = (*afterLast).offset_from(*first) as ::core::ffi::c_long
         as size_t;
-    if lenInChars == 0 as size_t {
+    if php_zend_type_core::value_is_zero(lenInChars) {
         return URI_TRUE;
     }
     if lenInChars
@@ -1595,7 +1595,7 @@ unsafe extern "C" fn uriFixPercentEncodingMallocW(
     }
     let lenInChars: size_t = (*afterLast).offset_from(*first) as ::core::ffi::c_long
         as size_t;
-    if lenInChars == 0 as size_t {
+    if php_zend_type_core::value_is_zero(lenInChars) {
         return URI_TRUE;
     }
     if lenInChars

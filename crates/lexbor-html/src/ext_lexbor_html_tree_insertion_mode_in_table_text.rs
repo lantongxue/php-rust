@@ -781,7 +781,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
     let mut text: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut pt_list: *mut lexbor_array_obj_t = (*tree).pending_table.text_list;
     if (*token).tag_id == LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
-        if (*token).null_count != 0 as size_t {
+        if php_zend_type_core::value_is_nonzero((*token).null_count) {
             lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_NUCH);
         }
         text = lexbor_array_obj_push(pt_list) as *mut lexbor_str_t;
@@ -791,7 +791,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
             lxb_html_tree_insertion_mode_in_table_text_erase(tree);
             return lxb_html_tree_process_abort(tree);
         }
-        if (*token).null_count != 0 as size_t {
+        if php_zend_type_core::value_is_nonzero((*token).null_count) {
             lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_NUCH);
             (*tree).status = lxb_html_token_make_text_drop_null(
                 token,
@@ -809,7 +809,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
             lxb_html_tree_insertion_mode_in_table_text_erase(tree);
             return lxb_html_tree_process_abort(tree);
         }
-        if (*text).length == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*text).length) {
             lexbor_array_obj_pop(pt_list);
             lexbor_str_destroy(
                 text,

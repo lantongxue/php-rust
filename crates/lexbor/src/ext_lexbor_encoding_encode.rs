@@ -2275,7 +2275,7 @@ unsafe extern "C" fn lxb_encoding_encode_gb18030_range(
                 break;
             }
             right = mid.wrapping_sub(1 as size_t);
-            if !(right > 0 as size_t && (*range.offset(right as isize)).codepoint <= cp)
+            if !(php_zend_type_core::value_is_positive(right) && (*range.offset(right as isize)).codepoint <= cp)
             {
                 continue;
             }

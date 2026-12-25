@@ -1060,11 +1060,11 @@ pub unsafe extern "C" fn lxb_html_parser_ref(
 pub unsafe extern "C" fn lxb_html_parser_unref(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
-    if php_zend_type_core::ptr_is_absent(parser.is_null()) || (*parser).ref_count == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::value_is_zero((*parser).ref_count) {
         return ::core::ptr::null_mut::<lxb_html_parser_t>();
     }
     (*parser).ref_count = (*parser).ref_count.wrapping_sub(1);
-    if (*parser).ref_count == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*parser).ref_count) {
         lxb_html_parser_destroy(parser);
     }
     return ::core::ptr::null_mut::<lxb_html_parser_t>();
