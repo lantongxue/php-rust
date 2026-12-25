@@ -313,7 +313,7 @@ pub unsafe extern "C" fn file_fsmagic(
     }
     match (*sb).st_mode & S_IFMT as __mode_t {
         8192 => {
-            if (*ms).flags & MAGIC_DEVICES != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEVICES) {
                 ret = 0 as ::core::ffi::c_int;
             } else {
                 if php_zend_type_core::value_is_nonzero(mime) {
@@ -346,7 +346,7 @@ pub unsafe extern "C" fn file_fsmagic(
             }
         }
         4096 => {
-            if !((*ms).flags & MAGIC_DEVICES != 0 as ::core::ffi::c_int) {
+            if !(php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEVICES)) {
                 if php_zend_type_core::value_is_nonzero(mime) {
                     if handle_mime(
                         ms,
@@ -416,7 +416,7 @@ pub unsafe extern "C" fn file_fsmagic(
             }
         }
         32768 => {
-            if (*ms).flags & MAGIC_DEVICES == 0 as ::core::ffi::c_int
+            if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_DEVICES)
                 && php_zend_type_core::value_is_zero((*sb).st_size)
             {
                 if php_zend_type_core::value_is_nonzero(mime) {

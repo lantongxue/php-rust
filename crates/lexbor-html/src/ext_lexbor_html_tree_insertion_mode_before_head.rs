@@ -791,7 +791,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_before_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+    if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         return lxb_html_tree_insertion_mode_before_head_closed(tree, token);
     }

@@ -4995,7 +4995,7 @@ unsafe extern "C" fn zend_redo_pass_two(mut op_array: *mut zend_op_array) {
             | ZEND_DEFINED
             | ZEND_IN_ARRAY
             | ZEND_ARRAY_KEY_EXISTS => {
-                if (*opline).result_type as ::core::ffi::c_int & IS_TMP_VAR != 0 {
+                if crate::zend_type_core::flags_any_set((*opline).result_type as ::core::ffi::c_int, IS_TMP_VAR) {
                     if opline.offset(1 as ::core::ffi::c_int as isize) < end {
                         if (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode
                             as ::core::ffi::c_int
@@ -5160,7 +5160,7 @@ unsafe extern "C" fn zend_redo_pass_two_ex(
             | ZEND_DEFINED
             | ZEND_IN_ARRAY
             | ZEND_ARRAY_KEY_EXISTS => {
-                if (*opline).result_type as ::core::ffi::c_int & IS_TMP_VAR != 0 {
+                if crate::zend_type_core::flags_any_set((*opline).result_type as ::core::ffi::c_int, IS_TMP_VAR) {
                     if opline.offset(1 as ::core::ffi::c_int as isize) < end {
                         if (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode
                             as ::core::ffi::c_int

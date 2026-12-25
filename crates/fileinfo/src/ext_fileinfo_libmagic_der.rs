@@ -485,7 +485,7 @@ pub unsafe extern "C" fn der_cmp(
         ::core::mem::size_of::<[::core::ffi::c_char; 128]>() as size_t,
         tag,
     );
-    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
         fprintf(
             stderr,
             b"%s: tag %p got=%s exp=%s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -514,7 +514,7 @@ pub unsafe extern "C" fn der_cmp(
                     b.offset(offs as isize) as *const ::core::ffi::c_void,
                     tlen,
                 );
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"%s: data %s %s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -563,7 +563,7 @@ pub unsafe extern "C" fn der_cmp(
                         break;
                     }
                 }
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"%s: len %zu %u\n\0" as *const u8 as *const ::core::ffi::c_char,

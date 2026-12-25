@@ -2087,7 +2087,7 @@ pub unsafe extern "C" fn file_softmagic(
             -1 => return ret,
             0 => {}
             _ => {
-                if (*ms).flags & MAGIC_CONTINUE == 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
                     return ret;
                 }
                 rv = ret;
@@ -2145,7 +2145,7 @@ unsafe extern "C" fn match_0(
         ebuf: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         elen: 0,
     };
-    let mut print: ::core::ffi::c_int = ((*ms).flags & MAGIC_NODESC == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+    let mut print: ::core::ffi::c_int = (php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NODESC)) as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent(returnval.is_null()) {
         returnval = &raw mut returnvalv;
     }
@@ -2301,9 +2301,9 @@ unsafe extern "C" fn match_0(
                                         current_block = 16565465828239813723;
                                         break;
                                     }
-                                    if (*m).flag as ::core::ffi::c_int & OFFADD != 0 {
+                                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, OFFADD) {
                                         if cont_level == 0 as ::core::ffi::c_uint {
-                                            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                                            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                                                 fprintf(
                                                     stderr,
                                                     b"direct *zero* cont_level\n\0" as *const u8
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn match_0(
                                                             }
                                                         }
                                                         if *need_separator != 0
-                                                            && (*m).flag as ::core::ffi::c_int & NOSPACE == 0 as ::core::ffi::c_int
+                                                            && php_zend_type_core::flags_are_clear((*m).flag as ::core::ffi::c_int, NOSPACE)
                                                         {
                                                             if file_printf(
                                                                 ms,
@@ -2469,7 +2469,7 @@ unsafe extern "C" fn match_0(
                                             *firstline = 0 as ::core::ffi::c_int;
                                         }
                                         if *found_match != 0 {
-                                            if (*ms).flags & MAGIC_CONTINUE == 0 as ::core::ffi::c_int {
+                                            if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
                                                 return *returnval;
                                             }
                                             *printed_something = 0 as ::core::ffi::c_int;
@@ -2654,7 +2654,7 @@ unsafe extern "C" fn mprint(
             match check_fmt(ms, desc) {
                 -1 => return -(1 as ::core::ffi::c_int),
                 1 => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         ap_php_snprintf(
                             &raw mut buf as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 128]>()
@@ -2678,7 +2678,7 @@ unsafe extern "C" fn mprint(
                     }
                 }
                 _ => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         if file_printf(ms, desc, v as uint8_t as ::core::ffi::c_int)
                             == -(1 as ::core::ffi::c_int)
                         {
@@ -2697,7 +2697,7 @@ unsafe extern "C" fn mprint(
             match check_fmt(ms, desc) {
                 -1 => return -(1 as ::core::ffi::c_int),
                 1 => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         ap_php_snprintf(
                             &raw mut buf as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 128]>()
@@ -2721,7 +2721,7 @@ unsafe extern "C" fn mprint(
                     }
                 }
                 _ => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         if file_printf(ms, desc, v as uint16_t as ::core::ffi::c_int)
                             == -(1 as ::core::ffi::c_int)
                         {
@@ -2740,7 +2740,7 @@ unsafe extern "C" fn mprint(
             match check_fmt(ms, desc) {
                 -1 => return -(1 as ::core::ffi::c_int),
                 1 => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         ap_php_snprintf(
                             &raw mut buf as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 128]>()
@@ -2764,7 +2764,7 @@ unsafe extern "C" fn mprint(
                     }
                 }
                 _ => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         if file_printf(ms, desc, v as uint32_t)
                             == -(1 as ::core::ffi::c_int)
                         {
@@ -2783,7 +2783,7 @@ unsafe extern "C" fn mprint(
             match check_fmt(ms, desc) {
                 -1 => return -(1 as ::core::ffi::c_int),
                 1 => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         ap_php_snprintf(
                             &raw mut buf as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 128]>()
@@ -2807,7 +2807,7 @@ unsafe extern "C" fn mprint(
                     }
                 }
                 _ => {
-                    if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+                    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                         if file_printf(ms, desc, v as ::core::ffi::c_ulonglong)
                             == -(1 as ::core::ffi::c_int)
                         {
@@ -3255,7 +3255,7 @@ unsafe extern "C" fn moffset(
         FILE_DER => {
             o = der_offs(ms, m, nbytes) as int32_t;
             if o == -(1 as int32_t) || o as size_t > nbytes {
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"Bad DER offset %d nbytes=%zu\0" as *const u8
@@ -3290,7 +3290,7 @@ unsafe extern "C" fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_
         | (v >> 8 as ::core::ffi::c_int & 0x7f as uint32_t) << 7 as ::core::ffi::c_int
         | (v >> 16 as ::core::ffi::c_int & 0x7f as uint32_t) << 14 as ::core::ffi::c_int
         | (v >> 24 as ::core::ffi::c_int & 0x7f as uint32_t) << 21 as ::core::ffi::c_int;
-    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
         fprintf(
             stderr,
             b"id3 offs=%u\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3381,7 +3381,7 @@ unsafe extern "C" fn cvt_8(
             _ => {}
         }
     }
-    if (*m).mask_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+    if php_zend_type_core::flags_any_set((*m).mask_op as ::core::ffi::c_int, FILE_OPINVERSE) {
         (*p).b = !((*p).b as ::core::ffi::c_int) as uint8_t;
     }
     return 0 as ::core::ffi::c_int;
@@ -3437,7 +3437,7 @@ unsafe extern "C" fn cvt_16(
             _ => {}
         }
     }
-    if (*m).mask_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+    if php_zend_type_core::flags_any_set((*m).mask_op as ::core::ffi::c_int, FILE_OPINVERSE) {
         (*p).h = !((*p).h as ::core::ffi::c_int) as uint16_t;
     }
     return 0 as ::core::ffi::c_int;
@@ -3481,7 +3481,7 @@ unsafe extern "C" fn cvt_32(
             _ => {}
         }
     }
-    if (*m).mask_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+    if php_zend_type_core::flags_any_set((*m).mask_op as ::core::ffi::c_int, FILE_OPINVERSE) {
         (*p).l = !(*p).l;
     }
     return 0 as ::core::ffi::c_int;
@@ -3525,7 +3525,7 @@ unsafe extern "C" fn cvt_64(
             _ => {}
         }
     }
-    if (*m).mask_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+    if php_zend_type_core::flags_any_set((*m).mask_op as ::core::ffi::c_int, FILE_OPINVERSE) {
         (*p).q = !(*p).q;
     }
     return 0 as ::core::ffi::c_int;
@@ -4091,7 +4091,7 @@ unsafe extern "C" fn do_ops(
     if lhs >= UINT_MAX as intmax_t || lhs <= INT_MIN as intmax_t
         || off >= UINT_MAX as intmax_t || off <= INT_MIN as intmax_t
     {
-        if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
             fprintf(
                 stderr,
                 b"lhs/off overflow %jd %jd\n\0" as *const u8
@@ -4133,11 +4133,11 @@ unsafe extern "C" fn do_ops(
     } else {
         offset = lhs;
     }
-    if (*m).in_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+    if php_zend_type_core::flags_any_set((*m).in_op as ::core::ffi::c_int, FILE_OPINVERSE) {
         offset = !offset;
     }
     if offset >= UINT_MAX as intmax_t {
-        if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
             fprintf(
                 stderr,
                 b"offset overflow %jd\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4159,7 +4159,7 @@ unsafe extern "C" fn msetoffset(
 ) -> ::core::ffi::c_int {
     let mut offset: int32_t = 0;
     let mut current_block_16: u64;
-    if (*m).flag as ::core::ffi::c_int & OFFNEGATIVE != 0 {
+    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, OFFNEGATIVE) {
         offset = -(*m).offset;
         if cont_level > 0 as ::core::ffi::c_uint {
             if (*m).flag as ::core::ffi::c_int & (OFFADD | INDIROFFADD) != 0 {
@@ -4225,7 +4225,7 @@ unsafe extern "C" fn msetoffset(
         }
         _ => {}
     }
-    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
         fprintf(
             stderr,
             b"bb=[%p,%zu,%zu], %d [b=%p,%zu,%zu], [o=%#x, c=%d]\n\0" as *const u8
@@ -4442,7 +4442,7 @@ unsafe extern "C" fn mget(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
         fprintf(
             stderr,
             b"mget(type=%d, flag=%#x, offset=%u, o=%zu, nbytes=%zu, il=%hu, nc=%hu)\n\0"
@@ -4463,10 +4463,10 @@ unsafe extern "C" fn mget(
         );
         file_mdump(m);
     }
-    if (*m).flag as ::core::ffi::c_int & INDIR != 0 {
+    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, INDIR) {
         let mut off: intmax_t = (*m).in_offset as intmax_t;
         let sgn: ::core::ffi::c_int = (*m).in_op as ::core::ffi::c_int & FILE_OPSIGNED;
-        if (*m).in_op as ::core::ffi::c_int & FILE_OPINDIRECT != 0 {
+        if php_zend_type_core::flags_any_set((*m).in_op as ::core::ffi::c_int, FILE_OPINDIRECT) {
             let mut hb: *mut uint8_t = s.offset(offset as isize).offset(off as isize)
                 as uintptr_t as *mut uint8_t;
             let mut hs: uint16_t = 0;
@@ -4750,7 +4750,7 @@ unsafe extern "C" fn mget(
                     };
                 }
                 _ => {
-                    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                         fprintf(
                             stderr,
                             b"bad op=%d\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4760,7 +4760,7 @@ unsafe extern "C" fn mget(
                     return 0 as ::core::ffi::c_int;
                 }
             }
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"indirect offs=%jd\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5116,7 +5116,7 @@ unsafe extern "C" fn mget(
                 }
             }
             _ => {
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"bad in_type=%d\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5126,9 +5126,9 @@ unsafe extern "C" fn mget(
                 return 0 as ::core::ffi::c_int;
             }
         }
-        if (*m).flag as ::core::ffi::c_int & INDIROFFADD != 0 {
+        if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, INDIROFFADD) {
             if cont_level == 0 as ::core::ffi::c_uint {
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"indirect *zero* cont_level\n\0" as *const u8
@@ -5148,7 +5148,7 @@ unsafe extern "C" fn mget(
                         .off as uint32_t,
                 );
             if php_zend_type_core::value_is_zero(offset) {
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"indirect *zero* offset\n\0" as *const u8
@@ -5157,7 +5157,7 @@ unsafe extern "C" fn mget(
                 }
                 return 0 as ::core::ffi::c_int;
             }
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"indirect +offs=%u\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5179,7 +5179,7 @@ unsafe extern "C" fn mget(
             return -(1 as ::core::ffi::c_int);
         }
         (*ms).offset = offset;
-        if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
             mdebug(
                 offset,
                 p as uintptr_t as *mut ::core::ffi::c_void as uintptr_t
@@ -5297,7 +5297,7 @@ unsafe extern "C" fn mget(
                 mlp = (*mlp).next;
             }
             buffer_fini(&raw mut bb);
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"indirect @offs=%u[%d]\n\0" as *const u8
@@ -5311,7 +5311,7 @@ unsafe extern "C" fn mget(
                 return -(1 as ::core::ffi::c_int);
             }
             if rv == 1 as ::core::ffi::c_int {
-                if (*ms).flags & MAGIC_NODESC == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NODESC)
                     && file_printf(
                         ms,
                         &raw mut (*m).desc as *mut ::core::ffi::c_char,
@@ -5369,7 +5369,7 @@ unsafe extern "C" fn mget(
                 return -(1 as ::core::ffi::c_int);
             }
             oneed_separator = *need_separator;
-            if (*m).flag as ::core::ffi::c_int & NOSPACE != 0 {
+            if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, NOSPACE) {
                 *need_separator = 0 as ::core::ffi::c_int;
             }
             nfound_match = 0 as ::core::ffi::c_int;
@@ -5992,7 +5992,7 @@ unsafe extern "C" fn magiccheck(
         FILE_DER => {
             matched = der_cmp(ms, m);
             if matched == -(1 as ::core::ffi::c_int) {
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"EOF comparing DER entries\n\0" as *const u8
@@ -6024,7 +6024,7 @@ unsafe extern "C" fn magiccheck(
     v = file_signextend(ms, m, v);
     match (*m).reln as ::core::ffi::c_int {
         120 => {
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"%llu == *any* = 1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6035,7 +6035,7 @@ unsafe extern "C" fn magiccheck(
         }
         33 => {
             matched = (v != l) as ::core::ffi::c_int;
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"%llu != %llu = %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6047,7 +6047,7 @@ unsafe extern "C" fn magiccheck(
         }
         61 => {
             matched = (v == l) as ::core::ffi::c_int;
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"%llu == %llu = %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6058,9 +6058,9 @@ unsafe extern "C" fn magiccheck(
             }
         }
         62 => {
-            if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+            if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                 matched = (v > l) as ::core::ffi::c_int;
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"%llu > %llu = %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6071,7 +6071,7 @@ unsafe extern "C" fn magiccheck(
                 }
             } else {
                 matched = (v as int64_t > l as int64_t) as ::core::ffi::c_int;
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"%lld > %lld = %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6083,9 +6083,9 @@ unsafe extern "C" fn magiccheck(
             }
         }
         60 => {
-            if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+            if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
                 matched = (v < l) as ::core::ffi::c_int;
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"%llu < %llu = %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6096,7 +6096,7 @@ unsafe extern "C" fn magiccheck(
                 }
             } else {
                 matched = ((v as int64_t) < l as int64_t) as ::core::ffi::c_int;
-                if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                     fprintf(
                         stderr,
                         b"%lld < %lld = %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6109,7 +6109,7 @@ unsafe extern "C" fn magiccheck(
         }
         38 => {
             matched = (v & l == l) as ::core::ffi::c_int;
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"((%llx & %llx) == %llx) = %d\0" as *const u8
@@ -6123,7 +6123,7 @@ unsafe extern "C" fn magiccheck(
         }
         94 => {
             matched = (v & l != l) as ::core::ffi::c_int;
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"((%llx & %llx) != %llx) = %d\0" as *const u8
@@ -6145,7 +6145,7 @@ unsafe extern "C" fn magiccheck(
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
         fprintf(
             stderr,
             b" strength=%zu\n\0" as *const u8 as *const ::core::ffi::c_char,

@@ -2166,7 +2166,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                                 & !(GC_COLOR << GC_INFO_SHIFT))
                                 as uint32_t;
                             while crate::zend_type_core::value_is_nonzero(n) {
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     ref_0 = (*zv).value.counted;
                                     zend_gc_addref(&raw mut (*ref_0).gc);
@@ -2232,7 +2232,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                             zv = (*zv).value.zv as *mut zval;
                         }
-                        if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             ref_0 = (*zv).value.counted;
                             zend_gc_addref(&raw mut (*ref_0).gc);
@@ -2253,7 +2253,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                                     if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                         zv = (*zv).value.zv as *mut zval;
                                     }
-                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                     {
                                         let mut ref_2: *mut zend_refcounted = (*zv).value.counted;
                                         zend_gc_addref(&raw mut (*ref_2).gc);
@@ -2296,7 +2296,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                         current_block = 6552733771315600448;
                         continue;
                     }
-                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                     {
                         ref_0 = (*zv).value.counted;
                         zend_gc_addref(&raw mut (*ref_0).gc);
@@ -2313,7 +2313,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                                 if !(crate::zend_type_core::value_is_nonzero(n)) {
                                     break;
                                 }
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     let mut ref_1: *mut zend_refcounted = (*zv).value.counted;
                                     zend_gc_addref(&raw mut (*ref_1).gc);
@@ -2373,7 +2373,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
                         let mut weakmap: *mut zval = zv.offset(1 as ::core::ffi::c_int as isize);
-                        if (*entry).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*entry).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             let mut _z: *mut zval = entry;
                             (*_z).u1.type_info = (*_z).u1.type_info
@@ -2414,7 +2414,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     zv = table;
                     while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry_0: *mut zval = (*zv).value.ptr as *mut zval;
-                        if (*entry_0).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*entry_0).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             let mut _z_0: *mut zval = entry_0;
                             (*_z_0).u1.type_info = (*_z_0).u1.type_info
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                                 & !((GC_COLOR as uint32_t) << GC_INFO_SHIFT)
                                 | (0x200000 as uint32_t) << GC_INFO_SHIFT;
                             while crate::zend_type_core::value_is_nonzero(n) {
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     ref_0 = (*zv).value.counted;
                                     zend_gc_delref(&raw mut (*ref_0).gc);
@@ -2521,7 +2521,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                             zv = (*zv).value.zv as *mut zval;
                         }
-                        if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             ref_0 = (*zv).value.counted;
                             zend_gc_delref(&raw mut (*ref_0).gc);
@@ -2541,7 +2541,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                                     if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                         zv = (*zv).value.zv as *mut zval;
                                     }
-                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                     {
                                         let mut ref_2: *mut zend_refcounted = (*zv).value.counted;
                                         zend_gc_delref(&raw mut (*ref_2).gc);
@@ -2583,7 +2583,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                         current_block = 682285036536613779;
                         continue;
                     }
-                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                     {
                         ref_0 = (*zv).value.counted;
                         zend_gc_delref(&raw mut (*ref_0).gc);
@@ -2599,7 +2599,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                                 if !(crate::zend_type_core::value_is_nonzero(n)) {
                                     break;
                                 }
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     let mut ref_1: *mut zend_refcounted = (*zv).value.counted;
                                     zend_gc_delref(&raw mut (*ref_1).gc);
@@ -2783,7 +2783,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                     ht as *mut zend_refcounted,
                                 );
                                 while crate::zend_type_core::value_is_nonzero(n) {
-                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                     {
                                         ref_0 = (*zv).value.counted;
                                         if (*ref_0).gc.u.type_info
@@ -2850,7 +2850,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                             zv = (*zv).value.zv as *mut zval;
                                         }
-                                        if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                        if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                         {
                                             ref_0 = (*zv).value.counted;
                                             if (*ref_0).gc.u.type_info
@@ -2872,7 +2872,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                                     {
                                                         zv = (*zv).value.zv as *mut zval;
                                                     }
-                                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                                     {
                                                         let mut ref_2: *mut zend_refcounted =
                                                             (*zv).value.counted;
@@ -2912,7 +2912,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                             12400209336519961529 => {}
                             _ => {
                                 while crate::zend_type_core::value_is_nonzero(n) {
-                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                     {
                                         ref_0 = (*zv).value.counted;
                                         if (*ref_0).gc.u.type_info
@@ -2928,7 +2928,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                                 if !(crate::zend_type_core::value_is_nonzero(n)) {
                                                     break;
                                                 }
-                                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                                 {
                                                     let mut ref_1: *mut zend_refcounted =
                                                         (*zv).value.counted;
@@ -3081,7 +3081,7 @@ unsafe extern "C" fn gc_collect_white(
                     zv = table;
                     while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
-                        if (*entry).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*entry).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                             && (*entry).u1.type_info
                                 & (Z_FROM_WEAKMAP_KEY << Z_TYPE_INFO_EXTRA_SHIFT) as uint32_t
                                 != 0
@@ -3124,7 +3124,7 @@ unsafe extern "C" fn gc_collect_white(
                     zv = table;
                     while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry_0: *mut zval = (*zv).value.ptr as *mut zval;
-                        if (*entry_0).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*entry_0).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                             && (*entry_0).u1.type_info
                                 & (Z_FROM_WEAKMAP << Z_TYPE_INFO_EXTRA_SHIFT) as uint32_t
                                 != 0
@@ -3171,7 +3171,7 @@ unsafe extern "C" fn gc_collect_white(
                                 gc_add_garbage(ht as *mut zend_refcounted);
                             }
                             while crate::zend_type_core::value_is_nonzero(n) {
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     ref_0 = (*zv).value.counted;
                                     zend_gc_addref(&raw mut (*ref_0).gc);
@@ -3240,7 +3240,7 @@ unsafe extern "C" fn gc_collect_white(
                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                             zv = (*zv).value.zv as *mut zval;
                         }
-                        if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             ref_0 = (*zv).value.counted;
                             zend_gc_addref(&raw mut (*ref_0).gc);
@@ -3261,7 +3261,7 @@ unsafe extern "C" fn gc_collect_white(
                                     if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                         zv = (*zv).value.zv as *mut zval;
                                     }
-                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                     {
                                         let mut ref_2: *mut zend_refcounted = (*zv).value.counted;
                                         zend_gc_addref(&raw mut (*ref_2).gc);
@@ -3304,7 +3304,7 @@ unsafe extern "C" fn gc_collect_white(
                         current_block = 4336400920984000997;
                         continue;
                     }
-                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                     {
                         ref_0 = (*zv).value.counted;
                         zend_gc_addref(&raw mut (*ref_0).gc);
@@ -3321,7 +3321,7 @@ unsafe extern "C" fn gc_collect_white(
                                 if !(crate::zend_type_core::value_is_nonzero(n)) {
                                     break;
                                 }
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     let mut ref_1: *mut zend_refcounted = (*zv).value.counted;
                                     zend_gc_addref(&raw mut (*ref_1).gc);
@@ -3478,7 +3478,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                         zv = table;
                         if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                             while crate::zend_type_core::value_is_nonzero(n) {
-                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                 {
                                     ref_0 = (*zv).value.counted;
                                     gc_stack_push(&raw mut _stack, &raw mut _top, ref_0);
@@ -3526,7 +3526,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                             zv = (*zv).value.zv as *mut zval;
                                         }
-                                        if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                        if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                         {
                                             ref_0 = (*zv).value.counted;
                                             p = p.offset(1);
@@ -3541,7 +3541,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                                 {
                                                     zv = (*zv).value.zv as *mut zval;
                                                 }
-                                                if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                                if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                                 {
                                                     let mut ref_2: *mut zend_refcounted =
                                                         (*zv).value.counted;
@@ -3568,7 +3568,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                             5025420249633243896 => {}
                             _ => {
                                 while crate::zend_type_core::value_is_nonzero(n) {
-                                    if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                    if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                     {
                                         ref_0 = (*zv).value.counted;
                                         zv = zv.offset(1);
@@ -3577,7 +3577,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                             if !(crate::zend_type_core::value_is_nonzero(n)) {
                                                 break;
                                             }
-                                            if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                                             {
                                                 let mut ref_1: *mut zend_refcounted =
                                                     (*zv).value.counted;
@@ -4036,7 +4036,7 @@ unsafe extern "C" fn zend_gc_check_root_tmpvars() {
                         let mut var: *mut zval = (ex as *mut ::core::ffi::c_char)
                             .offset(var_num as ::core::ffi::c_int as isize)
                             as *mut zval;
-                        if (*var).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*var).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             gc_check_possible_root((*var).value.counted);
                         }
@@ -4085,7 +4085,7 @@ unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
                         let mut var: *mut zval = (ex as *mut ::core::ffi::c_char)
                             .offset(var_num as ::core::ffi::c_int as isize)
                             as *mut zval;
-                        if (*var).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
+                        if crate::zend_type_core::flags_any_set((*var).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE)
                         {
                             let mut _p: *mut zend_refcounted = (*var).value.counted;
                             if crate::zend_type_core::flags_any_set((*_p).gc.u.type_info, GC_INFO_MASK as uint32_t) {
@@ -4124,7 +4124,7 @@ unsafe extern "C" fn zif_gc_destructor_fiber(
             ::core::ptr::null_mut::<zval>(),
             ::core::ptr::null_mut::<zval>(),
         );
-        if ((*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             if gc_globals.dtor_fiber == fiber {
@@ -4182,7 +4182,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
+        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
         {
             return;
         }

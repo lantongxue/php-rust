@@ -3314,10 +3314,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -3792,10 +3789,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -4270,10 +4264,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -4748,10 +4739,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -5226,10 +5214,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -5704,10 +5689,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -6182,10 +6164,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -6660,10 +6639,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -7138,10 +7114,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -7616,10 +7589,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
                                                             && (*(*ssa)
-                                                                .cfg
-                                                                .blocks
-                                                                .offset(block_num as isize))
-                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }

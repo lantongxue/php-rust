@@ -676,7 +676,7 @@ unsafe extern "C" fn cdf_file_property_info(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<timespec>() as size_t,
     );
-    if !((*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(root_storage.is_null())
+    if !(php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)) && php_zend_type_core::ptr_is_present(root_storage.is_null())
     {
         str = cdf_clsid_to_mime(
             &raw const (*root_storage).d_storage_uuid as *const uint64_t,
@@ -692,7 +692,7 @@ unsafe extern "C" fn cdf_file_property_info(
         );
         match (*info.offset(i as isize)).pi_type {
             2 => {
-                if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                     && file_printf(
                         ms,
                         b", %s: %hd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -704,7 +704,7 @@ unsafe extern "C" fn cdf_file_property_info(
                 }
             }
             3 => {
-                if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                     && file_printf(
                         ms,
                         b", %s: %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -716,7 +716,7 @@ unsafe extern "C" fn cdf_file_property_info(
                 }
             }
             19 => {
-                if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                     && file_printf(
                         ms,
                         b", %s: %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -728,7 +728,7 @@ unsafe extern "C" fn cdf_file_property_info(
                 }
             }
             4 => {
-                if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                     && file_printf(
                         ms,
                         b", %s: %g\0" as *const u8 as *const ::core::ffi::c_char,
@@ -740,7 +740,7 @@ unsafe extern "C" fn cdf_file_property_info(
                 }
             }
             5 => {
-                if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                     && file_printf(
                         ms,
                         b", %s: %g\0" as *const u8 as *const ::core::ffi::c_char,
@@ -802,7 +802,7 @@ unsafe extern "C" fn cdf_file_property_info(
                         j = j.wrapping_sub(1);
                     }
                     vbuf[j as usize] = '\0' as i32 as ::core::ffi::c_char;
-                    if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
                         if vbuf[0 as ::core::ffi::c_int as usize] != 0 {
                             if file_printf(
                                 ms,
@@ -838,7 +838,7 @@ unsafe extern "C" fn cdf_file_property_info(
                                 as size_t,
                             tp,
                         );
-                        if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                             && file_printf(
                                 ms,
                                 b", %s: %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -868,7 +868,7 @@ unsafe extern "C" fn cdf_file_property_info(
                         {
                             *ec = '\0' as i32 as ::core::ffi::c_char;
                         }
-                        if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int
+                        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME)
                             && file_printf(
                                 ms,
                                 b", %s: %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -912,7 +912,7 @@ unsafe extern "C" fn cdf_file_catalog(
     let mut ce: *mut cdf_catalog_entry_t = ::core::ptr::null_mut::<
         cdf_catalog_entry_t,
     >();
-    if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
         if file_printf(
             ms,
             b"Microsoft Thumbs.db [\0" as *const u8 as *const ::core::ffi::c_char,
@@ -987,7 +987,7 @@ unsafe extern "C" fn cdf_file_summary_info(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
         let mut str: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -1138,7 +1138,7 @@ unsafe extern "C" fn cdf_check_summary_info(
         }
         str = cdf_app_to_mime(
             &raw mut name as *mut ::core::ffi::c_char,
-            if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
                 &raw const name2desc as *const nv
             } else {
                 &raw const name2mime as *const nv
@@ -1146,7 +1146,7 @@ unsafe extern "C" fn cdf_check_summary_info(
         );
         j = j.wrapping_add(1);
     }
-    if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
         if php_zend_type_core::ptr_is_present(str.is_null()) {
             if file_printf(ms, b"%s\0" as *const u8 as *const ::core::ffi::c_char, str)
                 == -(1 as ::core::ffi::c_int)
@@ -1309,7 +1309,7 @@ unsafe extern "C" fn cdf_file_dir_info(
         if (*si).sections[j as usize].is_null() {
             sd = sd.wrapping_add(1);
         } else {
-            if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
                 if file_printf(
                     ms,
                     b"CDFV2 %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1454,7 +1454,7 @@ pub unsafe extern "C" fn file_trycdf(
                                     .wrapping_sub(1 as size_t),
                             ) == 0 as ::core::ffi::c_int
                         {
-                            if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
                                 if file_printf(
                                     ms,
                                     b"Hancom HWP (Hangul Word Processor) file, version 5.0\0"
@@ -1565,7 +1565,7 @@ pub unsafe extern "C" fn file_trycdf(
     if i != -(1 as ::core::ffi::c_int) {
         return i;
     }
-    if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_MIME) {
         if file_printf(
             ms,
             b"Composite Document File V2 Document\0" as *const u8

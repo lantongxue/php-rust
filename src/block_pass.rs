@@ -5169,8 +5169,7 @@ unsafe extern "C" fn assemble_code_blocks(
                     .map
                     .offset((*(*op_array).try_catch_array.offset(i as isize)).try_op as isize)
                     as isize,
-            ))
-            .flags & ZEND_BB_REACHABLE as uint32_t != 0
+            )).flags & ZEND_BB_REACHABLE as uint32_t != 0
             {
                 *map.offset(i as isize) = j as uint32_t;
                 (*(*op_array).try_catch_array.offset(j as isize)).try_op = (*blocks.offset(

@@ -5780,9 +5780,7 @@ unsafe extern "C" fn zend_check_type_slow(
         type_mask,
         arg,
         if is_return_type as ::core::ffi::c_int != 0 {
-            ((*(*executor_globals.current_execute_data).func)
-                .common
-                .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            (crate::zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t)) as ::core::ffi::c_int
         } else {
             (!(*executor_globals.current_execute_data)
                 .prev_execute_data
@@ -5790,9 +5788,7 @@ unsafe extern "C" fn zend_check_type_slow(
                 && !(*(*executor_globals.current_execute_data).prev_execute_data)
                     .func
                     .is_null()
-                && (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-                    .common
-                    .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+                && crate::zend_type_core::flags_any_set((*(*(*executor_globals.current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t)) as ::core::ffi::c_int
         } != 0,
         is_internal,
     );
@@ -14739,7 +14735,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
+        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
         {
             return;
         }

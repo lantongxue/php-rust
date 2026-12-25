@@ -734,7 +734,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -807,7 +807,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before_name(
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -890,7 +890,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before_name(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -1010,7 +1010,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_name(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -1065,7 +1065,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_name(
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -1146,7 +1146,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_name(
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -1182,7 +1182,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_name(
                         {
                             lxb_html_tokenizer_attr_last_duplicate(tkz);
                         }
-                        if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                        if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                         {
                             lxb_html_tokenizer_validate_close_tag(tkz);
                         }
@@ -1522,7 +1522,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_public_keyword(
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -1556,7 +1556,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_public_keyword(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -1650,7 +1650,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before_public_identifier(
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before_public_identifier(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_double_q
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -1930,7 +1930,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_double_q
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_single_q
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -2175,7 +2175,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_public_identifier_single_q
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -2259,7 +2259,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_public_identifier(
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -2347,7 +2347,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_public_identifier(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -2412,7 +2412,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_between_public_and_system_
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -2490,7 +2490,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_between_public_and_system_
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -2601,7 +2601,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_system_keyword(
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -2635,7 +2635,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_system_keyword(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -2726,7 +2726,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before_system_identifier(
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -2760,7 +2760,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_before_system_identifier(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -2891,7 +2891,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_double_q
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -2996,7 +2996,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_double_q
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -3136,7 +3136,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_single_q
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -3241,7 +3241,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_system_identifier_single_q
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -3312,7 +3312,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_system_identifier(
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -3346,7 +3346,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_after_system_identifier(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -3407,7 +3407,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_bogus(
                 {
                     lxb_html_tokenizer_attr_last_duplicate(tkz);
                 }
-                if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                 {
                     lxb_html_tokenizer_validate_close_tag(tkz);
                 }
@@ -3436,7 +3436,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_doctype_bogus(
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if php_zend_type_core::flags_any_set((*(*tkz).token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }

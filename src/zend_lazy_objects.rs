@@ -1776,7 +1776,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
+        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
         {
             return;
         }
@@ -1836,7 +1836,7 @@ unsafe extern "C" fn zend_get_gc_buffer_use(
 }
 unsafe extern "C" fn zend_lazy_object_info_dtor_func(mut pElement: *mut zval) {
     let mut info: *mut zend_lazy_object_info = (*pElement).value.ptr as *mut zend_lazy_object_info;
-    if (*info).flags as ::core::ffi::c_int & ZEND_LAZY_OBJECT_INITIALIZED != 0 {
+    if crate::zend_type_core::flags_any_set((*info).flags as ::core::ffi::c_int, ZEND_LAZY_OBJECT_INITIALIZED) {
         zend_object_release((*info).u.instance);
     } else {
         zval_ptr_dtor(&raw mut (*info).u.initializer.zv);
@@ -2078,7 +2078,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                 );
                 return ::core::ptr::null_mut::<zend_object>();
             }
-            if flags as ::core::ffi::c_int & ZEND_LAZY_OBJECT_SKIP_DESTRUCTOR == 0
+            if crate::zend_type_core::flags_are_clear(flags as ::core::ffi::c_int, ZEND_LAZY_OBJECT_SKIP_DESTRUCTOR)
                 && crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t)
             {
                 if (*(*obj).handlers).dtor_obj
@@ -2171,7 +2171,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     }
     (*obj).extra_flags =
         ((*obj).extra_flags as ::core::ffi::c_uint | IS_OBJ_LAZY_UNINITIALIZED) as uint32_t;
-    if flags as ::core::ffi::c_int & ZEND_LAZY_OBJECT_STRATEGY_PROXY != 0 {
+    if crate::zend_type_core::flags_any_set(flags as ::core::ffi::c_int, ZEND_LAZY_OBJECT_STRATEGY_PROXY) {
         (*obj).extra_flags =
             ((*obj).extra_flags as ::core::ffi::c_uint | IS_OBJ_LAZY_PROXY) as uint32_t;
     }

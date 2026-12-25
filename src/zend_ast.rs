@@ -3588,7 +3588,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                         result,
                         &raw mut op1,
                         &raw mut op2,
-                        if (*ast).attr as ::core::ffi::c_int & ZEND_DIM_IS != 0 {
+                        if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_DIM_IS) {
                             BP_VAR_IS
                         } else {
                             BP_VAR_R
@@ -5533,7 +5533,7 @@ unsafe extern "C" fn zend_ast_export_type(
         }
         return;
     }
-    if (*ast).attr as ::core::ffi::c_int & ZEND_TYPE_NULLABLE != 0 {
+    if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_TYPE_NULLABLE) {
         smart_str_appendc(str, '?' as i32 as ::core::ffi::c_char);
     }
     zend_ast_export_ns_name(str, ast, 0 as ::core::ffi::c_int, indent);
@@ -5652,7 +5652,7 @@ unsafe extern "C" fn zend_ast_export_ex(
             68 | 69 | 72 | 70 => {
                 decl = ast as *const zend_ast_decl;
                 if (*decl).kind as ::core::ffi::c_int == ZEND_AST_ARROW_FUNC as ::core::ffi::c_int
-                    && (*decl).attr as ::core::ffi::c_int & ZEND_PARENTHESIZED_ARROW_FUNC != 0
+                    && crate::zend_type_core::flags_any_set((*decl).attr as ::core::ffi::c_int, ZEND_PARENTHESIZED_ARROW_FUNC)
                 {
                     smart_str_appendc(str, '(' as i32 as ::core::ffi::c_char);
                 }
@@ -5871,19 +5871,19 @@ unsafe extern "C" fn zend_ast_export_ex(
                     (*ast).attr as uint32_t,
                     ZEND_MODIFIER_TARGET_PROPERTY,
                 );
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_STATIC != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_STATIC) {
                     smart_str_appends(str, b"static \0" as *const u8 as *const ::core::ffi::c_char);
                 }
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_ABSTRACT != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_ABSTRACT) {
                     smart_str_appends(
                         str,
                         b"abstract \0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_FINAL != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_FINAL) {
                     smart_str_appends(str, b"final \0" as *const u8 as *const ::core::ffi::c_char);
                 }
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_READONLY != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_READONLY) {
                     smart_str_appends(
                         str,
                         b"readonly \0" as *const u8 as *const ::core::ffi::c_char,
@@ -5929,7 +5929,7 @@ unsafe extern "C" fn zend_ast_export_ex(
                     (*ast).attr as uint32_t,
                     ZEND_MODIFIER_TARGET_CONSTANT,
                 );
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_FINAL != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_FINAL) {
                     smart_str_appends(str, b"final \0" as *const u8 as *const ::core::ffi::c_char);
                 }
                 smart_str_appends(str, b"const \0" as *const u8 as *const ::core::ffi::c_char);
@@ -7300,17 +7300,17 @@ unsafe extern "C" fn zend_ast_export_ex(
                     0 as ::core::ffi::c_int,
                     indent,
                 );
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_PUBLIC != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_PUBLIC) {
                     smart_str_appends(
                         str,
                         b" as public\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                } else if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_PROTECTED != 0 {
+                } else if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_PROTECTED) {
                     smart_str_appends(
                         str,
                         b" as protected\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                } else if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_PRIVATE != 0 {
+                } else if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_PRIVATE) {
                     smart_str_appends(
                         str,
                         b" as private\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7575,10 +7575,10 @@ unsafe extern "C" fn zend_ast_export_ex(
                     );
                 }
                 zend_ast_export_visibility(str, (*ast).attr as uint32_t, ZEND_MODIFIER_TARGET_CPP);
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_FINAL != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_FINAL) {
                     smart_str_appends(str, b"final \0" as *const u8 as *const ::core::ffi::c_char);
                 }
-                if (*ast).attr as ::core::ffi::c_int & ZEND_ACC_READONLY != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_ACC_READONLY) {
                     smart_str_appends(
                         str,
                         b"readonly \0" as *const u8 as *const ::core::ffi::c_char,
@@ -7596,10 +7596,10 @@ unsafe extern "C" fn zend_ast_export_ex(
                     );
                     smart_str_appendc(str, ' ' as i32 as ::core::ffi::c_char);
                 }
-                if (*ast).attr as ::core::ffi::c_int & ZEND_PARAM_REF != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_PARAM_REF) {
                     smart_str_appendc(str, '&' as i32 as ::core::ffi::c_char);
                 }
-                if (*ast).attr as ::core::ffi::c_int & ZEND_PARAM_VARIADIC != 0 {
+                if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_PARAM_VARIADIC) {
                     smart_str_appends(str, b"...\0" as *const u8 as *const ::core::ffi::c_char);
                 }
                 smart_str_appendc(str, '$' as i32 as ::core::ffi::c_char);
@@ -8105,7 +8105,7 @@ unsafe extern "C" fn zend_ast_export_ex(
                 }
                 smart_str_appends(str, b" => \0" as *const u8 as *const ::core::ffi::c_char);
                 zend_ast_export_ex(str, body, 0 as ::core::ffi::c_int, indent);
-                if (*decl).attr as ::core::ffi::c_int & ZEND_PARENTHESIZED_ARROW_FUNC != 0 {
+                if crate::zend_type_core::flags_any_set((*decl).attr as ::core::ffi::c_int, ZEND_PARENTHESIZED_ARROW_FUNC) {
                     smart_str_appendc(str, ')' as i32 as ::core::ffi::c_char);
                 }
             } else {

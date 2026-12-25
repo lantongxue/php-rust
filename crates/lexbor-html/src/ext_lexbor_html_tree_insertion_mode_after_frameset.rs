@@ -793,7 +793,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_frameset(
             current_block_31 = 15925075030174552612;
         }
         101 => {
-            if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 (*tree).mode = Some(
                     lxb_html_tree_insertion_mode_after_after_frameset

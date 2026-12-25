@@ -4169,10 +4169,7 @@ unsafe extern "C" fn sccp_visit_instr(
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_ASSIGN => {
             if zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
-                && (*(*(*ctx).scdf.ssa)
-                    .var_info
-                    .offset((*ssa_op).op1_use as isize))
-                .type_0 & MAY_BE_REF as uint32_t != 0
+                && (*(*(*ctx).scdf.ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0 & MAY_BE_REF as uint32_t != 0
             {
                 if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
                     set_value(scdf, ctx, (*ssa_op).op1_def, &raw mut (*ctx).bot);
@@ -4196,10 +4193,7 @@ unsafe extern "C" fn sccp_visit_instr(
                 opline.offset(1 as ::core::ffi::c_int as isize),
                 ssa_op.offset(1 as ::core::ffi::c_int as isize),
             );
-            if (*(*(*ctx).scdf.ssa)
-                .var_info
-                .offset((*ssa_op).op1_use as isize))
-            .type_0 & MAY_BE_ANY as uint32_t == 0 as uint32_t
+            if (*(*(*ctx).scdf.ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0 & MAY_BE_ANY as uint32_t == 0 as uint32_t
             {
                 op1 = &raw mut executor_globals.uninitialized_zval;
             }

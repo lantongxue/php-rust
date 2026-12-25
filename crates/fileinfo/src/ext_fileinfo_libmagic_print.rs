@@ -430,7 +430,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
         b">>>>>>>>\0" as *const u8 as *const ::core::ffi::c_char,
         (*m).offset,
     );
-    if (*m).flag as ::core::ffi::c_int & INDIR != 0 {
+    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, INDIR) {
         fprintf(
             stderr,
             b"(%s,\0" as *const u8 as *const ::core::ffi::c_char,
@@ -441,7 +441,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
                 b"*bad in_type*\0" as *const u8 as *const ::core::ffi::c_char
             },
         );
-        if (*m).in_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+        if php_zend_type_core::flags_any_set((*m).in_op as ::core::ffi::c_int, FILE_OPINVERSE) {
             fputc('~' as i32, stderr);
         }
         fprintf(
@@ -462,7 +462,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
     fprintf(
         stderr,
         b" %s%s\0" as *const u8 as *const ::core::ffi::c_char,
-        if (*m).flag as ::core::ffi::c_int & UNSIGNED != 0 {
+        if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, UNSIGNED) {
             b"u\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -474,7 +474,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
             b"*bad type\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    if (*m).mask_op as ::core::ffi::c_int & FILE_OPINVERSE != 0 {
+    if php_zend_type_core::flags_any_set((*m).mask_op as ::core::ffi::c_int, FILE_OPINVERSE) {
         fputc('~' as i32, stderr);
     }
     if (*m).type_0 as ::core::ffi::c_int == FILE_STRING

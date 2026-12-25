@@ -1242,7 +1242,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
     let mut quirks: bool = false;
     let mut document: *mut lxb_dom_document_t = &raw mut (*(*tree).document)
         .dom_document;
-    if !((*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int != 0)
+    if !(php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int))
     {
         if !(is_html as ::core::ffi::c_int == false_0) {
             if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length) {

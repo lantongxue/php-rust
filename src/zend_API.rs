@@ -3426,7 +3426,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
+        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
         {
             return;
         }
@@ -12093,7 +12093,7 @@ pub unsafe extern "C" fn zend_get_module_version(
 }
 #[inline(always)]
 unsafe extern "C" fn is_persistent_class(mut ce: *mut zend_class_entry) -> bool {
-    return (*ce).type_0 as ::core::ffi::c_int & ZEND_INTERNAL_CLASS != 0
+    return crate::zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS)
         && (*(*ce).info.internal.module).type_0 as ::core::ffi::c_int == MODULE_PERSISTENT;
 }
 #[no_mangle]
@@ -12434,7 +12434,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
         }
         _ => {}
     }
-    if (*ce).type_0 as ::core::ffi::c_int & ZEND_INTERNAL_CLASS != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS) {
         if is_persistent_class(ce) {
             name = zend_new_interned_string.expect("non-null function pointer")(zend_string_copy(
                 name as *mut zend_string,
@@ -12517,9 +12517,7 @@ pub unsafe extern "C" fn zend_try_assign_typed_ref(
             && !(*(*executor_globals.current_execute_data).prev_execute_data)
                 .func
                 .is_null()
-            && (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-                .common
-                .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t,
+            && crate::zend_type_core::flags_any_set((*(*(*executor_globals.current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
     );
 }
 #[no_mangle]

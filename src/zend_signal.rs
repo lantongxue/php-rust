@@ -376,7 +376,7 @@ unsafe extern "C" fn zend_signal_handler(
         )
     {
         if crate::zend_type_core::flags_any_set(p_sig.flags, SA_SIGINFO) {
-            if p_sig.flags as ::core::ffi::c_uint & SA_RESETHAND != 0 {
+            if crate::zend_type_core::flags_any_set(p_sig.flags as ::core::ffi::c_uint, SA_RESETHAND) {
                 zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags =
                     0 as ::core::ffi::c_int;
                 zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =

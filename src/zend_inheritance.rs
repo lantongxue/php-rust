@@ -5268,7 +5268,7 @@ unsafe extern "C" fn do_inherit_class_constant(
                 (*c).value.u2.constant_flags |= CONST_OWNED as uint32_t;
             }
         }
-        if (*ce).type_0 as ::core::ffi::c_int & ZEND_INTERNAL_CLASS != 0 {
+        if crate::zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS) {
             c = (if 1 as ::core::ffi::c_int != 0 {
                 __zend_malloc(::core::mem::size_of::<zend_class_constant>() as size_t)
             } else if 0 != 0 {
@@ -7107,7 +7107,7 @@ unsafe extern "C" fn do_inherit_iface_constant(
                 (*c).value.u2.constant_flags |= CONST_OWNED as uint32_t;
             }
         }
-        if (*ce).type_0 as ::core::ffi::c_int & ZEND_INTERNAL_CLASS != 0 {
+        if crate::zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS) {
             ct = (if 1 as ::core::ffi::c_int != 0 {
                 __zend_malloc(::core::mem::size_of::<zend_class_constant>() as size_t)
             } else if 0 != 0 {

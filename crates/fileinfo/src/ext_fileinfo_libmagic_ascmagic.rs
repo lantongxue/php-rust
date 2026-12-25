@@ -420,7 +420,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
         rv = 0 as ::core::ffi::c_int;
     } else {
         if php_zend_type_core::value_is_positive(ulen)
-            && (*ms).flags & MAGIC_NO_CHECK_SOFT == 0 as ::core::ffi::c_int
+            && php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_SOFT)
         {
             mlen = ulen.wrapping_mul(6 as size_t);
             utf8_buf = (if 0 != 0 {
@@ -595,9 +595,9 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                     } else {
                         len = file_printedlen(ms);
                         if php_zend_type_core::value_is_nonzero(mime) {
-                            if mime & MAGIC_MIME_TYPE != 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::flags_any_set(mime, MAGIC_MIME_TYPE) {
                                 if php_zend_type_core::value_is_nonzero(len) {
-                                    if (*ms).flags & MAGIC_CONTINUE == 0 as ::core::ffi::c_int {
+                                    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
                                         rv = 1 as ::core::ffi::c_int;
                                         current_block = 898516265783063357;
                                     } else if php_zend_type_core::value_is_nonzero(need_separator)

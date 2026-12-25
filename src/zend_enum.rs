@@ -3788,9 +3788,7 @@ unsafe extern "C" fn zend_enum_from_base(
         && !(*(*executor_globals.current_execute_data).prev_execute_data)
             .func
             .is_null()
-        && (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t
+        && crate::zend_type_core::flags_any_set((*(*(*executor_globals.current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t)
     {
         let _flags_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args_0: uint32_t = 1 as uint32_t;

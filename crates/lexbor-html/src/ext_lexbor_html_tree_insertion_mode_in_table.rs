@@ -905,7 +905,7 @@ unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) {
-    if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_are_clear((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int)
     {
         return;
     }
@@ -1321,7 +1321,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+    if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         match (*token).tag_id {
             178 => return lxb_html_tree_insertion_mode_in_table_table_closed(tree, token),

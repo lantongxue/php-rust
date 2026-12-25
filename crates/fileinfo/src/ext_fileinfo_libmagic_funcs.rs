@@ -2447,7 +2447,7 @@ unsafe extern "C" fn checkdone(
     mut ms: *mut magic_set,
     mut rv: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*ms).flags & MAGIC_CONTINUE == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
         return 1 as ::core::ffi::c_int;
     }
     if file_separator(ms) == -(1 as ::core::ffi::c_int) {
@@ -2567,7 +2567,7 @@ pub unsafe extern "C" fn file_buffer(
         def = b"very short file (no magic)\0" as *const u8 as *const ::core::ffi::c_char;
         current_block = 9318044637163074614;
     } else {
-        if (*ms).flags & MAGIC_NO_CHECK_ENCODING == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_ENCODING) {
             looks_text = file_encoding(
                 ms,
                 &raw mut b,
@@ -2578,9 +2578,9 @@ pub unsafe extern "C" fn file_buffer(
                 &raw mut ftype,
             );
         }
-        if (*ms).flags & MAGIC_NO_CHECK_TAR == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_TAR) {
             m = file_is_tar(ms, &raw mut b);
-            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                 fprintf(
                     stderr,
                     b"[try tar %d]\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2602,9 +2602,9 @@ pub unsafe extern "C" fn file_buffer(
         match current_block {
             1741198370269048870 => {}
             _ => {
-                if (*ms).flags & MAGIC_NO_CHECK_JSON == 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_JSON) {
                     m = file_is_json(ms, &raw mut b);
-                    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                         fprintf(
                             stderr,
                             b"[try json %d]\n\0" as *const u8
@@ -2627,9 +2627,9 @@ pub unsafe extern "C" fn file_buffer(
                 match current_block {
                     1741198370269048870 => {}
                     _ => {
-                        if (*ms).flags & MAGIC_NO_CHECK_CSV == 0 as ::core::ffi::c_int {
+                        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_CSV) {
                             m = file_is_csv(ms, &raw mut b, looks_text, code);
-                            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                                 fprintf(
                                     stderr,
                                     b"[try csv %d]\n\0" as *const u8
@@ -2652,10 +2652,10 @@ pub unsafe extern "C" fn file_buffer(
                         match current_block {
                             1741198370269048870 => {}
                             _ => {
-                                if (*ms).flags & MAGIC_NO_CHECK_SIMH == 0 as ::core::ffi::c_int
+                                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_SIMH)
                                 {
                                     m = file_is_simh(ms, &raw mut b);
-                                    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                                    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                                         fprintf(
                                             stderr,
                                             b"[try simh %d]\n\0" as *const u8
@@ -2678,10 +2678,10 @@ pub unsafe extern "C" fn file_buffer(
                                 match current_block {
                                     1741198370269048870 => {}
                                     _ => {
-                                        if (*ms).flags & MAGIC_NO_CHECK_CDF == 0 as ::core::ffi::c_int
+                                        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_CDF)
                                         {
                                             m = file_trycdf(ms, &raw mut b);
-                                            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                                            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                                                 fprintf(
                                                     stderr,
                                                     b"[try cdf %d]\n\0" as *const u8
@@ -2704,7 +2704,7 @@ pub unsafe extern "C" fn file_buffer(
                                         match current_block {
                                             1741198370269048870 => {}
                                             _ => {
-                                                if (*ms).flags & MAGIC_NO_CHECK_SOFT == 0 as ::core::ffi::c_int
+                                                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_SOFT)
                                                 {
                                                     m = file_softmagic(
                                                         ms,
@@ -2714,7 +2714,7 @@ pub unsafe extern "C" fn file_buffer(
                                                         BINTEST,
                                                         looks_text,
                                                     );
-                                                    if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                                                    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                                                         fprintf(
                                                             stderr,
                                                             b"[try softmagic %d]\n\0" as *const u8
@@ -2756,10 +2756,10 @@ pub unsafe extern "C" fn file_buffer(
                                                 match current_block {
                                                     1741198370269048870 => {}
                                                     _ => {
-                                                        if (*ms).flags & MAGIC_NO_CHECK_TEXT == 0 as ::core::ffi::c_int
+                                                        if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_TEXT)
                                                         {
                                                             m = file_ascmagic(ms, &raw mut b, looks_text);
-                                                            if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
+                                                            if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_DEBUG) {
                                                                 fprintf(
                                                                     stderr,
                                                                     b"[try ascmagic %d]\n\0" as *const u8
@@ -2808,7 +2808,7 @@ pub unsafe extern "C" fn file_buffer(
         _ => {}
     }
     trim_separator(ms);
-    if (*ms).flags & MAGIC_MIME_ENCODING != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_ENCODING) {
         if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE) {
             if file_printf(
                 ms,
@@ -3213,7 +3213,7 @@ pub unsafe extern "C" fn file_printable(
     let mut es: *const ::core::ffi::c_uchar = s.offset(slen as isize);
     ptr = buf;
     while ptr < eptr && s < es && *s as ::core::ffi::c_int != 0 {
-        if (*ms).flags & MAGIC_RAW != 0 as ::core::ffi::c_int
+        if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_RAW)
             || *(*__ctype_b_loc()).offset(*s as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int
                 & _ISprint as ::core::ffi::c_int as ::core::ffi::c_ushort

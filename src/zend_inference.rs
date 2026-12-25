@@ -8804,8 +8804,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_0 as isize)).op1_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                     && !zend_bitset_in(
                                                                         visited,
                                                                         (*(*ssa).ops.offset(use_0 as isize)).op1_def as uint32_t,
@@ -8848,8 +8847,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_0 as isize)).op2_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                     && !zend_bitset_in(
                                                                         visited,
                                                                         (*(*ssa).ops.offset(use_0 as isize)).op2_def as uint32_t,
@@ -8892,8 +8890,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_0 as isize)).result_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                     && !zend_bitset_in(
                                                                         visited,
                                                                         (*(*ssa).ops.offset(use_0 as isize)).result_def as uint32_t,
@@ -8968,8 +8965,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                                                 .ops
                                                                                                 .offset((use_0 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op1_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                     && !zend_bitset_in(
                                                                                         visited,
                                                                                         (*(*ssa)
@@ -9026,8 +9022,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                                                 .ops
                                                                                                 .offset((use_0 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op2_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                     && !zend_bitset_in(
                                                                                         visited,
                                                                                         (*(*ssa)
@@ -9084,8 +9079,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                                                 .ops
                                                                                                 .offset((use_0 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .result_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                     && !zend_bitset_in(
                                                                                         visited,
                                                                                         (*(*ssa)
@@ -9147,8 +9141,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                                         .ops
                                                                                         .offset((use_0 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op1_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                             && !zend_bitset_in(
                                                                                 visited,
                                                                                 (*(*ssa)
@@ -9205,8 +9198,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                                         .ops
                                                                                         .offset((use_0 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op2_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                             && !zend_bitset_in(
                                                                                 visited,
                                                                                 (*(*ssa)
@@ -9263,8 +9255,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                                                                                         .ops
                                                                                         .offset((use_0 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .result_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                             && !zend_bitset_in(
                                                                                 visited,
                                                                                 (*(*ssa)
@@ -10202,8 +10193,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_0 as isize)).op1_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_44 = 7990025728955927862;
                                                                 } else {
@@ -10242,8 +10232,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_0 as isize)).op2_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_51 = 2520131295878969859;
                                                                 } else {
@@ -10282,8 +10271,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_0 as isize)).result_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_58 = 5597585068398118923;
                                                                 } else {
@@ -10354,8 +10342,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_0 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op1_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_87 = 16037123508100270995;
                                                                                 } else {
@@ -10405,8 +10392,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_0 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op2_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_94 = 16463303006880176998;
                                                                                 } else {
@@ -10456,8 +10442,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_0 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .result_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_101 = 2705889988320590074;
                                                                                 } else {
@@ -10512,8 +10497,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_0 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op1_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_65 = 10512632378975961025;
                                                                         } else {
@@ -10563,8 +10547,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_0 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op2_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_72 = 11052029508375673978;
                                                                         } else {
@@ -10614,8 +10597,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_0 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .result_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_79 = 14648606000749551097;
                                                                         } else {
@@ -10724,8 +10706,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                 .var_info
                                                 .offset(
                                                     (*(*ssa).ops.offset(use_1 as isize)).op1_def as isize,
-                                                ))
-                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                         {
                                             current_block_144 = 16937825661756021828;
                                         } else {
@@ -10764,8 +10745,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                 .var_info
                                                 .offset(
                                                     (*(*ssa).ops.offset(use_1 as isize)).op2_def as isize,
-                                                ))
-                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                         {
                                             current_block_151 = 5260680050201874961;
                                         } else {
@@ -10804,8 +10784,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                 .var_info
                                                 .offset(
                                                     (*(*ssa).ops.offset(use_1 as isize)).result_def as isize,
-                                                ))
-                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                         {
                                             current_block_158 = 14184516523743666873;
                                         } else {
@@ -10876,8 +10855,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .ops
                                                                         .offset((use_1 + 1 as ::core::ffi::c_int) as isize))
                                                                         .op1_def as isize,
-                                                                ))
-                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                         {
                                                             current_block_187 = 18009804086567542307;
                                                         } else {
@@ -10927,8 +10905,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .ops
                                                                         .offset((use_1 + 1 as ::core::ffi::c_int) as isize))
                                                                         .op2_def as isize,
-                                                                ))
-                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                         {
                                                             current_block_194 = 9985465603744958559;
                                                         } else {
@@ -10978,8 +10955,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .ops
                                                                         .offset((use_1 + 1 as ::core::ffi::c_int) as isize))
                                                                         .result_def as isize,
-                                                                ))
-                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                         {
                                                             current_block_201 = 5127850565928544452;
                                                         } else {
@@ -11034,8 +11010,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                 .ops
                                                                 .offset((use_1 - 1 as ::core::ffi::c_int) as isize))
                                                                 .op1_def as isize,
-                                                        ))
-                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                 {
                                                     current_block_165 = 12129449210080749085;
                                                 } else {
@@ -11085,8 +11060,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                 .ops
                                                                 .offset((use_1 - 1 as ::core::ffi::c_int) as isize))
                                                                 .op2_def as isize,
-                                                        ))
-                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                 {
                                                     current_block_172 = 14052812019694904082;
                                                 } else {
@@ -11136,8 +11110,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                 .ops
                                                                 .offset((use_1 - 1 as ::core::ffi::c_int) as isize))
                                                                 .result_def as isize,
-                                                        ))
-                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                 {
                                                     current_block_179 = 1634947208139838470;
                                                 } else {
@@ -11254,8 +11227,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_2 as isize)).op1_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_236 = 4402115142504265260;
                                                                 } else {
@@ -11294,8 +11266,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_2 as isize)).op2_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_243 = 18175592285116531153;
                                                                 } else {
@@ -11334,8 +11305,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_2 as isize)).result_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_250 = 5798072534372498777;
                                                                 } else {
@@ -11406,8 +11376,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_2 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op1_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_279 = 8509155302313502899;
                                                                                 } else {
@@ -11457,8 +11426,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_2 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op2_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_286 = 15605369199999130895;
                                                                                 } else {
@@ -11508,8 +11476,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_2 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .result_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_293 = 9914851455145855695;
                                                                                 } else {
@@ -11564,8 +11531,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_2 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op1_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_257 = 1957216233951053322;
                                                                         } else {
@@ -11615,8 +11581,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_2 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op2_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_264 = 11573789974424595537;
                                                                         } else {
@@ -11666,8 +11631,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_2 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .result_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_271 = 6128882510526660344;
                                                                         } else {
@@ -11815,8 +11779,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_3 as isize)).op1_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_346 = 131119378398531365;
                                                                 } else {
@@ -11855,8 +11818,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_3 as isize)).op2_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_353 = 12639565642609815763;
                                                                 } else {
@@ -11895,8 +11857,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                         .var_info
                                                                         .offset(
                                                                             (*(*ssa).ops.offset(use_3 as isize)).result_def as isize,
-                                                                        ))
-                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                 {
                                                                     current_block_360 = 13420483576048419237;
                                                                 } else {
@@ -11967,8 +11928,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_3 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op1_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_389 = 11938645146649090955;
                                                                                 } else {
@@ -12018,8 +11978,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_3 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .op2_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_396 = 15502218481637409867;
                                                                                 } else {
@@ -12069,8 +12028,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                                 .ops
                                                                                                 .offset((use_3 + 1 as ::core::ffi::c_int) as isize))
                                                                                                 .result_def as isize,
-                                                                                        ))
-                                                                                        .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                        )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                                 {
                                                                                     current_block_403 = 15451600762152631869;
                                                                                 } else {
@@ -12125,8 +12083,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_3 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op1_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_367 = 3114942136873673699;
                                                                         } else {
@@ -12176,8 +12133,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_3 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .op2_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_374 = 17599097503002835108;
                                                                         } else {
@@ -12227,8 +12183,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                                                                         .ops
                                                                                         .offset((use_3 - 1 as ::core::ffi::c_int) as isize))
                                                                                         .result_def as isize,
-                                                                                ))
-                                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                                                )).type_0 & MAY_BE_REF as uint32_t == 0
                                                                         {
                                                                             current_block_381 = 7743659914307280874;
                                                                         } else {
@@ -14734,8 +14689,7 @@ unsafe extern "C" fn _zend_update_type_info(
                             .offset(
                                 (*ssa_op.offset(1 as ::core::ffi::c_int as isize)).op1_def
                                     as isize,
-                            ))
-                            .type_0 & MAY_BE_REF as uint32_t == 0
+                            )).type_0 & MAY_BE_REF as uint32_t == 0
                     {
                         current_block_161 = 11865390570819897086;
                     } else {
@@ -23266,8 +23220,7 @@ unsafe extern "C" fn _zend_update_type_info(
                                 && !(*ssa_var_info.offset((*ssa_op).op2_use as isize))
                                     .ce
                                     .is_null()
-                                && (*ssa_var_info.offset((*ssa_op).result_def as isize))
-                                    .type_0 & MAY_BE_REF as uint32_t == 0
+                                && crate::zend_type_core::flags_are_clear((*ssa_var_info.offset((*ssa_op).result_def as isize)).type_0, MAY_BE_REF as uint32_t)
                             {
                                 current_block_3301 = 12614500017039015808;
                             } else {
@@ -44173,8 +44126,7 @@ unsafe extern "C" fn zend_mark_cv_references(
                                                     match current_block_42 {
                                                         15514718523126015390 => {
                                                             let mut current_block_40: u64;
-                                                            if (*(*ssa).var_info.offset((*op).result_def as isize))
-                                                                .type_0 & MAY_BE_REF as uint32_t == 0
+                                                            if (*(*ssa).var_info.offset((*op).result_def as isize)).type_0 & MAY_BE_REF as uint32_t == 0
                                                             {
                                                                 current_block_40 = 7318352876044315808;
                                                             } else {

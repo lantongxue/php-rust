@@ -3433,7 +3433,7 @@ unsafe extern "C" fn set_text_binary(
     let mut i: uint32_t = starttest;
     loop {
         set_test_type((*me.offset(starttest as isize)).mp, (*me.offset(i as isize)).mp);
-        if !((*ms).flags & MAGIC_DEBUG == 0 as ::core::ffi::c_int) {
+        if !(php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_DEBUG)) {
             fprintf(
                 stderr,
                 b"%s%s%s: %s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3455,14 +3455,14 @@ unsafe extern "C" fn set_text_binary(
                 } else {
                     b"(no description)\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if (*(*me.offset(i as isize)).mp).flag as ::core::ffi::c_int & BINTEST != 0
+                if php_zend_type_core::flags_any_set((*(*me.offset(i as isize)).mp).flag as ::core::ffi::c_int, BINTEST)
                 {
                     &raw const binary as *const ::core::ffi::c_char
                 } else {
                     &raw const text as *const ::core::ffi::c_char
                 },
             );
-            if (*(*me.offset(i as isize)).mp).flag as ::core::ffi::c_int & BINTEST != 0 {
+            if php_zend_type_core::flags_any_set((*(*me.offset(i as isize)).mp).flag as ::core::ffi::c_int, BINTEST) {
                 let mut p: *mut ::core::ffi::c_char = strstr(
                     &raw mut (*(*me.offset(i as isize)).mp).desc
                         as *mut ::core::ffi::c_char,
@@ -3938,7 +3938,7 @@ pub unsafe extern "C" fn file_signextend(
     mut m: *mut magic,
     mut v: uint64_t,
 ) -> uint64_t {
-    if (*m).flag as ::core::ffi::c_int & UNSIGNED == 0 {
+    if php_zend_type_core::flags_are_clear((*m).flag as ::core::ffi::c_int, UNSIGNED) {
         match (*m).type_0 as ::core::ffi::c_int {
             FILE_BYTE => {
                 v = v as ::core::ffi::c_schar as uint64_t;
@@ -4022,7 +4022,7 @@ unsafe extern "C" fn string_modifier_check(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
-    if (*ms).flags & MAGIC_CHECK == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CHECK) {
         return 0 as ::core::ffi::c_int;
     }
     if ((*m).type_0 as ::core::ffi::c_int != FILE_REGEX
@@ -4659,7 +4659,7 @@ unsafe extern "C" fn parse(
     if *l as ::core::ffi::c_int == '(' as i32 {
         l = l.offset(1);
         (*m).flag = ((*m).flag as ::core::ffi::c_int | INDIR) as uint8_t;
-        if (*m).flag as ::core::ffi::c_int & OFFADD != 0 {
+        if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, OFFADD) {
             (*m).flag = ((*m).flag as ::core::ffi::c_int & !OFFADD | INDIROFFADD)
                 as uint8_t;
         }
@@ -4696,7 +4696,7 @@ unsafe extern "C" fn parse(
         return -(1 as ::core::ffi::c_int);
     }
     l = t;
-    if (*m).flag as ::core::ffi::c_int & INDIR != 0 {
+    if php_zend_type_core::flags_any_set((*m).flag as ::core::ffi::c_int, INDIR) {
         (*m).in_type = FILE_LONG as uint8_t;
         (*m).in_offset = 0 as ::core::ffi::c_int as int32_t;
         (*m).in_op = 0 as uint8_t;
@@ -4798,7 +4798,7 @@ unsafe extern "C" fn parse(
         let fresh7 = l;
         l = l.offset(1);
         if *fresh7 as ::core::ffi::c_int != ')' as i32
-            || (*m).in_op as ::core::ffi::c_int & FILE_OPINDIRECT != 0
+            || php_zend_type_core::flags_any_set((*m).in_op as ::core::ffi::c_int, FILE_OPINDIRECT)
                 && {
                     let fresh8 = l;
                     l = l.offset(1);

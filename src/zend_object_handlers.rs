@@ -1850,7 +1850,7 @@ unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> 
 }
 #[inline]
 unsafe extern "C" fn zend_lazy_object_initialize_on_serialize(mut obj: *const zend_object) -> bool {
-    return zend_lazy_object_get_flags(obj) as ::core::ffi::c_int & ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE == 0;
+    return crate::zend_type_core::flags_are_clear(zend_lazy_object_get_flags(obj) as ::core::ffi::c_int, ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE);
 }
 pub const ZEND_ASSIGN_OBJ: ::core::ffi::c_int = 24 as ::core::ffi::c_int;
 pub const ZEND_FETCH_OBJ_R: ::core::ffi::c_int = 82 as ::core::ffi::c_int;
@@ -4265,9 +4265,7 @@ unsafe extern "C" fn property_uses_strict_types() -> bool {
         executor_globals.current_execute_data as *mut zend_execute_data;
     return crate::zend_type_core::ptr_is_present(execute_data.is_null())
         && crate::zend_type_core::ptr_is_present((*execute_data).func.is_null())
-        && (*(*executor_globals.current_execute_data).func)
-            .common
-            .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t;
+        && crate::zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t);
 }
 unsafe extern "C" fn forward_write_to_lazy_object(
     mut zobj: *mut zend_object,

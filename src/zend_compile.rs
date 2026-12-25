@@ -7064,7 +7064,7 @@ unsafe extern "C" fn zend_short_circuiting_commit(
     if !is_short_circuited {
         return;
     }
-    if (*ast).attr as ::core::ffi::c_int & ZEND_SHORT_CIRCUITING_INNER != 0 {
+    if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_SHORT_CIRCUITING_INNER) {
         return;
     }
     while zend_stack_count(&raw mut compiler_globals.short_circuiting_opnums) as uint32_t
@@ -11342,7 +11342,7 @@ unsafe extern "C" fn zend_compile_parent_property_hook_call(
     let mut method_ast: *mut zend_ast =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize);
     if (*class_ast).kind as ::core::ffi::c_int != ZEND_AST_STATIC_PROP as ::core::ffi::c_int
-        || (*class_ast).attr as ::core::ffi::c_int & ZEND_PARENTHESIZED_STATIC_PROP != 0
+        || crate::zend_type_core::flags_any_set((*class_ast).attr as ::core::ffi::c_int, ZEND_PARENTHESIZED_STATIC_PROP)
         || (**(&raw mut (*class_ast).child as *mut *mut zend_ast)
             .offset(0 as ::core::ffi::c_int as isize))
         .kind as ::core::ffi::c_int
@@ -13685,7 +13685,7 @@ unsafe extern "C" fn zend_compile_pipe(mut result: *mut znode, mut ast: *mut zen
     let mut callable_ast: *mut zend_ast =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize);
     if (*callable_ast).kind as ::core::ffi::c_int == ZEND_AST_ARROW_FUNC as ::core::ffi::c_int
-        && (*callable_ast).attr as ::core::ffi::c_int & ZEND_PARENTHESIZED_ARROW_FUNC == 0
+        && crate::zend_type_core::flags_are_clear((*callable_ast).attr as ::core::ffi::c_int, ZEND_PARENTHESIZED_ARROW_FUNC)
     {
         zend_error_noreturn(
             E_COMPILE_ERROR,
@@ -15044,7 +15044,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
     mut forced_allow_null: *mut bool,
 ) -> zend_type {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
-    let mut is_marked_nullable: bool = (*ast).attr as ::core::ffi::c_int & ZEND_TYPE_NULLABLE != 0;
+    let mut is_marked_nullable: bool = crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_TYPE_NULLABLE);
     let mut orig_ast_attr: zend_ast_attr = (*ast).attr;
     let mut type_0: zend_type = zend_type {
         ptr: NULL,
@@ -16159,7 +16159,7 @@ unsafe extern "C" fn zend_compile_params(
         let mut default_ast_ptr: *mut zend_ast = *(&raw mut (*param_ast).child
             as *mut *mut zend_ast)
             .offset(2 as ::core::ffi::c_int as isize);
-        let mut is_variadic: bool = (*param_ast).attr as ::core::ffi::c_int & ZEND_PARAM_VARIADIC != 0 as ::core::ffi::c_int;
+        let mut is_variadic: bool = crate::zend_type_core::flags_any_set((*param_ast).attr as ::core::ffi::c_int, ZEND_PARAM_VARIADIC);
         if crate::zend_type_core::ptr_is_absent(default_ast_ptr.is_null()) && !is_variadic {
             last_required_param = i;
         }
@@ -16190,8 +16190,8 @@ unsafe extern "C" fn zend_compile_params(
         let mut name: *mut zend_string =
             zval_make_interned_string(zend_ast_get_zval(var_ast) as *mut zval);
         let mut is_ref: bool =
-            (*param_ast_0).attr as ::core::ffi::c_int & ZEND_PARAM_REF != 0 as ::core::ffi::c_int;
-        let mut is_variadic_0: bool = (*param_ast_0).attr as ::core::ffi::c_int & ZEND_PARAM_VARIADIC != 0 as ::core::ffi::c_int;
+            crate::zend_type_core::flags_any_set((*param_ast_0).attr as ::core::ffi::c_int, ZEND_PARAM_REF);
+        let mut is_variadic_0: bool = crate::zend_type_core::flags_any_set((*param_ast_0).attr as ::core::ffi::c_int, ZEND_PARAM_VARIADIC);
         let mut property_flags: uint32_t = (*param_ast_0).attr as uint32_t & promotion_flags;
         let mut is_promoted: bool = crate::zend_type_core::value_is_nonzero(property_flags) || crate::zend_type_core::ptr_is_present(hooks_ast.is_null());
         compiler_globals.zend_lineno = (*param_ast_0).lineno as ::core::ffi::c_int;
@@ -16571,7 +16571,7 @@ unsafe extern "C" fn zend_compile_params(
         let mut hooks_ast_0: *mut zend_ast = *(&raw mut (*param_ast_1).child as *mut *mut zend_ast)
             .offset(5 as ::core::ffi::c_int as isize);
         let mut is_ref_0: bool =
-            (*param_ast_1).attr as ::core::ffi::c_int & ZEND_PARAM_REF != 0 as ::core::ffi::c_int;
+            crate::zend_type_core::flags_any_set((*param_ast_1).attr as ::core::ffi::c_int, ZEND_PARAM_REF);
         let mut flags: uint32_t = (*param_ast_1).attr as uint32_t & promotion_flags;
         let mut is_promoted_0: bool = crate::zend_type_core::value_is_nonzero(flags) || crate::zend_type_core::ptr_is_present(hooks_ast_0.is_null());
         if is_promoted_0 {
@@ -17786,7 +17786,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
                 let mut value_param_ast: *mut zend_ast = *(&raw mut (*param_list).child
                     as *mut *mut zend_ast)
                     .offset(0 as ::core::ffi::c_int as isize);
-                if (*value_param_ast).attr as ::core::ffi::c_int & ZEND_PARAM_REF != 0 {
+                if crate::zend_type_core::flags_any_set((*value_param_ast).attr as ::core::ffi::c_int, ZEND_PARAM_REF) {
                     zend_error_noreturn(
                         E_COMPILE_ERROR,
                         b"Parameter $%s of %s hook %s::$%s must not be pass-by-reference\0"
@@ -17802,7 +17802,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
                         &raw mut (*prop_name).val as *mut ::core::ffi::c_char,
                     );
                 }
-                if (*value_param_ast).attr as ::core::ffi::c_int & ZEND_PARAM_VARIADIC != 0 {
+                if crate::zend_type_core::flags_any_set((*value_param_ast).attr as ::core::ffi::c_int, ZEND_PARAM_VARIADIC) {
                     zend_error_noreturn(
                         E_COMPILE_ERROR,
                         b"Parameter $%s of %s hook %s::$%s must not be variadic\0" as *const u8
@@ -23055,7 +23055,7 @@ unsafe extern "C" fn zend_compile_encaps_list(mut result: *mut znode, mut ast: *
         {
             if ((*encaps_var).kind as ::core::ffi::c_int == ZEND_AST_VAR as ::core::ffi::c_int
                 || (*encaps_var).kind as ::core::ffi::c_int == ZEND_AST_DIM as ::core::ffi::c_int)
-                && (*encaps_var).attr as ::core::ffi::c_int & ZEND_ENCAPS_VAR_DOLLAR_CURLY != 0
+                && crate::zend_type_core::flags_any_set((*encaps_var).attr as ::core::ffi::c_int, ZEND_ENCAPS_VAR_DOLLAR_CURLY)
             {
                 zend_error(
                     E_DEPRECATED,
@@ -23063,7 +23063,7 @@ unsafe extern "C" fn zend_compile_encaps_list(mut result: *mut znode, mut ast: *
                         as *const ::core::ffi::c_char,
                 );
             } else if (*encaps_var).kind as ::core::ffi::c_int == ZEND_AST_VAR as ::core::ffi::c_int
-                && (*encaps_var).attr as ::core::ffi::c_int & ZEND_ENCAPS_VAR_DOLLAR_CURLY_VAR_VAR != 0
+                && crate::zend_type_core::flags_any_set((*encaps_var).attr as ::core::ffi::c_int, ZEND_ENCAPS_VAR_DOLLAR_CURLY_VAR_VAR)
             {
                 zend_error(
                     E_DEPRECATED,
@@ -24458,7 +24458,7 @@ unsafe extern "C" fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                     b"Cannot use [] for reading\0" as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            if (*ast).attr as ::core::ffi::c_int & ZEND_DIM_IS != 0
+            if crate::zend_type_core::flags_any_set((*ast).attr as ::core::ffi::c_int, ZEND_DIM_IS)
                 && (**(&raw mut (*ast).child as *mut *mut zend_ast)
                     .offset(0 as ::core::ffi::c_int as isize))
                 .kind as ::core::ffi::c_int
