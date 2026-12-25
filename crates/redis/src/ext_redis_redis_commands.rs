@@ -2563,7 +2563,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -2601,7 +2601,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
@@ -2680,7 +2680,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -3171,7 +3171,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -3238,7 +3238,7 @@ unsafe extern "C" fn zend_string_safe_alloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, false_0 != 0);
+    return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -3354,7 +3354,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     {
         (*op).value.lval
     } else {
-        zval_get_long_func(op, false_0 != 0)
+        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
     };
 }
 #[inline(always)]
@@ -5567,7 +5567,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
             }
             _count = _count.wrapping_sub(1);
         }
-        if php_zend_type_core::ptr_is_absent(host.is_null()) || port == 0 {
+        if php_zend_type_core::ptr_is_absent(host.is_null()) || php_zend_type_core::value_is_zero(port) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5586,7 +5586,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
-    if php_zend_type_core::ptr_is_present(host.is_null()) && port != 0 {
+    if php_zend_type_core::ptr_is_present(host.is_null()) && php_zend_type_core::value_is_nonzero(port) {
         redis_cmd_cat_str(
             cmd,
             b"TO\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5867,7 +5867,7 @@ pub unsafe extern "C" fn redis_scan_cmd_append(
     mut count: zend_long,
 ) {
     redis_cmd_cat_u64(cmd, cursor);
-    if count != 0 {
+    if php_zend_type_core::value_is_nonzero(count) {
         redis_cmd_cat_str(
             cmd,
             b"COUNT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5876,7 +5876,7 @@ pub unsafe extern "C" fn redis_scan_cmd_append(
         );
         redis_cmd_cat_long(cmd, count);
     }
-    if pat_len != 0 {
+    if php_zend_type_core::value_is_nonzero(pat_len) {
         redis_cmd_cat_str(
             cmd,
             b"MATCH\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11088,7 +11088,7 @@ unsafe extern "C" fn gen_varkey_cmd(
         && zval_get_type(argv.offset(0 as ::core::ffi::c_int as isize) as *mut zval)
             as ::core::ffi::c_int == IS_ARRAY) as ::core::ffi::c_int;
     if has_timeout {
-        if single_array != 0 {
+        if php_zend_type_core::value_is_nonzero(single_array) {
             let mut _z1: *mut zval = &raw mut ztimeout;
             let mut _z2: *const zval = argv.offset(1 as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -11117,7 +11117,7 @@ unsafe extern "C" fn gen_varkey_cmd(
             return ::core::ptr::null_mut::<RedisCmd>();
         }
     }
-    if single_array != 0 {
+    if php_zend_type_core::value_is_nonzero(single_array) {
         argc = zend_hash_num_elements(
             (*argv.offset(0 as ::core::ffi::c_int as isize)).value.arr,
         ) as ::core::ffi::c_int;
@@ -11129,7 +11129,7 @@ unsafe extern "C" fn gen_varkey_cmd(
         }
     }
     cmd = redis_cmd_create(redis_sock, kw, kw_len);
-    if single_array != 0 {
+    if php_zend_type_core::value_is_nonzero(single_array) {
         let mut __ht: *const HashTable = (*argv.offset(0 as ::core::ffi::c_int as isize))
             .value
             .arr;
@@ -11262,7 +11262,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
                 (ZEND_CALL_FRAME_SLOT
                     + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
             );
-        if blocking != 0 {
+        if php_zend_type_core::value_is_nonzero(blocking) {
             _i = _i.wrapping_add(1);
             if _optional {
                 if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -11432,7 +11432,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
             b"Count must be > 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return ::core::ptr::null_mut::<RedisCmd>();
-    } else if is_zmpop == 0
+    } else if php_zend_type_core::value_is_zero(is_zmpop)
         && !((*from).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -11461,7 +11461,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
                 as *const ::core::ffi::c_char,
         );
         return ::core::ptr::null_mut::<RedisCmd>();
-    } else if is_zmpop != 0
+    } else if php_zend_type_core::value_is_nonzero(is_zmpop)
         && !((*from).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -11492,7 +11492,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     cmd = redis_cmd_create(redis_sock, kw, kw_len);
-    if blocking != 0 {
+    if php_zend_type_core::value_is_nonzero(blocking) {
         redis_cmd_cat_double(cmd, timeout);
     }
     redis_cmd_cat_long(cmd, zend_hash_num_elements(keys) as zend_long);
@@ -11534,7 +11534,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
     }
     redis_cmd_set_ctx_mode(
         cmd,
-        (if is_zmpop != 0 {
+        (if php_zend_type_core::value_is_nonzero(is_zmpop) {
             REDIS_CTX_WITHSCORES as ::core::ffi::c_int
         } else {
             REDIS_CTX_DEFAULT as ::core::ffi::c_int
@@ -16548,7 +16548,7 @@ pub unsafe extern "C" fn redis_lcs_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if opt.minmatchlen != 0 {
+    if php_zend_type_core::value_is_nonzero(opt.minmatchlen) {
         redis_cmd_cat_str(
             cmd,
             b"MINMATCHLEN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18274,7 +18274,7 @@ unsafe extern "C" fn redis_gen_pf_cmd(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             z_ele = _z;
-            if is_keys != 0 {
+            if php_zend_type_core::value_is_nonzero(is_keys) {
                 if !redis_cmd_cat_key_zval(cmd, z_ele) {
                     redis_crosslot_warning();
                     redis_cmd_free_ex(cmd, 1 as ::core::ffi::c_int);
@@ -18742,9 +18742,9 @@ pub unsafe extern "C" fn redis_lmove_cmd(
     }) == 'B' as i32) as ::core::ffi::c_int;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = (4 as ::core::ffi::c_int
-        + (blocking != 0) as ::core::ffi::c_int) as uint32_t;
+        + (php_zend_type_core::value_is_nonzero(blocking)) as ::core::ffi::c_int) as uint32_t;
     let mut _max_num_args: uint32_t = (4 as ::core::ffi::c_int
-        + (blocking != 0) as ::core::ffi::c_int) as uint32_t;
+        + (php_zend_type_core::value_is_nonzero(blocking)) as ::core::ffi::c_int) as uint32_t;
     let mut _num_args: uint32_t = (*execute_data).This.u2.num_args;
     let mut _i: uint32_t = 0 as uint32_t;
     let mut _real_arg: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -18891,7 +18891,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                                                             Z_EXPECTED_STRING as ::core::ffi::c_int
                                                         }) as zend_expected_type;
                                                         _error_code = ZPP_ERROR_WRONG_ARG;
-                                                    } else if blocking != 0 {
+                                                    } else if php_zend_type_core::value_is_nonzero(blocking) {
                                                         _i = _i.wrapping_add(1);
                                                         if _optional {
                                                             if (_i > _num_args) as ::core::ffi::c_int
@@ -19013,7 +19013,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
     }
     redis_cmd_cat_zstr(cmd, from);
     redis_cmd_cat_zstr(cmd, to);
-    if blocking != 0 {
+    if php_zend_type_core::value_is_nonzero(blocking) {
         redis_cmd_cat_double(cmd, timeout);
     }
     return cmd;
@@ -23442,7 +23442,7 @@ unsafe extern "C" fn get_georadius_opts(
         _count = _count.wrapping_sub(1);
     }
     if php_zend_type_core::ptr_is_present((*opts).key.is_null())
-        && ((*opts).withcoord != 0 || (*opts).withdist != 0 || (*opts).withhash != 0)
+        && (php_zend_type_core::value_is_nonzero((*opts).withcoord) || php_zend_type_core::value_is_nonzero((*opts).withdist) || php_zend_type_core::value_is_nonzero((*opts).withhash))
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -23463,7 +23463,7 @@ pub unsafe extern "C" fn append_georadius_opts(
     mut opt: *const geoOptions,
 ) -> zend_bool {
     let mut res: zend_bool = 1 as ::core::ffi::c_int != 0;
-    if (*opt).withcoord != 0 {
+    if php_zend_type_core::value_is_nonzero((*opt).withcoord) {
         redis_cmd_cat_str(
             cmd,
             b"WITHCOORD\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23471,7 +23471,7 @@ pub unsafe extern "C" fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if (*opt).withdist != 0 {
+    if php_zend_type_core::value_is_nonzero((*opt).withdist) {
         redis_cmd_cat_str(
             cmd,
             b"WITHDIST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23479,7 +23479,7 @@ pub unsafe extern "C" fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if (*opt).withhash != 0 {
+    if php_zend_type_core::value_is_nonzero((*opt).withhash) {
         redis_cmd_cat_str(
             cmd,
             b"WITHHASH\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23506,7 +23506,7 @@ pub unsafe extern "C" fn append_georadius_opts(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if (*opt).count != 0 {
+    if php_zend_type_core::value_is_nonzero((*opt).count) {
         redis_cmd_cat_str(
             cmd,
             b"COUNT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24468,7 +24468,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
     {
         redis_cmd_cat_zstr(cmd, unit);
     }
-    if gopts.withcoord != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.withcoord) {
         redis_cmd_cat_str(
             cmd,
             b"WITHCOORD\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24476,7 +24476,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if gopts.withdist != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.withdist) {
         redis_cmd_cat_str(
             cmd,
             b"WITHDIST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24484,7 +24484,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if gopts.withhash != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.withhash) {
         redis_cmd_cat_str(
             cmd,
             b"WITHHASH\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24511,7 +24511,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if gopts.count != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.count) {
         redis_cmd_cat_str(
             cmd,
             b"COUNT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24528,13 +24528,13 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
             );
         }
     }
-    if gopts.withcoord != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.withcoord) {
         response_options |= REDIS_GEOSEARCH_WITHCOORD as ::core::ffi::c_int as uint64_t;
     }
-    if gopts.withdist != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.withdist) {
         response_options |= REDIS_GEOSEARCH_WITHDIST as ::core::ffi::c_int as uint64_t;
     }
-    if gopts.withhash != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.withhash) {
         response_options |= REDIS_GEOSEARCH_WITHHASH as ::core::ffi::c_int as uint64_t;
     }
     redis_cmd_set_ctx_u64(cmd, response_options);
@@ -24934,7 +24934,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if gopts.count != 0 {
+    if php_zend_type_core::value_is_nonzero(gopts.count) {
         redis_cmd_cat_str(
             cmd,
             b"COUNT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -31798,7 +31798,7 @@ unsafe extern "C" fn redis_cmd_cat_xclaim_options(
         );
         redis_cmd_cat_long(cmd, (*opt).retrycount);
     }
-    if (*opt).force != 0 {
+    if php_zend_type_core::value_is_nonzero((*opt).force) {
         redis_cmd_cat_str(
             cmd,
             b"FORCE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -31806,7 +31806,7 @@ unsafe extern "C" fn redis_cmd_cat_xclaim_options(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if (*opt).justid != 0 {
+    if php_zend_type_core::value_is_nonzero((*opt).justid) {
         redis_cmd_cat_str(
             cmd,
             b"JUSTID\0" as *const u8 as *const ::core::ffi::c_char,
@@ -32720,7 +32720,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) == 0) as ::core::ffi::c_int;
-        if is_create != 0
+        if php_zend_type_core::value_is_nonzero(is_create)
             || {
                 is_setid = ((*op).len
                     == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
@@ -32732,7 +32732,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) == 0) as ::core::ffi::c_int;
-                is_setid != 0
+                php_zend_type_core::value_is_nonzero(is_setid)
             }
             || (*op).len
                 == (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
@@ -32791,7 +32791,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     mkstream = (mkstream as ::core::ffi::c_int & is_create) != 0;
-    if !(is_create != 0 || is_setid != 0) {
+    if !(php_zend_type_core::value_is_nonzero(is_create) || php_zend_type_core::value_is_nonzero(is_setid)) {
         entries_read = -(2 as ::core::ffi::c_int) as zend_long;
     }
     cmd = redis_cmd_create(
@@ -33584,7 +33584,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 3 as uint32_t;
-    let mut _max_num_args: uint32_t = (if has_unit != 0 {
+    let mut _max_num_args: uint32_t = (if php_zend_type_core::value_is_nonzero(has_unit) {
         4 as ::core::ffi::c_int
     } else {
         3 as ::core::ffi::c_int
@@ -33705,7 +33705,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
                                                 Z_EXPECTED_LONG as ::core::ffi::c_int
                                             }) as zend_expected_type;
                                             _error_code = ZPP_ERROR_WRONG_ARG;
-                                        } else if has_unit != 0 {
+                                        } else if php_zend_type_core::value_is_nonzero(has_unit) {
                                             _optional = 1 as ::core::ffi::c_int != 0;
                                             _i = _i.wrapping_add(1);
                                             if _optional {
@@ -36314,7 +36314,7 @@ pub unsafe extern "C" fn redis_setoption_handler(
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     return;
                 }
-                (*redis_sock).tcp_keepalive = tcp_keepalive != 0;
+                (*redis_sock).tcp_keepalive = php_zend_type_core::value_is_nonzero(tcp_keepalive);
             }
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
             return;
@@ -36584,7 +36584,7 @@ pub unsafe extern "C" fn redis_serialize_handler(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    if val_free != 0 {
+    if php_zend_type_core::value_is_nonzero(val_free) {
         _efree(val as *mut ::core::ffi::c_void);
     }
 }
@@ -36836,7 +36836,7 @@ pub unsafe extern "C" fn redis_compress_handler(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    if cmp_free != 0 {
+    if php_zend_type_core::value_is_nonzero(cmp_free) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
 }
@@ -37046,7 +37046,7 @@ pub unsafe extern "C" fn redis_pack_handler(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    if valfree != 0 {
+    if php_zend_type_core::value_is_nonzero(valfree) {
         _efree(val as *mut ::core::ffi::c_void);
     }
 }
@@ -37246,7 +37246,7 @@ unsafe extern "C" fn redis_xxh3_digest(
         as i32 as ::core::ffi::c_char;
     _efree(ctx);
     _efree(digest as *mut ::core::ffi::c_void);
-    if valfree != 0 {
+    if php_zend_type_core::value_is_nonzero(valfree) {
         _efree(val as *mut ::core::ffi::c_void);
     }
     zend_string_release(algo as *mut zend_string);

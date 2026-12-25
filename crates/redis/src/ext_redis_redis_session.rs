@@ -2588,7 +2588,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2678,7 +2678,7 @@ unsafe extern "C" fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
+    return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
@@ -3048,7 +3048,7 @@ unsafe extern "C" fn session_compress_data(
     mut compressed_data: *mut *mut ::core::ffi::c_char,
     mut compressed_len: *mut size_t,
 ) -> ::core::ffi::c_int {
-    if (*redis_sock).compression != 0 {
+    if php_zend_type_core::value_is_nonzero((*redis_sock).compression) {
         if redis_compress(redis_sock, compressed_data, compressed_len, data, len) != 0 {
             return 1 as ::core::ffi::c_int;
         }
@@ -3064,7 +3064,7 @@ unsafe extern "C" fn session_uncompress_data(
     mut decompressed_data: *mut *mut ::core::ffi::c_char,
     mut decompressed_len: *mut size_t,
 ) -> ::core::ffi::c_int {
-    if (*redis_sock).compression != 0 {
+    if php_zend_type_core::value_is_nonzero((*redis_sock).compression) {
         if redis_uncompress(redis_sock, decompressed_data, decompressed_len, data, len)
             != 0
         {
@@ -3126,7 +3126,7 @@ pub unsafe extern "C" fn redis_pool_get_sock(
     let mut i: ::core::ffi::c_uint = 0;
     pos = weighted_seed(key)
         .wrapping_rem(
-            (if (*pool).totalWeight != 0 {
+            (if php_zend_type_core::value_is_nonzero((*pool).totalWeight) {
                 (*pool).totalWeight
             } else {
                 1 as ::core::ffi::c_int
@@ -4064,7 +4064,7 @@ pub unsafe extern "C" fn ps_open_redis(
                     redis_pool_add(pool, redis_sock, weight);
                     (*redis_sock).prefix = prefix;
                     redis_sock_set_auth(redis_sock, user, pass);
-                    if addr_free != 0 {
+                    if php_zend_type_core::value_is_nonzero(addr_free) {
                         _efree(addr as *mut ::core::ffi::c_void);
                     }
                     if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
@@ -4332,7 +4332,7 @@ pub unsafe extern "C" fn ps_update_timestamp_redis(
     res = (rlen == 2 as ::core::ffi::c_int
         && *rstr.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == ':' as i32) as ::core::ffi::c_int;
-    let mut missing: zend_bool = res != 0
+    let mut missing: zend_bool = php_zend_type_core::value_is_nonzero(res)
         && *rstr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '0' as i32;
     _efree(rstr as *mut ::core::ffi::c_void);
@@ -4358,7 +4358,7 @@ pub unsafe extern "C" fn ps_update_timestamp_redis(
         }
         return ps_write_redis(mod_data, key, val, maxlifetime);
     }
-    return (if res != 0 {
+    return (if php_zend_type_core::value_is_nonzero(res) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -4381,7 +4381,7 @@ pub unsafe extern "C" fn ps_read_redis(
     let mut compressed_free: ::core::ffi::c_int = 0;
     let mut compressed_len: size_t = 0;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
-    if (*key).len == 0 {
+    if php_zend_type_core::value_is_zero((*key).len) {
         return FAILURE;
     }
     let mut pool: *mut redis_pool = *mod_data as *mut redis_pool;
@@ -4497,7 +4497,7 @@ pub unsafe extern "C" fn ps_read_redis(
             compressed_len,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        if compressed_free != 0 {
+        if php_zend_type_core::value_is_nonzero(compressed_free) {
             _efree(compressed_buf as *mut ::core::ffi::c_void);
         }
     }
@@ -4558,7 +4558,7 @@ pub unsafe extern "C" fn ps_write_redis(
     redis_cmd_cat_long(cmd, session_gc_maxlifetime() as zend_long);
     redis_cmd_cat_str(cmd, sval, svallen);
     zend_string_release(session as *mut zend_string);
-    if compressed_free != 0 {
+    if php_zend_type_core::value_is_nonzero(compressed_free) {
         _efree(sval as *mut ::core::ffi::c_void);
     }
     if write_allowed(redis_sock, &raw mut (*pool).lock_status) == 0 {
@@ -4669,7 +4669,7 @@ pub unsafe extern "C" fn ps_delete_redis(
                 2 as size_t,
             ) == 0)) as ::core::ffi::c_int;
     _efree(rstr as *mut ::core::ffi::c_void);
-    return (if res != 0 {
+    return (if php_zend_type_core::value_is_nonzero(res) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -5277,7 +5277,7 @@ pub unsafe extern "C" fn ps_read_rediscluster(
             compressed_len,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        if compressed_free != 0 {
+        if php_zend_type_core::value_is_nonzero(compressed_free) {
             _efree(compressed_buf as *mut ::core::ffi::c_void);
         }
     }
@@ -5318,7 +5318,7 @@ pub unsafe extern "C" fn ps_write_rediscluster(
     redis_cmd_cat_long(cmd, session_gc_maxlifetime() as zend_long);
     redis_cmd_cat_str(cmd, sval, svallen);
     zend_string_release(key as *mut zend_string);
-    if compressed_free != 0 {
+    if php_zend_type_core::value_is_nonzero(compressed_free) {
         _efree(sval as *mut ::core::ffi::c_void);
     }
     (*c).readonly = 0 as ::core::ffi::c_short;

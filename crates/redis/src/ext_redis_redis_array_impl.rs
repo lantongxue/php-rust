@@ -2470,7 +2470,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -3692,7 +3692,7 @@ pub unsafe extern "C" fn ra_make_array(
     (*ra).continuum = ::core::ptr::null_mut::<Continuum>();
     (*ra).algorithm = ::core::ptr::null_mut::<zend_string>();
     if ra_load_hosts(ra, hosts, user, pass, retry_interval, b_lazy_connect).is_null()
-        || (*ra).count == 0
+        || php_zend_type_core::value_is_zero((*ra).count)
     {
         i = 0 as ::core::ffi::c_int;
         while i < (*ra).count {
@@ -4541,7 +4541,7 @@ pub unsafe extern "C" fn ra_index_exec(
     zval_ptr_dtor_nogc(&raw mut z_fun_exec);
     if zval_get_type(&raw mut z_ret) as ::core::ffi::c_int == IS_ARRAY {
         if php_zend_type_core::ptr_is_present(return_value.is_null()) {
-            if keep_all != 0 {
+            if php_zend_type_core::value_is_nonzero(keep_all) {
                 zp_tmp = &raw mut z_ret;
                 let mut __z_0: *mut zval = return_value;
                 let mut __zv: *mut zval = zp_tmp;
@@ -4917,7 +4917,7 @@ unsafe extern "C" fn ra_get_key_type(
     }
     zval_ptr_dtor_nogc(&raw mut z_arg);
     zval_ptr_dtor_nogc(&raw mut z_ret);
-    return success != 0;
+    return php_zend_type_core::value_is_nonzero(success);
 }
 unsafe extern "C" fn ra_remove_from_index(
     mut z_redis: *mut zval,
@@ -5966,7 +5966,7 @@ unsafe extern "C" fn ra_rehash_server(
         h_keys = z_ret.value.arr as *mut HashTable;
         count = zend_hash_num_elements(h_keys) as ::core::ffi::c_long;
     }
-    if count == 0 {
+    if php_zend_type_core::value_is_zero(count) {
         zval_ptr_dtor_nogc(&raw mut z_ret);
         return;
     }

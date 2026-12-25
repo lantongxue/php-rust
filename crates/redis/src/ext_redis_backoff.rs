@@ -31,7 +31,7 @@ unsafe extern "C" fn redis_default_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    let mut backoff: zend_ulong = if retry_index != 0 {
+    let mut backoff: zend_ulong = if php_zend_type_core::value_is_nonzero(retry_index) {
         (*self_0).base
     } else {
         random_range(0 as zend_ulong, (*self_0).base)

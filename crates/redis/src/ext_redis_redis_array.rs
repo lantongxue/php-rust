@@ -1540,7 +1540,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -1578,7 +1578,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1610,7 +1610,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -2059,7 +2059,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -5560,7 +5560,7 @@ pub unsafe extern "C" fn zim_RedisArray_mset(
                 }
                 i += 1;
             }
-            if found == 0 {
+            if php_zend_type_core::value_is_zero(found) {
                 zval_ptr_dtor_nogc(&raw mut z_argarray);
             } else {
                 if (*ra).index {
@@ -5881,7 +5881,7 @@ unsafe extern "C" fn ra_generic_del(
     h_keys = z_keys.value.arr as *mut HashTable;
     argc = zend_hash_num_elements(h_keys) as ::core::ffi::c_int;
     if argc == 0 as ::core::ffi::c_int {
-        if free_zkeys != 0 {
+        if php_zend_type_core::value_is_nonzero(free_zkeys) {
             zval_ptr_dtor_nogc(&raw mut z_keys);
         }
         _efree(z_args as *mut ::core::ffi::c_void);
@@ -6047,7 +6047,7 @@ unsafe extern "C" fn ra_generic_del(
                         }
                         i += 1;
                     }
-                    if found == 0 {
+                    if php_zend_type_core::value_is_zero(found) {
                         zval_ptr_dtor_nogc(&raw mut z_argarray);
                     } else {
                         if (*ra).index {
@@ -6115,7 +6115,7 @@ unsafe extern "C" fn ra_generic_del(
     _efree(argv as *mut ::core::ffi::c_void);
     _efree(pos as *mut ::core::ffi::c_void);
     _efree(argc_each as *mut ::core::ffi::c_void);
-    if free_zkeys != 0 {
+    if php_zend_type_core::value_is_nonzero(free_zkeys) {
         zval_ptr_dtor_nogc(&raw mut z_keys);
     }
     _efree(z_args as *mut ::core::ffi::c_void);

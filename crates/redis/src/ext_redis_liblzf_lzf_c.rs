@@ -33,7 +33,7 @@ pub unsafe extern "C" fn lzf_compress(
     let mut off: ::core::ffi::c_ulong = 0;
     let mut hval: ::core::ffi::c_uint = 0;
     let mut lit: ::core::ffi::c_int = 0;
-    if in_len == 0 || out_len == 0 {
+    if php_zend_type_core::value_is_zero(in_len) || php_zend_type_core::value_is_zero(out_len) {
         return 0 as ::core::ffi::c_uint;
     }
     memset(
@@ -87,7 +87,7 @@ pub unsafe extern "C" fn lzf_compress(
                 as ::core::ffi::c_long != 0
             {
                 if op
-                    .offset(-((lit == 0) as ::core::ffi::c_int as isize))
+                    .offset(-((php_zend_type_core::value_is_zero(lit)) as ::core::ffi::c_int as isize))
                     .offset(3 as ::core::ffi::c_int as isize)
                     .offset(1 as ::core::ffi::c_int as isize) >= out_end
                 {
@@ -96,7 +96,7 @@ pub unsafe extern "C" fn lzf_compress(
             }
             *op.offset((-lit - 1 as ::core::ffi::c_int) as isize) = (lit
                 - 1 as ::core::ffi::c_int) as u8_0;
-            op = op.offset(-((lit == 0) as ::core::ffi::c_int as isize));
+            op = op.offset(-((php_zend_type_core::value_is_zero(lit)) as ::core::ffi::c_int as isize));
             let mut current_block_33: u64;
             if ((maxlen > 16 as ::core::ffi::c_uint) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -330,7 +330,7 @@ pub unsafe extern "C" fn lzf_compress(
     }
     *op.offset((-lit - 1 as ::core::ffi::c_int) as isize) = (lit
         - 1 as ::core::ffi::c_int) as u8_0;
-    op = op.offset(-((lit == 0) as ::core::ffi::c_int as isize));
+    op = op.offset(-((php_zend_type_core::value_is_zero(lit)) as ::core::ffi::c_int as isize));
     return op.offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
         as ::core::ffi::c_uint;
 }

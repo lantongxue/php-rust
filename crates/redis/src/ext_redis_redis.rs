@@ -3759,7 +3759,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
@@ -3816,7 +3816,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -4274,7 +4274,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -4538,7 +4538,7 @@ unsafe extern "C" fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
+    return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
@@ -4598,7 +4598,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
+    smart_str_free_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
@@ -4619,7 +4619,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     memcpy(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char)
@@ -4628,7 +4628,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
         len,
     );
     (*(*dest).s).len = new_len;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl_ex(
@@ -4637,14 +4637,14 @@ unsafe extern "C" fn smart_str_appendl_ex(
     mut len: size_t,
     mut persistent: bool,
 ) {
-    smart_str_fappendl_ex(dest, str, len, persistent, false_0 != 0);
+    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appends(
     mut dest: *mut smart_str,
     mut src: *const ::core::ffi::c_char,
 ) {
-    smart_str_appendl_ex(dest, src, strlen(src), false_0 != 0);
+    smart_str_appendl_ex(dest, src, strlen(src), php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_string_alloc(
@@ -4945,7 +4945,7 @@ unsafe extern "C" fn redis_sock_get_instance(
             return (*redis).sock;
         }
     }
-    if no_throw == 0 {
+    if php_zend_type_core::value_is_zero(no_throw) {
         zend_throw_exception(
             redis_exception_ce,
             b"Redis server went away\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5030,7 +5030,7 @@ pub unsafe extern "C" fn redis_sock_get(
     if (redis_sock_server_open(redis_sock) < 0 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if no_throw == 0 {
+        if php_zend_type_core::value_is_zero(no_throw) {
             redis_sock_throw_exception(redis_sock);
         }
         return ::core::ptr::null_mut::<RedisSock>();
@@ -5239,7 +5239,7 @@ unsafe extern "C" fn redis_bless_scan_throw_last_error(mut scan: *mut redisBless
         redis_bless_scan_throw(
             scan,
             if zval_get_type(&raw mut error) as ::core::ffi::c_int == IS_STRING
-                && (*error.value.str_0).len != 0
+                && php_zend_type_core::value_is_nonzero((*error.value.str_0).len)
             {
                 &raw mut (*error.value.str_0).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
@@ -5501,7 +5501,7 @@ pub unsafe extern "C" fn redis_bless_scan_init(
     (*scan).more = 1 as ::core::ffi::c_int != 0;
     (*scan).argc = ((node != NULL_1 as *mut zval) as ::core::ffi::c_int
         + 4 as ::core::ffi::c_int
-        + (if (*args).count != 0 {
+        + (if php_zend_type_core::value_is_nonzero((*args).count) {
             2 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -5565,7 +5565,7 @@ pub unsafe extern "C" fn redis_bless_scan_init(
         zend_gc_addref(&raw mut (*__s_2).gc);
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if (*args).count != 0 {
+    if php_zend_type_core::value_is_nonzero((*args).count) {
         let fresh5 = i;
         i = i.wrapping_add(1);
         let mut __z_3: *mut zval = (*scan).argv.offset(fresh5 as isize) as *mut zval;
@@ -6389,7 +6389,7 @@ pub unsafe extern "C" fn redis_connect(
         }
         return FAILURE as ::core::ffi::c_int;
     }
-    if persistent == 0 {
+    if php_zend_type_core::value_is_zero(persistent) {
         persistent_id = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if timeout > INT_MAX as ::core::ffi::c_double {
@@ -6426,7 +6426,7 @@ pub unsafe extern "C" fn redis_connect(
                     (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) == 0)) as ::core::ffi::c_int;
-    if port == -(1 as ::core::ffi::c_int) as zend_long && af_unix == 0 {
+    if port == -(1 as ::core::ffi::c_int) as zend_long && php_zend_type_core::value_is_zero(af_unix) {
         port = 6379 as zend_long;
     }
     redis = (phpredis_zval_object(
@@ -7369,7 +7369,7 @@ unsafe extern "C" fn generic_sort_cmd(
         redis_cmd_free(cmd);
         return ::core::ptr::null_mut::<RedisCmd>();
     }
-    if php_zend_type_core::ptr_is_present(pattern.is_null()) && (*pattern).len != 0 {
+    if php_zend_type_core::ptr_is_present(pattern.is_null()) && php_zend_type_core::value_is_nonzero((*pattern).len) {
         redis_cmd_cat_str(
             cmd,
             b"BY\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7433,7 +7433,7 @@ unsafe extern "C" fn generic_sort_cmd(
             zend_string_release(zpattern as *mut zend_string);
         }
     }
-    if desc != 0 {
+    if php_zend_type_core::value_is_nonzero(desc) {
         redis_cmd_cat_str(
             cmd,
             b"DESC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7441,7 +7441,7 @@ unsafe extern "C" fn generic_sort_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if alpha != 0 {
+    if php_zend_type_core::value_is_nonzero(alpha) {
         redis_cmd_cat_str(
             cmd,
             b"ALPHA\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7449,7 +7449,7 @@ unsafe extern "C" fn generic_sort_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if php_zend_type_core::ptr_is_present(store.is_null()) && (*store).len != 0 {
+    if php_zend_type_core::ptr_is_present(store.is_null()) && php_zend_type_core::value_is_nonzero((*store).len) {
         redis_cmd_cat_str(
             cmd,
             b"STORE\0" as *const u8 as *const ::core::ffi::c_char,

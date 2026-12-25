@@ -570,7 +570,7 @@ pub unsafe extern "C" fn lzf_decompress(
                             op = op.offset(1);
                             *fresh68 = *fresh67;
                             len = len.wrapping_sub(1);
-                            if !(len != 0) {
+                            if !(php_zend_type_core::value_is_nonzero(len)) {
                                 break;
                             }
                         }
