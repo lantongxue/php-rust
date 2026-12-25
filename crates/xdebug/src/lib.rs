@@ -1,4 +1,4 @@
-//! Round-607..610 Xdebug 3.5.4-dev translation: src/lib (chunks 1-3)
+//! Round-607..611 Xdebug 3.5.4-dev translation: src/lib (chunks 1-3)
 //! plus src/base (base, ctrl_socket, filter) and xdebug.c entry
 //! (chunk 4, round 610: module registered, 72 modules).
 //! TUs (xdebug_strndup, trim, normalize_path, set,
@@ -8,7 +8,7 @@
 //! default config (zlib compression on, control socket on).
 //! Own crate at opt-level 0 like crates/apcu. Round 610
 //! registers the module entry (observer/execute_ex/compile_file
-//! hooks from base.c wired in the harness); develop/coverage/
+//! hooks from base.c wired in the harness); coverage/
 //! tracing/profiler/gcstats/debugger submodules are not yet
 //! translated: their PHP functions are loud abort stubs and
 //! lifecycle/hook stubs are recorded no-ops in deferred.rs,
@@ -50,3 +50,8 @@ pub mod ext_xdebug_base_base;
 pub mod ext_xdebug_base_ctrl_socket;
 pub mod ext_xdebug_base_filter;
 pub mod ext_xdebug_xdebug;
+pub mod ext_xdebug_develop_stack;
+pub mod ext_xdebug_develop_develop;
+pub mod ext_xdebug_develop_monitor;
+pub mod ext_xdebug_develop_php_functions;
+pub mod ext_xdebug_develop_superglobals;

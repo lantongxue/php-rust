@@ -24172,3 +24172,53 @@ step into/over/out, variables, eval) real hits vs C
 oracle, gdb backtrace/continue. php-test refresh
 cancelled, not refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 611 (2026-12-26): Xdebug develop submodule.
+Landed develop/stack.c (1,363 C), develop.c (153),
+monitor.c (176), php_functions.c (386), superglobals.c
+(210), 2,288 C lines c2rust into crates/xdebug (five
+develop modules 16,631 Rust lines), three parallel parts
+integrated, no c2rust drops. 30 deferred stubs replaced
+by real bodies (incl. pull-forward xdebug_develop_minit;
+real body is superset, same XDEBUG_STACK_NO_DESC=0x01,
+plus silence opcode handlers and var_dump overload).
+New loud abort stub xdebug_coverage_record_if_active
+(coverage). xdebug_break mode guard pull-forward
+(debugger.c:1225 RETURN_FALSE_IF_MODE_IS_NOT step_debug;
+step-debug path still loud abort). Smoke vs oracle+
+xdebug byte-identical: xdebug_break false, stack depth,
+var_dump overload format.
+Presence-diff analysis (tmp/r611/partC): R610 rust-only
+227 = 185 JIT-incompatible warning + 7 fixed + 33
+presence + 2 opcache presence; 33 classified 27 expected
+xdebug-presence (collect_params refcount+1, 512 infinite
+loop, GC timing, FFI refcount, EXT_STMT), 5 fixable
+(frameless/dl segfault, fiber_test_07, cli-server cross-
+request leak x2), 1 arginfo xdebug_break stub (fixed
+above). Comparison basis decided this round: php-src
+.phpt and local tests run rust side XDEBUG_MODE=off
+(oracle has no xdebug; develop var_dump/error-stack
+swamps EXPECT; oracle+xdebug measured both-fail 13,590,
+unreadable, rejected and oracle wrapper reverted;
+XDEBUG_MODE env wins over -d, ini_get still develop).
+Xdebug suite runs separately in develop mode.
+First full validate r611 (oracle+xdebug basis, recorded):
+oracle 7635/13621/1509 rust 7641/13615 rust-only 25,
+local tests 326 passed (var_dump overload broke 914
+expectations). r611b (mode=off basis): phpt 19 chunks
+1179s merge 22765/22804 oracle 20880/375/1510 rust
+20875/380 rust-only 10 (fixed 7 + arginfo_zpp_mismatch
+xdebug-presence + pcntl_exec_2 + proc_open_array flake),
+oracle-only 5, both-fail 370. Local tests r611-tests
+1237/1241 (A 813 incl. round611 e2e, B 339/339, small
+89/89; failures cli-server bad-ip + enchant provider
+known env, reflection pre-existing since r605,
+halt_and_interrupt_ops null check vs xdebug silence
+handler). Xdebug 895: oracle 780/111/4, rust 195/111/534,
+diff 585 (debugger 261, tracing 142, coverage 93,
+develop 43, profiler 28, gcstats 11, base 5, filter 2;
+develop diff 156->43, base 20->5). VPS disk 12G free.
+Next: coverage, tracing, profiler, gcstats, debugger
+(+gdb DBGp breakpoint test, user 2026-12-25), then event.
+php-test refresh cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.
