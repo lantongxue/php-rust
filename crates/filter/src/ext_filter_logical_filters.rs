@@ -2009,7 +2009,7 @@ pub unsafe extern "C" fn php_filter_int(
     }
     option_flags = flags;
     len = (*(*value).value.str_0).len;
-    if len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(len) {
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return SUCCESS
         } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
@@ -2033,7 +2033,7 @@ pub unsafe extern "C" fn php_filter_int(
     }
     p = &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char;
     ctx_value = 0 as zend_long;
-    while len > 0 as size_t
+    while php_zend_type_core::value_is_positive(len)
         && (*p as ::core::ffi::c_int == ' ' as i32
             || *p as ::core::ffi::c_int == '\t' as i32
             || *p as ::core::ffi::c_int == '\r' as i32
@@ -2059,7 +2059,7 @@ pub unsafe extern "C" fn php_filter_int(
         }
         return SUCCESS;
     }
-    if len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(len) {
         while *p.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
             == ' ' as i32
             || *p.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
@@ -2083,7 +2083,7 @@ pub unsafe extern "C" fn php_filter_int(
         {
             p = p.offset(1);
             len = len.wrapping_sub(1);
-            if len == 0 as size_t {
+            if php_zend_type_core::value_is_zero(len) {
                 if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return SUCCESS
                 } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
@@ -2108,7 +2108,7 @@ pub unsafe extern "C" fn php_filter_int(
             {
                 p = p.offset(1);
                 len = len.wrapping_sub(1);
-                if len == 0 as size_t {
+                if php_zend_type_core::value_is_zero(len) {
                     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         return SUCCESS
                     } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
@@ -2128,7 +2128,7 @@ pub unsafe extern "C" fn php_filter_int(
             if !php_filter_parse_octal(p, len, &raw mut ctx_value) {
                 error = true_0 != 0;
             }
-        } else if len != 0 as size_t {
+        } else if php_zend_type_core::value_is_nonzero(len) {
             error = true_0 != 0;
         }
     } else if !php_filter_parse_int(p, len, &raw mut ctx_value) {
@@ -2278,7 +2278,7 @@ pub unsafe extern "C" fn php_filter_float(
         }
     }
     if php_zend_type_core::value_is_nonzero(decimal_set) {
-        if decimal_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(decimal_len) {
             zend_value_error(
                 b"%s(): \"decimal\" option must be one character long\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3333,7 +3333,7 @@ pub unsafe extern "C" fn php_filter_validate_mac(
             }
         }
     }
-    if php_zend_type_core::value_is_nonzero(exp_separator_set) && exp_separator_len != 1 as size_t {
+    if php_zend_type_core::value_is_nonzero(exp_separator_set) && php_zend_type_core::value_is_not_one(exp_separator_len) {
         zend_value_error(
             b"%s(): \"separator\" option must be one character long\0" as *const u8
                 as *const ::core::ffi::c_char,

@@ -5393,7 +5393,7 @@ unsafe extern "C" fn php_ldap_controls_from_array(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -5688,7 +5688,7 @@ pub unsafe extern "C" fn zif_ldap_connect(
     if php_zend_type_core::ptr_is_present(url.is_null()) && ldap_is_ldap_url(url) == 0 {
         let mut urllen: size_t = hostlen
             .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t);
-        if port <= 0 as zend_long || port > 65535 as zend_long {
+        if php_zend_type_core::value_is_nonpositive(port) || port > 65535 as zend_long {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be between 1 and 65535\0" as *const u8
@@ -6791,7 +6791,7 @@ unsafe extern "C" fn php_ldap_do_search(
     if php_zend_type_core::ptr_is_present(attrs.is_null()) {
         let mut attributes: *const HashTable = (*attrs).value.arr;
         let mut num_attribs: uint32_t = zend_hash_num_elements(attributes);
-        if num_attribs == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(num_attribs) {
             current_block = 7379268940081231745;
         } else {
             if !php_ldap_is_numerically_indexed_array(attributes as *const zend_array) {
@@ -6822,7 +6822,7 @@ unsafe extern "C" fn php_ldap_do_search(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             loop {
-                if !(_count > 0 as uint32_t) {
+                if !(php_zend_type_core::value_is_positive(_count)) {
                     current_block = 3790734079518302164;
                     break;
                 }
@@ -6894,7 +6894,7 @@ unsafe extern "C" fn php_ldap_do_search(
                     zend_string,
                 >();
                 let mut num_links: uint32_t = zend_hash_num_elements((*link).value.arr);
-                if num_links == 0 as uint32_t {
+                if php_zend_type_core::value_is_zero(num_links) {
                     zend_argument_must_not_be_empty_error(1 as uint32_t);
                     has_errors = true_0 != 0;
                 } else if !zend_array_is_list((*link).value.arr) {
@@ -7028,7 +7028,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                         .nNumUsed
                                         .wrapping_sub(_idx);
                                     loop {
-                                        if !(_count_0 > 0 as uint32_t) {
+                                        if !(php_zend_type_core::value_is_positive(_count_0)) {
                                             current_block = 9597311902561453971;
                                             break;
                                         }
@@ -7093,7 +7093,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                     current_block = 13148458575537179776;
                                                     break;
                                                 } else {
-                                                    if num_base_dns != 0 as uint32_t {
+                                                    if php_zend_type_core::value_is_nonzero(num_base_dns) {
                                                         let mut base_dn_zv: *mut zval = zend_hash_index_find(
                                                             base_dn_ht,
                                                             ldap_link_index,
@@ -7131,7 +7131,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                             }
                                                         }
                                                     }
-                                                    if num_filters != 0 as uint32_t {
+                                                    if php_zend_type_core::value_is_nonzero(num_filters) {
                                                         let mut filter_zv: *mut zval = zend_hash_index_find(
                                                             filter_ht,
                                                             ldap_link_index,
@@ -8340,7 +8340,7 @@ unsafe extern "C" fn php_ldap_do_modify(
         return;
     }
     let mut num_attribs: uint32_t = zend_hash_num_elements(attributes_ht);
-    if num_attribs == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(num_attribs) {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
@@ -8380,7 +8380,7 @@ unsafe extern "C" fn php_ldap_do_modify(
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     's_159: loop {
-        if !(_count > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(_count)) {
             current_block = 8225018548522317130;
             break;
         }
@@ -8415,7 +8415,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 current_block = 3241500553931835316;
                 break;
-            } else if (*attribute).len == 0 as size_t {
+            } else if php_zend_type_core::value_is_zero((*attribute).len) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"key must not be empty\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8730,7 +8730,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                     let mut num_values: uint32_t = zend_hash_num_elements(
                         (*attribute_values).value.arr,
                     );
-                    if num_values == 0 as uint32_t {
+                    if php_zend_type_core::value_is_zero(num_values) {
                         if (oper == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
@@ -8801,7 +8801,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                                 );
                             let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked
                                 as *mut zval;
-                            while _count_0 > 0 as uint32_t {
+                            while php_zend_type_core::value_is_positive(_count_0) {
                                 if !((zval_get_type(_z_0) as ::core::ffi::c_int
                                     == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                                     as ::core::ffi::c_long != 0)
@@ -9401,7 +9401,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -9586,7 +9586,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 let mut num_modvals: uint32_t = zend_hash_num_elements(
                     modification_values,
                 );
-                if num_modvals == 0 as uint32_t {
+                if php_zend_type_core::value_is_zero(num_modvals) {
                     zend_argument_value_error(
                         3 as uint32_t,
                         b"the value for option \"values\" must not be empty\0"
@@ -9641,7 +9641,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
         );
     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
     's_791: loop {
-        if !(_count_0 > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(_count_0)) {
             current_block = 8412687842335742373;
             break;
         }
@@ -9726,7 +9726,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                             ),
                     );
                 let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked as *mut zval;
-                while _count_1 > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count_1) {
                     if !((zval_get_type(_z_1) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0)
@@ -11336,7 +11336,7 @@ unsafe extern "C" fn php_ldap_do_rename(
         );
         return;
     }
-    if newparent_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(newparent_len) {
         newparent = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
@@ -11762,7 +11762,7 @@ unsafe extern "C" fn php_ldap_do_escape(
             as ::core::ffi::c_uchar;
         if *map.offset(v as isize) as ::core::ffi::c_int != 0
             || flags & PHP_LDAP_ESCAPE_DN as zend_long != 0
-                && (i == 0 as size_t || i.wrapping_add(1 as size_t) == valuelen)
+                && (php_zend_type_core::value_is_zero(i) || i.wrapping_add(1 as size_t) == valuelen)
                 && v as ::core::ffi::c_int == ' ' as i32
         {
             let fresh12 = p;
@@ -12206,7 +12206,7 @@ unsafe extern "C" fn php_ldap_exop(
     {
         return;
     }
-    if (*reqoid).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*reqoid).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -12246,7 +12246,7 @@ unsafe extern "C" fn php_ldap_exop(
                 rc = ldap_extended_operation_s(
                     (*ld).link,
                     &raw mut (*reqoid).val as *mut ::core::ffi::c_char,
-                    if lreqdata.bv_len > 0 as ber_len_t {
+                    if php_zend_type_core::value_is_positive(lreqdata.bv_len) {
                         &raw mut lreqdata
                     } else {
                         ::core::ptr::null_mut::<berval>()
@@ -12426,7 +12426,7 @@ unsafe extern "C" fn php_ldap_exop(
                 rc = ldap_extended_operation(
                     (*ld).link,
                     &raw mut (*reqoid).val as *mut ::core::ffi::c_char,
-                    if lreqdata.bv_len > 0 as ber_len_t {
+                    if php_zend_type_core::value_is_positive(lreqdata.bv_len) {
                         &raw mut lreqdata
                     } else {
                         ::core::ptr::null_mut::<berval>()
@@ -12566,12 +12566,12 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
     rc = ldap_passwd(
         (*ld).link,
         &raw mut luser,
-        if loldpw.bv_len > 0 as ber_len_t {
+        if php_zend_type_core::value_is_positive(loldpw.bv_len) {
             &raw mut loldpw
         } else {
             ::core::ptr::null_mut::<berval>()
         },
-        if lnewpw.bv_len > 0 as ber_len_t {
+        if php_zend_type_core::value_is_positive(lnewpw.bv_len) {
             &raw mut lnewpw
         } else {
             ::core::ptr::null_mut::<berval>()
@@ -12658,8 +12658,8 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
                             false_0 != 0,
                         );
                     }
-                    if lnewpw.bv_len == 0 as ber_len_t {
-                        if lgenpasswd.bv_len == 0 as ber_len_t {
+                    if php_zend_type_core::value_is_zero(lnewpw.bv_len) {
+                        if php_zend_type_core::value_is_zero(lgenpasswd.bv_len) {
                             let mut __z: *mut zval = return_value;
                             let mut __s: *mut zend_string = zend_empty_string
                                 as *mut zend_string;

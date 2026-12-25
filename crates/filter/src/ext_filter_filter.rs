@@ -3714,7 +3714,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -4059,7 +4059,7 @@ unsafe extern "C" fn php_filter_array_handler(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_1;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_1 = __z_1.offset(1);
@@ -4090,7 +4090,7 @@ unsafe extern "C" fn php_filter_array_handler(
                     );
                     return;
                 }
-                if (*arg_key).len == 0 as size_t {
+                if php_zend_type_core::value_is_zero((*arg_key).len) {
                     zend_argument_value_error(
                         2 as uint32_t,
                         b"cannot contain empty keys\0" as *const u8
@@ -5039,7 +5039,7 @@ pub unsafe extern "C" fn zif_filter_list(
         as usize)
         .wrapping_div(::core::mem::size_of::<filter_list_entry>() as usize)
         as ::core::ffi::c_int;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

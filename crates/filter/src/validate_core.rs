@@ -67,7 +67,7 @@ pub fn validate_mac(input: &[u8], exp_separator: Option<u8>) -> bool {
 /// reproduced via the full slice plus a 0 fallback.
 pub fn validate_domain(domain: &[u8], hostname: bool, is_alnum: impl Fn(u8) -> bool) -> bool {
     let mut l = domain.len();
-    if l > 0 && domain[l - 1] == b'.' {
+    if php_zend_type_core::value_is_positive(l) && domain[l - 1] == b'.' {
         l -= 1;
     }
     if l > 253 {
@@ -192,7 +192,7 @@ pub fn validate_ipv6(s: &[u8], ip: Option<&mut [i32; 8]>) -> bool {
     let mut end = s.len();
     if let Some(dot) = s.iter().position(|&c| c == b'.') {
         let mut p = dot;
-        while p > 0 && s[p - 1] != b':' {
+        while php_zend_type_core::value_is_positive(p) && s[p - 1] != b':' {
             p -= 1;
         }
         if !validate_ipv4(&s[p..], &mut ip4elm) {
@@ -216,7 +216,7 @@ pub fn validate_ipv6(s: &[u8], ip: Option<&mut [i32; 8]>) -> bool {
                 return false;
             }
             if s[idx] == b':' {
-                if compressed_pos >= 0 {
+                if php_zend_type_core::value_is_nonnegative(compressed_pos) {
                     return false;
                 }
                 if let Some(a) = ip.as_deref_mut() {
@@ -271,7 +271,7 @@ pub fn validate_ipv6(s: &[u8], ip: Option<&mut [i32; 8]>) -> bool {
             a[5] = 0xffff;
             a[6] = 256 * ip4elm[0] + ip4elm[1];
             a[7] = 256 * ip4elm[2] + ip4elm[3];
-        } else if compressed_pos >= 0 && blocks <= 8 {
+        } else if php_zend_type_core::value_is_nonnegative(compressed_pos) && blocks <= 8 {
             let offset = 8 - blocks;
             let mut i = 7;
             while i > compressed_pos + offset {
@@ -285,7 +285,7 @@ pub fn validate_ipv6(s: &[u8], ip: Option<&mut [i32; 8]>) -> bool {
             }
         }
     }
-    (compressed_pos >= 0 && blocks <= 8) || blocks == 8
+    (php_zend_type_core::value_is_nonnegative(compressed_pos) && blocks <= 8) || blocks == 8
 }
 
 /// ipv4_get_status_flags core (range tables verbatim).

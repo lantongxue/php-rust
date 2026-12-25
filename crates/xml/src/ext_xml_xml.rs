@@ -5447,7 +5447,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         let mut _z: *mut zval = ((*__ht).c2rust_unnamed.arPacked
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
-        while _idx > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_idx) {
             _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
             if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6103,7 +6103,7 @@ unsafe extern "C" fn php_xml_parser_create_impl(
         return;
     }
     if php_zend_type_core::ptr_is_present(encoding_param.is_null()) {
-        if (*encoding_param).len == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*encoding_param).len) {
             encoding = xml_globals.default_encoding;
             auto_detect = 1 as ::core::ffi::c_int;
         } else if (*encoding_param).len
@@ -6199,7 +6199,7 @@ unsafe extern "C" fn php_xml_check_string_method_arg(
     mut method_name: *mut zend_string,
     parser_handler_fcc: *mut zend_fcall_info_cache,
 ) -> bool {
-    if (*method_name).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*method_name).len) {
         return true_0 != 0;
     }
     if php_zend_type_core::ptr_is_absent(object.is_null()) {
@@ -6845,7 +6845,7 @@ unsafe extern "C" fn php_xml_set_handler_parse_callable(
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         *parser = xml_parser_from_obj((*pind).value.obj as *mut zend_object);
-        if !(handler_fci.size != 0 as size_t) {
+        if !(php_zend_type_core::value_is_nonzero(handler_fci.size)) {
             return;
         }
         memcpy(
@@ -7611,7 +7611,7 @@ pub unsafe extern "C" fn zif_xml_parser_set_option(
         }
         3 => {
             let mut value_long: zend_long = zval_get_long(value);
-            if value_long < 0 as zend_long || value_long > INT_MAX as zend_long {
+            if php_zend_type_core::value_is_negative(value_long) || value_long > INT_MAX as zend_long {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,

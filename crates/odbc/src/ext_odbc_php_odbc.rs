@@ -3199,7 +3199,7 @@ unsafe extern "C" fn zend_memnistr(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
@@ -3220,7 +3220,7 @@ unsafe extern "C" fn zend_memnistr(
         ::core::ffi::c_char,
     >();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
-        let mut upper_search_length: size_t = (if needle_len == 1 as size_t
+        let mut upper_search_length: size_t = (if php_zend_type_core::value_is_one(needle_len)
             && php_zend_type_core::ptr_is_present(p_lower.is_null())
         {
             p_lower.offset_from(haystack) as ::core::ffi::c_long
@@ -3240,7 +3240,7 @@ unsafe extern "C" fn zend_memnistr(
     } else {
         p_upper
     };
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return p;
     }
     let needle_end_lower: ::core::ffi::c_char = zend_tolower_map[*needle
@@ -3863,7 +3863,7 @@ unsafe extern "C" fn close_results_with_connection(mut conn: *mut odbc_connectio
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -4478,7 +4478,7 @@ pub unsafe extern "C" fn odbc_bindcols(mut result: *mut odbc_result) {
                     }
                 }
                 if (*(*result).values.offset(i as isize)).coltype
-                    == SQL_WVARCHAR as SQLLEN && displaysize == 0 as SQLLEN
+                    == SQL_WVARCHAR as SQLLEN && php_zend_type_core::value_is_zero(displaysize)
                 {
                     (*(*result).values.offset(i as isize)).coltype = SQL_WLONGVARCHAR
                         as SQLLEN;
@@ -4486,7 +4486,7 @@ pub unsafe extern "C" fn odbc_bindcols(mut result: *mut odbc_result) {
                     *fresh4 = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 } else if SQL_VARCHAR as SQLLEN
                     == (*(*result).values.offset(i as isize)).coltype
-                    && displaysize == 0 as SQLLEN
+                    && php_zend_type_core::value_is_zero(displaysize)
                 {
                     (*(*result).values.offset(i as isize)).coltype = SQL_LONGVARCHAR
                         as SQLLEN;
@@ -4772,7 +4772,7 @@ pub unsafe extern "C" fn zif_odbc_close_all(
     mut return_value: *mut zval,
 ) {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -4795,7 +4795,7 @@ pub unsafe extern "C" fn zif_odbc_close_all(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -5071,7 +5071,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -5838,7 +5838,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
         return;
     }
     if php_zend_type_core::value_is_nonzero((*result).fetch_abs) {
-        if !pv_row_is_null && pv_row > 0 as zend_long {
+        if !pv_row_is_null && php_zend_type_core::value_is_positive(pv_row) {
             rc = SQLExtendedFetch(
                 (*result).stmt as SQLHSTMT,
                 SQL_FETCH_ABSOLUTE as SQLUSMALLINT,
@@ -5884,7 +5884,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if !pv_row_is_null && pv_row > 0 as zend_long && php_zend_type_core::value_is_nonzero((*result).fetch_abs) {
+    if !pv_row_is_null && php_zend_type_core::value_is_positive(pv_row) && php_zend_type_core::value_is_nonzero((*result).fetch_abs) {
         (*result).fetched = pv_row as SQLLEN as ::core::ffi::c_int;
     } else {
         (*result).fetched += 1;
@@ -5954,7 +5954,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
                         == SQL_LONGVARCHAR as SQLLEN
                     || (*(*result).values.offset(i as isize)).coltype
                         == SQL_WLONGVARCHAR as SQLLEN)
-                    && (*result).longreadlen <= 0 as zend_long
+                    && php_zend_type_core::value_is_nonpositive((*result).longreadlen)
                 {
                     let mut __z_1: *mut zval = &raw mut tmp;
                     let mut __s_0: *mut zend_string = zend_empty_string
@@ -6278,7 +6278,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
         return;
     }
     if php_zend_type_core::value_is_nonzero((*result).fetch_abs) {
-        if !pv_row_is_null && pv_row > 0 as zend_long {
+        if !pv_row_is_null && php_zend_type_core::value_is_positive(pv_row) {
             rc = SQLExtendedFetch(
                 (*result).stmt as SQLHSTMT,
                 SQL_FETCH_ABSOLUTE as SQLUSMALLINT,
@@ -6312,7 +6312,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !pv_row_is_null && pv_row > 0 as zend_long && php_zend_type_core::value_is_nonzero((*result).fetch_abs) {
+    if !pv_row_is_null && php_zend_type_core::value_is_positive(pv_row) && php_zend_type_core::value_is_nonzero((*result).fetch_abs) {
         (*result).fetched = pv_row as SQLLEN as ::core::ffi::c_int;
     } else {
         (*result).fetched += 1;
@@ -6382,7 +6382,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
                         == SQL_LONGVARCHAR as SQLLEN
                     || (*(*result).values.offset(i as isize)).coltype
                         == SQL_WLONGVARCHAR as SQLLEN)
-                    && (*result).longreadlen <= 0 as zend_long
+                    && php_zend_type_core::value_is_nonpositive((*result).longreadlen)
                 {
                     let mut __z_0: *mut zval = &raw mut tmp;
                     let mut __s_0: *mut zend_string = zend_empty_string
@@ -6997,7 +6997,7 @@ pub unsafe extern "C" fn zif_odbc_result(
                 || (*(*result).values.offset(field_ind as isize)).coltype
                     == SQL_WLONGVARCHAR as SQLLEN
             {
-                if (*result).longreadlen <= 0 as zend_long {
+                if php_zend_type_core::value_is_nonpositive((*result).longreadlen) {
                     current_block_252 = 5583171084533732733;
                 } else {
                     fieldsize = (*result).longreadlen as SQLLEN;
@@ -7022,7 +7022,7 @@ pub unsafe extern "C" fn zif_odbc_result(
             match current_block_252 {
                 5583171084533732733 => {}
                 _ => {
-                    fieldsize = (if (*result).longreadlen <= 0 as zend_long {
+                    fieldsize = (if php_zend_type_core::value_is_nonpositive((*result).longreadlen) {
                         4096 as zend_long
                     } else {
                         (*result).longreadlen
@@ -7411,7 +7411,7 @@ pub unsafe extern "C" fn zif_odbc_result_all(
                             == SQL_LONGVARCHAR as SQLLEN
                         || (*(*result).values.offset(i as isize)).coltype
                             == SQL_WLONGVARCHAR as SQLLEN)
-                        && (*result).longreadlen <= 0 as zend_long
+                        && php_zend_type_core::value_is_nonpositive((*result).longreadlen)
                     {
                         php_printf(
                             b"<td>Not printable</td>\0" as *const u8
@@ -7750,7 +7750,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
             || use_pwd_arg as ::core::ffi::c_int != 0
         {
             let mut base_len: size_t = db_len;
-            if base_len > 0 as size_t
+            if php_zend_type_core::value_is_positive(base_len)
                 && *db.offset(base_len.wrapping_sub(1 as size_t) as isize)
                     as ::core::ffi::c_int == ';' as i32
             {
@@ -9296,7 +9296,7 @@ pub unsafe extern "C" fn zif_odbc_tables(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(schema.is_null()) && schema_len == 0 as size_t && php_zend_type_core::ptr_is_present(table.is_null())
+    if php_zend_type_core::ptr_is_present(schema.is_null()) && php_zend_type_core::value_is_zero(schema_len) && php_zend_type_core::ptr_is_present(table.is_null())
         && php_zend_type_core::value_is_nonzero(table_len)
     {
         schema = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -9433,7 +9433,7 @@ pub unsafe extern "C" fn zif_odbc_columns(
         return;
     }
     if php_zend_type_core::ptr_is_present(table.is_null()) && php_zend_type_core::value_is_nonzero(table_len) && php_zend_type_core::ptr_is_present(schema.is_null())
-        && schema_len == 0 as size_t
+        && php_zend_type_core::value_is_zero(schema_len)
     {
         schema = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }

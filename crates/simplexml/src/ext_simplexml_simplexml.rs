@@ -2592,7 +2592,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
         return zend_one_char_string[*str as zend_uchar as usize]
@@ -2947,7 +2947,7 @@ unsafe extern "C" fn sxe_get_element_by_offset(
     if (*sxe).iter.type_0 as ::core::ffi::c_uint
         == SXE_ITER_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if offset == 0 as zend_long {
+        if php_zend_type_core::value_is_zero(offset) {
             if php_zend_type_core::ptr_is_present(cnt.is_null()) {
                 *cnt = 0 as zend_long;
             }
@@ -2956,7 +2956,7 @@ unsafe extern "C" fn sxe_get_element_by_offset(
             return ::core::ptr::null_mut::<xmlNode>()
         }
     }
-    while php_zend_type_core::ptr_is_present(node.is_null()) && (offset < 0 as zend_long || nodendx <= offset) {
+    while php_zend_type_core::ptr_is_present(node.is_null()) && (php_zend_type_core::value_is_negative(offset) || nodendx <= offset) {
         if (*node).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             && match_ns(node, (*sxe).iter.nsprefix, (*sxe).iter.isprefix) != 0
@@ -3266,7 +3266,7 @@ unsafe extern "C" fn sxe_prop_dim_read(
                 if (*sxe).iter.type_0 as ::core::ffi::c_uint
                     == SXE_ITER_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    if php_zend_type_core::ptr_is_present(member.is_null()) && (*member).value.lval != 0 as zend_long {
+                    if php_zend_type_core::ptr_is_present(member.is_null()) && php_zend_type_core::value_is_nonzero((*member).value.lval) {
                         node = ::core::ptr::null_mut::<xmlNode>();
                         appendable = false_0 != 0;
                     }
@@ -3292,7 +3292,7 @@ unsafe extern "C" fn sxe_prop_dim_read(
                     );
                 } else if type_0 == BP_VAR_W || type_0 == BP_VAR_RW {
                     if php_zend_type_core::ptr_is_present(member.is_null())
-                        && ((*member).value.lval < 0 as zend_long
+                        && (php_zend_type_core::value_is_negative((*member).value.lval)
                             || cnt < (*member).value.lval)
                     {
                         php_error_docref(
@@ -3306,7 +3306,7 @@ unsafe extern "C" fn sxe_prop_dim_read(
                         );
                     }
                     if appendable as ::core::ffi::c_int != 0
-                        && (php_zend_type_core::ptr_is_absent(member.is_null()) || (*member).value.lval >= 0 as zend_long)
+                        && (php_zend_type_core::ptr_is_absent(member.is_null()) || php_zend_type_core::value_is_nonnegative((*member).value.lval))
                     {
                         node = xmlNewTextChild(
                             (*mynode).parent as xmlNodePtr,
@@ -3681,7 +3681,7 @@ unsafe extern "C" fn sxe_prop_dim_write(
             } else if (*sxe).iter.type_0 as ::core::ffi::c_uint
                 == SXE_ITER_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                if php_zend_type_core::ptr_is_present(member.is_null()) && (*member).value.lval != 0 as zend_long {
+                if php_zend_type_core::ptr_is_present(member.is_null()) && php_zend_type_core::value_is_nonzero((*member).value.lval) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -3794,7 +3794,7 @@ unsafe extern "C" fn sxe_prop_dim_write(
                         || zval_get_type(member) as ::core::ffi::c_int == IS_LONG
                     {
                         if php_zend_type_core::ptr_is_present(member.is_null())
-                            && ((*member).value.lval < 0 as zend_long
+                            && (php_zend_type_core::value_is_negative((*member).value.lval)
                                 || cnt < (*member).value.lval)
                         {
                             php_error_docref(
@@ -3807,7 +3807,7 @@ unsafe extern "C" fn sxe_prop_dim_write(
                                 cnt,
                             );
                         }
-                        if php_zend_type_core::ptr_is_present(member.is_null()) && (*member).value.lval < 0 as zend_long {
+                        if php_zend_type_core::ptr_is_present(member.is_null()) && php_zend_type_core::value_is_negative((*member).value.lval) {
                             value = &raw mut executor_globals.error_zval;
                         } else {
                             newnode = xmlNewTextChild(
@@ -5083,7 +5083,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5844,7 +5844,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_getName(
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut namelen: ::core::ffi::c_int = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5982,7 +5982,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_addChild(
     {
         return;
     }
-    if qname_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(qname_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -6032,7 +6032,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_addChild(
         value as *mut xmlChar,
     );
     if php_zend_type_core::ptr_is_present(nsuri.is_null()) {
-        if nsuri_len == 0 as size_t {
+        if php_zend_type_core::value_is_zero(nsuri_len) {
             (*newnode).ns = ::core::ptr::null_mut::<xmlNs>();
             nsptr = xmlNewNs(newnode, nsuri as *mut xmlChar, prefix);
         } else {
@@ -6103,7 +6103,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_addAttribute(
     {
         return;
     }
-    if qname_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(qname_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -6137,7 +6137,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_addAttribute(
     localname = xmlSplitQName2(qname as *mut xmlChar, &raw mut prefix);
     let mut free_localname: bool = php_zend_type_core::ptr_is_present(localname.is_null());
     if !free_localname {
-        if nsuri_len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(nsuri_len) {
             if php_zend_type_core::ptr_is_present(prefix.is_null()) {
                 xmlFree
                     .expect(
@@ -6313,7 +6313,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6393,7 +6393,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_count(
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6413,7 +6413,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6436,7 +6436,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_valid(
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6463,7 +6463,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_current(
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6512,7 +6512,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_key(
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6552,7 +6552,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6577,7 +6577,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_hasChildren(
     );
     let mut child: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -6634,7 +6634,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_getChildren(
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

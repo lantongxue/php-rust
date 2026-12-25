@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn php_filter_string(
         1 as ::core::ffi::c_int != 0,
     );
     (*(*value).value.str_0).len = new_len;
-    if new_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(new_len) {
         zval_ptr_dtor(value as *mut zval);
         if flags & FILTER_FLAG_EMPTY_STRING_NULL as zend_long != 0 {
             (*value).u1.type_info = IS_NULL as uint32_t;
@@ -2670,7 +2670,7 @@ pub unsafe extern "C" fn php_filter_unsafe_raw(
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
-    if flags != 0 as zend_long && (*(*value).value.str_0).len > 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(flags) && (*(*value).value.str_0).len > 0 as size_t {
         let mut enc: [::core::ffi::c_uchar; 256] = [
             0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
             0,
