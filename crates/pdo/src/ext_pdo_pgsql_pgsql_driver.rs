@@ -3628,7 +3628,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
         ::core::ffi::c_char,
     >();
     if (i == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        tmp = (if persistent != 0 {
+        tmp = (if php_zend_type_core::value_is_nonzero(persistent) {
             __zend_malloc(1 as size_t)
         } else if 0 != 0 {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -3720,7 +3720,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
         i = i.wrapping_sub(1);
     }
     i = i.wrapping_add(1);
-    tmp = (if persistent != 0 {
+    tmp = (if php_zend_type_core::value_is_nonzero(persistent) {
         __zend_malloc(i.wrapping_add(1 as size_t))
     } else if 0 != 0 {
         if i.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -3924,7 +3924,7 @@ unsafe extern "C" fn pdo_pgsql_fetch_error_func(
 ) {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut einfo: *mut pdo_pgsql_error_info = &raw mut (*H).einfo;
-    if (*einfo).errcode != 0 {
+    if php_zend_type_core::value_is_nonzero((*einfo).errcode) {
         add_next_index_long(info, (*einfo).errcode as zend_long);
     } else {
         add_next_index_null(info);
@@ -3976,7 +3976,7 @@ unsafe extern "C" fn pgsql_lob_close(
         (*self_0).dbh.value.obj as *mut zend_object,
     ))
         .driver_data as *mut pdo_pgsql_db_handle;
-    if close_handle != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
         lo_close((*self_0).conn, (*self_0).lfd);
     }
     zend_hash_index_del((*H).lob_streams, (*(*stream).res).handle as zend_ulong);
@@ -4192,11 +4192,11 @@ unsafe extern "C" fn pgsql_handle_preparer(
             php_zend_type_core::ptr_is_present(val.is_null())
         } && pdo_get_long_param(&raw mut lval, val) as ::core::ffi::c_int != 0
     {
-        (lval == 0) as ::core::ffi::c_int
+        (php_zend_type_core::value_is_zero(lval)) as ::core::ffi::c_int
     } else {
         (*H).default_fetching_laziness as ::core::ffi::c_int
     } != 0;
-    if scrollable != 0 {
+    if php_zend_type_core::value_is_nonzero(scrollable) {
         (*S).is_unbuffered = false_0 != 0;
         if php_zend_type_core::ptr_is_present((*S).cursor_name.is_null()) {
             _efree((*S).cursor_name as *mut ::core::ffi::c_void);
@@ -4230,7 +4230,7 @@ unsafe extern "C" fn pgsql_handle_preparer(
         emulate = (*H).emulate_prepares as ::core::ffi::c_int;
         execute_only = (*H).disable_prepares as ::core::ffi::c_int;
     }
-    if emulate != 0 {
+    if php_zend_type_core::value_is_nonzero(emulate) {
         (*stmt)
             .set_supports_placeholders(
                 PDO_PLACEHOLDER_NONE as ::core::ffi::c_int as uint16_t as uint16_t,
@@ -4255,7 +4255,7 @@ unsafe extern "C" fn pgsql_handle_preparer(
     } else {
         (*S).query = zend_string_copy(sql as *mut zend_string) as *mut zend_string;
     }
-    if emulate == 0 && execute_only == 0 {
+    if php_zend_type_core::value_is_zero(emulate) && php_zend_type_core::value_is_zero(execute_only) {
         (*H).stmt_counter = (*H).stmt_counter.wrapping_add(1);
         zend_spprintf(
             &raw mut (*S).stmt_name,
@@ -4445,7 +4445,7 @@ unsafe extern "C" fn pgsql_handle_quoter(
                 (*unquoted).len,
                 &raw mut err,
             );
-            if err != 0 {
+            if php_zend_type_core::value_is_nonzero(err) {
                 _efree(quoted as *mut ::core::ffi::c_void);
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -4800,10 +4800,10 @@ unsafe extern "C" fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
         b"ROLLBACK\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     ) as ::core::ffi::c_int;
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         pdo_pgsql_close_lob_streams(dbh);
     }
-    return ret != 0;
+    return php_zend_type_core::value_is_nonzero(ret);
 }
 unsafe extern "C" fn _pdo_pgsql_send_copy_data(
     mut H: *mut pdo_pgsql_db_handle,
@@ -5114,12 +5114,12 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                 as *const ::core::ffi::c_char,
             table_name,
             pg_fields,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -5132,12 +5132,12 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
             b"COPY %s FROM STDIN WITH DELIMITER E'%c' NULL AS E'%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             table_name,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -5336,7 +5336,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
         {
             pdo_handle_error(dbh, ::core::ptr::null_mut::<pdo_stmt_t>());
         }
-        (*return_value).u1.type_info = (if command_failed == 0 {
+        (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(command_failed) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -5479,12 +5479,12 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
                 as *const ::core::ffi::c_char,
             table_name,
             pg_fields,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -5497,12 +5497,12 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
             b"COPY %s FROM STDIN WITH DELIMITER E'%c' NULL AS E'%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             table_name,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -5624,7 +5624,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         {
             pdo_handle_error(dbh, ::core::ptr::null_mut::<pdo_stmt_t>());
         }
-        (*return_value).u1.type_info = (if command_failed == 0 {
+        (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(command_failed) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -5777,12 +5777,12 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
                 as *const ::core::ffi::c_char,
             table_name,
             pg_fields,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -5795,12 +5795,12 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
             b"COPY %s TO STDIN WITH DELIMITER E'%c' NULL AS E'%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             table_name,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -6004,12 +6004,12 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
                 as *const ::core::ffi::c_char,
             table_name,
             pg_fields,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -6022,12 +6022,12 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
             b"COPY %s TO STDIN WITH DELIMITER E'%c' NULL AS E'%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             table_name,
-            if pg_delim_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_delim_len) {
                 *pg_delim as ::core::ffi::c_int
             } else {
                 '\t' as i32
             },
-            if pg_null_as_len != 0 {
+            if php_zend_type_core::value_is_nonzero(pg_null_as_len) {
                 pg_null_as as *const ::core::ffi::c_char
             } else {
                 b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char
@@ -6487,7 +6487,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
         return;
     }
     pgsql_notify = PQnotifies((*H).server);
-    if ms_timeout != 0 && php_zend_type_core::ptr_is_absent(pgsql_notify.is_null()) {
+    if php_zend_type_core::value_is_nonzero(ms_timeout) && php_zend_type_core::ptr_is_absent(pgsql_notify.is_null()) {
         php_pollfd_for_ms(
             PQsocket((*H).server) as php_socket_t,
             PHP_POLLREADABLE,
@@ -7144,7 +7144,7 @@ unsafe extern "C" fn pdo_pgsql_handle_factory(
         ret = 1 as ::core::ffi::c_int;
     }
     (*dbh).methods = &raw const pgsql_methods;
-    if ret == 0 {
+    if php_zend_type_core::value_is_zero(ret) {
         pgsql_handle_closer(dbh);
     }
     return ret;

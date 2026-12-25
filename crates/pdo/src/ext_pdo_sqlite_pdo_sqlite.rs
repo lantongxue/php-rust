@@ -3331,7 +3331,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_read(
             .wrapping_sub((*sqlite3_stream).position);
         (*stream).set_eof(1 as uint16_t as uint16_t);
     }
-    if count != 0 {
+    if php_zend_type_core::value_is_nonzero(count) {
         if sqlite3_blob_read(
             (*sqlite3_stream).blob,
             buf as *mut ::core::ffi::c_void,
@@ -3853,7 +3853,7 @@ unsafe extern "C" fn php_sqlite_collation_callback(
             zval_ptr_dtor(&raw mut retval);
             return FAILURE as ::core::ffi::c_int;
         }
-        ret = if retval.value.lval != 0 {
+        ret = if php_zend_type_core::value_is_nonzero(retval.value.lval) {
             if retval.value.lval < 0 as zend_long {
                 -(1 as ::core::ffi::c_int)
             } else {

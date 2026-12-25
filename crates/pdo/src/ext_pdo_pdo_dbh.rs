@@ -3772,7 +3772,7 @@ pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mu
             );
         }
     }
-    if native_code != 0 && php_zend_type_core::ptr_is_present(supp.is_null()) {
+    if php_zend_type_core::value_is_nonzero(native_code) && php_zend_type_core::ptr_is_present(supp.is_null()) {
         message = zend_strpprintf(
             0 as size_t,
             b"SQLSTATE[%s]: %s: %ld %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4505,7 +4505,7 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
             zend_string_release_ex(hash_key as *mut zend_string, false_0 != 0);
         }
     }
-    if call_factory != 0 {
+    if php_zend_type_core::value_is_nonzero(call_factory) {
         (*dbh).data_source_len = strlen(colon.offset(1 as ::core::ffi::c_int as isize));
         (*dbh).data_source = (if is_persistent as ::core::ffi::c_int != 0 {
             __zend_strdup(colon.offset(1 as ::core::ffi::c_int as isize))
@@ -4559,7 +4559,7 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
         pdo_exception_ce as *mut zend_class_entry,
         &raw mut zeh,
     );
-    if !(call_factory == 0) {
+    if !(php_zend_type_core::value_is_zero(call_factory)) {
         if (*driver)
             .db_handle_factory
             .expect("non-null function pointer")(dbh, options)
@@ -6787,7 +6787,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
         ) as *mut zend_string;
         func.scope = pdo_dbh_ce;
         func.prototype = ::core::ptr::null_mut::<zend_function>();
-        func.run_time_cache__ptr = (if rt_cache_size != 0 {
+        func.run_time_cache__ptr = (if php_zend_type_core::value_is_nonzero(rt_cache_size) {
             if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                 __zend_calloc(rt_cache_size, 1 as size_t)
             } else {
@@ -6798,7 +6798,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
         }) as *mut *mut ::core::ffi::c_void;
         func.T = (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
             as ::core::ffi::c_int as uint32_t;
-        if (*funcs).flags != 0 {
+        if php_zend_type_core::value_is_nonzero((*funcs).flags) {
             func.fn_flags = (*funcs).flags | ZEND_ACC_NEVER_CACHE as uint32_t;
         } else {
             func.fn_flags = (ZEND_ACC_PUBLIC | ZEND_ACC_NEVER_CACHE) as uint32_t;
@@ -7129,7 +7129,7 @@ unsafe extern "C" fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool
     if (*dbh).is_persistent() {
         if !free_persistent && {
             (*dbh).refcount = (*dbh).refcount.wrapping_sub(1);
-            (*dbh).refcount != 0
+            php_zend_type_core::value_is_nonzero((*dbh).refcount)
         } {
             return;
         }

@@ -3240,7 +3240,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
     }
     (*dbh).methods = &raw const dblib_methods;
     (*dbh).driver_data = H as *mut ::core::ffi::c_void;
-    if ret == 0 {
+    if php_zend_type_core::value_is_zero(ret) {
         zend_throw_exception_ex(
             php_pdo_get_exception(),
             dblib_globals.err.dberr as zend_long,

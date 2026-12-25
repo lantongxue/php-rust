@@ -4633,7 +4633,7 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
             }
             (*stmt).set_executed(1 as uint16_t as uint16_t);
         }
-        if ret != 0 && !dispatch_param_event(stmt, PDO_PARAM_EVT_EXEC_POST) {
+        if php_zend_type_core::value_is_nonzero(ret) && !dispatch_param_event(stmt, PDO_PARAM_EVT_EXEC_POST) {
             if strcmp(
                 &raw mut (*stmt).error_code as *mut ::core::ffi::c_char,
                 PDO_ERR_NONE.as_ptr(),
@@ -4644,7 +4644,7 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        (*return_value).u1.type_info = (if ret != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+        (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ret) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         return;
     }
     if strcmp(
@@ -4987,7 +4987,7 @@ unsafe extern "C" fn do_fetch(
                 1 as ::core::ffi::c_int,
                 ::core::ptr::null_mut::<pdo_param_type>(),
             );
-        } else if flags as ::core::ffi::c_uint == PDO_FETCH_GROUP && colno != 0 {
+        } else if flags as ::core::ffi::c_uint == PDO_FETCH_GROUP && php_zend_type_core::value_is_nonzero(colno) {
             fetch_value(
                 stmt,
                 return_value,
@@ -6755,7 +6755,7 @@ unsafe extern "C" fn register_bound_param(
     if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
         zend_gc_addref(&raw mut (*_gc_0).gc);
     }
-    if !really_register_bound_param(&raw mut param, stmt, is_param != 0) {
+    if !really_register_bound_param(&raw mut param, stmt, php_zend_type_core::value_is_nonzero(is_param)) {
         if !(zval_get_type(&raw mut param.parameter) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(&raw mut param.parameter);
         }
@@ -6963,7 +6963,7 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
     if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
-    if !really_register_bound_param(&raw mut param, stmt, TRUE != 0) {
+    if !really_register_bound_param(&raw mut param, stmt, php_zend_type_core::value_is_nonzero(TRUE)) {
         if !(zval_get_type(&raw mut param.parameter) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(&raw mut param.parameter);
             param.parameter.u1.type_info = IS_UNDEF as uint32_t;
@@ -8841,7 +8841,7 @@ pub unsafe extern "C" fn pdo_stmt_iter_get(
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -9065,7 +9065,7 @@ unsafe extern "C" fn row_prop_exists(
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         return false_0;
     }
-    let mut res: bool = if check_empty != 0 {
+    let mut res: bool = if php_zend_type_core::value_is_nonzero(check_empty) {
         i_zend_is_true(retval) as ::core::ffi::c_int
     } else {
         (zval_get_type(&raw mut tmp_val) as ::core::ffi::c_int != IS_NULL) as ::core::ffi::c_int
@@ -9082,7 +9082,7 @@ unsafe extern "C" fn row_dim_exists(
         let mut row: *mut pdo_row_t = php_pdo_row_fetch_object(object);
         let mut stmt: *mut pdo_stmt_t = (*row).stmt;
         let mut column: zend_long = (*offset).value.lval;
-        if check_empty == 0 {
+        if php_zend_type_core::value_is_zero(check_empty) {
             return (column >= 0 as zend_long && column < (*stmt).column_count as zend_long)
                 as ::core::ffi::c_int;
         }

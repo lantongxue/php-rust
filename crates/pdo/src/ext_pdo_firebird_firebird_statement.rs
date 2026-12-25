@@ -3130,7 +3130,7 @@ unsafe extern "C" fn pdo_firebird_stmt_execute(
         ) != 0)
     {
         (*S).set_cursor_open(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-        if (*S).out_sqlda.sqld != 0 {
+        if php_zend_type_core::value_is_nonzero((*S).out_sqlda.sqld) {
             let mut i: ::core::ffi::c_uint = 0;
             i = 0 as ::core::ffi::c_uint;
             while i < (*S).out_sqlda.sqld as ::core::ffi::c_uint {
@@ -3298,7 +3298,7 @@ unsafe extern "C" fn pdo_firebird_stmt_execute(
                                 );
                             (*S)
                                 .set_exhausted(
-                                    ((*S).out_sqlda.sqln == 0) as ::core::ffi::c_int
+                                    (php_zend_type_core::value_is_zero((*S).out_sqlda.sqln)) as ::core::ffi::c_int
                                         as ::core::ffi::c_uint as ::core::ffi::c_uint,
                                 );
                             return 1 as ::core::ffi::c_int;
@@ -3580,7 +3580,7 @@ unsafe extern "C" fn php_firebird_fetch_blob(
         match current_block {
             8135934515610815237 => {}
             _ => {
-                if len != 0 {
+                if php_zend_type_core::value_is_nonzero(len) {
                     let mut cur_len: zend_ulong = 0;
                     let mut seg_len: ::core::ffi::c_ushort = 0;
                     let mut stat: ISC_STATUS = 0;
@@ -3595,7 +3595,7 @@ unsafe extern "C" fn php_firebird_fetch_blob(
                             as *mut zend_string;
                         stat = 0 as ISC_STATUS;
                         cur_len = stat as zend_ulong;
-                        while (stat == 0 || stat == isc_segment as ISC_STATUS)
+                        while (php_zend_type_core::value_is_zero(stat) || stat == isc_segment as ISC_STATUS)
                             && cur_len < len as zend_ulong
                         {
                             let mut chunk_size: ::core::ffi::c_ushort = (if len
@@ -4070,7 +4070,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
     mut event_type: pdo_param_event,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
-    let mut sqlda: *mut XSQLDA = if (*param).is_param != 0 {
+    let mut sqlda: *mut XSQLDA = if php_zend_type_core::value_is_nonzero((*param).is_param) {
         (*S).in_sqlda
     } else {
         &raw mut (*S).out_sqlda
@@ -4094,7 +4094,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if (*param).is_param != 0
+    if php_zend_type_core::value_is_nonzero((*param).is_param)
         && (*param).paramno == -(1 as ::core::ffi::c_int) as zend_long
     {
         let mut index: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4156,7 +4156,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
     let mut parameter: *mut zval = ::core::ptr::null_mut::<zval>();
     match event_type as ::core::ffi::c_uint {
         0 => {
-            if (*param).is_param != 0 {
+            if php_zend_type_core::value_is_nonzero((*param).is_param) {
                 if php_zend_type_core::ptr_is_present((*var).sqlind.is_null()) {
                     _efree((*var).sqlind as *mut ::core::ffi::c_void);
                 }
@@ -4476,7 +4476,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
             }
         }
         2 => {
-            if !((*param).is_param == 0) {
+            if !(php_zend_type_core::value_is_zero((*param).is_param)) {
                 *(*var).sqlind = 0 as ISC_SHORT;
                 if zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int
                     == IS_REFERENCE
@@ -4740,7 +4740,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                                 }
                                 _ => {}
                             }
-                            if force_null == 0 {
+                            if php_zend_type_core::value_is_zero(force_null) {
                                 (*var).sqltype = (SQL_TEXT
                                     | (*var).sqltype as ::core::ffi::c_int
                                         & 1 as ::core::ffi::c_int) as ISC_SHORT;
@@ -4802,7 +4802,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
             if (*param).paramno == -(1 as ::core::ffi::c_int) as zend_long {
                 return 0 as ::core::ffi::c_int;
             }
-            if !((*param).is_param != 0) {
+            if !(php_zend_type_core::value_is_nonzero((*param).is_param)) {
                 if zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int
                     == IS_REFERENCE
                 {

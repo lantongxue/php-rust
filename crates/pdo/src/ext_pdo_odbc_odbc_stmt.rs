@@ -3427,7 +3427,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
     let mut precision: SQLUINTEGER = 0 as SQLUINTEGER;
     let mut P: *mut pdo_odbc_param = ::core::ptr::null_mut::<pdo_odbc_param>();
     let mut parameter: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (*param).is_param != 0 {
+    if php_zend_type_core::value_is_nonzero((*param).is_param) {
         match event_type as ::core::ffi::c_uint {
             1 => {
                 P = (*param).driver_data as *mut pdo_odbc_param;
@@ -4965,7 +4965,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     let mut C: *mut pdo_odbc_column = (*S).cols.offset(colno as isize)
         as *mut pdo_odbc_column;
-    if (*C).is_long != 0 {
+    if php_zend_type_core::value_is_nonzero((*C).is_long) {
         let mut orig_fetched_len: SQLINTEGER = SQL_NULL_DATA as SQLINTEGER;
         let mut rc: RETCODE = 0;
         rc = SQLGetData(
@@ -5178,7 +5178,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                 return 1 as ::core::ffi::c_int;
             } else if (*C).fetched_len >= 0 as SQLINTEGER {
                 let mut data_len: SQLINTEGER = (*C).fetched_len;
-                if (*C).is_long == 0 {
+                if php_zend_type_core::value_is_zero((*C).is_long) {
                     let mut max_len: SQLINTEGER = if (*C).is_unicode()
                         as ::core::ffi::c_int != 0
                     {

@@ -4074,7 +4074,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
         b"event = %s\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         pdo_param_event_names[event_type as usize],
     );
-    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) && (*param).is_param != 0 {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) && php_zend_type_core::value_is_nonzero((*param).is_param) {
         match event_type as ::core::ffi::c_uint {
             0 => {
                 if (*param).paramno < 0 as zend_long

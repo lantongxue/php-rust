@@ -2443,7 +2443,7 @@ pub unsafe extern "C" fn php_pdo_parse_data_source(
                             as *mut ::core::ffi::c_char;
                         let ref mut fresh3 = (*parsed.offset(j as isize)).optval;
                         *fresh3 = new_val;
-                        while vlen != 0 && *orig_val as ::core::ffi::c_int != 0 {
+                        while php_zend_type_core::value_is_nonzero(vlen) && *orig_val as ::core::ffi::c_int != 0 {
                             *new_val = *orig_val;
                             new_val = new_val.offset(1);
                             if *orig_val as ::core::ffi::c_int == ';' as i32 {

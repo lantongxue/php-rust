@@ -2865,7 +2865,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_param_hook(
                 sqlite3_reset((*S).stmt);
                 (*S).set_done(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
             }
-            if (*param).is_param != 0 {
+            if php_zend_type_core::value_is_nonzero((*param).is_param) {
                 if (*param).paramno == -(1 as ::core::ffi::c_int) as zend_long {
                     (*param).paramno = (sqlite3_bind_parameter_index(
                         (*S).stmt,

@@ -4497,7 +4497,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
         };
         (*einfo).errmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if (*einfo).errcode != 0 {
+    if php_zend_type_core::value_is_nonzero((*einfo).errcode) {
         if (*einfo).errcode == 2014 as ::core::ffi::c_uint {
             if (*(*(*(*H).server).data).m)
                 .more_results
@@ -4621,7 +4621,7 @@ unsafe extern "C" fn pdo_mysql_fetch_error_func(
     } else {
         einfo = &raw mut (*H).einfo;
     }
-    if (*einfo).errcode != 0 {
+    if php_zend_type_core::value_is_nonzero((*einfo).errcode) {
         add_next_index_long(info, (*einfo).errcode as zend_long);
         add_next_index_string(info, (*einfo).errmsg);
     }
@@ -4766,7 +4766,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                     .get_param_count
                     .expect("non-null function pointer")((*S).stmt)
                     as ::core::ffi::c_int;
-                if (*S).num_params != 0 {
+                if php_zend_type_core::value_is_nonzero((*S).num_params) {
                     (*S).params = ::core::ptr::null_mut::<MYSQLND_PARAM_BIND>();
                 }
                 (*dbh).set_alloc_own_columns((1 as ::core::ffi::c_int != 0) as bool);
@@ -4832,7 +4832,7 @@ unsafe extern "C" fn mysql_handle_doer(
                     as *const ::core::ffi::c_char,
                 271 as ::core::ffi::c_int,
             );
-            return (if (*H).einfo.errcode != 0 {
+            return (if php_zend_type_core::value_is_nonzero((*H).einfo.errcode) {
                 -(1 as ::core::ffi::c_int)
             } else {
                 0 as ::core::ffi::c_int
@@ -5766,7 +5766,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                         as ::core::ffi::c_uint,
                                     0 as zend_long,
                                 );
-                                if compress != 0 {
+                                if php_zend_type_core::value_is_nonzero(compress) {
                                     if (*(*(*(*H).server).data).m)
                                         .set_client_option
                                         .expect("non-null function pointer")(
@@ -5949,7 +5949,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                                 {
                                                     connect_opts = (connect_opts
                                                         as ::core::ffi::c_ulong
-                                                        | if ssl_verify_cert != 0 {
+                                                        | if php_zend_type_core::value_is_nonzero(ssl_verify_cert) {
                                                             CLIENT_SSL_VERIFY_SERVER_CERT
                                                         } else {
                                                             CLIENT_SSL_DONT_VERIFY_SERVER_CERT

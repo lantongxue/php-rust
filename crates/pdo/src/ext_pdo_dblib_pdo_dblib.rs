@@ -1885,7 +1885,7 @@ pub unsafe extern "C" fn pdo_dblib_msg_handler(
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut einfo: *mut pdo_dblib_err = ::core::ptr::null_mut::<pdo_dblib_err>();
-    if severity != 0 {
+    if php_zend_type_core::value_is_nonzero(severity) {
         einfo = dbgetuserdata(dbproc) as *mut pdo_dblib_err;
         if php_zend_type_core::ptr_is_absent(einfo.is_null()) {
             einfo = &raw mut dblib_globals.err;

@@ -3726,7 +3726,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                         SQL_DRIVER_NOPROMPT as SQLUSMALLINT,
                                     ) as RETCODE;
                                 }
-                                if use_direct == 0 {
+                                if php_zend_type_core::value_is_zero(use_direct) {
                                     rc = SQLConnect(
                                         (*H).dbc as SQLHDBC,
                                         (*dbh).data_source as *mut SQLCHAR,
@@ -3752,7 +3752,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                         dbh,
                                         ::core::ptr::null_mut::<pdo_stmt_t>(),
                                         ::core::ptr::null_mut::<::core::ffi::c_void>(),
-                                        (if use_direct != 0 {
+                                        (if php_zend_type_core::value_is_nonzero(use_direct) {
                                             b"SQLDriverConnect\0" as *const u8
                                                 as *const ::core::ffi::c_char
                                         } else {

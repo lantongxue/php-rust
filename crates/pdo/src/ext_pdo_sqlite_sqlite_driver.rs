@@ -3022,7 +3022,7 @@ unsafe extern "C" fn pdo_sqlite_fetch_error_func(
 ) {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     let mut einfo: *mut pdo_sqlite_error_info = &raw mut (*H).einfo;
-    if (*einfo).errcode != 0 {
+    if php_zend_type_core::value_is_nonzero((*einfo).errcode) {
         add_next_index_long(info, (*einfo).errcode as zend_long);
         add_next_index_string(info, (*einfo).errmsg);
     }
@@ -3400,18 +3400,18 @@ unsafe extern "C" fn do_callback(
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     let mut fake_argc: ::core::ffi::c_int = 0;
     let mut agg_context: *mut aggregate_context = ::core::ptr::null_mut::<aggregate_context>();
-    if is_agg != 0 {
+    if php_zend_type_core::value_is_nonzero(is_agg) {
         is_agg = 2 as ::core::ffi::c_int;
     }
     fake_argc = argc + is_agg;
-    if fake_argc != 0 {
+    if php_zend_type_core::value_is_nonzero(fake_argc) {
         zargs = _safe_emalloc(
             fake_argc as size_t,
             ::core::mem::size_of::<zval>() as size_t,
             0 as size_t,
         ) as *mut zval;
     }
-    if is_agg != 0 {
+    if php_zend_type_core::value_is_nonzero(is_agg) {
         agg_context = sqlite3_aggregate_context(
             context,
             ::core::mem::size_of::<aggregate_context>() as ::core::ffi::c_int,
@@ -3557,12 +3557,12 @@ unsafe extern "C" fn do_callback(
             zval_ptr_dtor(zargs.offset(i as isize) as *mut zval);
             i += 1;
         }
-        if is_agg != 0 {
+        if php_zend_type_core::value_is_nonzero(is_agg) {
             zval_ptr_dtor(zargs.offset(1 as ::core::ffi::c_int as isize) as *mut zval);
         }
         _efree(zargs as *mut ::core::ffi::c_void);
     }
-    if is_agg == 0 || php_zend_type_core::ptr_is_absent(argv.is_null()) {
+    if php_zend_type_core::value_is_zero(is_agg) || php_zend_type_core::ptr_is_absent(argv.is_null()) {
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             match zval_get_type(&raw mut retval) as ::core::ffi::c_int {
                 IS_LONG => {
@@ -3707,7 +3707,7 @@ unsafe extern "C" fn php_sqlite3_collation_callback(
             zval_ptr_dtor(&raw mut retval);
             return FAILURE as ::core::ffi::c_int;
         }
-        ret = if retval.value.lval != 0 {
+        ret = if php_zend_type_core::value_is_nonzero(retval.value.lval) {
             if retval.value.lval < 0 as zend_long {
                 -(1 as ::core::ffi::c_int)
             } else {

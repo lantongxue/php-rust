@@ -3274,7 +3274,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                         plc = (*plc).next;
                     }
                 }
-                if ok != 0 {
+                if php_zend_type_core::value_is_nonzero(ok) {
                     current_block = 2308452881176934080;
                 } else {
                     current_block = 7990025728955927862;
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn pdo_parse_params(
             if (*stmt).supports_placeholders() as ::core::ffi::c_int == query_type
                 && php_zend_type_core::ptr_is_absent((*stmt).named_rewrite_template.is_null())
             {
-                if escapes != 0 {
+                if php_zend_type_core::value_is_nonzero(escapes) {
                     newbuffer_len = (*inquery).len;
                     current_block = 5618949214173765771;
                 } else {
@@ -3768,7 +3768,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                         (*plc).quoted = idxbuf;
                                         newbuffer_len =
                                             newbuffer_len.wrapping_add((*(*plc).quoted).len);
-                                        if skip_map == 0
+                                        if php_zend_type_core::value_is_zero(skip_map)
                                             && php_zend_type_core::ptr_is_present((*stmt).named_rewrite_template.is_null())
                                         {
                                             zend_hash_update_ptr(
@@ -3973,7 +3973,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                         plc = placeholders;
                         loop {
                             t = (*plc).pos.offset_from(ptr) as ::core::ffi::c_long as ptrdiff_t;
-                            if t != 0 {
+                            if php_zend_type_core::value_is_nonzero(t) {
                                 memcpy(
                                     newbuffer as *mut ::core::ffi::c_void,
                                     ptr as *const ::core::ffi::c_void,
@@ -4007,7 +4007,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                             .offset((*inquery).len as isize)
                             .offset_from(ptr) as ::core::ffi::c_long
                             as ptrdiff_t;
-                        if t != 0 {
+                        if php_zend_type_core::value_is_nonzero(t) {
                             memcpy(
                                 newbuffer as *mut ::core::ffi::c_void,
                                 ptr as *const ::core::ffi::c_void,

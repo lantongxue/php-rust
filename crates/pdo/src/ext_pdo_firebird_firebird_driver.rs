@@ -3074,7 +3074,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
                         as ::core::ffi::c_uint,
                     &raw mut s,
                 ) as ssize_t;
-                tmp_len != 0
+                php_zend_type_core::value_is_nonzero(tmp_len)
             } && tmp_len > 0 as ssize_t
         {
             read_len = read_len.wrapping_add(tmp_len as size_t);
@@ -3082,7 +3082,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
             read_len = read_len.wrapping_add(1);
             buf[fresh0 as usize] = ' ' as i32 as ::core::ffi::c_char;
         }
-        if read_len != 0 {
+        if php_zend_type_core::value_is_nonzero(read_len) {
             let fresh1 = read_len;
             read_len = read_len.wrapping_sub(1);
             buf[fresh1 as usize] = '\0' as i32 as ::core::ffi::c_char;
@@ -3110,7 +3110,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
             current_block = 15089075282327824602;
         }
     } else {
-        if php_zend_type_core::ptr_is_present(msg.is_null()) && msg_len != 0 {
+        if php_zend_type_core::ptr_is_present(msg.is_null()) && php_zend_type_core::value_is_nonzero(msg_len) {
             (*einfo).errmsg_length = msg_len;
             (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                 zend_strndup(msg, (*einfo).errmsg_length)
@@ -3122,7 +3122,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
     }
     match current_block {
         15089075282327824602 => {
-            if php_zend_type_core::ptr_is_present(state.is_null()) && state_len != 0
+            if php_zend_type_core::ptr_is_present(state.is_null()) && php_zend_type_core::value_is_nonzero(state_len)
                 && state_len < ::core::mem::size_of::<pdo_error_type>() as usize
             {
                 memcpy(
@@ -3151,7 +3151,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
 unsafe extern "C" fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
-    if (*H).tr != 0 {
+    if php_zend_type_core::value_is_nonzero((*H).tr) {
         if (*dbh).auto_commit() {
             php_firebird_commit_transaction(dbh, false_0 != 0);
         } else {
@@ -3159,7 +3159,7 @@ unsafe extern "C" fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
         }
     }
     (*H).in_manually_txn = 0 as ::core::ffi::c_int != 0;
-    if (*H).db != 0
+    if php_zend_type_core::value_is_nonzero((*H).db)
         && isc_detach_database(
             &raw mut (*H).isc_status as *mut ISC_STATUS,
             &raw mut (*H).db,
@@ -3378,7 +3378,7 @@ unsafe extern "C" fn firebird_handle_preparer(
                 &raw mut num_sqlda,
             ) != 0)
             {
-                if num_sqlda.sqld != 0 {
+                if php_zend_type_core::value_is_nonzero(num_sqlda.sqld) {
                     (*S).in_sqlda = _ecalloc(
                         1 as size_t,
                         (::core::mem::size_of::<XSQLDA>() as size_t)
@@ -3861,7 +3861,7 @@ unsafe extern "C" fn php_firebird_begin_transaction(
 unsafe extern "C" fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
-    if (*dbh).auto_commit() as ::core::ffi::c_int != 0 && (*H).tr != 0 {
+    if (*dbh).auto_commit() as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero((*H).tr) {
         if !php_firebird_commit_transaction(dbh, false_0 != 0) {
             return false_0 != 0;
         }
@@ -4125,12 +4125,12 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
                 != 0
             {
                 if bval {
-                    if (*H).tr == 0 {
+                    if php_zend_type_core::value_is_zero((*H).tr) {
                         if !php_firebird_begin_transaction(dbh, true_0 != 0) {
                             return false_0 != 0;
                         }
                     }
-                } else if (*H).tr != 0 {
+                } else if php_zend_type_core::value_is_nonzero((*H).tr) {
                     if !php_firebird_commit_transaction(dbh, false_0 != 0) {
                         return false_0 != 0;
                     }
@@ -4283,7 +4283,7 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
             if (*H).is_writable_txn as ::core::ffi::c_int != bval as ::core::ffi::c_int {
                 (*H).is_writable_txn = bval;
                 if (*dbh).auto_commit() {
-                    if (*H).tr != 0 {
+                    if php_zend_type_core::value_is_nonzero((*H).tr) {
                         if !php_firebird_commit_transaction(dbh, false_0 != 0) {
                             (*H).is_writable_txn = !bval;
                             return false_0 != 0;
@@ -4496,7 +4496,7 @@ unsafe extern "C" fn pdo_firebird_fetch_error_func(
     if (*H).einfo.sqlcode != IS_NULL {
         add_next_index_long(info, (*H).einfo.sqlcode as zend_long);
     }
-    if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) && (*H).einfo.errmsg_length != 0 {
+    if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) && php_zend_type_core::value_is_nonzero((*H).einfo.errmsg_length) {
         add_next_index_stringl(info, (*H).einfo.errmsg, (*H).einfo.errmsg_length);
     }
 }
@@ -5048,10 +5048,10 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
             &raw mut errmsg as *mut ::core::ffi::c_char,
         );
     }
-    if ret != 0 && (*dbh).auto_commit() as ::core::ffi::c_int != 0 && (*H).tr == 0 {
+    if php_zend_type_core::value_is_nonzero(ret) && (*dbh).auto_commit() as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero((*H).tr) {
         ret = php_firebird_begin_transaction(dbh, true_0 != 0) as ::core::ffi::c_int;
     }
-    if ret == 0 {
+    if php_zend_type_core::value_is_zero(ret) {
         firebird_handle_closer(dbh);
     }
     return ret;

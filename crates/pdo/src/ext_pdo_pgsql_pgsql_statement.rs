@@ -3279,7 +3279,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
     }
     (*H).running_stmt = S;
     if (*S).is_unbuffered {
-        if dispatch_result == 0 {
+        if php_zend_type_core::value_is_zero(dispatch_result) {
             _pdo_pgsql_error(
                 (*stmt).dbh,
                 stmt,
@@ -3348,7 +3348,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     if (*stmt).supports_placeholders() as ::core::ffi::c_int
-        == PDO_PLACEHOLDER_NAMED as ::core::ffi::c_int && (*param).is_param != 0
+        == PDO_PLACEHOLDER_NAMED as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero((*param).is_param)
     {
         let mut current_block_97: u64;
         match event_type as ::core::ffi::c_uint {
@@ -3603,7 +3603,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
             18383263831861166299 => {}
             _ => return 1 as ::core::ffi::c_int,
         }
-    } else if (*param).is_param != 0
+    } else if php_zend_type_core::value_is_nonzero((*param).is_param)
         && event_type as ::core::ffi::c_uint
             == PDO_PARAM_EVT_NORMALIZE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -3767,7 +3767,7 @@ unsafe extern "C" fn pgsql_stmt_fetch(
             }
             (*stmt).row_count = PQntuples((*S).result) as zend_long;
             (*S).current_row = 0 as ::core::ffi::c_int;
-            if (*stmt).row_count == 0 {
+            if php_zend_type_core::value_is_zero((*stmt).row_count) {
                 pgsql_stmt_finish(S, 0 as ::core::ffi::c_int);
             }
         }
