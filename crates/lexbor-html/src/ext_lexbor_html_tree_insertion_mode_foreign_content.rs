@@ -909,7 +909,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
 unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    if !(*tree).fragment.is_null() && (*(*tree).open_elements).length == 1 as size_t {
+    if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
         return (*tree).fragment;
     }
     return lxb_html_tree_current_node(tree);
@@ -1018,7 +1018,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
         (*node).ns as lxb_ns_id_t,
         false_0 != 0,
     );
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*tree).before_append_attr = None;
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
@@ -1028,7 +1028,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
         fixname_svg = lxb_html_tag_fixname_svg(
             (*element).element.node.local_name as lxb_tag_id_t,
         );
-        if !fixname_svg.is_null() && !(*fixname_svg).name.is_null() {
+        if php_zend_type_core::ptr_is_present(fixname_svg.is_null()) && php_zend_type_core::ptr_is_present((*fixname_svg).name.is_null()) {
             lxb_dom_element_qualified_name_set(
                 &raw mut (*element).element,
                 ::core::ptr::null::<lxb_char_t>(),
@@ -1146,7 +1146,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_comment(
         token,
         ::core::ptr::null_mut::<lxb_dom_node_t>(),
     );
-    if comment.is_null() {
+    if php_zend_type_core::ptr_is_absent(comment.is_null()) {
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return lxb_html_tree_process_abort(tree);
@@ -1171,11 +1171,11 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_all(
     if (*token).tag_id == LXB_TAG_FONT as ::core::ffi::c_int as lxb_tag_id_t {
         let mut attr: *mut lxb_html_token_attr_t = (*token).attr_first;
         loop {
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 current_block = 7502529970979898288;
                 break;
             }
-            if !(*attr).name.is_null()
+            if php_zend_type_core::ptr_is_present((*attr).name.is_null())
                 && ((*(*attr).name).attr_id
                     == LXB_DOM_ATTR_COLOR as ::core::ffi::c_int as lxb_dom_attr_id_t
                     || (*(*attr).name).attr_id
@@ -1200,7 +1200,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_all(
     }
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
     node = lxb_html_tree_current_node(tree);
-    while !node.is_null()
+    while php_zend_type_core::ptr_is_present(node.is_null())
         && !(lxb_html_tree_mathml_text_integration_point(node) as ::core::ffi::c_int != 0
             || lxb_html_tree_html_integration_point(node) as ::core::ffi::c_int != 0
             || (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t)

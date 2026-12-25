@@ -381,7 +381,7 @@ pub unsafe extern "C" fn lxb_unicode_normalizer_init(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     static mut buf_length: size_t = 4096 as size_t;
-    if uc.is_null() {
+    if php_zend_type_core::ptr_is_absent(uc.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     status = lxb_unicode_normalization_form_set(uc, form);
@@ -393,7 +393,7 @@ pub unsafe extern "C" fn lxb_unicode_normalizer_init(
     (*uc).buf = lexbor_malloc(
         buf_length.wrapping_mul(::core::mem::size_of::<lxb_unicode_buffer_t>() as size_t),
     ) as *mut lxb_unicode_buffer_t;
-    if (*uc).buf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*uc).buf.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*uc).end = (*uc).buf.offset(buf_length as isize);
@@ -418,10 +418,10 @@ pub unsafe extern "C" fn lxb_unicode_normalizer_destroy(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut self_destroy: bool,
 ) -> *mut lxb_unicode_normalizer_t {
-    if uc.is_null() {
+    if php_zend_type_core::ptr_is_absent(uc.is_null()) {
         return ::core::ptr::null_mut::<lxb_unicode_normalizer_t>();
     }
-    if !(*uc).buf.is_null() {
+    if php_zend_type_core::ptr_is_present((*uc).buf.is_null()) {
         (*uc).buf = lexbor_free((*uc).buf as *mut ::core::ffi::c_void)
             as *mut lxb_unicode_buffer_t;
     }
@@ -674,7 +674,7 @@ unsafe extern "C" fn lxb_unicode_check_buf(
         new_len = ((*uc).end.offset_from((*uc).buf) as ::core::ffi::c_long as size_t)
             .wrapping_add(buf_length)
             .wrapping_add(length);
-        starter_len = (if !(*uc).starter.is_null() {
+        starter_len = (if php_zend_type_core::ptr_is_present((*uc).starter.is_null()) {
             (*uc).starter.offset_from((*uc).buf) as ::core::ffi::c_long
         } else {
             0 as ::core::ffi::c_long
@@ -684,11 +684,11 @@ unsafe extern "C" fn lxb_unicode_check_buf(
             new_len
                 .wrapping_mul(::core::mem::size_of::<lxb_unicode_buffer_t>() as size_t),
         ) as *mut lxb_unicode_buffer_t;
-        if buf.is_null() {
+        if php_zend_type_core::ptr_is_absent(buf.is_null()) {
             *p = ::core::ptr::null_mut::<lxb_unicode_buffer_t>();
             return;
         }
-        if !(*uc).starter.is_null() {
+        if php_zend_type_core::ptr_is_present((*uc).starter.is_null()) {
             (*uc).starter = buf.offset(starter_len as isize);
         }
         (*uc).buf = buf;
@@ -844,7 +844,7 @@ unsafe extern "C" fn lxb_unicode_normalize_body(
     end = (data as *const lxb_char_t).offset(length as isize);
     if (*uc).tmp_lenght as ::core::ffi::c_int != 0 as ::core::ffi::c_int && !is_cp {
         np = lxb_unicode_restore(uc, np, end, &raw mut cp, is_last);
-        if np.is_null() {
+        if php_zend_type_core::ptr_is_absent(np.is_null()) {
             return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
         }
         current_block = 221051711798701929;
@@ -859,7 +859,7 @@ unsafe extern "C" fn lxb_unicode_normalize_body(
                     .expect(
                         "non-null function pointer",
                     )(uc, cp, &raw mut p, &raw mut buf_end);
-                if dp.is_null() {
+                if php_zend_type_core::ptr_is_absent(dp.is_null()) {
                     lxb_unicode_normalizer_clean(uc);
                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
@@ -868,7 +868,7 @@ unsafe extern "C" fn lxb_unicode_normalize_body(
                     if (*p).ccc as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
                         op = p.offset(-(1 as ::core::ffi::c_int as isize));
                         buf = (*uc).buf;
-                        if (*uc).starter.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*uc).starter.is_null()) {
                             lxb_unicode_reorder(op, buf);
                             let fresh1 = p;
                             p = p.offset(1);
@@ -955,7 +955,7 @@ unsafe extern "C" fn lxb_unicode_normalize_body(
     }
     status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     if is_last {
-        if !(*uc).starter.is_null()
+        if php_zend_type_core::ptr_is_present((*uc).starter.is_null())
             && (*uc).starter != p.offset(-(1 as ::core::ffi::c_int as isize))
         {
             (*uc)
@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn lxb_unicode_quick_check(
     end = data.offset(length as isize);
     if (*uc).tmp_lenght as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
         data = lxb_unicode_restore(uc, data, end, &raw mut cp, is_last);
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return LXB_STATUS_OK as ::core::ffi::c_int != 0;
         }
         current_block = 6734506085548038427;
@@ -1229,7 +1229,7 @@ unsafe extern "C" fn lxb_unicode_canonical_composition(
             p = p.offset(1 as ::core::ffi::c_int as isize);
         } else {
             centry = lxb_unicode_compose_entry((*starter).cp, (*p).cp);
-            if !centry.is_null() {
+            if php_zend_type_core::ptr_is_present(centry.is_null()) {
                 if !(*centry).exclusion {
                     entry = lxb_unicode_normalization_entry_by_cp((*centry).cp);
                     (*starter).cp = (*centry).cp;
@@ -1316,7 +1316,7 @@ unsafe extern "C" fn lxb_unicode_decomposition(
             mapping = lxb_unicode_full_compatibility(entry, &raw mut length);
         }
         lxb_unicode_check_buf(uc, buf, end, length);
-        if (*buf).is_null() {
+        if php_zend_type_core::ptr_is_absent((*buf).is_null()) {
             return ::core::ptr::null_mut::<lxb_unicode_buffer_t>();
         }
         p = *buf;
@@ -1332,7 +1332,7 @@ unsafe extern "C" fn lxb_unicode_decomposition(
         return lxb_unicode_entry_decomposition_hangul(uc, buf, end, cp)
     } else {
         lxb_unicode_check_buf(uc, buf, end, 1 as size_t);
-        if (*buf).is_null() {
+        if php_zend_type_core::ptr_is_absent((*buf).is_null()) {
             return ::core::ptr::null_mut::<lxb_unicode_buffer_t>();
         }
         p = *buf;
@@ -1363,7 +1363,7 @@ unsafe extern "C" fn lxb_unicode_entry_decomposition_hangul(
         (2 as ::core::ffi::c_int + (tid != 0 as lxb_codepoint_t) as ::core::ffi::c_int)
             as size_t,
     );
-    if (*buf).is_null() {
+    if php_zend_type_core::ptr_is_absent((*buf).is_null()) {
         return ::core::ptr::null_mut::<lxb_unicode_buffer_t>();
     }
     p = *buf;

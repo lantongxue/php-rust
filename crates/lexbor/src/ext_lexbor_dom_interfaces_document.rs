@@ -759,7 +759,7 @@ pub unsafe extern "C" fn lxb_dom_document_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_document_t>() as size_t,
     ) as *mut lxb_dom_document_t;
-    if doc.is_null() {
+    if php_zend_type_core::ptr_is_absent(doc.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_document_t>();
     }
     lxb_dom_document_init(
@@ -798,7 +798,7 @@ pub unsafe extern "C" fn lxb_dom_document_interface_clone(
 ) -> *mut lxb_dom_document_t {
     let mut new: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     new = lxb_dom_document_interface_create(document);
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_document_t>();
     }
     (*new).doctype = (*doc).doctype;
@@ -818,7 +818,7 @@ pub unsafe extern "C" fn lxb_dom_document_interface_destroy(
 pub unsafe extern "C" fn lxb_dom_document_create(
     mut owner: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
-    if !owner.is_null() {
+    if php_zend_type_core::ptr_is_present(owner.is_null()) {
         return lexbor_mraw_calloc(
             (*owner).mraw,
             ::core::mem::size_of::<lxb_dom_document_t>() as size_t,
@@ -841,7 +841,7 @@ pub unsafe extern "C" fn lxb_dom_document_init(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*document).type_0 = type_0;
@@ -853,7 +853,7 @@ pub unsafe extern "C" fn lxb_dom_document_init(
     (*node).type_0 = LXB_DOM_NODE_TYPE_DOCUMENT;
     (*node).local_name = LXB_TAG__DOCUMENT as ::core::ffi::c_int as uintptr_t;
     (*node).ns = ns as uintptr_t;
-    if !owner.is_null() {
+    if php_zend_type_core::ptr_is_present(owner.is_null()) {
         (*document).mraw = (*owner).mraw;
         (*document).text = (*owner).text;
         (*document).tags = (*owner).tags;
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn lxb_dom_document_clean(
 pub unsafe extern "C" fn lxb_dom_document_destroy(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_document_t>();
     }
     if (*(document as *mut lxb_dom_node_t)).owner_document != document {
@@ -1040,11 +1040,11 @@ pub unsafe extern "C" fn lxb_dom_document_create_text_node(
         LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t,
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
     ) as *mut lxb_dom_text_t;
-    if text.is_null() {
+    if php_zend_type_core::ptr_is_absent(text.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_text_t>();
     }
     lexbor_str_init(&raw mut (*text).char_data.data, (*document).text, len);
-    if (*text).char_data.data.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*text).char_data.data.data.is_null()) {
         return lxb_dom_document_destroy_interface(text as *mut ::core::ffi::c_void)
             as *mut lxb_dom_text_t;
     }
@@ -1068,7 +1068,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_cdata_section(
         ']' as i32,
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(len),
     ) as *const lxb_char_t;
-    while !ch.is_null() {
+    while php_zend_type_core::ptr_is_present(ch.is_null()) {
         if (end.offset_from(ch) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
             break;
         }
@@ -1093,11 +1093,11 @@ pub unsafe extern "C" fn lxb_dom_document_create_cdata_section(
         lxb_dom_cdata_section_t,
     >();
     cdata = lxb_dom_cdata_section_interface_create(document);
-    if cdata.is_null() {
+    if php_zend_type_core::ptr_is_absent(cdata.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
     }
     lexbor_str_init(&raw mut (*cdata).text.char_data.data, (*document).text, len);
-    if (*cdata).text.char_data.data.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*cdata).text.char_data.data.data.is_null()) {
         return lxb_dom_cdata_section_interface_destroy(cdata);
     }
     lexbor_str_append(
@@ -1122,7 +1122,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_processing_instruction(
         '?' as i32,
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(data_len),
     ) as *const lxb_char_t;
-    while !ch.is_null() {
+    while php_zend_type_core::ptr_is_present(ch.is_null()) {
         if (end.offset_from(ch) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
             break;
         }
@@ -1147,15 +1147,15 @@ pub unsafe extern "C" fn lxb_dom_document_create_processing_instruction(
         lxb_dom_processing_instruction_t,
     >();
     pi = lxb_dom_processing_instruction_interface_create(document);
-    if pi.is_null() {
+    if php_zend_type_core::ptr_is_absent(pi.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
     }
     lexbor_str_init(&raw mut (*pi).char_data.data, (*document).text, data_len);
-    if (*pi).char_data.data.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pi).char_data.data.data.is_null()) {
         return lxb_dom_processing_instruction_interface_destroy(pi);
     }
     lexbor_str_init(&raw mut (*pi).target, (*document).text, target_len);
-    if (*pi).target.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pi).target.data.is_null()) {
         lexbor_str_destroy(
             &raw mut (*pi).char_data.data,
             (*document).text,
@@ -1181,11 +1181,11 @@ pub unsafe extern "C" fn lxb_dom_document_create_comment(
         LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t,
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
     ) as *mut lxb_dom_comment_t;
-    if comment.is_null() {
+    if php_zend_type_core::ptr_is_absent(comment.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_comment_t>();
     }
     lexbor_str_init(&raw mut (*comment).char_data.data, (*document).text, len);
-    if (*comment).char_data.data.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*comment).char_data.data.data.is_null()) {
         return lxb_dom_document_destroy_interface(comment as *mut ::core::ffi::c_void)
             as *mut lxb_dom_comment_t;
     }
@@ -1201,7 +1201,7 @@ pub unsafe extern "C" fn lxb_dom_document_root(
         == LXB_DOM_DOCUMENT_DTYPE_HTML as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         node = (*document).node.first_child;
-        while !node.is_null() {
+        while php_zend_type_core::ptr_is_present(node.is_null()) {
             if (*node).local_name == LXB_TAG_HTML as ::core::ffi::c_int as uintptr_t {
                 return node;
             }
@@ -1224,7 +1224,7 @@ pub unsafe extern "C" fn lxb_dom_document_import_node(
         .clone_interface
         .expect("non-null function pointer")(doc, node as *const ::core::ffi::c_void)
         as *mut lxb_dom_node_t;
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_node_t>();
     }
     if !deep {
@@ -1233,20 +1233,20 @@ pub unsafe extern "C" fn lxb_dom_document_import_node(
     curr = new;
     root = node;
     node = (*node).first_child;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         cnode = (*doc)
             .clone_interface
             .expect("non-null function pointer")(doc, node as *const ::core::ffi::c_void)
             as *mut lxb_dom_node_t;
-        if cnode.is_null() {
+        if php_zend_type_core::ptr_is_absent(cnode.is_null()) {
             return ::core::ptr::null_mut::<lxb_dom_node_t>();
         }
         lxb_dom_node_insert_child(curr, cnode);
-        if !(*node).first_child.is_null() {
+        if php_zend_type_core::ptr_is_present((*node).first_child.is_null()) {
             node = (*node).first_child;
             curr = cnode;
         } else {
-            while (*node).next.is_null() && node != root {
+            while php_zend_type_core::ptr_is_absent((*node).next.is_null()) && node != root {
                 node = (*node).parent;
                 curr = (*curr).parent;
             }

@@ -634,7 +634,7 @@ pub unsafe extern "C" fn lxb_html_select_element_interface_create(
         (*document).dom_document.mraw,
         ::core::mem::size_of::<lxb_html_select_element_t>() as size_t,
     ) as *mut lxb_html_select_element_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_select_element_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -662,7 +662,7 @@ pub unsafe extern "C" fn lxb_html_select_get_enabled_selectedcontent(
         el as *mut lxb_dom_element_t,
         LXB_DOM_ATTR_MULTIPLE as ::core::ffi::c_int as lxb_dom_attr_id_t,
     );
-    if !multiple.is_null() {
+    if php_zend_type_core::ptr_is_present(multiple.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_selectedcontent_element_t>();
     }
     selectedcontent = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn lxb_html_select_get_enabled_selectedcontent(
         ),
         &raw mut selectedcontent as *mut ::core::ffi::c_void,
     );
-    if selectedcontent.is_null() {
+    if php_zend_type_core::ptr_is_absent(selectedcontent.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_selectedcontent_element_t>();
     }
     return selectedcontent as *mut lxb_html_selectedcontent_element_t;

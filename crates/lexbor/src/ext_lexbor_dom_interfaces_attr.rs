@@ -554,7 +554,7 @@ unsafe extern "C" fn lxb_dom_attr_local_name(
         (*(*attr).node.owner_document).attrs,
         (*attr).node.local_name as lxb_dom_attr_id_t,
     );
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
@@ -564,13 +564,13 @@ unsafe extern "C" fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if (*attr).value.is_null() {
-        if !len.is_null() {
+    if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
+        if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = 0 as size_t;
         }
         return ::core::ptr::null::<lxb_char_t>();
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*(*attr).value).length;
     }
     return (*(*attr).value).data;
@@ -1186,7 +1186,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_attr_t>() as size_t,
     ) as *mut lxb_dom_attr_t;
-    if attr.is_null() {
+    if php_zend_type_core::ptr_is_absent(attr.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_attr_t>();
     }
     let mut node: *mut lxb_dom_node_t = attr as *mut lxb_dom_node_t;
@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_clone(
         lxb_dom_attr_data_t,
     >();
     new = lxb_dom_attr_interface_create(document);
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_attr_t>();
     }
     (*new).node.ns = (*attr).node.ns;
@@ -1217,7 +1217,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_clone(
             (*(*attr).node.owner_document).attrs,
             (*attr).qualified_name,
         );
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             current_block = 17908261745894842203;
         } else if (*data).attr_id
             < LXB_DOM_ATTR__LAST_ENTRY as ::core::ffi::c_int as lxb_dom_attr_id_t
@@ -1230,7 +1230,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_clone(
                 lexbor_hash_entry_str(&raw const (*data).entry),
                 (*data).entry.length,
             );
-            if data.is_null() {
+            if php_zend_type_core::ptr_is_absent(data.is_null()) {
                 current_block = 17908261745894842203;
             } else {
                 (*new).qualified_name = data as lxb_dom_attr_id_t;
@@ -1246,14 +1246,14 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_clone(
                 true_0 != 0,
             ) != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
             {
-                if (*attr).value.is_null() {
+                if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
                     return new;
                 }
                 (*new).value = lexbor_mraw_calloc(
                     (*document).mraw,
                     ::core::mem::size_of::<lexbor_str_t>() as size_t,
                 ) as *mut lexbor_str_t;
-                if !(*new).value.is_null() {
+                if php_zend_type_core::ptr_is_present((*new).value.is_null()) {
                     if !lexbor_str_copy((*new).value, (*attr).value, (*document).text)
                         .is_null()
                     {
@@ -1275,8 +1275,8 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
         .owner_document;
     value = (*attr).value;
     lxb_dom_node_interface_destroy(attr as *mut lxb_dom_node_t);
-    if !value.is_null() {
-        if !(*value).data.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
+        if php_zend_type_core::ptr_is_present((*value).data.is_null()) {
             lexbor_mraw_free((*doc).text, (*value).data as *mut ::core::ffi::c_void);
         }
         lexbor_mraw_free((*doc).mraw, value as *mut ::core::ffi::c_void);
@@ -1296,13 +1296,13 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name(
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
         .owner_document;
     data = lxb_dom_attr_local_name_append((*doc).attrs, name, length);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*attr).node.local_name = (*data).attr_id as uintptr_t;
     if to_lowercase as ::core::ffi::c_int == false_0 {
         data = lxb_dom_attr_qualified_name_append((*doc).attrs, name, length);
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
         .owner_document;
     ns_data = lxb_ns_append((*doc).ns, link, link_length);
-    if ns_data.is_null()
+    if php_zend_type_core::ptr_is_absent(ns_data.is_null())
         || (*ns_data).ns_id == LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t
     {
         return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
@@ -1336,7 +1336,7 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
     (*attr).node.ns = (*ns_data).ns_id as uintptr_t;
     p = memchr(name as *const ::core::ffi::c_void, ':' as i32, name_length)
         as *mut lxb_char_t;
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return lxb_dom_attr_set_name(attr, name, name_length, to_lowercase);
     }
     length = p.offset_from(name) as ::core::ffi::c_long as size_t;
@@ -1345,12 +1345,12 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
         name.offset(length.wrapping_add(1 as size_t) as isize) as *const lxb_char_t,
         name_length.wrapping_sub(length.wrapping_add(1 as size_t)),
     );
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*attr).node.local_name = data as lxb_dom_attr_id_t as uintptr_t;
     data = lxb_dom_attr_qualified_name_append((*doc).attrs, name, name_length);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
     (*attr).qualified_name = data as lxb_dom_attr_id_t;
@@ -1380,12 +1380,12 @@ pub unsafe extern "C" fn lxb_dom_attr_set_value(
             return status;
         }
     }
-    if (*attr).value.is_null() {
+    if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
         (*attr).value = lexbor_mraw_calloc(
             (*doc).mraw,
             ::core::mem::size_of::<lexbor_str_t>() as size_t,
         ) as *mut lexbor_str_t;
-        if (*attr).value.is_null() {
+        if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -1405,7 +1405,7 @@ pub unsafe extern "C" fn lxb_dom_attr_set_value(
                 (*doc).text,
                 value_len.wrapping_add(1 as size_t),
             );
-            if tmp.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
@@ -1426,14 +1426,14 @@ pub unsafe extern "C" fn lxb_dom_attr_set_value_wo_copy(
     mut value: *mut lxb_char_t,
     mut value_len: size_t,
 ) -> lxb_status_t {
-    if (*attr).value.is_null() {
+    if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
         let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
             .owner_document;
         (*attr).value = lexbor_mraw_alloc(
             (*doc).mraw,
             ::core::mem::size_of::<lexbor_str_t>() as size_t,
         ) as *mut lexbor_str_t;
-        if (*attr).value.is_null() {
+        if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -1459,7 +1459,7 @@ pub unsafe extern "C" fn lxb_dom_attr_clone_name_value(
     (*attr_to).node.local_name = (*attr_from).node.local_name;
     (*attr_to).qualified_name = (*attr_from).qualified_name;
     value = (*attr_from).value;
-    if !value.is_null() && !(*value).data.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) && php_zend_type_core::ptr_is_present((*value).data.is_null()) {
         return lxb_dom_attr_set_value(attr_to, (*value).data, (*value).length);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1473,13 +1473,13 @@ pub unsafe extern "C" fn lxb_dom_attr_compare(
         && (*first).node.ns == (*second).node.ns
         && (*first).qualified_name == (*second).qualified_name
     {
-        if (*first).value.is_null() {
-            if (*second).value.is_null() {
+        if php_zend_type_core::ptr_is_absent((*first).value.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*second).value.is_null()) {
                 return true_0 != 0;
             }
             return false_0 != 0;
         }
-        if !(*second).value.is_null()
+        if php_zend_type_core::ptr_is_present((*second).value.is_null())
             && (*(*first).value).length == (*(*second).value).length
             && lexbor_str_data_ncmp(
                 (*(*first).value).data,
@@ -1507,12 +1507,12 @@ pub unsafe extern "C" fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
     } else if (*element).attr_class == attr {
         (*element).attr_class = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     }
-    if !(*attr).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).prev.is_null()) {
         (*(*attr).prev).next = (*attr).next;
     } else {
         (*element).first_attr = (*attr).next;
     }
-    if !(*attr).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).next.is_null()) {
         (*(*attr).next).prev = (*attr).prev;
     } else {
         (*element).last_attr = (*attr).prev;
@@ -1531,7 +1531,7 @@ pub unsafe extern "C" fn lxb_dom_attr_local_name_append(
         lxb_dom_attr_data_t,
     >();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if name.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_dom_attr_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -1539,12 +1539,12 @@ pub unsafe extern "C" fn lxb_dom_attr_local_name_append(
         name,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *mut lxb_dom_attr_data_t;
     }
     data = lexbor_hash_insert(hash, lexbor_hash_insert_lower, name, length)
         as *mut lxb_dom_attr_data_t;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_attr_data_t>();
     }
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
@@ -1559,12 +1559,12 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
     let mut data: *mut lxb_dom_attr_data_t = ::core::ptr::null_mut::<
         lxb_dom_attr_data_t,
     >();
-    if name.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_dom_attr_data_t>();
     }
     data = lexbor_hash_insert(hash, lexbor_hash_insert_raw, name, length)
         as *mut lxb_dom_attr_data_t;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_attr_data_t>();
     }
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
@@ -1598,7 +1598,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
     mut length: size_t,
 ) -> *const lxb_dom_attr_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if name.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
         return ::core::ptr::null::<lxb_dom_attr_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -1606,7 +1606,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
         name,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_dom_attr_data_t;
     }
     return lexbor_hash_search(hash, lexbor_hash_search_lower, name, length)
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_qualified_name(
     mut length: size_t,
 ) -> *const lxb_dom_attr_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if name.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
         return ::core::ptr::null::<lxb_dom_attr_data_t>();
     }
     entry = lexbor_shs_entry_get_static(
@@ -1627,7 +1627,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_qualified_name(
         name,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_dom_attr_data_t;
     }
     return lexbor_hash_search(hash, lexbor_hash_search_raw, name, length)
@@ -1652,7 +1652,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
             (*attr).node.local_name as lxb_dom_attr_id_t,
         );
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);

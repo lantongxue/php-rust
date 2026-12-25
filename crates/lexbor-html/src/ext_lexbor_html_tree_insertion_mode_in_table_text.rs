@@ -785,7 +785,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
             lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_NUCH);
         }
         text = lexbor_array_obj_push(pt_list) as *mut lexbor_str_t;
-        if text.is_null() {
+        if php_zend_type_core::ptr_is_absent(text.is_null()) {
             (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
             lxb_html_tree_insertion_mode_in_table_text_erase(tree);

@@ -47,14 +47,14 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_error_add(
     mut pos: *const lxb_char_t,
     mut id: lxb_css_syntax_tokenizer_error_id_t,
 ) -> *mut lxb_css_syntax_tokenizer_error_t {
-    if parse_errors.is_null() {
+    if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_error_t>();
     }
     let mut entry: *mut lxb_css_syntax_tokenizer_error_t = ::core::ptr::null_mut::<
         lxb_css_syntax_tokenizer_error_t,
     >();
     entry = lexbor_array_obj_push(parse_errors) as *mut lxb_css_syntax_tokenizer_error_t;
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_error_t>();
     }
     (*entry).id = id;

@@ -297,7 +297,7 @@ pub unsafe extern "C" fn lxb_dom_text_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_text_t>() as size_t,
     ) as *mut lxb_dom_text_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_text_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -313,7 +313,7 @@ pub unsafe extern "C" fn lxb_dom_text_interface_clone(
     let mut status: lxb_status_t = 0;
     let mut new: *mut lxb_dom_text_t = ::core::ptr::null_mut::<lxb_dom_text_t>();
     new = lxb_dom_text_interface_create(document);
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_text_t>();
     }
     status = lxb_dom_text_interface_copy(new, text);

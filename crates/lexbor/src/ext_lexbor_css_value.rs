@@ -5905,7 +5905,7 @@ pub unsafe extern "C" fn lxb_css_value_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return LXB_CSS_VALUE__UNDEF as ::core::ffi::c_int as lxb_css_value_type_t;
     }
     return (*entry).value as uintptr_t as lxb_css_value_type_t;
@@ -5980,7 +5980,7 @@ pub unsafe extern "C" fn lxb_css_value_length_sr(
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     unit = lxb_css_unit_by_id((*len).unit as lxb_css_type_t);
-    if unit.is_null() {
+    if php_zend_type_core::ptr_is_absent(unit.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     status = cb.expect("non-null function pointer")((*unit).name, (*unit).length, ctx);

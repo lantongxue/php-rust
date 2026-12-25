@@ -415,7 +415,7 @@ pub unsafe extern "C" fn lxb_html_title_element_interface_create(
         (*document).dom_document.mraw,
         ::core::mem::size_of::<lxb_html_title_element_t>() as size_t,
     ) as *mut lxb_html_title_element_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_title_element_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -432,7 +432,7 @@ pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
         .owner_document;
     text = (*title).strict_text;
     lxb_dom_node_interface_destroy(title as *mut lxb_dom_node_t);
-    if !text.is_null() {
+    if php_zend_type_core::ptr_is_present(text.is_null()) {
         lexbor_str_destroy(text, (*doc).text, false_0 != 0);
         lxb_dom_document_destroy_struct(doc, text as *mut ::core::ffi::c_void);
     }
@@ -451,13 +451,13 @@ pub unsafe extern "C" fn lxb_html_title_element_text(
         {
             text = ::core::ptr::null_mut::<lxb_dom_text_t>();
             text = (*(title as *mut lxb_dom_node_t)).first_child as *mut lxb_dom_text_t;
-            if !len.is_null() {
+            if php_zend_type_core::ptr_is_present(len.is_null()) {
                 *len = (*text).char_data.data.length;
             }
             return (*text).char_data.data.data;
         }
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = 0 as size_t;
     }
     return ::core::ptr::null::<lxb_char_t>();
@@ -473,8 +473,8 @@ pub unsafe extern "C" fn lxb_html_title_element_strict_text(
     let mut doc: *mut lxb_dom_document_t = (*(title as *mut lxb_dom_node_t))
         .owner_document;
     text = lxb_html_title_element_text(title, &raw mut text_len);
-    if !text.is_null() {
-        if !(*title).strict_text.is_null() {
+    if php_zend_type_core::ptr_is_present(text.is_null()) {
+        if php_zend_type_core::ptr_is_present((*title).strict_text.is_null()) {
             if (*(*title).strict_text).length < text_len {
                 let mut data: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
                 data = lexbor_str_realloc(
@@ -482,7 +482,7 @@ pub unsafe extern "C" fn lxb_html_title_element_strict_text(
                     (*doc).text,
                     text_len.wrapping_add(1 as size_t),
                 );
-                if data.is_null() {
+                if php_zend_type_core::ptr_is_absent(data.is_null()) {
                     current_block = 13458715246837169823;
                 } else {
                     current_block = 10599921512955367680;
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn lxb_html_title_element_strict_text(
                 doc,
                 ::core::mem::size_of::<lexbor_str_t>() as size_t,
             ) as *mut lexbor_str_t;
-            if (*title).strict_text.is_null() {
+            if php_zend_type_core::ptr_is_absent((*title).strict_text.is_null()) {
                 current_block = 13458715246837169823;
             } else {
                 lexbor_str_init((*title).strict_text, (*doc).text, text_len);
@@ -523,14 +523,14 @@ pub unsafe extern "C" fn lxb_html_title_element_strict_text(
                     as lxb_char_t;
                 (*(*title).strict_text).length = text_len;
                 lexbor_str_strip_collapse_whitespace((*title).strict_text);
-                if !len.is_null() {
+                if php_zend_type_core::ptr_is_present(len.is_null()) {
                     *len = (*(*title).strict_text).length;
                 }
                 return (*(*title).strict_text).data;
             }
         }
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = 0 as size_t;
     }
     return ::core::ptr::null::<lxb_char_t>();

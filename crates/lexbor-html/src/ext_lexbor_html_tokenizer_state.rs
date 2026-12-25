@@ -658,7 +658,7 @@ unsafe extern "C" fn lxb_html_tokenizer_temp_realloc(
         .wrapping_add(4096 as size_t);
     (*tkz).start = lexbor_realloc((*tkz).start as *mut ::core::ffi::c_void, new_size)
         as *mut lxb_char_t;
-    if (*tkz).start.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).start.is_null()) {
         (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return (*tkz).status;
@@ -86275,7 +86275,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_data(
                             .expect(
                                 "non-null function pointer",
                             )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                        if (*tkz).token.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                             if (*tkz).status
                                 == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                             {
@@ -86409,7 +86409,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_plaintext(
                             .expect(
                                 "non-null function pointer",
                             )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                        if (*tkz).token.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                             if (*tkz).status
                                 == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                             {
@@ -86483,7 +86483,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_open(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -86536,7 +86536,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_open(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -86575,7 +86575,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_open(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -86626,7 +86626,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_open(
                     .expect(
                         "non-null function pointer",
                     )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                if (*tkz).token.is_null() {
+                if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                     if (*tkz).status
                         == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                     {
@@ -86702,7 +86702,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_end_tag_open(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -86764,7 +86764,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_end_tag_open(
                     .expect(
                         "non-null function pointer",
                     )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                if (*tkz).token.is_null() {
+                if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                     if (*tkz).status
                         == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                     {
@@ -86816,7 +86816,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_end_tag_open(
             .expect(
                 "non-null function pointer",
             )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-        if (*tkz).token.is_null() {
+        if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
             if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                 (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
             }
@@ -86850,7 +86850,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
                     (*tkz).start,
                     (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
-                if tag.is_null() {
+                if php_zend_type_core::ptr_is_absent(tag.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -86879,7 +86879,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
                     (*tkz).start,
                     (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
-                if tag_0.is_null() {
+                if php_zend_type_core::ptr_is_absent(tag_0.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -86916,7 +86916,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
                     (*tkz).start,
                     (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
-                if tag_1.is_null() {
+                if php_zend_type_core::ptr_is_absent(tag_1.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -86939,7 +86939,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
                     .expect(
                         "non-null function pointer",
                     )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                if (*tkz).token.is_null() {
+                if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                     if (*tkz).status
                         == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                     {
@@ -87017,7 +87017,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_name(
                         (*tkz).token,
                         (*tkz).dobj_token_attr,
                     );
-                    if attr.is_null() {
+                    if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                         (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                             as ::core::ffi::c_int as lxb_status_t;
                         return end;
@@ -87075,7 +87075,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_name(
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
             attr = lxb_html_token_attr_append((*tkz).token, (*tkz).dobj_token_attr);
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return end;
@@ -87116,7 +87116,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_name(
                     (*tkz).start,
                     (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
-                if data_0.is_null() {
+                if php_zend_type_core::ptr_is_absent(data_0.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -87178,7 +87178,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_name(
                     (*tkz).start,
                     (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long as size_t,
                 );
-                if data_1.is_null() {
+                if php_zend_type_core::ptr_is_absent(data_1.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -87272,7 +87272,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_name(
                         .expect(
                             "non-null function pointer",
                         )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                    if (*tkz).token.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                         if (*tkz).status
                             == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                         {
@@ -87304,7 +87304,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_name(
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
             attr = lxb_html_token_attr_append((*tkz).token, (*tkz).dobj_token_attr);
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return end;
@@ -87385,7 +87385,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_value(
                     .expect(
                         "non-null function pointer",
                     )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                if (*tkz).token.is_null() {
+                if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                     if (*tkz).status
                         == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                     {
@@ -87448,7 +87448,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_double_quoted(
                     (*tkz).attrs_mraw,
                     (*attr).value_size.wrapping_add(1 as size_t),
                 ) as *mut lxb_char_t;
-                if (*attr).value.is_null() {
+                if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -87601,7 +87601,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_single_quoted(
                     (*tkz).attrs_mraw,
                     (*attr).value_size.wrapping_add(1 as size_t),
                 ) as *mut lxb_char_t;
-                if (*attr).value.is_null() {
+                if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -87754,7 +87754,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_unquoted(
                     (*tkz).attrs_mraw,
                     (*attr).value_size.wrapping_add(1 as size_t),
                 ) as *mut lxb_char_t;
-                if (*attr).value.is_null() {
+                if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -87821,7 +87821,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_unquoted(
                     (*tkz).attrs_mraw,
                     (*attr_0).value_size.wrapping_add(1 as size_t),
                 ) as *mut lxb_char_t;
-                if (*attr_0).value.is_null() {
+                if php_zend_type_core::ptr_is_absent((*attr_0).value.is_null()) {
                     (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                         as ::core::ffi::c_int as lxb_status_t;
                     return end;
@@ -87848,7 +87848,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_attribute_value_unquoted(
                     .expect(
                         "non-null function pointer",
                     )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                if (*tkz).token.is_null() {
+                if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                     if (*tkz).status
                         == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                     {
@@ -87962,7 +87962,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_value_quoted(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -88054,7 +88054,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_self_closing_start_tag(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -88147,7 +88147,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_bogus_comment(
                     .expect(
                         "non-null function pointer",
                     )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                if (*tkz).token.is_null() {
+                if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                     if (*tkz).status
                         == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                     {
@@ -88225,7 +88225,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_bogus_comment(
                         .expect(
                             "non-null function pointer",
                         )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                    if (*tkz).token.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                         if (*tkz).status
                             == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                         {
@@ -88454,7 +88454,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_doctype(
         data,
         end.offset_from(data) as ::core::ffi::c_long as size_t,
     );
-    if pos.is_null() {
+    if php_zend_type_core::ptr_is_absent(pos.is_null()) {
         lxb_html_tokenizer_error_add(
             (*tkz).parse_errors,
             data,
@@ -88505,7 +88505,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_cdata(
         data,
         end.offset_from(data) as ::core::ffi::c_long as size_t,
     );
-    if pos.is_null() {
+    if php_zend_type_core::ptr_is_absent(pos.is_null()) {
         lxb_html_tokenizer_error_add(
             (*tkz).parse_errors,
             data,
@@ -88686,7 +88686,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section(
                             .expect(
                                 "non-null function pointer",
                             )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-                        if (*tkz).token.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                             if (*tkz).status
                                 == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
                             {
@@ -88790,7 +88790,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_end(
                 .expect(
                     "non-null function pointer",
                 )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-            if (*tkz).token.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
                 if (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
                     (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int
                         as lxb_status_t;
@@ -88908,7 +88908,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
             entry,
             *data,
         );
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             if lxb_html_tokenizer_temp_append(
                 tkz,
                 begin,
@@ -88949,7 +88949,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
             return data;
         }
         _ => {
-            if (*tkz).entity_match.is_null() {
+            if php_zend_type_core::ptr_is_absent((*tkz).entity_match.is_null()) {
                 (*tkz).state = Some(
                     lxb_html_tokenizer_state_char_ref_ambiguous_ampersand
                         as unsafe extern "C" fn(

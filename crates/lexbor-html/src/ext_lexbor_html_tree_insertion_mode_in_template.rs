@@ -800,7 +800,7 @@ unsafe extern "C" fn lxb_html_tree_template_insertion_push(
     >();
     tmp_ins = lexbor_array_obj_push((*tree).template_insertion_modes)
         as *mut lxb_html_tree_template_insertion_t;
-    if tmp_ins.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_ins.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*tmp_ins).mode = mode;
@@ -815,7 +815,7 @@ unsafe extern "C" fn lxb_html_tree_template_insertion_pop(
     >();
     tmp_ins = lexbor_array_obj_pop((*tree).template_insertion_modes)
         as *mut lxb_html_tree_template_insertion_t;
-    if tmp_ins.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_ins.is_null()) {
         return None;
     }
     return (*tmp_ins).mode;
@@ -932,7 +932,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template_end_of_file(
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
         ::core::ptr::null_mut::<size_t>(),
     );
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         (*tree).status = lxb_html_tree_stop_parsing(tree);
         if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return lxb_html_tree_process_abort(tree);

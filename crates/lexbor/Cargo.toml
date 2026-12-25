@@ -13,5 +13,6 @@ path = "src/lib.rs"
 # to the rest of the translation through extern "C" declarations
 # (linker-resolved), like crates/ext.
 [dependencies]
+php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
 php-c2rust-lexbor-encoding-single = { path = "../lexbor-encoding-single" }
 php-c2rust-lexbor-encoding-multi = { path = "../lexbor-encoding-multi" }

@@ -2811,7 +2811,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_init(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     static mut tmp_size: ::core::ffi::c_uint = 1024 as ::core::ffi::c_uint;
-    if tkz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*tkz).tokens = lexbor_dobject_create();
@@ -2829,7 +2829,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_init(
         return status;
     }
     (*tkz).start = lexbor_malloc(tmp_size as size_t) as *mut lxb_char_t;
-    if (*tkz).start.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).start.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*tkz).pos = (*tkz).start;
@@ -2874,15 +2874,15 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_clean(
 pub unsafe extern "C" fn lxb_css_syntax_tokenizer_destroy(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_tokenizer_t {
-    if tkz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_t>();
     }
-    if !(*tkz).tokens.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).tokens.is_null()) {
         (*tkz).tokens = lexbor_dobject_destroy((*tkz).tokens, true_0 != 0);
     }
     (*tkz).mraw = lexbor_mraw_destroy((*tkz).mraw, true_0 != 0);
     (*tkz).parse_errors = lexbor_array_obj_destroy((*tkz).parse_errors, true_0 != 0);
-    if !(*tkz).start.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).start.is_null()) {
         (*tkz).start = lexbor_free((*tkz).start as *mut ::core::ffi::c_void)
             as *mut lxb_char_t;
     }
@@ -2902,15 +2902,15 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_token(
     begin = (*tkz).in_p;
     end = (*tkz).in_end;
     token = lexbor_dobject_calloc((*tkz).tokens) as *mut lxb_css_syntax_token_t;
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
     }
-    if (*tkz).first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).first.is_null()) {
         (*tkz).first = token;
     }
-    if !(*tkz).last.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).last.is_null()) {
         status = lxb_css_syntax_token_string_make(tkz, (*tkz).last);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
@@ -2924,7 +2924,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_token(
         if begin < end {
             begin = lxb_css_syntax_state_res_map[*begin as usize]
                 .expect("non-null function pointer")(tkz, token, begin, end);
-            if begin.is_null() {
+            if php_zend_type_core::ptr_is_absent(begin.is_null()) {
                 return ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
             }
         } else {
@@ -2955,13 +2955,13 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_colon(
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
     >();
-    if !(*tkz).first.is_null() && !(*(*tkz).first).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) && !(*(*tkz).first).next.is_null() {
         token = (*(*tkz).first).next;
         if (*token).type_0 as ::core::ffi::c_uint
             == LXB_CSS_SYNTAX_TOKEN_WHITESPACE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
         {
-            if !(*token).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*token).next.is_null()) {
                 return (*(*token).next).type_0 as ::core::ffi::c_uint
                     == LXB_CSS_SYNTAX_TOKEN_COLON as ::core::ffi::c_int
                         as ::core::ffi::c_uint;
@@ -2999,7 +2999,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important(
     >();
     p = (*tkz).in_p;
     end = (*tkz).in_end;
-    if !(*tkz).first.is_null() && !(*(*tkz).first).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) && !(*(*tkz).first).next.is_null() {
         token = (*(*tkz).first).next;
         if (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3015,13 +3015,13 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important(
         {
             return false_0 != 0;
         }
-        if !(*token).next.is_null() {
+        if php_zend_type_core::ptr_is_present((*token).next.is_null()) {
             token = (*token).next;
             if (*token).type_0 as ::core::ffi::c_uint
                 == LXB_CSS_SYNTAX_TOKEN_WHITESPACE as ::core::ffi::c_int
                     as ::core::ffi::c_uint
             {
-                if (*token).next.is_null() {
+                if php_zend_type_core::ptr_is_absent((*token).next.is_null()) {
                     return lxb_css_syntax_tokenizer_lookup_important_end(
                         tkz,
                         p,
@@ -3096,7 +3096,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     >();
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if !(*tkz).first.is_null() && !(*(*tkz).first).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) && !(*(*tkz).first).next.is_null() {
         token = (*(*tkz).first).next;
         match (*token).type_0 as ::core::ffi::c_uint {
             12 => {

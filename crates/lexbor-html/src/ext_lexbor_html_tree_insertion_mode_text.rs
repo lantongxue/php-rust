@@ -835,7 +835,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_text(
             node = lxb_html_tree_open_elements_pop(tree);
             (*tree).mode = (*tree).original_mode;
             pcb = (*(*tree).document).parse_cb;
-            if !(pcb.is_null() || (*pcb).script.is_none()) {
+            if !(php_zend_type_core::ptr_is_absent(pcb.is_null()) || (*pcb).script.is_none()) {
                 (*tree).status = (*pcb)
                     .script
                     .expect("non-null function pointer")(tree, node);
@@ -849,7 +849,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_text(
             node = lxb_html_tree_open_elements_pop(tree);
             (*tree).mode = (*tree).original_mode;
             pcb = (*(*tree).document).parse_cb;
-            if !(pcb.is_null() || (*pcb).style.is_none()) {
+            if !(php_zend_type_core::ptr_is_absent(pcb.is_null()) || (*pcb).style.is_none()) {
                 (*tree).status = (*pcb)
                     .style
                     .expect("non-null function pointer")(tree, node);

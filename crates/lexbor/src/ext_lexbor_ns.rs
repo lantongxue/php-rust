@@ -470,7 +470,7 @@ pub unsafe extern "C" fn lxb_ns_append(
 ) -> *const lxb_ns_data_t {
     let mut data: *mut lxb_ns_data_t = ::core::ptr::null_mut::<lxb_ns_data_t>();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if link.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) || length == 0 as size_t {
         return ::core::ptr::null::<lxb_ns_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -478,7 +478,7 @@ pub unsafe extern "C" fn lxb_ns_append(
         link,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_data_t;
     }
     data = lexbor_hash_insert(hash, lexbor_hash_insert_lower, link, length)
@@ -497,13 +497,13 @@ pub unsafe extern "C" fn lxb_ns_by_id(
 ) -> *const lxb_char_t {
     let mut data: *const lxb_ns_data_t = ::core::ptr::null::<lxb_ns_data_t>();
     data = lxb_ns_data_by_id(hash, ns_id);
-    if data.is_null() {
-        if !length.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
+        if php_zend_type_core::ptr_is_present(length.is_null()) {
             *length = 0 as size_t;
         }
         return ::core::ptr::null::<lxb_char_t>();
     }
-    if !length.is_null() {
+    if php_zend_type_core::ptr_is_present(length.is_null()) {
         *length = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn lxb_ns_data_by_link(
     mut length: size_t,
 ) -> *const lxb_ns_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if link.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) || length == 0 as size_t {
         return ::core::ptr::null::<lxb_ns_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -537,7 +537,7 @@ pub unsafe extern "C" fn lxb_ns_data_by_link(
         link,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_data_t;
     }
     return lexbor_hash_search(hash, lexbor_hash_search_lower, link, length)
@@ -553,7 +553,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_append(
         lxb_ns_prefix_data_t,
     >();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if prefix.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(prefix.is_null()) || length == 0 as size_t {
         return ::core::ptr::null::<lxb_ns_prefix_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -561,7 +561,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_append(
         prefix,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_prefix_data_t;
     }
     data = lexbor_hash_insert(hash, lexbor_hash_insert_lower, prefix, length)
@@ -595,7 +595,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_data_by_name(
     mut length: size_t,
 ) -> *const lxb_ns_prefix_data_t {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if prefix.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(prefix.is_null()) || length == 0 as size_t {
         return ::core::ptr::null::<lxb_ns_prefix_data_t>();
     }
     entry = lexbor_shs_entry_get_lower_static(
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_data_by_name(
         prefix,
         length,
     );
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_prefix_data_t;
     }
     return lexbor_hash_search(hash, lexbor_hash_search_lower, prefix, length)

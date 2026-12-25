@@ -249,7 +249,7 @@ pub unsafe extern "C" fn lxb_css_log_init(
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if log.is_null() {
+    if php_zend_type_core::ptr_is_absent(log.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     status = lexbor_array_obj_init(
@@ -260,7 +260,7 @@ pub unsafe extern "C" fn lxb_css_log_init(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if !mraw.is_null() {
+    if php_zend_type_core::ptr_is_present(mraw.is_null()) {
         (*log).mraw = mraw;
         (*log).self_mraw = false_0 != 0;
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -271,7 +271,7 @@ pub unsafe extern "C" fn lxb_css_log_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_clean(mut log: *mut lxb_css_log_t) {
-    if !log.is_null() {
+    if php_zend_type_core::ptr_is_present(log.is_null()) {
         lexbor_array_obj_clean(&raw mut (*log).messages);
         if (*log).self_mraw {
             lexbor_mraw_clean((*log).mraw);
@@ -283,7 +283,7 @@ pub unsafe extern "C" fn lxb_css_log_destroy(
     mut log: *mut lxb_css_log_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_log_t {
-    if log.is_null() {
+    if php_zend_type_core::ptr_is_absent(log.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_log_t>();
     }
     lexbor_array_obj_destroy(&raw mut (*log).messages, false_0 != 0);
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn lxb_css_log_append(
         lxb_css_log_message_t,
     >();
     msg = lexbor_array_obj_push(&raw mut (*log).messages) as *mut lxb_css_log_message_t;
-    if msg.is_null() {
+    if php_zend_type_core::ptr_is_absent(msg.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
     }
     if lexbor_str_init(&raw mut (*msg).text, (*log).mraw, length).is_null() {
@@ -333,7 +333,7 @@ pub unsafe extern "C" fn lxb_css_log_push(
         lxb_css_log_message_t,
     >();
     msg = lexbor_array_obj_push(&raw mut (*log).messages) as *mut lxb_css_log_message_t;
-    if msg.is_null() {
+    if php_zend_type_core::ptr_is_absent(msg.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
     }
     if lexbor_str_init(&raw mut (*msg).text, (*log).mraw, length).is_null() {
@@ -361,7 +361,7 @@ pub unsafe extern "C" fn lxb_css_log_format(
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
     }
     msg = lxb_css_log_push(log, type_0, psize);
-    if msg.is_null() {
+    if php_zend_type_core::ptr_is_absent(msg.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
     }
     va = args.clone();
@@ -394,7 +394,7 @@ pub unsafe extern "C" fn lxb_css_log_type_by_id(
     mut type_0: lxb_css_log_type_t,
     mut out_length: *mut size_t,
 ) -> *const lxb_char_t {
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = lxb_css_log_types_map[type_0 as usize].length;
     }
     return lxb_css_log_types_map[type_0 as usize].msg as *const lxb_char_t;
@@ -419,7 +419,7 @@ pub unsafe extern "C" fn lxb_css_log_serialize(
     loop {
         msg = lexbor_array_obj_get(&raw mut (*log).messages, i)
             as *mut lxb_css_log_message_t;
-        if !indent.is_null() {
+        if php_zend_type_core::ptr_is_present(indent.is_null()) {
             status = cb
                 .expect(
                     "non-null function pointer",
@@ -479,7 +479,7 @@ pub unsafe extern "C" fn lxb_css_log_serialize_char(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = lxb_css_log_serialize(
                 log,
@@ -499,14 +499,14 @@ pub unsafe extern "C" fn lxb_css_log_serialize_char(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
@@ -569,7 +569,7 @@ pub unsafe extern "C" fn lxb_css_log_message_serialize_char(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = lxb_css_log_message_serialize(
                 msg,
@@ -587,14 +587,14 @@ pub unsafe extern "C" fn lxb_css_log_message_serialize_char(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();

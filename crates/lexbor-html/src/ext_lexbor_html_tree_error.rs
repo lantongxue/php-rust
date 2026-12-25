@@ -154,12 +154,12 @@ pub unsafe extern "C" fn lxb_html_tree_error_add(
     mut token: *mut lxb_html_token_t,
     mut id: lxb_html_tree_error_id_t,
 ) -> *mut lxb_html_tree_error_t {
-    if parse_errors.is_null() {
+    if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
     }
     let mut entry: *mut lxb_html_tree_error_t = lexbor_array_obj_push(parse_errors)
         as *mut lxb_html_tree_error_t;
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
     }
     (*entry).id = id;
@@ -178,12 +178,12 @@ pub unsafe extern "C" fn lxb_html_tree_error_to_string(
         >= (::core::mem::size_of::<[lexbor_str_t; 42]>() as usize)
             .wrapping_div(::core::mem::size_of::<lexbor_str_t>() as usize)
     {
-        if !len.is_null() {
+        if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = unknown.length;
         }
         return unknown.data;
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = errors[id as usize].length;
     }
     return errors[id as usize].data;

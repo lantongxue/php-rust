@@ -982,7 +982,7 @@ pub unsafe extern "C" fn lxb_html_document_interface_create(
 ) -> *mut lxb_html_document_t {
     let mut status: lxb_status_t = 0;
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
-    if !document.is_null() {
+    if php_zend_type_core::ptr_is_present(document.is_null()) {
         doc = lexbor_mraw_calloc(
             lxb_html_document_mraw(document),
             ::core::mem::size_of::<lxb_html_document_t>() as size_t,
@@ -993,7 +993,7 @@ pub unsafe extern "C" fn lxb_html_document_interface_create(
             ::core::mem::size_of::<lxb_html_document_t>() as size_t,
         ) as *mut lxb_dom_document_t;
     }
-    if doc.is_null() {
+    if php_zend_type_core::ptr_is_absent(doc.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_document_t>();
     }
     status = lxb_dom_document_init(
@@ -1034,7 +1034,7 @@ pub unsafe extern "C" fn lxb_html_document_interface_destroy(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_document_t {
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_document_t>();
     }
     doc = document as *mut lxb_dom_document_t;
@@ -1232,7 +1232,7 @@ unsafe extern "C" fn lxb_html_document_parser_prepare(
         lxb_html_parser_t,
     >();
     doc = document as *mut lxb_dom_document_t;
-    if (*doc).parser.is_null() {
+    if php_zend_type_core::ptr_is_absent((*doc).parser.is_null()) {
         (*doc).parser = lxb_html_parser_create() as *mut ::core::ffi::c_void;
         status = lxb_html_parser_init((*doc).parser as *mut lxb_html_parser_t);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -1269,7 +1269,7 @@ pub unsafe extern "C" fn lxb_html_document_title(
         ),
         &raw mut title as *mut ::core::ffi::c_void,
     );
-    if title.is_null() {
+    if php_zend_type_core::ptr_is_absent(title.is_null()) {
         return ::core::ptr::null::<lxb_char_t>();
     }
     return lxb_html_title_element_strict_text(title, len);
@@ -1281,7 +1281,7 @@ pub unsafe extern "C" fn lxb_html_document_title_set(
     mut len: size_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if (*document).head.is_null() {
+    if php_zend_type_core::ptr_is_absent((*document).head.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     let mut el_title: *mut lxb_html_title_element_t = ::core::ptr::null_mut::<
@@ -1298,14 +1298,14 @@ pub unsafe extern "C" fn lxb_html_document_title_set(
         ),
         &raw mut el_title as *mut ::core::ffi::c_void,
     );
-    if el_title.is_null() {
+    if php_zend_type_core::ptr_is_absent(el_title.is_null()) {
         el_title = lxb_html_document_create_element(
             document,
             b"title\0" as *const u8 as *const ::core::ffi::c_char as *const lxb_char_t,
             5 as size_t,
             NULL,
         ) as *mut ::core::ffi::c_void as *mut lxb_html_title_element_t;
-        if el_title.is_null() {
+        if php_zend_type_core::ptr_is_absent(el_title.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -1340,7 +1340,7 @@ pub unsafe extern "C" fn lxb_html_document_title_raw(
         ),
         &raw mut title as *mut ::core::ffi::c_void,
     );
-    if title.is_null() {
+    if php_zend_type_core::ptr_is_absent(title.is_null()) {
         return ::core::ptr::null::<lxb_char_t>();
     }
     return lxb_html_title_element_text(title, len);

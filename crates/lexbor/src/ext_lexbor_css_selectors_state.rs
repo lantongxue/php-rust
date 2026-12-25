@@ -843,7 +843,7 @@ unsafe extern "C" fn lxb_css_selectors_list_append_next(
     mut selectors: *mut lxb_css_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    if !(*selectors).list_last.is_null() {
+    if php_zend_type_core::ptr_is_present((*selectors).list_last.is_null()) {
         lxb_css_selector_list_append_next((*selectors).list_last, list);
     } else {
         (*selectors).list = list;
@@ -933,7 +933,7 @@ unsafe extern "C" fn lxb_css_selectors_state_specificity_set_b(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     let mut last: *mut lxb_css_selector_list_t = (*selectors).list_last;
-    if (*selectors).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*selectors).parent.is_null()) {
         (*last).specificity = (*last).specificity
             & !(((1 as ::core::ffi::c_int as lxb_css_selector_specificity_t)
                 << 9 as ::core::ffi::c_int)
@@ -982,7 +982,7 @@ unsafe extern "C" fn lxb_css_selectors_state_specificity_set_c(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     let mut last: *mut lxb_css_selector_list_t = (*selectors).list_last;
-    if (*selectors).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*selectors).parent.is_null()) {
         (*last).specificity = (*last).specificity
             & !(((1 as ::core::ffi::c_int as lxb_css_selector_specificity_t)
                 << 9 as ::core::ffi::c_int)
@@ -1068,7 +1068,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_complex_list(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1121,7 +1121,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_relative_list(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1174,7 +1174,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_relative(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1243,7 +1243,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
                         }
                         _ => {
                             token = lxb_css_syntax_token_next((*parser).tkz);
-                            if token.is_null() {
+                            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                 return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                             }
                             if (*token).type_0 as ::core::ffi::c_uint
@@ -1284,7 +1284,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
                         }
                         _ => {
                             token = lxb_css_syntax_token_next((*parser).tkz);
-                            if token.is_null() {
+                            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                 return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                             }
                             if (*token).type_0 as ::core::ffi::c_uint
@@ -1325,7 +1325,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
                         }
                         _ => {
                             token = lxb_css_syntax_token_next((*parser).tkz);
-                            if token.is_null() {
+                            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                 return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                             }
                             if (*token).type_0 as ::core::ffi::c_uint
@@ -1366,7 +1366,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
                         }
                         _ => {
                             token = lxb_css_syntax_token_next((*parser).tkz);
-                            if token.is_null() {
+                            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                 return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                             }
                             if (*token).type_0 as ::core::ffi::c_uint
@@ -1428,7 +1428,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
         ctx,
         root,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return true_0 != 0;
@@ -1463,7 +1463,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_complex(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1505,7 +1505,7 @@ unsafe extern "C" fn lxb_css_selectors_state_complex_handler(
         ctx,
         root,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1523,7 +1523,7 @@ unsafe extern "C" fn lxb_css_selectors_state_complex_end(
                 lxb_css_syntax_parser_consume(parser);
                 (*selectors).combinator = LXB_CSS_SELECTOR_COMBINATOR_DESCENDANT;
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
             }
@@ -1570,7 +1570,7 @@ unsafe extern "C" fn lxb_css_selectors_state_complex_end(
     match current_block {
         10729282959712923086 => {
             token = lxb_css_syntax_token_next((*parser).tkz);
-            if token.is_null() {
+            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                 return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
             }
             if (*token).type_0 as ::core::ffi::c_uint
@@ -1663,7 +1663,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_compound_list(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1716,7 +1716,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_compound(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -1730,7 +1730,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_wo_root(
         lxb_css_selector_list_t,
     >();
     list = lxb_css_selector_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     lxb_css_selectors_list_append_next((*parser).selectors, list);
@@ -1806,7 +1806,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_handler(
             18 => {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -1823,7 +1823,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_handler(
             10 => {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
             }
@@ -1855,7 +1855,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_handler(
             {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -1976,7 +1976,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_sub(
         18 => {
             lxb_css_syntax_parser_consume(parser);
             token = lxb_css_syntax_parser_token(parser);
-            if token.is_null() {
+            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                 return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
             }
             if (*token).type_0 as ::core::ffi::c_uint
@@ -1990,7 +1990,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_sub(
             {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -2074,7 +2074,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_pseudo(
     }
     lxb_css_syntax_parser_consume(parser);
     token = lxb_css_syntax_parser_token(parser);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -2086,7 +2086,7 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_pseudo(
     {
         lxb_css_syntax_parser_consume(parser);
         token = lxb_css_syntax_parser_token(parser);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
         }
         if (*token).type_0 as ::core::ffi::c_uint
@@ -2168,7 +2168,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_simple_list(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -2221,7 +2221,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_simple(
         ctx,
         true_0 != 0,
     );
-    if states.is_null() {
+    if php_zend_type_core::ptr_is_absent(states.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
@@ -2235,7 +2235,7 @@ unsafe extern "C" fn lxb_css_selectors_state_simple_wo_root(
         lxb_css_selector_list_t,
     >();
     list = lxb_css_selector_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return lxb_css_parser_memory_fail(parser);
     }
     lxb_css_selectors_list_append_next((*parser).selectors, list);
@@ -2308,7 +2308,7 @@ unsafe extern "C" fn lxb_css_selectors_state_simple_handler(
             18 => {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -2325,7 +2325,7 @@ unsafe extern "C" fn lxb_css_selectors_state_simple_handler(
             10 => {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(parser, (*(*parser).tkz).status);
                 }
             }
@@ -2414,7 +2414,7 @@ unsafe extern "C" fn lxb_css_selectors_state_hash(
     >();
     selectors = (*parser).selectors;
     last = (*selectors).list_last;
-    if (*selectors).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*selectors).parent.is_null()) {
         (*last).specificity = (*last).specificity
             & !(((1 as ::core::ffi::c_int as lxb_css_selector_specificity_t)
                 << 9 as ::core::ffi::c_int)
@@ -2445,7 +2445,7 @@ unsafe extern "C" fn lxb_css_selectors_state_hash(
                 as lxb_css_selector_specificity_t;
     }
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -2472,7 +2472,7 @@ unsafe extern "C" fn lxb_css_selectors_state_class(
         lxb_css_selectors_t,
     >();
     token = lxb_css_syntax_parser_token(parser);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return (*(*parser).tkz).status;
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -2481,7 +2481,7 @@ unsafe extern "C" fn lxb_css_selectors_state_class(
         selectors = (*parser).selectors;
         lxb_css_selectors_state_specificity_set_b(selectors);
         selector = lxb_css_selector_create((*selectors).list_last);
-        if selector.is_null() {
+        if php_zend_type_core::ptr_is_absent(selector.is_null()) {
             return lxb_css_parser_memory_fail(parser) as lxb_status_t;
         }
         lxb_css_selectors_append_next(selectors, selector);
@@ -2510,7 +2510,7 @@ unsafe extern "C" fn lxb_css_selectors_state_element_ns(
     >();
     selectors = (*parser).selectors;
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -2519,7 +2519,7 @@ unsafe extern "C" fn lxb_css_selectors_state_element_ns(
     (*selector).type_0 = LXB_CSS_SELECTOR_TYPE_ANY;
     (*selector).name.data = lexbor_mraw_alloc((*(*parser).memory).mraw, 2 as size_t)
         as *mut lxb_char_t;
-    if (*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*selector).name.data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     *(*selector).name.data.offset(0 as ::core::ffi::c_int as isize) = '*' as i32
@@ -2550,7 +2550,7 @@ unsafe extern "C" fn lxb_css_selectors_state_element(
     selectors = (*parser).selectors;
     lxb_css_selectors_state_specificity_set_c(selectors);
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -2588,14 +2588,14 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
     >();
     selectors = (*parser).selectors;
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
     (*selector).combinator = (*selectors).combinator;
     (*selectors).combinator = LXB_CSS_SELECTOR_COMBINATOR_CLOSE;
     token = lxb_css_syntax_parser_token(parser);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return (*(*parser).tkz).status;
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -2603,7 +2603,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
     {
         lxb_css_syntax_parser_consume(parser);
         token = lxb_css_syntax_parser_token(parser);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return (*(*parser).tkz).status;
         }
     }
@@ -2616,7 +2616,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
             } else {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return (*(*parser).tkz).status;
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -2630,7 +2630,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                         (*(*parser).memory).mraw,
                         2 as size_t,
                     ) as *mut lxb_char_t;
-                    if (*selector).ns.data.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*selector).ns.data.is_null()) {
                         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                             as lxb_status_t;
                     }
@@ -2649,7 +2649,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                     }
                     lxb_css_syntax_parser_consume(parser);
                     token = lxb_css_syntax_parser_token(parser);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return (*(*parser).tkz).status;
                     }
                     if (*token).type_0 as ::core::ffi::c_uint
@@ -2658,7 +2658,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                     {
                         lxb_css_syntax_parser_consume(parser);
                         token = lxb_css_syntax_parser_token(parser);
-                        if token.is_null() {
+                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                             return (*(*parser).tkz).status;
                         }
                     }
@@ -2678,7 +2678,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
             }
             lxb_css_syntax_parser_consume(parser);
             token = lxb_css_syntax_parser_token(parser);
-            if token.is_null() {
+            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                 return (*(*parser).tkz).status;
             }
             if (*token).type_0 as ::core::ffi::c_uint
@@ -2693,7 +2693,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                 {
                     lxb_css_syntax_parser_consume(parser);
                     token = lxb_css_syntax_parser_token(parser);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return (*(*parser).tkz).status;
                     }
                 }
@@ -2701,7 +2701,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
             } else {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return (*(*parser).tkz).status;
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -2724,7 +2724,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                     }
                     lxb_css_syntax_parser_consume(parser);
                     token = lxb_css_syntax_parser_token(parser);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return (*(*parser).tkz).status;
                     }
                     if (*token).type_0 as ::core::ffi::c_uint
@@ -2733,7 +2733,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                     {
                         lxb_css_syntax_parser_consume(parser);
                         token = lxb_css_syntax_parser_token(parser);
-                        if token.is_null() {
+                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                             return (*(*parser).tkz).status;
                         }
                     }
@@ -2781,7 +2781,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     (*attribute).match_0 = LXB_CSS_SELECTOR_MATCH_EQUAL;
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     if (*token).type_0 as ::core::ffi::c_uint
@@ -2790,7 +2790,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     {
                                         lxb_css_syntax_parser_consume(parser);
                                         token = lxb_css_syntax_parser_token(parser);
-                                        if token.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                             return (*(*parser).tkz).status;
                                         }
                                     }
@@ -2802,7 +2802,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                 _ => {
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     current_block = 5321807372746156467;
@@ -2836,7 +2836,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     (*attribute).match_0 = LXB_CSS_SELECTOR_MATCH_EQUAL;
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     if (*token).type_0 as ::core::ffi::c_uint
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     {
                                         lxb_css_syntax_parser_consume(parser);
                                         token = lxb_css_syntax_parser_token(parser);
-                                        if token.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                             return (*(*parser).tkz).status;
                                         }
                                     }
@@ -2857,7 +2857,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                 _ => {
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     current_block = 5321807372746156467;
@@ -2891,7 +2891,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     (*attribute).match_0 = LXB_CSS_SELECTOR_MATCH_EQUAL;
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     if (*token).type_0 as ::core::ffi::c_uint
@@ -2900,7 +2900,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     {
                                         lxb_css_syntax_parser_consume(parser);
                                         token = lxb_css_syntax_parser_token(parser);
-                                        if token.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                             return (*(*parser).tkz).status;
                                         }
                                     }
@@ -2912,7 +2912,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                 _ => {
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     current_block = 5321807372746156467;
@@ -2946,7 +2946,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     (*attribute).match_0 = LXB_CSS_SELECTOR_MATCH_EQUAL;
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     if (*token).type_0 as ::core::ffi::c_uint
@@ -2955,7 +2955,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     {
                                         lxb_css_syntax_parser_consume(parser);
                                         token = lxb_css_syntax_parser_token(parser);
-                                        if token.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                             return (*(*parser).tkz).status;
                                         }
                                     }
@@ -2967,7 +2967,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                 _ => {
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     current_block = 5321807372746156467;
@@ -3001,7 +3001,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     (*attribute).match_0 = LXB_CSS_SELECTOR_MATCH_EQUAL;
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     if (*token).type_0 as ::core::ffi::c_uint
@@ -3010,7 +3010,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     {
                                         lxb_css_syntax_parser_consume(parser);
                                         token = lxb_css_syntax_parser_token(parser);
-                                        if token.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                             return (*(*parser).tkz).status;
                                         }
                                     }
@@ -3022,7 +3022,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                 _ => {
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     current_block = 5321807372746156467;
@@ -3056,7 +3056,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     (*attribute).match_0 = LXB_CSS_SELECTOR_MATCH_EQUAL;
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     if (*token).type_0 as ::core::ffi::c_uint
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                     {
                                         lxb_css_syntax_parser_consume(parser);
                                         token = lxb_css_syntax_parser_token(parser);
-                                        if token.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                             return (*(*parser).tkz).status;
                                         }
                                     }
@@ -3077,7 +3077,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                                 _ => {
                                     lxb_css_syntax_parser_consume(parser);
                                     token = lxb_css_syntax_parser_token(parser);
-                                    if token.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                         return (*(*parser).tkz).status;
                                     }
                                     current_block = 5321807372746156467;
@@ -3108,7 +3108,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
             } else {
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return (*(*parser).tkz).status;
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -3117,7 +3117,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                 {
                     lxb_css_syntax_parser_consume(parser);
                     token = lxb_css_syntax_parser_token(parser);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return (*(*parser).tkz).status;
                     }
                 }
@@ -3147,7 +3147,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                 }
                 lxb_css_syntax_parser_consume(parser);
                 token = lxb_css_syntax_parser_token(parser);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return (*(*parser).tkz).status;
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -3156,7 +3156,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                 {
                     lxb_css_syntax_parser_consume(parser);
                     token = lxb_css_syntax_parser_token(parser);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return (*(*parser).tkz).status;
                     }
                 }
@@ -3185,7 +3185,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                             }
                             lxb_css_syntax_parser_consume(parser);
                             token = lxb_css_syntax_parser_token(parser);
-                            if token.is_null() {
+                            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                 return (*(*parser).tkz).status;
                             }
                             if (*token).type_0 as ::core::ffi::c_uint
@@ -3194,7 +3194,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                             {
                                 lxb_css_syntax_parser_consume(parser);
                                 token = lxb_css_syntax_parser_token(parser);
-                                if token.is_null() {
+                                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                     return (*(*parser).tkz).status;
                                 }
                             }
@@ -3219,7 +3219,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                             }
                             lxb_css_syntax_parser_consume(parser);
                             token = lxb_css_syntax_parser_token(parser);
-                            if token.is_null() {
+                            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                 return (*(*parser).tkz).status;
                             }
                             if (*token).type_0 as ::core::ffi::c_uint
@@ -3228,7 +3228,7 @@ unsafe extern "C" fn lxb_css_selectors_state_attribute(
                             {
                                 lxb_css_syntax_parser_consume(parser);
                                 token = lxb_css_syntax_parser_token(parser);
-                                if token.is_null() {
+                                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                                     return (*(*parser).tkz).status;
                                 }
                             }
@@ -3267,7 +3267,7 @@ unsafe extern "C" fn lxb_css_selectors_state_ns(
         lxb_css_syntax_token_t,
     >();
     token = lxb_css_syntax_parser_token(parser);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return (*(*parser).tkz).status;
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -3292,7 +3292,7 @@ unsafe extern "C" fn lxb_css_selectors_state_ns_ident(
         lxb_css_selectors_t,
     >();
     token = lxb_css_syntax_parser_token(parser);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return (*(*parser).tkz).status;
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -3320,7 +3320,7 @@ unsafe extern "C" fn lxb_css_selectors_state_ns_ident(
         (*selector).ns = (*selector).name;
         (*selector).name.data = lexbor_mraw_alloc((*(*parser).memory).mraw, 2 as size_t)
             as *mut lxb_char_t;
-        if (*selector).name.data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*selector).name.data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -3352,7 +3352,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class(
     >();
     selectors = (*parser).selectors;
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -3371,7 +3371,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class(
         (*selector).name.data,
         (*selector).name.length,
     );
-    if pseudo.is_null() {
+    if php_zend_type_core::ptr_is_absent(pseudo.is_null()) {
         return lxb_css_parser_unexpected_status(parser);
     }
     match (*pseudo).id {
@@ -3382,7 +3382,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class(
                 &raw const lxb_css_selectors_module_name as *const ::core::ffi::c_char,
                 (*selector).name.data as *const ::core::ffi::c_char,
             );
-            if msg.is_null() {
+            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                 return lxb_css_parser_memory_fail(parser) as lxb_status_t;
             }
             return lxb_css_parser_unexpected_status(parser);
@@ -3418,7 +3418,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function(
     >();
     selectors = (*parser).selectors;
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -3437,7 +3437,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function(
         (*selector).name.data,
         (*selector).name.length,
     );
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         return lxb_css_parser_unexpected_status(parser);
     }
     match (*func).id {
@@ -3447,7 +3447,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function(
                 &raw const lxb_css_selectors_module_name as *const ::core::ffi::c_char,
                 (*selector).name.data as *const ::core::ffi::c_char,
             );
-            if msg.is_null() {
+            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                 current_block = 1768653292398310198;
             } else {
                 return lxb_css_parser_unexpected_status(parser)
@@ -3475,7 +3475,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function(
                 success,
                 (*selectors).list_last as *mut ::core::ffi::c_void,
             );
-            if !rule.is_null() {
+            if php_zend_type_core::ptr_is_present(rule.is_null()) {
                 lxb_css_syntax_parser_consume(parser);
                 return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
             }
@@ -3504,7 +3504,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element(
     >();
     selectors = (*parser).selectors;
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -3523,7 +3523,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element(
         (*selector).name.data,
         (*selector).name.length,
     );
-    if pseudo.is_null() {
+    if php_zend_type_core::ptr_is_absent(pseudo.is_null()) {
         return lxb_css_parser_unexpected_status(parser);
     }
     match (*pseudo).id {
@@ -3533,7 +3533,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element(
                 &raw const lxb_css_selectors_module_name as *const ::core::ffi::c_char,
                 (*selector).name.data as *const ::core::ffi::c_char,
             );
-            if msg.is_null() {
+            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                 lxb_css_parser_memory_fail(parser);
                 return (*parser).status;
             }
@@ -3566,7 +3566,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element_function(
     >();
     selectors = (*parser).selectors;
     selector = lxb_css_selector_create((*selectors).list_last);
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return lxb_css_parser_memory_fail(parser) as lxb_status_t;
     }
     lxb_css_selectors_append_next(selectors, selector);
@@ -3585,7 +3585,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element_function(
         (*selector).name.data,
         (*selector).name.length,
     );
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         return lxb_css_parser_unexpected_status(parser);
     }
     (*selector).u.pseudo.type_0 = (*func).id;
@@ -3600,7 +3600,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_element_function(
         success,
         (*selectors).list_last as *mut ::core::ffi::c_void,
     );
-    if rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         lxb_css_parser_memory_fail(parser);
         return (*parser).status;
     }
@@ -3619,7 +3619,7 @@ unsafe extern "C" fn lxb_css_selectors_state_restore_combinator(
         lxb_css_selectors_pseudo_data_func_t,
     >();
     comb_default = LXB_CSS_SELECTOR_COMBINATOR_DESCENDANT;
-    if !(*selectors).parent.is_null() {
+    if php_zend_type_core::ptr_is_present((*selectors).parent.is_null()) {
         parent = (*selectors).parent;
         if (*parent).type_0 as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_TYPE_PSEUDO_CLASS_FUNCTION as ::core::ffi::c_int
@@ -3661,7 +3661,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_function_end(
             &raw const lxb_css_selectors_module_name as *const ::core::ffi::c_char,
         );
     }
-    if (*selectors).list_last.is_null() {
+    if php_zend_type_core::ptr_is_absent((*selectors).list_last.is_null()) {
         lxb_css_selectors_state_restore_parent(
             selectors,
             ctx as *mut lxb_css_selector_list_t,
@@ -3764,7 +3764,7 @@ unsafe extern "C" fn lxb_css_selectors_state_forgiving_cb(
             &raw const lxb_css_selectors_module_name as *const ::core::ffi::c_char,
         );
     }
-    if (*selectors).list_last.is_null() {
+    if php_zend_type_core::ptr_is_absent((*selectors).list_last.is_null()) {
         lxb_css_selectors_state_restore_parent(
             selectors,
             ctx as *mut lxb_css_selector_list_t,
@@ -3810,11 +3810,11 @@ unsafe extern "C" fn lxb_css_selectors_state_restore_parent(
 ) {
     let mut src: uint32_t = 0;
     let mut dst: uint32_t = 0;
-    if !(*selectors).list_last.is_null() && (*selectors).list_last != last {
+    if php_zend_type_core::ptr_is_present((*selectors).list_last.is_null()) && (*selectors).list_last != last {
         dst = (*last).specificity as uint32_t;
         src = (*(*selectors).list_last).specificity as uint32_t;
         (*selectors).list_last = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-        if (*last).parent.is_null() {
+        if php_zend_type_core::ptr_is_absent((*last).parent.is_null()) {
             dst = dst
                 & !(((1 as ::core::ffi::c_int as uint32_t) << 9 as ::core::ffi::c_int)
                     .wrapping_sub(1 as uint32_t) << 18 as ::core::ffi::c_int)
@@ -3864,11 +3864,11 @@ unsafe extern "C" fn lxb_css_selectors_state_restore_parent(
         }
         (*last).specificity = dst as lxb_css_selector_specificity_t;
     }
-    if !(*selectors).list.is_null() {
+    if php_zend_type_core::ptr_is_present((*selectors).list.is_null()) {
         (*(*last).last).u.pseudo.data = (*selectors).list as *mut ::core::ffi::c_void;
     }
     (*selectors).list_last = last;
-    while !(*last).prev.is_null() {
+    while php_zend_type_core::ptr_is_present((*last).prev.is_null()) {
         last = (*last).prev;
     }
     (*selectors).list = last;
@@ -3886,7 +3886,7 @@ unsafe extern "C" fn lxb_css_selectors_state_list_end(
     let mut selectors: *mut lxb_css_selectors_t = (*parser).selectors;
     if lxb_css_parser_is_failed(parser) {
         token = lxb_css_selectors_state_function_error(parser, token);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return lxb_css_parser_fail(
                 parser,
                 LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -3897,11 +3897,11 @@ unsafe extern "C" fn lxb_css_selectors_state_list_end(
     {
         lxb_css_syntax_parser_consume(parser);
         token = lxb_css_syntax_parser_token(parser);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return (*(*parser).tkz).status != 0;
         }
     }
-    if !(*selectors).parent.is_null() && !(*selectors).list_last.is_null()
+    if php_zend_type_core::ptr_is_present((*selectors).parent.is_null()) && php_zend_type_core::ptr_is_present((*selectors).list_last.is_null())
         && !(*(*selectors).list_last).prev.is_null()
     {
         lxb_css_selectors_state_func_specificity(selectors);
@@ -3915,7 +3915,7 @@ unsafe extern "C" fn lxb_css_selectors_state_list_end(
                 != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 token = lxb_css_selectors_state_function_error(parser, token);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_parser_fail(
                         parser,
                         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -3947,13 +3947,13 @@ unsafe extern "C" fn lxb_css_selectors_state_end(
     {
         lxb_css_syntax_parser_consume(parser);
         token = lxb_css_syntax_parser_token(parser);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return (*(*parser).tkz).status != 0;
         }
     }
     if lxb_css_parser_is_failed(parser) {
         token = lxb_css_selectors_state_function_error(parser, token);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return lxb_css_parser_fail(
                 parser,
                 LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -3966,7 +3966,7 @@ unsafe extern "C" fn lxb_css_selectors_state_end(
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             token = lxb_css_selectors_state_function_error(parser, token);
-            if token.is_null() {
+            if php_zend_type_core::ptr_is_absent(token.is_null()) {
                 return lxb_css_parser_fail(
                     parser,
                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -4002,12 +4002,12 @@ unsafe extern "C" fn lxb_css_selectors_state_function_error(
     comma = true_0 != 0;
     list = (*selectors).list_last;
     selector = (*selectors).parent;
-    if !selector.is_null() {
+    if php_zend_type_core::ptr_is_present(selector.is_null()) {
         cy = (*selector).type_0 as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_TYPE_PSEUDO_CLASS_FUNCTION as ::core::ffi::c_int
                 as ::core::ffi::c_uint;
         func = lxb_css_selector_pseudo_function_by_id((*selector).u.pseudo.type_0, cy);
-        if func.is_null() {
+        if php_zend_type_core::ptr_is_absent(func.is_null()) {
             return ::core::ptr::null::<lxb_css_syntax_token_t>();
         }
         cy = (*func).forgiving;
@@ -4015,7 +4015,7 @@ unsafe extern "C" fn lxb_css_selectors_state_function_error(
     }
     if !(*selectors).err_in_function {
         origin = lxb_css_syntax_token((*parser).tkz);
-        if origin.is_null() {
+        if php_zend_type_core::ptr_is_absent(origin.is_null()) {
             return ::core::ptr::null::<lxb_css_syntax_token_t>();
         }
         if (*token).type_0 as ::core::ffi::c_uint
@@ -4027,7 +4027,7 @@ unsafe extern "C" fn lxb_css_selectors_state_function_error(
         {
             origin = ::core::ptr::null::<lxb_css_syntax_token_t>();
         }
-        if !origin.is_null() {
+        if php_zend_type_core::ptr_is_present(origin.is_null()) {
             if lxb_css_syntax_token_error(
                     parser,
                     origin,
@@ -4043,7 +4043,7 @@ unsafe extern "C" fn lxb_css_selectors_state_function_error(
     if cy {
         lxb_css_selector_list_selectors_remove(selectors, list);
         lxb_css_selector_list_destroy(list);
-        while !token.is_null()
+        while php_zend_type_core::ptr_is_present(token.is_null())
             && (*token).type_0 as ::core::ffi::c_uint
                 != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4063,7 +4063,7 @@ unsafe extern "C" fn lxb_css_selectors_state_function_error(
     lxb_css_selector_list_destroy_chain((*selectors).list);
     (*selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     (*selectors).list_last = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {

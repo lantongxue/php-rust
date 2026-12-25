@@ -673,14 +673,14 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node(
     let mut i: size_t = 0 as size_t;
     while i < (*(*tree).active_formatting).length {
         if *list.offset(i as isize) == node as *mut ::core::ffi::c_void {
-            if !return_pos.is_null() {
+            if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
                 *return_pos = i;
             }
             return true_0 != 0;
         }
         i = i.wrapping_add(1);
     }
-    if !return_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
@@ -696,13 +696,13 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node_reverse(
     while len != 0 as size_t {
         len = len.wrapping_sub(1);
         if *list.offset(len as isize) == node as *mut ::core::ffi::c_void {
-            if !return_pos.is_null() {
+            if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
                 *return_pos = len;
             }
             return true_0 != 0;
         }
     }
-    if !return_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
@@ -767,7 +767,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
         fake_token.tag_id = (*node).local_name as lxb_tag_id_t;
         fake_token.base_element = node as *mut ::core::ffi::c_void;
         element = lxb_html_tree_insert_html_element(tree, &raw mut fake_token);
-        if element.is_null() {
+        if php_zend_type_core::ptr_is_absent(element.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -797,7 +797,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_between_last_marker(
             && (**list.offset(idx as isize)).ns
                 == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t
         {
-            if !return_idx.is_null() {
+            if php_zend_type_core::ptr_is_present(return_idx.is_null()) {
                 *return_idx = idx;
             }
             return *list.offset(idx as isize);

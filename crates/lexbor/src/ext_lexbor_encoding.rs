@@ -232,7 +232,7 @@ unsafe extern "C" fn lxb_encoding_encode_init(
     mut buffer_out: *mut lxb_char_t,
     mut buffer_length: size_t,
 ) -> lxb_status_t {
-    if encoding_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     memset(
@@ -291,7 +291,7 @@ unsafe extern "C" fn lxb_encoding_encode_replace_set(
     mut replace: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
-    if (*encode).buffer_out.is_null() || (*encode).buffer_length < length {
+    if php_zend_type_core::ptr_is_absent((*encode).buffer_out.is_null()) || (*encode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
     (*encode).replace_to = replace;
@@ -341,7 +341,7 @@ unsafe extern "C" fn lxb_encoding_decode_init(
     mut buffer_out: *mut lxb_codepoint_t,
     mut buffer_length: size_t,
 ) -> lxb_status_t {
-    if encoding_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     memset(
@@ -368,7 +368,7 @@ unsafe extern "C" fn lxb_encoding_decode_finish(
         {
             return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
         }
-        if (*decode).replace_to.is_null() {
+        if php_zend_type_core::ptr_is_absent((*decode).replace_to.is_null()) {
             return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
         }
         status = lxb_encoding_decode_buf_add_to(
@@ -417,7 +417,7 @@ unsafe extern "C" fn lxb_encoding_decode_replace_set(
     mut replace: *const lxb_codepoint_t,
     mut length: size_t,
 ) -> lxb_status_t {
-    if (*decode).buffer_out.is_null() || (*decode).buffer_length < length {
+    if php_zend_type_core::ptr_is_absent((*decode).buffer_out.is_null()) || (*decode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
     (*decode).replace_to = replace;
@@ -429,7 +429,7 @@ unsafe extern "C" fn lxb_encoding_encode_init_single(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {
-    if encoding_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     memset(
@@ -458,7 +458,7 @@ unsafe extern "C" fn lxb_encoding_decode_init_single(
     mut decode: *mut lxb_encoding_decode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {
-    if encoding_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     memset(
@@ -550,7 +550,7 @@ pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
         name,
         end.offset_from(name) as ::core::ffi::c_long as size_t,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     return (*entry).value as *const lxb_encoding_data_t;
@@ -564,7 +564,7 @@ pub unsafe extern "C" fn lxb_encoding_prescan_validate(
         lxb_encoding_data_t,
     >();
     data = lxb_encoding_data_by_pre_name(name, length);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_ENCODING_DEFAULT;
     }
     if (*data).encoding as ::core::ffi::c_uint
@@ -590,7 +590,7 @@ pub unsafe extern "C" fn lxb_encoding_data_prescan_validate(
         lxb_encoding_data_t,
     >();
     data = lxb_encoding_data_by_pre_name(name, length);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     if (*data).encoding as ::core::ffi::c_uint
@@ -711,7 +711,7 @@ pub unsafe extern "C" fn lxb_encoding_data_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     return (*entry).value as *const lxb_encoding_data_t;

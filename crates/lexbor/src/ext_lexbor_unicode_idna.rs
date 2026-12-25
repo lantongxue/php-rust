@@ -403,7 +403,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t {
 pub unsafe extern "C" fn lxb_unicode_idna_init(
     mut idna: *mut lxb_unicode_idna_t,
 ) -> lxb_status_t {
-    if idna.is_null() {
+    if php_zend_type_core::ptr_is_absent(idna.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     return lxb_unicode_normalizer_init(&raw mut (*idna).normalizer, LXB_UNICODE_NFC);
@@ -417,7 +417,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_destroy(
     mut idna: *mut lxb_unicode_idna_t,
     mut self_destroy: bool,
 ) -> *mut lxb_unicode_idna_t {
-    if idna.is_null() {
+    if php_zend_type_core::ptr_is_absent(idna.is_null()) {
         return ::core::ptr::null_mut::<lxb_unicode_idna_t>();
     }
     lxb_unicode_normalizer_destroy(&raw mut (*idna).normalizer, false_0 != 0);
@@ -443,7 +443,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_realloc(
         tmp = lexbor_malloc(
             nlen.wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
         ) as *mut lxb_codepoint_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_codepoint_t>();
         }
         memcpy(
@@ -457,7 +457,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_realloc(
             buf as *mut ::core::ffi::c_void,
             nlen.wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
         ) as *mut lxb_codepoint_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return lexbor_free(buf as *mut ::core::ffi::c_void) as *mut lxb_codepoint_t;
         }
     }
@@ -592,7 +592,7 @@ unsafe extern "C" fn lxb_unicode_idna_processing_body(
                             &raw mut buf_end,
                             length,
                         );
-                        if buf.is_null() {
+                        if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                             return LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                 as ::core::ffi::c_int as lxb_status_t;
                         }
@@ -635,7 +635,7 @@ unsafe extern "C" fn lxb_unicode_idna_processing_body(
                         &raw mut buf_end,
                         1 as size_t,
                     );
-                    if buf.is_null() {
+                    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                             as lxb_status_t;
                     }
@@ -954,7 +954,7 @@ unsafe extern "C" fn lxb_unicode_idna_ascii_puny_cb(
             .wrapping_add(6 as size_t);
         if (*asc).buf == &raw mut (*asc).buffer as *mut lxb_char_t {
             tmp = lexbor_malloc(nlen) as *mut lxb_char_t;
-            if tmp.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
@@ -966,7 +966,7 @@ unsafe extern "C" fn lxb_unicode_idna_ascii_puny_cb(
         } else {
             tmp = lexbor_realloc((*asc).buf as *mut ::core::ffi::c_void, nlen)
                 as *mut lxb_char_t;
-            if tmp.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
@@ -1310,7 +1310,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_unicode_cb(
             .wrapping_add(2 as size_t);
         if (*asc).buf == &raw mut (*asc).buffer as *mut lxb_char_t {
             tmp = lexbor_malloc(nlen) as *mut lxb_char_t;
-            if tmp.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
@@ -1322,7 +1322,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_unicode_cb(
         } else {
             tmp = lexbor_realloc((*asc).buf as *mut ::core::ffi::c_void, nlen)
                 as *mut lxb_char_t;
-            if tmp.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }

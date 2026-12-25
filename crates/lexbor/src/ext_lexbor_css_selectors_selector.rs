@@ -1993,7 +1993,7 @@ pub unsafe extern "C" fn lxb_css_selector_create(
     let mut selector: *mut lxb_css_selector_t = lexbor_dobject_calloc(
         (*(*list).memory).objs,
     ) as *mut lxb_css_selector_t;
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_selector_t>();
     }
     (*selector).list = list;
@@ -2004,7 +2004,7 @@ pub unsafe extern "C" fn lxb_css_selector_destroy(
     mut selector: *mut lxb_css_selector_t,
 ) {
     let mut memory: *mut lxb_css_memory_t = ::core::ptr::null_mut::<lxb_css_memory_t>();
-    if !selector.is_null() {
+    if php_zend_type_core::ptr_is_present(selector.is_null()) {
         memory = (*(*selector).list).memory;
         lxb_selector_destroy_map[(*selector).type_0 as usize]
             .expect("non-null function pointer")(selector, memory);
@@ -2018,7 +2018,7 @@ pub unsafe extern "C" fn lxb_css_selector_destroy_chain(
     let mut next: *mut lxb_css_selector_t = ::core::ptr::null_mut::<
         lxb_css_selector_t,
     >();
-    while !selector.is_null() {
+    while php_zend_type_core::ptr_is_present(selector.is_null()) {
         next = (*selector).next;
         lxb_css_selector_destroy(selector);
         selector = next;
@@ -2026,10 +2026,10 @@ pub unsafe extern "C" fn lxb_css_selector_destroy_chain(
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
-    if !(*selector).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).next.is_null()) {
         (*(*selector).next).prev = (*selector).prev;
     }
-    if !(*selector).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).prev.is_null()) {
         (*(*selector).prev).next = (*selector).next;
     }
     if (*(*selector).list).first == selector {
@@ -2047,7 +2047,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_create(
         lxb_css_selector_list_t,
     >();
     list = lexbor_dobject_calloc((*mem).objs) as *mut lxb_css_selector_list_t;
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
     (*list).memory = mem;
@@ -2057,10 +2057,10 @@ pub unsafe extern "C" fn lxb_css_selector_list_create(
 pub unsafe extern "C" fn lxb_css_selector_list_remove(
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    if !(*list).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*list).next.is_null()) {
         (*(*list).next).prev = (*list).prev;
     }
-    if !(*list).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*list).prev.is_null()) {
         (*(*list).prev).next = (*list).next;
     }
 }
@@ -2081,7 +2081,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_selectors_remove(
 pub unsafe extern "C" fn lxb_css_selector_list_destroy(
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    if !list.is_null() {
+    if php_zend_type_core::ptr_is_present(list.is_null()) {
         lxb_css_selector_destroy_chain((*list).first);
         lexbor_dobject_free((*(*list).memory).objs, list as *mut ::core::ffi::c_void);
     }
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_destroy_chain(
     let mut next: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
-    while !list.is_null() {
+    while php_zend_type_core::ptr_is_present(list.is_null()) {
         next = (*list).next;
         lxb_css_selector_list_destroy(list);
         list = next;
@@ -2103,7 +2103,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_destroy_chain(
 pub unsafe extern "C" fn lxb_css_selector_list_destroy_memory(
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    if !list.is_null() {
+    if php_zend_type_core::ptr_is_present(list.is_null()) {
         lxb_css_memory_destroy((*list).memory, true_0 != 0);
     }
 }
@@ -2115,10 +2115,10 @@ unsafe extern "C" fn lxb_css_selector_destroy_any(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {
-    if !(*selector).ns.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).ns.data.is_null()) {
         lexbor_mraw_free((*mem).mraw, (*selector).ns.data as *mut ::core::ffi::c_void);
     }
-    if !(*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
         lexbor_mraw_free((*mem).mraw, (*selector).name.data as *mut ::core::ffi::c_void);
     }
 }
@@ -2126,7 +2126,7 @@ unsafe extern "C" fn lxb_css_selector_destroy_id(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {
-    if !(*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
         lexbor_mraw_free((*mem).mraw, (*selector).name.data as *mut ::core::ffi::c_void);
     }
 }
@@ -2134,13 +2134,13 @@ unsafe extern "C" fn lxb_css_selector_destroy_attribute(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {
-    if !(*selector).ns.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).ns.data.is_null()) {
         lexbor_mraw_free((*mem).mraw, (*selector).ns.data as *mut ::core::ffi::c_void);
     }
-    if !(*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
         lexbor_mraw_free((*mem).mraw, (*selector).name.data as *mut ::core::ffi::c_void);
     }
-    if !(*selector).u.attribute.value.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).u.attribute.value.data.is_null()) {
         lexbor_mraw_free(
             (*mem).mraw,
             (*selector).u.attribute.value.data as *mut ::core::ffi::c_void,
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn lxb_css_selector_destroy_pseudo_class_function(
         }
         8 | 9 | 10 | 11 | 12 | 13 => {
             anbof = (*pseudo).data as *mut lxb_css_selector_anb_of_t;
-            if !anbof.is_null() {
+            if php_zend_type_core::ptr_is_present(anbof.is_null()) {
                 lxb_css_selector_list_destroy_chain((*anbof).of);
                 lexbor_mraw_free((*mem).mraw, anbof as *mut ::core::ffi::c_void);
             }
@@ -2206,14 +2206,14 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
     let mut length: size_t = 0;
     let mut data: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut status: lxb_status_t = 0;
-    if selector.is_null() {
+    if php_zend_type_core::ptr_is_absent(selector.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     if (*selector).combinator as ::core::ffi::c_uint
         > LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         data = lxb_css_selector_combinator(selector, &raw mut length);
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -2238,9 +2238,9 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
         return status;
     }
     selector = (*selector).next;
-    while !selector.is_null() {
+    while php_zend_type_core::ptr_is_present(selector.is_null()) {
         data = lxb_css_selector_combinator(selector, &raw mut length);
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = lxb_css_selector_serialize_chain(
                 selector,
@@ -2325,14 +2325,14 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    if !list.is_null() {
+    if php_zend_type_core::ptr_is_present(list.is_null()) {
         return lxb_css_selector_serialize_chain((*list).first, cb, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -2373,7 +2373,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_char(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = lxb_css_selector_serialize_list_chain(
                 list,
@@ -2391,14 +2391,14 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_char(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
@@ -2410,7 +2410,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     status = lxb_css_selector_serialize_chain((*list).first, cb, ctx);
@@ -2418,7 +2418,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
         return status;
     }
     list = (*list).next;
-    while !list.is_null() {
+    while php_zend_type_core::ptr_is_present(list.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -2463,7 +2463,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = lxb_css_selector_serialize_list_chain(
                 list,
@@ -2481,14 +2481,14 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
@@ -2506,7 +2506,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_any(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if !(*selector).ns.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).ns.data.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -2526,7 +2526,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_any(
             return status;
         }
     }
-    if !(*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
         return cb
             .expect(
                 "non-null function pointer",
@@ -2551,7 +2551,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_id(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if !(*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
         return cb
             .expect(
                 "non-null function pointer",
@@ -2576,7 +2576,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_class(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if !(*selector).name.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*selector).name.data.is_null()) {
         return cb
             .expect(
                 "non-null function pointer",
@@ -2680,7 +2680,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_attribute(
         return status;
     }
     attr = &raw mut (*selector).u.attribute;
-    if (*attr).value.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*attr).value.data.is_null()) {
         return cb
             .expect(
                 "non-null function pointer",
@@ -2897,7 +2897,7 @@ unsafe extern "C" fn lxb_css_selector_serialize_pseudo_class_function(
         }
         8 | 9 | 10 | 11 | 12 | 13 => {
             status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-            if !(*pseudo).data.is_null() {
+            if php_zend_type_core::ptr_is_present((*pseudo).data.is_null()) {
                 status = lxb_css_selector_serialize_anb_of(
                     (*pseudo).data as *mut lxb_css_selector_anb_of_t,
                     cb,
@@ -3035,7 +3035,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_anb_of(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if !(*anbof).of.is_null() {
+    if php_zend_type_core::ptr_is_present((*anbof).of.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -3059,43 +3059,43 @@ pub unsafe extern "C" fn lxb_css_selector_combinator(
 ) -> *mut lxb_char_t {
     match (*selector).combinator as ::core::ffi::c_uint {
         0 => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 1 as size_t;
             }
             return b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         1 => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 0 as size_t;
             }
             return b"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         2 => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 1 as size_t;
             }
             return b">\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         3 => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 1 as size_t;
             }
             return b"+\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         4 => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 1 as size_t;
             }
             return b"~\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         5 => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 2 as size_t;
             }
             return b"||\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         _ => {
-            if !out_length.is_null() {
+            if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                 *out_length = 0 as size_t;
             }
             return ::core::ptr::null_mut::<lxb_char_t>();
@@ -3108,7 +3108,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_append(
     mut selector: *mut lxb_css_selector_t,
 ) {
     (*selector).prev = (*list).last;
-    if !(*list).last.is_null() {
+    if php_zend_type_core::ptr_is_present((*list).last.is_null()) {
         (*(*list).last).next = selector;
     } else {
         (*list).first = selector;
@@ -3120,7 +3120,7 @@ pub unsafe extern "C" fn lxb_css_selector_append_next(
     mut dist: *mut lxb_css_selector_t,
     mut src: *mut lxb_css_selector_t,
 ) {
-    if !(*dist).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*dist).next.is_null()) {
         (*(*dist).next).prev = src;
     }
     (*src).prev = dist;
@@ -3132,7 +3132,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_append_next(
     mut dist: *mut lxb_css_selector_list_t,
     mut src: *mut lxb_css_selector_list_t,
 ) {
-    if !(*dist).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*dist).next.is_null()) {
         (*(*dist).next).prev = src;
     }
     (*src).prev = dist;

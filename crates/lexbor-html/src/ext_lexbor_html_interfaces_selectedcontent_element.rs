@@ -428,7 +428,7 @@ pub unsafe extern "C" fn lxb_html_selectedcontent_element_interface_create(
         (*document).dom_document.mraw,
         ::core::mem::size_of::<lxb_html_selectedcontent_element_t>() as size_t,
     ) as *mut lxb_html_selectedcontent_element_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_selectedcontent_element_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -480,9 +480,9 @@ pub unsafe extern "C" fn lxb_html_selectedcontent_clone_option(
     fragment.node.type_0 = LXB_DOM_NODE_TYPE_DOCUMENT_FRAGMENT;
     fragment.node.owner_document = (*opt_node).owner_document;
     node = (*opt_node).first_child;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         child = lxb_dom_node_clone(node, true_0 != 0);
-        if child.is_null() {
+        if php_zend_type_core::ptr_is_absent(child.is_null()) {
             return LXB_DOM_EXCEPTION_ERR;
         }
         lxb_dom_node_insert_child_wo_events(

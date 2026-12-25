@@ -818,14 +818,14 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node(
     let mut i: size_t = 0 as size_t;
     while i < (*(*tree).open_elements).length {
         if *list.offset(i as isize) == node as *mut ::core::ffi::c_void {
-            if !return_pos.is_null() {
+            if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
                 *return_pos = i;
             }
             return true_0 != 0;
         }
         i = i.wrapping_add(1);
     }
-    if !return_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
@@ -841,13 +841,13 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node_reverse(
     while len != 0 as size_t {
         len = len.wrapping_sub(1);
         if *list.offset(len as isize) == node as *mut ::core::ffi::c_void {
-            if !return_pos.is_null() {
+            if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
                 *return_pos = len;
             }
             return true_0 != 0;
         }
     }
-    if !return_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
@@ -865,14 +865,14 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find(
     while i < (*(*tree).open_elements).length {
         node = *list.offset(i as isize) as *mut lxb_dom_node_t;
         if (*node).local_name == tag_id && (*node).ns == ns {
-            if !return_index.is_null() {
+            if php_zend_type_core::ptr_is_present(return_index.is_null()) {
                 *return_index = i;
             }
             return node;
         }
         i = i.wrapping_add(1);
     }
-    if !return_index.is_null() {
+    if php_zend_type_core::ptr_is_present(return_index.is_null()) {
         *return_index = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -891,13 +891,13 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_find_reverse(
         len = len.wrapping_sub(1);
         node = *list.offset(len as isize) as *mut lxb_dom_node_t;
         if (*node).local_name == tag_id && (*node).ns == ns {
-            if !return_index.is_null() {
+            if php_zend_type_core::ptr_is_present(return_index.is_null()) {
                 *return_index = len;
             }
             return node;
         }
     }
-    if !return_index.is_null() {
+    if php_zend_type_core::ptr_is_present(return_index.is_null()) {
         *return_index = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();

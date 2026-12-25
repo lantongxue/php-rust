@@ -327,6 +327,7 @@ version = "0.1.0"
 name = "php-c2rust-lexbor"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-c2rust-lexbor-encoding-multi",
  "php-c2rust-lexbor-encoding-single",
 ]
@@ -342,14 +343,23 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-lexbor-ext"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-lexbor-html"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-lexbor-unicode"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-libxml"

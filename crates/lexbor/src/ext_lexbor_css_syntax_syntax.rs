@@ -766,7 +766,7 @@ unsafe extern "C" fn lxb_css_rule_create(
 ) -> *mut lxb_css_rule_t {
     let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     rule = lexbor_mraw_calloc((*memory).tree, size) as *mut lxb_css_rule_t;
-    if rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_rule_t>();
     }
     (*rule).type_0 = type_0;
@@ -833,7 +833,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_list_rules(
     lxb_css_parser_clean(parser);
     lxb_css_parser_buffer_set(parser, data, length);
     list = lxb_css_rule_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
     } else {
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_list_rules(
             list as *mut ::core::ffi::c_void,
             LXB_CSS_SYNTAX_TOKEN_UNDEF,
         );
-        if !rule.is_null() {
+        if php_zend_type_core::ptr_is_present(rule.is_null()) {
             (*(*parser).tkz).with_comment = false_0 != 0;
             (*parser).stage = LXB_CSS_PARSER_RUN;
             (*parser).status = lxb_css_syntax_parser_run(parser);
@@ -855,7 +855,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_list_rules(
             }
         }
     }
-    if !list.is_null() {
+    if php_zend_type_core::ptr_is_present(list.is_null()) {
         lxb_css_rule_list_destroy(list, true_0 != 0);
     }
     (*parser).stage = LXB_CSS_PARSER_END;
@@ -882,7 +882,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
     lxb_css_parser_clean(parser);
     lxb_css_parser_buffer_set(parser, data, length);
     list = lxb_css_rule_declaration_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
     } else {
@@ -895,7 +895,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
             true_0 != 0,
             false_0 != 0,
         );
-        if !rule.is_null() {
+        if php_zend_type_core::ptr_is_present(rule.is_null()) {
             (*(*parser).tkz).with_comment = false_0 != 0;
             (*parser).stage = LXB_CSS_PARSER_RUN;
             (*parser).status = lxb_css_syntax_parser_run(parser);
@@ -906,7 +906,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
             }
         }
     }
-    if !list.is_null() {
+    if php_zend_type_core::ptr_is_present(list.is_null()) {
         lxb_css_rule_declaration_list_destroy(list, true_0 != 0);
     }
     (*parser).stage = LXB_CSS_PARSER_END;
@@ -1155,7 +1155,7 @@ pub unsafe extern "C" fn lxb_css_syntax_stack_expand(
         .wrapping_mul(::core::mem::size_of::<lxb_css_syntax_rule_t>() as size_t);
     p = lexbor_realloc((*parser).rules_begin as *mut ::core::ffi::c_void, size)
         as *mut lxb_css_syntax_rule_t;
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*parser).rules_begin = p;

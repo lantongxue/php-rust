@@ -688,13 +688,13 @@ pub unsafe extern "C" fn lxb_css_memory_init(
 ) -> lxb_status_t {
     let mut current_block: u64;
     let mut status: lxb_status_t = 0;
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         return LXB_STATUS_ERROR_INCOMPLETE_OBJECT as ::core::ffi::c_int as lxb_status_t;
     }
     if prepare_count < 64 as size_t {
         prepare_count = 64 as size_t;
     }
-    if (*memory).objs.is_null() {
+    if php_zend_type_core::ptr_is_absent((*memory).objs.is_null()) {
         (*memory).objs = lexbor_dobject_create();
         status = lexbor_dobject_init((*memory).objs, prepare_count, size_mem);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -707,7 +707,7 @@ pub unsafe extern "C" fn lxb_css_memory_init(
     }
     match current_block {
         5720623009719927633 => {
-            if (*memory).tree.is_null() {
+            if php_zend_type_core::ptr_is_absent((*memory).tree.is_null()) {
                 prepare_count = prepare_count.wrapping_mul(96 as size_t);
                 (*memory).tree = lexbor_mraw_create();
                 status = lexbor_mraw_init((*memory).tree, prepare_count);
@@ -722,7 +722,7 @@ pub unsafe extern "C" fn lxb_css_memory_init(
             match current_block {
                 12051690131744488054 => {}
                 _ => {
-                    if (*memory).mraw.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*memory).mraw.is_null()) {
                         (*memory).mraw = lexbor_mraw_create();
                         status = lexbor_mraw_init((*memory).mraw, 4096 as size_t);
                         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
@@ -751,13 +751,13 @@ pub unsafe extern "C" fn lxb_css_memory_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t) {
-    if !(*memory).objs.is_null() {
+    if php_zend_type_core::ptr_is_present((*memory).objs.is_null()) {
         lexbor_dobject_clean((*memory).objs);
     }
-    if !(*memory).mraw.is_null() {
+    if php_zend_type_core::ptr_is_present((*memory).mraw.is_null()) {
         lexbor_mraw_clean((*memory).mraw);
     }
-    if !(*memory).tree.is_null() {
+    if php_zend_type_core::ptr_is_present((*memory).tree.is_null()) {
         lexbor_mraw_clean((*memory).tree);
     }
 }
@@ -766,16 +766,16 @@ pub unsafe extern "C" fn lxb_css_memory_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_memory_t {
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_memory_t>();
     }
-    if !(*memory).objs.is_null() {
+    if php_zend_type_core::ptr_is_present((*memory).objs.is_null()) {
         (*memory).objs = lexbor_dobject_destroy((*memory).objs, true_0 != 0);
     }
-    if !(*memory).mraw.is_null() {
+    if php_zend_type_core::ptr_is_present((*memory).mraw.is_null()) {
         (*memory).mraw = lexbor_mraw_destroy((*memory).mraw, true_0 != 0);
     }
-    if !(*memory).tree.is_null() {
+    if php_zend_type_core::ptr_is_present((*memory).tree.is_null()) {
         (*memory).tree = lexbor_mraw_destroy((*memory).tree, true_0 != 0);
     }
     if self_destroy {
@@ -822,9 +822,9 @@ pub unsafe extern "C" fn lxb_css_make_data(
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     p = (*(*parser).tkz).in_begin;
     length = end.wrapping_sub(begin);
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         lexbor_str_init(str, (*(*parser).memory).mraw, length);
-        if (*str).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -867,7 +867,7 @@ pub unsafe extern "C" fn lxb_css_serialize_char_handler(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = cb
                 .expect(
@@ -888,14 +888,14 @@ pub unsafe extern "C" fn lxb_css_serialize_char_handler(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
@@ -913,9 +913,9 @@ pub unsafe extern "C" fn lxb_css_serialize_str_handler(
     };
     ctx.str_0 = str;
     ctx.mraw = mraw;
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         lexbor_str_init(str, mraw, 1 as size_t);
-        if (*str).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -944,7 +944,7 @@ unsafe extern "C" fn lxb_css_str_cb(
     let mut ptr: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut ctx: *mut lxb_css_str_ctx_t = cb_ctx as *mut lxb_css_str_ctx_t;
     ptr = lexbor_str_append((*ctx).str_0, (*ctx).mraw, data, len);
-    return (if !ptr.is_null() {
+    return (if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         LXB_STATUS_OK as ::core::ffi::c_int
     } else {
         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int

@@ -786,7 +786,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_body(
             >();
             html_node = lxb_html_tree_open_elements_first(tree);
             comment = lxb_html_tree_insert_comment(tree, token, html_node);
-            if comment.is_null() {
+            if php_zend_type_core::ptr_is_absent(comment.is_null()) {
                 return lxb_html_tree_process_abort(tree);
             }
             current_block_29 = 15768484401365413375;
@@ -799,7 +799,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_body(
             if (*token).type_0 as ::core::ffi::c_int
                 & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
             {
-                if !(*tree).fragment.is_null() {
+                if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) {
                     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNCLTO);
                     return true_0 != 0;
                 }

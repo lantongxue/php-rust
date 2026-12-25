@@ -840,7 +840,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
                 token,
                 ::core::ptr::null_mut::<lxb_dom_node_t>(),
             );
-            if comment.is_null() {
+            if php_zend_type_core::ptr_is_absent(comment.is_null()) {
                 (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return lxb_html_tree_process_abort(tree);
@@ -857,7 +857,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
                 lxb_html_element_t,
             >();
             element = lxb_html_tree_insertion_mode_after_head_create_body(tree, token);
-            if element.is_null() {
+            if php_zend_type_core::ptr_is_absent(element.is_null()) {
                 (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return lxb_html_tree_process_abort(tree);
@@ -878,7 +878,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
                 lxb_html_element_t,
             >();
             element_0 = lxb_html_tree_insert_html_element(tree, token);
-            if element_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(element_0.is_null()) {
                 (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return lxb_html_tree_process_abort(tree);
@@ -897,7 +897,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_open(
                 lxb_dom_node_t,
             >();
             head_node = (*(*tree).document).head as *mut lxb_dom_node_t;
-            if head_node.is_null() {
+            if php_zend_type_core::ptr_is_absent(head_node.is_null()) {
                 (*tree).status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 return lxb_html_tree_process_abort(tree);
             }
@@ -1006,7 +1006,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_anything_else(
         tree,
         &raw mut fake_token,
     );
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return lxb_html_tree_process_abort(tree);
@@ -1026,7 +1026,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head_create_body(
         lxb_html_element_t,
     >();
     element = lxb_html_tree_insert_html_element(tree, token);
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_element_t>();
     }
     (*(*tree).document).body = element as *mut lxb_html_body_element_t;

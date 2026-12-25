@@ -392,7 +392,7 @@ unsafe extern "C" fn lexbor_hash_table_clean(mut hash: *mut lexbor_hash_t) {
 unsafe extern "C" fn lexbor_hash_table_destroy(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut *mut lexbor_hash_entry_t {
-    if !(*hash).table.is_null() {
+    if php_zend_type_core::ptr_is_present((*hash).table.is_null()) {
         return lexbor_free((*hash).table as *mut ::core::ffi::c_void)
             as *mut *mut lexbor_hash_entry_t;
     }
@@ -407,7 +407,7 @@ unsafe extern "C" fn _lexbor_hash_entry_create(
 ) -> *mut lexbor_hash_entry_t {
     let mut entry: *mut lexbor_hash_entry_t = lexbor_dobject_calloc((*hash).entries)
         as *mut lexbor_hash_entry_t;
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null_mut::<lexbor_hash_entry_t>();
     }
     (*entry).length = length;
@@ -432,7 +432,7 @@ pub unsafe extern "C" fn lexbor_hash_init(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     let mut chunk_size: size_t = 0;
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if table_size < LEXBOR_HASH_TABLE_MIN_SIZE as size_t {
@@ -451,7 +451,7 @@ pub unsafe extern "C" fn lexbor_hash_init(
         return status;
     }
     (*hash).table = lexbor_hash_table_create(hash);
-    if (*hash).table.is_null() {
+    if php_zend_type_core::ptr_is_absent((*hash).table.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*hash).struct_size = struct_size;
@@ -468,7 +468,7 @@ pub unsafe extern "C" fn lexbor_hash_destroy(
     mut hash: *mut lexbor_hash_t,
     mut destroy_obj: bool,
 ) -> *mut lexbor_hash_t {
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return ::core::ptr::null_mut::<lexbor_hash_t>();
     }
     (*hash).entries = lexbor_dobject_destroy((*hash).entries, true_0 != 0);
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn lexbor_hash_insert(
     hash_id = (*insert).hash.expect("non-null function pointer")(key, length);
     table_idx = (hash_id as size_t).wrapping_rem((*hash).table_size) as uint32_t;
     entry = *(*hash).table.offset(table_idx as isize);
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         entry = _lexbor_hash_entry_create(hash, (*insert).copy, key, length);
         let ref mut fresh0 = *(*hash).table.offset(table_idx as isize);
         *fresh0 = entry;
@@ -509,7 +509,7 @@ pub unsafe extern "C" fn lexbor_hash_insert(
         {
             return entry as *mut ::core::ffi::c_void;
         }
-        if (*entry).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
             break;
         }
         entry = (*entry).next;
@@ -534,7 +534,7 @@ pub unsafe extern "C" fn lexbor_hash_insert_by_entry(
     hash_id = (*search).hash.expect("non-null function pointer")(key, length);
     table_idx = (hash_id as size_t).wrapping_rem((*hash).table_size) as uint32_t;
     item = *(*hash).table.offset(table_idx as isize);
-    if item.is_null() {
+    if php_zend_type_core::ptr_is_absent(item.is_null()) {
         let ref mut fresh1 = *(*hash).table.offset(table_idx as isize);
         *fresh1 = entry;
         return entry as *mut ::core::ffi::c_void;
@@ -547,7 +547,7 @@ pub unsafe extern "C" fn lexbor_hash_insert_by_entry(
         {
             return item as *mut ::core::ffi::c_void;
         }
-        if (*item).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*item).next.is_null()) {
             break;
         }
         item = (*item).next;
@@ -604,13 +604,13 @@ pub unsafe extern "C" fn lexbor_hash_remove_by_hash_id(
     table_idx = (hash_id as size_t).wrapping_rem((*hash).table_size) as uint32_t;
     entry = *(*hash).table.offset(table_idx as isize);
     prev = ::core::ptr::null_mut::<lexbor_hash_entry_t>();
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         str = lexbor_hash_entry_str(entry);
         if (*entry).length == length
             && cmp_func.expect("non-null function pointer")(str, key, length)
                 as ::core::ffi::c_int != 0
         {
-            if prev.is_null() {
+            if php_zend_type_core::ptr_is_absent(prev.is_null()) {
                 let ref mut fresh2 = *(*hash).table.offset(table_idx as isize);
                 *fresh2 = (*entry).next;
             } else {
@@ -644,7 +644,7 @@ pub unsafe extern "C" fn lexbor_hash_search_by_hash_id(
     entry = *(*hash)
         .table
         .offset((hash_id as size_t).wrapping_rem((*hash).table_size) as isize);
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         str = lexbor_hash_entry_str(entry);
         if (*entry).length == length
             && cmp_func.expect("non-null function pointer")(str, key, length)
@@ -739,7 +739,7 @@ pub unsafe extern "C" fn lexbor_hash_copy(
             (*hash).mraw,
             length.wrapping_add(1 as size_t),
         ) as *mut lxb_char_t;
-        if (*entry).u.long_str.is_null() {
+        if php_zend_type_core::ptr_is_absent((*entry).u.long_str.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -764,7 +764,7 @@ pub unsafe extern "C" fn lexbor_hash_copy_lower(
             (*hash).mraw,
             length.wrapping_add(1 as size_t),
         ) as *mut lxb_char_t;
-        if (*entry).u.long_str.is_null() {
+        if php_zend_type_core::ptr_is_absent((*entry).u.long_str.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -794,7 +794,7 @@ pub unsafe extern "C" fn lexbor_hash_copy_upper(
             (*hash).mraw,
             length.wrapping_add(1 as size_t),
         ) as *mut lxb_char_t;
-        if (*entry).u.long_str.is_null() {
+        if php_zend_type_core::ptr_is_absent((*entry).u.long_str.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }

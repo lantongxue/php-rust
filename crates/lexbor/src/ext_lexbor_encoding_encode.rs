@@ -398,7 +398,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_big5(
         } else {
             index = lxb_encoding_multi_big5_index(cp);
             if index as ::core::ffi::c_int == UINT16_MAX {
-                if (*ctx).replace_to.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
                 if (*ctx).buffer_used.wrapping_add((*ctx).replace_len)
@@ -497,7 +497,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_euc_jp(
             }
             index = lxb_encoding_multi_jis0208_index(cp);
             if index as ::core::ffi::c_int == UINT16_MAX {
-                if (*ctx).replace_to.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
                 if (*ctx).buffer_used.wrapping_add((*ctx).replace_len)
@@ -552,7 +552,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_euc_kr(
         } else {
             index = lxb_encoding_multi_euc_kr_index(cp);
             if index as ::core::ffi::c_int == UINT16_MAX {
-                if (*ctx).replace_to.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
                 if (*ctx).buffer_used.wrapping_add((*ctx).replace_len)
@@ -605,7 +605,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_gbk(
             (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
             *(*ctx).buffer_out.offset(fresh24 as isize) = cp as lxb_char_t;
         } else if cp == 0xe5e5 as lxb_codepoint_t {
-            if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                 return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
             }
             if (*ctx).buffer_used.wrapping_add((*ctx).replace_len) > (*ctx).buffer_length
@@ -630,7 +630,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_gbk(
         } else {
             index = lxb_encoding_multi_gb18030_index(cp);
             if index as ::core::ffi::c_int == UINT16_MAX {
-                if (*ctx).replace_to.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
                 if (*ctx).buffer_used.wrapping_add((*ctx).replace_len)
@@ -700,8 +700,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_ibm866(
                 344 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -990,7 +990,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp(
             }
             2710691458507010783 => {
                 (*ctx).buffer_used = (*ctx).buffer_used.wrapping_sub(size as size_t);
-                if (*ctx).replace_to.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
                 if (*ctx).buffer_used.wrapping_add((*ctx).replace_len)
@@ -1078,8 +1078,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_10(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1137,8 +1137,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_13(
                 345 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1196,8 +1196,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_14(
                 407 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1255,8 +1255,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_15(
                 344 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1314,8 +1314,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_16(
                 413 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1373,8 +1373,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_2(
                 368 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1432,8 +1432,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_3(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1491,8 +1491,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_4(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1550,8 +1550,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_5(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1609,8 +1609,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_6(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1668,8 +1668,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_7(
                 344 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1727,8 +1727,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8(
                 347 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1786,8 +1786,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8_i(
                 347 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1844,8 +1844,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_koi8_r(
                 486 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -1902,8 +1902,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_koi8_u(
                 380 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2018,7 +2018,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_shift_jis(
                 _ => {
                     index = lxb_encoding_encode_shift_jis_index(cp);
                     if index as ::core::ffi::c_int == UINT16_MAX {
-                        if (*ctx).replace_to.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                             return LXB_STATUS_ERROR as ::core::ffi::c_int
                                 as lxb_status_t;
                         }
@@ -2225,7 +2225,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_utf_8(
                 | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;
         } else {
             *cps = p;
-            if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                 return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
             }
             if (*ctx).buffer_used.wrapping_add((*ctx).replace_len) > (*ctx).buffer_length
@@ -2305,7 +2305,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_gb18030(
             (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
             *(*ctx).buffer_out.offset(fresh79 as isize) = cp as lxb_char_t;
         } else if cp == 0xe5e5 as lxb_codepoint_t {
-            if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                 return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
             }
             if (*ctx).buffer_used.wrapping_add((*ctx).replace_len) > (*ctx).buffer_length
@@ -2419,8 +2419,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_macintosh(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2487,8 +2487,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1250(
                 432 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2546,8 +2546,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1251(
                 362 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2605,8 +2605,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1252(
                 373 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2664,8 +2664,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1253(
                 354 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2723,8 +2723,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1254(
                 354 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2782,8 +2782,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1255(
                 467 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2841,8 +2841,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1256(
                 343 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2900,8 +2900,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1257(
                 355 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -2959,8 +2959,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1258(
                 405 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -3018,8 +3018,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_874(
                 359 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -3077,8 +3077,8 @@ pub unsafe extern "C" fn lxb_encoding_encode_x_mac_cyrillic(
                 373 as size_t,
                 cp as uint32_t,
             );
-            if hash.is_null() {
-                if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent(hash.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                     *cps = p;
                     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
                 }
@@ -3136,7 +3136,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_x_user_defined(
                 .wrapping_sub(0xf780 as lxb_codepoint_t)
                 .wrapping_add(0x80 as lxb_codepoint_t) as lxb_char_t;
         } else {
-            if (*ctx).replace_to.is_null() {
+            if php_zend_type_core::ptr_is_absent((*ctx).replace_to.is_null()) {
                 return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
             }
             if (*ctx).buffer_used.wrapping_add((*ctx).replace_len) > (*ctx).buffer_length
@@ -3381,7 +3381,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_ibm866_single(
         344 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh143 = *data;
@@ -3678,7 +3678,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_10_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh153 = *data;
@@ -3705,7 +3705,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_13_single(
         345 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh155 = *data;
@@ -3732,7 +3732,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_14_single(
         407 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh157 = *data;
@@ -3759,7 +3759,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_15_single(
         344 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh159 = *data;
@@ -3786,7 +3786,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_16_single(
         413 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh161 = *data;
@@ -3813,7 +3813,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_2_single(
         368 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh163 = *data;
@@ -3840,7 +3840,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_3_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh165 = *data;
@@ -3867,7 +3867,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_4_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh167 = *data;
@@ -3894,7 +3894,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_5_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh169 = *data;
@@ -3921,7 +3921,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_6_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh171 = *data;
@@ -3948,7 +3948,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_7_single(
         344 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh173 = *data;
@@ -3975,7 +3975,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8_single(
         347 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh175 = *data;
@@ -4002,7 +4002,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8_i_single(
         347 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh177 = *data;
@@ -4029,7 +4029,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_koi8_r_single(
         486 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh179 = *data;
@@ -4056,7 +4056,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_koi8_u_single(
         380 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh181 = *data;
@@ -4394,7 +4394,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_macintosh_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh201 = *data;
@@ -4431,7 +4431,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1250_single(
         432 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh203 = *data;
@@ -4458,7 +4458,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1251_single(
         362 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh205 = *data;
@@ -4485,7 +4485,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1252_single(
         373 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh207 = *data;
@@ -4512,7 +4512,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1253_single(
         354 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh209 = *data;
@@ -4539,7 +4539,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1254_single(
         354 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh211 = *data;
@@ -4566,7 +4566,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1255_single(
         467 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh213 = *data;
@@ -4593,7 +4593,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1256_single(
         343 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh215 = *data;
@@ -4620,7 +4620,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1257_single(
         355 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh217 = *data;
@@ -4647,7 +4647,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1258_single(
         405 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh219 = *data;
@@ -4674,7 +4674,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_874_single(
         359 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh221 = *data;
@@ -4701,7 +4701,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_x_mac_cyrillic_single(
         373 as size_t,
         cp as uint32_t,
     );
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
     let fresh223 = *data;

@@ -756,7 +756,7 @@ unsafe extern "C" fn lxb_css_parser_buffer(
     mut parser: *mut lxb_css_parser_t,
     mut length: *mut size_t,
 ) -> *const lxb_char_t {
-    if !length.is_null() {
+    if php_zend_type_core::ptr_is_present(length.is_null()) {
         *length = (*(*parser).tkz).in_end.offset_from((*(*parser).tkz).in_begin)
             as ::core::ffi::c_long as size_t;
     }
@@ -902,14 +902,14 @@ pub unsafe extern "C" fn lxb_css_parser_init(
     let mut status: lxb_status_t = 0;
     static mut lxb_rules_length: size_t = 128 as size_t;
     static mut lxb_states_length: size_t = 1024 as size_t;
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*parser).states_begin = lexbor_malloc(
         (::core::mem::size_of::<lxb_css_parser_state_t>() as size_t)
             .wrapping_mul(lxb_states_length),
     ) as *mut lxb_css_parser_state_t;
-    if (*parser).states_begin.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).states_begin.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*parser).states = (*parser).states_begin;
@@ -921,7 +921,7 @@ pub unsafe extern "C" fn lxb_css_parser_init(
     );
     (*(*parser).states).root = true_0 != 0;
     (*parser).my_tkz = false_0 != 0;
-    if tkz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         tkz = lxb_css_syntax_tokenizer_create();
         status = lxb_css_syntax_tokenizer_init(tkz);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -933,7 +933,7 @@ pub unsafe extern "C" fn lxb_css_parser_init(
         (::core::mem::size_of::<lxb_css_syntax_rule_t>() as size_t)
             .wrapping_mul(lxb_rules_length),
     ) as *mut lxb_css_syntax_rule_t;
-    if (*parser).rules_begin.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).rules_begin.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*parser).rules_end = (*parser).rules_begin.offset(lxb_rules_length as isize);
@@ -944,7 +944,7 @@ pub unsafe extern "C" fn lxb_css_parser_init(
     (*parser).str_0.data = lexbor_malloc(
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul((*parser).str_size),
     ) as *mut lxb_char_t;
-    if (*parser).str_0.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).str_0.data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*parser).log = lxb_css_log_create();
@@ -981,7 +981,7 @@ pub unsafe extern "C" fn lxb_css_parser_selectors_init(
 pub unsafe extern "C" fn lxb_css_parser_selectors_destroy(
     mut parser: *mut lxb_css_parser_t,
 ) {
-    if !(*parser).selectors.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).selectors.is_null()) {
         (*parser).selectors = lxb_css_selectors_destroy(
             (*parser).selectors,
             true_0 != 0,
@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t)
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_erase(mut parser: *mut lxb_css_parser_t) {
     lxb_css_parser_clean(parser);
-    if !(*parser).memory.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).memory.is_null()) {
         lxb_css_memory_clean((*parser).memory);
     }
 }
@@ -1012,29 +1012,29 @@ pub unsafe extern "C" fn lxb_css_parser_destroy(
     mut parser: *mut lxb_css_parser_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_parser_t {
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_parser_t>();
     }
     if (*parser).my_tkz {
         (*parser).tkz = lxb_css_syntax_tokenizer_destroy((*parser).tkz);
     }
     (*parser).log = lxb_css_log_destroy((*parser).log, true_0 != 0);
-    if !(*parser).rules_begin.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).rules_begin.is_null()) {
         (*parser).rules_begin = lexbor_free(
             (*parser).rules_begin as *mut ::core::ffi::c_void,
         ) as *mut lxb_css_syntax_rule_t;
     }
-    if !(*parser).states_begin.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).states_begin.is_null()) {
         (*parser).states_begin = lexbor_free(
             (*parser).states_begin as *mut ::core::ffi::c_void,
         ) as *mut lxb_css_parser_state_t;
     }
-    if !(*parser).types_begin.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).types_begin.is_null()) {
         (*parser).types_begin = lexbor_free(
             (*parser).types_begin as *mut ::core::ffi::c_void,
         ) as *mut lxb_css_syntax_token_type_t;
     }
-    if !(*parser).str_0.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).str_0.data.is_null()) {
         (*parser).str_0.data = lexbor_free(
             (*parser).str_0.data as *mut ::core::ffi::c_void,
         ) as *mut lxb_char_t;
@@ -1070,7 +1070,7 @@ pub unsafe extern "C" fn lxb_css_parser_states_push(
                         ::core::mem::size_of::<lxb_css_parser_state_t>() as size_t,
                     ),
             ) as *mut lxb_css_parser_state_t;
-            if states.is_null() {
+            if php_zend_type_core::ptr_is_absent(states.is_null()) {
                 current_block = 14007524093928443816;
             } else {
                 (*parser).states_begin = states;
@@ -1106,7 +1106,7 @@ pub unsafe extern "C" fn lxb_css_parser_states_next(
         lxb_css_parser_state_t,
     >();
     state = lxb_css_parser_states_push(parser, back, ctx, root);
-    if state.is_null() {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_parser_state_t>();
     }
     (*(*parser).rules).state = next;
@@ -1136,7 +1136,7 @@ pub unsafe extern "C" fn lxb_css_parser_types_push(
                     ::core::mem::size_of::<lxb_css_syntax_token_type_t>() as size_t,
                 ),
         ) as *mut lxb_css_syntax_token_type_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }

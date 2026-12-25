@@ -305,7 +305,7 @@ unsafe extern "C" fn lxb_dom_processing_instruction_target(
     mut pi: *mut lxb_dom_processing_instruction_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*pi).target.length;
     }
     return (*pi).target.data;
@@ -321,7 +321,7 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_processing_instruction_t>() as size_t,
     ) as *mut lxb_dom_processing_instruction_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -339,7 +339,7 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_clone(
         lxb_dom_processing_instruction_t,
     >();
     new = lxb_dom_processing_instruction_interface_create(document);
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
     }
     status = lxb_dom_processing_instruction_copy(new, pinstr);

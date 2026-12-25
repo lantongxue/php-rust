@@ -1873,7 +1873,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_class_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_selectors_pseudo_data_t>();
     }
     return (*entry).value as *const lxb_css_selectors_pseudo_data_t;
@@ -1890,7 +1890,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_class_function_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_selectors_pseudo_data_func_t>();
     }
     return (*entry).value as *const lxb_css_selectors_pseudo_data_func_t;
@@ -1914,7 +1914,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_element_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_selectors_pseudo_data_t>();
     }
     return (*entry).value as *const lxb_css_selectors_pseudo_data_t;
@@ -1931,7 +1931,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_element_function_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_selectors_pseudo_data_func_t>();
     }
     return (*entry).value as *const lxb_css_selectors_pseudo_data_func_t;

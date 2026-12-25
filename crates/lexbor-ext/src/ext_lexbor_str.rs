@@ -169,7 +169,7 @@ unsafe extern "C" fn lexbor_str_length_set(
     if length >= lexbor_str_size(str) {
         let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
         tmp = lexbor_str_realloc(str, mraw, length.wrapping_add(1 as size_t));
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
     }
@@ -2728,13 +2728,13 @@ pub unsafe extern "C" fn lexbor_str_init(
     mut mraw: *mut lexbor_mraw_t,
     mut size: size_t,
 ) -> *mut lxb_char_t {
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     (*str).data = lexbor_mraw_alloc(mraw, size.wrapping_add(1 as size_t))
         as *mut lxb_char_t;
     (*str).length = 0 as size_t;
-    if !(*str).data.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).data.is_null()) {
         *(*str).data = '\0' as i32 as lxb_char_t;
     }
     return (*str).data;
@@ -2747,11 +2747,11 @@ pub unsafe extern "C" fn lexbor_str_init_append(
     mut length: size_t,
 ) -> *mut lxb_char_t {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     p = lexbor_mraw_alloc(mraw, length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     memcpy(p as *mut ::core::ffi::c_void, data as *const ::core::ffi::c_void, length);
@@ -2778,10 +2778,10 @@ pub unsafe extern "C" fn lexbor_str_destroy(
     mut mraw: *mut lexbor_mraw_t,
     mut destroy_obj: bool,
 ) -> *mut lexbor_str_t {
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<lexbor_str_t>();
     }
-    if !(*str).data.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).data.is_null()) {
         lexbor_str_clean(str);
         (*str).data = lexbor_mraw_free(mraw, (*str).data as *mut ::core::ffi::c_void)
             as *mut lxb_char_t;
@@ -2802,7 +2802,7 @@ pub unsafe extern "C" fn lexbor_str_realloc(
         (*str).data as *mut ::core::ffi::c_void,
         new_size,
     ) as *mut lxb_char_t;
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     (*str).data = tmp;
@@ -2826,7 +2826,7 @@ pub unsafe extern "C" fn lexbor_str_check_size(
         (*str).data as *mut ::core::ffi::c_void,
         (*str).length.wrapping_add(plus_len),
     ) as *mut lxb_char_t;
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     (*str).data = tmp;
@@ -2859,7 +2859,7 @@ pub unsafe extern "C" fn lexbor_str_append(
             (*str).data as *mut ::core::ffi::c_void,
             (*str).length.wrapping_add(length.wrapping_add(1 as size_t)),
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         (*str).data = tmp as *mut lxb_char_t;
@@ -2898,7 +2898,7 @@ pub unsafe extern "C" fn lexbor_str_append_before(
             (*str).data as *mut ::core::ffi::c_void,
             (*str).length.wrapping_add(length.wrapping_add(1 as size_t)),
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         (*str).data = tmp as *mut lxb_char_t;
@@ -2937,7 +2937,7 @@ pub unsafe extern "C" fn lexbor_str_append_one(
             (*str).data as *mut ::core::ffi::c_void,
             (*str).length.wrapping_add(2 as size_t),
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         (*str).data = tmp as *mut lxb_char_t;
@@ -2973,7 +2973,7 @@ pub unsafe extern "C" fn lexbor_str_append_lowercase(
             (*str).data as *mut ::core::ffi::c_void,
             (*str).length.wrapping_add(length.wrapping_add(1 as size_t)),
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         (*str).data = tmp as *mut lxb_char_t;
@@ -3016,7 +3016,7 @@ pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
             (*str).data as *mut ::core::ffi::c_void,
             (*str).length.wrapping_add(length.wrapping_add(1 as size_t)),
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         (*str).data = tmp as *mut lxb_char_t;
@@ -3029,7 +3029,7 @@ pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
             (::core::mem::size_of::<lxb_char_t>() as size_t)
                 .wrapping_mul(end.offset_from(buff) as ::core::ffi::c_long as size_t),
         ) as *const lxb_char_t;
-        if pos.is_null() {
+        if php_zend_type_core::ptr_is_absent(pos.is_null()) {
             break;
         }
         res = lexbor_str_append(
@@ -3038,7 +3038,7 @@ pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
             buff,
             pos.offset_from(buff) as ::core::ffi::c_long as size_t,
         );
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         res = lexbor_str_append(
@@ -3048,7 +3048,7 @@ pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
             (::core::mem::size_of::<[lxb_char_t; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         buff = pos.offset(1 as ::core::ffi::c_int as isize);
@@ -3060,7 +3060,7 @@ pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
             buff,
             end.offset_from(buff) as ::core::ffi::c_long as size_t,
         );
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
     }
@@ -3072,12 +3072,12 @@ pub unsafe extern "C" fn lexbor_str_copy(
     mut target: *const lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> *mut lxb_char_t {
-    if (*target).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*target).data.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
-    if (*dest).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dest).data.is_null()) {
         lexbor_str_init(dest, mraw, (*target).length);
-        if (*dest).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*dest).data.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
     }

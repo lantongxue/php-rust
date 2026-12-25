@@ -272,7 +272,7 @@ unsafe extern "C" fn lxb_punycode_encode_realloc(
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if *buf == buffer as *mut lxb_char_t {
         tmp = lexbor_malloc(nsize) as *mut lxb_char_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
         memcpy(
@@ -282,7 +282,7 @@ unsafe extern "C" fn lxb_punycode_encode_realloc(
         );
     } else {
         tmp = lexbor_realloc(*buf as *mut ::core::ffi::c_void, nsize) as *mut lxb_char_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return lexbor_free(*buf as *mut ::core::ffi::c_void) as *mut lxb_char_t;
         }
     }
@@ -304,7 +304,7 @@ unsafe extern "C" fn lxb_punycode_decode_realloc(
         tmp = lexbor_malloc(
             nsize.wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
         ) as *mut lxb_codepoint_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<lxb_codepoint_t>();
         }
         memcpy(
@@ -317,7 +317,7 @@ unsafe extern "C" fn lxb_punycode_decode_realloc(
             *buf as *mut ::core::ffi::c_void,
             nsize.wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
         ) as *mut lxb_codepoint_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return lexbor_free(*buf as *mut ::core::ffi::c_void) as *mut lxb_codepoint_t;
         }
     }
@@ -418,7 +418,7 @@ unsafe extern "C" fn lxb_punycode_encode_body(
         if p > buf {
             if p >= end as *mut lxb_char_t {
                 p = lxb_punycode_encode_realloc(p, &raw mut buf, &raw mut end, buffer);
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
                 }
@@ -495,7 +495,7 @@ unsafe extern "C" fn lxb_punycode_encode_body(
                                     &raw mut end,
                                     buffer,
                                 );
-                                if p.is_null() {
+                                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                         as ::core::ffi::c_int as lxb_status_t;
                                 }
@@ -532,7 +532,7 @@ unsafe extern "C" fn lxb_punycode_encode_body(
                                 &raw mut end,
                                 buffer,
                             );
-                            if p.is_null() {
+                            if php_zend_type_core::ptr_is_absent(p.is_null()) {
                                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                     as ::core::ffi::c_int as lxb_status_t;
                             }
@@ -621,7 +621,7 @@ pub unsafe extern "C" fn lxb_punycode_encode(
         cps = lexbor_malloc(
             cp_length.wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
         ) as *mut lxb_codepoint_t;
-        if cps.is_null() {
+        if php_zend_type_core::ptr_is_absent(cps.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -654,7 +654,7 @@ pub unsafe extern "C" fn lxb_punycode_encode(
                     &raw mut end,
                     &raw mut buffer as *mut lxb_char_t,
                 );
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
                     current_block = 12906628529023513253;
@@ -718,7 +718,7 @@ pub unsafe extern "C" fn lxb_punycode_encode_cp(
                     &raw mut end,
                     &raw mut buffer as *mut lxb_char_t,
                 );
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
                 }
@@ -800,7 +800,7 @@ unsafe extern "C" fn lxb_punycode_callback_cp(
         .offset(::core::mem::size_of::<[lxb_char_t; 4096]>() as usize as isize);
     if buf.offset(length as isize) > end {
         buf = lexbor_malloc(length) as *mut lxb_char_t;
-        if buf.is_null() {
+        if php_zend_type_core::ptr_is_absent(buf.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -892,7 +892,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cp(
                     &raw mut end,
                     &raw mut buffer as *mut lxb_codepoint_t,
                 );
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
                 }
@@ -1007,7 +1007,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cp(
                             &raw mut end,
                             &raw mut buffer as *mut lxb_codepoint_t,
                         );
-                        if p.is_null() {
+                        if php_zend_type_core::ptr_is_absent(p.is_null()) {
                             return LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                 as ::core::ffi::c_int as lxb_status_t;
                         }
@@ -1111,7 +1111,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cb_cp(
                     &raw mut end,
                     &raw mut buffer as *mut lxb_codepoint_t,
                 );
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
                 }
@@ -1226,7 +1226,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cb_cp(
                             &raw mut end,
                             &raw mut buffer as *mut lxb_codepoint_t,
                         );
-                        if p.is_null() {
+                        if php_zend_type_core::ptr_is_absent(p.is_null()) {
                             return LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                 as ::core::ffi::c_int as lxb_status_t;
                         }

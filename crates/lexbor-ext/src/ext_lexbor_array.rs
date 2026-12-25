@@ -80,7 +80,7 @@ pub unsafe extern "C" fn lexbor_array_init(
     mut array: *mut lexbor_array_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if size == 0 as size_t {
@@ -91,14 +91,14 @@ pub unsafe extern "C" fn lexbor_array_init(
     (*array).list = lexbor_malloc(
         (::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t).wrapping_mul(size),
     ) as *mut *mut ::core::ffi::c_void;
-    if (*array).list.is_null() {
+    if php_zend_type_core::ptr_is_absent((*array).list.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_clean(mut array: *mut lexbor_array_t) {
-    if !array.is_null() {
+    if php_zend_type_core::ptr_is_present(array.is_null()) {
         (*array).length = 0 as size_t;
     }
 }
@@ -107,10 +107,10 @@ pub unsafe extern "C" fn lexbor_array_destroy(
     mut array: *mut lexbor_array_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_array_t {
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return ::core::ptr::null_mut::<lexbor_array_t>();
     }
-    if !(*array).list.is_null() {
+    if php_zend_type_core::ptr_is_present((*array).list.is_null()) {
         (*array).length = 0 as size_t;
         (*array).size = 0 as size_t;
         (*array).list = lexbor_free((*array).list as *mut ::core::ffi::c_void)
@@ -139,7 +139,7 @@ pub unsafe extern "C" fn lexbor_array_expand(
         (::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
             .wrapping_mul(new_size),
     ) as *mut *mut ::core::ffi::c_void;
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     (*array).list = list;

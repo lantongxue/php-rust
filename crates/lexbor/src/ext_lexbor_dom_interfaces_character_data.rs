@@ -347,7 +347,7 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_character_data_t>() as size_t,
     ) as *mut lxb_dom_character_data_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -364,7 +364,7 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_clone(
         lxb_dom_character_data_t,
     >();
     new = lxb_dom_character_data_interface_create(document);
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
     }
     if lxb_dom_character_data_interface_copy(new, ch_data)
@@ -425,13 +425,13 @@ pub unsafe extern "C" fn lxb_dom_character_data_replace(
     mut offset: size_t,
     mut count: size_t,
 ) -> lxb_status_t {
-    if (*ch_data).data.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ch_data).data.data.is_null()) {
         lexbor_str_init(
             &raw mut (*ch_data).data,
             (*(*ch_data).node.owner_document).text,
             len,
         );
-        if (*ch_data).data.data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ch_data).data.data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -442,7 +442,7 @@ pub unsafe extern "C" fn lxb_dom_character_data_replace(
             (*(*ch_data).node.owner_document).text,
             len.wrapping_add(1 as size_t),
         );
-        if data_0.is_null() {
+        if php_zend_type_core::ptr_is_absent(data_0.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }

@@ -665,7 +665,7 @@ unsafe extern "C" fn lxb_css_syntax_string_realloc(
         (*tkz).start as *mut ::core::ffi::c_void,
         size,
     ) as *mut lxb_char_t;
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return (*tkz).status;
@@ -1962,7 +1962,7 @@ unsafe extern "C" fn lxb_css_syntax_state_consume_ident(
                         }
                     }
                     data = lxb_css_syntax_state_escaped(tkz, data, end);
-                    if data.is_null() {
+                    if php_zend_type_core::ptr_is_absent(data.is_null()) {
                         return ::core::ptr::null::<lxb_char_t>();
                     }
                     begin = data;
@@ -2155,7 +2155,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like(
         return lxb_css_syntax_state_consume_unicode_range(tkz, token, data, end);
     }
     data = lxb_css_syntax_state_consume_ident(tkz, token, data, end);
-    if !data.is_null() {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         if data < end && *data as ::core::ffi::c_int == '(' as i32 {
             data = data.offset(1 as ::core::ffi::c_int as isize);
             str = token as *mut lxb_css_syntax_token_string_t;
@@ -2216,7 +2216,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like_not_url(
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
     data = lxb_css_syntax_state_consume_ident(tkz, token, data, end);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null::<lxb_char_t>();
     }
     if data < end && *data as ::core::ffi::c_int == '(' as i32 {
@@ -2353,7 +2353,7 @@ unsafe extern "C" fn lxb_css_syntax_state_url(
                     }
                 }
                 data = lxb_css_syntax_state_escaped(tkz, data, end);
-                if data.is_null() {
+                if php_zend_type_core::ptr_is_absent(data.is_null()) {
                     return ::core::ptr::null::<lxb_char_t>();
                 }
                 begin = data;

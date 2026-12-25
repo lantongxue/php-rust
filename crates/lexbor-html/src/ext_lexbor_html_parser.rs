@@ -986,7 +986,7 @@ unsafe extern "C" fn lxb_html_tree_template_insertion_push(
     >();
     tmp_ins = lexbor_array_obj_push((*tree).template_insertion_modes)
         as *mut lxb_html_tree_template_insertion_t;
-    if tmp_ins.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_ins.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*tmp_ins).mode = mode;
@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn lxb_html_parser_create() -> *mut lxb_html_parser_t {
 pub unsafe extern "C" fn lxb_html_parser_init(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*parser).tkz = lxb_html_tokenizer_create();
@@ -1039,7 +1039,7 @@ pub unsafe extern "C" fn lxb_html_parser_clean(mut parser: *mut lxb_html_parser_
 pub unsafe extern "C" fn lxb_html_parser_destroy(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_parser_t>();
     }
     (*parser).tkz = lxb_html_tokenizer_unref((*parser).tkz);
@@ -1050,7 +1050,7 @@ pub unsafe extern "C" fn lxb_html_parser_destroy(
 pub unsafe extern "C" fn lxb_html_parser_ref(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_parser_t>();
     }
     (*parser).ref_count = (*parser).ref_count.wrapping_add(1);
@@ -1060,7 +1060,7 @@ pub unsafe extern "C" fn lxb_html_parser_ref(
 pub unsafe extern "C" fn lxb_html_parser_unref(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
-    if parser.is_null() || (*parser).ref_count == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || (*parser).ref_count == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_html_parser_t>();
     }
     (*parser).ref_count = (*parser).ref_count.wrapping_sub(1);
@@ -1076,7 +1076,7 @@ pub unsafe extern "C" fn lxb_html_parse(
     mut size: size_t,
 ) -> *mut lxb_html_document_t {
     let mut document: *mut lxb_html_document_t = lxb_html_parse_chunk_begin(parser);
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_document_t>();
     }
     lxb_html_parse_chunk_process(parser, html, size);
@@ -1143,12 +1143,12 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
     }
     (*parser).state = LXB_HTML_PARSER_STATE_FRAGMENT_PROCESS;
     new_doc = lxb_html_document_interface_create(document);
-    if new_doc.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_doc.is_null()) {
         (*parser).state = LXB_HTML_PARSER_STATE_ERROR;
         return (*parser).status;
     }
     doc = new_doc as *mut lxb_dom_document_t;
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         (*doc).scripting = (*(*parser).tree).scripting;
         (*doc).compat_mode = LXB_DOM_DOCUMENT_CMODE_NO_QUIRKS;
     }
@@ -1162,7 +1162,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
         LXB_TAG_HTML as ::core::ffi::c_int as lxb_tag_id_t,
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
     ) as *mut lxb_dom_node_t;
-    if (*parser).root.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).root.is_null()) {
         (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
     } else {
@@ -1219,7 +1219,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
                                 LXB_TAG_FORM as ::core::ffi::c_int as lxb_tag_id_t,
                                 LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
                             ) as *mut lxb_dom_node_t;
-                            if (*parser).form.is_null() {
+                            if php_zend_type_core::ptr_is_absent((*parser).form.is_null()) {
                                 (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                     as ::core::ffi::c_int as lxb_status_t;
                                 current_block = 9008095649503798686;
@@ -1256,7 +1256,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
         }
     }
     if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        if !(*parser).root.is_null() {
+        if php_zend_type_core::ptr_is_present((*parser).root.is_null()) {
             lxb_html_html_element_interface_destroy(
                 (*parser).root as *mut lxb_html_html_element_t,
             );
@@ -1318,7 +1318,7 @@ unsafe extern "C" fn lxb_html_parse_fragment_chunk_destroy(
     mut parser: *mut lxb_html_parser_t,
 ) {
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
-    if !(*parser).form.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).form.is_null()) {
         lxb_html_form_element_interface_destroy(
             (*parser).form as *mut lxb_html_form_element_t,
         );
@@ -1334,7 +1334,7 @@ unsafe extern "C" fn lxb_html_parse_fragment_chunk_destroy(
         && lxb_html_document_is_original((*(*parser).tree).document)
             as ::core::ffi::c_int == false_0
     {
-        if !(*parser).root.is_null() {
+        if php_zend_type_core::ptr_is_present((*parser).root.is_null()) {
             doc = (*((*(*parser).tree).document as *mut lxb_dom_node_t)).owner_document;
             (*(*parser).root).parent = &raw mut (*doc).node;
         }
@@ -1374,7 +1374,7 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_begin(
     document = lxb_html_document_interface_create(
         ::core::ptr::null_mut::<lxb_html_document_t>(),
     );
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         (*parser).state = LXB_HTML_PARSER_STATE_ERROR;
         (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;

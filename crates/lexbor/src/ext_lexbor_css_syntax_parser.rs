@@ -722,7 +722,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_run(
     (*parser).loop_0 = true_0 != 0;
     loop {
         token = lxb_css_syntax_parser_token(parser);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             if (*parser).fake_null {
                 (*parser).fake_null = false_0 != 0;
             } else {
@@ -752,7 +752,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_token(
     >();
     let mut rule: *mut lxb_css_syntax_rule_t = (*parser).rules;
     token = lxb_css_syntax_token((*parser).tkz);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
     }
     return (*rule).phase.expect("non-null function pointer")(parser, token, rule);
@@ -765,7 +765,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_token_wo_ws(
         lxb_css_syntax_token_t,
     >();
     token = lxb_css_syntax_parser_token(parser);
-    if !token.is_null()
+    if php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             == LXB_CSS_SYNTAX_TOKEN_WHITESPACE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
@@ -1288,7 +1288,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
             10 | 17 | 16 => {
                 lxb_css_syntax_token_consume((*parser).tkz);
                 token = lxb_css_syntax_token((*parser).tkz);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
                 }
             }
@@ -1389,7 +1389,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules_qualified(
         .expect(
             "non-null function pointer",
         )(parser, token, (*rule).context, &raw mut qualified_ctx);
-    if cb_qualified.is_null() {
+    if php_zend_type_core::ptr_is_absent(cb_qualified.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -1403,7 +1403,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules_qualified(
         (*rule).block_end,
         false_0 != 0,
     );
-    if qualified.is_null() {
+    if php_zend_type_core::ptr_is_absent(qualified.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -1451,7 +1451,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_begin(
         .expect(
             "non-null function pointer",
         )(parser, token, (*rule).context, &raw mut at_rule_ctx);
-    if cb_at_rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(cb_at_rule.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -1465,7 +1465,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_begin(
         (*rule).block_end,
         nested,
     );
-    if at_rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(at_rule.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -1473,7 +1473,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_begin(
     }
     lxb_css_syntax_token_consume((*parser).tkz);
     token = lxb_css_syntax_token((*parser).tkz);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -1570,7 +1570,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                         b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                         &raw const lxb_css_err_rc,
                     );
-                    if msg.is_null() {
+                    if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                         return lxb_css_syntax_parser_failed(
                             parser,
                             LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -1790,7 +1790,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                                 &raw const lxb_css_err_rc,
                             );
-                            if msg.is_null() {
+                            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
                                     parser,
                                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -1901,7 +1901,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                                 &raw const lxb_css_err_rc,
                             );
-                            if msg.is_null() {
+                            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
                                     parser,
                                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                                 &raw const lxb_css_err_rc,
                             );
-                            if msg.is_null() {
+                            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
                                     parser,
                                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -2123,7 +2123,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                                 &raw const lxb_css_err_rc,
                             );
-                            if msg.is_null() {
+                            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
                                     parser,
                                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -2234,7 +2234,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                                 &raw const lxb_css_err_rc,
                             );
-                            if msg.is_null() {
+                            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
                                     parser,
                                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -2346,7 +2346,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                 b"%S\0" as *const u8 as *const ::core::ffi::c_char,
                                 &raw const lxb_css_err_rc,
                             );
-                            if msg.is_null() {
+                            if php_zend_type_core::ptr_is_absent(msg.is_null()) {
                                 return lxb_css_syntax_parser_failed(
                                     parser,
                                     LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -2546,14 +2546,14 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_begin(
         .expect(
             "non-null function pointer",
         )(parser, token, (*rule).context, &raw mut block_ctx);
-    if cb_block.is_null() {
+    if php_zend_type_core::ptr_is_absent(cb_block.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
         );
     }
     block = lxb_css_syntax_parser_block_push(parser, cb_block, back_state, block_ctx);
-    if block.is_null() {
+    if php_zend_type_core::ptr_is_absent(block.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -2581,7 +2581,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block(
             19 | 10 => {
                 lxb_css_syntax_token_consume((*parser).tkz);
                 token = lxb_css_syntax_token((*parser).tkz);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
                 }
             }
@@ -2719,7 +2719,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_declarations(
         .expect(
             "non-null function pointer",
         )(parser, token, (*rule).context, &raw mut declr_ctx);
-    if cb_declr.is_null() {
+    if php_zend_type_core::ptr_is_absent(cb_declr.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -2734,7 +2734,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_declarations(
         false_0 != 0,
         true_0 != 0,
     );
-    if declr_rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(declr_rule.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -2768,7 +2768,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_qualified(
         .expect(
             "non-null function pointer",
         )(parser, token, (*rule).context, &raw mut qualified_ctx);
-    if cb_qualified.is_null() {
+    if php_zend_type_core::ptr_is_absent(cb_qualified.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
@@ -2782,7 +2782,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_qualified(
         LXB_CSS_SYNTAX_TOKEN_SEMICOLON,
         true_0 != 0,
     );
-    if qualified.is_null() {
+    if php_zend_type_core::ptr_is_absent(qualified.is_null()) {
         return lxb_css_syntax_parser_failed(
             parser,
             LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t,
@@ -2879,7 +2879,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_name(
     {
         lxb_css_syntax_token_consume((*parser).tkz);
         token = lxb_css_syntax_token((*parser).tkz);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
         }
     }
@@ -2890,7 +2890,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_name(
     }
     lxb_css_syntax_token_consume((*parser).tkz);
     token = lxb_css_syntax_token((*parser).tkz);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
     }
     if (*token).type_0 as ::core::ffi::c_uint
@@ -2898,7 +2898,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_name(
     {
         lxb_css_syntax_token_consume((*parser).tkz);
         token = lxb_css_syntax_token((*parser).tkz);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
         }
     }
@@ -2961,7 +2961,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 (*parser).offset.value_end = (*token).offset as size_t;
                 lxb_css_syntax_token_consume((*parser).tkz);
                 token = lxb_css_syntax_token((*parser).tkz);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -2972,7 +2972,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                     (*parser).offset.important_begin = (*token).offset as size_t;
                     lxb_css_syntax_token_consume((*parser).tkz);
                     token = lxb_css_syntax_token((*parser).tkz);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return lxb_css_syntax_parser_failed(
                             parser,
                             (*(*parser).tkz).status,
@@ -2986,7 +2986,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                         ) as size_t;
                     lxb_css_syntax_token_consume((*parser).tkz);
                     token = lxb_css_syntax_token((*parser).tkz);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return lxb_css_syntax_parser_failed(
                             parser,
                             (*(*parser).tkz).status,
@@ -2998,7 +2998,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                     {
                         lxb_css_syntax_token_consume((*parser).tkz);
                         token = lxb_css_syntax_token((*parser).tkz);
-                        if token.is_null() {
+                        if php_zend_type_core::ptr_is_absent(token.is_null()) {
                             return lxb_css_syntax_parser_failed(
                                 parser,
                                 (*(*parser).tkz).status,
@@ -3059,7 +3059,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 (*parser).offset.important_begin = (*token).offset as size_t;
                 lxb_css_syntax_token_consume((*parser).tkz);
                 token = lxb_css_syntax_token((*parser).tkz);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
                 }
                 (*parser).offset.important_end = (*token)
@@ -3070,7 +3070,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                     ) as size_t;
                 lxb_css_syntax_token_consume((*parser).tkz);
                 token = lxb_css_syntax_token((*parser).tkz);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
                 }
                 if (*token).type_0 as ::core::ffi::c_uint
@@ -3079,7 +3079,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                 {
                     lxb_css_syntax_token_consume((*parser).tkz);
                     token = lxb_css_syntax_token((*parser).tkz);
-                    if token.is_null() {
+                    if php_zend_type_core::ptr_is_absent(token.is_null()) {
                         return lxb_css_syntax_parser_failed(
                             parser,
                             (*(*parser).tkz).status,
@@ -3928,7 +3928,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
             19 | 10 => {
                 lxb_css_syntax_token_consume((*parser).tkz);
                 token = lxb_css_syntax_token((*parser).tkz);
-                if token.is_null() {
+                if php_zend_type_core::ptr_is_absent(token.is_null()) {
                     return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
                 }
             }
@@ -4114,7 +4114,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_end_h(
     if skip_token {
         lxb_css_syntax_token_consume((*parser).tkz);
         token = lxb_css_syntax_token((*parser).tkz);
-        if token.is_null() {
+        if php_zend_type_core::ptr_is_absent(token.is_null()) {
             return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
         }
     }
@@ -4617,7 +4617,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
     (*rule).skip_consume = false_0 != 0;
     lxb_css_syntax_token_consume((*parser).tkz);
     token = lxb_css_syntax_token((*parser).tkz);
-    if token.is_null() {
+    if php_zend_type_core::ptr_is_absent(token.is_null()) {
         return lxb_css_syntax_parser_failed(parser, (*(*parser).tkz).status);
     }
     return lxb_css_syntax_parser_call_back(parser, token);

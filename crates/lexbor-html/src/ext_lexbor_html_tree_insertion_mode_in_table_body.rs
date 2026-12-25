@@ -838,7 +838,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_body_tr(
     >();
     lxb_html_tree_clear_stack_back_to_table_body(tree);
     element = lxb_html_tree_insert_html_element(tree, token);
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return lxb_html_tree_process_abort(tree);
@@ -878,7 +878,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_body_thtd(
     fake_token.attr_first = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     fake_token.attr_last = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     element = lxb_html_tree_insert_html_element(tree, &raw mut fake_token);
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return lxb_html_tree_process_abort(tree);
@@ -902,7 +902,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_body_tbtfth_closed(
         LXB_HTML_TAG_CATEGORY_SCOPE_TABLE as ::core::ffi::c_int
             as lxb_html_tag_category_t,
     );
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_MIELINSC);
         return true_0 != 0;
     }
@@ -921,7 +921,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_body_ct_open_closed(
 ) -> bool {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     node = lxb_html_tree_element_in_scope_tbody_thead_tfoot(tree);
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_MIELINSC);
         return true_0 != 0;
     }

@@ -48,7 +48,7 @@ pub unsafe extern "C" fn lexbor_shs_entry_get_static(
                 .wrapping_rem((*root).key_len)
                 .wrapping_add(0x1 as size_t) as isize,
         );
-    while !(*entry).key.is_null() {
+    while php_zend_type_core::ptr_is_present((*entry).key.is_null()) {
         if (*entry).key_len == key_len {
             if lexbor_str_data_ncmp((*entry).key as *const lxb_char_t, key, key_len) {
                 return entry;
@@ -83,7 +83,7 @@ pub unsafe extern "C" fn lexbor_shs_entry_get_lower_static(
                 .wrapping_rem((*root).key_len)
                 .wrapping_add(0x1 as size_t) as isize,
         );
-    while !(*entry).key.is_null() {
+    while php_zend_type_core::ptr_is_present((*entry).key.is_null()) {
         if (*entry).key_len == key_len {
             if lexbor_str_data_nlocmp_right(
                 (*entry).key as *const lxb_char_t,
@@ -122,7 +122,7 @@ pub unsafe extern "C" fn lexbor_shs_entry_get_upper_static(
                 .wrapping_rem((*root).key_len)
                 .wrapping_add(0x1 as size_t) as isize,
         );
-    while !(*entry).key.is_null() {
+    while php_zend_type_core::ptr_is_present((*entry).key.is_null()) {
         if (*entry).key_len == key_len {
             if lexbor_str_data_nupcmp_right(
                 (*entry).key as *const lxb_char_t,

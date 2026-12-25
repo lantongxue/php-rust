@@ -226,7 +226,7 @@ unsafe extern "C" fn lexbor_mraw_dup(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut data: *mut ::core::ffi::c_void = lexbor_mraw_alloc(mraw, size);
-    if !data.is_null() {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         memcpy(data, src, size);
     }
     return data;
@@ -242,7 +242,7 @@ pub unsafe extern "C" fn lexbor_mraw_init(
     mut chunk_size: size_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if mraw.is_null() {
+    if php_zend_type_core::ptr_is_absent(mraw.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if chunk_size == 0 as size_t {
@@ -282,7 +282,7 @@ pub unsafe extern "C" fn lexbor_mraw_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
-    if !mraw.is_null() {
+    if php_zend_type_core::ptr_is_present(mraw.is_null()) {
         lexbor_mem_clean((*mraw).mem);
         lexbor_bst_clean((*mraw).cache);
         (*mraw).ref_count = 0 as size_t;
@@ -293,7 +293,7 @@ pub unsafe extern "C" fn lexbor_mraw_destroy(
     mut mraw: *mut lexbor_mraw_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_mraw_t {
-    if mraw.is_null() {
+    if php_zend_type_core::ptr_is_absent(mraw.is_null()) {
         return ::core::ptr::null_mut::<lexbor_mraw_t>();
     }
     (*mraw).mem = lexbor_mem_destroy((*mraw).mem, true_0 != 0);
@@ -391,7 +391,7 @@ unsafe extern "C" fn lexbor_mraw_mem_alloc(
             (*chunk).length = (*chunk).size;
         }
         (*chunk).next = lexbor_mem_chunk_make(mem, length);
-        if (*chunk).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*chunk).next.is_null()) {
             return NULL;
         }
         (*(*chunk).next).prev = chunk;
@@ -418,7 +418,7 @@ pub unsafe extern "C" fn lexbor_mraw_alloc(
             size,
             ::core::ptr::null_mut::<size_t>(),
         );
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             (*mraw).ref_count = (*mraw).ref_count.wrapping_add(1);
             return data;
         }
@@ -443,7 +443,7 @@ pub unsafe extern "C" fn lexbor_mraw_alloc(
                 }),
             ),
     );
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return NULL;
     }
     (*mraw).ref_count = (*mraw).ref_count.wrapping_add(1);
@@ -476,7 +476,7 @@ pub unsafe extern "C" fn lexbor_mraw_calloc(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut data: *mut ::core::ffi::c_void = lexbor_mraw_alloc(mraw, size);
-    if !data.is_null() {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         memset(data, 0 as ::core::ffi::c_int, lexbor_mraw_data_size(data));
     }
     return data;
@@ -563,7 +563,7 @@ unsafe extern "C" fn lexbor_mraw_realloc_tail(
         );
         tmp = lexbor_realloc((*chunk).data as *mut ::core::ffi::c_void, length)
             as *mut uint8_t;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return NULL;
         }
         (*chunk).data = tmp;
@@ -753,7 +753,7 @@ pub unsafe extern "C" fn lexbor_mraw_realloc(
         return data;
     }
     begin = lexbor_mraw_alloc(mraw, new_size);
-    if begin.is_null() {
+    if php_zend_type_core::ptr_is_absent(begin.is_null()) {
         return NULL;
     }
     if size != 0 as size_t {

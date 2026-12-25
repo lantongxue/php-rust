@@ -910,7 +910,7 @@ unsafe extern "C" fn lxb_css_blank_at_rule_prelude(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -940,7 +940,7 @@ unsafe extern "C" fn lxb_css_blank_at_rule_prelude_failed(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -970,7 +970,7 @@ unsafe extern "C" fn lxb_css_blank_qualified_rule_prelude(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1000,7 +1000,7 @@ unsafe extern "C" fn lxb_css_blank_qualified_rule_prelude_failed(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn lxb_css_blank_declaration_value(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1093,7 +1093,7 @@ unsafe extern "C" fn lxb_css_blank_declarations_bad(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {

@@ -891,7 +891,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_frameset(
             }
             lxb_html_tree_open_elements_pop(tree);
             node = lxb_html_tree_current_node(tree);
-            if (*tree).fragment.is_null()
+            if php_zend_type_core::ptr_is_absent((*tree).fragment.is_null())
                 && lxb_html_tree_node_is(
                     node,
                     LXB_TAG_FRAMESET as ::core::ffi::c_int as lxb_tag_id_t,
@@ -921,7 +921,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_frameset(
                 token,
                 ::core::ptr::null_mut::<lxb_dom_node_t>(),
             );
-            if comment.is_null() {
+            if php_zend_type_core::ptr_is_absent(comment.is_null()) {
                 return lxb_html_tree_process_abort(tree);
             }
             current_block_59 = 3689906465960840878;
@@ -936,7 +936,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_frameset(
                 lxb_html_element_t,
             >();
             element = lxb_html_tree_insert_html_element(tree, token);
-            if element.is_null() {
+            if php_zend_type_core::ptr_is_absent(element.is_null()) {
                 (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return lxb_html_tree_process_abort(tree);
@@ -948,7 +948,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_frameset(
                 lxb_html_element_t,
             >();
             element_0 = lxb_html_tree_insert_html_element(tree, token);
-            if element_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(element_0.is_null()) {
                 (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
                 return lxb_html_tree_process_abort(tree);

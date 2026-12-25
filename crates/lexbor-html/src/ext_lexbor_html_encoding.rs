@@ -201,7 +201,7 @@ unsafe extern "C" fn lxb_html_encoding_tag_end(
         '>' as i32,
         end.offset_from(data) as ::core::ffi::c_long as size_t,
     ) as *const lxb_char_t;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return end;
     }
     return data.offset(1 as ::core::ffi::c_int as isize);
@@ -211,7 +211,7 @@ pub unsafe extern "C" fn lxb_html_encoding_init(
     mut em: *mut lxb_html_encoding_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if em.is_null() {
+    if php_zend_type_core::ptr_is_absent(em.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
     status = lexbor_array_obj_init(
@@ -233,7 +233,7 @@ pub unsafe extern "C" fn lxb_html_encoding_destroy(
     mut em: *mut lxb_html_encoding_t,
     mut self_destroy: bool,
 ) -> *mut lxb_html_encoding_t {
-    if em.is_null() {
+    if php_zend_type_core::ptr_is_absent(em.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_encoding_t>();
     }
     lexbor_array_obj_destroy(&raw mut (*em).cache, false_0 != 0);
@@ -345,7 +345,7 @@ pub unsafe extern "C" fn lxb_html_encoding_determine(
             '<' as i32,
             end.offset_from(data) as ::core::ffi::c_long as size_t,
         ) as *const lxb_char_t;
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
         }
         data = data.offset(1);
@@ -427,7 +427,7 @@ pub unsafe extern "C" fn lxb_html_encoding_determine(
                     match *fresh0 as ::core::ffi::c_int {
                         9 | 10 | 12 | 13 | 32 | 47 => {
                             data = lxb_html_encoding_meta(em, data, end);
-                            if data.is_null() {
+                            if php_zend_type_core::ptr_is_absent(data.is_null()) {
                                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION
                                     as ::core::ffi::c_int as lxb_status_t;
                             }
@@ -454,7 +454,7 @@ pub unsafe extern "C" fn lxb_html_encoding_determine(
                     &raw mut value,
                     &raw mut value_end,
                 );
-                if name.is_null() {
+                if php_zend_type_core::ptr_is_absent(name.is_null()) {
                     break;
                 }
             }
@@ -495,7 +495,7 @@ unsafe extern "C" fn lxb_html_encoding_meta(
                 &raw mut value,
                 &raw mut value_end,
             );
-            if name.is_null() {
+            if php_zend_type_core::ptr_is_absent(name.is_null()) {
                 break 's_28;
             }
             len = name_end.offset_from(name) as ::core::ffi::c_long as size_t;
@@ -521,12 +521,12 @@ unsafe extern "C" fn lxb_html_encoding_meta(
         }
         attr = lexbor_array_obj_push(&raw mut (*em).cache)
             as *mut lxb_html_encoding_entry_t;
-        if attr.is_null() {
+        if php_zend_type_core::ptr_is_absent(attr.is_null()) {
             return ::core::ptr::null::<lxb_char_t>();
         }
         (*attr).name = name;
         (*attr).end = name_end;
-        if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(value.is_null()) {
             continue;
         }
         if len
@@ -563,12 +563,12 @@ unsafe extern "C" fn lxb_html_encoding_meta(
                 continue;
             }
             name = lxb_html_encoding_content(value, value_end, &raw mut name_end);
-            if name.is_null() {
+            if php_zend_type_core::ptr_is_absent(name.is_null()) {
                 continue;
             }
             attr = lexbor_array_obj_push(&raw mut (*em).result)
                 as *mut lxb_html_encoding_entry_t;
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 return ::core::ptr::null::<lxb_char_t>();
             }
             (*attr).name = name;
@@ -582,7 +582,7 @@ unsafe extern "C" fn lxb_html_encoding_meta(
         ) {
             attr = lexbor_array_obj_push(&raw mut (*em).result)
                 as *mut lxb_html_encoding_entry_t;
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 return ::core::ptr::null::<lxb_char_t>();
             }
             (*attr).name = value;
@@ -750,7 +750,7 @@ unsafe extern "C" fn lxb_html_get_attribute(
                 return data;
             }
             61 => {
-                if !(*name).is_null() {
+                if php_zend_type_core::ptr_is_present((*name).is_null()) {
                     let fresh1 = data;
                     data = data.offset(1);
                     *name_end = fresh1;

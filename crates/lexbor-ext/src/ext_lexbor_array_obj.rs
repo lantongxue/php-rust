@@ -119,7 +119,7 @@ pub unsafe extern "C" fn lexbor_array_obj_init(
     mut size: size_t,
     mut struct_size: size_t,
 ) -> lxb_status_t {
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if size == 0 as size_t || struct_size == 0 as size_t {
@@ -132,14 +132,14 @@ pub unsafe extern "C" fn lexbor_array_obj_init(
         (::core::mem::size_of::<*mut uint8_t>() as size_t)
             .wrapping_mul((*array).size.wrapping_mul(struct_size)),
     ) as *mut uint8_t;
-    if (*array).list.is_null() {
+    if php_zend_type_core::ptr_is_absent((*array).list.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_clean(mut array: *mut lexbor_array_obj_t) {
-    if !array.is_null() {
+    if php_zend_type_core::ptr_is_present(array.is_null()) {
         (*array).length = 0 as size_t;
     }
 }
@@ -148,10 +148,10 @@ pub unsafe extern "C" fn lexbor_array_obj_destroy(
     mut array: *mut lexbor_array_obj_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_array_obj_t {
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return ::core::ptr::null_mut::<lexbor_array_obj_t>();
     }
-    if !(*array).list.is_null() {
+    if php_zend_type_core::ptr_is_present((*array).list.is_null()) {
         (*array).length = 0 as size_t;
         (*array).size = 0 as size_t;
         (*array).list = lexbor_free((*array).list as *mut ::core::ffi::c_void)
@@ -178,7 +178,7 @@ pub unsafe extern "C" fn lexbor_array_obj_expand(
         (::core::mem::size_of::<*mut uint8_t>() as size_t)
             .wrapping_mul(new_size.wrapping_mul((*array).struct_size)),
     ) as *mut uint8_t;
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return ::core::ptr::null_mut::<uint8_t>();
     }
     (*array).list = list;

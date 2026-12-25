@@ -933,7 +933,7 @@ unsafe extern "C" fn lxb_css_rule_create(
 ) -> *mut lxb_css_rule_t {
     let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     rule = lexbor_mraw_calloc((*memory).tree, size) as *mut lxb_css_rule_t;
-    if rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_rule_t>();
     }
     (*rule).type_0 = type_0;
@@ -1368,7 +1368,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_entry_at_rule_data_t>();
     }
     return (*entry).value as *const lxb_css_entry_at_rule_data_t;
@@ -1399,21 +1399,21 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
     >();
     let mut at: *mut lxb_css_rule_at_t = ::core::ptr::null_mut::<lxb_css_rule_at_t>();
     at = lxb_css_rule_at_create((*parser).memory);
-    if at.is_null() {
+    if php_zend_type_core::ptr_is_absent(at.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_rule_at_t>();
     }
     entry = lxb_css_at_rule_by_name(name, length);
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         entry = lxb_css_at_rule_by_id(
             LXB_CSS_AT_RULE__CUSTOM as ::core::ffi::c_int as uintptr_t,
         );
         prop = (*entry).create.expect("non-null function pointer")((*parser).memory);
-        if prop.is_null() {
+        if php_zend_type_core::ptr_is_absent(prop.is_null()) {
             current_block = 2772743603114201011;
         } else {
             custom = prop as *mut lxb_css_at_rule__custom_t;
             lexbor_str_init(&raw mut (*custom).name, (*(*parser).memory).mraw, length);
-            if (*custom).name.data.is_null() {
+            if php_zend_type_core::ptr_is_absent((*custom).name.data.is_null()) {
                 current_block = 2772743603114201011;
             } else {
                 memcpy(
@@ -1429,7 +1429,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
         }
     } else {
         prop = (*entry).create.expect("non-null function pointer")((*parser).memory);
-        if prop.is_null() {
+        if php_zend_type_core::ptr_is_absent(prop.is_null()) {
             current_block = 2772743603114201011;
         } else {
             current_block = 13056961889198038528;
@@ -1437,17 +1437,17 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
     }
     match current_block {
         2772743603114201011 => {
-            if !prop.is_null() {
+            if php_zend_type_core::ptr_is_present(prop.is_null()) {
                 (*entry)
                     .destroy
                     .expect(
                         "non-null function pointer",
                     )((*parser).memory, prop, true_0 != 0);
             }
-            if !at.is_null() {
+            if php_zend_type_core::ptr_is_present(at.is_null()) {
                 lxb_css_rule_at_destroy(at, true_0 != 0);
             }
-            if !out_entry.is_null() {
+            if php_zend_type_core::ptr_is_present(out_entry.is_null()) {
                 *out_entry = ::core::ptr::null::<lxb_css_entry_at_rule_data_t>();
             }
             return ::core::ptr::null_mut::<lxb_css_rule_at_t>();
@@ -1455,7 +1455,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
         _ => {
             (*at).type_0 = (*entry).unique;
             (*at).u.user = prop;
-            if !out_entry.is_null() {
+            if php_zend_type_core::ptr_is_present(out_entry.is_null()) {
                 *out_entry = entry;
             }
             return at;
@@ -1473,7 +1473,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_destroy(
         lxb_css_entry_at_rule_data_t,
     >();
     data = lxb_css_at_rule_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return value;
     }
     return (*data)
@@ -1490,7 +1490,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_convert_to_undef(
     >();
     undef = lxb_css_at_rule__undef_create((*parser).memory)
         as *mut lxb_css_at_rule__undef_t;
-    if undef.is_null() {
+    if php_zend_type_core::ptr_is_absent(undef.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*undef).type_0 = (*at).type_0 as lxb_css_at_rule_type_t;
@@ -1520,7 +1520,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize(
         lxb_css_entry_at_rule_data_t,
     >();
     data = lxb_css_at_rule_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
     return (*data).serialize.expect("non-null function pointer")(style, cb, ctx);
@@ -1536,7 +1536,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_str(
         lxb_css_entry_at_rule_data_t,
     >();
     data = lxb_css_at_rule_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
     return lxb_css_serialize_str_handler(style, str, mraw, (*data).serialize);
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_name(
         return lxb_css_at_rule__custom_serialize_name(style, cb, ctx)
     }
     data = lxb_css_at_rule_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -1606,12 +1606,12 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_name_str(
         )
     }
     data = lxb_css_at_rule_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         lexbor_str_init(str, mraw, (*data).length);
-        if (*str).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -1634,7 +1634,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    if style.is_null() {
+    if php_zend_type_core::ptr_is_absent(style.is_null()) {
         return NULL;
     }
     if self_destroy {
@@ -1667,10 +1667,10 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize(
         ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b";\0")
     };
     data = lxb_css_at_rule_by_id((*undef).type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
-    if !(*undef).prelude.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*undef).prelude.data.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -1691,7 +1691,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize(
             return status;
         }
     }
-    if !(*undef).block.is_null() {
+    if php_zend_type_core::ptr_is_present((*undef).block.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -1748,7 +1748,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize_name(
     let mut undef: *const lxb_css_at_rule__undef_t = at
         as *const lxb_css_at_rule__undef_t;
     data = lxb_css_at_rule_by_id((*undef).type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -1768,7 +1768,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    if style.is_null() {
+    if php_zend_type_core::ptr_is_absent(style.is_null()) {
         return NULL;
     }
     if self_destroy {
@@ -1794,7 +1794,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize(
     static mut rb_str: [lxb_char_t; 2] = unsafe {
         ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"}\0")
     };
-    if !(*custom).prelude.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*custom).prelude.data.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -1815,7 +1815,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize(
             return status;
         }
     }
-    if !(*custom).block.is_null() {
+    if php_zend_type_core::ptr_is_present((*custom).block.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -1942,7 +1942,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_serialize(
     static mut rb_str: [lxb_char_t; 2] = unsafe {
         ::core::mem::transmute::<[u8; 2], [lxb_char_t; 2]>(*b"}\0")
     };
-    if !(*ff).block.is_null() {
+    if php_zend_type_core::ptr_is_present((*ff).block.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",

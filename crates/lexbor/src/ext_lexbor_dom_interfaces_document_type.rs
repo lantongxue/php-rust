@@ -447,16 +447,16 @@ unsafe extern "C" fn lxb_dom_document_type_name(
         (*(*doc_type).node.owner_document).attrs,
         (*doc_type).name,
     );
-    if data.is_null()
+    if php_zend_type_core::ptr_is_absent(data.is_null())
         || (*doc_type).name
             == LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as lxb_dom_attr_id_t
     {
-        if !len.is_null() {
+        if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = 0 as size_t;
         }
         return &raw const lxb_empty as *const lxb_char_t;
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
@@ -466,7 +466,7 @@ unsafe extern "C" fn lxb_dom_document_type_public_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).public_id.length;
     }
     return (*doc_type).public_id.data;
@@ -476,7 +476,7 @@ unsafe extern "C" fn lxb_dom_document_type_system_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).system_id.length;
     }
     return (*doc_type).system_id.data;
@@ -492,7 +492,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_document_type_t>() as size_t,
     ) as *mut lxb_dom_document_type_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -514,7 +514,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_clone(
         lxb_dom_attr_data_t,
     >();
     new = lxb_dom_document_type_interface_create(document);
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
     }
     status = lxb_dom_node_interface_copy(
@@ -532,7 +532,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_clone(
             (*(*dtype).node.owner_document).attrs,
             (*dtype).name,
         );
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return lxb_dom_document_type_interface_destroy(new);
         }
         data = lxb_dom_attr_qualified_name_append(
@@ -540,7 +540,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_clone(
             lexbor_hash_entry_str(&raw const (*data).entry),
             (*data).entry.length,
         );
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             return lxb_dom_document_type_interface_destroy(new);
         }
         (*new).name = data as lxb_dom_attr_id_t;
@@ -605,22 +605,22 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
         lxb_dom_document_type_t,
     >();
     if !lxb_dom_document_type_valid_name(name, name_len) {
-        if !code.is_null() {
+        if php_zend_type_core::ptr_is_present(code.is_null()) {
             *code = LXB_DOM_EXCEPTION_INVALID_CHARACTER_ERR;
         }
         return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
     }
     doctype = lxb_dom_document_type_interface_create(document);
-    if !doctype.is_null() {
+    if php_zend_type_core::ptr_is_present(doctype.is_null()) {
         data = lxb_dom_attr_local_name_append((*document).attrs, name, name_len);
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             (*doctype).name = (*data).attr_id;
-            if !pub_0.is_null() && pub_len != 0 as size_t {
+            if php_zend_type_core::ptr_is_present(pub_0.is_null()) && pub_len != 0 as size_t {
                 (*doctype).public_id.data = lxb_dom_document_create_text(
                     document,
                     pub_len.wrapping_add(1 as size_t),
                 );
-                if (*doctype).public_id.data.is_null() {
+                if php_zend_type_core::ptr_is_absent((*doctype).public_id.data.is_null()) {
                     current_block = 174286710765549029;
                 } else {
                     lexbor_str_copy_to_with_null(
@@ -636,12 +636,12 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
             match current_block {
                 174286710765549029 => {}
                 _ => {
-                    if !sys.is_null() && sys_len != 0 as size_t {
+                    if php_zend_type_core::ptr_is_present(sys.is_null()) && sys_len != 0 as size_t {
                         (*doctype).system_id.data = lxb_dom_document_create_text(
                             document,
                             sys_len.wrapping_add(1 as size_t),
                         );
-                        if (*doctype).system_id.data.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*doctype).system_id.data.is_null()) {
                             current_block = 174286710765549029;
                         } else {
                             lexbor_str_copy_to_with_null(
@@ -657,7 +657,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
                     match current_block {
                         174286710765549029 => {}
                         _ => {
-                            if !code.is_null() {
+                            if php_zend_type_core::ptr_is_present(code.is_null()) {
                                 *code = LXB_DOM_EXCEPTION_OK;
                             }
                             return doctype;
@@ -667,10 +667,10 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
             }
         }
     }
-    if !doctype.is_null() && !(*doctype).public_id.data.is_null() {
+    if php_zend_type_core::ptr_is_present(doctype.is_null()) && php_zend_type_core::ptr_is_present((*doctype).public_id.data.is_null()) {
         lxb_dom_document_destroy_text(document, (*doctype).public_id.data);
     }
-    if !code.is_null() {
+    if php_zend_type_core::ptr_is_present(code.is_null()) {
         *code = LXB_DOM_EXCEPTION_ERR;
     }
     return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
@@ -682,7 +682,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_valid_name(
 ) -> bool {
     let mut c: lxb_char_t = 0;
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if name.is_null() || length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || length == 0 as size_t {
         return false_0 != 0;
     }
     end = name.offset(length as isize);

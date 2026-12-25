@@ -1151,7 +1151,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
                     token,
                     (*tree).document as *mut lxb_dom_node_t,
                 );
-                if comment.is_null() {
+                if php_zend_type_core::ptr_is_absent(comment.is_null()) {
                     return lxb_html_tree_process_abort(tree);
                 }
                 break 's_85;
@@ -1203,7 +1203,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_initial_doctype(
         lxb_dom_document_type_t,
     >();
     doc_type = lxb_html_tree_create_document_type_from_token(tree, token);
-    if doc_type.is_null() {
+    if php_zend_type_core::ptr_is_absent(doc_type.is_null()) {
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return lxb_html_tree_process_abort(tree);

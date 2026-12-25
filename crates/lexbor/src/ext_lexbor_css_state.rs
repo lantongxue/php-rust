@@ -1662,7 +1662,7 @@ unsafe extern "C" fn lxb_css_rule_insert_next(
     mut root: *mut lxb_css_rule_t,
     mut rule: *mut lxb_css_rule_t,
 ) {
-    if !(*root).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*root).next.is_null()) {
         (*rule).next = (*root).next;
     }
     (*root).next = rule;
@@ -1676,7 +1676,7 @@ unsafe extern "C" fn lxb_css_rule_create(
 ) -> *mut lxb_css_rule_t {
     let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     rule = lexbor_mraw_calloc((*memory).tree, size) as *mut lxb_css_rule_t;
-    if rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_rule_t>();
     }
     (*rule).type_0 = type_0;
@@ -1708,7 +1708,7 @@ unsafe extern "C" fn lxb_css_rule_list_append(
     mut list: *mut lxb_css_rule_list_t,
     mut rule: *mut lxb_css_rule_t,
 ) {
-    if (*list).first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*list).first.is_null()) {
         (*list).first = rule;
     } else {
         lxb_css_rule_insert_next((*list).last, rule);
@@ -1752,7 +1752,7 @@ unsafe extern "C" fn lxb_css_rule_declaration_list_append(
     mut list: *mut lxb_css_rule_declaration_list_t,
     mut rule: *mut lxb_css_rule_t,
 ) {
-    if (*list).first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*list).first.is_null()) {
         (*list).first = rule;
     } else {
         lxb_css_rule_insert_next((*list).last, rule);
@@ -2129,7 +2129,7 @@ unsafe extern "C" fn lxb_css_state_list_rules_next(
 ) -> bool {
     let mut returned: *mut ::core::ffi::c_void = lxb_css_syntax_returned(parser);
     let mut list: *mut lxb_css_rule_list_t = ctx as *mut lxb_css_rule_list_t;
-    if !returned.is_null() {
+    if php_zend_type_core::ptr_is_present(returned.is_null()) {
         lxb_css_rule_list_append(list, returned as *mut lxb_css_rule_t);
     }
     return lxb_css_parser_success(parser);
@@ -2160,7 +2160,7 @@ unsafe extern "C" fn lxb_css_state_at_rule_begin(
         (*(token as *mut lxb_css_syntax_token_ident_t)).length,
         &raw mut entry,
     );
-    if at.is_null() {
+    if php_zend_type_core::ptr_is_absent(at.is_null()) {
         return lxb_css_parser_memory_fail_null(parser)
             as *const lxb_css_syntax_cb_at_rule_t;
     }
@@ -2174,7 +2174,7 @@ unsafe extern "C" fn lxb_css_state_at_rule_prelude(
 ) -> bool {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
     (*at).prelude_begin = (*token).offset as size_t;
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2218,7 +2218,7 @@ pub unsafe extern "C" fn lxb_css_state_at_rule_block_begin(
         lxb_css_rule_list_t,
     >();
     list = lxb_css_rule_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return lxb_css_parser_memory_fail_null(parser)
             as *const lxb_css_syntax_cb_block_t;
     }
@@ -2230,7 +2230,7 @@ unsafe extern "C" fn lxb_css_state_at_rule_prelude_failed(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2262,7 +2262,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_begin(
         lxb_css_rule_style_t,
     >();
     style = lxb_css_rule_style_create((*parser).memory);
-    if style.is_null() {
+    if php_zend_type_core::ptr_is_absent(style.is_null()) {
         return lxb_css_parser_memory_fail_null(parser)
             as *const lxb_css_syntax_cb_qualified_rule_t;
     }
@@ -2310,7 +2310,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_prelude_end(
     begin = (*style).prelude_begin;
     lxb_css_rule_style_destroy(style, true_0 != 0);
     bad = lxb_css_rule_bad_style_create((*parser).memory);
-    if bad.is_null() {
+    if php_zend_type_core::ptr_is_absent(bad.is_null()) {
         return lxb_css_parser_memory_fail_status(parser);
     }
     (*bad).prelude_begin = begin;
@@ -2337,7 +2337,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_block_begin(
         lxb_css_rule_list_t,
     >();
     list = lxb_css_rule_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return lxb_css_parser_memory_fail_null(parser)
             as *const lxb_css_syntax_cb_block_t;
     }
@@ -2349,7 +2349,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_prelude_failed(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2377,7 +2377,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_end(
     list = lxb_css_syntax_returned(parser) as *mut lxb_css_rule_list_t;
     if !failed {
         style = ctx as *mut lxb_css_rule_style_t;
-        if !list.is_null() && !(*list).first.is_null()
+        if php_zend_type_core::ptr_is_present(list.is_null()) && php_zend_type_core::ptr_is_present((*list).first.is_null())
             && (*(*list).first).type_0 as ::core::ffi::c_uint
                 == LXB_CSS_RULE_DECLARATION_LIST as ::core::ffi::c_int
                     as ::core::ffi::c_uint
@@ -2388,7 +2388,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_end(
             if (*list).first == (*list).last {
                 (*list).last = ::core::ptr::null_mut::<lxb_css_rule_t>();
             }
-            if !(*declrs).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*declrs).next.is_null()) {
                 (*(*declrs).next).prev = ::core::ptr::null_mut::<lxb_css_rule_t>();
             }
             (*list).first = (*declrs).next;
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_end(
         lxb_css_syntax_set_return(parser, style as *mut ::core::ffi::c_void);
     } else {
         bad = ctx as *mut lxb_css_rule_bad_style_t;
-        if !list.is_null() && !(*list).first.is_null()
+        if php_zend_type_core::ptr_is_present(list.is_null()) && php_zend_type_core::ptr_is_present((*list).first.is_null())
             && (*(*list).first).type_0 as ::core::ffi::c_uint
                 == LXB_CSS_RULE_DECLARATION_LIST as ::core::ffi::c_int
                     as ::core::ffi::c_uint
@@ -2409,7 +2409,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_end(
             if (*list).first == (*list).last {
                 (*list).last = ::core::ptr::null_mut::<lxb_css_rule_t>();
             }
-            if !(*declrs).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*declrs).next.is_null()) {
                 (*(*declrs).next).prev = ::core::ptr::null_mut::<lxb_css_rule_t>();
             }
             (*list).first = (*declrs).next;
@@ -2451,7 +2451,7 @@ unsafe extern "C" fn lxb_css_state_declarations_begin(
         lxb_css_rule_declaration_list_t,
     >();
     list = lxb_css_rule_declaration_list_create((*parser).memory);
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return lxb_css_parser_memory_fail_null(parser)
             as *const lxb_css_syntax_cb_declarations_t;
     }
@@ -2476,7 +2476,7 @@ unsafe extern "C" fn lxb_css_state_declaration_name(
         (*(token as *mut lxb_css_syntax_token_ident_t)).length,
         &raw mut entry,
     );
-    if declar.is_null() {
+    if php_zend_type_core::ptr_is_absent(declar.is_null()) {
         lxb_css_parser_memory_fail_null(parser);
         return None;
     }
@@ -2514,7 +2514,7 @@ unsafe extern "C" fn lxb_css_state_declaration_end(
         lxb_css_rule_declaration_destroy(declar, false_0 != 0);
         undef = lxb_css_property__undef_create((*parser).memory)
             as *mut lxb_css_property__undef_t;
-        if undef.is_null() {
+        if php_zend_type_core::ptr_is_absent(undef.is_null()) {
             return lxb_css_parser_memory_fail_status(parser);
         }
         (*undef).type_0 = (*declar).type_0 as lxb_css_property_type_t;
@@ -2552,16 +2552,16 @@ unsafe extern "C" fn lxb_css_state_declarations_bad(
     let mut declar: *mut lxb_css_rule_declaration_t = ::core::ptr::null_mut::<
         lxb_css_rule_declaration_t,
     >();
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         declar = lxb_css_rule_declaration_create((*parser).memory);
-        if declar.is_null() {
+        if php_zend_type_core::ptr_is_absent(declar.is_null()) {
             return lxb_css_parser_memory_fail(parser);
         }
         let ref mut fresh1 = (*lxb_css_parser_current_rule(parser)).context;
         *fresh1 = declar as *mut ::core::ffi::c_void;
         (*declar).type_0 = LXB_CSS_PROPERTY__UNDEF as ::core::ffi::c_int as uintptr_t;
     }
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {

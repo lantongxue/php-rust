@@ -7813,7 +7813,7 @@ pub unsafe extern "C" fn lxb_css_property_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_entry_data_t>();
     }
     return (*entry).value as *const lxb_css_entry_data_t;
@@ -7845,7 +7845,7 @@ pub unsafe extern "C" fn lxb_css_property_destroy(
         lxb_css_entry_data_t,
     >();
     data = lxb_css_property_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return style;
     }
     return (*data)
@@ -7863,7 +7863,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize(
         lxb_css_entry_data_t,
     >();
     data = lxb_css_property_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     return (*data).serialize.expect("non-null function pointer")(style, cb, ctx);
@@ -7879,7 +7879,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize_str(
         lxb_css_entry_data_t,
     >();
     data = lxb_css_property_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     return lxb_css_serialize_str_handler(style, str, mraw, (*data).serialize);
@@ -7900,7 +7900,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize_name(
         _ => {}
     }
     data = lxb_css_property_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -7949,12 +7949,12 @@ pub unsafe extern "C" fn lxb_css_property_serialize_name_str(
         _ => {}
     }
     data = lxb_css_property_by_id(type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         lexbor_str_init(str, mraw, (*data).length);
-        if (*str).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -7977,7 +7977,7 @@ pub unsafe extern "C" fn lxb_css_property__undef_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    if style.is_null() {
+    if php_zend_type_core::ptr_is_absent(style.is_null()) {
         return NULL;
     }
     if self_destroy {
@@ -8015,7 +8015,7 @@ pub unsafe extern "C" fn lxb_css_property__undef_serialize_name(
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     data = lxb_css_property_by_id((*undef).type_0 as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -8053,7 +8053,7 @@ pub unsafe extern "C" fn lxb_css_property__custom_destroy(
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    if style.is_null() {
+    if php_zend_type_core::ptr_is_absent(style.is_null()) {
         return NULL;
     }
     if self_destroy {
@@ -8069,7 +8069,7 @@ pub unsafe extern "C" fn lxb_css_property__custom_serialize(
 ) -> lxb_status_t {
     let mut custom: *const lxb_css_property__custom_t = style
         as *const lxb_css_property__custom_t;
-    if (*custom).value.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*custom).value.data.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     return cb
@@ -8098,7 +8098,7 @@ pub unsafe extern "C" fn lxb_css_property__custom_serialize_value(
 ) -> lxb_status_t {
     let mut custom: *const lxb_css_property__custom_t = style
         as *const lxb_css_property__custom_t;
-    if (*custom).value.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*custom).value.data.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
     return cb
@@ -8134,7 +8134,7 @@ pub unsafe extern "C" fn lxb_css_property_display_serialize(
     let mut display: *const lxb_css_property_display_t = property
         as *const lxb_css_property_display_t;
     data = lxb_css_value_by_id((*display).a as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     status = cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -8152,7 +8152,7 @@ pub unsafe extern "C" fn lxb_css_property_display_serialize(
         return status;
     }
     data = lxb_css_value_by_id((*display).b as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     status = cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -8170,7 +8170,7 @@ pub unsafe extern "C" fn lxb_css_property_display_serialize(
         return status;
     }
     data = lxb_css_value_by_id((*display).c as uintptr_t);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_NOT_EXISTS as ::core::ffi::c_int as lxb_status_t;
     }
     status = cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
@@ -9943,7 +9943,7 @@ pub unsafe extern "C" fn lxb_css_property_font_family_destroy(
         lxb_css_property_family_name_t,
     >();
     name = (*ff).first;
-    while !name.is_null() {
+    while php_zend_type_core::ptr_is_present(name.is_null()) {
         next = (*name).next;
         if !(*name).generic {
             lexbor_str_destroy(&raw mut (*name).u.str_0, (*memory).mraw, false_0 != 0);
@@ -9966,7 +9966,7 @@ pub unsafe extern "C" fn lxb_css_property_font_family_serialize(
         lxb_css_property_family_name_t,
     >();
     name = (*ff).first;
-    while !name.is_null() {
+    while php_zend_type_core::ptr_is_present(name.is_null()) {
         if (*name).generic {
             status = lxb_css_value_serialize(
                 (*name).u.type_0 as lxb_css_value_type_t,
@@ -9985,7 +9985,7 @@ pub unsafe extern "C" fn lxb_css_property_font_family_serialize(
             return status;
         }
         name = (*name).next;
-        if !name.is_null() {
+        if php_zend_type_core::ptr_is_present(name.is_null()) {
             status = cb
                 .expect(
                     "non-null function pointer",

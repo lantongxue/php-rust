@@ -673,7 +673,7 @@ pub unsafe extern "C" fn lxb_html_option_element_interface_create(
         (*document).dom_document.mraw,
         ::core::mem::size_of::<lxb_html_option_element_t>() as size_t,
     ) as *mut lxb_html_option_element_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_option_element_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
@@ -707,7 +707,7 @@ pub unsafe extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
     select = option as *mut lxb_dom_node_t;
     loop {
         select = (*select).parent;
-        if select.is_null() {
+        if php_zend_type_core::ptr_is_absent(select.is_null()) {
             return LXB_DOM_EXCEPTION_OK;
         }
         if !((*select).local_name != LXB_TAG_SELECT as ::core::ffi::c_int as uintptr_t
@@ -718,7 +718,7 @@ pub unsafe extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
     }
     select_el = select as *mut lxb_html_select_element_t;
     sel_content = lxb_html_select_get_enabled_selectedcontent(select_el);
-    if sel_content.is_null() {
+    if php_zend_type_core::ptr_is_absent(sel_content.is_null()) {
         return LXB_DOM_EXCEPTION_OK;
     }
     return lxb_html_selectedcontent_clone_option(sel_content, option);
@@ -732,5 +732,5 @@ pub unsafe extern "C" fn lxb_html_option_element_selectedness(
         option as *mut lxb_dom_element_t,
         LXB_DOM_ATTR_SELECTED as ::core::ffi::c_int as lxb_dom_attr_id_t,
     );
-    return !selected.is_null();
+    return php_zend_type_core::ptr_is_present(selected.is_null());
 }

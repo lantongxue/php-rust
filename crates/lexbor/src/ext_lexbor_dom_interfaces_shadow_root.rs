@@ -318,7 +318,7 @@ pub unsafe extern "C" fn lxb_dom_shadow_root_interface_create(
         (*document).mraw,
         ::core::mem::size_of::<lxb_dom_shadow_root_t>() as size_t,
     ) as *mut lxb_dom_shadow_root_t;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_shadow_root_t>();
     }
     let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;

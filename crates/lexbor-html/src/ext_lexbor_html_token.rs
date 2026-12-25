@@ -501,10 +501,10 @@ pub unsafe extern "C" fn lxb_html_token_attr_append(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
     let mut attr: *mut lxb_html_token_attr_t = lxb_html_token_attr_create(dobj);
-    if attr.is_null() {
+    if php_zend_type_core::ptr_is_absent(attr.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     }
-    if (*token).attr_last.is_null() {
+    if php_zend_type_core::ptr_is_absent((*token).attr_last.is_null()) {
         (*token).attr_first = attr;
         (*token).attr_last = attr;
         return attr;
@@ -525,10 +525,10 @@ pub unsafe extern "C" fn lxb_html_token_attr_remove(
     if (*token).attr_last == attr {
         (*token).attr_last = (*attr).prev;
     }
-    if !(*attr).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).next.is_null()) {
         (*(*attr).next).prev = (*attr).prev;
     }
-    if !(*attr).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).prev.is_null()) {
         (*(*attr).prev).next = (*attr).next;
     }
     (*attr).next = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
@@ -552,7 +552,7 @@ pub unsafe extern "C" fn lxb_html_token_make_text(
     let mut len: size_t = (*token).text_end.offset_from((*token).text_start)
         as ::core::ffi::c_long as size_t;
     lexbor_str_init(str, mraw, len);
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     memcpy(
@@ -577,7 +577,7 @@ pub unsafe extern "C" fn lxb_html_token_make_text_drop_null(
     let mut len: size_t = (end.offset_from(data) as ::core::ffi::c_long as size_t)
         .wrapping_sub((*token).null_count);
     lexbor_str_init(str, mraw, len);
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     p = (*str).data;
@@ -609,7 +609,7 @@ pub unsafe extern "C" fn lxb_html_token_make_text_replace_null(
         .wrapping_add((*token).null_count.wrapping_mul(rep_len as size_t))
         .wrapping_sub((*token).null_count);
     lexbor_str_init(str, mraw, len);
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     p = (*str).data;
@@ -712,7 +712,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
         lxb_html_token_attr_t,
     >();
     let mut mraw: *mut lexbor_mraw_t = (*(*doc_type).node.owner_document).mraw;
-    if (*token).attr_first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*token).attr_first.is_null()) {
         (*doc_type).name = LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int
             as lxb_dom_attr_id_t;
         current_block = 931531097124690833;
@@ -720,17 +720,17 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
         attr = (*token).attr_first;
         (*doc_type).name = (*(*attr).name).attr_id;
         attr = (*attr).next;
-        if attr.is_null() {
+        if php_zend_type_core::ptr_is_absent(attr.is_null()) {
             current_block = 931531097124690833;
         } else if (*(*attr).name).attr_id
             == LXB_DOM_ATTR_PUBLIC as ::core::ffi::c_int as lxb_dom_attr_id_t
         {
             lexbor_str_init(&raw mut (*doc_type).public_id, mraw, (*attr).value_size);
-            if (*doc_type).public_id.data.is_null() {
+            if php_zend_type_core::ptr_is_absent((*doc_type).public_id.data.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
-            if (*attr).value_begin.is_null() {
+            if php_zend_type_core::ptr_is_absent((*attr).value_begin.is_null()) {
                 return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
             }
             lexbor_str_append(
@@ -740,7 +740,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
                 (*attr).value_size,
             );
             attr = (*attr).next;
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 current_block = 7978771328585070751;
             } else {
                 lexbor_str_init(
@@ -748,7 +748,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
                     mraw,
                     (*attr).value_size,
                 );
-                if (*doc_type).system_id.data.is_null() {
+                if php_zend_type_core::ptr_is_absent((*doc_type).system_id.data.is_null()) {
                     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                         as lxb_status_t;
                 }
@@ -764,11 +764,11 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
             == LXB_DOM_ATTR_SYSTEM as ::core::ffi::c_int as lxb_dom_attr_id_t
         {
             lexbor_str_init(&raw mut (*doc_type).system_id, mraw, (*attr).value_size);
-            if (*doc_type).system_id.data.is_null() {
+            if php_zend_type_core::ptr_is_absent((*doc_type).system_id.data.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
-            if (*attr).value_begin.is_null() {
+            if php_zend_type_core::ptr_is_absent((*attr).value_begin.is_null()) {
                 return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
             }
             lexbor_str_append(
@@ -785,7 +785,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
     match current_block {
         931531097124690833 => {
             lexbor_str_init(&raw mut (*doc_type).public_id, mraw, 0 as size_t);
-            if (*doc_type).public_id.data.is_null() {
+            if php_zend_type_core::ptr_is_absent((*doc_type).public_id.data.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
@@ -793,7 +793,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
         _ => {}
     }
     lexbor_str_init(&raw mut (*doc_type).system_id, mraw, 0 as size_t);
-    if (*doc_type).system_id.data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*doc_type).system_id.data.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -810,10 +810,10 @@ pub unsafe extern "C" fn lxb_html_token_find_attr(
     >();
     let mut attr: *mut lxb_html_token_attr_t = (*token).attr_first;
     data = lxb_dom_attr_data_by_local_name((*tkz).attrs, name, name_len);
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     }
-    while !attr.is_null() {
+    while php_zend_type_core::ptr_is_present(attr.is_null()) {
         if (*(*attr).name).attr_id == (*data).attr_id {
             return attr;
         }

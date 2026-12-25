@@ -132,7 +132,7 @@ pub unsafe extern "C" fn lexbor_bst_init(
     mut size: size_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if bst.is_null() {
+    if php_zend_type_core::ptr_is_absent(bst.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if size == 0 as size_t {
@@ -153,7 +153,7 @@ pub unsafe extern "C" fn lexbor_bst_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
-    if !bst.is_null() {
+    if php_zend_type_core::ptr_is_present(bst.is_null()) {
         lexbor_dobject_clean((*bst).dobject);
         (*bst).root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
         (*bst).tree_length = 0 as size_t;
@@ -164,7 +164,7 @@ pub unsafe extern "C" fn lexbor_bst_destroy(
     mut bst: *mut lexbor_bst_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_bst_t {
-    if bst.is_null() {
+    if php_zend_type_core::ptr_is_absent(bst.is_null()) {
         return ::core::ptr::null_mut::<lexbor_bst_t>();
     }
     (*bst).dobject = lexbor_dobject_destroy((*bst).dobject, true_0 != 0);
@@ -180,7 +180,7 @@ pub unsafe extern "C" fn lexbor_bst_entry_make(
 ) -> *mut lexbor_bst_entry_t {
     let mut new_entry: *mut lexbor_bst_entry_t = lexbor_dobject_calloc((*bst).dobject)
         as *mut lexbor_bst_entry_t;
-    if new_entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_entry.is_null()) {
         return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
     }
     (*new_entry).size = size;
@@ -201,34 +201,34 @@ pub unsafe extern "C" fn lexbor_bst_insert(
         lexbor_bst_entry_t,
     >();
     new_entry = lexbor_dobject_calloc((*bst).dobject) as *mut lexbor_bst_entry_t;
-    if new_entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_entry.is_null()) {
         return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
     }
     (*new_entry).size = size;
     (*new_entry).value = value;
     (*bst).tree_length = (*bst).tree_length.wrapping_add(1);
-    if (*scope).is_null() {
+    if php_zend_type_core::ptr_is_absent((*scope).is_null()) {
         *scope = new_entry;
         return new_entry;
     }
     entry = *scope;
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if size == (*entry).size {
-            if !(*entry).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*entry).next.is_null()) {
                 (*new_entry).next = (*entry).next;
             }
             (*entry).next = new_entry;
             (*new_entry).parent = (*entry).parent;
             return new_entry;
         } else if size > (*entry).size {
-            if (*entry).right.is_null() {
+            if php_zend_type_core::ptr_is_absent((*entry).right.is_null()) {
                 (*entry).right = new_entry;
                 (*new_entry).parent = entry;
                 return new_entry;
             }
             entry = (*entry).right;
         } else {
-            if (*entry).left.is_null() {
+            if php_zend_type_core::ptr_is_absent((*entry).left.is_null()) {
                 (*entry).left = new_entry;
                 (*new_entry).parent = entry;
                 return new_entry;
@@ -247,23 +247,23 @@ pub unsafe extern "C" fn lexbor_bst_insert_not_exists(
     let mut entry: *mut lexbor_bst_entry_t = ::core::ptr::null_mut::<
         lexbor_bst_entry_t,
     >();
-    if (*scope).is_null() {
+    if php_zend_type_core::ptr_is_absent((*scope).is_null()) {
         *scope = lexbor_bst_entry_make(bst, size);
         return *scope;
     }
     entry = *scope;
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if size == (*entry).size {
             return entry
         } else if size > (*entry).size {
-            if (*entry).right.is_null() {
+            if php_zend_type_core::ptr_is_absent((*entry).right.is_null()) {
                 (*entry).right = lexbor_bst_entry_make(bst, size);
                 (*(*entry).right).parent = entry;
                 return (*entry).right;
             }
             entry = (*entry).right;
         } else {
-            if (*entry).left.is_null() {
+            if php_zend_type_core::ptr_is_absent((*entry).left.is_null()) {
                 (*entry).left = lexbor_bst_entry_make(bst, size);
                 (*(*entry).left).parent = entry;
                 return (*entry).left;
@@ -279,7 +279,7 @@ pub unsafe extern "C" fn lexbor_bst_search(
     mut scope: *mut lexbor_bst_entry_t,
     mut size: size_t,
 ) -> *mut lexbor_bst_entry_t {
-    while !scope.is_null() {
+    while php_zend_type_core::ptr_is_present(scope.is_null()) {
         if (*scope).size == size {
             return scope
         } else if size > (*scope).size {
@@ -297,7 +297,7 @@ pub unsafe extern "C" fn lexbor_bst_search_close(
     mut size: size_t,
 ) -> *mut lexbor_bst_entry_t {
     let mut max: *mut lexbor_bst_entry_t = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
-    while !scope.is_null() {
+    while php_zend_type_core::ptr_is_present(scope.is_null()) {
         if (*scope).size == size {
             return scope
         } else if size > (*scope).size {
@@ -316,7 +316,7 @@ pub unsafe extern "C" fn lexbor_bst_remove(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut entry: *mut lexbor_bst_entry_t = *scope;
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).size == size {
             return lexbor_bst_remove_by_pointer(bst, entry, scope)
         } else if size > (*entry).size {
@@ -336,9 +336,9 @@ pub unsafe extern "C" fn lexbor_bst_remove_close(
 ) -> *mut ::core::ffi::c_void {
     let mut entry: *mut lexbor_bst_entry_t = *scope;
     let mut max: *mut lexbor_bst_entry_t = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).size == size {
-            if !found_size.is_null() {
+            if php_zend_type_core::ptr_is_present(found_size.is_null()) {
                 *found_size = (*entry).size;
             }
             return lexbor_bst_remove_by_pointer(bst, entry, scope);
@@ -349,13 +349,13 @@ pub unsafe extern "C" fn lexbor_bst_remove_close(
             entry = (*entry).left;
         }
     }
-    if !max.is_null() {
-        if !found_size.is_null() {
+    if php_zend_type_core::ptr_is_present(max.is_null()) {
+        if php_zend_type_core::ptr_is_present(found_size.is_null()) {
             *found_size = (*max).size;
         }
         return lexbor_bst_remove_by_pointer(bst, max, scope);
     }
-    if !found_size.is_null() {
+    if php_zend_type_core::ptr_is_present(found_size.is_null()) {
         *found_size = 0 as size_t;
     }
     return NULL;
@@ -379,7 +379,7 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
         lexbor_bst_entry_t,
     >();
     (*bst).tree_length = (*bst).tree_length.wrapping_sub(1);
-    if !(*entry).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).next.is_null()) {
         next = (*entry).next;
         (*entry).next = (*(*entry).next).next;
         value = (*next).value;
@@ -387,8 +387,8 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
         return value;
     }
     value = (*entry).value;
-    if (*entry).left.is_null() && (*entry).right.is_null() {
-        if !(*entry).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry).left.is_null()) && php_zend_type_core::ptr_is_absent((*entry).right.is_null()) {
+        if php_zend_type_core::ptr_is_present((*entry).parent.is_null()) {
             if (*(*entry).parent).left == entry {
                 (*(*entry).parent).left = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
             }
@@ -399,8 +399,8 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
             *root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
         }
         lexbor_dobject_free((*bst).dobject, entry as *mut ::core::ffi::c_void);
-    } else if (*entry).left.is_null() {
-        if (*entry).parent.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*entry).left.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*entry).parent.is_null()) {
             (*(*entry).right).parent = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
             *root = (*entry).right;
             lexbor_dobject_free((*bst).dobject, entry as *mut ::core::ffi::c_void);
@@ -415,14 +415,14 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
             );
             lexbor_dobject_free((*bst).dobject, right as *mut ::core::ffi::c_void);
         }
-        if !(*entry).right.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).right.is_null()) {
             (*(*entry).right).parent = entry;
         }
-        if !(*entry).left.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).left.is_null()) {
             (*(*entry).left).parent = entry;
         }
-    } else if (*entry).right.is_null() {
-        if (*entry).parent.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*entry).right.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*entry).parent.is_null()) {
             (*(*entry).left).parent = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
             *root = (*entry).left;
             lexbor_dobject_free((*bst).dobject, entry as *mut ::core::ffi::c_void);
@@ -437,15 +437,15 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
             );
             lexbor_dobject_free((*bst).dobject, left as *mut ::core::ffi::c_void);
         }
-        if !(*entry).right.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).right.is_null()) {
             (*(*entry).right).parent = entry;
         }
-        if !(*entry).left.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).left.is_null()) {
             (*(*entry).left).parent = entry;
         }
     } else {
         left = (*entry).right;
-        while !(*left).left.is_null() {
+        while php_zend_type_core::ptr_is_present((*left).left.is_null()) {
             left = (*left).left;
         }
         (*entry).size = (*left).size;
@@ -453,12 +453,12 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
         (*entry).value = (*left).value;
         if (*entry).right == left {
             (*entry).right = (*left).right;
-            if !(*entry).right.is_null() {
+            if php_zend_type_core::ptr_is_present((*entry).right.is_null()) {
                 (*(*left).right).parent = entry;
             }
         } else {
             (*(*left).parent).left = (*left).right;
-            if !(*left).right.is_null() {
+            if php_zend_type_core::ptr_is_present((*left).right.is_null()) {
                 (*(*left).right).parent = (*left).parent;
             }
         }
@@ -483,7 +483,7 @@ pub unsafe extern "C" fn lexbor_bst_serialize_entry(
 ) {
     let mut len: size_t = 0;
     let mut buff: [lxb_char_t; 1024] = [0; 1024];
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return;
     }
     let mut i: size_t = 0 as size_t;
@@ -506,7 +506,7 @@ pub unsafe extern "C" fn lexbor_bst_serialize_entry(
         6 as size_t,
         ctx,
     );
-    if !(*entry).left.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).left.is_null()) {
         len = lexbor_conv_int64_to_data(
             (*(*entry).left).size as int64_t,
             &raw mut buff as *mut lxb_char_t,
@@ -580,7 +580,7 @@ pub unsafe extern "C" fn lexbor_bst_serialize_entry(
         7 as size_t,
         ctx,
     );
-    if !(*entry).right.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).right.is_null()) {
         len = lexbor_conv_int64_to_data(
             (*(*entry).right).size as int64_t,
             &raw mut buff as *mut lxb_char_t,

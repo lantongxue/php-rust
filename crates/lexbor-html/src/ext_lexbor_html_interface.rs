@@ -51087,7 +51087,7 @@ pub unsafe extern "C" fn lxb_html_interface_create(
         domel = lxb_dom_element_interface_create(&raw mut (*document).dom_document);
         node = domel as *mut lxb_dom_node_t;
     }
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         return NULL as *mut ::core::ffi::c_void;
     }
     (*node).local_name = tag_id as uintptr_t;
@@ -51100,7 +51100,7 @@ pub unsafe extern "C" fn lxb_html_interface_clone(
     mut intrfc: *const ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let mut node: *const lxb_dom_node_t = intrfc as *const lxb_dom_node_t;
-    if document.is_null() {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         document = (*node).owner_document;
     }
     match (*node).type_0 as ::core::ffi::c_uint {
@@ -51157,7 +51157,7 @@ unsafe extern "C" fn lxb_html_interface_clone_element(
         (*node).local_name as lxb_tag_id_t,
         (*node).ns as lxb_ns_id_t,
     ) as *mut lxb_dom_element_t;
-    if new.is_null() {
+    if php_zend_type_core::ptr_is_absent(new.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_element_t>();
     }
     if lxb_dom_element_interface_copy(new, element)
@@ -51171,7 +51171,7 @@ unsafe extern "C" fn lxb_html_interface_clone_element(
 pub unsafe extern "C" fn lxb_html_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    if intrfc.is_null() {
+    if php_zend_type_core::ptr_is_absent(intrfc.is_null()) {
         return NULL as *mut ::core::ffi::c_void;
     }
     let mut node: *mut lxb_dom_node_t = intrfc as *mut lxb_dom_node_t;

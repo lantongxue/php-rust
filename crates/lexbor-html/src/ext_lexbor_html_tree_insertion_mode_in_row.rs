@@ -851,7 +851,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_row_thtd(
     >();
     lxb_html_tree_clear_stack_back_to_table_row(tree);
     element = lxb_html_tree_insert_html_element(tree, token);
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*tree).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return lxb_html_tree_process_abort(tree);
@@ -879,7 +879,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_row_tr_closed(
         LXB_HTML_TAG_CATEGORY_SCOPE_TABLE as ::core::ffi::c_int
             as lxb_html_tag_category_t,
     );
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNCLTO);
         return true_0 != 0;
     }
@@ -904,7 +904,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_row_ct_open_closed(
         LXB_HTML_TAG_CATEGORY_SCOPE_TABLE as ::core::ffi::c_int
             as lxb_html_tag_category_t,
     );
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
         return true_0 != 0;
     }
@@ -929,7 +929,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_row_tbtfth_closed(
         LXB_HTML_TAG_CATEGORY_SCOPE_TABLE as ::core::ffi::c_int
             as lxb_html_tag_category_t,
     );
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNCLTO);
         return true_0 != 0;
     }
@@ -940,7 +940,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_in_row_tbtfth_closed(
         LXB_HTML_TAG_CATEGORY_SCOPE_TABLE as ::core::ffi::c_int
             as lxb_html_tag_category_t,
     );
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         return true_0 != 0;
     }
     lxb_html_tree_clear_stack_back_to_table_row(tree);

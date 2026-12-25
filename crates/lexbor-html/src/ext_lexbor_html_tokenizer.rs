@@ -973,7 +973,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
 unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    if !(*tree).fragment.is_null() && (*(*tree).open_elements).length == 1 as size_t {
+    if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
         return (*tree).fragment;
     }
     return lxb_html_tree_current_node(tree);
@@ -995,7 +995,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_init(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if tkz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*tkz).mraw = lexbor_mraw_create();
@@ -1035,7 +1035,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_init(
         (LXB_HTML_TKZ_TEMP_SIZE as size_t)
             .wrapping_mul(::core::mem::size_of::<lxb_char_t>() as size_t),
     ) as *mut lxb_char_t;
-    if (*tkz).start.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).start.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*tkz).pos = (*tkz).start;
@@ -1123,10 +1123,10 @@ pub unsafe extern "C" fn lxb_html_tokenizer_inherit(
 pub unsafe extern "C" fn lxb_html_tokenizer_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lxb_html_tokenizer_t {
-    if tkz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tokenizer_t>();
     }
-    if !(*tkz).base.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).base.is_null()) {
         return lxb_html_tokenizer_ref((*tkz).base);
     }
     (*tkz).ref_count = (*tkz).ref_count.wrapping_add(1);
@@ -1136,10 +1136,10 @@ pub unsafe extern "C" fn lxb_html_tokenizer_ref(
 pub unsafe extern "C" fn lxb_html_tokenizer_unref(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lxb_html_tokenizer_t {
-    if tkz.is_null() || (*tkz).ref_count == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) || (*tkz).ref_count == 0 as size_t {
         return ::core::ptr::null_mut::<lxb_html_tokenizer_t>();
     }
-    if !(*tkz).base.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).base.is_null()) {
         (*tkz).base = lxb_html_tokenizer_unref((*tkz).base);
     }
     (*tkz).ref_count = (*tkz).ref_count.wrapping_sub(1);
@@ -1173,10 +1173,10 @@ pub unsafe extern "C" fn lxb_html_tokenizer_clean(mut tkz: *mut lxb_html_tokeniz
 pub unsafe extern "C" fn lxb_html_tokenizer_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lxb_html_tokenizer_t {
-    if tkz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tokenizer_t>();
     }
-    if (*tkz).base.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).base.is_null()) {
         if (*tkz).opt
             & LXB_HTML_TOKENIZER_OPT_TAGS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t != 0
@@ -1237,7 +1237,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_attrs_destroy(
 pub unsafe extern "C" fn lxb_html_tokenizer_begin(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> lxb_status_t {
-    if (*tkz).tags.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).tags.is_null()) {
         (*tkz).status = lxb_html_tokenizer_tags_make(tkz, 256 as size_t);
         if (*tkz).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return (*tkz).status;
@@ -1246,7 +1246,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_begin(
             |= LXB_HTML_TOKENIZER_OPT_TAGS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t;
     }
-    if (*tkz).attrs.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).attrs.is_null()) {
         (*tkz).status = lxb_html_tokenizer_attrs_make(tkz, 256 as size_t);
         if (*tkz).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return (*tkz).status;
@@ -1255,14 +1255,14 @@ pub unsafe extern "C" fn lxb_html_tokenizer_begin(
             |= LXB_HTML_TOKENIZER_OPT_ATTRS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t;
     }
-    if (*tkz).attrs_mraw.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).attrs_mraw.is_null()) {
         (*tkz).attrs_mraw = (*tkz).mraw;
         (*tkz).opt
             |= LXB_HTML_TOKENIZER_OPT_ATTRS_MRAW_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t;
     }
     (*tkz).token = lxb_html_token_create((*tkz).dobj_token);
-    if (*tkz).token.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).token.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1835,7 +1835,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_end(
         .expect(
             "non-null function pointer",
         )(tkz, (*tkz).token, (*tkz).callback_token_ctx);
-    if (*tkz).token.is_null()
+    if php_zend_type_core::ptr_is_absent((*tkz).token.is_null())
         && (*tkz).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
     {
         (*tkz).status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
@@ -1853,11 +1853,11 @@ unsafe extern "C" fn lxb_html_tokenizer_token_done(
 pub unsafe extern "C" fn lxb_html_tokenizer_current_namespace(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> lxb_ns_id_t {
-    if (*tkz).tree.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tkz).tree.is_null()) {
         return LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t;
     }
     let mut node: *mut lxb_dom_node_t = lxb_html_tree_adjusted_current_node((*tkz).tree);
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         return LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t;
     }
     return (*node).ns as lxb_ns_id_t;

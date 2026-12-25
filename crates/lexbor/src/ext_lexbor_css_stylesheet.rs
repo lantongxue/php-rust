@@ -687,7 +687,7 @@ pub unsafe extern "C" fn lxb_css_stylesheet_create(
     let mut stylesheet: *mut lxb_css_stylesheet_t = ::core::ptr::null_mut::<
         lxb_css_stylesheet_t,
     >();
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = lxb_css_memory_create();
         status = lxb_css_memory_init(memory, 1024 as size_t);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -701,7 +701,7 @@ pub unsafe extern "C" fn lxb_css_stylesheet_create(
         (*memory).mraw,
         ::core::mem::size_of::<lxb_css_stylesheet_t>() as size_t,
     ) as *mut lxb_css_stylesheet_t;
-    if stylesheet.is_null() {
+    if php_zend_type_core::ptr_is_absent(stylesheet.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_stylesheet_t>();
     }
     (*stylesheet).memory = memory;
@@ -712,14 +712,14 @@ pub unsafe extern "C" fn lxb_css_stylesheet_destroy(
     mut sst: *mut lxb_css_stylesheet_t,
     mut destroy_memory: bool,
 ) -> *mut lxb_css_stylesheet_t {
-    if sst.is_null() {
+    if php_zend_type_core::ptr_is_absent(sst.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_stylesheet_t>();
     }
     if destroy_memory {
         lxb_css_memory_ref_dec_destroy((*sst).memory);
         return ::core::ptr::null_mut::<lxb_css_stylesheet_t>();
     }
-    if !(*sst).root.is_null() {
+    if php_zend_type_core::ptr_is_present((*sst).root.is_null()) {
         lxb_css_rule_destroy((*sst).root, true_0 != 0);
     }
     lexbor_mraw_free((*(*sst).memory).mraw, sst as *mut ::core::ffi::c_void);
@@ -747,10 +747,10 @@ pub unsafe extern "C" fn lxb_css_stylesheet_parse(
         err_in_function: false,
         failed: false,
     };
-    if sst.is_null() || parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(sst.is_null()) || php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
-    if (*parser).selectors.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).selectors.is_null()) {
         status = lxb_css_selectors_init(&raw mut selectors);
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return status;
@@ -772,7 +772,7 @@ pub unsafe extern "C" fn lxb_css_stylesheet_parse(
             false_0 != 0,
         );
     }
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         (*sst).root = ::core::ptr::null_mut::<lxb_css_rule_t>();
         return (*parser).status;
     }

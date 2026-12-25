@@ -89,11 +89,11 @@ unsafe extern "C" fn lexbor_plog_push(
     let mut entry: *mut lexbor_plog_entry_t = ::core::ptr::null_mut::<
         lexbor_plog_entry_t,
     >();
-    if plog.is_null() {
+    if php_zend_type_core::ptr_is_absent(plog.is_null()) {
         return NULL;
     }
     entry = lexbor_array_obj_push(&raw mut (*plog).list) as *mut lexbor_plog_entry_t;
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return NULL;
     }
     (*entry).data = data;
@@ -112,7 +112,7 @@ pub unsafe extern "C" fn lexbor_plog_init(
     mut struct_size: size_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    if plog.is_null() {
+    if php_zend_type_core::ptr_is_absent(plog.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if struct_size < ::core::mem::size_of::<lexbor_plog_entry_t>() as usize {
@@ -129,7 +129,7 @@ pub unsafe extern "C" fn lexbor_plog_destroy(
     mut plog: *mut lexbor_plog_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_plog_t {
-    if plog.is_null() {
+    if php_zend_type_core::ptr_is_absent(plog.is_null()) {
         return ::core::ptr::null_mut::<lexbor_plog_t>();
     }
     lexbor_array_obj_destroy(&raw mut (*plog).list, false_0 != 0);

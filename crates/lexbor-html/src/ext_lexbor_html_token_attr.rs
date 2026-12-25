@@ -138,13 +138,13 @@ pub unsafe extern "C" fn lxb_html_token_attr_name(
     mut attr: *mut lxb_html_token_attr_t,
     mut length: *mut size_t,
 ) -> *const lxb_char_t {
-    if (*attr).name.is_null() {
-        if !length.is_null() {
+    if php_zend_type_core::ptr_is_absent((*attr).name.is_null()) {
+        if php_zend_type_core::ptr_is_present(length.is_null()) {
             *length = 0 as size_t;
         }
         return ::core::ptr::null::<lxb_char_t>();
     }
-    if !length.is_null() {
+    if php_zend_type_core::ptr_is_present(length.is_null()) {
         *length = (*(*attr).name).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*(*attr).name).entry);

@@ -952,7 +952,7 @@ pub unsafe extern "C" fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t 
 pub unsafe extern "C" fn lxb_css_selectors_init(
     mut selectors: *mut lxb_css_selectors_t,
 ) -> lxb_status_t {
-    if selectors.is_null() {
+    if php_zend_type_core::ptr_is_absent(selectors.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -969,7 +969,7 @@ pub unsafe extern "C" fn lxb_css_selectors_init(
 pub unsafe extern "C" fn lxb_css_selectors_clean(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
-    if !selectors.is_null() {
+    if php_zend_type_core::ptr_is_present(selectors.is_null()) {
         (*selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
         (*selectors).list_last = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
         (*selectors).parent = ::core::ptr::null_mut::<lxb_css_selector_t>();
@@ -985,7 +985,7 @@ pub unsafe extern "C" fn lxb_css_selectors_destroy(
     mut selectors: *mut lxb_css_selectors_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_selectors_t {
-    if selectors.is_null() {
+    if php_zend_type_core::ptr_is_absent(selectors.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_selectors_t>();
     }
     if self_destroy {
@@ -1088,7 +1088,7 @@ unsafe extern "C" fn lxb_css_selectors_parse_process(
         NULL,
         LXB_CSS_SYNTAX_TOKEN_UNDEF,
     );
-    if rule.is_null() {
+    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
     (*parser).status = lxb_css_syntax_parser_run(parser);
@@ -1113,7 +1113,7 @@ unsafe extern "C" fn lxb_css_selectors_parse_list(
     >();
     my_mem = false_0 != 0;
     my_selectors = false_0 != 0;
-    if (*parser).selectors.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).selectors.is_null()) {
         (*parser).selectors = lxb_css_selectors_create();
         (*parser).status = lxb_css_selectors_init((*parser).selectors);
         if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -1124,7 +1124,7 @@ unsafe extern "C" fn lxb_css_selectors_parse_list(
     } else {
         lxb_css_selectors_clean((*parser).selectors);
     }
-    if (*parser).memory.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).memory.is_null()) {
         (*parser).memory = lxb_css_memory_create();
         (*parser).status = lxb_css_memory_init((*parser).memory, 256 as size_t);
         if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -1146,7 +1146,7 @@ unsafe extern "C" fn lxb_css_selectors_parse_list(
         list = lxb_css_selectors_parse_process(parser, components, data, length);
         lxb_css_selectors_parse_finish(parser);
     }
-    if list.is_null() && my_mem as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) && my_mem as ::core::ffi::c_int != 0 {
         (*parser).memory = lxb_css_memory_destroy((*parser).memory, true_0 != 0);
     }
     if my_selectors {
@@ -1169,7 +1169,7 @@ unsafe extern "C" fn lxb_css_selectors_components_end(
     let mut selectors: *mut lxb_css_selectors_t = (*parser).selectors;
     if failed {
         list = (*selectors).list_last;
-        if !list.is_null() {
+        if php_zend_type_core::ptr_is_present(list.is_null()) {
             lxb_css_selector_list_selectors_remove(selectors, list);
             lxb_css_selector_list_destroy(list);
         }

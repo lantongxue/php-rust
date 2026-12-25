@@ -1628,7 +1628,7 @@ static mut lxb_css_syntax_token_res_name_shs_map: [lexbor_shs_entry_t; 136] = un
 pub unsafe extern "C" fn lxb_css_syntax_token(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
-    if !(*tkz).first.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) {
         return (*tkz).first;
     }
     return lxb_css_syntax_tokenizer_token(tkz);
@@ -1646,7 +1646,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_consume(
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
     >();
-    if !(*tkz).first.is_null() {
+    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) {
         token = (*tkz).first;
         (*tkz).first = (*token).next;
         if (*tkz).last == token {
@@ -1675,9 +1675,9 @@ pub unsafe extern "C" fn lxb_css_syntax_token_string_dup(
     let mut length: size_t = 0;
     length = (*token).length.wrapping_add(1 as size_t);
     if length > (*str).length {
-        if (*str).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
             (*str).data = lexbor_mraw_alloc(mraw, length) as *mut lxb_char_t;
-            if (*str).data.is_null() {
+            if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
                 return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                     as lxb_status_t;
             }
@@ -1723,7 +1723,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_string_make(
         (*tkz).mraw,
         (*token_string).length.wrapping_add(1 as size_t),
     ) as *mut lxb_char_t;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
             as lxb_status_t;
         return (*tkz).status;
@@ -1891,7 +1891,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_type_id_by_name(
         type_name,
         len,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return LXB_CSS_SYNTAX_TOKEN_UNDEF;
     }
     return (*entry).value as uintptr_t as lxb_css_syntax_token_type_t;
@@ -2369,9 +2369,9 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize_str(
     };
     ctx.str_0 = str;
     ctx.mraw = mraw;
-    if (*str).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
         lexbor_str_init(str, mraw, 1 as size_t);
-        if (*str).data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn lxb_css_syntax_token_str_cb(
     let mut ctx: *mut lxb_css_syntax_token_ctx_t = cb_ctx
         as *mut lxb_css_syntax_token_ctx_t;
     ptr = lexbor_str_append((*ctx).str_0, (*ctx).mraw, data, len);
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -2428,7 +2428,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize_char(
     );
     if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
         str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if !str.data.is_null() {
+        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
             str.length = 0 as size_t;
             status = lxb_css_syntax_token_serialize(
                 token,
@@ -2446,14 +2446,14 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize_char(
                 lexbor_free(str.data as *mut ::core::ffi::c_void);
             } else {
                 *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if !out_length.is_null() {
+                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
                     *out_length = str.length;
                 }
                 return str.data;
             }
         }
     }
-    if !out_length.is_null() {
+    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
@@ -2475,7 +2475,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_error(
         >(*b"%s. Unexpected token: %s\0")
     };
     name = lxb_css_syntax_token_serialize_char(token, ::core::ptr::null_mut::<size_t>());
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
     }
     msg = lxb_css_log_format(

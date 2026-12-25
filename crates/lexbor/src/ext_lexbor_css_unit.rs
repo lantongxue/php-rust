@@ -316,7 +316,7 @@ pub unsafe extern "C" fn lxb_css_unit_absolute_relative_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
@@ -332,7 +332,7 @@ pub unsafe extern "C" fn lxb_css_unit_absolute_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
@@ -348,7 +348,7 @@ pub unsafe extern "C" fn lxb_css_unit_relative_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
@@ -364,7 +364,7 @@ pub unsafe extern "C" fn lxb_css_unit_angle_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
@@ -380,7 +380,7 @@ pub unsafe extern "C" fn lxb_css_unit_frequency_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
@@ -396,7 +396,7 @@ pub unsafe extern "C" fn lxb_css_unit_resolution_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
@@ -412,7 +412,7 @@ pub unsafe extern "C" fn lxb_css_unit_duration_by_name(
         name,
         length,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;

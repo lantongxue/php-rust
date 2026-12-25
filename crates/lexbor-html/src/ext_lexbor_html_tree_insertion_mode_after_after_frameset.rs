@@ -763,7 +763,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_after_frameset(
                 token,
                 (*tree).document as *mut lxb_dom_node_t,
             );
-            if comment.is_null() {
+            if php_zend_type_core::ptr_is_absent(comment.is_null()) {
                 return lxb_html_tree_process_abort(tree);
             }
             current_block_18 = 15652330335145281839;

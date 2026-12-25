@@ -736,7 +736,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude(
 ) -> bool {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
     (*at).prelude_begin = (*token).offset as size_t;
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -781,7 +781,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude_failed(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -872,7 +872,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude(
 ) -> bool {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
     (*at).prelude_begin = (*token).offset as size_t;
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -938,7 +938,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_prelude(
 ) -> bool {
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
     (*at).prelude_begin = (*token).offset as size_t;
-    while !token.is_null()
+    while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -986,7 +986,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_end(
     let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
     let mut list: *mut lxb_css_rule_list_t = lxb_css_syntax_returned(parser)
         as *mut lxb_css_rule_list_t;
-    if !list.is_null() && !failed {
+    if php_zend_type_core::ptr_is_present(list.is_null()) && !failed {
         (*(*at).u.media).block = list;
     } else {
         status = lxb_css_at_rule_convert_to_undef(parser, at);
