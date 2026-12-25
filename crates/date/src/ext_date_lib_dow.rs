@@ -291,20 +291,20 @@ pub unsafe extern "C" fn timelib_date_from_isodate(
         is_leap_year = *y % 4 as timelib_sll == 0 as timelib_sll
             && (*y % 100 as timelib_sll != 0 as timelib_sll
                 || *y % 400 as timelib_sll == 0 as timelib_sll);
-        daynr += (if is_leap_year as ::core::ffi::c_int != 0 {
+        daynr += (if php_zend_type_core::value_is_nonzero(is_leap_year as ::core::ffi::c_int) {
             366 as ::core::ffi::c_int
         } else {
             365 as ::core::ffi::c_int
         }) as timelib_sll;
     }
     while daynr
-        > (if is_leap_year as ::core::ffi::c_int != 0 {
+        > (if php_zend_type_core::value_is_nonzero(is_leap_year as ::core::ffi::c_int) {
             366 as ::core::ffi::c_int
         } else {
             365 as ::core::ffi::c_int
         }) as timelib_sll
     {
-        daynr -= (if is_leap_year as ::core::ffi::c_int != 0 {
+        daynr -= (if php_zend_type_core::value_is_nonzero(is_leap_year as ::core::ffi::c_int) {
             366 as ::core::ffi::c_int
         } else {
             365 as ::core::ffi::c_int
@@ -314,7 +314,7 @@ pub unsafe extern "C" fn timelib_date_from_isodate(
             && (*y % 100 as timelib_sll != 0 as timelib_sll
                 || *y % 400 as timelib_sll == 0 as timelib_sll);
     }
-    table = if is_leap_year as ::core::ffi::c_int != 0 {
+    table = if php_zend_type_core::value_is_nonzero(is_leap_year as ::core::ffi::c_int) {
         &raw mut ml_table_leap as *mut ::core::ffi::c_int
     } else {
         &raw mut ml_table_common as *mut ::core::ffi::c_int

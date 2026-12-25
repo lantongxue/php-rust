@@ -1507,7 +1507,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1516,7 +1516,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1843,7 +1843,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -1985,7 +1985,7 @@ unsafe extern "C" fn zend_safe_assign_to_variable_noref(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
 ) {
-    if (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*variable_ptr).value.counted;
         let mut _z1: *mut zval = variable_ptr;
         let mut _z2: *const zval = value;
@@ -2760,7 +2760,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
         let mut i: zend_long = 0 as zend_long;
         while i < size {
             let mut _pz: *mut zval = elements.offset(i as isize) as *mut zval;
-            if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                 zval_addref_p(_pz as *mut zval);
             }
             zend_hash_next_index_insert(ht, elements.offset(i as isize) as *mut zval);
@@ -2787,7 +2787,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -2795,7 +2795,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
                 skey = (*_p).key as *mut zend_string;
                 value = _z;
                 let mut _pz_0: *mut zval = value;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
                 if php_zend_type_core::ptr_is_present(skey.is_null()) {
@@ -2827,7 +2827,7 @@ unsafe extern "C" fn spl_fixedarray_object_new_ex(
     ) as *mut spl_fixedarray_object;
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
-    if php_zend_type_core::ptr_is_present(orig.is_null()) && clone_orig as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) && php_zend_type_core::value_is_nonzero(clone_orig as ::core::ffi::c_int) {
         let mut other: *mut spl_fixedarray_object = spl_fixed_array_from_obj(orig);
         if (spl_fixedarray_copy_ctor(&raw mut (*intern).array, &raw mut (*other).array)
             as ::core::ffi::c_int
@@ -3019,7 +3019,7 @@ unsafe extern "C" fn spl_fixedarray_object_write_dimension_helper(
     } else {
         let mut ptr: *mut zval = (*intern).array.elements.offset(index as isize) as *mut zval;
         let mut _pz: *mut zval = value;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         zend_safe_assign_to_variable_noref(ptr, value);
@@ -3212,7 +3212,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___construct(
     }
     intern = spl_fixed_array_from_obj((*object).value.obj as *mut zend_object);
     if (!spl_fixedarray_empty(&raw mut (*intern).array)
-        || spl_fixedarray_resize_in_progress(&raw mut (*intern).array) as ::core::ffi::c_int != 0)
+        || php_zend_type_core::value_is_nonzero(spl_fixedarray_resize_in_progress(&raw mut (*intern).array) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -3272,7 +3272,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -3340,7 +3340,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
             current as *mut zval,
         );
         let mut _pz: *mut zval = current;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         i += 1;
@@ -3377,7 +3377,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -3390,7 +3390,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
                     current as *mut zval,
                 );
                 let mut _pz_0: *mut zval = current;
-                if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             }
@@ -3485,7 +3485,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -3520,7 +3520,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
                     (*intern).array.size += 1;
                 } else {
                     let mut _pz: *mut zval = elem;
-                    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz as *mut zval);
                     }
                     zend_hash_add(
@@ -3626,7 +3626,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_toArray(
             __fill_val = __fill_val.offset(1);
             __fill_idx = __fill_idx.wrapping_add(1);
             let mut _pz: *mut zval = (*intern).array.elements.offset(i as isize) as *mut zval;
-            if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                 zval_addref_p(_pz as *mut zval);
             }
             i += 1;
@@ -3669,7 +3669,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
         return;
     }
     num = zend_hash_num_elements((*data).value.arr) as ::core::ffi::c_int;
-    if num > 0 as ::core::ffi::c_int && save_indexes as ::core::ffi::c_int != 0 {
+    if num > 0 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(save_indexes as ::core::ffi::c_int) {
         let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut str_index: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut num_index: zend_ulong = 0;
@@ -3694,7 +3694,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -3764,7 +3764,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -3814,7 +3814,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
         );
         let mut _z_1: *mut zval = (*__ht_1).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {

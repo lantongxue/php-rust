@@ -665,7 +665,7 @@ unsafe extern "C" fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
         yych = *cursor;
         if yych as ::core::ffi::c_int <= ',' as i32 {
             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                     current_block = 2719512138335094285;
                 } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                     current_block = 16924917904204750491;
@@ -2065,7 +2065,7 @@ unsafe extern "C" fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                 }
             }
             ptr = ptr.offset(1);
-            if !((*(*s).errors).error_count == 0 && *ptr as ::core::ffi::c_int != 0) {
+            if !((*(*s).errors).error_count == 0 && php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int)) {
                 break;
             }
         }

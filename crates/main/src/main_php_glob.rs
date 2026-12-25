@@ -497,7 +497,7 @@ unsafe extern "C" fn globtilde(
     p = pattern.offset(1 as ::core::ffi::c_int as isize);
     h = patbuf as *mut ::core::ffi::c_char;
     while h < eb as *mut ::core::ffi::c_char
-        && *p as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
         && *p as ::core::ffi::c_int != SLASH
     {
         let fresh56 = p;
@@ -541,7 +541,7 @@ unsafe extern "C" fn globtilde(
         }
     }
     b = patbuf;
-    while b < eb && *h as ::core::ffi::c_int != 0 {
+    while b < eb && php_zend_type_core::value_is_nonzero(*h as ::core::ffi::c_int) {
         let fresh58 = h;
         h = h.offset(1);
         let fresh59 = b;

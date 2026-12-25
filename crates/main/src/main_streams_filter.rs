@@ -1690,7 +1690,7 @@ pub unsafe extern "C" fn php_stream_bucket_new(
 ) -> *mut php_stream_bucket {
     let mut is_persistent: bool = (*stream).is_persistent() != 0;
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
-    bucket = (if is_persistent as ::core::ffi::c_int != 0 {
+    bucket = (if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_bucket>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<php_stream_bucket>() as usize <= 8 as usize {
@@ -1763,7 +1763,7 @@ pub unsafe extern "C" fn php_stream_bucket_new(
     }) as *mut php_stream_bucket;
     (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
     (*bucket).next = (*bucket).prev;
-    if is_persistent as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(buf_persistent) {
+    if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(buf_persistent) {
         (*bucket).buf = (if 1 as ::core::ffi::c_int != 0 {
             __zend_malloc(buflen)
         } else if 0 != 0 {
@@ -1858,11 +1858,11 @@ pub unsafe extern "C" fn php_stream_bucket_make_writeable(
 ) -> *mut php_stream_bucket {
     let mut retval: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     php_stream_bucket_unlink(bucket);
-    if (*bucket).refcount == 1 as ::core::ffi::c_int && (*bucket).own_buf as ::core::ffi::c_int != 0
+    if (*bucket).refcount == 1 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero((*bucket).own_buf as ::core::ffi::c_int)
     {
         return bucket;
     }
-    retval = (if (*bucket).is_persistent as ::core::ffi::c_int != 0 {
+    retval = (if php_zend_type_core::value_is_nonzero((*bucket).is_persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_bucket>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<php_stream_bucket>() as usize <= 8 as usize {
@@ -1938,7 +1938,7 @@ pub unsafe extern "C" fn php_stream_bucket_make_writeable(
         bucket as *const ::core::ffi::c_void,
         ::core::mem::size_of::<php_stream_bucket>() as size_t,
     );
-    (*retval).buf = (if (*retval).is_persistent as ::core::ffi::c_int != 0 {
+    (*retval).buf = (if php_zend_type_core::value_is_nonzero((*retval).is_persistent as ::core::ffi::c_int) {
         __zend_malloc((*retval).buflen)
     } else if 0 != 0 {
         if (*retval).buflen <= 8 as size_t {
@@ -2026,7 +2026,7 @@ pub unsafe extern "C" fn php_stream_bucket_split(
     mut right: *mut *mut php_stream_bucket,
     mut length: size_t,
 ) -> ::core::ffi::c_int {
-    *left = (if (*in_0).is_persistent as ::core::ffi::c_int != 0 {
+    *left = (if php_zend_type_core::value_is_nonzero((*in_0).is_persistent as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<php_stream_bucket>() as size_t,
@@ -2037,7 +2037,7 @@ pub unsafe extern "C" fn php_stream_bucket_split(
             ::core::mem::size_of::<php_stream_bucket>() as size_t,
         )
     }) as *mut php_stream_bucket;
-    *right = (if (*in_0).is_persistent as ::core::ffi::c_int != 0 {
+    *right = (if php_zend_type_core::value_is_nonzero((*in_0).is_persistent as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<php_stream_bucket>() as size_t,
@@ -2048,7 +2048,7 @@ pub unsafe extern "C" fn php_stream_bucket_split(
             ::core::mem::size_of::<php_stream_bucket>() as size_t,
         )
     }) as *mut php_stream_bucket;
-    (**left).buf = (if (*in_0).is_persistent as ::core::ffi::c_int != 0 {
+    (**left).buf = (if php_zend_type_core::value_is_nonzero((*in_0).is_persistent as ::core::ffi::c_int) {
         __zend_malloc(length)
     } else if 0 != 0 {
         if length <= 8 as size_t {
@@ -2129,7 +2129,7 @@ pub unsafe extern "C" fn php_stream_bucket_split(
     (**left).own_buf = true_0 != 0;
     (**left).is_persistent = (*in_0).is_persistent;
     (**right).buflen = (*in_0).buflen.wrapping_sub(length);
-    (**right).buf = (if (*in_0).is_persistent as ::core::ffi::c_int != 0 {
+    (**right).buf = (if php_zend_type_core::value_is_nonzero((*in_0).is_persistent as ::core::ffi::c_int) {
         __zend_malloc((**right).buflen)
     } else if 0 != 0 {
         if (**right).buflen <= 8 as size_t {
@@ -2215,13 +2215,13 @@ pub unsafe extern "C" fn php_stream_bucket_delref(mut bucket: *mut php_stream_bu
     (*bucket).refcount -= 1;
     if (*bucket).refcount == 0 as ::core::ffi::c_int {
         if (*bucket).own_buf {
-            if (*bucket).is_persistent as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*bucket).is_persistent as ::core::ffi::c_int) {
                 free((*bucket).buf as *mut ::core::ffi::c_void);
             } else {
                 _efree((*bucket).buf as *mut ::core::ffi::c_void);
             };
         }
-        if (*bucket).is_persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*bucket).is_persistent as ::core::ffi::c_int) {
             free(bucket as *mut ::core::ffi::c_void);
         } else {
             _efree(bucket as *mut ::core::ffi::c_void);
@@ -2362,7 +2362,7 @@ pub unsafe extern "C" fn _php_stream_filter_alloc(
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
     let mut filter: *mut php_stream_filter = ::core::ptr::null_mut::<php_stream_filter>();
-    filter = (if persistent as ::core::ffi::c_int != 0 {
+    filter = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_filter>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<php_stream_filter>() as usize <= 8 as usize {
@@ -2573,7 +2573,7 @@ pub unsafe extern "C" fn php_stream_filter_append_ex(
                         < (*bucket).buflen
                     {
                         (*stream).readbuflen = (*stream).readbuflen.wrapping_add((*bucket).buflen);
-                        (*stream).readbuf = (if (*stream).is_persistent() as ::core::ffi::c_int != 0
+                        (*stream).readbuf = (if php_zend_type_core::value_is_nonzero((*stream).is_persistent() as ::core::ffi::c_int)
                         {
                             __zend_realloc(
                                 (*stream).readbuf as *mut ::core::ffi::c_void,
@@ -2644,7 +2644,7 @@ pub unsafe extern "C" fn _php_stream_filter_flush(
     let mut current: *mut php_stream_filter = ::core::ptr::null_mut::<php_stream_filter>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut flushed_size: size_t = 0 as size_t;
-    let mut flags: ::core::ffi::c_int = if finish as ::core::ffi::c_int != 0 {
+    let mut flags: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero(finish as ::core::ffi::c_int) {
         PSFS_FLAG_FLUSH_CLOSE
     } else {
         PSFS_FLAG_FLUSH_INC
@@ -2724,7 +2724,7 @@ pub unsafe extern "C" fn _php_stream_filter_flush(
             (*stream).readbuflen = ((*stream).writepos as size_t)
                 .wrapping_add(flushed_size)
                 .wrapping_add((*stream).chunk_size);
-            (*stream).readbuf = (if (*stream).is_persistent() as ::core::ffi::c_int != 0 {
+            (*stream).readbuf = (if php_zend_type_core::value_is_nonzero((*stream).is_persistent() as ::core::ffi::c_int) {
                 __zend_realloc(
                     (*stream).readbuf as *mut ::core::ffi::c_void,
                     (*stream).readbuflen,

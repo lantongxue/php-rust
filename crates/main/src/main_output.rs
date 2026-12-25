@@ -2035,7 +2035,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2044,7 +2044,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2371,7 +2371,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3342,7 +3342,7 @@ pub unsafe extern "C" fn php_output_handler_start(
     if php_zend_type_core::flags_are_clear(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
         return FAILURE;
     }
-    if php_output_lock_error(PHP_OUTPUT_HANDLER_START) as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(php_output_lock_error(PHP_OUTPUT_HANDLER_START) as ::core::ffi::c_int)
         || php_zend_type_core::ptr_is_absent(handler.is_null())
     {
         return FAILURE;
@@ -3380,7 +3380,7 @@ pub unsafe extern "C" fn php_output_handler_start(
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -3753,7 +3753,7 @@ unsafe extern "C" fn php_output_context_feed(
     mut used: size_t,
     mut free_0: bool,
 ) {
-    if (*context).in_0.free() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*context).in_0.free() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
         _efree((*context).in_0.data as *mut ::core::ffi::c_void);
     }
     (*context).in_0.data = data;
@@ -3763,7 +3763,7 @@ unsafe extern "C" fn php_output_context_feed(
 }
 #[inline]
 unsafe extern "C" fn php_output_context_swap(mut context: *mut php_output_context) {
-    if (*context).in_0.free() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*context).in_0.free() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
         _efree((*context).in_0.data as *mut ::core::ffi::c_void);
     }
     (*context).in_0.data = (*context).out.data;
@@ -3788,11 +3788,11 @@ unsafe extern "C" fn php_output_context_pass(mut context: *mut php_output_contex
 }
 #[inline]
 unsafe extern "C" fn php_output_context_dtor(mut context: *mut php_output_context) {
-    if (*context).in_0.free() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*context).in_0.free() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
         _efree((*context).in_0.data as *mut ::core::ffi::c_void);
         (*context).in_0.data = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if (*context).out.free() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*context).out.data.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*context).out.free() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*context).out.data.is_null()) {
         _efree((*context).out.data as *mut ::core::ffi::c_void);
         (*context).out.data = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -3970,7 +3970,7 @@ unsafe extern "C" fn php_output_handler_op(
         (*handler).flags |= PHP_OUTPUT_HANDLER_PRODUCED_OUTPUT;
     }
     let mut still_have_handler: bool = true_0 != 0;
-    if php_output_handler_append(handler, &raw mut (*context).in_0) as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(php_output_handler_append(handler, &raw mut (*context).in_0) as ::core::ffi::c_int)
         && php_zend_type_core::value_is_zero((*context).op)
     {
         (*context).op = original_op;
@@ -4117,7 +4117,7 @@ unsafe extern "C" fn php_output_handler_op(
     match status as ::core::ffi::c_uint {
         0 => {
             (*handler).flags |= PHP_OUTPUT_HANDLER_DISABLED;
-            if php_zend_type_core::ptr_is_present((*context).out.data.is_null()) && (*context).out.free() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present((*context).out.data.is_null()) && php_zend_type_core::value_is_nonzero((*context).out.free() as ::core::ffi::c_int) {
                 _efree((*context).out.data as *mut ::core::ffi::c_void);
             }
             (*context).out.data = (*handler).buffer.data;

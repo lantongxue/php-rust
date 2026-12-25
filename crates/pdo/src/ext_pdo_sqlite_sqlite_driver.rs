@@ -2350,7 +2350,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2385,7 +2385,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2414,8 +2414,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     mut error: *mut *mut ::core::ffi::c_char,
     mut free_trampoline: bool,
 ) -> bool {
-    if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2453,7 +2453,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2462,7 +2462,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2789,7 +2789,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2947,13 +2947,13 @@ pub unsafe extern "C" fn _pdo_sqlite_error(
     (*einfo).line = line;
     if (*einfo).errcode != SQLITE_OK as ::core::ffi::c_uint {
         if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
-            if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 free((*einfo).errmsg as *mut ::core::ffi::c_void);
             } else {
                 _efree((*einfo).errmsg as *mut ::core::ffi::c_void);
             };
         }
-        (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        (*einfo).errmsg = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             __zend_strdup(sqlite3_errmsg((*H).db) as *mut ::core::ffi::c_char)
         } else {
             _estrdup(sqlite3_errmsg((*H).db) as *mut ::core::ffi::c_char)
@@ -3090,14 +3090,14 @@ unsafe extern "C" fn sqlite_handle_closer(mut dbh: *mut pdo_dbh_t) {
             (*H).db = ::core::ptr::null_mut::<sqlite3>();
         }
         if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
-            if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 free((*einfo).errmsg as *mut ::core::ffi::c_void);
             } else {
                 _efree((*einfo).errmsg as *mut ::core::ffi::c_void);
             };
             (*einfo).errmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free(H as *mut ::core::ffi::c_void);
         } else {
             _efree(H as *mut ::core::ffi::c_void);
@@ -4560,7 +4560,7 @@ unsafe extern "C" fn make_filename_safe(
     if php_zend_type_core::ptr_is_absent(filename.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if *filename as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(*filename as ::core::ffi::c_int)
         && strncasecmp(
             filename,
             b"file:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4568,13 +4568,13 @@ unsafe extern "C" fn make_filename_safe(
         ) == 0 as ::core::ffi::c_int
     {
         if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-            && *core_globals.open_basedir as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
         {
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         return _estrdup(filename);
     }
-    if *filename as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(*filename as ::core::ffi::c_int)
         && strcmp(
             filename,
             b":memory:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4601,7 +4601,7 @@ unsafe extern "C" fn authorizer(
     mut arg3: *const ::core::ffi::c_char,
     mut arg4: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && *core_globals.open_basedir as ::core::ffi::c_int != 0
+    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
     {
         if access_type == SQLITE_ATTACH {
             let mut filename: *mut ::core::ffi::c_char = make_filename_safe(arg1);
@@ -4738,7 +4738,7 @@ unsafe extern "C" fn pdo_sqlite_handle_factory(
     let mut timeout: zend_long = 60 as zend_long;
     let mut flags: zend_long = 0;
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    H = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+    H = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<pdo_sqlite_db_handle>() as size_t,
@@ -4770,7 +4770,7 @@ unsafe extern "C" fn pdo_sqlite_handle_factory(
             (SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE) as zend_long,
         );
         if !(php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-            && *core_globals.open_basedir as ::core::ffi::c_int != 0)
+            && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int))
         {
             flags |= SQLITE_OPEN_URI as zend_long;
         }

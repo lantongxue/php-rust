@@ -1846,7 +1846,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1855,7 +1855,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2182,7 +2182,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2363,7 +2363,7 @@ unsafe extern "C" fn php_sockop_write(
             (*sock).socket as ::core::ffi::c_int,
             buf as *const ::core::ffi::c_void,
             count,
-            if (*sock).is_blocked as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptimeout.is_null()) {
+            if php_zend_type_core::value_is_nonzero((*sock).is_blocked as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptimeout.is_null()) {
                 MSG_DONTWAIT as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -2555,18 +2555,18 @@ unsafe extern "C" fn php_sockop_read(
     let mut recv_flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*sock).is_blocked {
         let mut has_buffered_data: bool = (*stream).has_buffered_data() != 0;
-        let mut dont_wait: bool = has_buffered_data as ::core::ffi::c_int != 0
+        let mut dont_wait: bool = php_zend_type_core::value_is_nonzero(has_buffered_data as ::core::ffi::c_int)
             || php_zend_type_core::value_is_zero((*sock).timeout.tv_sec)
                 && php_zend_type_core::value_is_zero((*sock).timeout.tv_usec);
-        if dont_wait as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(dont_wait as ::core::ffi::c_int)
             || (*sock).timeout.tv_sec != -(1 as ::core::ffi::c_int) as __time_t
         {
             recv_flags = MSG_DONTWAIT as ::core::ffi::c_int;
         }
-        if !dont_wait || MSG_DONTWAIT as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+        if !dont_wait || php_zend_type_core::value_is_zero(MSG_DONTWAIT as ::core::ffi::c_int) {
             php_sock_stream_wait_for_data(stream, sock, has_buffered_data);
             if (*sock).timeout_event {
-                return (if has_buffered_data as ::core::ffi::c_int != 0 {
+                return (if php_zend_type_core::value_is_nonzero(has_buffered_data as ::core::ffi::c_int) {
                     0 as ::core::ffi::c_int
                 } else {
                     -(1 as ::core::ffi::c_int)
@@ -2685,7 +2685,7 @@ unsafe extern "C" fn php_sockop_close(
             (*sock).socket = SOCK_ERR as php_socket_t;
         }
     }
-    if (*stream).is_persistent() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero((*stream).is_persistent() as ::core::ffi::c_int) {
         free(sock as *mut ::core::ffi::c_void);
     } else {
         _efree(sock as *mut ::core::ffi::c_void);
@@ -2842,7 +2842,7 @@ unsafe extern "C" fn php_sockop_set_option(
                 alive = 0 as ::core::ffi::c_int;
             } else if value == 0 as ::core::ffi::c_int
                 && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_IO as uint32_t)
-                && (MSG_DONTWAIT as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                && (php_zend_type_core::value_is_nonzero(MSG_DONTWAIT as ::core::ffi::c_int)
                     || !(*sock).is_blocked)
                 || php_pollfd_for((*sock).socket, PHP_POLLREADABLE | POLLPRI, &raw mut tv)
                     > 0 as ::core::ffi::c_int
@@ -2920,17 +2920,17 @@ unsafe extern "C" fn php_sockop_set_option(
                 5 => {
                     (*xparam).outputs.returncode = php_network_get_sock_name(
                         (*sock).socket,
-                        if (*xparam).want_textaddr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_textaddr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.textaddr
                         } else {
                             ::core::ptr::null_mut::<*mut zend_string>()
                         },
-                        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.addr
                         } else {
                             ::core::ptr::null_mut::<*mut sockaddr>()
                         },
-                        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.addrlen
                         } else {
                             ::core::ptr::null_mut::<socklen_t>()
@@ -2941,17 +2941,17 @@ unsafe extern "C" fn php_sockop_set_option(
                 6 => {
                     (*xparam).outputs.returncode = php_network_get_peer_name(
                         (*sock).socket,
-                        if (*xparam).want_textaddr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_textaddr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.textaddr
                         } else {
                             ::core::ptr::null_mut::<*mut zend_string>()
                         },
-                        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.addr
                         } else {
                             ::core::ptr::null_mut::<*mut sockaddr>()
                         },
-                        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.addrlen
                         } else {
                             ::core::ptr::null_mut::<socklen_t>()
@@ -3007,17 +3007,17 @@ unsafe extern "C" fn php_sockop_set_option(
                         (*xparam).inputs.buf,
                         (*xparam).inputs.buflen,
                         flags,
-                        if (*xparam).want_textaddr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_textaddr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.textaddr
                         } else {
                             ::core::ptr::null_mut::<*mut zend_string>()
                         },
-                        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.addr
                         } else {
                             ::core::ptr::null_mut::<*mut sockaddr>()
                         },
-                        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
                             &raw mut (*xparam).outputs.addrlen
                         } else {
                             ::core::ptr::null_mut::<socklen_t>()
@@ -3253,7 +3253,7 @@ unsafe extern "C" fn parse_unix_address(
             .name
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32;
-    let mut max_length: ::core::ffi::c_ulong = if is_abstract_ns as ::core::ffi::c_int != 0 {
+    let mut max_length: ::core::ffi::c_ulong = if php_zend_type_core::value_is_nonzero(is_abstract_ns as ::core::ffi::c_int) {
         ::core::mem::size_of::<[::core::ffi::c_char; 108]>() as ::core::ffi::c_ulong
     } else {
         (::core::mem::size_of::<[::core::ffi::c_char; 108]>() as ::core::ffi::c_ulong)
@@ -3501,7 +3501,7 @@ unsafe extern "C" fn php_tcp_sockop_bind(
             );
             php_zend_type_core::ptr_is_present(tmpzval.is_null())
         }
-        && zend_is_true(tmpzval) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(zend_is_true(tmpzval) as ::core::ffi::c_int)
     {
         sockopts |= STREAM_SOCKOP_SO_REUSEPORT as ::core::ffi::c_long;
     }
@@ -3524,7 +3524,7 @@ unsafe extern "C" fn php_tcp_sockop_bind(
             );
             php_zend_type_core::ptr_is_present(tmpzval.is_null())
         }
-        && zend_is_true(tmpzval) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(zend_is_true(tmpzval) as ::core::ffi::c_int)
     {
         sockopts |= STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long;
     }
@@ -3537,7 +3537,7 @@ unsafe extern "C" fn php_tcp_sockop_bind(
             SOCK_STREAM as ::core::ffi::c_int
         },
         sockopts,
-        if (*xparam).want_errortext() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*xparam).want_errortext() as ::core::ffi::c_int) {
             &raw mut (*xparam).outputs.error_text
         } else {
             ::core::ptr::null_mut::<*mut zend_string>()
@@ -3602,7 +3602,7 @@ unsafe extern "C" fn php_tcp_sockop_connect(
                 == STREAM_XPORT_OP_CONNECT_ASYNC as ::core::ffi::c_int as ::core::ffi::c_uint)
                 as ::core::ffi::c_int,
             (*xparam).inputs.timeout,
-            if (*xparam).want_errortext() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*xparam).want_errortext() as ::core::ffi::c_int) {
                 &raw mut (*xparam).outputs.error_text
             } else {
                 ::core::ptr::null_mut::<*mut zend_string>()
@@ -3672,7 +3672,7 @@ unsafe extern "C" fn php_tcp_sockop_connect(
                 );
                 php_zend_type_core::ptr_is_present(tmpzval.is_null())
             }
-            && zend_is_true(tmpzval) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_is_true(tmpzval) as ::core::ffi::c_int)
         {
             sockopts |= STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long;
         }
@@ -3697,7 +3697,7 @@ unsafe extern "C" fn php_tcp_sockop_connect(
                 );
                 php_zend_type_core::ptr_is_present(tmpzval.is_null())
             }
-            && zend_is_true(tmpzval) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_is_true(tmpzval) as ::core::ffi::c_int)
         {
             sockopts |= STREAM_SOCKOP_TCP_NODELAY as ::core::ffi::c_long;
         }
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn php_tcp_sockop_connect(
                 == STREAM_XPORT_OP_CONNECT_ASYNC as ::core::ffi::c_int as ::core::ffi::c_uint)
                 as ::core::ffi::c_int,
             (*xparam).inputs.timeout,
-            if (*xparam).want_errortext() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*xparam).want_errortext() as ::core::ffi::c_int) {
                 &raw mut (*xparam).outputs.error_text
             } else {
                 ::core::ptr::null_mut::<*mut zend_string>()
@@ -3772,29 +3772,29 @@ unsafe extern "C" fn php_tcp_sockop_accept(
             );
             php_zend_type_core::ptr_is_present(tmpzval.is_null())
         }
-        && zend_is_true(tmpzval) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(zend_is_true(tmpzval) as ::core::ffi::c_int)
     {
         nodelay = 1 as ::core::ffi::c_int != 0;
     }
     let mut clisock: php_socket_t = php_network_accept_incoming(
         (*sock).socket,
-        if (*xparam).want_textaddr() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*xparam).want_textaddr() as ::core::ffi::c_int) {
             &raw mut (*xparam).outputs.textaddr
         } else {
             ::core::ptr::null_mut::<*mut zend_string>()
         },
-        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
             &raw mut (*xparam).outputs.addr
         } else {
             ::core::ptr::null_mut::<*mut sockaddr>()
         },
-        if (*xparam).want_addr() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*xparam).want_addr() as ::core::ffi::c_int) {
             &raw mut (*xparam).outputs.addrlen
         } else {
             ::core::ptr::null_mut::<socklen_t>()
         },
         (*xparam).inputs.timeout,
-        if (*xparam).want_errortext() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*xparam).want_errortext() as ::core::ffi::c_int) {
             &raw mut (*xparam).outputs.error_text
         } else {
             ::core::ptr::null_mut::<*mut zend_string>()

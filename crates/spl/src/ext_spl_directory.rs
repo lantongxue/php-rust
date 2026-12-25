@@ -2280,7 +2280,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2354,7 +2354,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2386,7 +2386,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2403,7 +2403,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2412,7 +2412,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2739,7 +2739,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2831,7 +2831,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -2843,7 +2843,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_memrchr(
@@ -3349,7 +3349,7 @@ pub unsafe extern "C" fn spl_filesystem_object_get_path(
 ) -> *mut zend_string {
     if (*intern).type_0 as ::core::ffi::c_uint
         == SPL_FS_DIR as ::core::ffi::c_int as ::core::ffi::c_uint
-        && spl_intern_is_glob(intern) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(spl_intern_is_glob(intern) as ::core::ffi::c_int)
     {
         let mut len: size_t = 0 as size_t;
         let mut tmp: *mut ::core::ffi::c_char =
@@ -3478,7 +3478,7 @@ unsafe extern "C" fn spl_filesystem_dir_open(
     } else {
         loop {
             spl_filesystem_dir_read(intern);
-            if !(skip_dots as ::core::ffi::c_int != 0
+            if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
                 && spl_filesystem_is_dot(
                     &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
                 ) as ::core::ffi::c_int
@@ -3531,7 +3531,7 @@ unsafe extern "C" fn spl_filesystem_file_open(
     (*intern).u.file.stream = _php_stream_open_wrapper_ex(
         &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*intern).u.file.open_mode).val as *mut ::core::ffi::c_char,
-        (if use_include_path as ::core::ffi::c_int != 0 {
+        (if php_zend_type_core::value_is_nonzero(use_include_path as ::core::ffi::c_int) {
             0x1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -3621,7 +3621,7 @@ unsafe extern "C" fn spl_filesystem_object_clone(
             while index < (*source).u.dir.index {
                 loop {
                     spl_filesystem_dir_read(intern);
-                    if !(skip_dots as ::core::ffi::c_int != 0
+                    if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
                         && spl_filesystem_is_dot(
                             &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
                         ) as ::core::ffi::c_int
@@ -3915,7 +3915,7 @@ unsafe extern "C" fn spl_filesystem_is_invalid_or_dot(
     mut d_name: *const ::core::ffi::c_char,
 ) -> bool {
     return *d_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32
-        || spl_filesystem_is_dot(d_name) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(spl_filesystem_is_dot(d_name) as ::core::ffi::c_int);
 }
 unsafe extern "C" fn spl_filesystem_object_get_pathname(
     mut intern: *mut spl_filesystem_object,
@@ -4341,7 +4341,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
     (*intern).u.dir.index += 1;
     loop {
         spl_filesystem_dir_read(intern);
-        if !(skip_dots as ::core::ffi::c_int != 0
+        if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
                 &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
             ) as ::core::ffi::c_int
@@ -5678,7 +5678,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
     if (*intern).type_0 as ::core::ffi::c_uint
         == SPL_FS_DIR as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_zend_type_core::ptr_is_absent((*intern).file_name.is_null())
-        && (*intern).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*intern).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
     {
         if spl_filesystem_object_get_file_name(intern) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -5921,7 +5921,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
     }
     loop {
         spl_filesystem_dir_read(intern);
-        if !(skip_dots as ::core::ffi::c_int != 0
+        if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
                 &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
             ) as ::core::ffi::c_int
@@ -6548,7 +6548,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_move_forward(mut iter: *mut zend_obj
     (*object).u.dir.index += 1;
     loop {
         spl_filesystem_dir_read(object);
-        if !(skip_dots as ::core::ffi::c_int != 0
+        if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
                 &raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char,
             ) as ::core::ffi::c_int
@@ -6580,7 +6580,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_it
     }
     loop {
         spl_filesystem_dir_read(object);
-        if !(skip_dots as ::core::ffi::c_int != 0
+        if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
                 &raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char,
             ) as ::core::ffi::c_int
@@ -6783,7 +6783,7 @@ unsafe extern "C" fn spl_filesystem_file_read_csv(
         if ret as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int {
             return ret;
         }
-        if !(is_line_empty(intern) as ::core::ffi::c_int != 0
+        if !(php_zend_type_core::value_is_nonzero(is_line_empty(intern) as ::core::ffi::c_int)
             && (if (*intern).flags & 0x4 as zend_long != 0 {
                 1 as ::core::ffi::c_int
             } else {
@@ -6910,7 +6910,7 @@ unsafe extern "C" fn spl_filesystem_file_read_line(
         0 as ::core::ffi::c_int
     }) != 0
         && ret as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
-        && is_line_empty(intern) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(is_line_empty(intern) as ::core::ffi::c_int)
     {
         spl_filesystem_file_free_line(intern);
         ret = spl_filesystem_file_read_line_ex(this_ptr, intern, silent);
@@ -7140,7 +7140,7 @@ pub unsafe extern "C" fn zim_SplFileObject_eof(
         return;
     }
     (*return_value).u1.type_info =
-        (if _php_stream_eof((*intern).u.file.stream) as ::core::ffi::c_int != 0 {
+        (if php_zend_type_core::value_is_nonzero(_php_stream_eof((*intern).u.file.stream) as ::core::ffi::c_int) {
             IS_TRUE
         } else {
             IS_FALSE

@@ -1675,7 +1675,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2279,7 +2279,7 @@ unsafe extern "C" fn pdo_dblib_stmt_next_rowset_no_cancel(
     loop {
         ret = dbresults((*H).link);
         num_fields = dbnumcols((*H).link);
-        if !((*H).skip_empty_rowsets() as ::core::ffi::c_int != 0
+        if !(php_zend_type_core::value_is_nonzero((*H).skip_empty_rowsets() as ::core::ffi::c_int)
             && num_fields <= 0 as ::core::ffi::c_int && ret == SUCCEED)
         {
             break;
@@ -2299,7 +2299,7 @@ unsafe extern "C" fn pdo_dblib_stmt_next_rowset_no_cancel(
     if NO_MORE_RESULTS == ret {
         return 0 as ::core::ffi::c_int;
     }
-    if (*H).skip_empty_rowsets() as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*H).skip_empty_rowsets() as ::core::ffi::c_int)
         && num_fields <= 0 as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int;
@@ -2400,7 +2400,7 @@ unsafe extern "C" fn pdo_dblib_stmt_describe(
     }
     col = (*stmt).columns.offset(colno as isize) as *mut pdo_column_data;
     fname = dbcolname((*H).link, colno + 1 as ::core::ffi::c_int);
-    if php_zend_type_core::ptr_is_present(fname.is_null()) && *fname as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(fname.is_null()) && php_zend_type_core::value_is_nonzero(*fname as ::core::ffi::c_int) {
         (*col).name = zend_string_init(
             fname,
             strlen(fname),

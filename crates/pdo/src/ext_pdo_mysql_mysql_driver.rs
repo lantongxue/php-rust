@@ -3811,7 +3811,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3820,7 +3820,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4168,7 +4168,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -4179,7 +4179,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -4213,7 +4213,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4267,7 +4267,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -4279,7 +4279,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -4490,7 +4490,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
     (*einfo).file = file;
     (*einfo).line = line;
     if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free((*einfo).errmsg as *mut ::core::ffi::c_void);
         } else {
             _efree((*einfo).errmsg as *mut ::core::ffi::c_void);
@@ -4503,7 +4503,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                 .more_results
                 .expect("non-null function pointer")((*(*H).server).data)
             {
-                (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+                (*einfo).errmsg = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                     __zend_strdup(
                         b"Cannot execute queries while there are pending result sets. Consider unsetting the previous PDOStatement or calling PDOStatement::closeCursor()\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -4515,7 +4515,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                     )
                 };
             } else {
-                (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+                (*einfo).errmsg = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                     __zend_strdup(
                         b"Cannot execute queries while other unbuffered queries are active.  Consider using PDOStatement::fetchAll().  Alternatively, if your code is only ever going to run against mysql, you may enable query buffering by setting the Pdo\\Mysql::ATTR_USE_BUFFERED_QUERY attribute.\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -4528,7 +4528,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                 };
             }
         } else if (*einfo).errcode == 2057 as ::core::ffi::c_uint {
-            (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            (*einfo).errmsg = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 __zend_strdup(
                     b"A stored procedure returning result sets of different size was called. This is not supported by libmysql\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -4540,7 +4540,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                 )
             };
         } else if php_zend_type_core::ptr_is_present(S.is_null()) && php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
-            (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            (*einfo).errmsg = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 __zend_strdup((*(*(*S).stmt).m)
                     .get_error_str
                     .expect("non-null function pointer")(
@@ -4554,7 +4554,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                 ))
             };
         } else {
-            (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            (*einfo).errmsg = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 __zend_strdup((*(*(*(*H).server).data).m)
                     .get_error_str
                     .expect("non-null function pointer")(
@@ -4646,14 +4646,14 @@ unsafe extern "C" fn mysql_handle_closer(mut dbh: *mut pdo_dbh_t) {
             (*H).server = ::core::ptr::null_mut::<MYSQLND>();
         }
         if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) {
-            if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 free((*H).einfo.errmsg as *mut ::core::ffi::c_void);
             } else {
                 _efree((*H).einfo.errmsg as *mut ::core::ffi::c_void);
             };
             (*H).einfo.errmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free(H as *mut ::core::ffi::c_void);
         } else {
             _efree(H as *mut ::core::ffi::c_void);
@@ -4936,12 +4936,12 @@ unsafe extern "C" fn mysql_handle_quoter(
         2 as size_t,
         (*unquoted).len,
         (3 as ::core::ffi::c_int
-            + (if use_national_character_set as ::core::ffi::c_int != 0 {
+            + (if php_zend_type_core::value_is_nonzero(use_national_character_set as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
             })
-            + (if use_binary as ::core::ffi::c_int != 0 {
+            + (if php_zend_type_core::value_is_nonzero(use_binary as ::core::ffi::c_int) {
                 7 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -5298,7 +5298,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
             }
         }
         0 => {
-            (*return_value).u1.type_info = (if (*dbh).auto_commit() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -5307,7 +5307,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
         21 => {
             let mut __z_3: *mut zval = return_value;
             (*__z_3).value.lval =
-                (if (*H).assume_national_character_set_strings() as ::core::ffi::c_int != 0 {
+                (if php_zend_type_core::value_is_nonzero((*H).assume_national_character_set_strings() as ::core::ffi::c_int) {
                     PDO_PARAM_STR_NATL as ::core::ffi::c_int
                 } else {
                     PDO_PARAM_STR_CHAR as ::core::ffi::c_int
@@ -5315,21 +5315,21 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
             (*__z_3).u1.type_info = IS_LONG as uint32_t;
         }
         1000 => {
-            (*return_value).u1.type_info = (if (*H).buffered() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*H).buffered() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
             }) as uint32_t;
         }
         20 => {
-            (*return_value).u1.type_info = (if (*H).emulate_prepare() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*H).emulate_prepare() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
             }) as uint32_t;
         }
         1001 => {
-            (*return_value).u1.type_info = (if (*H).local_infile() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*H).local_infile() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -5352,7 +5352,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
             }
         }
         14 => {
-            (*return_value).u1.type_info = (if (*H).fetch_table_names() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*H).fetch_table_names() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -5554,7 +5554,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
         &raw mut vars as *mut pdo_data_src_parser,
         7 as ::core::ffi::c_int,
     );
-    H = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+    H = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<pdo_mysql_db_handle>() as size_t,
@@ -6050,7 +6050,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                         if php_zend_type_core::ptr_is_absent((*dbh).username.is_null())
                             && !vars[5 as ::core::ffi::c_int as usize].optval.is_null()
                         {
-                            (*dbh).username = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+                            (*dbh).username = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                                 __zend_strdup(vars[5 as ::core::ffi::c_int as usize].optval)
                             } else {
                                 _estrdup(vars[5 as ::core::ffi::c_int as usize].optval)
@@ -6059,7 +6059,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                         if php_zend_type_core::ptr_is_absent((*dbh).password.is_null())
                             && !vars[6 as ::core::ffi::c_int as usize].optval.is_null()
                         {
-                            (*dbh).password = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+                            (*dbh).password = if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                                 __zend_strdup(vars[6 as ::core::ffi::c_int as usize].optval)
                             } else {
                                 _estrdup(vars[6 as ::core::ffi::c_int as usize].optval)

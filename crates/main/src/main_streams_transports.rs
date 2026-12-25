@@ -2166,7 +2166,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
         }
         executor_globals.bailout = __orig_bailout;
     }
-    if failed as ::core::ffi::c_int != 0 || bailout as ::core::ffi::c_int != 0 {
+    if failed as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(bailout as ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE_PERSISTENT);
         } else {

@@ -1399,7 +1399,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1408,7 +1408,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1735,7 +1735,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -1805,7 +1805,7 @@ pub unsafe extern "C" fn _php_glob_stream_get_pattern(
 unsafe extern "C" fn php_glob_stream_get_result_count(
     mut pglob: *mut glob_s_t,
 ) -> ::core::ffi::c_int {
-    return (if (*pglob).open_basedir_used as ::core::ffi::c_int != 0 {
+    return (if php_zend_type_core::value_is_nonzero((*pglob).open_basedir_used as ::core::ffi::c_int) {
         (*pglob).open_basedir_indexmap_size as ::core::ffi::c_int as size_t
     } else {
         (*pglob).glob.gl_pathc
@@ -1866,7 +1866,7 @@ unsafe extern "C" fn php_glob_stream_read(
     if count == ::core::mem::size_of::<php_stream_dirent>() as usize && php_zend_type_core::ptr_is_present(pglob.is_null()) {
         glob_result_count = php_glob_stream_get_result_count(pglob);
         if (*pglob).index < glob_result_count as size_t {
-            index = if (*pglob).open_basedir_used as ::core::ffi::c_int != 0
+            index = if php_zend_type_core::value_is_nonzero((*pglob).open_basedir_used as ::core::ffi::c_int)
                 && php_zend_type_core::ptr_is_present((*pglob).open_basedir_indexmap.is_null())
             {
                 *(*pglob)

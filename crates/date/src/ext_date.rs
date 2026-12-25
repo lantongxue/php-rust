@@ -2607,7 +2607,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2646,7 +2646,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2684,7 +2684,7 @@ unsafe extern "C" fn zend_parse_arg_double(
         != 0
     {
         *dest = (*arg).value.dval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2707,8 +2707,8 @@ unsafe extern "C" fn zend_parse_arg_number(
         != 0
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2731,7 +2731,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2763,7 +2763,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2801,7 +2801,7 @@ unsafe extern "C" fn zend_parse_arg_path(
     if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2822,14 +2822,14 @@ unsafe extern "C" fn zend_parse_arg_array(
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        || or_object as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2852,13 +2852,13 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
-    } else if or_object as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -2876,8 +2876,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*(*zobj).handlers)
             .get_properties
             .expect("non-null function pointer")(zobj);
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2904,8 +2904,8 @@ unsafe extern "C" fn zend_parse_arg_object(
                 != 0)
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2927,7 +2927,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2936,7 +2936,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3263,7 +3263,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3312,7 +3312,7 @@ unsafe extern "C" fn zend_string_fextend(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3324,7 +3324,7 @@ unsafe extern "C" fn zend_string_fextend(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3404,7 +3404,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3416,7 +3416,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3571,7 +3571,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
@@ -5133,7 +5133,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%d\0" as *const u8 as *const ::core::ffi::c_char,
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         (*offset).is_dst
                     } else {
                         0 as ::core::ffi::c_uint
@@ -5178,7 +5178,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         (*offset).abbr as *const ::core::ffi::c_char
                     } else {
                         b"GMT\0" as *const u8 as *const ::core::ffi::c_char
@@ -5261,7 +5261,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%d\0" as *const u8 as *const ::core::ffi::c_char,
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         (*offset).offset
                     } else {
                         0 as int32_t
@@ -5281,7 +5281,7 @@ unsafe extern "C" fn date_format(
                     (*t).h as ::core::ffi::c_int,
                     (*t).i as ::core::ffi::c_int,
                     (*t).s as ::core::ffi::c_int,
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         if php_zend_type_core::value_is_negative((*offset).offset) {
                             '-' as i32
                         } else {
@@ -5290,12 +5290,12 @@ unsafe extern "C" fn date_format(
                     } else {
                         '+' as i32
                     },
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         abs((*offset).offset as ::core::ffi::c_int / 3600 as ::core::ffi::c_int)
                     } else {
                         0 as ::core::ffi::c_int
                     },
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         abs(
                             (*offset).offset as ::core::ffi::c_int % 3600 as ::core::ffi::c_int
                                 / 60 as ::core::ffi::c_int,
@@ -5319,7 +5319,7 @@ unsafe extern "C" fn date_format(
                     (*t).h as ::core::ffi::c_int,
                     (*t).i as ::core::ffi::c_int,
                     (*t).s as ::core::ffi::c_int,
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         if php_zend_type_core::value_is_negative((*offset).offset) {
                             '-' as i32
                         } else {
@@ -5328,12 +5328,12 @@ unsafe extern "C" fn date_format(
                     } else {
                         '+' as i32
                     },
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         abs((*offset).offset as ::core::ffi::c_int / 3600 as ::core::ffi::c_int)
                     } else {
                         0 as ::core::ffi::c_int
                     },
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         abs(
                             (*offset).offset as ::core::ffi::c_int % 3600 as ::core::ffi::c_int
                                 / 60 as ::core::ffi::c_int,
@@ -5382,7 +5382,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%c%02d%s%02d\0" as *const u8 as *const ::core::ffi::c_char,
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         if php_zend_type_core::value_is_negative((*offset).offset) {
                             '-' as i32
                         } else {
@@ -5391,17 +5391,17 @@ unsafe extern "C" fn date_format(
                     } else {
                         '+' as i32
                     },
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         abs((*offset).offset as ::core::ffi::c_int / 3600 as ::core::ffi::c_int)
                     } else {
                         0 as ::core::ffi::c_int
                     },
-                    if rfc_colon as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(rfc_colon as ::core::ffi::c_int) {
                         b":\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
                     },
-                    if localtime as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(localtime as ::core::ffi::c_int) {
                         abs(
                             (*offset).offset as ::core::ffi::c_int % 3600 as ::core::ffi::c_int
                                 / 60 as ::core::ffi::c_int,
@@ -8396,7 +8396,7 @@ unsafe extern "C" fn date_interval_object_to_hash(
         u2: C2RustUnnamed { next: 0 },
     };
     if (*intervalobj).from_string {
-        zv.u1.type_info = (if (*intervalobj).from_string as ::core::ffi::c_int != 0 {
+        zv.u1.type_info = (if php_zend_type_core::value_is_nonzero((*intervalobj).from_string as ::core::ffi::c_int) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -8517,7 +8517,7 @@ unsafe extern "C" fn date_interval_object_to_hash(
             &raw mut zv,
         );
     }
-    zv.u1.type_info = (if (*intervalobj).from_string as ::core::ffi::c_int != 0 {
+    zv.u1.type_info = (if php_zend_type_core::value_is_nonzero((*intervalobj).from_string as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -8660,7 +8660,7 @@ unsafe extern "C" fn add_common_properties(mut myht: *mut HashTable, mut zobj: *
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -8668,7 +8668,7 @@ unsafe extern "C" fn add_common_properties(mut myht: *mut HashTable, mut zobj: *
             prop = _z;
             if !zend_hash_add(myht, name as *mut zend_string, prop as *mut zval).is_null() {
                 let mut _pz: *mut zval = prop;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
@@ -8921,7 +8921,7 @@ pub unsafe extern "C" fn php_date_initialize_from_ts_double(
     let mut sec_dval: ::core::ffi::c_double = trunc(ts);
     let mut sec: zend_long = 0;
     let mut usec: ::core::ffi::c_int = 0;
-    if (sec_dval.is_nan() as i32 != 0
+    if (php_zend_type_core::value_is_nonzero(sec_dval.is_nan() as i32)
         || (sec_dval >= 9223372036854775807 as ::core::ffi::c_long as ::core::ffi::c_double
             || sec_dval
                 < (-(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long)
@@ -10889,7 +10889,7 @@ unsafe extern "C" fn restore_custom_datetime_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -10897,7 +10897,7 @@ unsafe extern "C" fn restore_custom_datetime_properties(
             prop_val = _z;
             if !(php_zend_type_core::ptr_is_absent(prop_name.is_null())
                 || zval_get_type(prop_val) as ::core::ffi::c_int == IS_REFERENCE
-                || date_time_is_internal_property(prop_name) as ::core::ffi::c_int != 0)
+                || php_zend_type_core::value_is_nonzero(date_time_is_internal_property(prop_name) as ::core::ffi::c_int))
             {
                 update_property((*object).value.obj as *mut zend_object, prop_name, prop_val);
             }
@@ -12483,7 +12483,7 @@ unsafe extern "C" fn set_timezone_from_timelib_time(
     mut tzobj: *mut php_timezone_obj,
     mut t: *const timelib_time,
 ) {
-    if (*tzobj).initialized as ::core::ffi::c_int != 0 && (*tzobj).type_0 == TIMELIB_ZONETYPE_ABBR {
+    if php_zend_type_core::value_is_nonzero((*tzobj).initialized as ::core::ffi::c_int) && (*tzobj).type_0 == TIMELIB_ZONETYPE_ABBR {
         _efree((*tzobj).tzi.z.abbr as *mut ::core::ffi::c_void);
     }
     (*tzobj).initialized = 1 as ::core::ffi::c_int != 0;
@@ -14428,7 +14428,7 @@ unsafe extern "C" fn restore_custom_datetimezone_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -14436,7 +14436,7 @@ unsafe extern "C" fn restore_custom_datetimezone_properties(
             prop_val = _z;
             if !(php_zend_type_core::ptr_is_absent(prop_name.is_null())
                 || zval_get_type(prop_val) as ::core::ffi::c_int == IS_REFERENCE
-                || date_timezone_is_internal_property(prop_name) as ::core::ffi::c_int != 0)
+                || php_zend_type_core::value_is_nonzero(date_timezone_is_internal_property(prop_name) as ::core::ffi::c_int))
             {
                 update_property((*object).value.obj as *mut zend_object, prop_name, prop_val);
             }
@@ -16338,7 +16338,7 @@ unsafe extern "C" fn restore_custom_dateinterval_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -16346,7 +16346,7 @@ unsafe extern "C" fn restore_custom_dateinterval_properties(
             prop_val = _z;
             if !(php_zend_type_core::ptr_is_absent(prop_name.is_null())
                 || zval_get_type(prop_val) as ::core::ffi::c_int == IS_REFERENCE
-                || date_interval_is_internal_property(prop_name) as ::core::ffi::c_int != 0)
+                || php_zend_type_core::value_is_nonzero(date_interval_is_internal_property(prop_name) as ::core::ffi::c_int))
             {
                 update_property((*object).value.obj as *mut zend_object, prop_name, prop_val);
             }
@@ -17815,7 +17815,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
                 add_next_index_string(return_value, (*table.offset(i as isize)).id);
             }
         } else if what == PHP_DATE_TIMEZONE_GROUP_ALL_W_BC as zend_long
-            || check_id_allowed((*table.offset(i as isize)).id, what) as ::core::ffi::c_int != 0
+            || php_zend_type_core::value_is_nonzero(check_id_allowed((*table.offset(i as isize)).id, what) as ::core::ffi::c_int)
                 && *(*tzdb).data.offset(
                     (*table.offset(i as isize))
                         .pos
@@ -18428,7 +18428,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
         return;
     }
     altitude = 90 as ::core::ffi::c_int as ::core::ffi::c_double - zenith;
-    if latitude.is_finite() as i32 == 0 || longitude.is_finite() as i32 == 0 {
+    if latitude.is_finite() as i32 == 0 || php_zend_type_core::value_is_zero(longitude.is_finite() as i32) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -18462,7 +18462,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
     }
     if retformat == SUNFUNCS_RET_TIMESTAMP as zend_long {
         let mut __z_5: *mut zval = return_value;
-        (*__z_5).value.lval = (if calc_sunset as ::core::ffi::c_int != 0 {
+        (*__z_5).value.lval = (if php_zend_type_core::value_is_nonzero(calc_sunset as ::core::ffi::c_int) {
             set
         } else {
             rise
@@ -18470,7 +18470,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
         (*__z_5).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    N = (if calc_sunset as ::core::ffi::c_int != 0 {
+    N = (if php_zend_type_core::value_is_nonzero(calc_sunset as ::core::ffi::c_int) {
         h_set
     } else {
         h_rise
@@ -18682,14 +18682,14 @@ pub unsafe extern "C" fn zif_date_sun_info(
         }
         return;
     }
-    if latitude.is_finite() as i32 == 0 {
+    if php_zend_type_core::value_is_zero(latitude.is_finite() as i32) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be finite\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if longitude.is_finite() as i32 == 0 {
+    if php_zend_type_core::value_is_zero(longitude.is_finite() as i32) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be finite\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18989,7 +18989,7 @@ unsafe extern "C" fn date_period_object_to_hash(
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut zv,
     );
-    zv.u1.type_info = (if (*period_obj).include_start_date as ::core::ffi::c_int != 0 {
+    zv.u1.type_info = (if php_zend_type_core::value_is_nonzero((*period_obj).include_start_date as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -19000,7 +19000,7 @@ unsafe extern "C" fn date_period_object_to_hash(
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut zv,
     );
-    zv.u1.type_info = (if (*period_obj).include_end_date as ::core::ffi::c_int != 0 {
+    zv.u1.type_info = (if php_zend_type_core::value_is_nonzero((*period_obj).include_end_date as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -19374,7 +19374,7 @@ unsafe extern "C" fn restore_custom_dateperiod_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -19382,7 +19382,7 @@ unsafe extern "C" fn restore_custom_dateperiod_properties(
             prop_val = _z;
             if !(php_zend_type_core::ptr_is_absent(prop_name.is_null())
                 || zval_get_type(prop_val) as ::core::ffi::c_int == IS_REFERENCE
-                || date_period_is_internal_property(prop_name) as ::core::ffi::c_int != 0)
+                || php_zend_type_core::value_is_nonzero(date_period_is_internal_property(prop_name) as ::core::ffi::c_int))
             {
                 update_property((*object).value.obj as *mut zend_object, prop_name, prop_val);
             }
@@ -19602,7 +19602,7 @@ unsafe extern "C" fn date_period_read_property(
                 (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) {
-                (*rv).u1.type_info = (if (*period_obj).include_start_date as ::core::ffi::c_int != 0
+                (*rv).u1.type_info = (if php_zend_type_core::value_is_nonzero((*period_obj).include_start_date as ::core::ffi::c_int)
                 {
                     IS_TRUE
                 } else {
@@ -19615,7 +19615,7 @@ unsafe extern "C" fn date_period_read_property(
                 (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) {
-                (*rv).u1.type_info = (if (*period_obj).include_end_date as ::core::ffi::c_int != 0 {
+                (*rv).u1.type_info = (if php_zend_type_core::value_is_nonzero((*period_obj).include_end_date as ::core::ffi::c_int) {
                     IS_TRUE
                 } else {
                     IS_FALSE

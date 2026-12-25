@@ -2202,7 +2202,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2211,7 +2211,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2538,7 +2538,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2678,7 +2678,7 @@ unsafe extern "C" fn normalize_protected_variable(mut varname: *mut ::core::ffi:
         );
     }
     p = varname;
-    while *p as ::core::ffi::c_int != 0 && *p as ::core::ffi::c_int != '[' as i32 {
+    while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int) && *p as ::core::ffi::c_int != '[' as i32 {
         match *p as ::core::ffi::c_int {
             32 | 46 => {
                 *p = '_' as i32 as ::core::ffi::c_char;
@@ -2819,7 +2819,7 @@ pub unsafe extern "C" fn destroy_uploaded_files_hash() {
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -3006,7 +3006,7 @@ unsafe extern "C" fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core
         (*self_0).bytes_in_buffer as size_t,
     ) as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
-        if ptr.offset_from(line) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
+        if php_zend_type_core::value_is_positive(ptr.offset_from(line) as ::core::ffi::c_long)
             && *ptr.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int == '\r' as i32
         {
             *ptr.offset(-(1 as ::core::ffi::c_int as isize)) = 0 as ::core::ffi::c_char;
@@ -3209,17 +3209,17 @@ unsafe extern "C" fn php_ap_getword(
     let mut pos: *mut ::core::ffi::c_char = *line;
     let mut quote: ::core::ffi::c_char = 0;
     let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    while *pos as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*pos as ::core::ffi::c_int)
         && *pos as ::core::ffi::c_int != stop as ::core::ffi::c_int
     {
         quote = *pos;
         if quote as ::core::ffi::c_int == '"' as i32 || quote as ::core::ffi::c_int == '\'' as i32 {
             pos = pos.offset(1);
-            while *pos as ::core::ffi::c_int != 0
+            while php_zend_type_core::value_is_nonzero(*pos as ::core::ffi::c_int)
                 && *pos as ::core::ffi::c_int != quote as ::core::ffi::c_int
             {
                 if *pos as ::core::ffi::c_int == '\\' as i32
-                    && *pos.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(*pos.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
                     && *pos.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         == quote as ::core::ffi::c_int
                 {
@@ -3332,7 +3332,7 @@ unsafe extern "C" fn substring_conf(
         if *start.offset(i as isize) as ::core::ffi::c_int == '\\' as i32
             && (*start.offset(i.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_int
                 == '\\' as i32
-                || quote as ::core::ffi::c_int != 0
+                || php_zend_type_core::value_is_nonzero(quote as ::core::ffi::c_int)
                     && *start.offset(i.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_int
                         == quote as ::core::ffi::c_int)
         {
@@ -3354,7 +3354,7 @@ unsafe extern "C" fn php_ap_getword_conf(
     mut encoding: *const zend_encoding,
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    while *str as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*str as ::core::ffi::c_int)
         && *(*__ctype_b_loc()).offset(*str as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
             & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
@@ -3371,7 +3371,7 @@ unsafe extern "C" fn php_ap_getword_conf(
         return substring_conf(str, strlen(str), quote);
     } else {
         let mut strend: *mut ::core::ffi::c_char = str;
-        while *strend as ::core::ffi::c_int != 0
+        while php_zend_type_core::value_is_nonzero(*strend as ::core::ffi::c_int)
             && *(*__ctype_b_loc())
                 .offset(*strend as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int
@@ -4024,7 +4024,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                     {
                         cd = cd.offset(1);
                     }
-                    while *cd as ::core::ffi::c_int != 0 && {
+                    while php_zend_type_core::value_is_nonzero(*cd as ::core::ffi::c_int) && {
                         pair = getword.expect("non-null function pointer")(
                             (*mbuff).input_encoding,
                             &raw mut cd,
@@ -5292,7 +5292,7 @@ unsafe extern "C" fn smart_string_alloc(
 #[inline(always)]
 unsafe extern "C" fn smart_string_free_ex(mut str: *mut smart_string, mut persistent: bool) {
     if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*str).c as *mut ::core::ffi::c_void);
         } else {
             _efree((*str).c as *mut ::core::ffi::c_void);

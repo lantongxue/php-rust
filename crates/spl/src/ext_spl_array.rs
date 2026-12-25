@@ -1742,7 +1742,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1751,7 +1751,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn zend_string_frealloc(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2112,7 +2112,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2288,7 +2288,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
@@ -3026,7 +3026,7 @@ unsafe extern "C" fn spl_array_get_dimension_ptr(
         return &raw mut executor_globals.uninitialized_zval;
     }
     if (type_0 == BP_VAR_W || type_0 == BP_VAR_RW)
-        && (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int
+        && php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int)
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3369,7 +3369,7 @@ unsafe extern "C" fn spl_array_write_dimension_ex(
         );
         return;
     }
-    if (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Modification of ArrayObject during sorting is prohibited\0" as *const u8
@@ -3378,7 +3378,7 @@ unsafe extern "C" fn spl_array_write_dimension_ex(
         return;
     }
     let mut _pz: *mut zval = value;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     if php_zend_type_core::ptr_is_absent(offset.is_null()) || zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
@@ -3438,7 +3438,7 @@ unsafe extern "C" fn spl_array_unset_dimension_ex(
         );
         return;
     }
-    if (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Modification of ArrayObject during sorting is prohibited\0" as *const u8
@@ -3510,7 +3510,7 @@ unsafe extern "C" fn spl_array_has_dimension_ex(
     };
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
-    if check_inherited as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).fptr_offset_has.is_null()) {
+    if php_zend_type_core::value_is_nonzero(check_inherited as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*intern).fptr_offset_has.is_null()) {
         zend_call_method_with_1_params(
             object,
             (*object).ce as *mut zend_class_entry,
@@ -3562,7 +3562,7 @@ unsafe extern "C" fn spl_array_has_dimension_ex(
             return 1 as ::core::ffi::c_int != 0;
         }
         if php_zend_type_core::value_is_nonzero(check_empty)
-            && check_inherited as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(check_inherited as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*intern).fptr_offset_get.is_null())
         {
             value = spl_array_read_dimension_ex(
@@ -3834,11 +3834,11 @@ unsafe extern "C" fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut
         );
         let mut storage: *mut zval = &raw mut (*intern).array;
         let mut _pz: *mut zval = storage;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         let mut base_class_ce: *const zend_class_entry =
-            if instanceof_function((*obj).ce, spl_ce_ArrayIterator) as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, spl_ce_ArrayIterator) as ::core::ffi::c_int) {
                 spl_ce_ArrayIterator
             } else {
                 spl_ce_ArrayObject
@@ -4125,7 +4125,7 @@ unsafe extern "C" fn spl_array_set_array(
     mut ar_flags: zend_long,
     mut just_array: bool,
 ) {
-    if (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Modification of ArrayObject during sorting is prohibited\0" as *const u8
@@ -4472,7 +4472,7 @@ pub unsafe extern "C" fn zim_ArrayObject_exchangeArray(
     {
         return;
     }
-    if (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Modification of ArrayObject during sorting is prohibited\0" as *const u8
@@ -4562,7 +4562,7 @@ unsafe extern "C" fn spl_array_object_count_elements_helper(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -5044,7 +5044,7 @@ pub unsafe extern "C" fn zim_ArrayObject_unserialize(
     if php_zend_type_core::value_is_zero(buf_len) {
         return;
     }
-    if (*intern).nApplyCount as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Modification of ArrayObject during sorting is prohibited\0" as *const u8
@@ -5427,7 +5427,7 @@ unsafe extern "C" fn spl_array_it_get_current_data(
     if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_INDIRECT {
         data = (*data).value.zv as *mut zval;
     }
-    if (*array_iter).by_ref as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*array_iter).by_ref as ::core::ffi::c_int)
         && zval_get_type(data) as ::core::ffi::c_int != IS_REFERENCE
         && zval_get_type(&raw mut (*object).array) as ::core::ffi::c_int == IS_OBJECT
         && (*object).ar_flags & (SPL_ARRAY_IS_SELF | SPL_ARRAY_USE_OTHER) == 0

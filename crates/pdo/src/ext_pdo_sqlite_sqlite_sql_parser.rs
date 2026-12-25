@@ -95,7 +95,7 @@ pub unsafe extern "C" fn pdo_sqlite_scanner(mut s: *mut pdo_scanner_t) -> ::core
             cursor = cursor.offset(1);
             (*s).ptr = cursor;
             yych = *(*s).ptr as ::core::ffi::c_uchar;
-            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                 current_block = 2967194142463718516;
             } else {
                 '_yy19: loop {
@@ -384,7 +384,7 @@ pub unsafe extern "C" fn pdo_sqlite_scanner(mut s: *mut pdo_scanner_t) -> ::core
             cursor = cursor.offset(1);
             (*s).ptr = cursor;
             yych = *(*s).ptr as ::core::ffi::c_uchar;
-            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                 current_block = 2967194142463718516;
             } else {
                 '_yy31: loop {
@@ -449,7 +449,7 @@ pub unsafe extern "C" fn pdo_sqlite_scanner(mut s: *mut pdo_scanner_t) -> ::core
             cursor = cursor.offset(1);
             (*s).ptr = cursor;
             yych = *(*s).ptr as ::core::ffi::c_uchar;
-            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                 current_block = 2967194142463718516;
             } else {
                 '_yy35: loop {

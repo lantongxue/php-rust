@@ -1206,7 +1206,7 @@ unsafe extern "C" fn smart_string_alloc(
 #[inline(always)]
 unsafe extern "C" fn smart_string_free_ex(mut str: *mut smart_string, mut persistent: bool) {
     if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*str).c as *mut ::core::ffi::c_void);
         } else {
             _efree((*str).c as *mut ::core::ffi::c_void);

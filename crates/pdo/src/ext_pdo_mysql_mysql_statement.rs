@@ -3703,7 +3703,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -3772,7 +3772,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
         );
         (*S).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
     }
-    if (*S).done() == 0 && php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int != 0 {
+    if (*S).done() == 0 && php_zend_type_core::value_is_nonzero(php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int) {
         while (*(*(*(*(*S).H).server).data).m)
             .more_results
             .expect("non-null function pointer")((*(*(*S).H).server).data)

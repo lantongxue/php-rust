@@ -1771,7 +1771,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1780,7 +1780,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2103,7 +2103,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2477,7 +2477,7 @@ unsafe extern "C" fn odbc_handle_closer(mut dbh: *mut pdo_dbh_t) {
     }
     SQLFreeHandle(SQL_HANDLE_ENV as SQLSMALLINT, (*H).env as SQLHANDLE);
     (*H).env = NULL_0 as HENV;
-    if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
         free(H as *mut ::core::ffi::c_void);
     } else {
         _efree(H as *mut ::core::ffi::c_void);
@@ -2782,7 +2782,7 @@ unsafe extern "C" fn odbc_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
             return false_0 != 0;
         }
     }
-    if (*dbh).auto_commit() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*H).dbc.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*H).dbc.is_null()) {
         rc = SQLSetConnectAttr(
             (*H).dbc as SQLHDBC,
             SQL_ATTR_AUTOCOMMIT as SQLINTEGER,
@@ -2842,7 +2842,7 @@ unsafe extern "C" fn odbc_handle_set_attr(
                 let mut rc: RETCODE = SQLSetConnectAttr(
                     (*H).dbc as SQLHDBC,
                     SQL_ATTR_AUTOCOMMIT as SQLINTEGER,
-                    if (*dbh).auto_commit() as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) {
                         SQL_AUTOCOMMIT_ON as SQLPOINTER
                     } else {
                         ::core::ptr::null_mut::<::core::ffi::c_void>()
@@ -2854,7 +2854,7 @@ unsafe extern "C" fn odbc_handle_set_attr(
                         dbh,
                         ::core::ptr::null_mut::<pdo_stmt_t>(),
                         ::core::ptr::null_mut::<::core::ffi::c_void>(),
-                        (if (*dbh).auto_commit() as ::core::ffi::c_int != 0 {
+                        (if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) {
                             b"SQLSetConnectAttr AUTOCOMMIT = ON\0" as *const u8
                                 as *const ::core::ffi::c_char
                         } else {
@@ -2939,7 +2939,7 @@ unsafe extern "C" fn odbc_handle_get_attr(
         4 => return pdo_odbc_get_info_string(dbh, SQL_DBMS_VER as SQLUSMALLINT, val),
         6 => return pdo_odbc_get_info_string(dbh, SQL_DBMS_NAME as SQLUSMALLINT, val),
         1001 => {
-            (*val).u1.type_info = (if (*H).assume_utf8() as ::core::ffi::c_int != 0 {
+            (*val).u1.type_info = (if php_zend_type_core::value_is_nonzero((*H).assume_utf8() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -2947,7 +2947,7 @@ unsafe extern "C" fn odbc_handle_get_attr(
             return 1 as ::core::ffi::c_int;
         }
         0 => {
-            (*val).u1.type_info = (if (*dbh).auto_commit() as ::core::ffi::c_int != 0 {
+            (*val).u1.type_info = (if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -2982,7 +2982,7 @@ unsafe extern "C" fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend
         &raw mut len,
     ) as RETCODE;
     if ret as ::core::ffi::c_int != SQL_SUCCESS
-        || len as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+        || php_zend_type_core::value_is_zero(len as ::core::ffi::c_int)
     {
         return FAILURE;
     }
@@ -3047,7 +3047,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
     let mut rc: RETCODE = 0;
     let mut use_direct: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut cursor_lib: zend_ulong = 0;
-    H = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+    H = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<pdo_odbc_db_handle>() as size_t,
@@ -3145,7 +3145,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                         rc = SQLSetConnectAttr(
                             (*H).dbc as SQLHDBC,
                             SQL_ATTR_AUTOCOMMIT as SQLINTEGER,
-                            (if (*dbh).auto_commit() as ::core::ffi::c_int != 0 {
+                            (if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) {
                                 SQL_AUTOCOMMIT_ON
                             } else {
                                 SQL_AUTOCOMMIT_OFF
@@ -3214,8 +3214,8 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 (*dbh).data_source.offset((*dbh).data_source_len as isize),
                                             )
                                             .is_null();
-                                    if use_uid_arg as ::core::ffi::c_int != 0
-                                        || use_pwd_arg as ::core::ffi::c_int != 0
+                                    if php_zend_type_core::value_is_nonzero(use_uid_arg as ::core::ffi::c_int)
+                                        || php_zend_type_core::value_is_nonzero(use_pwd_arg as ::core::ffi::c_int)
                                     {
                                         let mut db: *mut ::core::ffi::c_char = _estrndup(
                                             (*dbh).data_source,
@@ -3337,7 +3337,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                         ),
                                                     )
                                                     .wrapping_add(1 as size_t);
-                                                dsn = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0
+                                                dsn = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
                                                 {
                                                     __zend_malloc(new_dsn_size)
                                                 } else if 0 != 0 {
@@ -3514,7 +3514,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                         ),
                                                     )
                                                     .wrapping_add(1 as size_t);
-                                                dsn = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0
+                                                dsn = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
                                                 {
                                                     __zend_malloc(new_dsn_size)
                                                 } else if 0 != 0 {
@@ -3595,8 +3595,8 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 );
                                             }
                                         }
-                                        if use_uid_arg as ::core::ffi::c_int != 0
-                                            && use_pwd_arg as ::core::ffi::c_int != 0
+                                        if php_zend_type_core::value_is_nonzero(use_uid_arg as ::core::ffi::c_int)
+                                            && php_zend_type_core::value_is_nonzero(use_pwd_arg as ::core::ffi::c_int)
                                         {
                                             new_dsn_size = strlen(db)
                                                 .wrapping_add(strlen(uid))
@@ -3607,7 +3607,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                     ),
                                                 )
                                                 .wrapping_add(1 as size_t);
-                                            dsn = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0
+                                            dsn = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
                                             {
                                                 __zend_malloc(new_dsn_size)
                                             } else if 0 != 0 {
@@ -3689,7 +3689,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 pwd,
                                             );
                                         }
-                                        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+                                        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                                             free(
                                                 (*dbh).data_source as *mut ::core::ffi::c_char
                                                     as *mut ::core::ffi::c_void,
@@ -3703,12 +3703,12 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                         (*dbh).data_source = dsn;
                                         (*dbh).data_source_len = strlen(dsn);
                                         if php_zend_type_core::ptr_is_present(uid.is_null())
-                                            && should_quote_uid as ::core::ffi::c_int != 0
+                                            && php_zend_type_core::value_is_nonzero(should_quote_uid as ::core::ffi::c_int)
                                         {
                                             _efree(uid as *mut ::core::ffi::c_void);
                                         }
                                         if php_zend_type_core::ptr_is_present(pwd.is_null())
-                                            && should_quote_pwd as ::core::ffi::c_int != 0
+                                            && php_zend_type_core::value_is_nonzero(should_quote_pwd as ::core::ffi::c_int)
                                         {
                                             _efree(pwd as *mut ::core::ffi::c_void);
                                         }

@@ -2089,7 +2089,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2121,8 +2121,8 @@ unsafe extern "C" fn zend_parse_arg_iterable(
         *dest = arg;
         return 1 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2144,7 +2144,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2153,7 +2153,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2480,7 +2480,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2672,7 +2672,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -2683,7 +2683,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
         if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -2726,7 +2726,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn spl_recursive_it_valid_ex(
         }
         level -= 1;
     }
-    if php_zend_type_core::ptr_is_present((*object).endIteration.is_null()) && (*object).in_iteration as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*object).endIteration.is_null()) && php_zend_type_core::value_is_nonzero((*object).in_iteration as ::core::ffi::c_int) {
         zend_call_method_with_0_params(
             (*zthis).value.obj as *mut zend_object,
             (*object).ce,
@@ -7621,7 +7621,7 @@ pub unsafe extern "C" fn zim_CachingIterator_offsetSet(
         return;
     }
     let mut _pz: *mut zval = value;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     zend_symtable_update(
@@ -8880,7 +8880,7 @@ unsafe extern "C" fn spl_iterator_to_array_apply(
         zval_ptr_dtor(&raw mut key);
     } else {
         let mut _pz: *mut zval = data;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         add_next_index_zval(return_value, data);
@@ -8904,7 +8904,7 @@ unsafe extern "C" fn spl_iterator_to_values_apply(
         return ZEND_HASH_APPLY_STOP;
     }
     let mut _pz: *mut zval = data;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     add_next_index_zval(return_value, data);
@@ -9048,7 +9048,7 @@ pub unsafe extern "C" fn zif_iterator_to_array(
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     spl_iterator_apply(
         obj,
-        if use_keys as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(use_keys as ::core::ffi::c_int) {
             Some(
                 spl_iterator_to_array_apply
                     as unsafe extern "C" fn(
@@ -9188,7 +9188,7 @@ unsafe extern "C" fn spl_iterator_func_apply(
         ::core::ptr::null_mut::<zval>(),
         (*apply_info).params_ht,
     );
-    result = if zend_is_true(&raw mut retval) as ::core::ffi::c_int != 0 {
+    result = if php_zend_type_core::value_is_nonzero(zend_is_true(&raw mut retval) as ::core::ffi::c_int) {
         ZEND_HASH_APPLY_KEEP
     } else {
         ZEND_HASH_APPLY_STOP

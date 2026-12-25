@@ -1338,7 +1338,7 @@ unsafe extern "C" fn xbuf_format_converter(
                         zval_get_tmp_string(zvp as *mut zval, &raw mut tmp_str);
                     s_len = (*str).len;
                     s = &raw mut (*str).val as *mut ::core::ffi::c_char;
-                    if adjust_precision as ::core::ffi::c_int != 0 && (precision as size_t) < s_len
+                    if php_zend_type_core::value_is_nonzero(adjust_precision as ::core::ffi::c_int) && (precision as size_t) < s_len
                     {
                         s_len = precision as size_t;
                     }
@@ -1348,7 +1348,7 @@ unsafe extern "C" fn xbuf_format_converter(
                     let mut str_0: *mut zend_string = ap.arg::<*mut zend_string>();
                     s_len = (*str_0).len;
                     s = &raw mut (*str_0).val as *mut ::core::ffi::c_char;
-                    if adjust_precision as ::core::ffi::c_int != 0 && (precision as size_t) < s_len
+                    if php_zend_type_core::value_is_nonzero(adjust_precision as ::core::ffi::c_int) && (precision as size_t) < s_len
                     {
                         s_len = precision as size_t;
                     }
@@ -1548,7 +1548,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                             && *s as ::core::ffi::c_int != '0' as i32
                         {
                             s = s.offset(-1);
@@ -1595,7 +1595,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                             && *s as ::core::ffi::c_int != '0' as i32
                         {
                             s = s.offset(-1);
@@ -1642,7 +1642,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                             && *s as ::core::ffi::c_int != '0' as i32
                         {
                             s = s.offset(-1);
@@ -1689,7 +1689,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                             && *s as ::core::ffi::c_int != '0' as i32
                         {
                             s = s.offset(-1);
@@ -1736,7 +1736,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                             && *s as ::core::ffi::c_int != '0' as i32
                         {
                             s = s.offset(-1);
@@ -1783,7 +1783,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                             && *s as ::core::ffi::c_int != '0' as i32
                         {
                             s = s.offset(-1);
@@ -1835,7 +1835,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -1882,7 +1882,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -1976,7 +1976,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
+                        if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2106,7 +2106,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 fp_num = ap.arg_long_double();
                             }
                         }
-                        if fp_num.is_nan() as i32 != 0 {
+                        if php_zend_type_core::value_is_nonzero(fp_num.is_nan() as i32) {
                             s = b"nan\0" as *const u8 as *const ::core::ffi::c_char
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 fp_num = ap.arg_long_double();
                             }
                         }
-                        if fp_num.is_nan() as i32 != 0 {
+                        if php_zend_type_core::value_is_nonzero(fp_num.is_nan() as i32) {
                             s = b"nan\0" as *const u8 as *const ::core::ffi::c_char
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
@@ -2241,7 +2241,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 fp_num = ap.arg_long_double();
                             }
                         }
-                        if fp_num.is_nan() as i32 != 0 {
+                        if php_zend_type_core::value_is_nonzero(fp_num.is_nan() as i32) {
                             s = b"NAN\0" as *const u8 as *const ::core::ffi::c_char
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
@@ -2304,7 +2304,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 prefix_char = ' ' as i32 as ::core::ffi::c_char;
                             }
                             s_len = strlen(s);
-                            if alternate_form as ::core::ffi::c_int != 0
+                            if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                                 && strchr(s, '.' as i32).is_null()
                             {
                                 let fresh7 = s_len;
@@ -2324,7 +2324,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 fp_num = ap.arg_long_double();
                             }
                         }
-                        if fp_num.is_nan() as i32 != 0 {
+                        if php_zend_type_core::value_is_nonzero(fp_num.is_nan() as i32) {
                             s = b"NAN\0" as *const u8 as *const ::core::ffi::c_char
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
@@ -2387,7 +2387,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 prefix_char = ' ' as i32 as ::core::ffi::c_char;
                             }
                             s_len = strlen(s);
-                            if alternate_form as ::core::ffi::c_int != 0
+                            if php_zend_type_core::value_is_nonzero(alternate_form as ::core::ffi::c_int)
                                 && strchr(s, '.' as i32).is_null()
                             {
                                 let fresh7 = s_len;
@@ -2421,7 +2421,7 @@ unsafe extern "C" fn xbuf_format_converter(
                     current_block = 7348614267943210136;
                 }
                 110 => {
-                    *ap.arg::<*mut ::core::ffi::c_int>() = if is_char as ::core::ffi::c_int != 0 {
+                    *ap.arg::<*mut ::core::ffi::c_int>() = if php_zend_type_core::value_is_nonzero(is_char as ::core::ffi::c_int) {
                         (*(xbuf as *mut smart_string)).len as ::core::ffi::c_int
                     } else {
                         (*(*(xbuf as *mut smart_str)).s).len as ::core::ffi::c_int
@@ -2691,7 +2691,7 @@ unsafe extern "C" fn xbuf_format_converter(
                         *s = prefix_char;
                         s_len = s_len.wrapping_add(1);
                     }
-                    if adjust_width as ::core::ffi::c_int != 0
+                    if php_zend_type_core::value_is_nonzero(adjust_width as ::core::ffi::c_int)
                         && adjust as ::core::ffi::c_uint
                             == RIGHT as ::core::ffi::c_int as ::core::ffi::c_uint
                         && min_width as size_t > s_len
@@ -2758,7 +2758,7 @@ unsafe extern "C" fn xbuf_format_converter(
                     } else {
                         smart_str_appendl(xbuf as *mut smart_str, s, s_len);
                     }
-                    if adjust_width as ::core::ffi::c_int != 0
+                    if php_zend_type_core::value_is_nonzero(adjust_width as ::core::ffi::c_int)
                         && adjust as ::core::ffi::c_uint
                             == LEFT as ::core::ffi::c_int as ::core::ffi::c_uint
                         && min_width as size_t > s_len

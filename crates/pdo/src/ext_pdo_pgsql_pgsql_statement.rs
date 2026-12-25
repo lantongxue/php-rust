@@ -2272,7 +2272,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2281,7 +2281,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2604,7 +2604,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2628,7 +2628,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -2639,7 +2639,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2887,7 +2887,7 @@ unsafe extern "C" fn pgsql_stmt_finish(
     mut fin_mode: ::core::ffi::c_int,
 ) {
     let mut H: *mut pdo_pgsql_db_handle = (*S).H;
-    if (*S).is_running_unbuffered as ::core::ffi::c_int != 0 && (*H).running_stmt == S
+    if php_zend_type_core::value_is_nonzero((*S).is_running_unbuffered as ::core::ffi::c_int) && (*H).running_stmt == S
         && php_zend_type_core::ptr_is_present((*S).result.is_null()) && php_zend_type_core::flags_any_set(fin_mode, FIN_ABORT)
     {
         let mut cancel: *mut PGcancel = PQgetCancel((*H).server);
@@ -2903,7 +2903,7 @@ unsafe extern "C" fn pgsql_stmt_finish(
         PQclear((*S).result);
         (*S).result = ::core::ptr::null_mut::<PGresult>();
     }
-    if (*S).is_running_unbuffered as ::core::ffi::c_int != 0 && (*H).running_stmt == S {
+    if php_zend_type_core::value_is_nonzero((*S).is_running_unbuffered as ::core::ffi::c_int) && (*H).running_stmt == S {
         loop {
             (*S).result = PQgetResult((*H).server);
             if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
@@ -2958,7 +2958,7 @@ unsafe extern "C" fn pgsql_stmt_finish(
         }
         (*S).is_running_unbuffered = false_0 != 0;
     }
-    if php_zend_type_core::ptr_is_present((*S).stmt_name.is_null()) && (*S).is_prepared as ::core::ffi::c_int != 0
+    if php_zend_type_core::ptr_is_present((*S).stmt_name.is_null()) && php_zend_type_core::value_is_nonzero((*S).is_prepared as ::core::ffi::c_int)
         && php_zend_type_core::flags_any_set(fin_mode, FIN_CLOSE)
     {
         let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
@@ -2988,13 +2988,13 @@ unsafe extern "C" fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::
     pgsql_stmt_finish(
         S,
         FIN_DISCARD
-            | (if server_obj_usable as ::core::ffi::c_int != 0 {
+            | (if php_zend_type_core::value_is_nonzero(server_obj_usable as ::core::ffi::c_int) {
                 FIN_CLOSE | FIN_ABORT
             } else {
                 0 as ::core::ffi::c_int
             }),
     );
-    if (server_obj_usable as ::core::ffi::c_int != 0
+    if (php_zend_type_core::value_is_nonzero(server_obj_usable as ::core::ffi::c_int)
         || php_zend_type_core::ptr_is_absent((*stmt).database_object_handle.is_null())) && (*(*S).H).running_stmt == S
     {
         (*(*S).H).running_stmt = ::core::ptr::null_mut::<pdo_pgsql_stmt>();
@@ -3024,8 +3024,8 @@ unsafe extern "C" fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::
         (*S).query = ::core::ptr::null_mut::<zend_string>();
     }
     if php_zend_type_core::ptr_is_present((*S).cursor_name.is_null()) {
-        if (*S).is_cursor_declared as ::core::ffi::c_int != 0
-            && server_obj_usable as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero((*S).is_cursor_declared as ::core::ffi::c_int)
+            && php_zend_type_core::value_is_nonzero(server_obj_usable as ::core::ffi::c_int)
         {
             let mut H: *mut pdo_pgsql_db_handle = (*S).H;
             let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3068,7 +3068,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
     let mut in_trans: bool = (*(*(*stmt).dbh).methods)
         .in_transaction
         .expect("non-null function pointer")((*stmt).dbh);
-    if (*S).is_unbuffered as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*H).running_stmt.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*S).is_unbuffered as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*H).running_stmt.is_null()) {
         pgsql_stmt_finish((*H).running_stmt, FIN_CLOSE);
         (*H).running_stmt = ::core::ptr::null_mut::<pdo_pgsql_stmt>();
     }
@@ -3332,7 +3332,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
     } else {
         (*stmt).row_count = PQntuples((*S).result) as zend_long;
     }
-    if in_trans as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(in_trans as ::core::ffi::c_int)
         && !(*(*(*stmt).dbh).methods)
             .in_transaction
             .expect("non-null function pointer")((*stmt).dbh)
@@ -3728,7 +3728,7 @@ unsafe extern "C" fn pgsql_stmt_fetch(
             return 0 as ::core::ffi::c_int
         }
     } else {
-        if (*S).is_running_unbuffered as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero((*S).is_running_unbuffered as ::core::ffi::c_int)
             && (*(*S).H).running_stmt == S
             && (*S).current_row as zend_long >= (*stmt).row_count
         {

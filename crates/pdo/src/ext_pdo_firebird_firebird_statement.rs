@@ -2321,7 +2321,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2653,7 +2653,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2677,7 +2677,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -2688,7 +2688,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -2718,7 +2718,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2815,7 +2815,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -3008,7 +3008,7 @@ unsafe extern "C" fn pdo_firebird_stmt_dtor(
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut result: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    if php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int)
         && isc_dsql_free_statement(
             &raw mut (*(*S).H).isc_status as *mut ISC_STATUS,
             &raw mut (*S).stmt,
@@ -3122,7 +3122,7 @@ unsafe extern "C" fn pdo_firebird_stmt_execute(
     ];
     let mut result: [::core::ffi::c_char; 64] = [0; 64];
     if !((*(&raw mut (*S).name as *mut ::core::ffi::c_char) as ::core::ffi::c_int != 0
-        || (*S).cursor_open() as ::core::ffi::c_int != 0)
+        || php_zend_type_core::value_is_nonzero((*S).cursor_open() as ::core::ffi::c_int))
         && isc_dsql_free_statement(
             &raw mut (*H).isc_status as *mut ISC_STATUS,
             &raw mut (*S).stmt,
@@ -3235,7 +3235,7 @@ unsafe extern "C" fn pdo_firebird_stmt_execute(
                                             as *mut ::core::ffi::c_char,
                                         2 as ::core::ffi::c_short,
                                     ) as ::core::ffi::c_short;
-                                    if len as ::core::ffi::c_int != 1 as ::core::ffi::c_int
+                                    if php_zend_type_core::value_is_not_one(len as ::core::ffi::c_int)
                                         && len as ::core::ffi::c_int != 2 as ::core::ffi::c_int
                                         && len as ::core::ffi::c_int != 4 as ::core::ffi::c_int
                                     {
@@ -3291,7 +3291,7 @@ unsafe extern "C" fn pdo_firebird_stmt_execute(
                                 as ::core::ffi::c_char;
                             (*S)
                                 .set_cursor_open(
-                                    ((*S).out_sqlda.sqln as ::core::ffi::c_int != 0
+                                    (php_zend_type_core::value_is_nonzero((*S).out_sqlda.sqln as ::core::ffi::c_int)
                                         && (*S).statement_type() as ::core::ffi::c_int
                                             != isc_info_sql_stmt_exec_procedure) as ::core::ffi::c_int
                                         as ::core::ffi::c_uint as ::core::ffi::c_uint,
@@ -3390,7 +3390,7 @@ unsafe extern "C" fn pdo_firebird_stmt_describe(
             as ISC_SHORT;
     }
     colname_len = if (*(*S).H).fetch_table_names() as ::core::ffi::c_int != 0
-        && (*var).relname_length as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*var).relname_length as ::core::ffi::c_int)
     {
         (*var).aliasname_length as ::core::ffi::c_int
             + (*var).relname_length as ::core::ffi::c_int + 1 as ::core::ffi::c_int
@@ -4101,7 +4101,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
             while i < (*sqlda).sqld as ::core::ffi::c_int {
                 let mut var_0: *mut XSQLVAR = (&raw mut (*sqlda).sqlvar as *mut XSQLVAR)
                     .offset(i as isize) as *mut XSQLVAR;
-                if (*var_0).aliasname_length as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero((*var_0).aliasname_length as ::core::ffi::c_int)
                     && strncasecmp(
                         &raw mut (*(*param).name).val as *mut ::core::ffi::c_char,
                         &raw mut (*var_0).aliasname as *mut ISC_SCHAR,
@@ -4111,7 +4111,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                             (*var_0).aliasname_length as size_t
                         }),
                     ) == 0
-                    || (*var_0).sqlname_length as ::core::ffi::c_int != 0
+                    || php_zend_type_core::value_is_nonzero((*var_0).sqlname_length as ::core::ffi::c_int)
                         && strncasecmp(
                             &raw mut (*(*param).name).val as *mut ::core::ffi::c_char,
                             &raw mut (*var_0).sqlname as *mut ISC_SCHAR,
@@ -4904,7 +4904,7 @@ unsafe extern "C" fn pdo_firebird_stmt_cursor_closer(
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     if (*(&raw mut (*S).name as *mut ::core::ffi::c_char) as ::core::ffi::c_int != 0
-        || (*S).cursor_open() as ::core::ffi::c_int != 0)
+        || php_zend_type_core::value_is_nonzero((*S).cursor_open() as ::core::ffi::c_int))
         && isc_dsql_free_statement(
             &raw mut (*(*S).H).isc_status as *mut ISC_STATUS,
             &raw mut (*S).stmt,

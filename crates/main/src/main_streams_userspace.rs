@@ -1957,7 +1957,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1966,7 +1966,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2293,7 +2293,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2807,7 +2807,7 @@ unsafe extern "C" fn user_wrapper_opener(
             zval_ptr_dtor(
                 (&raw mut args as *mut zval).offset(3 as ::core::ffi::c_int as isize) as *mut zval,
             );
-        } else if (zval_get_type(&raw mut zretval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        } else if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut zretval) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -3356,7 +3356,7 @@ unsafe extern "C" fn php_userstreamop_read(
         &raw mut args as *mut zval,
     );
     zend_string_release_ex(func_name as *mut zend_string, false_0 != 0);
-    if !((zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if !((php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0)
     {
@@ -3502,7 +3502,7 @@ unsafe extern "C" fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::co
     let mut ret: ::core::ffi::c_int = if call_result as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
         && zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF
-        && zend_is_true(&raw mut retval) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(zend_is_true(&raw mut retval) as ::core::ffi::c_int)
     {
         0 as ::core::ffi::c_int
     } else {
@@ -3559,7 +3559,7 @@ unsafe extern "C" fn php_userstreamop_seek(
     } else {
         if call_result as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
             && zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF
-            && zend_is_true(&raw mut retval) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_is_true(&raw mut retval) as ::core::ffi::c_int)
         {
             ret = 0 as ::core::ffi::c_int;
         } else {
@@ -3759,7 +3759,7 @@ unsafe extern "C" fn php_userstreamop_stat(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn user_stream_set_check_liveliness(
         );
         return PHP_STREAM_OPTION_RETURN_ERR;
     }
-    if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -3899,7 +3899,7 @@ unsafe extern "C" fn user_stream_set_locking(
         );
         return PHP_STREAM_OPTION_RETURN_ERR;
     }
-    if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -3950,7 +3950,7 @@ unsafe extern "C" fn user_stream_set_truncation(
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         );
         zval_ptr_dtor(&raw mut zstr);
-        return if is_callable as ::core::ffi::c_int != 0 {
+        return if php_zend_type_core::value_is_nonzero(is_callable as ::core::ffi::c_int) {
             PHP_STREAM_OPTION_RETURN_OK
         } else {
             PHP_STREAM_OPTION_RETURN_ERR
@@ -3998,7 +3998,7 @@ unsafe extern "C" fn user_stream_set_truncation(
         );
         return PHP_STREAM_OPTION_RETURN_ERR;
     }
-    if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -4101,7 +4101,7 @@ unsafe extern "C" fn user_stream_set_option(
         );
         return PHP_STREAM_OPTION_RETURN_ERR;
     }
-    if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -4654,7 +4654,7 @@ unsafe extern "C" fn user_wrapper_stat_url(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if (zval_get_type(&raw mut zretval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut zretval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -4711,7 +4711,7 @@ unsafe extern "C" fn php_userstreamop_readdir(
         );
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
-    if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+    if (php_zend_type_core::value_is_zero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {

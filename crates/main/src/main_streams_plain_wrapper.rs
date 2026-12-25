@@ -1842,7 +1842,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1851,7 +1851,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2178,7 +2178,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2898,7 +2898,7 @@ unsafe extern "C" fn php_stdiop_close(
         (*data).file = ::core::ptr::null_mut::<FILE>();
         (*data).fd = -(1 as ::core::ffi::c_int);
     }
-    if (*stream).is_persistent() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero((*stream).is_persistent() as ::core::ffi::c_int) {
         free(data as *mut ::core::ffi::c_void);
     } else {
         _efree(data as *mut ::core::ffi::c_void);
@@ -4393,7 +4393,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
     if php_zend_type_core::ptr_is_absent(path.is_null()) || *path == 0 {
         return _php_stream_fopen(filename, mode, opened_path, options);
     }
-    if zend_is_executing() as ::core::ffi::c_int != 0 && {
+    if php_zend_type_core::value_is_nonzero(zend_is_executing() as ::core::ffi::c_int) && {
         exec_filename = zend_get_executed_filename_ex();
         php_zend_type_core::ptr_is_present(exec_filename.is_null())
     } {
@@ -4676,7 +4676,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
         pathbuf = _estrdup(path);
     }
     ptr = pathbuf;
-    while php_zend_type_core::ptr_is_present(ptr.is_null()) && *ptr as ::core::ffi::c_int != 0 {
+    while php_zend_type_core::ptr_is_present(ptr.is_null()) && php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int) {
         end = strchr(ptr, DEFAULT_DIR_SEPARATOR);
         if php_zend_type_core::ptr_is_present(end.is_null()) {
             *end = '\0' as i32 as ::core::ffi::c_char;

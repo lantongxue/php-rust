@@ -2162,7 +2162,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2498,7 +2498,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2519,7 +2519,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -2530,7 +2530,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2785,7 +2785,7 @@ unsafe extern "C" fn zend_symtable_str_exists(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -3050,7 +3050,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    var_orig = (if use_heap as ::core::ffi::c_int != 0 {
+    var_orig = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if var_len.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
@@ -3385,7 +3385,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                 == core_globals.http_globals[2 as ::core::ffi::c_int as usize]
                     .value
                     .arr
-            && zend_symtable_str_exists(symtable1, index, index_len) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_symtable_str_exists(symtable1, index, index_len) as ::core::ffi::c_int)
         {
             zval_ptr_dtor_nogc(val as *mut zval);
         } else if _zend_handle_numeric_str(index, index_len, &raw mut idx) {
@@ -11893,7 +11893,7 @@ pub unsafe extern "C" fn php_default_treat_data(
     }
     if arg == PARSE_GET {
         c_var = sapi_globals.request_info.query_string;
-        if php_zend_type_core::ptr_is_present(c_var.is_null()) && *c_var as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
             res = _estrdup(c_var);
             free_buffer = 1 as ::core::ffi::c_int;
         } else {
@@ -11901,7 +11901,7 @@ pub unsafe extern "C" fn php_default_treat_data(
         }
     } else if arg == PARSE_COOKIE {
         c_var = sapi_globals.request_info.cookie_data;
-        if php_zend_type_core::ptr_is_present(c_var.is_null()) && *c_var as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
             res = _estrdup(c_var);
             free_buffer = 1 as ::core::ffi::c_int;
         } else {
@@ -12133,7 +12133,7 @@ pub unsafe extern "C" fn php_build_argv(
             }
             i += 1;
         }
-    } else if php_zend_type_core::ptr_is_present(s.is_null()) && *s as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::ptr_is_present(s.is_null()) && php_zend_type_core::value_is_nonzero(*s as ::core::ffi::c_int) {
         loop {
             let mut space: *const ::core::ffi::c_char = strchr(s, '+' as i32);
             let mut __z_1: *mut zval = &raw mut tmp;
@@ -12330,7 +12330,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -12349,7 +12349,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                 || zval_get_type(dest_entry) as ::core::ffi::c_int != IS_ARRAY
             {
                 let mut _pz: *mut zval = src_entry;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
                 if php_zend_type_core::ptr_is_present(string_key.is_null()) {
@@ -12368,7 +12368,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                         );
                     } else {
                         let mut _pz_0: *mut zval = src_entry;
-                        if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                        if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
                         {
                             zval_delref_p(_pz_0 as *mut zval);
                         }
@@ -12775,7 +12775,7 @@ unsafe extern "C" fn php_auto_globals_create_request(mut name: *mut zend_string)
     } else {
         p = core_globals.variables_order;
     }
-    while php_zend_type_core::ptr_is_present(p.is_null()) && *p as ::core::ffi::c_int != 0 {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int) {
         match *p as ::core::ffi::c_int {
             103 | 71 => {
                 if _gpc_flags[0 as ::core::ffi::c_int as usize] == 0 {
@@ -12856,7 +12856,7 @@ pub unsafe extern "C" fn php_startup_auto_globals() {
     zend_register_auto_global(
         *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
             as *mut zend_string,
-        core_globals.auto_globals_jit as ::core::ffi::c_int != 0
+        php_zend_type_core::value_is_nonzero(core_globals.auto_globals_jit as ::core::ffi::c_int)
             && (php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) || !core_globals.register_argc_argv),
         Some(php_auto_globals_create_server as unsafe extern "C" fn(*mut zend_string) -> bool),
     );

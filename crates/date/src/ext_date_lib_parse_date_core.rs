@@ -10088,7 +10088,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
     (*in_0.time).is_localtime = 0 as ::core::ffi::c_uint;
     (*in_0.time).zone_type = 0 as ::core::ffi::c_uint;
     let mut current_block_192: u64;
-    while *fptr as ::core::ffi::c_int != 0 && *ptr as ::core::ffi::c_int != 0 {
+    while php_zend_type_core::value_is_nonzero(*fptr as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int) {
         begin = ptr;
         if php_zend_type_core::value_is_nonzero(prefix_char) {
             current_block_192 = 5948590327928692120;
@@ -10099,7 +10099,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
             5948590327928692120 => {
                 if !prefix_found
                     && *fptr as ::core::ffi::c_int != prefix_char as ::core::ffi::c_int
-                    || prefix_found as ::core::ffi::c_int != 0
+                    || php_zend_type_core::value_is_nonzero(prefix_found as ::core::ffi::c_int)
                         && *fptr as ::core::ffi::c_int
                             == prefix_char as ::core::ffi::c_int
                 {
@@ -11520,7 +11520,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
     match current_block_209 {
         12691661418490471423 => {
             let mut done: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            while *fptr as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(done) {
+            while php_zend_type_core::value_is_nonzero(*fptr as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(done) {
                 let mut current_block_204: u64;
                 match timelib_lookup_format(*fptr, format_map) as ::core::ffi::c_uint {
                     23 => {

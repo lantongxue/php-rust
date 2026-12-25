@@ -179,7 +179,7 @@ pub unsafe extern "C" fn pdo_pgsql_scanner(
             cursor = cursor.offset(1);
             (*s).ptr = cursor;
             yych = *(*s).ptr as ::core::ffi::c_uchar;
-            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                 current_block = 8052884711265326548;
             } else {
                 loop {
@@ -496,7 +496,7 @@ pub unsafe extern "C" fn pdo_pgsql_scanner(
                                     }
                                 }
                                 yych = *cursor as ::core::ffi::c_uchar;
-                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                     current_block = 11292135280016145212;
                                     break;
                                 }

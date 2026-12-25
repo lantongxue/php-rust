@@ -2743,7 +2743,7 @@ pub unsafe extern "C" fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
     );
     printf(
         b"BC:                %s\n\0" as *const u8 as *const ::core::ffi::c_char,
-        if (*tz).bc as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*tz).bc as ::core::ffi::c_int) {
             b"no\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char

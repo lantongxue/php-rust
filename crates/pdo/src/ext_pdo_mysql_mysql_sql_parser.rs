@@ -65,7 +65,7 @@ pub unsafe extern "C" fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core:
                                 }
                             }
                             yych = *cursor as ::core::ffi::c_uchar;
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 7113281703736369047;
                                 break;
                             }
@@ -102,7 +102,7 @@ pub unsafe extern "C" fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core:
             cursor = cursor.offset(1);
             (*s).ptr = cursor;
             yych = *(*s).ptr as ::core::ffi::c_uchar;
-            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                 current_block = 2967194142463718516;
             } else {
                 loop {
@@ -139,7 +139,7 @@ pub unsafe extern "C" fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core:
                                 }
                             }
                             yych = *cursor as ::core::ffi::c_uchar;
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 7113281703736369047;
                                 break;
                             }
@@ -381,7 +381,7 @@ pub unsafe extern "C" fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core:
             cursor = cursor.offset(1);
             (*s).ptr = cursor;
             yych = *(*s).ptr as ::core::ffi::c_uchar;
-            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                 current_block = 2967194142463718516;
             } else {
                 loop {

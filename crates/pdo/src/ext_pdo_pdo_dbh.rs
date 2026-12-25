@@ -2623,7 +2623,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2658,7 +2658,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2690,7 +2690,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2711,14 +2711,14 @@ unsafe extern "C" fn zend_parse_arg_array(
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        || or_object as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2734,8 +2734,8 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2750,7 +2750,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2759,7 +2759,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3086,7 +3086,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3316,7 +3316,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
         if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -3346,7 +3346,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
@@ -3890,13 +3890,13 @@ unsafe extern "C" fn create_driver_specific_pdo_object(
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
             ce = (*_z).value.ptr as *mut zend_class_entry;
             if called_scope != pdo_dbh_ce
-                && instanceof_function(called_scope, ce) as ::core::ffi::c_int != 0
+                && php_zend_type_core::value_is_nonzero(instanceof_function(called_scope, ce) as ::core::ffi::c_int)
             {
                 ce_based_on_called_object = called_scope;
                 break;
@@ -4500,13 +4500,13 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
     }
     if php_zend_type_core::value_is_nonzero(call_factory) {
         (*dbh).data_source_len = strlen(colon.offset(1 as ::core::ffi::c_int as isize));
-        (*dbh).data_source = (if is_persistent as ::core::ffi::c_int != 0 {
+        (*dbh).data_source = (if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) {
             __zend_strdup(colon.offset(1 as ::core::ffi::c_int as isize))
         } else {
             _estrdup(colon.offset(1 as ::core::ffi::c_int as isize))
         }) as *const ::core::ffi::c_char;
         (*dbh).username = if php_zend_type_core::ptr_is_present(username.is_null()) {
-            if is_persistent as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) {
                 __zend_strdup(username)
             } else {
                 _estrdup(username)
@@ -4515,7 +4515,7 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
             ::core::ptr::null_mut::<::core::ffi::c_char>()
         };
         (*dbh).password = if php_zend_type_core::ptr_is_present(password.is_null()) {
-            if is_persistent as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) {
                 __zend_strdup(password)
             } else {
                 _estrdup(password)
@@ -4627,7 +4627,7 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -5187,7 +5187,7 @@ pub unsafe extern "C" fn zim_PDO_inTransaction(
         );
         return;
     }
-    (*return_value).u1.type_info = (if pdo_is_in_transaction(dbh) as ::core::ffi::c_int != 0 {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(pdo_is_in_transaction(dbh) as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -5603,7 +5603,7 @@ pub unsafe extern "C" fn zim_PDO_setAttribute(
         return;
     }
     (*return_value).u1.type_info =
-        (if pdo_dbh_attribute_set(dbh, attr, value, 2 as uint32_t) as ::core::ffi::c_int != 0 {
+        (if php_zend_type_core::value_is_nonzero(pdo_dbh_attribute_set(dbh, attr, value, 2 as uint32_t) as ::core::ffi::c_int) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -5702,7 +5702,7 @@ pub unsafe extern "C" fn zim_PDO_getAttribute(
     }
     match attr {
         12 => {
-            (*return_value).u1.type_info = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -5760,7 +5760,7 @@ pub unsafe extern "C" fn zim_PDO_getAttribute(
                 == IS_UNDEF)
             {
                 let mut _pz: *mut zval = &raw mut (*dbh).def_stmt_ctor_args;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
                 add_next_index_zval(return_value, &raw mut (*dbh).def_stmt_ctor_args);
@@ -5774,7 +5774,7 @@ pub unsafe extern "C" fn zim_PDO_getAttribute(
             return;
         }
         17 => {
-            (*return_value).u1.type_info = (if (*dbh).stringify() as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*dbh).stringify() as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -6270,7 +6270,7 @@ pub unsafe extern "C" fn zim_PDO_query(
             PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
             ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
         );
-        if fetch_mode_is_null as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(fetch_mode_is_null as ::core::ffi::c_int)
             || pdo_stmt_setup_fetch_mode(stmt, fetch_mode, 2 as uint32_t, args, num_args)
                 as ::core::ffi::c_int
                 != 0
@@ -6537,7 +6537,7 @@ pub unsafe extern "C" fn zim_PDO_getAvailableDrivers(
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -6683,7 +6683,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
     if php_zend_type_core::ptr_is_absent(funcs.is_null()) {
         return false_0 != 0;
     }
-    (*dbh).cls_methods[kind as usize] = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+    (*dbh).cls_methods[kind as usize] = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<HashTable>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -6757,7 +6757,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
     _zend_hash_init(
         (*dbh).cls_methods[kind as usize],
         8 as uint32_t,
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             Some(cls_method_pdtor as unsafe extern "C" fn(*mut zval) -> ())
         } else {
             Some(cls_method_dtor as unsafe extern "C" fn(*mut zval) -> ())
@@ -6781,7 +6781,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
         func.scope = pdo_dbh_ce;
         func.prototype = ::core::ptr::null_mut::<zend_function>();
         func.run_time_cache__ptr = (if php_zend_type_core::value_is_nonzero(rt_cache_size) {
-            if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 __zend_calloc(rt_cache_size, 1 as size_t)
             } else {
                 _ecalloc(rt_cache_size, 1 as size_t)
@@ -6919,7 +6919,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
             }
         }
         if php_zend_type_core::ptr_is_present(new_name.is_null()) {
-            let mut flags: uint32_t = (if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            let mut flags: uint32_t = (if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 ZEND_ATTRIBUTE_PERSISTENT
             } else {
                 0 as ::core::ffi::c_int
@@ -7131,28 +7131,28 @@ unsafe extern "C" fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool
         (*(*dbh).methods).closer.expect("non-null function pointer")(dbh);
     }
     if php_zend_type_core::ptr_is_present((*dbh).data_source.is_null()) {
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free((*dbh).data_source as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
         } else {
             _efree((*dbh).data_source as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
         };
     }
     if php_zend_type_core::ptr_is_present((*dbh).username.is_null()) {
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free((*dbh).username as *mut ::core::ffi::c_void);
         } else {
             _efree((*dbh).username as *mut ::core::ffi::c_void);
         };
     }
     if php_zend_type_core::ptr_is_present((*dbh).password.is_null()) {
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free((*dbh).password as *mut ::core::ffi::c_void);
         } else {
             _efree((*dbh).password as *mut ::core::ffi::c_void);
         };
     }
     if php_zend_type_core::ptr_is_present((*dbh).persistent_id.is_null()) {
-        if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
             free((*dbh).persistent_id as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
         } else {
             _efree((*dbh).persistent_id as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
@@ -7165,7 +7165,7 @@ unsafe extern "C" fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool
     while i < PDO_DBH_DRIVER_METHOD_KIND__MAX as ::core::ffi::c_int {
         if !(*dbh).cls_methods[i as usize].is_null() {
             zend_hash_destroy((*dbh).cls_methods[i as usize]);
-            if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
                 free((*dbh).cls_methods[i as usize] as *mut ::core::ffi::c_void);
             } else {
                 _efree((*dbh).cls_methods[i as usize] as *mut ::core::ffi::c_void);
@@ -7173,7 +7173,7 @@ unsafe extern "C" fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool
         }
         i += 1;
     }
-    if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int) {
         free(dbh as *mut ::core::ffi::c_void);
     } else {
         _efree(dbh as *mut ::core::ffi::c_void);
@@ -7197,14 +7197,14 @@ unsafe extern "C" fn pdo_dbh_free_storage(mut std: *mut zend_object) {
         && php_zend_type_core::ptr_is_present((*dbh).methods.is_null())
         && (*(*dbh).methods).rollback.is_some()
         && (!(*dbh).is_persistent() || (*dbh).refcount <= 2 as uint32_t)
-        && pdo_is_in_transaction(dbh) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(pdo_is_in_transaction(dbh) as ::core::ffi::c_int)
     {
         (*(*dbh).methods)
             .rollback
             .expect("non-null function pointer")(dbh);
         (*dbh).set_in_txn((false_0 != 0) as bool);
     }
-    if (*dbh).is_persistent() as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*dbh).is_persistent() as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*dbh).methods.is_null())
         && (*(*dbh).methods).persistent_shutdown.is_some()
     {

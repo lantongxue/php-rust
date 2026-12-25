@@ -11857,7 +11857,7 @@ unsafe extern "C" fn timelib_scan_a(
                                             }
                                             match current_block {
                                                 7803544491586723306 => {
-                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                         current_block = 14121298445551721049;
                                                     } else {
                                                         current_block = 9657238515557273331;
@@ -51945,7 +51945,7 @@ unsafe extern "C" fn timelib_scan_a(
                         }
                     }
                     _ => {
-                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                             current_block = 6785046307972808603;
                             continue;
                         }
@@ -53956,7 +53956,7 @@ unsafe extern "C" fn timelib_scan_a(
                                 }
                                 match current_block {
                                     15681470879305511598 => {
-                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                             current_block = 8782509380118245723;
                                         } else {
                                             current_block = 1720301030112042385;
@@ -54544,7 +54544,7 @@ unsafe extern "C" fn timelib_scan_a(
                         }
                     }
                     _ => {
-                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                             current_block = 6785046307972808603;
                             continue;
                         }
@@ -56066,7 +56066,7 @@ unsafe extern "C" fn timelib_scan_a(
                                 }
                                 match current_block {
                                     16909368259799709259 => {
-                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                             current_block = 8782509380118245723;
                                         } else {
                                             current_block = 1720301030112042385;
@@ -56204,7 +56204,7 @@ unsafe extern "C" fn timelib_scan_a(
                                 }
                                 match current_block {
                                     11465033446346148790 => {
-                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                             current_block = 8782509380118245723;
                                         } else {
                                             current_block = 1720301030112042385;
@@ -56346,7 +56346,7 @@ unsafe extern "C" fn timelib_scan_a(
                                 }
                                 match current_block {
                                     11905651136702634942 => {
-                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                             current_block = 8782509380118245723;
                                         } else {
                                             current_block = 1720301030112042385;
@@ -59220,7 +59220,7 @@ unsafe extern "C" fn timelib_scan_a(
                 cursor = cursor.offset(1);
                 (*s).ptr = cursor;
                 yych = *(*s).ptr;
-                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                     current_block = 8782509380118245723;
                 } else {
                     current_block = 105321482903644873;

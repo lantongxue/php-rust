@@ -2321,7 +2321,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2653,7 +2653,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2677,7 +2677,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -2688,7 +2688,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -2718,7 +2718,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2804,7 +2804,7 @@ unsafe extern "C" fn zend_string_frealloc(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2816,7 +2816,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2976,7 +2976,7 @@ unsafe extern "C" fn odbc_free_out_buffer(mut el: *mut zval) {
 unsafe extern "C" fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null())
-        && php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int)
     {
         if (*stmt).executed() != 0 {
             SQLCloseCursor((*S).stmt as SQLHSTMT);
@@ -3161,7 +3161,7 @@ unsafe extern "C" fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     param = (*_z).value.ptr as *mut pdo_bound_param_data;
@@ -3649,7 +3649,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                         }
                         (*P).outbuf = (if 0 != 0 {
                             if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3657,7 +3657,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_8()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3665,7 +3665,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_16()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3673,7 +3673,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_24()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3681,7 +3681,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_32()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3689,7 +3689,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_40()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3697,7 +3697,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_48()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3705,7 +3705,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_56()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_64()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3721,7 +3721,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_80()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3729,7 +3729,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_96()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3737,7 +3737,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_112()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3745,7 +3745,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_128()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3753,7 +3753,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_160()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3761,7 +3761,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_192()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3769,7 +3769,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_224()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3777,7 +3777,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_256()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3785,7 +3785,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_320()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3793,7 +3793,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_384()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3801,7 +3801,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_448()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_512()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3817,7 +3817,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_640()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3825,7 +3825,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_768()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3833,7 +3833,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_896()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3841,7 +3841,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_1024()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3849,7 +3849,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_1280()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3857,7 +3857,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_1536()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3865,7 +3865,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_1792()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3873,7 +3873,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_2048()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3881,7 +3881,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_2560()
                             } else if (*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3889,7 +3889,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_3072()
                             } else if ((*P).len
-                                + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                     2 as ::core::ffi::c_int
                                 } else {
                                     1 as ::core::ffi::c_int
@@ -3897,7 +3897,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             {
                                 _emalloc_large(
                                     ((*P).len
-                                        + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                        + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                             2 as ::core::ffi::c_int
                                         } else {
                                             1 as ::core::ffi::c_int
@@ -3906,7 +3906,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                             } else {
                                 _emalloc_huge(
                                     ((*P).len
-                                        + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                        + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                             2 as ::core::ffi::c_int
                                         } else {
                                             1 as ::core::ffi::c_int
@@ -3916,7 +3916,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                         } else {
                             _emalloc(
                                 ((*P).len
-                                    + (if (*P).is_unicode() as ::core::ffi::c_int != 0 {
+                                    + (if php_zend_type_core::value_is_nonzero((*P).is_unicode() as ::core::ffi::c_int) {
                                         2 as ::core::ffi::c_int
                                     } else {
                                         1 as ::core::ffi::c_int
@@ -4970,7 +4970,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
         rc = SQLGetData(
             (*S).stmt as SQLHSTMT,
             (colno + 1 as ::core::ffi::c_int) as SQLUSMALLINT,
-            (if (*C).is_unicode() as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero((*C).is_unicode() as ::core::ffi::c_int) {
                 SQL_C_BINARY
             } else {
                 SQL_C_CHAR
@@ -5092,7 +5092,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                     rc = SQLGetData(
                         (*S).stmt as SQLHSTMT,
                         (colno + 1 as ::core::ffi::c_int) as SQLUSMALLINT,
-                        (if (*C).is_unicode() as ::core::ffi::c_int != 0 {
+                        (if php_zend_type_core::value_is_nonzero((*C).is_unicode() as ::core::ffi::c_int) {
                             SQL_C_BINARY
                         } else {
                             SQL_C_CHAR
@@ -5317,7 +5317,7 @@ unsafe extern "C" fn odbc_stmt_get_attr(
             return 0 as ::core::ffi::c_int;
         }
         1001 => {
-            (*val).u1.type_info = (if if (*S).assume_utf8() as ::core::ffi::c_int != 0 {
+            (*val).u1.type_info = (if if php_zend_type_core::value_is_nonzero((*S).assume_utf8() as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
