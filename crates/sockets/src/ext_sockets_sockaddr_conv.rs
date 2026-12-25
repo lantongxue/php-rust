@@ -1217,7 +1217,7 @@ pub unsafe extern "C" fn php_set_inet6_addr(
                 0 as ::core::ffi::c_int != 0,
             ) as ::core::ffi::c_int
         {
-            if lval > 0 as zend_long && lval as zend_ulong <= UINT_MAX as zend_ulong {
+            if php_zend_type_core::value_is_positive(lval) && lval as zend_ulong <= UINT_MAX as zend_ulong {
                 scope_id = lval as ::core::ffi::c_uint;
             }
         } else {

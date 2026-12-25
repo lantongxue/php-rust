@@ -2898,7 +2898,7 @@ pub unsafe extern "C" fn zif_finfo_open(
             .magic;
         *fresh2 = ::core::ptr::null_mut::<magic_set>();
     }
-    if file_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(file_len) {
         file = ::core::ptr::null_mut::<::core::ffi::c_char>();
         current_block = 8457315219000651999;
     } else if php_zend_type_core::ptr_is_present(file.is_null()) && *file as ::core::ffi::c_int != 0 {
@@ -3135,7 +3135,7 @@ pub unsafe extern "C" fn zif_finfo_file(
         (*self_0).value.obj as *mut zend_object,
     ))
         .magic;
-    if ((*path).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero((*path).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_argument_must_not_be_empty_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
                 == IS_OBJECT
@@ -3305,7 +3305,7 @@ pub unsafe extern "C" fn zif_mime_content_type(
     match zval_get_type(path_or_stream) as ::core::ffi::c_int {
         IS_STRING => {
             path = (*path_or_stream).value.str_0;
-            if ((*path).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if (php_zend_type_core::value_is_zero((*path).len)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 zend_argument_must_not_be_empty_error(1 as uint32_t);

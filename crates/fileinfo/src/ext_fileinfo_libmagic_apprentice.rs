@@ -2274,7 +2274,7 @@ unsafe extern "C" fn add_mlist(
     if php_zend_type_core::ptr_is_absent(ml.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    (*ml).map = (if idx == 0 as size_t {
+    (*ml).map = (if php_zend_type_core::value_is_zero(idx) {
         map
     } else {
         ::core::ptr::null_mut::<magic_map>()
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn apprentice_1(
     i = 0 as size_t;
     while i < MAGIC_SETS as size_t {
         if add_mlist((*ms).mlist[i as usize], map, i) == -(1 as ::core::ffi::c_int) {
-            if i == 0 as size_t {
+            if php_zend_type_core::value_is_zero(i) {
                 apprentice_unmap(map);
             } else {
                 mlist_free_all(ms);
@@ -2665,7 +2665,7 @@ unsafe extern "C" fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
         }
         p = p.offset(1);
     }
-    return if rv == 0 as size_t { 1 as size_t } else { rv };
+    return if php_zend_type_core::value_is_zero(rv) { 1 as size_t } else { rv };
 }
 unsafe extern "C" fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
     match type_0 {
@@ -2908,7 +2908,7 @@ pub unsafe extern "C" fn file_magic_strength(
             );
         }
     }
-    if val <= 0 as ssize_t {
+    if php_zend_type_core::value_is_nonpositive(val) {
         val = 1 as ssize_t;
     }
     if (*m).desc[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int == '\0' as i32 {
@@ -3210,7 +3210,7 @@ unsafe extern "C" fn load_1(
         {
             break;
         }
-        if !(len == 0 as size_t) {
+        if !(php_zend_type_core::value_is_zero(len)) {
             if *line.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                 == '\n' as i32
             {
@@ -3565,7 +3565,7 @@ unsafe extern "C" fn coalesce_entries(
         mentrycount = mentrycount.wrapping_add((*me.offset(i as isize)).cont_count);
         i = i.wrapping_add(1);
     }
-    if mentrycount == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(mentrycount) {
         *ma = ::core::ptr::null_mut::<magic>();
         *nma = 0 as uint32_t;
         return 0 as ::core::ffi::c_int;
@@ -4040,7 +4040,7 @@ unsafe extern "C" fn string_modifier_check(
     }
     match (*m).type_0 as ::core::ffi::c_int {
         FILE_BESTRING16 | FILE_LESTRING16 => {
-            if (*m)._u._s._flags != 0 as uint32_t {
+            if php_zend_type_core::value_is_nonzero((*m)._u._s._flags) {
                 file_magwarn(
                     ms,
                     b"no modifiers allowed for 16-bit strings\n\0" as *const u8
@@ -4061,7 +4061,7 @@ unsafe extern "C" fn string_modifier_check(
             }
         }
         FILE_SEARCH => {
-            if (*m)._u._s._count == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero((*m)._u._s._count) {
                 file_magwarn(
                     ms,
                     b"missing range; defaulting to %d\n\0" as *const u8
@@ -4323,7 +4323,7 @@ unsafe extern "C" fn parse_string_modifier(
                 have_range = 1 as ::core::ffi::c_int;
                 (*m)._u._s._count = strtoul(l, &raw mut t, 0 as ::core::ffi::c_int)
                     as uint32_t;
-                if (*m)._u._s._count == 0 as uint32_t {
+                if php_zend_type_core::value_is_zero((*m)._u._s._count) {
                     file_magwarn(
                         ms,
                         b"zero range\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4495,7 +4495,7 @@ unsafe extern "C" fn parse(
         l = l.offset(1);
         cont_level = cont_level.wrapping_add(1);
     }
-    if cont_level == 0 as uint32_t || cont_level > last_cont_level {
+    if php_zend_type_core::value_is_zero(cont_level) || cont_level > last_cont_level {
         if file_check_mem(ms, cont_level as ::core::ffi::c_uint)
             == -(1 as ::core::ffi::c_int)
         {
@@ -4503,7 +4503,7 @@ unsafe extern "C" fn parse(
         }
     }
     last_cont_level = cont_level;
-    if cont_level != 0 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(cont_level) {
         if php_zend_type_core::ptr_is_absent((*me).mp.is_null()) {
             file_magerror(
                 ms,
@@ -4512,7 +4512,7 @@ unsafe extern "C" fn parse(
             );
             return -(1 as ::core::ffi::c_int);
         }
-        if (*me).cont_count == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero((*me).cont_count) {
             file_magerror(
                 ms,
                 b"Continuations present with 0 count\0" as *const u8
@@ -4892,7 +4892,7 @@ unsafe extern "C" fn parse(
         }
         return -(1 as ::core::ffi::c_int);
     }
-    if (*m).type_0 as ::core::ffi::c_int == FILE_NAME && cont_level != 0 as uint32_t {
+    if (*m).type_0 as ::core::ffi::c_int == FILE_NAME && php_zend_type_core::value_is_nonzero(cont_level) {
         if (*ms).flags & MAGIC_CHECK != 0 {
             file_magwarn(
                 ms,
@@ -5246,7 +5246,7 @@ unsafe extern "C" fn parse_extra(
     let mut m: *mut magic = (*me)
         .mp
         .offset(
-            (if (*me).cont_count == 0 as uint32_t {
+            (if php_zend_type_core::value_is_zero((*me).cont_count) {
                 0 as uint32_t
             } else {
                 (*me).cont_count.wrapping_sub(1 as uint32_t)
@@ -5336,7 +5336,7 @@ unsafe extern "C" fn parse_extra(
             *buf.offset(i as isize) = '\0' as i32 as ::core::ffi::c_char;
         }
     }
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         return 0 as ::core::ffi::c_int;
     }
     file_magerror(
@@ -5988,7 +5988,7 @@ unsafe extern "C" fn getstr(
             if c == '[' as i32 {
                 bracket_nesting = bracket_nesting.wrapping_add(1);
             }
-            if c == ']' as i32 && bracket_nesting > 0 as size_t {
+            if c == ']' as i32 && php_zend_type_core::value_is_positive(bracket_nesting) {
                 bracket_nesting = bracket_nesting.wrapping_sub(1);
             }
             let fresh17 = p;
@@ -6013,7 +6013,7 @@ unsafe extern "C" fn getstr(
                 }
                 46 => {
                     if (*m).type_0 as ::core::ffi::c_int == FILE_REGEX
-                        && bracket_nesting == 0 as size_t && php_zend_type_core::value_is_nonzero(warn)
+                        && php_zend_type_core::value_is_zero(bracket_nesting) && php_zend_type_core::value_is_nonzero(warn)
                     {
                         file_magwarn(
                             ms,
@@ -6242,7 +6242,7 @@ pub unsafe extern "C" fn file_showstr(
         } else {
             let fresh37 = len_0;
             len_0 = len_0.wrapping_sub(1);
-            if fresh37 == 0 as size_t {
+            if php_zend_type_core::value_is_zero(fresh37) {
                 break;
             }
             let fresh38 = s;

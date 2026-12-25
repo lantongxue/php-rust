@@ -1979,7 +1979,7 @@ unsafe extern "C" fn verify_bool_return_type_userland_calls(
         return FAILURE;
     }
     if zval_get_type(value) as ::core::ffi::c_int == IS_LONG
-        && (*value).value.lval == 0 as zend_long
+        && php_zend_type_core::value_is_zero((*value).value.lval)
     {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_error_docref(

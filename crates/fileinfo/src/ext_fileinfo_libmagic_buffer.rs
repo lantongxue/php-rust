@@ -157,7 +157,7 @@ pub unsafe extern "C" fn buffer_fini(mut b: *mut buffer) {
 #[no_mangle]
 pub unsafe extern "C" fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_int {
     let mut b: *mut buffer = bb as uintptr_t as *mut buffer;
-    if (*b).elen != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*b).elen) {
         return if (*b).elen == FILE_BADSIZE {
             -(1 as ::core::ffi::c_int)
         } else {
@@ -170,7 +170,7 @@ pub unsafe extern "C" fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_in
         } else {
             (*b).flen
         };
-        if (*b).elen == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*b).elen) {
             _efree((*b).ebuf);
             (*b).ebuf = NULL;
             return 0 as ::core::ffi::c_int;

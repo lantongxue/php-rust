@@ -1207,7 +1207,7 @@ pub unsafe extern "C" fn cdf_read_sat(
         }
         i = i.wrapping_add(1);
     }
-    if nsatpersec > 0 as size_t
+    if php_zend_type_core::value_is_positive(nsatpersec)
         && (*h).h_num_sectors_in_master_sat as size_t
             > (UINT32_MAX as size_t)
                 .wrapping_div((64 as size_t).wrapping_mul(ss))
@@ -1274,7 +1274,7 @@ pub unsafe extern "C" fn cdf_read_sat(
                         current_block = 10129104225783993914;
                         break;
                     }
-                    if mid < 0 as cdf_secid_t {
+                    if php_zend_type_core::value_is_negative(mid) {
                         current_block = 10129104225783993914;
                         break;
                     }
@@ -1302,7 +1302,7 @@ pub unsafe extern "C" fn cdf_read_sat(
                         } else {
                             *msa.offset(k as isize) as uint32_t
                         }) as cdf_secid_t;
-                        if sec < 0 as cdf_secid_t {
+                        if php_zend_type_core::value_is_negative(sec) {
                             current_block = 10129104225783993914;
                             break 's_91;
                         }
@@ -1370,7 +1370,7 @@ pub unsafe extern "C" fn cdf_count_chain(
     i = 0 as size_t;
     j = i;
     loop {
-        if !(sid >= 0 as cdf_secid_t) {
+        if !(php_zend_type_core::value_is_nonnegative(sid)) {
             current_block = 2968425633554183086;
             break;
         }
@@ -1392,7 +1392,7 @@ pub unsafe extern "C" fn cdf_count_chain(
     }
     match current_block {
         2968425633554183086 => {
-            if !(i == 0 as size_t) {
+            if !(php_zend_type_core::value_is_zero(i)) {
                 return i;
             }
         }
@@ -1424,7 +1424,7 @@ pub unsafe extern "C" fn cdf_read_long_sector_chain(
         len
     };
     (*scn).sst_ss = ss;
-    if sid == CDF_SECID_END_OF_CHAIN as cdf_secid_t || len == 0 as size_t {
+    if sid == CDF_SECID_END_OF_CHAIN as cdf_secid_t || php_zend_type_core::value_is_zero(len) {
         return cdf_zero_stream(scn);
     }
     if !((*scn).sst_len == -(1 as ::core::ffi::c_int) as size_t) {
@@ -1441,7 +1441,7 @@ pub unsafe extern "C" fn cdf_read_long_sector_chain(
         i = 0 as size_t;
         j = i;
         loop {
-            if !(sid >= 0 as cdf_secid_t) {
+            if !(php_zend_type_core::value_is_nonnegative(sid)) {
                 current_block = 15904375183555213903;
                 break;
             }
@@ -1455,7 +1455,7 @@ pub unsafe extern "C" fn cdf_read_long_sector_chain(
             }
             nr = cdf_read_sector(info, (*scn).sst_tab, i.wrapping_mul(ss), ss, h, sid);
             if nr != ss as ssize_t {
-                if i == (*scn).sst_len.wrapping_sub(1 as size_t) && nr > 0 as ssize_t {
+                if i == (*scn).sst_len.wrapping_sub(1 as size_t) && php_zend_type_core::value_is_positive(nr) {
                     return 0 as ::core::ffi::c_int;
                 }
                 current_block = 17863683502721058276;
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn cdf_read_short_sector_chain(
         i = 0 as size_t;
         j = i;
         loop {
-            if !(sid >= 0 as cdf_secid_t) {
+            if !(php_zend_type_core::value_is_nonnegative(sid)) {
                 current_block = 8236137900636309791;
                 break;
             }
@@ -1703,7 +1703,7 @@ pub unsafe extern "C" fn cdf_read_ssat(
             i = 0 as size_t;
             j = i;
             loop {
-                if !(sid >= 0 as cdf_secid_t) {
+                if !(php_zend_type_core::value_is_nonnegative(sid)) {
                     current_block = 3512920355445576850;
                     break;
                 }
@@ -1775,7 +1775,7 @@ pub unsafe extern "C" fn cdf_read_short_stream(
     if !(i == (*dir).dir_len) {
         d = (*dir).dir_tab.offset(i as isize) as *mut cdf_directory_t;
         *root = d;
-        if !((*d).d_stream_first_sector < 0 as cdf_secid_t) {
+        if !(php_zend_type_core::value_is_negative((*d).d_stream_first_sector)) {
             return cdf_read_long_sector_chain(
                 info,
                 h,
@@ -1905,7 +1905,7 @@ pub unsafe extern "C" fn cdf_find_stream(
     let mut i: size_t = 0;
     let mut name_len: size_t = strlen(name).wrapping_add(1 as size_t);
     i = (*dir).dir_len;
-    while i > 0 as size_t {
+    while php_zend_type_core::value_is_positive(i) {
         if (*(*dir).dir_tab.offset(i.wrapping_sub(1 as size_t) as isize)).d_type
             as ::core::ffi::c_int == type_0
             && cdf_namecmp(
@@ -1919,7 +1919,7 @@ pub unsafe extern "C" fn cdf_find_stream(
         }
         i = i.wrapping_sub(1);
     }
-    if i > 0 as size_t {
+    if php_zend_type_core::value_is_positive(i) {
         return i as ::core::ffi::c_int;
     }
     *__errno_location() = ESRCH;
@@ -2181,7 +2181,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                     }
                                     nelements = cdf_getuint32(q, 1 as size_t) as size_t;
                                     if nelements > CDF_ELEMENT_LIMIT as size_t
-                                        || nelements == 0 as size_t
+                                        || php_zend_type_core::value_is_zero(nelements)
                                     {
                                         current_block = 17048110522133565;
                                         break;
@@ -2889,7 +2889,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
         }
         nr = nr.wrapping_add(1);
     }
-    if nr == 0 as size_t {
+    if php_zend_type_core::value_is_zero(nr) {
         return -(1 as ::core::ffi::c_int);
     }
     nr = nr.wrapping_sub(1);

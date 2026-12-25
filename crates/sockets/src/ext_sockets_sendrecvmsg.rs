@@ -1945,7 +1945,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         );
         return;
     }
-    if n < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(n) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -1966,7 +1966,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         );
         return;
     }
-    if (*entry).var_el_size > 0 as socklen_t {
+    if php_zend_type_core::value_is_positive((*entry).var_el_size) {
         let mut _rem_size: size_t = (ZEND_LONG_MAX
             - (*entry).size as zend_long) as size_t;
         let mut n_max: size_t = _rem_size.wrapping_div((*entry).var_el_size as size_t);

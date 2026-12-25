@@ -4538,7 +4538,7 @@ unsafe extern "C" fn zend_memnistr(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
@@ -4559,7 +4559,7 @@ unsafe extern "C" fn zend_memnistr(
         ::core::ffi::c_char,
     >();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
-        let mut upper_search_length: size_t = (if needle_len == 1 as size_t
+        let mut upper_search_length: size_t = (if php_zend_type_core::value_is_one(needle_len)
             && php_zend_type_core::ptr_is_present(p_lower.is_null())
         {
             p_lower.offset_from(haystack) as ::core::ffi::c_long
@@ -4579,7 +4579,7 @@ unsafe extern "C" fn zend_memnistr(
     } else {
         p_upper
     };
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return p;
     }
     let needle_end_lower: ::core::ffi::c_char = zend_tolower_map[*needle
@@ -5799,7 +5799,7 @@ unsafe extern "C" fn curl_write(
             ) as size_t;
         }
         PHP_CURL_RETURN => {
-            if length > 0 as size_t {
+            if php_zend_type_core::value_is_positive(length) {
                 if !smart_str_fappendl_ex(
                     &raw mut (*write_handler).buf,
                     data,
@@ -6338,7 +6338,7 @@ unsafe extern "C" fn curl_write_header(
     let mut length: size_t = size.wrapping_mul(nmemb);
     match (*write_handler).method {
         PHP_CURL_STDOUT => {
-            if (*(*ch).handlers.write).method == PHP_CURL_RETURN && length > 0 as size_t
+            if (*(*ch).handlers.write).method == PHP_CURL_RETURN && php_zend_type_core::value_is_positive(length)
             {
                 smart_str_appendl(&raw mut (*(*ch).handlers.write).buf, data, length);
             } else {
@@ -6485,7 +6485,7 @@ pub unsafe extern "C" fn zif_curl_version(
     let mut d: *mut curl_version_info_data = ::core::ptr::null_mut::<
         curl_version_info_data,
     >();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7401,7 +7401,7 @@ unsafe extern "C" fn read_cb(
         }
     }
     numread = _php_stream_read((*cb_arg).stream, buffer, nitems.wrapping_mul(size));
-    if numread < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(numread) {
         _php_stream_free((*cb_arg).stream, PHP_STREAM_FREE_CLOSE);
         (*cb_arg).stream = ::core::ptr::null_mut::<php_stream>();
         return CURL_READFUNC_ABORT as size_t;
@@ -7508,7 +7508,7 @@ unsafe extern "C" fn build_mime_structure_from_hash(
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     loop {
-        if !(_count > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(_count)) {
             current_block = 5710330377809666066;
             break;
         }
@@ -8053,7 +8053,7 @@ unsafe extern "C" fn build_mime_structure_from_hash(
                             ),
                     );
                 let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-                while _count_0 > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count_0) {
                     if !((zval_get_type(_z_0) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0)
@@ -8480,7 +8480,7 @@ unsafe extern "C" fn _php_curl_setopt(
         }
         81 => {
             lval = zval_get_long(zvalue);
-            if lval == 1 as zend_long {
+            if php_zend_type_core::value_is_one(lval) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_NOTICE,
@@ -8890,7 +8890,7 @@ unsafe extern "C" fn _php_curl_setopt(
                         ),
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
@@ -9456,7 +9456,7 @@ pub unsafe extern "C" fn zif_curl_setopt_array(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_1;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_1 = __z_1.offset(1);

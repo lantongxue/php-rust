@@ -3229,7 +3229,7 @@ unsafe extern "C" fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_st
         zend_string_release_ex(group_str as *mut zend_string, false_0 != 0);
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if (*group_str).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*group_str).len) {
         zend_string_release_ex(group_str as *mut zend_string, false_0 != 0);
         return name_str;
     }
@@ -4067,7 +4067,7 @@ unsafe extern "C" fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -4594,7 +4594,7 @@ unsafe extern "C" fn php_dba_find(mut path: *const zend_string) -> *mut dba_info
                 ),
         );
     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -4697,19 +4697,19 @@ unsafe extern "C" fn php_dba_open(
     {
         return;
     }
-    if (*path).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*path).len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if (*mode).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*mode).len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if php_zend_type_core::ptr_is_present(handler_str.is_null()) && (*handler_str).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_present(handler_str.is_null()) && php_zend_type_core::value_is_zero((*handler_str).len) {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
-    if map_size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(map_size) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -4717,7 +4717,7 @@ unsafe extern "C" fn php_dba_open(
         );
         return;
     }
-    if !is_flags_null && driver_flags < 0 as zend_long {
+    if !is_flags_null && php_zend_type_core::value_is_negative(driver_flags) {
         zend_argument_value_error(
             6 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -5929,13 +5929,13 @@ pub unsafe extern "C" fn zif_dba_fetch(
             return;
         }
     }
-    if skip != 0 as zend_long {
+    if php_zend_type_core::value_is_nonzero(skip) {
         if strcmp(
             (*(*info).hnd).name,
             b"cdb\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
-            if skip < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(skip) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_NOTICE,
@@ -6475,7 +6475,7 @@ pub unsafe extern "C" fn zif_dba_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

@@ -397,7 +397,7 @@ unsafe extern "C" fn from_oct(
     mut digs: size_t,
 ) -> ::core::ffi::c_int {
     let mut value: ::core::ffi::c_int = 0;
-    if digs == 0 as size_t {
+    if php_zend_type_core::value_is_zero(digs) {
         return -(1 as ::core::ffi::c_int);
     }
     while *(*__ctype_b_loc())
@@ -409,12 +409,12 @@ unsafe extern "C" fn from_oct(
         where_0 = where_0.offset(1);
         let fresh1 = digs;
         digs = digs.wrapping_sub(1);
-        if fresh1 == 0 as size_t {
+        if php_zend_type_core::value_is_zero(fresh1) {
             return -(1 as ::core::ffi::c_int);
         }
     }
     value = 0 as ::core::ffi::c_int;
-    while digs > 0 as size_t
+    while php_zend_type_core::value_is_positive(digs)
         && (*where_0 as ::core::ffi::c_int >= '0' as i32
             && *where_0 as ::core::ffi::c_int <= '7' as i32)
     {
@@ -424,7 +424,7 @@ unsafe extern "C" fn from_oct(
             | *fresh2 as ::core::ffi::c_int - '0' as i32;
         digs = digs.wrapping_sub(1);
     }
-    if digs > 0 as size_t && *where_0 as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_positive(digs) && *where_0 as ::core::ffi::c_int != 0
         && *(*__ctype_b_loc())
             .offset(*where_0 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int

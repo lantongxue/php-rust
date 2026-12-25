@@ -417,7 +417,7 @@ pub unsafe extern "C" fn file_fsmagic(
         }
         32768 => {
             if (*ms).flags & MAGIC_DEVICES == 0 as ::core::ffi::c_int
-                && (*sb).st_size == 0 as __off_t
+                && php_zend_type_core::value_is_zero((*sb).st_size)
             {
                 if php_zend_type_core::value_is_nonzero(mime) {
                     if handle_mime(

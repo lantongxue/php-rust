@@ -238,8 +238,8 @@ unsafe extern "C" fn csv_parse(
                 if nl == CSV_LINES as size_t {
                     return (tf > 1 as size_t && tf == nf) as ::core::ffi::c_int;
                 }
-                if tf == 0 as size_t {
-                    if nf == 0 as size_t {
+                if php_zend_type_core::value_is_zero(tf) {
+                    if php_zend_type_core::value_is_zero(nf) {
                         return 0 as ::core::ffi::c_int;
                     }
                     tf = nf;

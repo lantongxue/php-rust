@@ -4778,7 +4778,7 @@ unsafe extern "C" fn php_session_valid_key_len(
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
 ) -> zend_result {
-    if key_len == 0 as size_t || key_len > PS_MAX_SID_LENGTH as size_t {
+    if php_zend_type_core::value_is_zero(key_len) || key_len > PS_MAX_SID_LENGTH as size_t {
         return FAILURE;
     }
     let mut i: size_t = 0 as size_t;
@@ -4821,7 +4821,7 @@ unsafe extern "C" fn php_session_gc(mut immediate: bool) -> zend_long {
     if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
         || ps_globals.mod_user_implemented as ::core::ffi::c_int != 0
     {
-        if !collect && ps_globals.gc_probability > 0 as zend_long {
+        if !collect && php_zend_type_core::value_is_positive(ps_globals.gc_probability) {
             if !ps_globals.random_seeded as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -5195,7 +5195,7 @@ unsafe extern "C" fn php_session_normalize_vars() {
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -5490,7 +5490,7 @@ unsafe extern "C" fn OnUpdateName(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*new_value).len == 0 as size_t
+    if php_zend_type_core::value_is_zero((*new_value).len)
         || zend_str_has_nul_byte(new_value) as ::core::ffi::c_int != 0
         || is_numeric_str_function(
             new_value,
@@ -5566,7 +5566,7 @@ unsafe extern "C" fn OnUpdateCookieLifetime(
         - 1 as zend_long;
     let mut v: zend_long = atol(&raw mut (*new_value).val as *mut ::core::ffi::c_char)
         as zend_long;
-    if v < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(v) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5876,7 +5876,7 @@ unsafe extern "C" fn OnUpdateSessionGcProbability(
         return FAILURE as ::core::ffi::c_int;
     }
     let mut tmp: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if tmp < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(tmp) {
         php_error_docref(
             b"session.gc_probability\0" as *const u8 as *const ::core::ffi::c_char,
             E_WARNING,
@@ -5929,7 +5929,7 @@ unsafe extern "C" fn OnUpdateSessionDivisor(
         return FAILURE as ::core::ffi::c_int;
     }
     let mut tmp: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if tmp <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(tmp) {
         php_error_docref(
             b"session.gc_divisor\0" as *const u8 as *const ::core::ffi::c_char,
             E_WARNING,
@@ -5963,7 +5963,7 @@ unsafe extern "C" fn OnUpdateRfc1867Freq(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*new_value).len > 0 as size_t
+    if php_zend_type_core::value_is_positive((*new_value).len)
         && *(&raw mut (*new_value).val as *mut ::core::ffi::c_char)
             .offset((*new_value).len.wrapping_sub(1 as size_t) as isize)
             as ::core::ffi::c_int == '%' as i32
@@ -6123,7 +6123,7 @@ unsafe extern "C" fn OnUpdateRefererCheck(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*new_value).len != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*new_value).len) {
         php_error_docref(
             b"session.configuration\0" as *const u8 as *const ::core::ffi::c_char,
             E_DEPRECATED,
@@ -6381,7 +6381,7 @@ pub unsafe extern "C" fn ps_srlzr_encode_php_binary() -> *mut zend_string {
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -6542,7 +6542,7 @@ pub unsafe extern "C" fn ps_srlzr_encode_php() -> *mut zend_string {
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -7235,7 +7235,7 @@ unsafe extern "C" fn php_session_cache_limiter() -> ::core::ffi::c_int {
     let mut lim: *const php_session_cache_limiter_t = ::core::ptr::null::<
         php_session_cache_limiter_t,
     >();
-    if (*ps_globals.cache_limiter).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*ps_globals.cache_limiter).len) {
         return 0 as ::core::ffi::c_int;
     }
     if ps_globals.session_status as ::core::ffi::c_uint
@@ -7334,12 +7334,12 @@ unsafe extern "C" fn php_session_send_cookie() -> zend_result {
     smart_str_appendc(&raw mut ncookie, '=' as i32 as ::core::ffi::c_char);
     smart_str_append(&raw mut ncookie, e_id);
     zend_string_release_ex(e_id as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    if ps_globals.cookie_lifetime > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(ps_globals.cookie_lifetime) {
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut t: time_t = 0;
         gettimeofday(&raw mut tv, NULL_1);
         t = (tv.tv_sec as zend_long + ps_globals.cookie_lifetime) as time_t;
-        if t > 0 as time_t {
+        if php_zend_type_core::value_is_positive(t) {
             date_fmt = php_format_date(
                 b"D, d M Y H:i:s \\G\\M\\T\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
@@ -8293,7 +8293,7 @@ pub unsafe extern "C" fn zif_session_set_cookie_params(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_4;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_4 = __z_4.offset(1);
@@ -8740,7 +8740,7 @@ pub unsafe extern "C" fn zif_session_get_cookie_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -9723,7 +9723,7 @@ pub unsafe extern "C" fn zif_session_set_save_handler(
     if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
         zend_gc_addref(&raw mut (*_gc_4).gc);
     }
-    if create_id_fci.size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(create_id_fci.size) {
         if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_create_sid)
             as ::core::ffi::c_int == IS_UNDEF)
         {
@@ -9739,7 +9739,7 @@ pub unsafe extern "C" fn zif_session_set_save_handler(
             zend_gc_addref(&raw mut (*_gc_5).gc);
         }
     }
-    if validate_id_fci.size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(validate_id_fci.size) {
         if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
             as ::core::ffi::c_int == IS_UNDEF)
         {
@@ -9755,7 +9755,7 @@ pub unsafe extern "C" fn zif_session_set_save_handler(
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
     }
-    if update_timestamp_fci.size != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(update_timestamp_fci.size) {
         if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_update_timestamp)
             as ::core::ffi::c_int == IS_UNDEF)
         {
@@ -10382,7 +10382,7 @@ pub unsafe extern "C" fn zif_session_encode(
     mut return_value: *mut zval,
 ) {
     let mut enc: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10524,7 +10524,7 @@ pub unsafe extern "C" fn zif_session_start(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -10584,7 +10584,7 @@ pub unsafe extern "C" fn zif_session_start(
                                 );
                                 return;
                             }
-                            read_and_close = tmp > 0 as zend_long;
+                            read_and_close = php_zend_type_core::value_is_positive(tmp);
                         } else {
                             let mut tmp_val: *mut zend_string = ::core::ptr::null_mut::<
                                 zend_string,
@@ -10662,7 +10662,7 @@ pub unsafe extern "C" fn zif_session_destroy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10686,7 +10686,7 @@ pub unsafe extern "C" fn zif_session_unset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10734,7 +10734,7 @@ pub unsafe extern "C" fn zif_session_gc(
     mut return_value: *mut zval,
 ) {
     let mut num: zend_long = 0;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10758,7 +10758,7 @@ pub unsafe extern "C" fn zif_session_gc(
         return;
     }
     num = php_session_gc(1 as ::core::ffi::c_int != 0);
-    if num < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(num) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10771,7 +10771,7 @@ pub unsafe extern "C" fn zif_session_write_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10796,7 +10796,7 @@ pub unsafe extern "C" fn zif_session_abort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10821,7 +10821,7 @@ pub unsafe extern "C" fn zif_session_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10846,7 +10846,7 @@ pub unsafe extern "C" fn zif_session_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -10871,7 +10871,7 @@ pub unsafe extern "C" fn zif_session_register_shutdown(
         params: ::core::ptr::null_mut::<zval>(),
         param_count: 0 as uint32_t,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -11547,9 +11547,9 @@ unsafe extern "C" fn php_session_rfc1867_callback(
                 if zval_get_type(&raw mut (*progress).data) as ::core::ffi::c_int
                     == IS_UNDEF
                 {
-                    if ps_globals.rfc1867_freq >= 0 as zend_long {
+                    if php_zend_type_core::value_is_nonnegative(ps_globals.rfc1867_freq) {
                         (*progress).update_step = ps_globals.rfc1867_freq;
-                    } else if ps_globals.rfc1867_freq < 0 as zend_long {
+                    } else if php_zend_type_core::value_is_negative(ps_globals.rfc1867_freq) {
                         (*progress).update_step = (*progress)
                             .content_length
                             .wrapping_mul(-ps_globals.rfc1867_freq as size_t)

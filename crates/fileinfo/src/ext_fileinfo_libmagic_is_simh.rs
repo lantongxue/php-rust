@@ -256,10 +256,10 @@ unsafe extern "C" fn simh_parse(
         >= ::core::mem::size_of::<uint32_t>() as ptrdiff_t
     {
         nbytes = getlen(&raw mut uc);
-        if (nt > 0 as size_t || nr > 0 as size_t) && nbytes == 0xffffffff as uint32_t {
+        if (php_zend_type_core::value_is_positive(nt) || php_zend_type_core::value_is_positive(nr)) && nbytes == 0xffffffff as uint32_t {
             break;
         }
-        if nbytes == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(nbytes) {
             nt = nt.wrapping_add(1);
             if nt == SIMH_TAPEMARKS as size_t {
                 break;
@@ -283,7 +283,7 @@ unsafe extern "C" fn simh_parse(
     {
         return 0 as ::core::ffi::c_int;
     }
-    if nr == 0 as size_t {
+    if php_zend_type_core::value_is_zero(nr) {
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;

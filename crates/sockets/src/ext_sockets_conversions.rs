@@ -2744,7 +2744,7 @@ unsafe extern "C" fn from_array_iterate(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -3018,7 +3018,7 @@ unsafe extern "C" fn from_zval_write_uint32(
     }
     if ::core::mem::size_of::<zend_long>() as usize
         > ::core::mem::size_of::<uint32_t>() as usize
-        && (lval < 0 as zend_long || lval > 0xffffffff as zend_long)
+        && (php_zend_type_core::value_is_negative(lval) || lval > 0xffffffff as zend_long)
     {
         do_from_zval_err(
             ctx,
@@ -3046,7 +3046,7 @@ unsafe extern "C" fn from_zval_write_net_uint16(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if lval < 0 as zend_long || lval > 0xffff as zend_long {
+    if php_zend_type_core::value_is_negative(lval) || lval > 0xffff as zend_long {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3073,7 +3073,7 @@ unsafe extern "C" fn from_zval_write_sa_family(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if lval < 0 as zend_long
+    if php_zend_type_core::value_is_negative(lval)
         || lval > -(1 as ::core::ffi::c_int) as sa_family_t as zend_long
     {
         do_from_zval_err(
@@ -3102,7 +3102,7 @@ unsafe extern "C" fn from_zval_write_pid_t(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if lval < 0 as zend_long || lval as pid_t as zend_long != lval {
+    if php_zend_type_core::value_is_negative(lval) || lval as pid_t as zend_long != lval {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3132,7 +3132,7 @@ unsafe extern "C" fn from_zval_write_uid_t(
     if -(1 as ::core::ffi::c_int) as uid_t > 0 as ::core::ffi::c_int as uid_t {
         if ::core::mem::size_of::<zend_long>() as usize
             > ::core::mem::size_of::<uid_t>() as usize
-            && (lval < 0 as zend_long || lval as uid_t as zend_long != lval)
+            && (php_zend_type_core::value_is_negative(lval) || lval as uid_t as zend_long != lval)
         {
             do_from_zval_err(
                 ctx,
@@ -3700,7 +3700,7 @@ unsafe extern "C" fn from_zval_write_sun_path(
     let mut tmp_path_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut saddr: *mut sockaddr_un = sockaddr_un_c as *mut sockaddr_un;
     path_str = zval_get_tmp_string(path as *mut zval, &raw mut tmp_path_str);
-    if (*path_str).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*path_str).len) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4262,7 +4262,7 @@ unsafe extern "C" fn from_zval_write_control_array(
         return;
     }
     num_elems = zend_hash_num_elements((*arr).value.arr);
-    if num_elems == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(num_elems) {
         return;
     }
     control_buf = accounted_safe_ecalloc(
@@ -4309,7 +4309,7 @@ unsafe extern "C" fn from_zval_write_control_array(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -4619,7 +4619,7 @@ unsafe extern "C" fn from_zval_write_msghdr_buffer_size(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if lval < 0 as zend_long || lval as zend_ulong > MAX_USER_BUFF_SIZE as zend_ulong {
+    if php_zend_type_core::value_is_negative(lval) || lval as zend_ulong > MAX_USER_BUFF_SIZE as zend_ulong {
         do_from_zval_err(
             ctx,
             b"the buffer size must be between 1 and %ld; given %ld\0" as *const u8
@@ -4682,7 +4682,7 @@ unsafe extern "C" fn from_zval_write_iov_array(
         return;
     }
     num_elem = zend_hash_num_elements((*arr).value.arr);
-    if num_elem == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(num_elem) {
         return;
     }
     (*msg).msg_iov = accounted_safe_ecalloc(
@@ -4718,7 +4718,7 @@ unsafe extern "C" fn from_zval_write_controllen(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if len == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(len) {
         do_from_zval_err(
             ctx,
             b"controllen cannot be 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4901,7 +4901,7 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
         return;
     }
-    if (*msghdr).msg_iovlen == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*msghdr).msg_iovlen) {
         (*msghdr).msg_iovlen = 1 as size_t;
         (*msghdr).msg_iov = accounted_emalloc(
             (::core::mem::size_of::<iovec>() as size_t).wrapping_mul(1 as size_t),
@@ -4963,7 +4963,7 @@ unsafe extern "C" fn to_zval_read_iov(
     }
     bytes_left = *recvmsg_ret;
     i = 0 as uint32_t;
-    while bytes_left > 0 as ssize_t && i < iovlen as uint32_t {
+    while php_zend_type_core::value_is_positive(bytes_left) && i < iovlen as uint32_t {
         let mut elem: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5104,7 +5104,7 @@ unsafe extern "C" fn from_zval_write_ifindex(
 ) {
     let mut ret: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if zval_get_type(zv) as ::core::ffi::c_int == IS_LONG {
-        if (*zv).value.lval < 0 as zend_long
+        if php_zend_type_core::value_is_negative((*zv).value.lval)
             || (*zv).value.lval as zend_ulong > UINT_MAX as zend_ulong
         {
             do_from_zval_err(
@@ -5370,7 +5370,7 @@ pub unsafe extern "C" fn calculate_scm_rights_space(
         return -(1 as ::core::ffi::c_int) as size_t;
     }
     num_elems = zend_hash_num_elements((*arr).value.arr);
-    if num_elems == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(num_elems) {
         do_from_zval_err(
             ctx,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,

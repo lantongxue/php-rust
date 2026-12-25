@@ -419,7 +419,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
     if nbytes <= 1 as size_t {
         rv = 0 as ::core::ffi::c_int;
     } else {
-        if ulen > 0 as size_t
+        if php_zend_type_core::value_is_positive(ulen)
             && (*ms).flags & MAGIC_NO_CHECK_SOFT == 0 as ::core::ffi::c_int
         {
             mlen = ulen.wrapping_mul(6 as size_t);
@@ -766,10 +766,10 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                             match current_block {
                                                                 898516265783063357 => {}
                                                                 _ => {
-                                                                    if n_crlf == 0 as size_t && n_cr == 0 as size_t
-                                                                        && n_nel == 0 as size_t && n_lf == 0 as size_t
-                                                                        || (n_crlf != 0 as size_t || n_cr != 0 as size_t
-                                                                            || n_nel != 0 as size_t)
+                                                                    if php_zend_type_core::value_is_zero(n_crlf) && php_zend_type_core::value_is_zero(n_cr)
+                                                                        && php_zend_type_core::value_is_zero(n_nel) && php_zend_type_core::value_is_zero(n_lf)
+                                                                        || (php_zend_type_core::value_is_nonzero(n_crlf) || php_zend_type_core::value_is_nonzero(n_cr)
+                                                                            || php_zend_type_core::value_is_nonzero(n_nel))
                                                                     {
                                                                         if file_printf(
                                                                             ms,
@@ -778,8 +778,8 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                         {
                                                                             current_block = 898516265783063357;
                                                                         } else {
-                                                                            if n_crlf == 0 as size_t && n_cr == 0 as size_t
-                                                                                && n_nel == 0 as size_t && n_lf == 0 as size_t
+                                                                            if php_zend_type_core::value_is_zero(n_crlf) && php_zend_type_core::value_is_zero(n_cr)
+                                                                                && php_zend_type_core::value_is_zero(n_nel) && php_zend_type_core::value_is_zero(n_lf)
                                                                             {
                                                                                 if file_printf(
                                                                                     ms,

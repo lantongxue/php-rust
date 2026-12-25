@@ -945,8 +945,8 @@ unsafe extern "C" fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_s
         );
         if (*data).fd != -(1 as ::core::ffi::c_int) {
             if fstat((*data).fd, &raw mut sbuf) != 0
-                || sbuf.st_uid != 0 as __uid_t && sbuf.st_uid != getuid()
-                    && sbuf.st_uid != geteuid() && getuid() != 0 as __uid_t
+                || php_zend_type_core::value_is_nonzero(sbuf.st_uid) && sbuf.st_uid != getuid()
+                    && sbuf.st_uid != geteuid() && php_zend_type_core::value_is_nonzero(getuid())
             {
                 close((*data).fd);
                 (*data).fd = -(1 as ::core::ffi::c_int);
@@ -1309,7 +1309,7 @@ pub unsafe extern "C" fn ps_read_files(
         return FAILURE;
     }
     (*data).st_size = sbuf.st_size as size_t;
-    if sbuf.st_size == 0 as __off_t {
+    if php_zend_type_core::value_is_zero(sbuf.st_size) {
         *val = zend_empty_string as *mut zend_string;
         return SUCCESS;
     }
@@ -1422,7 +1422,7 @@ pub unsafe extern "C" fn ps_gc_files(
     mut nrdels: *mut zend_long,
 ) -> zend_long {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
-    if (*data).dirdepth == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*data).dirdepth) {
         *nrdels = ps_files_cleanup_dir((*data).basedir, maxlifetime) as zend_long;
     } else {
         *nrdels = -(1 as ::core::ffi::c_int) as zend_long;

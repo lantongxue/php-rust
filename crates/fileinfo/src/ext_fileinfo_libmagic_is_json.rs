@@ -561,7 +561,7 @@ unsafe extern "C" fn json_parse(
         uc = json_skip_space(uc, ue);
     }
     *ucp = uc;
-    if lvl == 0 as size_t {
+    if php_zend_type_core::value_is_zero(lvl) {
         if php_zend_type_core::value_is_zero(rv) {
             return 0 as ::core::ffi::c_int;
         }

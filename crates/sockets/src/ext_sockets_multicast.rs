@@ -1205,7 +1205,7 @@ unsafe extern "C" fn php_get_if_index_from_zval(
 ) -> zend_result {
     let mut ret: ::core::ffi::c_int = 0;
     if zval_get_type(val) as ::core::ffi::c_int == IS_LONG {
-        if (*val).value.lval < 0 as zend_long
+        if php_zend_type_core::value_is_negative((*val).value.lval)
             || (*val).value.lval as zend_ulong > UINT_MAX as zend_ulong
         {
             zend_value_error(
@@ -1703,7 +1703,7 @@ pub unsafe extern "C" fn php_do_setsockopt_ip_mcast(
         }
         IP_MULTICAST_TTL => {
             convert_to_long(arg4 as *mut zval);
-            if (*arg4).value.lval < 0 as zend_long
+            if php_zend_type_core::value_is_negative((*arg4).value.lval)
                 || (*arg4).value.lval > 255 as zend_long
             {
                 zend_argument_value_error(

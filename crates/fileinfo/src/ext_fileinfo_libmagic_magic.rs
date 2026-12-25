@@ -2148,7 +2148,7 @@ unsafe extern "C" fn file_or_stream(
                                     buf as *mut ::core::ffi::c_char,
                                     (*ms).bytes_max.wrapping_sub(nbytes as size_t),
                                 );
-                                if nbytes < 0 as ssize_t {
+                                if php_zend_type_core::value_is_negative(nbytes) {
                                     file_error(
                                         ms,
                                         *__errno_location(),

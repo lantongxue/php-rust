@@ -2013,7 +2013,7 @@ unsafe extern "C" fn php_zip_ops_read(
             buf as *mut ::core::ffi::c_void,
             count as zip_uint64_t,
         ) as ssize_t;
-        if n < 0 as ssize_t {
+        if php_zend_type_core::value_is_negative(n) {
             let mut err: *mut zip_error_t = ::core::ptr::null_mut::<zip_error_t>();
             err = zip_file_get_error((*self_0).zf as *mut zip_file_t);
             (*stream).set_eof(1 as uint16_t as uint16_t);
@@ -2026,7 +2026,7 @@ unsafe extern "C" fn php_zip_ops_read(
             zip_error_fini(err);
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
-        if n == 0 as ssize_t || n < count as ssize_t {
+        if php_zend_type_core::value_is_zero(n) || n < count as ssize_t {
             (*stream).set_eof(1 as uint16_t as uint16_t);
         } else {
             (*self_0).cursor = (*self_0).cursor.wrapping_add(n as size_t);

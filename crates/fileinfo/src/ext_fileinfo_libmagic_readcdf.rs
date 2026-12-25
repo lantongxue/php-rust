@@ -827,7 +827,7 @@ unsafe extern "C" fn cdf_file_property_info(
             }
             64 => {
                 tp = (*info.offset(i as isize)).pi_val._pi_tp;
-                if tp != 0 as cdf_timestamp_t {
+                if php_zend_type_core::value_is_nonzero(tp) {
                     let mut tbuf: [::core::ffi::c_char; 64] = [0; 64];
                     if (tp as ::core::ffi::c_longlong)
                         < 1000000000000000 as ::core::ffi::c_longlong

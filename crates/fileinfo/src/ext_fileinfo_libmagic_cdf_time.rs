@@ -86,7 +86,7 @@ unsafe extern "C" fn cdf_getday(
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as usize)
     {
         let mut sub: ::core::ffi::c_int = mdays[m as usize]
-            + (m == 1 as size_t
+            + (php_zend_type_core::value_is_one(m)
                 && (year % 4 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
                     && (year % 100 as ::core::ffi::c_int != 0 as ::core::ffi::c_int
                         || year % 400 as ::core::ffi::c_int == 0 as ::core::ffi::c_int)))
@@ -110,7 +110,7 @@ unsafe extern "C" fn cdf_getmonth(
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as usize)
     {
         days -= mdays[m as usize];
-        if m == 1 as size_t
+        if php_zend_type_core::value_is_one(m)
             && (year % 4 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
                 && (year % 100 as ::core::ffi::c_int != 0 as ::core::ffi::c_int
                     || year % 400 as ::core::ffi::c_int == 0 as ::core::ffi::c_int))

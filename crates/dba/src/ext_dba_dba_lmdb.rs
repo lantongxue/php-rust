@@ -2028,7 +2028,7 @@ pub unsafe extern "C" fn dba_open_lmdb(
         *error = mdb_strerror(rc);
         return FAILURE;
     }
-    if map_size > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(map_size) {
         rc = mdb_env_set_mapsize(env, map_size as size_t);
         if php_zend_type_core::value_is_nonzero(rc) {
             *error = mdb_strerror(rc);

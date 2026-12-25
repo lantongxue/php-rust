@@ -2131,7 +2131,7 @@ pub unsafe extern "C" fn file_copystr(
     mut width: size_t,
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    if blen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(blen) {
         return buf;
     }
     if width >= blen {
@@ -2347,7 +2347,7 @@ unsafe extern "C" fn file_error_core(
     if (*ms).event_flags & EVENT_HAD_ERR != 0 {
         return;
     }
-    if lineno != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(lineno) {
         file_clearbuf(ms);
         file_printf(
             ms,
@@ -2560,10 +2560,10 @@ pub unsafe extern "C" fn file_buffer(
     }
     buffer_init(&raw mut b, fd, st, buf, nb);
     (*ms).mode = b.st.st_mode as mode_t;
-    if nb == 0 as size_t {
+    if php_zend_type_core::value_is_zero(nb) {
         def = b"empty\0" as *const u8 as *const ::core::ffi::c_char;
         current_block = 9318044637163074614;
-    } else if nb == 1 as size_t {
+    } else if php_zend_type_core::value_is_one(nb) {
         def = b"very short file (no magic)\0" as *const u8 as *const ::core::ffi::c_char;
         current_block = 9318044637163074614;
     } else {

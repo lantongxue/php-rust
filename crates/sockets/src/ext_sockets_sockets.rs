@@ -3881,7 +3881,7 @@ unsafe extern "C" fn php_sock_array_to_fd_set(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -3972,7 +3972,7 @@ unsafe extern "C" fn php_sock_array_from_fd_set(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_0;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_0 = __z_0.offset(1);
@@ -4520,7 +4520,7 @@ pub unsafe extern "C" fn zif_socket_create_listen(
         }
         return;
     }
-    if port < 0 as zend_long || port > USHRT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(port) || port > USHRT_MAX as zend_long {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 0 and %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5393,7 +5393,7 @@ pub unsafe extern "C" fn zif_socket_write(
         );
         return;
     }
-    if length < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(length) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -5600,7 +5600,7 @@ pub unsafe extern "C" fn zif_socket_read(
         );
         return;
     }
-    if length <= 0 as zend_long || length == ZEND_LONG_MAX as zend_long {
+    if php_zend_type_core::value_is_nonpositive(length) || length == ZEND_LONG_MAX as zend_long {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7358,7 +7358,7 @@ pub unsafe extern "C" fn zif_socket_bind(
         );
         return;
     }
-    if objint < 0 as zend_long || objint > USHRT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(objint) || objint > USHRT_MAX as zend_long {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7480,7 +7480,7 @@ pub unsafe extern "C" fn zif_socket_bind(
             return;
         }
     }
-    if retval != 0 as zend_long {
+    if php_zend_type_core::value_is_nonzero(retval) {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
         sockets_globals.last_error = _err;
@@ -7692,7 +7692,7 @@ pub unsafe extern "C" fn zif_socket_recv(
         );
         return;
     }
-    if len <= 0 as zend_long || len == ZEND_LONG_MAX as zend_long {
+    if php_zend_type_core::value_is_nonpositive(len) || len == ZEND_LONG_MAX as zend_long {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7994,7 +7994,7 @@ pub unsafe extern "C" fn zif_socket_send(
         );
         return;
     }
-    if len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -8301,7 +8301,7 @@ pub unsafe extern "C" fn zif_socket_recvfrom(
         );
         return;
     }
-    if arg3 <= 0 as zend_long || arg3 > ZEND_LONG_MAX as zend_long - 1 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(arg3) || arg3 > ZEND_LONG_MAX as zend_long - 1 as zend_long {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9069,7 +9069,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
         );
         return;
     }
-    if port < 0 as zend_long || port > USHRT_MAX as zend_long {
+    if php_zend_type_core::value_is_negative(port) || port > USHRT_MAX as zend_long {
         zend_argument_value_error(
             6 as uint32_t,
             b"must be between 0 and %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9077,7 +9077,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
         );
         return;
     }
-    if len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -9764,7 +9764,7 @@ pub unsafe extern "C" fn zif_socket_get_option(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if optlen == 1 as socklen_t {
+    if php_zend_type_core::value_is_one(optlen) {
         other_val = *(&raw mut other_val as *mut ::core::ffi::c_uchar)
             as ::core::ffi::c_int;
     }
@@ -10216,7 +10216,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         if php_zend_type_core::ptr_is_present(opt_props.is_null()) {
                             zend_array_release(opt_props as *mut zend_array);
                         }
-                        if val_lonoff < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_lonoff)
                             || val_lonoff > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -10228,7 +10228,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                             );
                             return;
                         }
-                        if val_linger < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_linger)
                             || val_linger > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -10490,7 +10490,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         if php_zend_type_core::ptr_is_present(opt_props.is_null()) {
                             zend_array_release(opt_props as *mut zend_array);
                         }
-                        if val_lonoff < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_lonoff)
                             || val_lonoff > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -10502,7 +10502,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                             );
                             return;
                         }
-                        if val_linger < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_linger)
                             || val_linger > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -10764,7 +10764,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         if php_zend_type_core::ptr_is_present(opt_props.is_null()) {
                             zend_array_release(opt_props as *mut zend_array);
                         }
-                        if val_lonoff < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_lonoff)
                             || val_lonoff > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -10776,7 +10776,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                             );
                             return;
                         }
-                        if val_linger < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_linger)
                             || val_linger > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -11038,7 +11038,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         if php_zend_type_core::ptr_is_present(opt_props.is_null()) {
                             zend_array_release(opt_props as *mut zend_array);
                         }
-                        if val_lonoff < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_lonoff)
                             || val_lonoff > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -11050,7 +11050,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                             );
                             return;
                         }
-                        if val_linger < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_linger)
                             || val_linger > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -11312,7 +11312,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                         if php_zend_type_core::ptr_is_present(opt_props.is_null()) {
                             zend_array_release(opt_props as *mut zend_array);
                         }
-                        if val_lonoff < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_lonoff)
                             || val_lonoff > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -11324,7 +11324,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                             );
                             return;
                         }
-                        if val_linger < 0 as zend_long
+                        if php_zend_type_core::value_is_negative(val_linger)
                             || val_linger > USHRT_MAX as zend_long
                         {
                             zend_argument_value_error(
@@ -12914,7 +12914,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                             );
                             return;
                         }
-                        if val < 0 as zend_long || val > INT_MAX as zend_long {
+                        if php_zend_type_core::value_is_negative(val) || val > INT_MAX as zend_long {
                             zend_argument_value_error(
                                 3 as uint32_t,
                                 b"\"ai_flags\" key must be between 0 and %d\0" as *const u8
@@ -12943,7 +12943,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                             );
                             return;
                         }
-                        if val_0 < 0 as zend_long || val_0 > INT_MAX as zend_long {
+                        if php_zend_type_core::value_is_negative(val_0) || val_0 > INT_MAX as zend_long {
                             zend_argument_value_error(
                                 3 as uint32_t,
                                 b"\"ai_socktype\" key must be between 0 and %d\0"
@@ -12972,7 +12972,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                             );
                             return;
                         }
-                        if val_1 < 0 as zend_long || val_1 > INT_MAX as zend_long {
+                        if php_zend_type_core::value_is_negative(val_1) || val_1 > INT_MAX as zend_long {
                             zend_argument_value_error(
                                 3 as uint32_t,
                                 b"\"ai_protocol\" key must be between 0 and %d\0"

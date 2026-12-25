@@ -1887,7 +1887,7 @@ pub unsafe extern "C" fn zif_curl_share_init(
     mut return_value: *mut zval,
 ) {
     let mut sh: *mut php_curlsh = ::core::ptr::null_mut::<php_curlsh>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -2449,7 +2449,7 @@ pub unsafe extern "C" fn zif_curl_share_init_persistent(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         loop {
-            if !(_count > 0 as uint32_t) {
+            if !(php_zend_type_core::value_is_positive(_count)) {
                 current_block = 11052029508375673978;
                 break;
             }

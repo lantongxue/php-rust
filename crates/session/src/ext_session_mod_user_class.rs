@@ -1467,7 +1467,7 @@ pub unsafe extern "C" fn zim_SessionHandler_close(
     mut return_value: *mut zval,
 ) {
     let mut ret: zend_result = SUCCESS;
-    if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {} else {
         zend_wrong_parameters_none_error();
@@ -1764,7 +1764,7 @@ pub unsafe extern "C" fn zim_SessionHandler_create_sid(
     mut return_value: *mut zval,
 ) {
     let mut id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
