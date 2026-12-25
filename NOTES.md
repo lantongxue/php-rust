@@ -23210,3 +23210,153 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 600 (2026-12-25): OPcache JIT
+zend_jit() main function
+(zend_jit.c:1429-3011, 1,583 lines),
+completing zend_jit.c. Three parallel
+parts integrated into
+ext_opcache_jit_zend_jit_ir.rs (now
+71,124 lines), replacing the loud abort
+stub: part A (1429-2027) declarations,
+bisect fprintf, irreducible gate,
+rt_opline BB_ENTRY, zend_jit_start,
+allocate_registers, reverse-post-order
+block loop head (RECV_ENTRY handling
+incl. both single-op BB_EXIT early
+return SUCCESS paths, bb_start,
+gen_pi/gen_phi, osr_entry,
+last_valid_opline, check_timeout,
+empty block, RA load/store phi),
+opline loop head, INLINE switch arms
+PRE_INC..ASSIGN_OBJ (10 arms/25 case
+labels); part B (2028-2562) INLINE
+arms ASSIGN..RECV_INIT (26 arms/57
+labels); part C (2563-3011) INLINE
+tail arms FREE..FRAMELESS_ICALL_3 +
+default (19 arms/23 labels), second
+handler switch (10 arms/41 labels +
+default with smart-branch set_cond),
+done-tail dec_call_level,
+return_inputs/common_return/free_cvs/
+free_cv/leave_frame/leave_func,
+zend_jit_finish, free_ctx, arena
+release, return SUCCESS, jit_failure
+tail. Arm pattern as landed in
+zend_jit_trace: PAT => 'arm block,
+case break = break 'arm (fall into
+second switch), goto done = break
+'done (skips second switch), goto
+jit_failure = break 'jit_failure;
+fallthrough groups merged and noted.
+Entry points still NOT wired (no
+#[no_mangle], shim degrade gate stays,
+check_support SUCCESS waits for the
+genuine-enable round after vm_helpers
+and helpers land); never fake enable.
+No deferred stubs in this chunk (every
+callee already in module); still
+deferred: 6 vm_helpers helpers
+(init_handlers dead-arm references).
+New constants probed with small C
+programs in zend_jit.c include order:
+ZEND_FUNC_IRREDUCIBLE=16,
+ZEND_CFG_RECV_ENTRY=16777216 (fn-local
+consts), CE_CONSTRUCTOR_OFFSET=256
+(module level). Assembly incidents
+recorded: opline while-loop increment
+missing at the part C seam (added after
+dec_call_level, per part A contract);
+one deref-precedence error E0614 in
+the NEW arm constructor test (fixed);
+sorted_blocks alloca is a fn-scope
+Vec<c_int>. Upstream quirks preserved
+(NEW arm handler failure returns 0
+directly bypassing jit_failure cleanup,
+FETCH_OBJ stale outer ce at opt_level
+>= INLINE, tail-handler scan leaves
+opline at opcodes+end and done-tail
+still dec_call_levels it, CONCAT
+send-result has no Z_MODE test, BW_OR
+does not store res_info, ctx.ra vs ra
+tests differ between phi heads,
+VERIFY_RETURN_TYPE calls OP1_INFO()
+twice, constructor/bb_end returns
+ignored). Probe: jit2 27 scenario
+groups (bisect miss/hit scope+{main}/
+over, irreducible, BB_EXIT single-op
+MINIMAL early SUCCESS incl RECV_ENTRY
+cfg and INLINE compile, rt_opline
+BB_ENTRY, RECV_INIT/RECV no-hints skip
+and hints INLINE+MINIMAL, INLINE
+sample PRE_INC non-CV break-to-handler
+and CV, ADD CV+const, ASSIGN, ECHO,
+STRLEN/COUNT, FREE/FRAMELESS_ICALL_0/
+CAST default, second switch NOP/JMP/
+RETURN tail/RECV_INIT repeat/THROW
+tail skip, return_inputs tail incl
+>100 CV free_cvs, reg-alloc local,
+dasm-full finish failure via
+jit_failure, unreachable block, empty
+block; finish success handler lands in
+dasm page, offsets printed), C/Rust
+byte-identical 89,616 lines (same md5
+344f2af29139c4ebba95db9a46f756f2;
+baseline 89,561 reproduced before
+scenarios, prefix unchanged). Probe
+incidents: hash_index_lookup stub
+stale-const crash across scenarios
+fixed probe-side by per-scenario stack
+shift; inline_echo dasm size differs
+7 bytes by call-target encoding
+distance, normalised to nz. NOT run:
+inline builder return-0 arms
+(jit_failure covered via dasm-full
+finish), REG_ALLOC_GLOBAL phi arms
+(phis NULL), OSR entry body
+(BB_ENTRY set verified, BB_EXIT early
+SUCCESS taken), loop-header timeout,
+smart-branch, second-switch NEW arm,
+bailout. Scanner A e2e round600 added
+(A 803 tests, B 339 unchanged).
+VPS validation (validate-main r600,
+LOCK_WAIT_SECS=0, first full run;
+local poller lost to a runtime restart
+mid-run, numbers read from the VPS
+log): incremental four-binary build
+94s, cdylib 0s, local tests first run
+1,229/1,231 (A 801/803 incl. new e2e
+round600 passing, B 339/339, small
+89/89; failures named in local-tests
+log: cli-server bad-address wording
+and enchant provider order, the two
+known environment diffs).
+.phpt 19 chunks 1,180s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet
+only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (the rounds
+567-599 list: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev
+merged (r599) in/out all empty. VPS
+disk 18G free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers
+ABI + tls/protect lifecycle, still behind
+the degrade; only then genuine JIT enable
+(wire entries, check_support SUCCESS)
++ 606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23).
+php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.

@@ -10,41 +10,33 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 599 轮）
+## 当前状态（2026-12-25，第 600 轮）
 
-- 第 599 轮完成：**OPcache JIT——
-  zend_jit.c chunk 1（除主函数外全部）**
-  （JIT 本身仍降级禁用，不假装启用）。
-  zend_jit.c 4,139 行中此前已提前翻译
-  约 1,100 行，本轮补齐除 zend_jit()
-  主函数（1429-3011，下一轮）外的全部
-  剩余，忠实翻译进
+- 第 600 轮完成：**OPcache JIT——
+  zend_jit() 主函数**（JIT 本身仍降级
+  禁用，不假装启用）。zend_jit.c
+  就此全译：主函数 1429-3011（1,583 行）
+  三段并行翻译后拼装进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 66,038 行）：allocate_registers/
-  compute_post_order/next_is_send_result、
-  collect_calls/cleanup_func_info/
-  real_jit_func/runtime_jit/check_funcs/
-  hot_func/hot counters 家族、op_array/
-  link_func_info/script/unprotect/protect
-  真身/init_handlers/globals ctor/dtor/
-  parse_config_num/config/debug_config、
-  init/check_support/startup/shutdown/
-  activate/deactivate/restart 家族，
-  及 analyze1/2、func_name、
-  is_persistent_constant 真身替换
-  abort stub。入口真身本轮不接线
-  （无 #[no_mangle]，shim 降级门保持，
-  check_support 返回 SUCCESS 留真启用
-  轮）。延后：zend_jit() 主函数响亮
-  abort stub（下一轮）、vm_helpers
-  helper 6 个（init_handlers 死臂引用）。
-  单元探针扩 jit1 30 场景组，与 C 版
-  逐字节一致（89,561 行；未跑路径
-  NOTES 明记）。
+  （现 71,124 行），替换响亮 abort
+  stub：bisect/irreducible 门、块循环
+  （RECV_ENTRY、phi/pi、OSR 入口、
+  last_valid_opline、RA load/store）、
+  INLINE switch 全部臂、第二 handler
+  switch、return_inputs 尾段、
+  finish/jit_failure。入口真身仍不
+  接线（无 #[no_mangle]，shim 降级门
+  保持，check_support 返回 SUCCESS
+  留真启用轮）。延后：vm_helpers
+  helper 6 个（init_handlers 死臂
+  引用，下一轮起）。单元探针扩 jit2
+  27 场景组（真编译落 dasm 页），
+  与 C 版逐字节一致（89,616 行；
+  未跑路径 NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 91 秒，本地测试
-  首跑 1,228/1,230（A 800/802、
+  增量四二进制构建 94 秒，本地测试
+  首跑 1,229/1,231（A 801/803、
   B 339/339、小目标 89/89；失败为
   cli-server 坏地址文案、enchant
   provider 顺序两个已知环境差异）。
@@ -52,17 +44,15 @@
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,096 秒）：C 版 20,237 过 / 295 失败 /
+  1,180 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-598 轮
+  Rust 独有失败首跑 **7**（第 567-599 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit() 主函数
-  （zend_jit.c:1429-3011，1,583 行）；
-  其后 zend_jit_vm_helpers.c 1,427、
+- 下一步：zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498 + vm_helpers
   ABI + tls/protect 生命周期，仍在降级
   禁用之后，真启用验收在其后；phpinfo
