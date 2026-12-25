@@ -10,46 +10,55 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 609 轮）
+## 当前状态（2026-12-25，第 610 轮）
 
-- 第 609 轮完成：**Xdebug 3.5 翻译
-  chunk 3，lib/ 收尾**。lib.c（916
-  行）、var.c（1,236 行）、
-  var_export_xml.c（867 行）共 3,019
-  行 C c2rust 进 crates/xdebug（现约
-  53,600 行 Rust），var.c 六符号真身
-  替换响亮 stub；c2rust 丢弃的
-  object_with_missing_closure_variables
-  与 xdebug_var_export_xml_node 手写
-  忠实恢复。新延后 stub：tracing
-  context save/restore；
-  xdebug_globals/xdebug_global_mode
-  零存储保留待 xdebug.c 定义。模块
-  入口仍未注册、71 模块不变，Xdebug
-  行为未跑（base+xdebug.c 注册后
-  逐步纳入 895 .phpt 对比，oracle
-  基线 780 过 / 111 跳 / 4 失败）。
+- 第 610 轮完成：**Xdebug 3.5 翻译
+  chunk 4，base + xdebug.c 入口
+  注册**。base.c（1,576 行）、
+  ctrl_socket.c（575 行）、filter.c
+  （269 行）、xdebug.c（863 行）共
+  3,283 行 C c2rust 进 crates/xdebug
+  （现 74,197 行 Rust）。72 模块，
+  xdebug 在 get_loaded_extensions
+  最后、php -m 在 uri 与 xml 之间、
+  [Zend Modules] Xdebug 在 Zend
+  OPcache 前，--re/--ri 与 oracle
+  逐字节一致，41 函数 / 18 常量 /
+  77 ini 顺序计数一致，默认 mode
+  develop。observer/execute_ex/
+  compile_file 钩子已接线；
+  develop/coverage/tracing/profiler/
+  gcstats/debugger 未翻译、函数响亮
+  abort 或生命周期 no-op stub，
+  不假装可用。Xdebug 895 .phpt：
+  oracle 780 过 / 111 跳 / 4 失败，
+  Rust 66 / 111 / 718，差异 714
+  按子模块分类（debugger 261、
+  develop 156、tracing 142、
+  coverage 93、profiler 28、base 20、
+  gcstats 11、filter 2、library 1）。
   PECL 不计 22,804 台账。
-- **构建验证在香港 VPS**：构建
-  100 秒，本地测试 1,236/1,239
-  （A 808/811 含新 e2e round609、
-  B 339/339、小目标 89/89；3 失败
-  与上一轮同名单）。VPS 盘剩
-  17G/39G。
+- **构建验证在香港 VPS**：本地测试
+  1,231/1,240（A 803/812、B
+  339/339、小目标 89/89；9 失败
+  分类见 NOTES，含 2 个已知环境
+  差异）。VPS 盘剩约 13G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
   20,880 过 / 375 失败 / 1,510 跳过，
-  Rust 版 20,878 / 377，Rust 独有
-  失败 **7** = 固定名单，进出全空；
-  oracle 独有 5，双边同失败 370。
-- 下一步：base+xdebug.c 入口注册
-  （php -m/--re/--ri 逐字节、函数/
-  常量/ini 顺序、OPcache 交互，895
-  .phpt 纳入对比），再 develop/
-  coverage/tracing/profiler/gcstats/
-  debugger，再 event。php-test 更新
-  已按用户决定取消。
+  Rust 版 20,658 / 597，Rust 独有
+  失败 **227** = opcache JIT 与
+  Xdebug 不兼容警告 187（oracle+
+  xdebug 同警告）+ 固定名单 7 +
+  Xdebug 在场差异约 33；oracle
+  独有 5，双边同失败 370。
+- 下一步：develop → coverage →
+  tracing → profiler → gcstats →
+  debugger（debugger 轮加 gdb 配合
+  实测 DBGp 断点/单步/变量/eval，
+  与 C oracle 对比），再 event。
+  php-test 更新已按用户决定取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -59,7 +68,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-25 已合并主线至 R609（`1b600d8`，Xdebug chunk 1–3），
+2026-12-25 已合并主线至 R610（`4d79e39`，Xdebug chunk 1–4），
 与主线零落后；
 unsafe 出现约 104,706 处（合并后实测，主线 Xdebug 新代码带入为主），
 forbid(unsafe_code) safe crate 11 个，crate 总数 87

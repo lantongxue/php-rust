@@ -5733,7 +5733,7 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
     };
 }
 static mut prev_zend_post_startup_cb: Option<unsafe extern "C" fn() -> zend_result> = None;
-unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
+pub unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
     if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
         xmlreader_open_fn.T = xmlreader_open_fn.T.wrapping_add(1);
         xmlreader_xml_fn.T = xmlreader_xml_fn.T.wrapping_add(1);

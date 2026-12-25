@@ -5006,6 +5006,18 @@ static mut old_error_handler: Option<
         *mut zend_string,
     ) -> (),
 > = None;
+extern "C" {
+    // Round 610: Xdebug's error cb, to avoid capturing it as
+    // soap's old handler (see zm_startup_soap).
+    static mut xdebug_new_error_cb: Option<
+        unsafe extern "C" fn(
+            ::core::ffi::c_int,
+            *mut zend_string,
+            uint32_t,
+            *mut zend_string,
+        ) -> (),
+    >;
+}
 static mut soap_deps: [zend_module_dep; 4] = [
     _zend_module_dep {
         name: b"date\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5576,8 +5588,17 @@ pub unsafe extern "C" fn zm_startup_soap(
     // zend_error_cb to cli_error_cb before each request, so the
     // capture re-runs and old stays the CLI handler like C's
     // php_error_cb.
+    // Round 610: never capture Xdebug's error cb. Xdebug's
+    // RINIT installs xdebug_error_cb over soap's handler and
+    // its old cb is soap_error_handler; a per-request soap
+    // MINIT recapturing xdebug_error_cb as old closed a
+    // soap -> xdebug -> develop -> soap loop (stack overflow
+    // on the second request of a lib-test process). C runs
+    // MINIT once, before Xdebug's RINIT ever installs its cb.
     if zend_error_cb.map(|f| f as usize)
         != Some(soap_error_handler as unsafe extern "C" fn(::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string) -> () as usize)
+        && zend_error_cb.map(|f| f as usize)
+            != xdebug_new_error_cb.map(|f| f as usize)
     {
         old_error_handler = zend_error_cb;
     }

@@ -1,13 +1,18 @@
-//! Round-607 Xdebug 3.5.4-dev translation, chunk 1+2+3: src/lib
+//! Round-607..610 Xdebug 3.5.4-dev translation: src/lib (chunks 1-3)
+//! plus src/base (base, ctrl_socket, filter) and xdebug.c entry
+//! (chunk 4, round 610: module registered, 72 modules).
 //! TUs (xdebug_strndup, trim, normalize_path, set,
 //! stripcslashes, crc32, headers, arg, system_utils,
 //! cmd_parser, llist, file, timing, str, hash; 2,171 C lines),
 //! c2rust-translated against php 8.5 headers with the Linux
 //! default config (zlib compression on, control socket on).
-//! Own crate at opt-level 0 like crates/apcu. Not yet
-//! registered as a module: base/xdebug.c entry, observer and
-//! oparray hooks land in later chunks; nothing here is wired
-//! into the harness yet, recorded honestly in NOTES.
+//! Own crate at opt-level 0 like crates/apcu. Round 610
+//! registers the module entry (observer/execute_ex/compile_file
+//! hooks from base.c wired in the harness); develop/coverage/
+//! tracing/profiler/gcstats/debugger submodules are not yet
+//! translated: their PHP functions are loud abort stubs and
+//! lifecycle/hook stubs are recorded no-ops in deferred.rs,
+//! never claimed working. See NOTES round 610.
 #![allow(dead_code, non_camel_case_types, non_snake_case,
         non_upper_case_globals, unused_assignments, unused_mut,
         unused_imports, unused_variables, clippy::all)]
@@ -41,3 +46,7 @@ pub mod ext_xdebug_lib_var_export_html;
 pub mod ext_xdebug_lib_lib;
 pub mod ext_xdebug_lib_var;
 pub mod ext_xdebug_lib_var_export_xml;
+pub mod ext_xdebug_base_base;
+pub mod ext_xdebug_base_ctrl_socket;
+pub mod ext_xdebug_base_filter;
+pub mod ext_xdebug_xdebug;
