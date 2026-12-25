@@ -2841,3 +2841,43 @@ JIT 带入，改造本身持平）；forbid crate 11 个，crate 总数 86。
 下一步：约 09:05 CST 检查点合并 R600+；zend_compile/hash/
 inheritance/ast/object_handlers 剩余判定、或 zend 类型层
 safe 化设计（单独成轮）。standard offset 下一片 3600。
+
+## 第 59 轮（2026-12-25 07:07–09:10 CST）
+30 批 + 合并 + 台账，一批一验证一推送，只推 refactor/pure-rust。
+zend 各文件 ptr 判定（is_null present/absent）整批接线 forbid
+zend-type-core 既有内核：compile 179+58、inheritance 67+34、
+API 217+82、object_handlers 64+36、ast 28+8、builtin 82+33、
+execute_API 72+55、hash/exceptions、constants/zend/operators、
+objects/string/enum/closures、generators/interfaces/lazy/
+attributes/observer、inference 166+28、ssa、scanner、
+optimizer/sccp、opcode/ini、dfa/dump/alloc-shim、gc/llist/
+fibers/parser、escape/block/ini-parser/hooks、strtod/cwd/
+weakrefs/stream/list、func-info/smart-str/call-graph/dce/
+signal/multibyte/extensions、alloc、cgi、ini-scanner/pass1/
+compact/gdb/cfg/ps-title、cli-server/stack/call-stack/scdf、
+harness。src/ 简单 ptr 判定基本接完（zend_execute 剩余多为
+既有内核参数内嵌、扩展 crates 未依赖 zend-type-core 待下一轮
+加依赖接线）。单测 235 不变（既有内核）。
+约 09:04 双亲合并主线 R600 36016d7（a3b3928，push_merge 全
+sha，零冲突，zend_jit rename 落入 crates/opcache，JIT 仍降级
+禁用），零落后、领先 617。合并验证构建 70 秒、等锁 0、冒烟
+逐字节一致、standard offset600 40 个双边一致。
+验证：各批 standard offset3640–3920 后回绕 0–600 步进 40
+双边一致（b8 offset3920 共 24 个、b9–b15 offset3960–4200
+超出 standard 总量为 0 个，如实记录，b16 起回绕补齐）；
+冒烟逐字节一致；php -m Rust 71 模块差仅 oracle 缺
+apcu/imagick/redis。构建 53–70 秒；等锁 b20 约 25 分钟
+（主线全量验证占共享锁，同步被拒重试），其余 0，未并发；
+sccache 不开，VPS 剩 20G、target 1.1G。
+插曲：b20 验证中服务重启丢锁+loop 被杀，树完好、重拿 HELD
+finish-batch 重验推送；b27 cgi 限定路径 ::core_globals 被
+absent 正则误接构建失败，修复后 finish-batch；b28 改动被
+b27 finish 的 reset 抹掉，重新应用验证推送；b30 harness
+限定路径同类误接 23 处修复后 finish-batch。教训：absent
+正则须排除 :: 前缀。
+度量：unsafe 102,717→102,717、extern "C" 99,971→99,970、
+*mut 539,751→539,782（合并 R600 JIT 带入与改造持平）；
+forbid crate 11 个，crate 总数 86。尚未真正纯 Rust。
+下一步：约 11:05 CST 检查点合并 R601+；扩展 crates 加
+zend-type-core 依赖后 ptr 判定接线，或 zend 类型层 safe 化
+设计（单独成轮、先设计后试点）。standard offset 下一片 640。
