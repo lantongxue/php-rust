@@ -2486,7 +2486,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2579,7 +2579,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
@@ -2654,7 +2654,7 @@ pub unsafe extern "C" fn zif_phar_opendir(
                 let mut arch_len: size_t = 0;
                 let mut entry_len: size_t = 0;
                 let mut fname: *mut zend_string = zend_get_executed_filename_ex();
-                if !(fname.is_null()
+                if !(php_zend_type_core::ptr_is_absent(fname.is_null())
                     || !zend_string_starts_with_cstr_ci(
                         fname,
                         b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2712,8 +2712,8 @@ pub unsafe extern "C" fn zif_phar_opendir(
                         }
                         _efree(entry as *mut ::core::ffi::c_void);
                         _efree(arch as *mut ::core::ffi::c_void);
-                        if !zcontext.is_null() {
-                            context = (if !zcontext.is_null() {
+                        if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
+                            context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
                                 zend_fetch_resource_ex(
                                     zcontext,
                                     b"Stream-Context\0" as *const u8
@@ -2723,7 +2723,7 @@ pub unsafe extern "C" fn zif_phar_opendir(
                             } else {
                                 (if 0 as ::core::ffi::c_int != 0 {
                                     ::core::ptr::null_mut::<php_stream_context>()
-                                } else if !file_globals.default_context.is_null() {
+                                } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                     file_globals.default_context
                                 } else {
                                     file_globals.default_context = php_stream_context_alloc();
@@ -2737,7 +2737,7 @@ pub unsafe extern "C" fn zif_phar_opendir(
                             context,
                         );
                         _efree(name as *mut ::core::ffi::c_void);
-                        if stream.is_null() {
+                        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             return;
                         }
@@ -2768,7 +2768,7 @@ unsafe extern "C" fn phar_get_name_for_relative_paths(
     let mut arch_len: size_t = 0;
     let mut entry_len: size_t = 0;
     let mut fname: *mut zend_string = zend_get_executed_filename_ex();
-    if fname.is_null()
+    if php_zend_type_core::ptr_is_absent(fname.is_null())
         || !zend_string_starts_with_cstr_ci(
             fname,
             b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2814,7 +2814,7 @@ unsafe extern "C" fn phar_get_name_for_relative_paths(
             filename,
             ::core::ptr::null_mut::<*mut phar_archive_data>(),
         );
-        if name.is_null() {
+        if php_zend_type_core::ptr_is_absent(name.is_null()) {
             _efree(arch as *mut ::core::ffi::c_void);
             return ::core::ptr::null_mut::<zend_string>();
         }
@@ -2933,15 +2933,15 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                         filename,
                         use_include_path,
                     );
-                    if !name.is_null() {
+                    if php_zend_type_core::ptr_is_present(name.is_null()) {
                         let mut context: *mut php_stream_context = ::core::ptr::null_mut::<
                             php_stream_context,
                         >();
                         let mut stream: *mut php_stream = ::core::ptr::null_mut::<
                             php_stream,
                         >();
-                        if !zcontext.is_null() {
-                            context = (if !zcontext.is_null() {
+                        if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
+                            context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
                                 zend_fetch_resource_ex(
                                     zcontext,
                                     b"Stream-Context\0" as *const u8
@@ -2951,7 +2951,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             } else {
                                 (if 0 as ::core::ffi::c_int != 0 {
                                     ::core::ptr::null_mut::<php_stream_context>()
-                                } else if !file_globals.default_context.is_null() {
+                                } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                     file_globals.default_context
                                 } else {
                                     file_globals.default_context = php_stream_context_alloc();
@@ -2967,7 +2967,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             context,
                         );
                         zend_string_release_ex(name as *mut zend_string, false_0 != 0);
-                        if stream.is_null() {
+                        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             return;
                         }
@@ -2994,7 +2994,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             maxlen as size_t,
                             0 as ::core::ffi::c_int != 0,
                         );
-                        if !contents.is_null() && (*contents).len > 0 as size_t {
+                        if php_zend_type_core::ptr_is_present(contents.is_null()) && (*contents).len > 0 as size_t {
                             let mut __z: *mut zval = return_value;
                             let mut __s: *mut zend_string = contents;
                             (*__z).value.str_0 = __s as *mut zend_string;
@@ -3006,7 +3006,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
                             } else {
                                 IS_STRING_EX
                             }) as uint32_t;
-                        } else if !contents.is_null() {
+                        } else if php_zend_type_core::ptr_is_present(contents.is_null()) {
                             zend_string_release_ex(
                                 contents as *mut zend_string,
                                 0 as ::core::ffi::c_int != 0,
@@ -3068,7 +3068,7 @@ pub unsafe extern "C" fn zif_phar_readfile(
                         filename,
                         use_include_path,
                     );
-                    if !name.is_null() {
+                    if php_zend_type_core::ptr_is_present(name.is_null()) {
                         let mut stream: *mut php_stream = ::core::ptr::null_mut::<
                             php_stream,
                         >();
@@ -3084,7 +3084,7 @@ pub unsafe extern "C" fn zif_phar_readfile(
                         } else {
                             (if 0 as ::core::ffi::c_int != 0 {
                                 ::core::ptr::null_mut::<php_stream_context>()
-                            } else if !file_globals.default_context.is_null() {
+                            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                 file_globals.default_context
                             } else {
                                 file_globals.default_context = php_stream_context_alloc();
@@ -3099,7 +3099,7 @@ pub unsafe extern "C" fn zif_phar_readfile(
                             context,
                         );
                         zend_string_release_ex(name as *mut zend_string, false_0 != 0);
-                        if stream.is_null() {
+                        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             return;
                         }
@@ -3162,7 +3162,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
                         filename,
                         use_include_path,
                     );
-                    if !name.is_null() {
+                    if php_zend_type_core::ptr_is_present(name.is_null()) {
                         let mut stream: *mut php_stream = ::core::ptr::null_mut::<
                             php_stream,
                         >();
@@ -3178,7 +3178,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
                         } else {
                             (if 0 as ::core::ffi::c_int != 0 {
                                 ::core::ptr::null_mut::<php_stream_context>()
-                            } else if !file_globals.default_context.is_null() {
+                            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                                 file_globals.default_context
                             } else {
                                 file_globals.default_context = php_stream_context_alloc();
@@ -3193,7 +3193,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
                             context,
                         );
                         zend_string_release_ex(name as *mut zend_string, false_0 != 0);
-                        if stream.is_null() {
+                        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             return;
                         }
@@ -3201,7 +3201,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
                         (*__z).value.res = (*stream).res;
                         (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
                         (*stream).set___exposed(1 as uint16_t as uint16_t);
-                        if !zcontext.is_null() {
+                        if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
                             zval_addref_p(zcontext as *mut zval);
                         }
                         return;
@@ -3769,14 +3769,14 @@ unsafe extern "C" fn phar_file_stat(
             phar_archive_data,
         >();
         fname = zend_get_executed_filename_ex();
-        if !(fname.is_null()
+        if !(php_zend_type_core::ptr_is_absent(fname.is_null())
             || !zend_string_starts_with_cstr_ci(
                 fname,
                 b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"phar://\0" as *const u8 as *const ::core::ffi::c_char),
             ))
         {
-            if !phar_globals.last_phar.is_null()
+            if php_zend_type_core::ptr_is_present(phar_globals.last_phar.is_null())
                 && (*fname).len.wrapping_sub(7 as size_t)
                     >= phar_globals.last_phar_name_len as size_t
                 && memcmp(
@@ -3846,7 +3846,7 @@ unsafe extern "C" fn phar_file_stat(
                             entry.offset(1 as ::core::ffi::c_int as isize),
                             entry_len.wrapping_sub(1 as size_t),
                         ) as *mut phar_entry_info;
-                        if !data.is_null() {
+                        if php_zend_type_core::ptr_is_present(data.is_null()) {
                             _efree(entry as *mut ::core::ffi::c_void);
                             current_block = 15378787981355771508;
                         } else {
@@ -3858,7 +3858,7 @@ unsafe extern "C" fn phar_file_stat(
                             entry,
                             entry_len,
                         ) as *mut phar_entry_info;
-                        if !data.is_null() {
+                        if php_zend_type_core::ptr_is_present(data.is_null()) {
                             _efree(entry as *mut ::core::ffi::c_void);
                             current_block = 15378787981355771508;
                         } else if zend_hash_str_exists(
@@ -3909,7 +3909,7 @@ unsafe extern "C" fn phar_file_stat(
                                 entry.offset(1 as ::core::ffi::c_int as isize),
                                 entry_len.wrapping_sub(1 as size_t),
                             ) as *mut phar_entry_info;
-                            if !data.is_null() {
+                            if php_zend_type_core::ptr_is_present(data.is_null()) {
                                 phar_globals.cwd = save;
                                 phar_globals.cwd_len = save_len as uint32_t;
                                 _efree(entry as *mut ::core::ffi::c_void);
@@ -3987,7 +3987,7 @@ unsafe extern "C" fn phar_file_stat(
                                 sb.st_size = (*data).uncompressed_filesize as __off_t;
                                 sb.st_mode = ((*data).flags
                                     & PHAR_ENT_PERM_MASK as uint32_t) as __mode_t;
-                                if !(*data).link.is_null() {
+                                if php_zend_type_core::ptr_is_present((*data).link.is_null()) {
                                     sb.st_mode |= (S_IFREG | S_IFLNK) as __mode_t;
                                 } else {
                                     sb.st_mode |= S_IFREG as __mode_t;
@@ -4000,7 +4000,7 @@ unsafe extern "C" fn phar_file_stat(
                                 sb.st_mode = ((*data).flags
                                     & PHAR_ENT_PERM_MASK as uint32_t) as __mode_t;
                                 sb.st_mode |= S_IFDIR as __mode_t;
-                                if !(*data).link.is_null() {
+                                if php_zend_type_core::ptr_is_present((*data).link.is_null()) {
                                     sb.st_mode |= S_IFLNK as __mode_t;
                                 }
                                 sb.st_mtim.tv_sec = (*data).timestamp as __time_t;
@@ -4017,7 +4017,7 @@ unsafe extern "C" fn phar_file_stat(
                     sb.st_nlink = 1 as __nlink_t;
                     sb.st_rdev = -(1 as ::core::ffi::c_int) as __dev_t;
                     sb.st_dev = 0xc as __dev_t;
-                    if !data.is_null() {
+                    if php_zend_type_core::ptr_is_present(data.is_null()) {
                         sb.st_ino = (*data).inode as __ino_t;
                     }
                     sb.st_blksize = -(1 as ::core::ffi::c_int) as __blksize_t;
@@ -4533,7 +4533,7 @@ pub unsafe extern "C" fn zif_phar_is_file(
                     let mut arch_len: size_t = 0;
                     let mut entry_len: size_t = 0;
                     let mut fname: *mut zend_string = zend_get_executed_filename_ex();
-                    if !(fname.is_null()
+                    if !(php_zend_type_core::ptr_is_absent(fname.is_null())
                         || !zend_string_starts_with_cstr_ci(
                             fname,
                             b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4587,7 +4587,7 @@ pub unsafe extern "C" fn zif_phar_is_file(
                                         entry.offset(1 as ::core::ffi::c_int as isize),
                                         entry_len.wrapping_sub(1 as size_t),
                                     ) as *mut phar_entry_info;
-                                    if !etemp.is_null() {
+                                    if php_zend_type_core::ptr_is_present(etemp.is_null()) {
                                         current_block_11 = 1973840357316000173;
                                     } else {
                                         current_block_11 = 5634871135123216486;
@@ -4598,7 +4598,7 @@ pub unsafe extern "C" fn zif_phar_is_file(
                                         entry,
                                         entry_len,
                                     ) as *mut phar_entry_info;
-                                    if !etemp.is_null() {
+                                    if php_zend_type_core::ptr_is_present(etemp.is_null()) {
                                         current_block_11 = 1973840357316000173;
                                     } else {
                                         current_block_11 = 5634871135123216486;
@@ -4675,7 +4675,7 @@ pub unsafe extern "C" fn zif_phar_is_link(
                     let mut arch_len: size_t = 0;
                     let mut entry_len: size_t = 0;
                     let mut fname: *mut zend_string = zend_get_executed_filename_ex();
-                    if !(fname.is_null()
+                    if !(php_zend_type_core::ptr_is_absent(fname.is_null())
                         || !zend_string_starts_with_cstr_ci(
                             fname,
                             b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4729,7 +4729,7 @@ pub unsafe extern "C" fn zif_phar_is_link(
                                         entry.offset(1 as ::core::ffi::c_int as isize),
                                         entry_len.wrapping_sub(1 as size_t),
                                     ) as *mut phar_entry_info;
-                                    if !etemp.is_null() {
+                                    if php_zend_type_core::ptr_is_present(etemp.is_null()) {
                                         current_block_11 = 547654403660372041;
                                     } else {
                                         current_block_11 = 5634871135123216486;
@@ -4740,7 +4740,7 @@ pub unsafe extern "C" fn zif_phar_is_link(
                                         entry,
                                         entry_len,
                                     ) as *mut phar_entry_info;
-                                    if !etemp.is_null() {
+                                    if php_zend_type_core::ptr_is_present(etemp.is_null()) {
                                         current_block_11 = 547654403660372041;
                                     } else {
                                         current_block_11 = 5634871135123216486;
@@ -4751,7 +4751,7 @@ pub unsafe extern "C" fn zif_phar_is_link(
                                     _ => {
                                         _efree(entry as *mut ::core::ffi::c_void);
                                         _efree(arch as *mut ::core::ffi::c_void);
-                                        (*return_value).u1.type_info = (if !(*etemp).link.is_null()
+                                        (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*etemp).link.is_null())
                                         {
                                             IS_TRUE
                                         } else {
@@ -4863,7 +4863,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_fopen = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fopen
@@ -4877,7 +4877,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_file_get_contents = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_file_get_contents
@@ -4891,7 +4891,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_is_file = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_file
@@ -4905,7 +4905,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_is_link = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_link
@@ -4919,7 +4919,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_is_dir = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_dir
@@ -4933,7 +4933,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_opendir = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_opendir
@@ -4947,7 +4947,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_file_exists = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_file_exists
@@ -4961,7 +4961,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_fileperms = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileperms
@@ -4975,7 +4975,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_fileinode = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileinode
@@ -4989,7 +4989,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_filesize = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filesize
@@ -5003,7 +5003,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_fileowner = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileowner
@@ -5017,7 +5017,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_filegroup = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filegroup
@@ -5031,7 +5031,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_fileatime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileatime
@@ -5045,7 +5045,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_filemtime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filemtime
@@ -5059,7 +5059,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_filectime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filectime
@@ -5073,7 +5073,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_filetype = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filetype
@@ -5087,7 +5087,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_is_writable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_writable
@@ -5101,7 +5101,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_is_readable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_readable
@@ -5115,7 +5115,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_is_executable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_executable
@@ -5129,7 +5129,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_lstat = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_lstat
@@ -5143,7 +5143,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_stat = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_stat
@@ -5157,7 +5157,7 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         phar_globals.orig_readfile = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_readfile
@@ -5177,7 +5177,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_fopen;
@@ -5191,7 +5191,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_file_get_contents;
@@ -5205,7 +5205,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_is_file;
@@ -5219,7 +5219,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_is_link;
@@ -5233,7 +5233,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_is_dir;
@@ -5247,7 +5247,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_opendir;
@@ -5261,7 +5261,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_file_exists;
@@ -5275,7 +5275,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_fileperms;
@@ -5289,7 +5289,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_fileinode;
@@ -5303,7 +5303,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_filesize;
@@ -5317,7 +5317,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_fileowner;
@@ -5331,7 +5331,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_filegroup;
@@ -5345,7 +5345,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_fileatime;
@@ -5359,7 +5359,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_filemtime;
@@ -5373,7 +5373,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_filectime;
@@ -5387,7 +5387,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_filetype;
@@ -5401,7 +5401,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_is_writable;
@@ -5415,7 +5415,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_is_readable;
@@ -5429,7 +5429,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_is_executable;
@@ -5443,7 +5443,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_lstat;
@@ -5457,7 +5457,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_stat;
@@ -5471,7 +5471,7 @@ pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function;
-            !orig.is_null()
+            php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
         (*orig).internal_function.handler = phar_globals.orig_readfile;

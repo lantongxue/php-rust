@@ -3398,7 +3398,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -3419,7 +3419,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3446,7 +3446,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3849,7 +3849,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4037,7 +4037,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_add_ptr(
@@ -4055,7 +4055,7 @@ unsafe extern "C" fn zend_hash_str_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_update_ptr(
@@ -4091,7 +4091,7 @@ unsafe extern "C" fn zend_hash_add_mem(
     tmp.value.ptr = ::core::ptr::null_mut::<::core::ffi::c_void>();
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         (*zv).value.ptr = if zval_gc_flags((*ht).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -4177,7 +4177,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -4187,7 +4187,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
@@ -4354,14 +4354,14 @@ unsafe extern "C" fn phar_file_type(
     >();
     let mut mime: *mut phar_mime_type = ::core::ptr::null_mut::<phar_mime_type>();
     ext = strrchr(file, '.' as i32);
-    if ext.is_null() {
+    if php_zend_type_core::ptr_is_absent(ext.is_null()) {
         *mime_type = b"text/plain\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
         return PHAR_MIME_OTHER;
     }
     ext = ext.offset(1);
     mime = zend_hash_str_find_ptr(mimes, ext, strlen(ext)) as *mut phar_mime_type;
-    if mime.is_null() {
+    if php_zend_type_core::ptr_is_absent(mime.is_null()) {
         *mime_type = b"application/octet-stream\0" as *const u8
             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         return PHAR_MIME_OTHER;
@@ -4403,7 +4403,7 @@ unsafe extern "C" fn phar_mung_server_vars(
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !stuff.is_null() {
+    if php_zend_type_core::ptr_is_present(stuff.is_null()) {
         path_info = &raw mut (*(*stuff).value.str_0).val as *mut ::core::ffi::c_char;
         code = (*(*stuff).value.str_0).len;
         if code > entry_len
@@ -4446,7 +4446,7 @@ unsafe extern "C" fn phar_mung_server_vars(
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !stuff.is_null() {
+    if php_zend_type_core::ptr_is_present(stuff.is_null()) {
         let mut str: *mut zend_string = zend_strpprintf(
             4096 as size_t,
             b"phar://%s%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4485,7 +4485,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !stuff.is_null() {
+        if php_zend_type_core::ptr_is_present(stuff.is_null()) {
             path_info = &raw mut (*(*stuff).value.str_0).val as *mut ::core::ffi::c_char;
             code = (*(*stuff).value.str_0).len;
             if code > basename_len
@@ -4531,7 +4531,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !stuff.is_null() {
+        if php_zend_type_core::ptr_is_present(stuff.is_null()) {
             path_info = &raw mut (*(*stuff).value.str_0).val as *mut ::core::ffi::c_char;
             code = (*(*stuff).value.str_0).len;
             if code > basename_len
@@ -4577,7 +4577,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !stuff.is_null() {
+        if php_zend_type_core::ptr_is_present(stuff.is_null()) {
             let mut __z_7: *mut zval = &raw mut temp;
             let mut __s_7: *mut zend_string = (*stuff).value.str_0 as *mut zend_string;
             (*__z_7).value.str_0 = __s_7 as *mut zend_string;
@@ -4612,7 +4612,7 @@ unsafe extern "C" fn phar_mung_server_vars(
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !stuff.is_null() {
+        if php_zend_type_core::ptr_is_present(stuff.is_null()) {
             let mut str_0: *mut zend_string = zend_strpprintf(
                 4096 as size_t,
                 b"phar://%s%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4764,12 +4764,12 @@ unsafe extern "C" fn phar_file_action(
                 );
             }
             fp = phar_get_efp(info, 1 as ::core::ffi::c_int);
-            if fp.is_null() {
+            if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
                 if phar_open_jit(phar, info, &raw mut error).is_null() {
-                    if !error.is_null() {
+                    if php_zend_type_core::ptr_is_present(error.is_null()) {
                         zend_throw_exception_ex(
                             phar_ce_PharException,
                             0 as zend_long,
@@ -4819,7 +4819,7 @@ unsafe extern "C" fn phar_file_action(
             );
         }
         PHAR_MIME_PHP => {
-            if !basename.is_null() {
+            if php_zend_type_core::ptr_is_present(basename.is_null()) {
                 phar_mung_server_vars(arch, entry, entry_len, basename, ru_len);
                 _efree(basename as *mut ::core::ffi::c_void);
             }
@@ -4859,7 +4859,7 @@ unsafe extern "C" fn phar_file_action(
                     '/' as i32,
                     entry_len,
                 ) as *const ::core::ffi::c_char;
-                if !cwd.is_null() {
+                if php_zend_type_core::ptr_is_present(cwd.is_null()) {
                     phar_globals.cwd_init = 1 as ::core::ffi::c_int != 0;
                     if entry == cwd as *mut ::core::ffi::c_char {
                         phar_globals.cwd_len = 0 as uint32_t;
@@ -4889,7 +4889,7 @@ unsafe extern "C" fn phar_file_action(
                     .expect(
                         "non-null function pointer",
                     )(&raw mut file_handle, ZEND_REQUIRE);
-                if new_op_array.is_null() {
+                if php_zend_type_core::ptr_is_absent(new_op_array.is_null()) {
                     zend_hash_str_del(
                         &raw mut executor_globals.included_files,
                         name,
@@ -4901,7 +4901,7 @@ unsafe extern "C" fn phar_file_action(
                 new_op_array = ::core::ptr::null_mut::<zend_op_array>();
             }
             zend_destroy_file_handle(&raw mut file_handle);
-            if !new_op_array.is_null() {
+            if php_zend_type_core::ptr_is_present(new_op_array.is_null()) {
                 result.u1.type_info = IS_UNDEF as uint32_t;
                 let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -4916,7 +4916,7 @@ unsafe extern "C" fn phar_file_action(
                 ) == 0 as ::core::ffi::c_int
                 {
                     zend_execute(new_op_array, &raw mut result);
-                    if !phar_globals.cwd.is_null() {
+                    if php_zend_type_core::ptr_is_present(phar_globals.cwd.is_null()) {
                         _efree(phar_globals.cwd as *mut ::core::ffi::c_void);
                         phar_globals.cwd = ::core::ptr::null_mut::<
                             ::core::ffi::c_char,
@@ -4930,7 +4930,7 @@ unsafe extern "C" fn phar_file_action(
                     zval_ptr_dtor(&raw mut result);
                 } else {
                     executor_globals.bailout = __orig_bailout;
-                    if !phar_globals.cwd.is_null() {
+                    if php_zend_type_core::ptr_is_present(phar_globals.cwd.is_null()) {
                         _efree(phar_globals.cwd as *mut ::core::ffi::c_void);
                         phar_globals.cwd = ::core::ptr::null_mut::<
                             ::core::ffi::c_char,
@@ -5001,7 +5001,7 @@ unsafe extern "C" fn phar_do_404(
         },
     };
     let mut info: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
-    if !phar.is_null() && f404_len != 0 {
+    if php_zend_type_core::ptr_is_present(phar.is_null()) && f404_len != 0 {
         info = phar_get_entry_info(
             phar,
             f404,
@@ -5009,7 +5009,7 @@ unsafe extern "C" fn phar_do_404(
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
             1 as ::core::ffi::c_int,
         );
-        if !info.is_null() {
+        if php_zend_type_core::ptr_is_present(info.is_null()) {
             phar_file_action(
                 phar,
                 info,
@@ -5070,13 +5070,13 @@ unsafe extern "C" fn phar_postprocess_ru_web(
         fname,
         fname_len,
     ) as *mut phar_archive_data;
-    if pphar.is_null() && phar_globals.manifest_cached as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_absent(pphar.is_null()) && phar_globals.manifest_cached as ::core::ffi::c_int != 0 {
         pphar = zend_hash_str_find_ptr(&raw mut cached_phars, fname, fname_len)
             as *mut phar_archive_data;
     }
     loop {
         if zend_hash_str_exists(&raw mut (*pphar).manifest, e, e_len) {
-            if !u.is_null() {
+            if php_zend_type_core::ptr_is_present(u.is_null()) {
                 *u.offset(0 as ::core::ffi::c_int as isize) = '/' as i32
                     as ::core::ffi::c_char;
                 *ru = _estrndup(u, u_len.wrapping_add(1 as size_t));
@@ -5090,20 +5090,20 @@ unsafe extern "C" fn phar_postprocess_ru_web(
             *entry_len = e_len.wrapping_add(1 as size_t);
             return;
         }
-        if !u.is_null() {
+        if php_zend_type_core::ptr_is_present(u.is_null()) {
             u1 = strrchr(e, '/' as i32);
             *u.offset(0 as ::core::ffi::c_int as isize) = '/' as i32
                 as ::core::ffi::c_char;
             saveu = u;
             e_len = e_len.wrapping_add(u_len.wrapping_add(1 as size_t));
             u = u1;
-            if u.is_null() {
+            if php_zend_type_core::ptr_is_absent(u.is_null()) {
                 return;
             }
         } else {
             u = strrchr(e, '/' as i32);
-            if u.is_null() {
-                if !saveu.is_null() {
+            if php_zend_type_core::ptr_is_absent(u.is_null()) {
+                if php_zend_type_core::ptr_is_present(saveu.is_null()) {
                     *saveu.offset(0 as ::core::ffi::c_int as isize) = '/' as i32
                         as ::core::ffi::c_char;
                 }
@@ -5139,7 +5139,7 @@ pub unsafe extern "C" fn zim_Phar_running(
         return;
     }
     fname = zend_get_executed_filename_ex();
-    if fname.is_null() {
+    if php_zend_type_core::ptr_is_absent(fname.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -5232,7 +5232,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
         return;
     }
     let mut zend_file_name: *mut zend_string = zend_get_executed_filename_ex();
-    if zend_file_name.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(zend_file_name.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         fname = b"\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
         fname_len = 0 as size_t;
@@ -5289,7 +5289,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
                 fname,
                 fname_len,
             ) as *mut phar_archive_data;
-            !pphar.is_null()
+            php_zend_type_core::ptr_is_present(pphar.is_null())
         }
     {
         current_block = 8530471584333274978;
@@ -5297,7 +5297,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
         && {
             pphar = zend_hash_str_find_ptr(&raw mut cached_phars, fname, fname_len)
                 as *mut phar_archive_data;
-            !pphar.is_null()
+            php_zend_type_core::ptr_is_present(pphar.is_null())
         }
     {
         SUCCESS as ::core::ffi::c_int
@@ -5335,7 +5335,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
                 arch,
                 arch_len,
             ) as *mut phar_archive_data;
-            if pphar.is_null() {
+            if php_zend_type_core::ptr_is_absent(pphar.is_null()) {
                 if phar_globals.manifest_cached as ::core::ffi::c_int != 0
                     && {
                         pphar = zend_hash_str_find_ptr(
@@ -5343,7 +5343,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
                             arch,
                             arch_len,
                         ) as *mut phar_archive_data;
-                        !pphar.is_null()
+                        php_zend_type_core::ptr_is_present(pphar.is_null())
                     }
                 {
                     if SUCCESS as ::core::ffi::c_int
@@ -5366,7 +5366,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
                                 as *const ::core::ffi::c_char,
                             arch,
                         );
-                        if !arch.is_null() {
+                        if php_zend_type_core::ptr_is_present(arch.is_null()) {
                             _efree(arch as *mut ::core::ffi::c_void);
                         }
                         current_block = 572715077006366937;
@@ -5394,10 +5394,10 @@ pub unsafe extern "C" fn zim_Phar_mount(
                     arch,
                 );
             }
-            if !entry.is_null() && path == entry {
+            if php_zend_type_core::ptr_is_present(entry.is_null()) && path == entry {
                 _efree(entry as *mut ::core::ffi::c_void);
             }
-            if !arch.is_null() {
+            if php_zend_type_core::ptr_is_present(arch.is_null()) {
                 _efree(arch as *mut ::core::ffi::c_void);
             }
         }
@@ -5496,7 +5496,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
     if phar_open_executed_filename(alias, alias_len, &raw mut error)
         as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -5507,8 +5507,8 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
         }
         return;
     }
-    if !(!sapi_globals.request_info.request_method.is_null()
-        && !sapi_globals.request_info.request_uri.is_null()
+    if !(php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_method.is_null())
+        && php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_uri.is_null())
         && (strcmp(
             sapi_globals.request_info.request_method,
             b"GET\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5541,14 +5541,14 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
         return;
     }
     let mut zend_file_name: *mut zend_string = zend_get_executed_filename_ex();
-    if zend_file_name.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(zend_file_name.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     fname = &raw mut (*zend_file_name).val as *mut ::core::ffi::c_char;
     fname_len = (*zend_file_name).len;
     basename = zend_memrchr(fname as *const ::core::ffi::c_void, '/' as i32, fname_len)
         as *const ::core::ffi::c_char;
-    if basename.is_null() {
+    if php_zend_type_core::ptr_is_absent(basename.is_null()) {
         basename = fname;
     } else {
         basename = basename.offset(1);
@@ -5607,7 +5607,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if z_script_name.is_null()
+            if php_zend_type_core::ptr_is_absent(z_script_name.is_null())
                 || IS_STRING != zval_get_type(z_script_name) as ::core::ffi::c_int
                 || strstr(
                         &raw mut (*(*z_script_name).value.str_0).val
@@ -5624,7 +5624,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                     (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zval;
-                if !z_path_info.is_null()
+                if php_zend_type_core::ptr_is_present(z_path_info.is_null())
                     && IS_STRING == zval_get_type(z_path_info) as ::core::ffi::c_int
                 {
                     entry_len = (*(*z_path_info).value.str_0).len;
@@ -5879,11 +5879,11 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             );
-            if testit.is_null() {
+            if php_zend_type_core::ptr_is_absent(testit.is_null()) {
                 current_block = 2942604368452602584;
             } else {
                 pt = strstr(testit, basename);
-                if pt.is_null() {
+                if php_zend_type_core::ptr_is_absent(pt.is_null()) {
                     _efree(testit as *mut ::core::ffi::c_void);
                     current_block = 2942604368452602584;
                 } else {
@@ -5892,7 +5892,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     );
-                    if !path_info.is_null() {
+                    if php_zend_type_core::ptr_is_present(path_info.is_null()) {
                         entry = path_info;
                         entry_len = strlen(entry);
                         zend_spprintf(
@@ -5936,7 +5936,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
     } else {
         path_info = sapi_globals.request_info.request_uri;
         pt = strstr(path_info, basename);
-        if pt.is_null() {
+        if php_zend_type_core::ptr_is_absent(pt.is_null()) {
             current_block = 2942604368452602584;
         } else {
             entry_len = strlen(path_info);
@@ -6003,7 +6003,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                         as ::core::ffi::c_int
                 {
                     zval_ptr_dtor_str(&raw mut params);
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         zend_throw_exception_ex(
                             phar_ce_PharException,
                             0 as zend_long,
@@ -6130,7 +6130,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                             0 as ::core::ffi::c_int,
                         );
-                        info.is_null()
+                        php_zend_type_core::ptr_is_absent(info.is_null())
                     }
                 {
                     phar_do_404(
@@ -6242,7 +6242,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                         0 as ::core::ffi::c_int,
                     );
-                    info.is_null()
+                    php_zend_type_core::ptr_is_absent(info.is_null())
                 }
             {
                 phar_do_404(phar, fname, fname_len, f404, f404_len, entry, entry_len);
@@ -6252,7 +6252,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                     818 as uint32_t,
                 );
             }
-            if !mimeoverride.is_null()
+            if php_zend_type_core::ptr_is_present(mimeoverride.is_null())
                 && zend_hash_num_elements((*mimeoverride).value.arr) != 0
             {
                 let mut ext: *const ::core::ffi::c_char = zend_memrchr(
@@ -6261,11 +6261,11 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                     entry_len,
                 ) as *const ::core::ffi::c_char;
                 let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-                if !ext.is_null() {
+                if php_zend_type_core::ptr_is_present(ext.is_null()) {
                     ext = ext.offset(1);
                     val = zend_hash_str_find((*mimeoverride).value.arr, ext, strlen(ext))
                         as *mut zval;
-                    if !val.is_null() {
+                    if php_zend_type_core::ptr_is_present(val.is_null()) {
                         match zval_get_type(val) as ::core::ffi::c_int {
                             IS_LONG => {
                                 if (*val).value.lval == PHAR_MIME_PHP as zend_long
@@ -6312,7 +6312,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                     }
                 }
             }
-            if mime_type.is_null() {
+            if php_zend_type_core::ptr_is_absent(mime_type.is_null()) {
                 code = phar_file_type(
                     &raw mut phar_globals.mime_types,
                     entry,
@@ -6476,7 +6476,7 @@ pub unsafe extern "C" fn zim_Phar_createDefaultStub(
         return;
     }
     stub = phar_create_default_stub(index, webindex, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -6525,7 +6525,7 @@ pub unsafe extern "C" fn zim_Phar_mapPhar(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -6577,7 +6577,7 @@ pub unsafe extern "C" fn zim_Phar_loadPhar(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -6832,7 +6832,7 @@ pub unsafe extern "C" fn zim_Phar___construct(
     {
         return
     }
-    if !(*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_present((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -6871,10 +6871,10 @@ pub unsafe extern "C" fn zim_Phar___construct(
             _efree(arch as *mut ::core::ffi::c_void);
             fname = save_fname;
         }
-        if !entry.is_null() {
+        if php_zend_type_core::ptr_is_present(entry.is_null()) {
             _efree(entry as *mut ::core::ffi::c_void);
         }
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_UnexpectedValueException,
                 0 as zend_long,
@@ -6931,7 +6931,7 @@ pub unsafe extern "C" fn zim_Phar___construct(
     }
     (*phar_obj).archive = phar_data;
     (*phar_obj).spl.oth_handler = &raw const phar_spl_foreign_handler;
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         fname_len = zend_spprintf(
             &raw mut fname,
             0 as size_t,
@@ -6969,7 +6969,7 @@ pub unsafe extern "C" fn zim_Phar___construct(
     zval_ptr_dtor(&raw mut arg1);
     if (*phar_data).is_persistent() == 0 {
         (*(*phar_obj).archive).set_is_data(is_data as uint32_t as uint32_t);
-    } else if executor_globals.exception.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
         zend_hash_str_add_ptr(
             &raw mut phar_globals.phar_persist_map,
             (*phar_obj).archive as *const ::core::ffi::c_char,
@@ -7137,7 +7137,7 @@ pub unsafe extern "C" fn zim_Phar_unlinkArchive(
             &raw mut error,
         ) as ::core::ffi::c_int
     {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -7159,7 +7159,7 @@ pub unsafe extern "C" fn zim_Phar_unlinkArchive(
         return;
     }
     let mut zend_file_name: *mut zend_string = zend_get_executed_filename_ex();
-    if !zend_file_name.is_null()
+    if php_zend_type_core::ptr_is_present(zend_file_name.is_null())
         && zend_string_starts_with_cstr_ci(
             zend_file_name,
             b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7248,7 +7248,7 @@ pub unsafe extern "C" fn zim_Phar___destruct(
     {
         return;
     }
-    if !(*phar_obj).archive.is_null()
+    if php_zend_type_core::ptr_is_present((*phar_obj).archive.is_null())
         && (*(*phar_obj).archive).is_persistent() as ::core::ffi::c_int != 0
     {
         zend_hash_str_del(
@@ -7267,7 +7267,7 @@ unsafe extern "C" fn phar_build(
     let mut close_fp: bool = 1 as ::core::ffi::c_int != 0;
     let mut p_obj: *mut _phar_t = puser as *mut _phar_t;
     let mut str_key_len: size_t = 0;
-    let mut base_len: size_t = if !(*p_obj).base.is_null() {
+    let mut base_len: size_t = if php_zend_type_core::ptr_is_present((*p_obj).base.is_null()) {
         (*(*p_obj).base).len
     } else {
         0 as size_t
@@ -7282,7 +7282,7 @@ unsafe extern "C" fn phar_build(
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut base: *mut ::core::ffi::c_char = if !(*p_obj).base.is_null() {
+    let mut base: *mut ::core::ffi::c_char = if php_zend_type_core::ptr_is_present((*p_obj).base.is_null()) {
         &raw mut (*(*p_obj).base).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -7323,10 +7323,10 @@ unsafe extern "C" fn phar_build(
         .get_current_data
         .expect("non-null function pointer")(iter as *mut zend_object_iterator)
         as *mut zval;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return ZEND_HASH_APPLY_STOP;
     }
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
             0 as zend_long,
@@ -7349,7 +7349,7 @@ unsafe extern "C" fn phar_build(
                 php_file_le_stream(),
                 php_file_le_pstream(),
             ) as *mut php_stream;
-            if fp.is_null() {
+            if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException,
                     0 as zend_long,
@@ -7370,7 +7370,7 @@ unsafe extern "C" fn phar_build(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator, &raw mut key);
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return ZEND_HASH_APPLY_STOP;
                 }
                 if zval_get_type(&raw mut key) as ::core::ffi::c_int != IS_STRING {
@@ -7438,7 +7438,7 @@ unsafe extern "C" fn phar_build(
                                         as *mut ::core::ffi::c_char,
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
-                                if fname.is_null() {
+                                if php_zend_type_core::ptr_is_absent(fname.is_null()) {
                                     zend_throw_exception_ex(
                                         spl_ce_UnexpectedValueException,
                                         0 as zend_long,
@@ -7484,7 +7484,7 @@ unsafe extern "C" fn phar_build(
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
                                 _efree(fname as *mut ::core::ffi::c_void);
-                                if !test.is_null() {
+                                if php_zend_type_core::ptr_is_present(test.is_null()) {
                                     fname = test;
                                     fname_len = strlen(fname);
                                 } else {
@@ -7510,7 +7510,7 @@ unsafe extern "C" fn phar_build(
                                         as *mut ::core::ffi::c_char,
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
-                                if fname.is_null() {
+                                if php_zend_type_core::ptr_is_absent(fname.is_null()) {
                                     zend_throw_exception_ex(
                                         spl_ce_UnexpectedValueException,
                                         0 as zend_long,
@@ -7556,7 +7556,7 @@ unsafe extern "C" fn phar_build(
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
                                 _efree(fname as *mut ::core::ffi::c_void);
-                                if !test.is_null() {
+                                if php_zend_type_core::ptr_is_present(test.is_null()) {
                                     fname = test;
                                     fname_len = strlen(fname);
                                 } else {
@@ -7602,14 +7602,14 @@ unsafe extern "C" fn phar_build(
                     base,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 );
-                if temp.is_null() {
+                if php_zend_type_core::ptr_is_absent(temp.is_null()) {
                     zend_throw_exception_ex(
                         spl_ce_UnexpectedValueException,
                         0 as zend_long,
                         b"Could not resolve file path\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                    if !save.is_null() {
+                    if php_zend_type_core::ptr_is_present(save.is_null()) {
                         _efree(save as *mut ::core::ffi::c_void);
                     }
                     return ZEND_HASH_APPLY_STOP;
@@ -7634,7 +7634,7 @@ unsafe extern "C" fn phar_build(
                 {
                     str_key_len = fname_len.wrapping_sub(base_len);
                     if str_key_len <= 0 as size_t {
-                        if !save.is_null() {
+                        if php_zend_type_core::ptr_is_present(save.is_null()) {
                             _efree(save as *mut ::core::ffi::c_void);
                             _efree(temp as *mut ::core::ffi::c_void);
                         }
@@ -7657,7 +7657,7 @@ unsafe extern "C" fn phar_build(
                         fname,
                         base,
                     );
-                    if !save.is_null() {
+                    if php_zend_type_core::ptr_is_present(save.is_null()) {
                         _efree(save as *mut ::core::ffi::c_void);
                         _efree(temp as *mut ::core::ffi::c_void);
                     }
@@ -7674,7 +7674,7 @@ unsafe extern "C" fn phar_build(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator, &raw mut key_0);
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return ZEND_HASH_APPLY_STOP;
                 }
                 if zval_get_type(&raw mut key_0) as ::core::ffi::c_int != IS_STRING {
@@ -7714,10 +7714,10 @@ unsafe extern "C" fn phar_build(
                     &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                     fname,
                 );
-                if !save.is_null() {
+                if php_zend_type_core::ptr_is_present(save.is_null()) {
                     _efree(save as *mut ::core::ffi::c_void);
                 }
-                if !temp.is_null() {
+                if php_zend_type_core::ptr_is_present(temp.is_null()) {
                     _efree(temp as *mut ::core::ffi::c_void);
                 }
                 return ZEND_HASH_APPLY_STOP;
@@ -7729,7 +7729,7 @@ unsafe extern "C" fn phar_build(
                 &raw mut opened,
                 ::core::ptr::null_mut::<php_stream_context>(),
             );
-            if fp.is_null() {
+            if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 zend_throw_exception_ex(
                     spl_ce_UnexpectedValueException,
                     0 as zend_long,
@@ -7738,10 +7738,10 @@ unsafe extern "C" fn phar_build(
                     &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                     fname,
                 );
-                if !save.is_null() {
+                if php_zend_type_core::ptr_is_present(save.is_null()) {
                     _efree(save as *mut ::core::ffi::c_void);
                 }
-                if !temp.is_null() {
+                if php_zend_type_core::ptr_is_present(temp.is_null()) {
                     _efree(temp as *mut ::core::ffi::c_void);
                 }
                 return ZEND_HASH_APPLY_STOP;
@@ -7750,13 +7750,13 @@ unsafe extern "C" fn phar_build(
         _ => {}
     }
     if phar_path_is_magic_phar_ex(str_key, str_key_len) {
-        if !save.is_null() {
+        if php_zend_type_core::ptr_is_present(save.is_null()) {
             _efree(save as *mut ::core::ffi::c_void);
         }
-        if !temp.is_null() {
+        if php_zend_type_core::ptr_is_present(temp.is_null()) {
             _efree(temp as *mut ::core::ffi::c_void);
         }
-        if !opened.is_null() {
+        if php_zend_type_core::ptr_is_present(opened.is_null()) {
             zend_string_release_ex(
                 opened as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
@@ -7777,7 +7777,7 @@ unsafe extern "C" fn phar_build(
         &raw mut error,
         1 as ::core::ffi::c_int,
     );
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -7787,16 +7787,16 @@ unsafe extern "C" fn phar_build(
             error,
         );
         _efree(error as *mut ::core::ffi::c_void);
-        if !save.is_null() {
+        if php_zend_type_core::ptr_is_present(save.is_null()) {
             _efree(save as *mut ::core::ffi::c_void);
         }
-        if !opened.is_null() {
+        if php_zend_type_core::ptr_is_present(opened.is_null()) {
             zend_string_release_ex(
                 opened as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
             );
         }
-        if !temp.is_null() {
+        if php_zend_type_core::ptr_is_present(temp.is_null()) {
             _efree(temp as *mut ::core::ffi::c_void);
         }
         if close_fp {
@@ -7804,7 +7804,7 @@ unsafe extern "C" fn phar_build(
         }
         return ZEND_HASH_APPLY_STOP;
     } else {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             _efree(error as *mut ::core::ffi::c_void);
         }
         if (*(*data).internal_file).fp_type as ::core::ffi::c_uint
@@ -7842,10 +7842,10 @@ unsafe extern "C" fn phar_build(
         _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
     }
     add_assoc_str((*p_obj).ret, str_key, opened);
-    if !save.is_null() {
+    if php_zend_type_core::ptr_is_present(save.is_null()) {
         _efree(save as *mut ::core::ffi::c_void);
     }
-    if !temp.is_null() {
+    if php_zend_type_core::ptr_is_present(temp.is_null()) {
         _efree(temp as *mut ::core::ffi::c_void);
     }
     (*(*data).internal_file).uncompressed_filesize = contents_len as uint32_t;
@@ -7912,7 +7912,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -7967,7 +7967,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         &raw mut arg,
         &raw mut arg2,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zval_ptr_dtor(&raw mut iter);
         return;
     }
@@ -7992,13 +7992,13 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         ::core::ptr::null_mut::<zval>(),
         &raw mut iter,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zval_ptr_dtor(&raw mut iter);
         zval_ptr_dtor(&raw mut iteriter);
         return;
     }
     zval_ptr_dtor(&raw mut iter);
-    if !regex.is_null() && (*regex).len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(regex.is_null()) && (*regex).len > 0 as size_t {
         apply_reg = 1 as ::core::ffi::c_int != 0;
         if SUCCESS as ::core::ffi::c_int
             != object_init_ex(&raw mut regexiter, spl_ce_RegexIterator)
@@ -8055,7 +8055,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
     pass.count = 0 as ::core::ffi::c_int;
     pass.ret = return_value;
     pass.fp = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
-    if pass.fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(pass.fp.is_null()) {
         zval_ptr_dtor(&raw mut iteriter);
         if apply_reg {
             zval_ptr_dtor(&raw mut regexiter);
@@ -8120,7 +8120,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         }
         (*(*phar_obj).archive).ufp = pass.fp;
         phar_flush((*phar_obj).archive, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -8170,7 +8170,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromIterator(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -8221,7 +8221,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromIterator(
     pass.ret = return_value;
     pass.count = 0 as ::core::ffi::c_int;
     pass.fp = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
-    if pass.fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(pass.fp.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -8256,7 +8256,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromIterator(
     {
         (*(*phar_obj).archive).ufp = pass.fp;
         phar_flush((*phar_obj).archive, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -8288,7 +8288,7 @@ pub unsafe extern "C" fn zim_Phar_count(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -8321,7 +8321,7 @@ pub unsafe extern "C" fn zim_Phar_isFileFormat(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -8383,7 +8383,7 @@ unsafe extern "C" fn phar_copy_file_contents(
         == phar_open_entry_fp(entry, &raw mut error, 1 as ::core::ffi::c_int)
             as ::core::ffi::c_int
     {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_UnexpectedValueException,
                 0 as zend_long,
@@ -8477,7 +8477,7 @@ unsafe extern "C" fn phar_rename_archive(
     let mut pcr_error: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    let mut ext_len: size_t = if !ext.is_null() { strlen(ext) } else { 0 as size_t };
+    let mut ext_len: size_t = if php_zend_type_core::ptr_is_present(ext.is_null()) { strlen(ext) } else { 0 as size_t };
     let mut new_len: size_t = 0;
     let mut oldname_len: size_t = 0;
     let mut phar_ext_len: size_t = 0;
@@ -8520,7 +8520,7 @@ unsafe extern "C" fn phar_rename_archive(
         b".tar\0" as *const u8 as *const ::core::ffi::c_char,
         b".zip\0" as *const u8 as *const ::core::ffi::c_char,
     ];
-    if ext.is_null() {
+    if php_zend_type_core::ptr_is_absent(ext.is_null()) {
         if (*phar).is_zip() != 0 {
             if (*phar).is_data() != 0 {
                 ext = b"zip\0" as *const u8 as *const ::core::ffi::c_char
@@ -8605,7 +8605,7 @@ unsafe extern "C" fn phar_rename_archive(
         '/' as i32,
         (*phar).fname_len as size_t,
     ) as *const ::core::ffi::c_char;
-    if !oldname.is_null() {
+    if php_zend_type_core::ptr_is_present(oldname.is_null()) {
         oldname = oldname.offset(1);
     } else {
         oldname = (*phar).fname;
@@ -8637,9 +8637,9 @@ unsafe extern "C" fn phar_rename_archive(
         ext_pos = ::core::ptr::null_mut::<::core::ffi::c_char>();
         i += 1;
     }
-    if ext_pos.is_null() {
+    if php_zend_type_core::ptr_is_absent(ext_pos.is_null()) {
         ext_pos = strrchr(basename, '.' as i32);
-        if !ext_pos.is_null() {
+        if php_zend_type_core::ptr_is_present(ext_pos.is_null()) {
             *ext_pos.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                 as ::core::ffi::c_char;
         }
@@ -8680,7 +8680,7 @@ unsafe extern "C" fn phar_rename_archive(
                 newpath,
                 (*phar).fname_len as size_t,
             ) as *mut phar_archive_data;
-            !pphar.is_null()
+            php_zend_type_core::ptr_is_present(pphar.is_null())
         }
     {
         zend_throw_exception_ex(
@@ -8696,7 +8696,7 @@ unsafe extern "C" fn phar_rename_archive(
             newpath,
             (*phar).fname_len as size_t,
         ) as *mut phar_archive_data;
-        if !pphar.is_null() {
+        if php_zend_type_core::ptr_is_present(pphar.is_null()) {
             if (*pphar).fname_len == (*phar).fname_len
                 && memcmp(
                     (*pphar).fname as *const ::core::ffi::c_void,
@@ -8783,7 +8783,7 @@ unsafe extern "C" fn phar_rename_archive(
                             current_block = 4555302086301319834;
                         } else {
                             (*phar).ext_len = ext_len as uint32_t;
-                            if !(*phar).alias.is_null() && phar != pphar {
+                            if php_zend_type_core::ptr_is_present((*phar).alias.is_null()) && phar != pphar {
                                 if (*phar).is_temporary_alias() != 0 {
                                     (*phar).alias = ::core::ptr::null_mut::<
                                         ::core::ffi::c_char,
@@ -8842,7 +8842,7 @@ unsafe extern "C" fn phar_rename_archive(
                     match current_block {
                         4555302086301319834 => {}
                         _ => {
-                            if (pphar.is_null() || phar == pphar)
+                            if (php_zend_type_core::ptr_is_absent(pphar.is_null()) || phar == pphar)
                                 && zend_hash_str_update_ptr(
                                         &raw mut phar_globals.phar_fname_map,
                                         newpath,
@@ -8865,7 +8865,7 @@ unsafe extern "C" fn phar_rename_archive(
                                     1 as ::core::ffi::c_int != 0,
                                     &raw mut error,
                                 );
-                                if !error.is_null() {
+                                if php_zend_type_core::ptr_is_present(error.is_null()) {
                                     zend_hash_str_del(
                                         &raw mut phar_globals.phar_fname_map,
                                         newpath,
@@ -8982,7 +8982,7 @@ unsafe extern "C" fn phar_convert_to_other(
     phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
     phar_globals.last_phar_name = phar_globals.last_alias;
     let mut tmp_fp: *mut php_stream = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
-    if tmp_fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_fp.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -9055,9 +9055,9 @@ unsafe extern "C" fn phar_convert_to_other(
         {
             entry = (*_z).value.ptr as *mut phar_entry_info;
             newentry = *entry;
-            if !newentry.link.is_null() {
+            if php_zend_type_core::ptr_is_present(newentry.link.is_null()) {
                 newentry.link = _estrdup(newentry.link);
-            } else if !newentry.tmp.is_null() {
+            } else if php_zend_type_core::ptr_is_present(newentry.tmp.is_null()) {
                 newentry.tmp = _estrdup(newentry.tmp);
             } else if FAILURE as ::core::ffi::c_int
                 == phar_copy_file_contents(&raw mut newentry, (*phar).fp)
@@ -9106,10 +9106,10 @@ unsafe extern "C" fn phar_convert_to_other(
         _p = _p.offset(1);
     }
     ret = phar_rename_archive(&raw mut phar, ext);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         return ret
     } else {
-        if !phar.is_null() {
+        if php_zend_type_core::ptr_is_present(phar.is_null()) {
             phar_metadata_tracker_free(
                 &raw mut (*phar).metadata_tracker,
                 (*phar).is_persistent() != 0,
@@ -9117,7 +9117,7 @@ unsafe extern "C" fn phar_convert_to_other(
             zend_hash_destroy(&raw mut (*phar).manifest);
             zend_hash_destroy(&raw mut (*phar).mounted_dirs);
             zend_hash_destroy(&raw mut (*phar).virtual_dirs);
-            if !(*phar).fp.is_null() {
+            if php_zend_type_core::ptr_is_present((*phar).fp.is_null()) {
                 _php_stream_free((*phar).fp, PHP_STREAM_FREE_CLOSE);
             }
             if (*phar).fname != (*source).fname {
@@ -9162,7 +9162,7 @@ pub unsafe extern "C" fn zim_Phar_convertToExecutable(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9277,7 +9277,7 @@ pub unsafe extern "C" fn zim_Phar_convertToExecutable(
         flags,
     );
     (*(*phar_obj).archive).set_is_data(is_data as uint32_t as uint32_t);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.obj = ret as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -9321,7 +9321,7 @@ pub unsafe extern "C" fn zim_Phar_convertToData(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9442,7 +9442,7 @@ pub unsafe extern "C" fn zim_Phar_convertToData(
         flags,
     );
     (*(*phar_obj).archive).set_is_data(is_data as uint32_t as uint32_t);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.obj = ret as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -9473,7 +9473,7 @@ pub unsafe extern "C" fn zim_Phar_isCompressed(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9536,7 +9536,7 @@ pub unsafe extern "C" fn zim_Phar_isWritable(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9598,7 +9598,7 @@ pub unsafe extern "C" fn zim_Phar_delete(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9635,7 +9635,7 @@ pub unsafe extern "C" fn zim_Phar_delete(
         &raw mut (*(*phar_obj).archive).manifest,
         file_name as *mut zend_string,
     ) as *mut phar_entry_info;
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).is_deleted() != 0 {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
             return;
@@ -9655,7 +9655,7 @@ pub unsafe extern "C" fn zim_Phar_delete(
         return;
     }
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -9688,7 +9688,7 @@ pub unsafe extern "C" fn zim_Phar_getAlias(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9732,7 +9732,7 @@ pub unsafe extern "C" fn zim_Phar_getPath(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9781,7 +9781,7 @@ pub unsafe extern "C" fn zim_Phar_setAlias(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -9834,7 +9834,7 @@ pub unsafe extern "C" fn zim_Phar_setAlias(
         &raw mut phar_globals.phar_alias_map,
         new_alias as *mut zend_string,
     ) as *mut phar_archive_data;
-    if !fd_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(fd_ptr.is_null()) {
         zend_spprintf(
             &raw mut error,
             0 as size_t,
@@ -9895,7 +9895,7 @@ pub unsafe extern "C" fn zim_Phar_setAlias(
                 (*(*phar_obj).archive).alias,
                 (*(*phar_obj).archive).alias_len as size_t,
             ) as *mut phar_archive_data;
-            !fd_ptr.is_null()
+            php_zend_type_core::ptr_is_present(fd_ptr.is_null())
         }
     {
         zend_hash_str_del(
@@ -9928,7 +9928,7 @@ pub unsafe extern "C" fn zim_Phar_setAlias(
     }
     (*(*phar_obj).archive).set_is_temporary_alias(0 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         if (*(*phar_obj).archive).is_persistent() as ::core::ffi::c_int != 0 {
             free((*(*phar_obj).archive).alias as *mut ::core::ffi::c_void);
         } else {
@@ -9959,7 +9959,7 @@ pub unsafe extern "C" fn zim_Phar_setAlias(
         new_alias as *mut zend_string,
         (*phar_obj).archive as *mut ::core::ffi::c_void,
     );
-    if !oldalias.is_null() {
+    if php_zend_type_core::ptr_is_present(oldalias.is_null()) {
         _efree(oldalias as *mut ::core::ffi::c_void);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -9985,7 +9985,7 @@ pub unsafe extern "C" fn zim_Phar_getVersion(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10026,7 +10026,7 @@ pub unsafe extern "C" fn zim_Phar_startBuffering(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10058,7 +10058,7 @@ pub unsafe extern "C" fn zim_Phar_isBuffering(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10099,7 +10099,7 @@ pub unsafe extern "C" fn zim_Phar_stopBuffering(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10121,7 +10121,7 @@ pub unsafe extern "C" fn zim_Phar_stopBuffering(
     }
     (*(*phar_obj).archive).set_donotflush(0 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -10148,7 +10148,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10202,7 +10202,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
             &raw mut (*method_name).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(method_name as *mut zend_string);
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;
@@ -10213,7 +10213,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
             php_file_le_stream(),
             php_file_le_pstream(),
         ) as *mut php_stream;
-        if !stream.is_null() {
+        if php_zend_type_core::ptr_is_present(stream.is_null()) {
             if (*(*phar_obj).archive).is_persistent() as ::core::ffi::c_int != 0
                 && FAILURE as ::core::ffi::c_int
                     == phar_copy_on_write(&raw mut (*phar_obj).archive)
@@ -10244,7 +10244,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
                     0 as ::core::ffi::c_int != 0,
                 );
             }
-            if stub_file_content.is_null() {
+            if php_zend_type_core::ptr_is_absent(stub_file_content.is_null()) {
                 zend_throw_exception_ex(
                     phar_ce_PharException,
                     0 as zend_long,
@@ -10261,7 +10261,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
                 &raw mut error,
             );
             zend_string_release_ex(stub_file_content as *mut zend_string, false_0 != 0);
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_throw_exception_ex(
                     phar_ce_PharException,
                     0 as zend_long,
@@ -10300,7 +10300,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
             return;
         }
         phar_flush_ex((*phar_obj).archive, stub, false_0 != 0, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -10348,7 +10348,7 @@ pub unsafe extern "C" fn zim_Phar_setDefaultStub(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10375,12 +10375,12 @@ pub unsafe extern "C" fn zim_Phar_setDefaultStub(
         }
         return;
     }
-    if (!index.is_null() || !webindex.is_null())
+    if (php_zend_type_core::ptr_is_present(index.is_null()) || php_zend_type_core::ptr_is_present(webindex.is_null()))
         && ((*(*phar_obj).archive).is_tar() as ::core::ffi::c_int != 0
             || (*(*phar_obj).archive).is_zip() as ::core::ffi::c_int != 0)
     {
         zend_argument_value_error(
-            (if !index.is_null() {
+            (if php_zend_type_core::ptr_is_present(index.is_null()) {
                 1 as ::core::ffi::c_int
             } else {
                 2 as ::core::ffi::c_int
@@ -10401,7 +10401,7 @@ pub unsafe extern "C" fn zim_Phar_setDefaultStub(
     }
     if (*(*phar_obj).archive).is_tar() == 0 && (*(*phar_obj).archive).is_zip() == 0 {
         stub = phar_create_default_stub(index, webindex, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_UnexpectedValueException,
                 0 as zend_long,
@@ -10409,7 +10409,7 @@ pub unsafe extern "C" fn zim_Phar_setDefaultStub(
                 error,
             );
             _efree(error as *mut ::core::ffi::c_void);
-            if !stub.is_null() {
+            if php_zend_type_core::ptr_is_present(stub.is_null()) {
                 zend_string_free(stub as *mut zend_string);
             }
             return;
@@ -10433,7 +10433,7 @@ pub unsafe extern "C" fn zim_Phar_setDefaultStub(
     if created_stub != 0 {
         zend_string_free(stub as *mut zend_string);
     }
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -10469,7 +10469,7 @@ pub unsafe extern "C" fn zim_Phar_setSignatureAlgorithm(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10507,16 +10507,16 @@ pub unsafe extern "C" fn zim_Phar_setSignatureAlgorithm(
             }
             (*(*phar_obj).archive).sig_flags = algo as uint32_t;
             (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
-            if !phar_globals.openssl_privatekey.is_null() {
+            if php_zend_type_core::ptr_is_present(phar_globals.openssl_privatekey.is_null()) {
                 zend_string_release(phar_globals.openssl_privatekey as *mut zend_string);
             }
-            phar_globals.openssl_privatekey = (if !key.is_null() {
+            phar_globals.openssl_privatekey = (if php_zend_type_core::ptr_is_present(key.is_null()) {
                 zend_string_copy(key as *mut zend_string)
             } else {
                 ::core::ptr::null_mut::<zend_string>()
             }) as *mut zend_string;
             phar_flush((*phar_obj).archive, &raw mut error);
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_throw_exception_ex(
                     phar_ce_PharException,
                     0 as zend_long,
@@ -10557,7 +10557,7 @@ pub unsafe extern "C" fn zim_Phar_getSignature(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10675,7 +10675,7 @@ pub unsafe extern "C" fn zim_Phar_getModified(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10770,7 +10770,7 @@ unsafe extern "C" fn pharobj_set_compression(
         ),
         &raw mut args as *mut ::core::ffi::c_void,
     );
-    if !args.error.is_null() {
+    if php_zend_type_core::ptr_is_present(args.error.is_null()) {
         *error = args.error;
         return FAILURE;
     }
@@ -10832,7 +10832,7 @@ pub unsafe extern "C" fn zim_Phar_compress(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10904,7 +10904,7 @@ pub unsafe extern "C" fn zim_Phar_compress(
     } else {
         ret = phar_convert_to_other((*phar_obj).archive, PHAR_FORMAT_PHAR, ext, flags);
     }
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.obj = ret as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -10938,7 +10938,7 @@ pub unsafe extern "C" fn zim_Phar_decompress(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -10982,7 +10982,7 @@ pub unsafe extern "C" fn zim_Phar_decompress(
             PHAR_FILE_COMPRESSED_NONE as uint32_t,
         );
     }
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.obj = ret as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -11015,7 +11015,7 @@ pub unsafe extern "C" fn zim_Phar_compressFiles(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11128,7 +11128,7 @@ pub unsafe extern "C" fn zim_Phar_compressFiles(
     }
     (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11162,7 +11162,7 @@ pub unsafe extern "C" fn zim_Phar_decompressFiles(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11227,7 +11227,7 @@ pub unsafe extern "C" fn zim_Phar_decompressFiles(
     }
     (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11312,7 +11312,7 @@ pub unsafe extern "C" fn zim_Phar_copy(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11362,7 +11362,7 @@ pub unsafe extern "C" fn zim_Phar_copy(
         &raw mut (*(*phar_obj).archive).manifest,
         old_file as *mut zend_string,
     ) as *mut phar_entry_info;
-    if oldentry.is_null() || (*oldentry).is_deleted() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_absent(oldentry.is_null()) || (*oldentry).is_deleted() as ::core::ffi::c_int != 0 {
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
             0 as zend_long,
@@ -11378,7 +11378,7 @@ pub unsafe extern "C" fn zim_Phar_copy(
         &raw mut (*(*phar_obj).archive).manifest,
         new_file as *mut zend_string,
     ) as *mut phar_entry_info;
-    if !temp.is_null() && (*temp).is_deleted() == 0 {
+    if php_zend_type_core::ptr_is_present(temp.is_null()) && (*temp).is_deleted() == 0 {
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
             0 as zend_long,
@@ -11435,10 +11435,10 @@ pub unsafe extern "C" fn zim_Phar_copy(
     newentry.filename = zend_string_copy(new_file as *mut zend_string)
         as *mut zend_string;
     newentry.fp_refcount = 0 as ::core::ffi::c_int;
-    if !newentry.link.is_null() {
+    if php_zend_type_core::ptr_is_present(newentry.link.is_null()) {
         newentry.link = _estrdup(newentry.link);
     }
-    if !newentry.tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(newentry.tmp.is_null()) {
         newentry.tmp = _estrdup(newentry.tmp);
     }
     if (*oldentry).fp_type as ::core::ffi::c_uint
@@ -11449,10 +11449,10 @@ pub unsafe extern "C" fn zim_Phar_copy(
                 as ::core::ffi::c_int
         {
             zend_string_release(newentry.filename as *mut zend_string);
-            if !newentry.link.is_null() {
+            if php_zend_type_core::ptr_is_present(newentry.link.is_null()) {
                 _efree(newentry.link as *mut ::core::ffi::c_void);
             }
-            if !newentry.tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(newentry.tmp.is_null()) {
                 _efree(newentry.tmp as *mut ::core::ffi::c_void);
             }
             _php_stream_free(newentry.fp, PHP_STREAM_FREE_CLOSE);
@@ -11474,7 +11474,7 @@ pub unsafe extern "C" fn zim_Phar_copy(
     );
     (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -11505,7 +11505,7 @@ pub unsafe extern "C" fn zim_Phar_offsetExists(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11522,7 +11522,7 @@ pub unsafe extern "C" fn zim_Phar_offsetExists(
             &raw mut (*(*phar_obj).archive).manifest,
             file_name as *mut zend_string,
         ) as *mut phar_entry_info;
-        if !entry.is_null() {
+        if php_zend_type_core::ptr_is_present(entry.is_null()) {
             if (*entry).is_deleted() != 0 {
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
@@ -11576,7 +11576,7 @@ pub unsafe extern "C" fn zim_Phar_offsetGet(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -11593,18 +11593,18 @@ pub unsafe extern "C" fn zim_Phar_offsetGet(
         &raw mut error,
         0 as ::core::ffi::c_int,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
             b"Entry %s does not exist%s%s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*file_name).val as *mut ::core::ffi::c_char,
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 b", \0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 error as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -11735,8 +11735,8 @@ unsafe extern "C" fn phar_add_file(
         &raw mut error,
         1 as ::core::ffi::c_int,
     );
-    if data.is_null() {
-        if !error.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_BadMethodCallException,
                 0 as zend_long,
@@ -11756,12 +11756,12 @@ unsafe extern "C" fn phar_add_file(
             );
         }
     } else {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             _efree(error as *mut ::core::ffi::c_void);
         }
         if (*(*data).internal_file).is_dir() == 0 {
             let mut contents_len: size_t = 0 as size_t;
-            if !content.is_null() {
+            if php_zend_type_core::ptr_is_present(content.is_null()) {
                 contents_len = (*content).len;
                 let mut written_len: size_t = _php_stream_write(
                     (*data).fp,
@@ -11788,7 +11788,7 @@ unsafe extern "C" fn phar_add_file(
                     php_file_le_stream(),
                     php_file_le_pstream(),
                 ) as *mut php_stream;
-                if contents_file.is_null() {
+                if php_zend_type_core::ptr_is_absent(contents_file.is_null()) {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException,
                         0 as zend_long,
@@ -11825,7 +11825,7 @@ unsafe extern "C" fn phar_add_file(
         match current_block {
             3123434771885419771 => {}
             _ => {
-                if !contents_file.is_null()
+                if php_zend_type_core::ptr_is_present(contents_file.is_null())
                     && _php_stream_stat(contents_file, &raw mut ssb)
                         != -(1 as ::core::ffi::c_int)
                 {
@@ -11844,7 +11844,7 @@ unsafe extern "C" fn phar_add_file(
                 }
                 phar_entry_delref(data);
                 phar_flush(*pphar, &raw mut error);
-                if !error.is_null() {
+                if php_zend_type_core::ptr_is_present(error.is_null()) {
                     zend_throw_exception_ex(
                         phar_ce_PharException,
                         0 as zend_long,
@@ -11875,8 +11875,8 @@ unsafe extern "C" fn phar_mkdir(
         &raw mut error,
         1 as ::core::ffi::c_int,
     );
-    if data.is_null() {
-        if !error.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_BadMethodCallException,
                 0 as zend_long,
@@ -11897,7 +11897,7 @@ unsafe extern "C" fn phar_mkdir(
         }
         return;
     } else {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             _efree(error as *mut ::core::ffi::c_void);
         }
         if (*data).phar != *pphar {
@@ -11905,7 +11905,7 @@ unsafe extern "C" fn phar_mkdir(
         }
         phar_entry_delref(data);
         phar_flush(*pphar, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -11945,7 +11945,7 @@ pub unsafe extern "C" fn zim_Phar_offsetSet(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12029,7 +12029,7 @@ pub unsafe extern "C" fn zim_Phar_offsetUnset(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12057,7 +12057,7 @@ pub unsafe extern "C" fn zim_Phar_offsetUnset(
             &raw mut (*(*phar_obj).archive).manifest,
             file_name as *mut zend_string,
         ) as *mut phar_entry_info;
-        if !entry.is_null() {
+        if php_zend_type_core::ptr_is_present(entry.is_null()) {
             if (*entry).is_deleted() != 0 {
                 return;
             }
@@ -12083,7 +12083,7 @@ pub unsafe extern "C" fn zim_Phar_offsetUnset(
             (*entry).set_is_modified(0 as uint32_t as uint32_t);
             (*entry).set_is_deleted(1 as uint32_t as uint32_t);
             phar_flush((*phar_obj).archive, &raw mut error);
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_throw_exception_ex(
                     phar_ce_PharException,
                     0 as zend_long,
@@ -12114,7 +12114,7 @@ pub unsafe extern "C" fn zim_Phar_addEmptyDir(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12161,7 +12161,7 @@ pub unsafe extern "C" fn zim_Phar_addFile(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12194,7 +12194,7 @@ pub unsafe extern "C" fn zim_Phar_addFile(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if resource.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         zend_throw_exception_ex(
             spl_ce_RuntimeException,
             0 as zend_long,
@@ -12204,7 +12204,7 @@ pub unsafe extern "C" fn zim_Phar_addFile(
         );
         return;
     }
-    if !local_name.is_null() {
+    if php_zend_type_core::ptr_is_present(local_name.is_null()) {
         file_name = local_name;
     }
     let mut __z: *mut zval = &raw mut zresource;
@@ -12240,7 +12240,7 @@ pub unsafe extern "C" fn zim_Phar_addFromString(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12284,7 +12284,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12302,7 +12302,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut phar_entry_info;
-        if !stub.is_null() {
+        if php_zend_type_core::ptr_is_present(stub.is_null()) {
             if !(*(*phar_obj).archive).fp.is_null()
                 && (*(*phar_obj).archive).is_brandnew() == 0
                 && (*stub).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t == 0
@@ -12316,7 +12316,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
                     ::core::ptr::null_mut::<*mut zend_string>(),
                     ::core::ptr::null_mut::<php_stream_context>(),
                 );
-                if fp.is_null() {
+                if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                     zend_throw_exception_ex(
                         spl_ce_UnexpectedValueException,
                         0 as zend_long,
@@ -12331,7 +12331,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
                         ::core::ffi::c_char,
                     >();
                     filter_name = phar_decompress_filter(stub, 0 as ::core::ffi::c_int);
-                    if !filter_name.is_null() {
+                    if php_zend_type_core::ptr_is_present(filter_name.is_null()) {
                         filter = php_stream_filter_create(
                             filter_name,
                             ::core::ptr::null_mut::<zval>(),
@@ -12340,7 +12340,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
                     } else {
                         filter = ::core::ptr::null_mut::<php_stream_filter>();
                     }
-                    if filter.is_null() {
+                    if php_zend_type_core::ptr_is_absent(filter.is_null()) {
                         zend_throw_exception_ex(
                             spl_ce_UnexpectedValueException,
                             0 as zend_long,
@@ -12354,7 +12354,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
                     _php_stream_filter_append(&raw mut (*fp).readfilters, filter);
                 }
             }
-            if fp.is_null() {
+            if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 zend_throw_exception_ex(
                     spl_ce_RuntimeException,
                     0 as zend_long,
@@ -12390,7 +12390,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
                 ::core::ptr::null_mut::<php_stream_context>(),
             );
         }
-        if fp.is_null() {
+        if php_zend_type_core::ptr_is_absent(fp.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_RuntimeException,
                 0 as zend_long,
@@ -12416,7 +12416,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
         zend_string_release_ex(buf as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         return;
     }
-    if !filter.is_null() {
+    if php_zend_type_core::ptr_is_present(filter.is_null()) {
         _php_stream_filter_flush(filter, 1 as ::core::ffi::c_int != 0);
         php_stream_filter_remove(filter, 1 as ::core::ffi::c_int != 0);
     }
@@ -12458,7 +12458,7 @@ pub unsafe extern "C" fn zim_Phar_hasMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12561,7 +12561,7 @@ pub unsafe extern "C" fn zim_Phar_getMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12599,15 +12599,15 @@ unsafe extern "C" fn serialize_metadata_or_throw(
     metadata_hash = php_var_serialize_init();
     php_var_serialize(&raw mut main_metadata_str, metadata, &raw mut metadata_hash);
     php_var_serialize_destroy(metadata_hash);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return FAILURE;
     }
     phar_metadata_tracker_free(tracker, persistent != 0);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_string_release(main_metadata_str.s as *mut zend_string);
         return FAILURE;
     }
-    if !(*tracker).str_0.is_null() {
+    if php_zend_type_core::ptr_is_present((*tracker).str_0.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -12651,7 +12651,7 @@ pub unsafe extern "C" fn zim_Phar_setMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12694,7 +12694,7 @@ pub unsafe extern "C" fn zim_Phar_setMetadata(
     }
     (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -12728,7 +12728,7 @@ pub unsafe extern "C" fn zim_Phar_delMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -12761,7 +12761,7 @@ pub unsafe extern "C" fn zim_Phar_delMetadata(
     );
     (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*phar_obj).archive, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -13012,7 +13012,7 @@ unsafe extern "C" fn phar_extract_file(
         '/' as i32,
         filename_len,
     ) as *const ::core::ffi::c_char;
-    if !slash.is_null() {
+    if php_zend_type_core::ptr_is_present(slash.is_null()) {
         *fullpath
             .offset(
                 dest_len
@@ -13072,7 +13072,7 @@ unsafe extern "C" fn phar_extract_file(
             return FAILURE;
         }
     }
-    if !slash.is_null() {
+    if php_zend_type_core::ptr_is_present(slash.is_null()) {
         *fullpath
             .offset(
                 dest_len
@@ -13097,7 +13097,7 @@ unsafe extern "C" fn phar_extract_file(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         zend_spprintf(
             error,
             4096 as size_t,
@@ -13118,7 +13118,7 @@ unsafe extern "C" fn phar_extract_file(
             == phar_open_entry_fp(entry, error, 1 as ::core::ffi::c_int)
                 as ::core::ffi::c_int
         {
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_spprintf(
                     error,
                     4096 as size_t,
@@ -13211,7 +13211,7 @@ unsafe extern "C" fn extract_helper(
 ) -> ::core::ffi::c_int {
     let mut extracted: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut entry: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
-    if search.is_null() {
+    if php_zend_type_core::ptr_is_absent(search.is_null()) {
         let mut __ht: *const HashTable = &raw mut (*archive).manifest;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
@@ -13285,7 +13285,7 @@ unsafe extern "C" fn extract_helper(
             &raw mut (*archive).manifest,
             search as *mut zend_string,
         ) as *mut phar_entry_info;
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             return 0 as ::core::ffi::c_int;
         }
         if FAILURE as ::core::ffi::c_int
@@ -13480,7 +13480,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_archive_object;
-    if (*phar_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_absent((*phar_obj).archive.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -13496,7 +13496,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         zend_throw_exception_ex(
             spl_ce_InvalidArgumentException,
             0 as zend_long,
@@ -13561,7 +13561,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
         );
         return;
     }
-    if !files_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(files_ht.is_null()) {
         if zend_hash_num_elements(files_ht) == 0 as uint32_t {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -13657,7 +13657,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
             error,
         );
         _efree(error as *mut ::core::ffi::c_void);
-    } else if 0 as ::core::ffi::c_int == ret && !filename.is_null() {
+    } else if 0 as ::core::ffi::c_int == ret && php_zend_type_core::ptr_is_present(filename.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -13718,7 +13718,7 @@ pub unsafe extern "C" fn zim_PharFileInfo___construct(
     entry_obj = ((*zobj).value.obj as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if !(*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -13765,7 +13765,7 @@ pub unsafe extern "C" fn zim_PharFileInfo___construct(
     {
         _efree(arch as *mut ::core::ffi::c_void);
         _efree(entry as *mut ::core::ffi::c_void);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_RuntimeException,
                 0 as zend_long,
@@ -13794,7 +13794,7 @@ pub unsafe extern "C" fn zim_PharFileInfo___construct(
         &raw mut error,
         1 as ::core::ffi::c_int,
     );
-    if entry_info.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry_info.is_null()) {
         zend_throw_exception_ex(
             spl_ce_RuntimeException,
             0 as zend_long,
@@ -13802,12 +13802,12 @@ pub unsafe extern "C" fn zim_PharFileInfo___construct(
                 as *const ::core::ffi::c_char,
             entry,
             arch,
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 b", \0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !error.is_null() {
+            if php_zend_type_core::ptr_is_present(error.is_null()) {
                 error as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -13864,11 +13864,11 @@ pub unsafe extern "C" fn zim_PharFileInfo___destruct(
         return;
     }
     let mut entry: *mut phar_entry_info = (*entry_obj).entry;
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return;
     }
     if (*entry).is_temp_dir() != 0 {
-        if !(*entry).filename.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).filename.is_null()) {
             zend_string_release_ex((*entry).filename as *mut zend_string, false_0 != 0);
             (*entry).filename = ::core::ptr::null_mut::<zend_string>();
         }
@@ -13901,7 +13901,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getCompressedSize(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -13935,7 +13935,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_isCompressed(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14017,7 +14017,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getCRC32(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14071,7 +14071,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_isCRCChecked(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14109,7 +14109,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getPharFlags(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14146,7 +14146,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_chmod(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14204,16 +14204,16 @@ pub unsafe extern "C" fn zim_PharFileInfo_chmod(
     (*(*entry_obj).entry).old_flags = (*(*entry_obj).entry).flags;
     (*(*(*entry_obj).entry).phar).set_is_modified(1 as uint32_t as uint32_t);
     (*(*entry_obj).entry).set_is_modified(1 as uint32_t as uint32_t);
-    if !basic_globals.CurrentLStatFile.is_null() {
+    if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null()) {
         zend_string_release(basic_globals.CurrentLStatFile as *mut zend_string);
     }
-    if !basic_globals.CurrentStatFile.is_null() {
+    if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null()) {
         zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
     }
     basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -14244,7 +14244,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_hasMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14347,7 +14347,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14392,7 +14392,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_setMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14451,7 +14451,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_setMetadata(
     (*(*entry_obj).entry).set_is_modified(1 as uint32_t as uint32_t);
     (*(*(*entry_obj).entry).phar).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -14485,7 +14485,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_delMetadata(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14544,7 +14544,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_delMetadata(
         (*(*entry_obj).entry).set_is_modified(1 as uint32_t as uint32_t);
         (*(*(*entry_obj).entry).phar).set_is_modified(1 as uint32_t as uint32_t);
         phar_flush((*(*entry_obj).entry).phar, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
                 phar_ce_PharException,
                 0 as zend_long,
@@ -14589,7 +14589,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14610,7 +14610,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
         return;
     }
     link = phar_get_link_source((*entry_obj).entry);
-    if link.is_null() {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) {
         link = (*entry_obj).entry;
     }
     if SUCCESS as ::core::ffi::c_int
@@ -14630,7 +14630,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
         return;
     }
     fp = phar_get_efp(link, 0 as ::core::ffi::c_int);
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14653,7 +14653,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
         (*link).uncompressed_filesize as size_t,
         0 as ::core::ffi::c_int != 0,
     );
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = str;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -14695,7 +14695,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_compress(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -14872,7 +14872,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_compress(
     (*(*(*entry_obj).entry).phar).set_is_modified(1 as uint32_t as uint32_t);
     (*(*entry_obj).entry).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -14911,7 +14911,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_decompress(
         as *mut ::core::ffi::c_char)
         .offset(-((*(*(*zobj).value.obj).handlers).offset as isize))
         as *mut phar_entry_object;
-    if (*entry_obj).entry.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry_obj).entry.is_null()) {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException,
             0 as zend_long,
@@ -15039,7 +15039,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_decompress(
     (*(*(*entry_obj).entry).phar).set_is_modified(1 as uint32_t as uint32_t);
     (*(*entry_obj).entry).set_is_modified(1 as uint32_t as uint32_t);
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,

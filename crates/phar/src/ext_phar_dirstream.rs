@@ -2309,7 +2309,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2464,7 +2464,7 @@ unsafe extern "C" fn zend_hash_add_mem(
     tmp.value.ptr = ::core::ptr::null_mut::<::core::ffi::c_void>();
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         (*zv).value.ptr = if zval_gc_flags((*ht).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -2551,7 +2551,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const PHAR_ENT_PERM_DEF_DIR: ::core::ffi::c_int = 0x1ff as ::core::ffi::c_int;
 pub const TAR_DIR: ::core::ffi::c_int = '5' as i32;
@@ -2652,7 +2652,7 @@ unsafe extern "C" fn phar_dir_close(
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut data: *mut HashTable = (*stream).abstract_0 as *mut HashTable;
-    if !data.is_null() {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         zend_hash_destroy(data);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -2742,7 +2742,7 @@ unsafe extern "C" fn phar_dir_seek(
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
     let mut data: *mut HashTable = (*stream).abstract_0 as *mut HashTable;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     if whence == SEEK_END {
@@ -2987,7 +2987,7 @@ unsafe extern "C" fn phar_make_dirstream(
                                 '/' as i32,
                                 keylen,
                             ) as *const ::core::ffi::c_char;
-                            if !has_slash.is_null() {
+                            if php_zend_type_core::ptr_is_present(has_slash.is_null()) {
                                 keylen = has_slash
                                     .offset_from(
                                         &raw mut (*str_key).val as *mut ::core::ffi::c_char,
@@ -3026,7 +3026,7 @@ unsafe extern "C" fn phar_make_dirstream(
                             '/' as i32,
                             keylen.wrapping_sub(dirlen).wrapping_sub(1 as size_t),
                         ) as *const ::core::ffi::c_char;
-                        if !has_slash_0.is_null() {
+                        if php_zend_type_core::ptr_is_present(has_slash_0.is_null()) {
                             save = save
                                 .offset(-(dirlen.wrapping_add(1 as size_t) as isize));
                             entry = _safe_emalloc(
@@ -3144,7 +3144,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
     >();
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     resource = phar_parse_url(wrapper, path, mode, options);
-    if resource.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3153,10 +3153,10 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if (*resource).scheme.is_null() || (*resource).host.is_null()
-        || (*resource).path.is_null()
+    if php_zend_type_core::ptr_is_absent((*resource).scheme.is_null()) || php_zend_type_core::ptr_is_absent((*resource).host.is_null())
+        || php_zend_type_core::ptr_is_absent((*resource).path.is_null())
     {
-        if !(*resource).host.is_null() && (*resource).path.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).host.is_null()) && php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -3211,7 +3211,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
             &raw mut error,
         ) as ::core::ffi::c_int
     {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -3231,7 +3231,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
         php_url_free(resource);
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         _efree(error as *mut ::core::ffi::c_void);
     }
     if zend_string_equals((*resource).path, zend_one_char_string['/' as i32 as usize]) {
@@ -3259,10 +3259,10 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
         internal_file_len,
     ) as *mut phar_entry_info;
     let mut ret: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    if !entry.is_null() && (*entry).is_dir() == 0 {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) && (*entry).is_dir() == 0 {
         php_url_free(resource);
         return ::core::ptr::null_mut::<php_stream>();
-    } else if !entry.is_null() && (*entry).is_dir() as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::ptr_is_present(entry.is_null()) && (*entry).is_dir() as ::core::ffi::c_int != 0 {
         if (*entry).is_mounted() != 0 {
             ret = _php_stream_opendir((*entry).tmp, options, context);
             php_url_free(resource);
@@ -3408,7 +3408,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
     _efree(arch as *mut ::core::ffi::c_void);
     _efree(entry2 as *mut ::core::ffi::c_void);
     if phar_globals.readonly as ::core::ffi::c_int != 0
-        && (phar.is_null() || (*phar).is_data() == 0)
+        && (php_zend_type_core::ptr_is_absent(phar.is_null()) || (*phar).is_data() == 0)
     {
         php_stream_wrapper_log_error(
             wrapper,
@@ -3425,11 +3425,11 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
         b"w\0" as *const u8 as *const ::core::ffi::c_char,
         options,
     );
-    if resource.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if (*resource).scheme.is_null() || (*resource).host.is_null()
-        || (*resource).path.is_null()
+    if php_zend_type_core::ptr_is_absent((*resource).scheme.is_null()) || php_zend_type_core::ptr_is_absent((*resource).host.is_null())
+        || php_zend_type_core::ptr_is_absent((*resource).path.is_null())
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
@@ -3495,7 +3495,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
         &raw mut error,
         1 as ::core::ffi::c_int,
     );
-    if !e.is_null() {
+    if php_zend_type_core::ptr_is_present(e.is_null()) {
         if (*e).is_temp_dir() != 0 {
             zend_string_efree((*e).filename as *mut zend_string);
             _efree(e as *mut ::core::ffi::c_void);
@@ -3512,7 +3512,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
         php_url_free(resource);
         return 0 as ::core::ffi::c_int;
     }
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3550,7 +3550,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
         php_url_free(resource);
         return 0 as ::core::ffi::c_int;
     }
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3611,7 +3611,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
         return 0 as ::core::ffi::c_int;
     }
     phar_flush(phar, &raw mut error);
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3689,7 +3689,7 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
     _efree(arch as *mut ::core::ffi::c_void);
     _efree(entry2 as *mut ::core::ffi::c_void);
     if phar_globals.readonly as ::core::ffi::c_int != 0
-        && (phar.is_null() || (*phar).is_data() == 0)
+        && (php_zend_type_core::ptr_is_absent(phar.is_null()) || (*phar).is_data() == 0)
     {
         php_stream_wrapper_log_error(
             wrapper,
@@ -3706,11 +3706,11 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
         b"w\0" as *const u8 as *const ::core::ffi::c_char,
         options,
     );
-    if resource.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if (*resource).scheme.is_null() || (*resource).host.is_null()
-        || (*resource).path.is_null()
+    if php_zend_type_core::ptr_is_absent((*resource).scheme.is_null()) || php_zend_type_core::ptr_is_absent((*resource).host.is_null())
+        || php_zend_type_core::ptr_is_absent((*resource).path.is_null())
     {
         php_url_free(resource);
         php_stream_wrapper_log_error(
@@ -3777,8 +3777,8 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
         &raw mut error,
         1 as ::core::ffi::c_int,
     );
-    if entry.is_null() {
-        if !error.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -3910,7 +3910,7 @@ pub unsafe extern "C" fn phar_wrapper_rmdir(
         (*entry).set_is_deleted(1 as uint32_t as uint32_t);
         (*entry).set_is_modified(1 as uint32_t as uint32_t);
         phar_flush(phar, &raw mut error);
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
