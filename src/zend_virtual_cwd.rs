@@ -486,7 +486,7 @@ unsafe extern "C" fn realpath_cache_clean_helper(
     i = 0 as uint32_t;
     while i < max_entries {
         let mut p: *mut realpath_cache_bucket = *cache.offset(i as isize);
-        while !p.is_null() {
+        while crate::zend_type_core::ptr_is_present(p.is_null()) {
             let mut r: *mut realpath_cache_bucket = p;
             p = (*p).next as *mut realpath_cache_bucket;
             free(r as *mut ::core::ffi::c_void);
@@ -517,7 +517,7 @@ pub unsafe extern "C" fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
         &raw mut cwd as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
     );
-    if result.is_null() {
+    if crate::zend_type_core::ptr_is_absent(result.is_null()) {
         cwd[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
     main_cwd_state.cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
@@ -535,7 +535,7 @@ pub unsafe extern "C" fn virtual_cwd_shutdown() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn virtual_cwd_activate() {
-    if cwd_globals.cwd.cwd.is_null() {
+    if crate::zend_type_core::ptr_is_absent(cwd_globals.cwd.cwd.is_null()) {
         cwd_globals.cwd.cwd_length = main_cwd_state.cwd_length;
         cwd_globals.cwd.cwd = (if 0 != 0 {
             if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -616,7 +616,7 @@ pub unsafe extern "C" fn virtual_cwd_activate() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn virtual_cwd_deactivate() {
-    if !cwd_globals.cwd.cwd.is_null() {
+    if crate::zend_type_core::ptr_is_present(cwd_globals.cwd.cwd.is_null()) {
         _efree(cwd_globals.cwd.cwd as *mut ::core::ffi::c_void);
         cwd_globals.cwd.cwd_length = 0 as size_t;
         cwd_globals.cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -702,7 +702,7 @@ pub unsafe extern "C" fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::co
         *retval.offset(1 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
         return retval;
     }
-    if (*state).cwd.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*state).cwd.is_null()) {
         *length = 0 as size_t;
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -717,7 +717,7 @@ pub unsafe extern "C" fn virtual_getcwd(
     let mut length: size_t = 0;
     let mut cwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     cwd = virtual_getcwd_ex(&raw mut length);
-    if buf.is_null() {
+    if crate::zend_type_core::ptr_is_absent(buf.is_null()) {
         return cwd;
     }
     if length > size.wrapping_sub(1 as size_t) {
@@ -725,7 +725,7 @@ pub unsafe extern "C" fn virtual_getcwd(
         *__errno_location() = ERANGE;
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if cwd.is_null() {
+    if crate::zend_type_core::ptr_is_absent(cwd.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     memcpy(
@@ -776,7 +776,7 @@ pub unsafe extern "C" fn realpath_cache_del(
     let mut bucket: *mut *mut realpath_cache_bucket =
         (&raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket).offset(n as isize)
             as *mut *mut realpath_cache_bucket;
-    while !(*bucket).is_null() {
+    while crate::zend_type_core::ptr_is_present((*bucket).is_null()) {
         if key == (**bucket).key
             && path_len == (**bucket).path_len as size_t
             && memcmp(
@@ -841,7 +841,7 @@ unsafe extern "C" fn realpath_cache_add(
         let mut bucket: *mut realpath_cache_bucket =
             malloc(size as size_t) as *mut realpath_cache_bucket;
         let mut n: zend_ulong = 0;
-        if bucket.is_null() {
+        if crate::zend_type_core::ptr_is_absent(bucket.is_null()) {
             return;
         }
         (*bucket).key = realpath_cache_key(path, path_len);
@@ -891,7 +891,7 @@ unsafe extern "C" fn realpath_cache_find(
     let mut bucket: *mut *mut realpath_cache_bucket =
         (&raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket).offset(n as isize)
             as *mut *mut realpath_cache_bucket;
-    while !(*bucket).is_null() {
+    while crate::zend_type_core::ptr_is_present((*bucket).is_null()) {
         if cwd_globals.realpath_cache_ttl != 0 && (**bucket).expires < t {
             let mut r: *mut realpath_cache_bucket = *bucket;
             *bucket = (**bucket).next as *mut realpath_cache_bucket;
@@ -999,7 +999,7 @@ unsafe extern "C" fn tsrm_realpath_r(
     let mut use_heap: bool = false;
     loop {
         if len <= start {
-            if !link_is_dir.is_null() {
+            if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                 *link_is_dir = 1 as ::core::ffi::c_int;
             }
             return start;
@@ -1028,7 +1028,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     == '.' as i32
             {
                 is_dir = 1 as ::core::ffi::c_int != 0;
-                if !link_is_dir.is_null() {
+                if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                     *link_is_dir = 1 as ::core::ffi::c_int;
                 }
                 if i <= start.wrapping_add(1 as size_t) {
@@ -1106,11 +1106,11 @@ unsafe extern "C" fn tsrm_realpath_r(
                     *t = time(::core::ptr::null_mut::<time_t>());
                 }
                 bucket = realpath_cache_find(path, len, *t);
-                if !bucket.is_null() {
+                if crate::zend_type_core::ptr_is_present(bucket.is_null()) {
                     if is_dir as ::core::ffi::c_int != 0 && (*bucket).is_dir == 0 {
                         return -(1 as ::core::ffi::c_int) as size_t;
                     } else {
-                        if !link_is_dir.is_null() {
+                        if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                             *link_is_dir = (*bucket).is_dir as ::core::ffi::c_int;
                         }
                         memcpy(
@@ -1282,14 +1282,14 @@ unsafe extern "C" fn tsrm_realpath_r(
                         return -(1 as ::core::ffi::c_int) as size_t;
                     }
                 }
-                if !link_is_dir.is_null() {
+                if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                     *link_is_dir = directory;
                 }
             } else {
                 if save != 0 {
                     directory = (st.st_mode & __S_IFMT as __mode_t == 0o40000 as __mode_t)
                         as ::core::ffi::c_int;
-                    if !link_is_dir.is_null() {
+                    if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                         *link_is_dir = directory;
                     }
                     if is_dir as ::core::ffi::c_int != 0 && directory == 0 {
@@ -4074,7 +4074,7 @@ pub unsafe extern "C" fn tsrm_realpath(
         _efree(new_state.cwd as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !real_path.is_null() {
+    if crate::zend_type_core::ptr_is_present(real_path.is_null()) {
         let mut copy_len: size_t =
             if new_state.cwd_length > (MAXPATHLEN - 1 as ::core::ffi::c_int) as size_t {
                 (MAXPATHLEN - 1 as ::core::ffi::c_int) as size_t

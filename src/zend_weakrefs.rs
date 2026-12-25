@@ -1509,7 +1509,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (crate::zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -1563,7 +1563,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if crate::zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -1572,7 +1572,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2203,7 +2203,7 @@ pub unsafe extern "C" fn zend_weakrefs_hash_add(
 ) -> *mut zval {
     let mut zv: *mut zval =
         zend_hash_index_add(ht, zend_object_to_weakref_key(key), pData as *mut zval) as *mut zval;
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         zend_weakref_register(
             key,
             (ht as uintptr_t | 3 as ::core::ffi::c_int as uintptr_t) as *mut ::core::ffi::c_void,
@@ -2217,7 +2217,7 @@ pub unsafe extern "C" fn zend_weakrefs_hash_del(
     mut key: *mut zend_object,
 ) -> zend_result {
     let mut zv: *mut zval = zend_hash_index_find(ht, zend_object_to_weakref_key(key)) as *mut zval;
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         zend_weakref_unregister(
             key,
             (ht as uintptr_t | 3 as ::core::ffi::c_int as uintptr_t) as *mut ::core::ffi::c_void,
@@ -2279,7 +2279,7 @@ pub unsafe extern "C" fn zend_weakrefs_notify(mut object: *mut zend_object) {
     let obj_key: zend_ulong = zend_object_to_weakref_key(object) as zend_ulong;
     let mut tagged_ptr: *mut ::core::ffi::c_void =
         zend_hash_index_find_ptr(&raw mut executor_globals.weakrefs, obj_key);
-    if !tagged_ptr.is_null() {
+    if crate::zend_type_core::ptr_is_present(tagged_ptr.is_null()) {
         zend_weakref_unref(object, tagged_ptr);
         zend_hash_index_del(&raw mut executor_globals.weakrefs, obj_key);
     }
@@ -2307,7 +2307,7 @@ unsafe extern "C" fn zend_weakref_find(
         &raw mut executor_globals.weakrefs,
         zend_object_to_weakref_key(referent),
     );
-    if tagged_ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent(tagged_ptr.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     let mut ptr: *mut ::core::ffi::c_void = (tagged_ptr as uintptr_t
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn zend_weakref_get(mut weakref: *mut zval, mut return_value: 
     let mut wr: *mut zend_weakref = ((*weakref).value.obj as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakref;
-    if !(*wr).referent.is_null() {
+    if crate::zend_type_core::ptr_is_present((*wr).referent.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __o: *mut zend_object = (*wr).referent;
         zend_gc_addref(&raw mut (*__o).gc);
@@ -2402,7 +2402,7 @@ unsafe extern "C" fn zend_weakref_free(mut zo: *mut zend_object) {
     let mut wr: *mut zend_weakref = (zo as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakref;
-    if !(*wr).referent.is_null() {
+    if crate::zend_type_core::ptr_is_present((*wr).referent.is_null()) {
         zend_weakref_unregister(
             (*wr).referent,
             (wr as uintptr_t | 0 as uintptr_t) as *mut ::core::ffi::c_void,
@@ -2434,7 +2434,7 @@ unsafe extern "C" fn zend_weakref_get_debug_info(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if !referent.is_null() {
+    if crate::zend_type_core::ptr_is_present(referent.is_null()) {
         let mut __z: *mut zval = &raw mut value;
         let mut __o: *mut zend_object = referent;
         zend_gc_addref(&raw mut (*__o).gc);
@@ -2576,7 +2576,7 @@ unsafe extern "C" fn zend_weakmap_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if offset.is_null() {
+    if crate::zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot append to WeakMap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2601,7 +2601,7 @@ unsafe extern "C" fn zend_weakmap_read_dimension(
     let mut obj_addr: *mut zend_object = (*offset).value.obj as *mut zend_object;
     let mut zv: *mut zval =
         zend_hash_index_find(&raw mut (*wm).ht, zend_object_to_weakref_key(obj_addr)) as *mut zval;
-    if zv.is_null() {
+    if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         if type_0 != BP_VAR_IS {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn zend_weakmap_write_dimension(
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    if offset.is_null() {
+    if crate::zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot append to WeakMap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2737,7 +2737,7 @@ unsafe extern "C" fn zend_weakmap_write_dimension(
         zval_addref_p(_pz as *mut zval);
     }
     let mut zv: *mut zval = zend_hash_index_find(&raw mut (*wm).ht, obj_key) as *mut zval;
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         let mut zv_orig: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2789,7 +2789,7 @@ unsafe extern "C" fn zend_weakmap_has_dimension(
         &raw mut (*wm).ht,
         zend_object_to_weakref_key((*offset).value.obj),
     ) as *mut zval;
-    if zv.is_null() {
+    if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if check_empty != 0 {
@@ -3494,7 +3494,7 @@ pub unsafe extern "C" fn zim_WeakMap_offsetGet(
         BP_VAR_R,
         ::core::ptr::null_mut::<zval>(),
     );
-    if zv.is_null() {
+    if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         return;
     }
     let mut _z3: *mut zval = zv;

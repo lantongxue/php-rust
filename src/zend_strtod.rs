@@ -1188,7 +1188,7 @@ unsafe extern "C" fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigi
         && {
             rv = executor_globals.strtod_state.freelist[k as usize]
                 as *mut _zend_strtod_bigint;
-            !rv.is_null()
+            crate::zend_type_core::ptr_is_present(rv.is_null())
         }
     {
         executor_globals.strtod_state.freelist[k as usize] = (*rv).next
@@ -1202,7 +1202,7 @@ unsafe extern "C" fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigi
                         .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                 ),
         ) as *mut _zend_strtod_bigint;
-        if rv.is_null() {
+        if crate::zend_type_core::ptr_is_absent(rv.is_null()) {
             zend_error_noreturn(
                 E_ERROR,
                 b"Balloc() failed to allocate memory\0" as *const u8
@@ -1217,7 +1217,7 @@ unsafe extern "C" fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigi
     return rv;
 }
 unsafe extern "C" fn Bfree(mut v: *mut _zend_strtod_bigint) {
-    if !v.is_null() {
+    if crate::zend_type_core::ptr_is_present(v.is_null()) {
         if (*v).k > Kmax {
             free(v as *mut ::core::ffi::c_void);
         } else {
@@ -1529,7 +1529,7 @@ unsafe extern "C" fn pow5mult(
         return b;
     }
     p5 = executor_globals.strtod_state.p5s as *mut _zend_strtod_bigint;
-    if p5.is_null() {
+    if crate::zend_type_core::ptr_is_absent(p5.is_null()) {
         executor_globals.strtod_state.p5s = i2b(625 as ::core::ffi::c_int)
             as *mut zend_strtod_bigint;
         p5 = executor_globals.strtod_state.p5s as *mut _zend_strtod_bigint;
@@ -1546,7 +1546,7 @@ unsafe extern "C" fn pow5mult(
             break;
         }
         p51 = (*p5).next as *mut _zend_strtod_bigint;
-        if p51.is_null() {
+        if crate::zend_type_core::ptr_is_absent(p51.is_null()) {
             (*p5).next = mult(p5, p5) as *mut _zend_strtod_bigint;
             p51 = (*p5).next as *mut _zend_strtod_bigint;
             (*p51).next = ::core::ptr::null_mut::<_zend_strtod_bigint>();
@@ -3328,7 +3328,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                         rv.L[0 as ::core::ffi::c_int as usize] = 0 as uint32_t;
                                                     }
                                                 }
-                                                if !bd0.is_null() {
+                                                if crate::zend_type_core::ptr_is_present(bd0.is_null()) {
                                                     Bfree(bb);
                                                     Bfree(bd);
                                                     Bfree(bs);
@@ -3355,7 +3355,7 @@ pub unsafe extern "C" fn zend_strtod(
         }
         _ => {}
     }
-    if !se.is_null() {
+    if crate::zend_type_core::ptr_is_present(se.is_null()) {
         *se = s as *mut ::core::ffi::c_char;
     }
     return if sign != 0 { -rv.d } else { rv.d };
@@ -3404,7 +3404,7 @@ unsafe extern "C" fn nrv_alloc(
         }
         t = t.offset(1);
     }
-    if !rve.is_null() {
+    if crate::zend_type_core::ptr_is_present(rve.is_null()) {
         *rve = t;
     }
     return rv;
@@ -3480,7 +3480,7 @@ pub unsafe extern "C" fn zend_dtoa(
         ::core::ffi::c_char,
     >();
     let mut eps1: U = U { d: 0. };
-    if !executor_globals.strtod_state.result.is_null() {
+    if crate::zend_type_core::ptr_is_present(executor_globals.strtod_state.result.is_null()) {
         zend_freedtoa(executor_globals.strtod_state.result);
         executor_globals.strtod_state.result = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
@@ -4217,8 +4217,8 @@ pub unsafe extern "C" fn zend_dtoa(
     match current_block {
         5000345988663143883 => {
             Bfree(S);
-            if !mhi.is_null() {
-                if !mlo.is_null() && mlo != mhi {
+            if crate::zend_type_core::ptr_is_present(mhi.is_null()) {
+                if crate::zend_type_core::ptr_is_present(mlo.is_null()) && mlo != mhi {
                     Bfree(mlo);
                 }
                 Bfree(mhi);
@@ -4229,7 +4229,7 @@ pub unsafe extern "C" fn zend_dtoa(
     Bfree(b);
     *s = 0 as ::core::ffi::c_char;
     *decpt = k + 1 as ::core::ffi::c_int;
-    if !rve.is_null() {
+    if crate::zend_type_core::ptr_is_present(rve.is_null()) {
         *rve = s;
     }
     return s0;
@@ -4280,7 +4280,7 @@ pub unsafe extern "C" fn zend_hex_strtod(
         value = value * 16 as ::core::ffi::c_int as ::core::ffi::c_double
             + c as ::core::ffi::c_int as ::core::ffi::c_double;
     }
-    if !endptr.is_null() {
+    if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
         *endptr = if any != 0 {
             s.offset(-(1 as ::core::ffi::c_int as isize))
         } else {
@@ -4301,7 +4301,7 @@ pub unsafe extern "C" fn zend_oct_strtod(
     let mut any: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32
     {
-        if !endptr.is_null() {
+        if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
             *endptr = str;
         }
         return 0.0f64;
@@ -4322,7 +4322,7 @@ pub unsafe extern "C" fn zend_oct_strtod(
             - '0' as i32 as ::core::ffi::c_double;
         any = 1 as ::core::ffi::c_int;
     }
-    if !endptr.is_null() {
+    if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
         *endptr = if any != 0 {
             s.offset(-(1 as ::core::ffi::c_int as isize))
         } else {
@@ -4366,7 +4366,7 @@ pub unsafe extern "C" fn zend_bin_strtod(
             - '0' as i32 as ::core::ffi::c_double;
         any = 1 as ::core::ffi::c_int;
     }
-    if !endptr.is_null() {
+    if crate::zend_type_core::ptr_is_present(endptr.is_null()) {
         *endptr = (if any != 0 {
             s.offset(-(1 as ::core::ffi::c_int as isize))
         } else {
@@ -4588,7 +4588,7 @@ unsafe extern "C" fn destroy_freelist() {
             .offset(i as isize) as *mut *mut _zend_strtod_bigint;
         loop {
             tmp = *listp;
-            if tmp.is_null() {
+            if crate::zend_type_core::ptr_is_absent(tmp.is_null()) {
                 break;
             }
             *listp = (*tmp).next as *mut _zend_strtod_bigint;
@@ -4610,7 +4610,7 @@ unsafe extern "C" fn free_p5s() {
     listp = &raw mut executor_globals.strtod_state.p5s as *mut *mut _zend_strtod_bigint;
     loop {
         tmp = *listp;
-        if tmp.is_null() {
+        if crate::zend_type_core::ptr_is_absent(tmp.is_null()) {
             break;
         }
         *listp = (*tmp).next as *mut _zend_strtod_bigint;

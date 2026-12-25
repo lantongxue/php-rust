@@ -1559,7 +1559,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1617,7 +1617,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1806,7 +1806,7 @@ pub unsafe extern "C" fn zend_fetch_resource2(
     mut resource_type1: ::core::ffi::c_int,
     mut resource_type2: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
-    if !res.is_null() {
+    if crate::zend_type_core::ptr_is_present(res.is_null()) {
         if resource_type1 == (*res).type_0 {
             return (*res).ptr;
         }
@@ -1814,7 +1814,7 @@ pub unsafe extern "C" fn zend_fetch_resource2(
             return (*res).ptr;
         }
     }
-    if !resource_type_name.is_null() {
+    if crate::zend_type_core::ptr_is_present(resource_type_name.is_null()) {
         let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
         zend_type_error(
@@ -1837,7 +1837,7 @@ pub unsafe extern "C" fn zend_fetch_resource(
     if resource_type == (*res).type_0 {
         return (*res).ptr;
     }
-    if !resource_type_name.is_null() {
+    if crate::zend_type_core::ptr_is_present(resource_type_name.is_null()) {
         let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
         zend_type_error(
@@ -1859,8 +1859,8 @@ pub unsafe extern "C" fn zend_fetch_resource_ex(
 ) -> *mut ::core::ffi::c_void {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if res.is_null() {
-        if !resource_type_name.is_null() {
+    if crate::zend_type_core::ptr_is_absent(res.is_null()) {
+        if crate::zend_type_core::ptr_is_present(resource_type_name.is_null()) {
             class_name = get_active_class_name(&raw mut space);
             zend_type_error(
                 b"%s%s%s(): no %s resource supplied\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1873,7 +1873,7 @@ pub unsafe extern "C" fn zend_fetch_resource_ex(
         return NULL;
     }
     if zval_get_type(res) as ::core::ffi::c_int != IS_RESOURCE {
-        if !resource_type_name.is_null() {
+        if crate::zend_type_core::ptr_is_present(resource_type_name.is_null()) {
             class_name = get_active_class_name(&raw mut space);
             zend_type_error(
                 b"%s%s%s(): supplied argument is not a valid %s resource\0" as *const u8
@@ -1897,8 +1897,8 @@ pub unsafe extern "C" fn zend_fetch_resource2_ex(
 ) -> *mut ::core::ffi::c_void {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if res.is_null() {
-        if !resource_type_name.is_null() {
+    if crate::zend_type_core::ptr_is_absent(res.is_null()) {
+        if crate::zend_type_core::ptr_is_present(resource_type_name.is_null()) {
             class_name = get_active_class_name(&raw mut space);
             zend_type_error(
                 b"%s%s%s(): no %s resource supplied\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1911,7 +1911,7 @@ pub unsafe extern "C" fn zend_fetch_resource2_ex(
         return NULL;
     }
     if zval_get_type(res) as ::core::ffi::c_int != IS_RESOURCE {
-        if !resource_type_name.is_null() {
+        if crate::zend_type_core::ptr_is_present(resource_type_name.is_null()) {
             class_name = get_active_class_name(&raw mut space);
             zend_type_error(
                 b"%s%s%s(): supplied argument is not a valid %s resource\0" as *const u8
@@ -2210,7 +2210,7 @@ pub unsafe extern "C" fn zend_fetch_list_dtor_id(
             != 0)
         {
             lde = (*_z).value.ptr as *mut zend_rsrc_list_dtors_entry;
-            if !(*lde).type_name.is_null()
+            if crate::zend_type_core::ptr_is_present((*lde).type_name.is_null())
                 && strcmp(type_name, (*lde).type_name) == 0 as ::core::ffi::c_int
             {
                 return (*lde).resource_id;
@@ -2246,7 +2246,7 @@ pub unsafe extern "C" fn zend_rsrc_list_get_rsrc_type(
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
     lde = zend_hash_index_find_ptr(&raw mut list_destructors, (*res).type_0 as zend_ulong)
         as *mut zend_rsrc_list_dtors_entry;
-    if !lde.is_null() {
+    if crate::zend_type_core::ptr_is_present(lde.is_null()) {
         return (*lde).type_name;
     } else {
         return ::core::ptr::null::<::core::ffi::c_char>();
