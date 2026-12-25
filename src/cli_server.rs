@@ -1431,7 +1431,7 @@ pub unsafe extern "C" fn sapi_cli_server_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
 ) {
-    if !message.is_null() {
+    if crate::zend_type_core::ptr_is_present(message.is_null()) {
         log_line(&unsafe { std::ffi::CStr::from_ptr(message) }.to_string_lossy());
     }
 }
@@ -1490,7 +1490,7 @@ fn note_os_error(e: &std::io::Error) {
 fn errno_string(errno: i32) -> String {
     unsafe {
         let s = libc::strerror(errno);
-        if s.is_null() {
+        if crate::zend_type_core::ptr_is_absent(s.is_null()) {
             return format!("Unknown error {errno}");
         }
         std::ffi::CStr::from_ptr(s).to_string_lossy().into_owned()
@@ -1729,7 +1729,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
             let reason = match e.raw_os_error() {
                 Some(errno) => unsafe {
                     let ptr = libc::strerror(errno);
-                    if ptr.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
                         "?".to_owned()
                     } else {
                         std::ffi::CStr::from_ptr(ptr).to_string_lossy().into_owned()
@@ -3593,7 +3593,7 @@ fn build_server_vars(
     unsafe {
         let ri = &crate::zend_alloc_shim_generated::sapi_globals.request_info;
         let auth_str = |p: *const std::ffi::c_char| -> Option<String> {
-            if p.is_null() {
+            if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                 None
             } else {
                 Some(

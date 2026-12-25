@@ -1385,7 +1385,7 @@ pub unsafe extern "C" fn scdf_mark_edge_feasible(
             (*(*scdf).ssa).blocks.offset(to as isize) as *mut zend_ssa_block;
         let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
         phi = (*ssa_block).phis;
-        while !phi.is_null() {
+        while crate::zend_type_core::ptr_is_present(phi.is_null()) {
             zend_bitset_excl((*scdf).phi_var_worklist, (*phi).ssa_var as uint32_t);
             (*scdf)
                 .handlers
@@ -1517,7 +1517,7 @@ pub unsafe extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::
             zend_bitset_incl((*scdf).executable_blocks, i as uint32_t);
             let mut phi_0: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
             phi_0 = (*ssa_block).phis;
-            while !phi_0.is_null() {
+            while crate::zend_type_core::ptr_is_present(phi_0.is_null()) {
                 zend_bitset_excl((*scdf).phi_var_worklist, (*phi_0).ssa_var as uint32_t);
                 (*scdf)
                     .handlers
@@ -1643,7 +1643,7 @@ unsafe extern "C" fn cleanup_loop_var_free_block(
         block.offset_from((*cfg).blocks) as ::core::ffi::c_long as ::core::ffi::c_int;
     let mut removed_ops: uint32_t = 0 as uint32_t;
     let mut phi: *mut zend_ssa_phi = (*(*ssa).blocks.offset(block_num as isize)).phis;
-    while !phi.is_null() {
+    while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         zend_ssa_remove_uses_of_var(ssa, (*phi).ssa_var);
         zend_ssa_remove_phi(ssa, phi);
         phi = (*phi).next;

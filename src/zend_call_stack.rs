@@ -1232,7 +1232,7 @@ pub unsafe extern "C" fn zend_call_stack_init() {
         0 => {
             let mut base: *mut ::core::ffi::c_void = executor_globals.call_stack.base;
             let mut size: size_t = executor_globals.call_stack.max_size;
-            if base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(base.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 base = zend_call_stack_position();
                 size = zend_call_stack_default_size();
                 size = size.wrapping_sub(
@@ -1249,7 +1249,7 @@ pub unsafe extern "C" fn zend_call_stack_init() {
         }
         _ => {
             let mut base_0: *mut ::core::ffi::c_void = executor_globals.call_stack.base;
-            if base_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(base_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 base_0 = zend_call_stack_position();
             }
             executor_globals.stack_base = base_0;
@@ -1301,7 +1301,7 @@ unsafe extern "C" fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_ca
         b"/proc/self/maps\0" as *const u8 as *const ::core::ffi::c_char,
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut FILE;
-    if f.is_null() {
+    if crate::zend_type_core::ptr_is_absent(f.is_null()) {
         return false_0 != 0;
     }
     while !fgets(

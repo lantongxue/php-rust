@@ -77,7 +77,7 @@ pub unsafe extern "C" fn zend_stack_del_top(mut stack: *mut zend_stack) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     let mut e: *mut ::core::ffi::c_int = zend_stack_top(stack) as *mut ::core::ffi::c_int;
-    if !e.is_null() {
+    if crate::zend_type_core::ptr_is_present(e.is_null()) {
         return *e;
     } else {
         return FAILURE as ::core::ffi::c_int;
@@ -89,7 +89,7 @@ pub unsafe extern "C" fn zend_stack_is_empty(mut stack: *const zend_stack) -> bo
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_stack_destroy(mut stack: *mut zend_stack) {
-    if !(*stack).elements.is_null() {
+    if crate::zend_type_core::ptr_is_present((*stack).elements.is_null()) {
         _efree((*stack).elements);
         (*stack).elements = NULL;
     }
@@ -208,7 +208,7 @@ pub unsafe extern "C" fn zend_stack_clean(
         }
     }
     if free_elements {
-        if !(*stack).elements.is_null() {
+        if crate::zend_type_core::ptr_is_present((*stack).elements.is_null()) {
             _efree((*stack).elements);
             (*stack).elements = NULL;
         }
