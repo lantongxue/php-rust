@@ -1532,7 +1532,7 @@ fn server_errno_string() -> String {
 /// "Success", which the oracle never prints.
 fn sync_server_errno() {
     let e = unsafe { *libc::__errno_location() };
-    if e != 0 {
+    if crate::zend_type_core::value_is_nonzero(e) {
         SERVER_ERRNO.store(e, std::sync::atomic::Ordering::SeqCst);
     }
 }
@@ -1581,7 +1581,7 @@ fn log_response(req: &Request, status: i32, peer: &str, message: Option<&str>) {
         } else {
             0
         };
-        if color != 0 {
+        if crate::zend_type_core::value_is_nonzero(color) {
             line = format!("\x1b[3{color}m{line}\x1b[0m");
         }
     }

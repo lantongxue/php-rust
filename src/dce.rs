@@ -2495,7 +2495,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
     _i_0 = 0 as uint32_t;
     while _i_0 < _len {
         let mut _x: zend_ulong = *_set.offset(_i_0 as isize);
-        if _x != 0 {
+        if crate::zend_type_core::value_is_nonzero(_x) {
             i = (ZEND_BITSET_ELM_SIZE as usize)
                 .wrapping_mul(8 as usize)
                 .wrapping_mul(_i_0 as usize) as ::core::ffi::c_int;

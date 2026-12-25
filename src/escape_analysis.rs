@@ -1634,7 +1634,7 @@ unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> 
     if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
         return crate::zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null());
     }
-    return (*ce).num_interfaces != 0 || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null());
+    return crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null());
 }
 unsafe extern "C" fn is_escape_use(
     mut op_array: *mut zend_op_array,
@@ -2050,7 +2050,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
         }
         i += 1;
     }
-    if num_non_escaped != 0 {
+    if crate::zend_type_core::value_is_nonzero(num_non_escaped) {
         i = 0 as ::core::ffi::c_int;
         while i < ssa_vars_count {
             if (*ssa_vars.offset(i as isize)).use_chain >= 0 as ::core::ffi::c_int {
@@ -2086,7 +2086,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
             i += 1;
         }
     }
-    if num_non_escaped != 0 {
+    if crate::zend_type_core::value_is_nonzero(num_non_escaped) {
         let mut changed: bool = false;
         loop {
             changed = 0 as ::core::ffi::c_int != 0;

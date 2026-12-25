@@ -1083,7 +1083,7 @@ pub const ZEND_INIT_PARENT_PROPERTY_HOOK_CALL: ::core::ffi::c_int = 209;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -1847,7 +1847,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
     let mut property_slot: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut method_slot: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut jmp_slot: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
-    if (*op_array).last_literal != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_literal) {
         info = zend_arena_calloc(
             &raw mut (*ctx).arena,
             (*op_array).last_literal as size_t,

@@ -2495,7 +2495,7 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if copy != 0 {
+            if crate::zend_type_core::value_is_nonzero(copy) {
                 let mut _pz: *mut zval = result;
                 if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
                     zval_addref_p(_pz as *mut zval);
@@ -4977,7 +4977,7 @@ unsafe extern "C" fn assemble_code_blocks(
         }
         b = b.offset(1);
     }
-    if (*op_array).last_try_catch != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
         let mut i: ::core::ffi::c_int = 0;
         let mut j: ::core::ffi::c_int = 0;
         let mut map: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();

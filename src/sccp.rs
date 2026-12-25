@@ -3209,7 +3209,7 @@ unsafe extern "C" fn ct_eval_fetch_dim(
             }
             return SUCCESS;
         }
-    } else if support_strings != 0 && zval_get_type(op1) as ::core::ffi::c_int == IS_STRING {
+    } else if crate::zend_type_core::value_is_nonzero(support_strings) && zval_get_type(op1) as ::core::ffi::c_int == IS_STRING {
         let mut index: zend_long = 0;
         if zval_to_string_offset(&raw mut index, op2) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -3834,7 +3834,7 @@ unsafe extern "C" fn ct_eval_in_array(
         != 0
     {
         res = zend_hash_exists(ht, (*op1).value.str_0 as *mut zend_string);
-    } else if extended_value != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(extended_value) {
         if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -6751,7 +6751,7 @@ pub unsafe extern "C" fn sccp_optimize_op_array(
             if !(zval_get_type(zv) as ::core::ffi::c_int == TOP as ::core::ffi::c_int
                 || zval_get_type(zv) as ::core::ffi::c_int == BOT as ::core::ffi::c_int)
             {
-                if first != 0 {
+                if crate::zend_type_core::value_is_nonzero(first) {
                     first = 0 as ::core::ffi::c_int;
                     fprintf(
                         stderr,

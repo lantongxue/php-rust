@@ -118,7 +118,7 @@ pub fn save_ps_args() -> Vec<String> {
         let mut is_contiguous = true;
         for i in 0..argc {
             let s = *argv.add(i);
-            if i != 0 && end_of_area.add(1) != s {
+            if crate::zend_type_core::value_is_nonzero(i) && end_of_area.add(1) != s {
                 is_contiguous = false;
                 break;
             }

@@ -1135,7 +1135,7 @@ pub unsafe extern "C" fn zend_optimizer_nop_removal(
         if (*opline).opcode as ::core::ffi::c_int == ZEND_NOP {
             shift = shift.wrapping_add(1);
         } else {
-            if shift != 0 {
+            if crate::zend_type_core::value_is_nonzero(shift) {
                 let mut new_opline: *mut zend_op = (*op_array).opcodes.offset(new_count as isize);
                 *new_opline = *opline;
                 zend_optimizer_migrate_jump(
@@ -1148,7 +1148,7 @@ pub unsafe extern "C" fn zend_optimizer_nop_removal(
         }
         opline = opline.offset(1);
     }
-    if shift != 0 {
+    if crate::zend_type_core::value_is_nonzero(shift) {
         (*op_array).last = new_count;
         end = (*op_array).opcodes.offset((*op_array).last as isize) as *mut zend_op;
         opline = (*op_array).opcodes as *mut zend_op;

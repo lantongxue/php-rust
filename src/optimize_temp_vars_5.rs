@@ -1192,7 +1192,7 @@ pub unsafe extern "C" fn zend_optimize_temporary_variables(
                             }
                         }
                     }
-                    if use_new_var != 0 {
+                    if crate::zend_type_core::value_is_nonzero(use_new_var) {
                         max += 1;
                         i = max;
                         zend_bitset_incl(taken_T, i as uint32_t);

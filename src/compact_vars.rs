@@ -1431,7 +1431,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_
         i += 1;
     }
     if num_cvs != (*op_array).last_var as uint32_t {
-        if num_cvs != 0 {
+        if crate::zend_type_core::value_is_nonzero(num_cvs) {
             let mut names: *mut *mut zend_string = _safe_emalloc(
                 ::core::mem::size_of::<*mut zend_string>() as size_t,
                 num_cvs as size_t,

@@ -1538,7 +1538,7 @@ pub unsafe extern "C" fn zend_dfa_analyze_op_array(
     mut ssa: *mut zend_ssa,
 ) -> zend_result {
     let mut build_flags: uint32_t = 0;
-    if (*op_array).last_try_catch != 0 {
+    if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
         return FAILURE;
     }
     memset(
@@ -1838,7 +1838,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
     while b < blocks_end {
         if (*b).flags & (ZEND_BB_REACHABLE as uint32_t | ZEND_BB_UNREACHABLE_FREE as uint32_t) != 0
         {
-            if (*b).len != 0 {
+            if crate::zend_type_core::value_is_nonzero((*b).len) {
                 let mut new_start: uint32_t = 0;
                 let mut old_end: uint32_t = 0;
                 while i < (*b).start {
@@ -2853,7 +2853,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
             }
             next_block_num += 1;
         }
-        if (*block_0).len != 0 {
+        if crate::zend_type_core::value_is_nonzero((*block_0).len) {
             op_num = (*block_0)
                 .start
                 .wrapping_add((*block_0).len)
@@ -8825,7 +8825,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
             }
             v += 1;
         }
-        if remove_nops != 0 {
+        if crate::zend_type_core::value_is_nonzero(remove_nops) {
             zend_ssa_remove_nops(op_array, ssa, ctx);
         }
     }

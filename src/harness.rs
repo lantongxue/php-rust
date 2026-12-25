@@ -1023,7 +1023,7 @@ unsafe fn set_ini_base_value(name: &str, value: &str) {
         name.as_ptr() as *const c_char,
         name.len(),
     ) as *mut zi::zend_ini_entry;
-    if crate::zend_type_core::ptr_is_absent(entry.is_null()) || (*entry).modified != 0 {
+    if crate::zend_type_core::ptr_is_absent(entry.is_null()) || crate::zend_type_core::value_is_nonzero((*entry).modified) {
         return;
     }
     let cur = (*entry).value;
@@ -1606,7 +1606,7 @@ pub unsafe fn request_startup() {
     // slots are truncated away.
     let map_ptr_base = *MAP_PTR_LAST_BASE.lock().unwrap();
     c::compiler_globals.map_ptr_last = map_ptr_base;
-    if map_ptr_base != 0 && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null()) {
+    if crate::zend_type_core::value_is_nonzero(map_ptr_base) && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null()) {
         std::ptr::write_bytes(
             (c::compiler_globals.map_ptr_real_base as *mut *mut std::ffi::c_void)
                 .add(z::zend_map_ptr_static_size),
@@ -7927,7 +7927,7 @@ unsafe extern "C" fn cli_error_cb(
     // are dropped before display — see the Round 71 note at the
     // store above).
     let show = display
-        && display_errors != 0
+        && crate::zend_type_core::value_is_nonzero(display_errors)
         && ((mm::php_get_module_initialized() && !mm::core_globals.during_request_startup)
             || mm::core_globals.display_startup_errors);
     if show {
@@ -8372,7 +8372,7 @@ fn ini_constant_string(name: &str) -> String {
     // "1". It is now registered in run_script_inner, after the
     // -d loop, so it is invisible to this fallback on every path.
     let module_number = unsafe { (*zv).u2.constant_flags >> 8 };
-    if module_number != 0 {
+    if crate::zend_type_core::value_is_nonzero(module_number) {
         return name.to_string();
     }
     let (type_info, lval, dval, str_0) =
@@ -10203,7 +10203,7 @@ unsafe fn check_deprecated_removed_directives() {
         if crate::zend_type_core::ptr_is_present(name.is_null()) {
             let _ = ini::cfg_get_long(name, &mut value);
         }
-        if value != 0 {
+        if crate::zend_type_core::value_is_nonzero(value) {
             z::zend_error(level, phrase, name);
         }
     }
