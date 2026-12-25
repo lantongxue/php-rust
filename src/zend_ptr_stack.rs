@@ -67,7 +67,7 @@ pub unsafe extern "C" fn zend_ptr_stack_n_push(
                 break;
             }
         }
-        (*stack).elements = (if (*stack).persistent as ::core::ffi::c_int != 0 {
+        (*stack).elements = (if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
             _safe_realloc(
                 (*stack).elements as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
@@ -115,7 +115,7 @@ pub unsafe extern "C" fn zend_ptr_stack_n_pop(
 #[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) {
     if !(*stack).elements.is_null() {
-        if (*stack).persistent as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
             free((*stack).elements as *mut ::core::ffi::c_void);
         } else {
             _efree((*stack).elements as *mut ::core::ffi::c_void);
@@ -162,7 +162,7 @@ pub unsafe extern "C" fn zend_ptr_stack_clean(
             if !(i >= 0 as ::core::ffi::c_int) {
                 break;
             }
-            if (*stack).persistent as ::core::ffi::c_int != 0 {
+            if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
                 free(*(*stack).elements.offset(i as isize));
             } else {
                 _efree(*(*stack).elements.offset(i as isize));

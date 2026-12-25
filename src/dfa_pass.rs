@@ -1426,7 +1426,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
@@ -1639,7 +1639,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    shiftlist = (if use_heap as ::core::ffi::c_int != 0 {
+    shiftlist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul((*op_array).last as usize)
                 <= 8 as usize
@@ -2064,7 +2064,7 @@ unsafe extern "C" fn can_elide_list_type(
                 zend_optimizer_get_class_entry(script, op_array, lcname);
             zend_string_release(lcname as *mut zend_string);
             let mut result: bool =
-                crate::zend_type_core::ptr_is_present(ce.is_null()) && safe_instanceof((*use_info).ce, ce) as ::core::ffi::c_int != 0;
+                crate::zend_type_core::ptr_is_present(ce.is_null()) && crate::zend_type_core::value_is_nonzero(safe_instanceof((*use_info).ce, ce) as ::core::ffi::c_int);
             if result as ::core::ffi::c_int == !is_intersection as ::core::ffi::c_int {
                 return result;
             }
@@ -2674,7 +2674,7 @@ unsafe extern "C" fn zend_ssa_replace_control_link(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while crate::zend_type_core::value_is_positive(_count) {
-                    if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -3165,7 +3165,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -3235,7 +3235,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -3281,7 +3281,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -3639,7 +3639,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -3709,7 +3709,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -3755,7 +3755,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -4113,7 +4113,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -4183,7 +4183,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -4229,7 +4229,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -4587,7 +4587,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -4657,7 +4657,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -4703,7 +4703,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -5061,7 +5061,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -5131,7 +5131,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -5177,7 +5177,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -5535,7 +5535,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -5605,7 +5605,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -5651,7 +5651,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -6009,7 +6009,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -6079,7 +6079,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -6125,7 +6125,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -6483,7 +6483,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -6553,7 +6553,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -6599,7 +6599,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -6957,7 +6957,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -7027,7 +7027,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -7073,7 +7073,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -7431,7 +7431,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                             .successors
                                             .offset(0 as ::core::ffi::c_int as isize)
                                             == next_block_num
-                                            && can_follow as ::core::ffi::c_int != 0
+                                            && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -7501,7 +7501,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         .successors
                                         .offset(0 as ::core::ffi::c_int as isize)
                                         == next_block_num
-                                        && can_follow as ::core::ffi::c_int != 0
+                                        && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
@@ -7547,7 +7547,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 .successors
                                                 .offset(0 as ::core::ffi::c_int as isize)
                                                 == next_block_num
-                                                && can_follow as ::core::ffi::c_int != 0
+                                                && crate::zend_type_core::value_is_nonzero(can_follow as ::core::ffi::c_int)
                                             {
                                                 (*opline).opcode = ZEND_NOP as uint8_t;
                                                 (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -8775,7 +8775,7 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
     } else {
         let mut tmp: uint32_t =
             ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
             tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
                 as uint32_t;
         } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {

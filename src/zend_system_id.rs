@@ -1525,7 +1525,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
             }
             _ => {}
         }
-        if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if (crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             current_block_27 = 5783071609795492627;
@@ -1572,7 +1572,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
             }
             _ => {}
         }
-        if (zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if (crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             current_block_40 = 14434620278749266018;

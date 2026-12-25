@@ -1627,7 +1627,7 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
     } else {
         let mut tmp: uint32_t =
             ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
             tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
                 as uint32_t;
         } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {
@@ -1860,7 +1860,7 @@ unsafe extern "C" fn may_have_side_effects(
                     != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int;
         }
         ZEND_ASSIGN_DIM | ZEND_ASSIGN_OBJ => {
-            if is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def) as ::core::ffi::c_int != 0
+            if crate::zend_type_core::value_is_nonzero(is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def) as ::core::ffi::c_int)
                 || (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).escape_state()
                     as ::core::ffi::c_int
                     != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int
@@ -1879,7 +1879,7 @@ unsafe extern "C" fn may_have_side_effects(
             return 0 as ::core::ffi::c_int != 0;
         }
         ZEND_PRE_INC_OBJ | ZEND_PRE_DEC_OBJ | ZEND_POST_INC_OBJ | ZEND_POST_DEC_OBJ => {
-            if is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def) as ::core::ffi::c_int != 0
+            if crate::zend_type_core::value_is_nonzero(is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def) as ::core::ffi::c_int)
                 || (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).escape_state()
                     as ::core::ffi::c_int
                     != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int
@@ -1931,7 +1931,7 @@ unsafe extern "C" fn add_to_worklists(
         }
     } else if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
         if crate::zend_type_core::value_is_zero(check)
-            || zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int != 0
+            || crate::zend_type_core::value_is_nonzero(zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int)
         {
             zend_bitset_incl((*ctx).phi_worklist, var_num as uint32_t);
         }
@@ -1945,7 +1945,7 @@ unsafe extern "C" fn add_to_phi_worklist_no_val(
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null())
-        && zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int != 0
+        && crate::zend_type_core::value_is_nonzero(zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int)
     {
         zend_bitset_incl((*ctx).phi_worklist_no_val, var_num as uint32_t);
     }
@@ -2375,7 +2375,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
                         && !may_throw_dce_exception(
                             (*op_array).opcodes.offset(i as isize) as *mut zend_op
                         )
-                    || has_varargs as ::core::ffi::c_int != 0
+                    || crate::zend_type_core::value_is_nonzero(has_varargs as ::core::ffi::c_int)
                         && may_break_varargs(
                             op_array,
                             ssa,

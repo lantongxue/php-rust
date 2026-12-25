@@ -6036,6 +6036,23 @@ pub fn value_is_not_one<T: PartialEq + TryFrom<u8>>(value: T) -> bool {
     }
 }
 
+/// Minus-one test for a scalar value (`expr == -1` shape;
+/// unsigned types never match, as the original cast compare).
+pub fn value_is_minus_one<T: PartialEq + TryFrom<i8>>(value: T) -> bool {
+    match T::try_from(-1i8) {
+        Ok(minus_one) => value == minus_one,
+        Err(_) => false,
+    }
+}
+
+/// Not-minus-one test for a scalar value (`expr != -1` shape).
+pub fn value_is_not_minus_one<T: PartialEq + TryFrom<i8>>(value: T) -> bool {
+    match T::try_from(-1i8) {
+        Ok(minus_one) => value != minus_one,
+        Err(_) => true,
+    }
+}
+
 /// Bool true test (`expr == true` shape).
 pub fn bool_is_true(value: bool) -> bool {
     value
@@ -9479,6 +9496,9 @@ mod tests {
         assert!(crate::value_is_one(1u64) && !crate::value_is_one(0i32));
         assert!(crate::value_is_one(1.0f64) && crate::value_is_not_one(2usize));
         assert!(crate::value_is_one(1i8) && crate::value_is_not_one(0i8));
+        assert!(crate::value_is_minus_one(-1i32) && !crate::value_is_minus_one(0i32));
+        assert!(crate::value_is_minus_one(-1.0f64) && crate::value_is_not_minus_one(1usize));
+        assert!(crate::value_is_not_minus_one(0u64) && !crate::value_is_minus_one(0u64));
         assert!(crate::bool_is_true(true) && crate::bool_is_false(false));
         assert!(!crate::bool_is_true(false) && !crate::bool_is_false(true));
     }

@@ -1476,7 +1476,7 @@ unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -1484,7 +1484,7 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -1862,7 +1862,7 @@ pub unsafe extern "C" fn zend_type_release(mut type_0: zend_type, mut persistent
             _list = _list.offset(1);
         }
         if !(type_0.type_mask & _ZEND_TYPE_ARENA_BIT as uint32_t != 0 as uint32_t) {
-            if persistent as ::core::ffi::c_int != 0 {
+            if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 free(type_0.ptr as *mut zend_type_list as *mut ::core::ffi::c_void);
             } else {
                 _efree(type_0.ptr as *mut zend_type_list as *mut ::core::ffi::c_void);
@@ -2130,7 +2130,7 @@ pub unsafe extern "C" fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -2196,7 +2196,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -2364,7 +2364,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -2441,7 +2441,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                 {
                     _z_2 = (*_z_2).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -2475,7 +2475,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                 {
                     _z_3 = (*_z_3).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z_3) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -2515,7 +2515,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                     {
                         _z_4 = (*_z_4).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z_4) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -3150,7 +3150,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    let mut last_use: *mut uint32_t = (if use_heap as ::core::ffi::c_int != 0 {
+    let mut last_use: *mut uint32_t = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul((*op_array).T as usize)
                 <= 8 as usize
@@ -3764,7 +3764,7 @@ pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while crate::zend_type_core::value_is_positive(_count) {
-                    if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {

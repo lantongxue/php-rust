@@ -1387,7 +1387,7 @@ pub unsafe extern "C" fn zend_build_dfg(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    worklist = (if use_heap as ::core::ffi::c_int != 0 {
+    worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (worklist_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 <= 8 as usize

@@ -1241,7 +1241,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    call_stack = (if use_heap as ::core::ffi::c_int != 0 {
+    call_stack = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if ((*op_array).last as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut zend_call_info>() as usize)
@@ -1598,7 +1598,7 @@ unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    visited = (if use_heap as ::core::ffi::c_int != 0 {
+    visited = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (set_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 <= 8 as usize

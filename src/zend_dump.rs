@@ -1334,7 +1334,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -1595,7 +1595,7 @@ pub unsafe extern "C" fn zend_dump_var(
     };
 }
 unsafe extern "C" fn zend_dump_range(mut r: *const zend_ssa_range) {
-    if (*r).underflow as ::core::ffi::c_int != 0 && (*r).overflow as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::value_is_nonzero((*r).underflow as ::core::ffi::c_int) && crate::zend_type_core::value_is_nonzero((*r).overflow as ::core::ffi::c_int) {
         return;
     }
     fprintf(
@@ -2119,8 +2119,8 @@ unsafe extern "C" fn zend_dump_range_constraint(
     mut r: *const zend_ssa_range_constraint,
     mut dump_flags: uint32_t,
 ) {
-    if (*r).range.underflow as ::core::ffi::c_int != 0
-        && (*r).range.overflow as ::core::ffi::c_int != 0
+    if crate::zend_type_core::value_is_nonzero((*r).range.underflow as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero((*r).range.overflow as ::core::ffi::c_int)
     {
         return;
     }
@@ -2703,7 +2703,7 @@ pub unsafe extern "C" fn zend_dump_op(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {

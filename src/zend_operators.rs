@@ -2170,7 +2170,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2179,7 +2179,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2502,7 +2502,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2553,7 +2553,7 @@ unsafe extern "C" fn zend_string_fextend(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2565,7 +2565,7 @@ unsafe extern "C" fn zend_string_fextend(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2674,14 +2674,14 @@ unsafe extern "C" fn zend_string_equal_content(
     mut s2: *const zend_string,
 ) -> bool {
     return (*s1).len == (*s2).len
-        && zend_string_equal_val(s1, s2) as ::core::ffi::c_int != 0;
+        && crate::zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_equals(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return s1 == s2 || zend_string_equal_content(s1, s2) as ::core::ffi::c_int != 0;
+    return s1 == s2 || crate::zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
@@ -2697,7 +2697,7 @@ unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -7477,28 +7477,28 @@ pub unsafe extern "C" fn zend_compare(
                             converted = true_0 != 0;
                         }
                         CompareSlowDecision::Op1BelowTrue => {
-                            return if zend_is_true(op2) as ::core::ffi::c_int != 0 {
+                            return if crate::zend_type_core::value_is_nonzero(zend_is_true(op2) as ::core::ffi::c_int) {
                                 -(1 as ::core::ffi::c_int)
                             } else {
                                 0 as ::core::ffi::c_int
                             }
                         }
                         CompareSlowDecision::Op1True => {
-                            return if zend_is_true(op2) as ::core::ffi::c_int != 0 {
+                            return if crate::zend_type_core::value_is_nonzero(zend_is_true(op2) as ::core::ffi::c_int) {
                                 0 as ::core::ffi::c_int
                             } else {
                                 1 as ::core::ffi::c_int
                             }
                         }
                         CompareSlowDecision::Op2BelowTrue => {
-                            return if zend_is_true(op1) as ::core::ffi::c_int != 0 {
+                            return if crate::zend_type_core::value_is_nonzero(zend_is_true(op1) as ::core::ffi::c_int) {
                                 1 as ::core::ffi::c_int
                             } else {
                                 0 as ::core::ffi::c_int
                             }
                         }
                         CompareSlowDecision::Op2True => {
-                            return if zend_is_true(op1) as ::core::ffi::c_int != 0 {
+                            return if crate::zend_type_core::value_is_nonzero(zend_is_true(op1) as ::core::ffi::c_int) {
                                 0 as ::core::ffi::c_int
                             } else {
                                 -(1 as ::core::ffi::c_int)
@@ -7746,7 +7746,7 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return true_0 != 0;
     }
-    if !((*str).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int) {
+    if !(crate::zend_type_core::value_is_nonzero((*str).u1.v.type_flags as ::core::ffi::c_int)) {
         (*str).value.str_0 = zend_string_init(
             &raw mut (*(*str).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*str).value.str_0).len,
@@ -8945,7 +8945,7 @@ pub unsafe extern "C" fn zendi_smart_streq(
         &raw mut oflow1,
         ::core::ptr::null_mut::<bool>(),
     );
-    if ret1 as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::value_is_nonzero(ret1 as ::core::ffi::c_int) {
         let ret2: uint8_t = is_numeric_string_ex(
             &raw mut (*s2).val as *mut ::core::ffi::c_char,
             (*s2).len,
@@ -8996,7 +8996,7 @@ pub unsafe extern "C" fn zendi_smart_strcmp(
         &raw mut oflow1,
         ::core::ptr::null_mut::<bool>(),
     );
-    if ret1 as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::value_is_nonzero(ret1 as ::core::ffi::c_int) {
         let ret2: uint8_t = is_numeric_string_ex(
             &raw mut (*s2).val as *mut ::core::ffi::c_char,
             (*s2).len,

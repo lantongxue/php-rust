@@ -4416,7 +4416,7 @@ pub unsafe extern "C" fn zend_gcvt(
             buf,
             (ndigit + 1 as ::core::ffi::c_int) as size_t,
             b"%s%s\0" as *const u8 as *const ::core::ffi::c_char,
-            if sign as ::core::ffi::c_int != 0
+            if crate::zend_type_core::value_is_nonzero(sign as ::core::ffi::c_int)
                 && *digits as ::core::ffi::c_int == 'I' as i32
             {
                 b"-\0" as *const u8 as *const ::core::ffi::c_char

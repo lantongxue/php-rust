@@ -1669,7 +1669,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1771,7 +1771,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1823,7 +1823,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1844,7 +1844,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
                     {
                         _z_2 = (*_z_2).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {

@@ -1263,7 +1263,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1272,7 +1272,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1599,7 +1599,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4017,7 +4017,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         if yych as ::core::ffi::c_int <= '&' as i32 {
                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 4804377075063615140;
                                         break;
                                     }
@@ -4350,7 +4350,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         5051548772492124837 => {
             if yych as ::core::ffi::c_int <= ' ' as i32 {
                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                         current_block = 4651628400004457251;
                     } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                         current_block = 2931558228741838373;
@@ -4449,7 +4449,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         ini_scanner_globals.yy_cursor = ini_scanner_globals.yy_cursor.offset(1);
                         yych = *ini_scanner_globals.yy_cursor;
                         if yych as ::core::ffi::c_int <= '\\' as i32 {
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 789396314720337219;
                             } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                 current_block = 3155559487054939700;
@@ -5142,7 +5142,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -5489,7 +5489,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -5753,7 +5753,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -6083,7 +6083,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -6501,7 +6501,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -6676,7 +6676,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -6864,7 +6864,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -6926,7 +6926,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -7137,7 +7137,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -7342,7 +7342,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -7469,7 +7469,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -7551,7 +7551,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -7851,7 +7851,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -8198,7 +8198,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -8462,7 +8462,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -8792,7 +8792,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -9210,7 +9210,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -9385,7 +9385,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -9573,7 +9573,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -9635,7 +9635,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -9846,7 +9846,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -10051,7 +10051,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -10178,7 +10178,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -10260,7 +10260,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -10557,7 +10557,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -10904,7 +10904,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -11168,7 +11168,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -11498,7 +11498,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -11916,7 +11916,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -12091,7 +12091,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -12279,7 +12279,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -12341,7 +12341,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -12552,7 +12552,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -12757,7 +12757,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -12884,7 +12884,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -12966,7 +12966,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -13260,7 +13260,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -13607,7 +13607,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -13871,7 +13871,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -14201,7 +14201,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -14619,7 +14619,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -14794,7 +14794,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -14982,7 +14982,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -15044,7 +15044,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -15255,7 +15255,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -15460,7 +15460,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -15587,7 +15587,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -15669,7 +15669,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -15963,7 +15963,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -16310,7 +16310,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -16574,7 +16574,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -16904,7 +16904,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -17322,7 +17322,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -17497,7 +17497,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -17685,7 +17685,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -17747,7 +17747,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -17958,7 +17958,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -18163,7 +18163,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -18290,7 +18290,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -18372,7 +18372,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -18666,7 +18666,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -19013,7 +19013,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -19277,7 +19277,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -19607,7 +19607,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -20025,7 +20025,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -20200,7 +20200,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -20388,7 +20388,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -20450,7 +20450,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -20661,7 +20661,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -20866,7 +20866,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -20993,7 +20993,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -21075,7 +21075,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -21372,7 +21372,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -21719,7 +21719,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -21983,7 +21983,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -22313,7 +22313,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -22731,7 +22731,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -22906,7 +22906,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -23094,7 +23094,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -23156,7 +23156,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -23367,7 +23367,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -23572,7 +23572,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -23699,7 +23699,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -23781,7 +23781,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -24078,7 +24078,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -24425,7 +24425,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -24689,7 +24689,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -25019,7 +25019,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -25437,7 +25437,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -25612,7 +25612,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -25800,7 +25800,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -25862,7 +25862,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -26073,7 +26073,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -26278,7 +26278,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -26405,7 +26405,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -26487,7 +26487,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -26781,7 +26781,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -27128,7 +27128,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -27392,7 +27392,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -27722,7 +27722,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -28140,7 +28140,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -28315,7 +28315,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -28503,7 +28503,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -28565,7 +28565,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -28776,7 +28776,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -28981,7 +28981,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -29108,7 +29108,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -29190,7 +29190,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -29484,7 +29484,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -29831,7 +29831,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -30095,7 +30095,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -30425,7 +30425,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -30843,7 +30843,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -31018,7 +31018,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -31206,7 +31206,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -31268,7 +31268,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -31479,7 +31479,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -31684,7 +31684,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -31811,7 +31811,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -31893,7 +31893,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -32187,7 +32187,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -32534,7 +32534,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -32798,7 +32798,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -33128,7 +33128,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -33546,7 +33546,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -33721,7 +33721,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -33909,7 +33909,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -33971,7 +33971,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -34182,7 +34182,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -34387,7 +34387,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -34514,7 +34514,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -34596,7 +34596,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -34890,7 +34890,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -35237,7 +35237,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -35501,7 +35501,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -35831,7 +35831,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -36249,7 +36249,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -36424,7 +36424,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -36612,7 +36612,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -36674,7 +36674,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -36885,7 +36885,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -37090,7 +37090,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -37217,7 +37217,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -37299,7 +37299,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -37593,7 +37593,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -37940,7 +37940,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -38204,7 +38204,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -38534,7 +38534,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -38952,7 +38952,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -39127,7 +39127,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -39315,7 +39315,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -39377,7 +39377,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -39588,7 +39588,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -39793,7 +39793,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -39920,7 +39920,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -40002,7 +40002,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -40296,7 +40296,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'N' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -40643,7 +40643,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                                                     if yych as ::core::ffi::c_int
                                                                         <= '\n' as i32
                                                                     {
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 3273305135654963462;
                                                                             } else if yych as ::core::ffi::c_int
                                                                                 <= 0x8 as ::core::ffi::c_int
@@ -40907,7 +40907,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -41237,7 +41237,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '<' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -41655,7 +41655,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -41830,7 +41830,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= 'E' as i32 {
                                     if yych as ::core::ffi::c_int <= '%' as i32 {
                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -42018,7 +42018,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     ini_scanner_globals.yy_cursor.offset(1);
                                 yych = *ini_scanner_globals.yy_cursor;
                                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 17736880181140369524;
                                     } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                         current_block = 191572457953732215;
@@ -42080,7 +42080,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '-' as i32 {
                                     if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3529459888522787359;
                                             } else if yych as ::core::ffi::c_int
@@ -42291,7 +42291,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 if yych as ::core::ffi::c_int <= '=' as i32 {
                                     if yych as ::core::ffi::c_int <= '"' as i32 {
                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3273305135654963462;
                                             } else if yych as ::core::ffi::c_int
@@ -42496,7 +42496,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                 } else if yych as ::core::ffi::c_int <= ')' as i32 {
                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
                                         if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int
+                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)
                                             {
                                                 current_block = 3539465016563654576;
                                             } else {
@@ -42623,7 +42623,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                             break;
                                         }
                                     }
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         break;
                                     }
                                     if yych as ::core::ffi::c_int == '\\' as i32 {
@@ -42705,7 +42705,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                                     }
                                     yych = *ini_scanner_globals.yy_cursor;
                                     if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                        if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int)
+                                        if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int))
                                         {
                                             if yych as ::core::ffi::c_int <= '[' as i32 {
                                                 current_block = 191572457953732215;
@@ -43154,7 +43154,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                             ini_scanner_globals.yy_cursor = ini_scanner_globals.yy_cursor.offset(1);
                             yych = *ini_scanner_globals.yy_cursor;
                             if yych as ::core::ffi::c_int <= '\\' as i32 {
-                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                     current_block = 7655468702460944277;
                                 } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                     current_block = 12540803624442000695;
@@ -43631,7 +43631,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         }
                         yych = *ini_scanner_globals.yy_cursor;
                         if yych as ::core::ffi::c_int <= '\\' as i32 {
-                            if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int) {
+                            if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)) {
                                 if yych as ::core::ffi::c_int <= '[' as i32 {
                                     current_block = 12540803624442000695;
                                     continue;
@@ -43823,7 +43823,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         ini_scanner_globals.yy_cursor = ini_scanner_globals.yy_cursor.offset(1);
                         yych = *ini_scanner_globals.yy_cursor;
                         if yych as ::core::ffi::c_int <= '\\' as i32 {
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 11349287780091485581;
                             } else if yych as ::core::ffi::c_int <= '[' as i32 {
                                 current_block = 8653303946012650245;
@@ -44518,7 +44518,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         if yych as ::core::ffi::c_int <= '\'' as i32 {
                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 1881650265884923011;
                                     } else if yych as ::core::ffi::c_int
                                         <= 0x8 as ::core::ffi::c_int
@@ -45370,7 +45370,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                 _ => {
                     match current_block {
                         17551940185341829761 => {
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 13501381506521612307;
                             } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                                 current_block = 16463303006880176998;
@@ -45591,7 +45591,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                         }
                     }
                     18223899664476051243 => {
-                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                             current_block = 1881650265884923011;
                         } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                             current_block = 16463303006880176998;
@@ -45664,7 +45664,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                 }
                 yych = *ini_scanner_globals.yy_cursor;
                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                    if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int) {
+                    if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)) {
                         if yych as ::core::ffi::c_int <= '[' as i32 {
                             current_block = 3155559487054939700;
                             continue;
@@ -45843,7 +45843,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
                 }
                 yych = *ini_scanner_globals.yy_cursor;
                 if yych as ::core::ffi::c_int <= '\\' as i32 {
-                    if !(yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int) {
+                    if !(crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int)) {
                         if yych as ::core::ffi::c_int <= '[' as i32 {
                             current_block = 8653303946012650245;
                             continue;

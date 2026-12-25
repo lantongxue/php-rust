@@ -1196,7 +1196,7 @@ unsafe extern "C" fn zend_build_equi_escape_sets(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    size = (if use_heap as ::core::ffi::c_int != 0 {
+    size = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul(ssa_vars_count as usize)
@@ -1628,7 +1628,7 @@ unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> 
         return 0 as ::core::ffi::c_int != 0;
     }
     let mut ce: *const zend_class_entry = (*info).ce;
-    if crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*info).is_instanceof() as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::ptr_is_absent(ce.is_null()) || crate::zend_type_core::value_is_nonzero((*info).is_instanceof() as ::core::ffi::c_int) {
         return 1 as ::core::ffi::c_int != 0;
     }
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
@@ -1795,7 +1795,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    ees = (if use_heap as ::core::ffi::c_int != 0 {
+    ees = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul(ssa_vars_count as usize)
@@ -2227,7 +2227,7 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
     } else {
         let mut tmp: uint32_t =
             ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
             tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
                 as uint32_t;
         } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {

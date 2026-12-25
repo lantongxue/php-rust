@@ -1530,8 +1530,8 @@ unsafe extern "C" fn zend_parse_arg_object(
                 != 0)
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -1550,8 +1550,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     mut error: *mut *mut ::core::ffi::c_char,
     mut free_trampoline: bool,
 ) -> bool {
-    if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -1582,8 +1582,8 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    *dest = if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -1599,7 +1599,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
         if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -1642,7 +1642,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 pub const ZEND_VM_STACK_HEADER_SLOTS: usize = (::core::mem::size_of::<_zend_vm_stack>() as usize)
     .wrapping_add(::core::mem::size_of::<zval>() as usize)
@@ -2112,7 +2112,7 @@ unsafe extern "C" fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
 }
 unsafe extern "C" fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
     let mut _pz: *mut zval = &raw mut (*fiber).fci.function_name;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
@@ -2261,7 +2261,7 @@ unsafe extern "C" fn zend_fiber_switch_to(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         },
-        flags: (if exception as ::core::ffi::c_int != 0 {
+        flags: (if crate::zend_type_core::value_is_nonzero(exception as ::core::ffi::c_int) {
             ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int

@@ -1628,7 +1628,7 @@ pub unsafe extern "C" fn gc_reset() {
 pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
     let mut old_enabled: bool = gc_globals.gc_enabled;
     gc_globals.gc_enabled = enable;
-    if enable as ::core::ffi::c_int != 0 && !old_enabled && crate::zend_type_core::ptr_is_absent(gc_globals.buf.is_null()) {
+    if crate::zend_type_core::value_is_nonzero(enable as ::core::ffi::c_int) && !old_enabled && crate::zend_type_core::ptr_is_absent(gc_globals.buf.is_null()) {
         gc_globals.buf = (if 1 as ::core::ffi::c_int != 0 {
             __zend_malloc(
                 (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(
@@ -1899,7 +1899,7 @@ unsafe extern "C" fn gc_adjust_threshold(mut count: ::core::ffi::c_int) {
 unsafe extern "C" fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    if gc_globals.gc_enabled as ::core::ffi::c_int != 0 && !gc_globals.gc_active {
+    if crate::zend_type_core::value_is_nonzero(gc_globals.gc_enabled as ::core::ffi::c_int) && !gc_globals.gc_active {
         zend_gc_addref(&raw mut (*ref_0).gc);
         gc_adjust_threshold(gc_collect_cycles.expect("non-null function pointer")());
         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
@@ -3941,7 +3941,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
             }
         }
         gc_compact();
-        if !(should_rerun_gc as ::core::ffi::c_int != 0 && !did_rerun_gc) {
+        if !(crate::zend_type_core::value_is_nonzero(should_rerun_gc as ::core::ffi::c_int) && !did_rerun_gc) {
             break;
         }
         did_rerun_gc = 1 as ::core::ffi::c_int != 0;

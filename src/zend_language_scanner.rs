@@ -1948,7 +1948,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1957,7 +1957,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2284,7 +2284,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2333,7 +2333,7 @@ unsafe extern "C" fn zend_string_fextend(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2345,7 +2345,7 @@ unsafe extern "C" fn zend_string_fextend(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2445,7 +2445,7 @@ unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persist
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -2453,7 +2453,7 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -2565,7 +2565,7 @@ unsafe extern "C" fn zend_ptr_stack_push(
                 break;
             }
         }
-        (*stack).elements = (if (*stack).persistent as ::core::ffi::c_int != 0 {
+        (*stack).elements = (if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
             _safe_realloc(
                 (*stack).elements as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
@@ -4615,7 +4615,7 @@ unsafe extern "C" fn strip_multiline_string_indentation(
         }
         let mut skip: size_t = 0;
         nl = next_newline(str, end, &raw mut newline_len);
-        if crate::zend_type_core::ptr_is_absent(nl.is_null()) && newline_at_end as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::ptr_is_absent(nl.is_null()) && crate::zend_type_core::value_is_nonzero(newline_at_end as ::core::ffi::c_int) {
             nl = end;
         }
         skip = 0 as size_t;
@@ -4638,7 +4638,7 @@ unsafe extern "C" fn strip_multiline_string_indentation(
                 current_block = 7947865646976277417;
                 break 's_50;
             } else if !using_spaces && *str as ::core::ffi::c_int == ' ' as i32
-                || using_spaces as ::core::ffi::c_int != 0
+                || crate::zend_type_core::value_is_nonzero(using_spaces as ::core::ffi::c_int)
                     && *str as ::core::ffi::c_int == '\t' as i32
             {
                 compiler_globals.zend_lineno += newline_count;
@@ -7658,7 +7658,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                         {
                                                                             continue;
                                                                         }
-                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                             current_block = 5416586951667240475;
                                                                             break 's_3990;
                                                                         }
@@ -7689,7 +7689,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                 current_block = 5416586951667240475;
                                                                                                 break 's_3990;
                                                                                             } else {
@@ -7741,7 +7741,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                     }
                                                                                     if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                 current_block = 5416586951667240475;
                                                                                                 break 's_3990;
                                                                                             }
@@ -7788,7 +7788,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_3990;
                                                                                                 } else {
@@ -7816,7 +7816,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                     if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                 current_block = 5416586951667240475;
                                                                                                                 break 's_3990;
                                                                                                             }
@@ -7861,7 +7861,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             {
                                                                                                                 break 's_17843;
                                                                                                             }
-                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                 current_block = 5416586951667240475;
                                                                                                                 break 's_3990;
                                                                                                             }
@@ -7926,7 +7926,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                         {
                                                                                                             break 's_17843;
                                                                                                         }
-                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                             current_block = 5416586951667240475;
                                                                                                             break 's_3990;
                                                                                                         }
@@ -7970,7 +7970,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 match current_block {
                                                                                                     2089335509136432091 => {
                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                 current_block = 5416586951667240475;
                                                                                                                 break 's_3990;
                                                                                                             } else {
@@ -8016,7 +8016,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_3990;
                                                                                                                     } else {
@@ -8059,7 +8059,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                         }
                                                                                                     }
                                                                                                     12719226080328018800 => {
-                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                             current_block = 5416586951667240475;
                                                                                                             break 's_3990;
                                                                                                         } else {
@@ -8090,7 +8090,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 {
                                                                                                     break;
                                                                                                 }
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 13179420888318448435;
                                                                                                     break '_restart;
                                                                                                 }
@@ -8138,7 +8138,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                         }
                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                         if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                 current_block = 5416586951667240475;
                                                                                                 break 's_3990;
                                                                                             }
@@ -8166,7 +8166,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 current_block = 12334622392122930055;
                                                                                                 break 's_8750;
                                                                                             }
-                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                 current_block = 5416586951667240475;
                                                                                                 break 's_3990;
                                                                                             }
@@ -8269,7 +8269,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                         {
                                                                             current_block = 12334622392122930055;
                                                                         } else {
-                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 5416586951667240475;
                                                                                 break;
                                                                             }
@@ -8311,7 +8311,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                             as ::core::ffi::c_int
                                                                             <= '\u{c}' as i32
                                                                         {
-                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                 current_block = 5416586951667240475;
                                                                                 break;
                                                                             }
@@ -8402,7 +8402,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                             {
                                                                                 current_block = 3197977965602298108;
                                                                             } else {
-                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                     current_block = 13179420888318448435;
                                                                                     break '_restart;
                                                                                 }
@@ -8432,7 +8432,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                             {
                                                                                 current_block = 11590784821722767053;
                                                                             } else {
-                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                     current_block = 13179420888318448435;
                                                                                     break '_restart;
                                                                                 }
@@ -31613,7 +31613,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break;
                                                                                                 }
@@ -31652,7 +31652,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                             {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -31695,7 +31695,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -31722,7 +31722,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -31757,7 +31757,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break 's_16386;
                                                                                                                             }
@@ -31791,7 +31791,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break 's_16386;
                                                                                                                                             } else {
@@ -31837,7 +31837,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -31880,7 +31880,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     } else {
@@ -31910,7 +31910,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                                                                             {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -31950,7 +31950,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -31990,7 +31990,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -32051,7 +32051,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     match current_block {
                                                                                                                                                         5204856584197453084 => {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             } else {
@@ -32130,7 +32130,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             }
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                                                     break '_restart;
                                                                                                                                                                 }
@@ -32172,7 +32172,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -32215,7 +32215,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -32258,7 +32258,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -32301,7 +32301,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -32344,7 +32344,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -32395,7 +32395,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -32438,7 +32438,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -32481,7 +32481,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -32524,7 +32524,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -32567,7 +32567,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -32610,7 +32610,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                             break 's_16386;
                                                                                                                                                                                         }
@@ -32653,7 +32653,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                                             }
@@ -32696,7 +32696,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                                 }
@@ -32747,7 +32747,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             }
@@ -32790,7 +32790,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         }
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 17764919000440427781;
                                                                                                                                                                 break '_restart;
                                                                                                                                                             }
@@ -32847,7 +32847,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             }
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -32869,7 +32869,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     }
@@ -33025,7 +33025,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -33058,7 +33058,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -33103,7 +33103,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -33148,7 +33148,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -33193,7 +33193,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -33238,7 +33238,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -33283,7 +33283,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break;
                                                                                                                                                                                                 }
@@ -33328,7 +33328,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                                 break;
                                                                                                                                                                                                             }
@@ -33373,7 +33373,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                                             break;
                                                                                                                                                                                                                         }
@@ -33439,7 +33439,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'W' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -33473,7 +33473,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -33507,7 +33507,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -33541,7 +33541,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -33575,7 +33575,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'C' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -33623,7 +33623,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -33668,7 +33668,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -33713,7 +33713,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -33758,7 +33758,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -33803,7 +33803,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -33859,7 +33859,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 2444329534137535567;
                                                                                                                                 break '_restart;
                                                                                                                             }
@@ -33887,7 +33887,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -33921,7 +33921,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'O' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -33955,7 +33955,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'K' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -33989,7 +33989,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -34023,7 +34023,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -34057,7 +34057,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         }
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break;
                                                                                                                                                                                             }
@@ -34091,7 +34091,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     }
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                             break;
                                                                                                                                                                                                         }
@@ -34125,7 +34125,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 }
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                                                         break;
                                                                                                                                                                                                                     }
@@ -34186,7 +34186,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -34232,7 +34232,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 17764919000440427781;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -34264,7 +34264,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'R' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -34300,7 +34300,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 17764919000440427781;
                                                                                                                                                     break '_restart;
                                                                                                                                                 }
@@ -34341,7 +34341,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -34372,7 +34372,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_16386;
                                                                                                 }
@@ -34397,7 +34397,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -38445,7 +38445,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break;
                                                                                                 }
@@ -38484,7 +38484,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                             {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -38527,7 +38527,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -38554,7 +38554,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -38589,7 +38589,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break 's_16386;
                                                                                                                             }
@@ -38623,7 +38623,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break 's_16386;
                                                                                                                                             } else {
@@ -38669,7 +38669,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -38712,7 +38712,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     } else {
@@ -38742,7 +38742,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                                                                             {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -38782,7 +38782,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -38822,7 +38822,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -38883,7 +38883,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     match current_block {
                                                                                                                                                         5204856584197453084 => {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             } else {
@@ -38962,7 +38962,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             }
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                                                     break '_restart;
                                                                                                                                                                 }
@@ -39004,7 +39004,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -39047,7 +39047,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -39090,7 +39090,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -39133,7 +39133,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -39176,7 +39176,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -39227,7 +39227,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -39270,7 +39270,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -39313,7 +39313,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -39356,7 +39356,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -39399,7 +39399,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -39442,7 +39442,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                             break 's_16386;
                                                                                                                                                                                         }
@@ -39485,7 +39485,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                                             }
@@ -39528,7 +39528,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                                 }
@@ -39579,7 +39579,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             }
@@ -39622,7 +39622,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         }
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 17764919000440427781;
                                                                                                                                                                 break '_restart;
                                                                                                                                                             }
@@ -39679,7 +39679,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             }
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -39701,7 +39701,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     }
@@ -39857,7 +39857,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -39890,7 +39890,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -39935,7 +39935,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -39980,7 +39980,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -40025,7 +40025,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -40070,7 +40070,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -40115,7 +40115,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break;
                                                                                                                                                                                                 }
@@ -40160,7 +40160,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                                 break;
                                                                                                                                                                                                             }
@@ -40205,7 +40205,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                                             break;
                                                                                                                                                                                                                         }
@@ -40271,7 +40271,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'W' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -40305,7 +40305,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -40339,7 +40339,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -40373,7 +40373,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -40407,7 +40407,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'C' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -40455,7 +40455,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -40500,7 +40500,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -40545,7 +40545,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -40590,7 +40590,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -40635,7 +40635,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -40691,7 +40691,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 2444329534137535567;
                                                                                                                                 break '_restart;
                                                                                                                             }
@@ -40719,7 +40719,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -40753,7 +40753,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'O' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -40787,7 +40787,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'K' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -40821,7 +40821,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -40855,7 +40855,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -40889,7 +40889,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         }
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break;
                                                                                                                                                                                             }
@@ -40923,7 +40923,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     }
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                             break;
                                                                                                                                                                                                         }
@@ -40957,7 +40957,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 }
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                                                         break;
                                                                                                                                                                                                                     }
@@ -41018,7 +41018,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -41064,7 +41064,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 17764919000440427781;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -41096,7 +41096,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'R' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -41132,7 +41132,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 17764919000440427781;
                                                                                                                                                     break '_restart;
                                                                                                                                                 }
@@ -41173,7 +41173,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -41204,7 +41204,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_16386;
                                                                                                 }
@@ -41229,7 +41229,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -45277,7 +45277,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break;
                                                                                                 }
@@ -45316,7 +45316,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                             {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -45359,7 +45359,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -45386,7 +45386,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -45421,7 +45421,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break 's_16386;
                                                                                                                             }
@@ -45455,7 +45455,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break 's_16386;
                                                                                                                                             } else {
@@ -45501,7 +45501,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -45544,7 +45544,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     } else {
@@ -45574,7 +45574,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                                                                             {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -45614,7 +45614,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -45654,7 +45654,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -45715,7 +45715,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     match current_block {
                                                                                                                                                         5204856584197453084 => {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             } else {
@@ -45794,7 +45794,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             }
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                                                     break '_restart;
                                                                                                                                                                 }
@@ -45836,7 +45836,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -45879,7 +45879,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -45922,7 +45922,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -45965,7 +45965,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -46008,7 +46008,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -46059,7 +46059,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -46102,7 +46102,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -46145,7 +46145,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -46188,7 +46188,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -46231,7 +46231,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -46274,7 +46274,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                             break 's_16386;
                                                                                                                                                                                         }
@@ -46317,7 +46317,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                                             }
@@ -46360,7 +46360,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                                 }
@@ -46411,7 +46411,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             }
@@ -46454,7 +46454,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         }
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 17764919000440427781;
                                                                                                                                                                 break '_restart;
                                                                                                                                                             }
@@ -46511,7 +46511,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             }
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -46533,7 +46533,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     }
@@ -46689,7 +46689,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -46722,7 +46722,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -46767,7 +46767,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -46812,7 +46812,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -46857,7 +46857,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -46902,7 +46902,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -46947,7 +46947,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break;
                                                                                                                                                                                                 }
@@ -46992,7 +46992,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                                 break;
                                                                                                                                                                                                             }
@@ -47037,7 +47037,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                                             break;
                                                                                                                                                                                                                         }
@@ -47103,7 +47103,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'W' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -47137,7 +47137,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -47171,7 +47171,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -47205,7 +47205,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -47239,7 +47239,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'C' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -47287,7 +47287,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -47332,7 +47332,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -47377,7 +47377,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -47422,7 +47422,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -47467,7 +47467,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -47523,7 +47523,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 2444329534137535567;
                                                                                                                                 break '_restart;
                                                                                                                             }
@@ -47551,7 +47551,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -47585,7 +47585,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'O' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -47619,7 +47619,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'K' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -47653,7 +47653,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -47687,7 +47687,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -47721,7 +47721,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         }
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break;
                                                                                                                                                                                             }
@@ -47755,7 +47755,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     }
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                             break;
                                                                                                                                                                                                         }
@@ -47789,7 +47789,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 }
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                                                         break;
                                                                                                                                                                                                                     }
@@ -47850,7 +47850,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -47896,7 +47896,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 17764919000440427781;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -47928,7 +47928,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'R' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -47964,7 +47964,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 17764919000440427781;
                                                                                                                                                     break '_restart;
                                                                                                                                                 }
@@ -48005,7 +48005,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -48036,7 +48036,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_16386;
                                                                                                 }
@@ -48061,7 +48061,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -52109,7 +52109,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break;
                                                                                                 }
@@ -52148,7 +52148,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                             {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -52191,7 +52191,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -52218,7 +52218,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -52253,7 +52253,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break 's_16386;
                                                                                                                             }
@@ -52287,7 +52287,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break 's_16386;
                                                                                                                                             } else {
@@ -52333,7 +52333,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -52376,7 +52376,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     } else {
@@ -52406,7 +52406,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                                                                             {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -52446,7 +52446,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -52486,7 +52486,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -52547,7 +52547,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     match current_block {
                                                                                                                                                         5204856584197453084 => {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             } else {
@@ -52626,7 +52626,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             }
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                                                     break '_restart;
                                                                                                                                                                 }
@@ -52668,7 +52668,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -52711,7 +52711,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -52754,7 +52754,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -52797,7 +52797,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -52840,7 +52840,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -52891,7 +52891,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -52934,7 +52934,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -52977,7 +52977,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -53020,7 +53020,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -53063,7 +53063,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -53106,7 +53106,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                             break 's_16386;
                                                                                                                                                                                         }
@@ -53149,7 +53149,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                                             }
@@ -53192,7 +53192,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                                 }
@@ -53243,7 +53243,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             }
@@ -53286,7 +53286,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         }
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 17764919000440427781;
                                                                                                                                                                 break '_restart;
                                                                                                                                                             }
@@ -53343,7 +53343,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             }
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -53365,7 +53365,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     }
@@ -53521,7 +53521,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -53554,7 +53554,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -53599,7 +53599,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -53644,7 +53644,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -53689,7 +53689,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -53734,7 +53734,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -53779,7 +53779,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break;
                                                                                                                                                                                                 }
@@ -53824,7 +53824,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                                 break;
                                                                                                                                                                                                             }
@@ -53869,7 +53869,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                                             break;
                                                                                                                                                                                                                         }
@@ -53935,7 +53935,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'W' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -53969,7 +53969,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -54003,7 +54003,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -54037,7 +54037,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -54071,7 +54071,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'C' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -54119,7 +54119,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -54164,7 +54164,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -54209,7 +54209,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -54254,7 +54254,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -54299,7 +54299,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -54355,7 +54355,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 2444329534137535567;
                                                                                                                                 break '_restart;
                                                                                                                             }
@@ -54383,7 +54383,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -54417,7 +54417,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'O' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -54451,7 +54451,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'K' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -54485,7 +54485,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -54519,7 +54519,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -54553,7 +54553,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         }
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break;
                                                                                                                                                                                             }
@@ -54587,7 +54587,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     }
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                             break;
                                                                                                                                                                                                         }
@@ -54621,7 +54621,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 }
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                                                         break;
                                                                                                                                                                                                                     }
@@ -54682,7 +54682,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -54728,7 +54728,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 17764919000440427781;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -54760,7 +54760,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'R' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -54796,7 +54796,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 17764919000440427781;
                                                                                                                                                     break '_restart;
                                                                                                                                                 }
@@ -54837,7 +54837,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -54868,7 +54868,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_16386;
                                                                                                 }
@@ -54893,7 +54893,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -58941,7 +58941,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break;
                                                                                                 }
@@ -58980,7 +58980,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                             {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -59023,7 +59023,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -59050,7 +59050,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -59085,7 +59085,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break 's_16386;
                                                                                                                             }
@@ -59119,7 +59119,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break 's_16386;
                                                                                                                                             } else {
@@ -59165,7 +59165,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -59208,7 +59208,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     } else {
@@ -59238,7 +59238,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                                                                             {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -59278,7 +59278,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -59318,7 +59318,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -59379,7 +59379,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     match current_block {
                                                                                                                                                         5204856584197453084 => {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             } else {
@@ -59458,7 +59458,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             }
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                                                     break '_restart;
                                                                                                                                                                 }
@@ -59500,7 +59500,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -59543,7 +59543,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -59586,7 +59586,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -59629,7 +59629,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -59672,7 +59672,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -59723,7 +59723,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -59766,7 +59766,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -59809,7 +59809,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -59852,7 +59852,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -59895,7 +59895,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -59938,7 +59938,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                             break 's_16386;
                                                                                                                                                                                         }
@@ -59981,7 +59981,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                                             }
@@ -60024,7 +60024,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                                 }
@@ -60075,7 +60075,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             }
@@ -60118,7 +60118,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         }
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 17764919000440427781;
                                                                                                                                                                 break '_restart;
                                                                                                                                                             }
@@ -60175,7 +60175,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             }
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -60197,7 +60197,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     }
@@ -60353,7 +60353,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -60386,7 +60386,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -60431,7 +60431,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -60476,7 +60476,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -60521,7 +60521,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -60566,7 +60566,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -60611,7 +60611,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break;
                                                                                                                                                                                                 }
@@ -60656,7 +60656,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                                 break;
                                                                                                                                                                                                             }
@@ -60701,7 +60701,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                                             break;
                                                                                                                                                                                                                         }
@@ -60767,7 +60767,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'W' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -60801,7 +60801,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -60835,7 +60835,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -60869,7 +60869,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -60903,7 +60903,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'C' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -60951,7 +60951,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -60996,7 +60996,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -61041,7 +61041,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -61086,7 +61086,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -61131,7 +61131,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -61187,7 +61187,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 2444329534137535567;
                                                                                                                                 break '_restart;
                                                                                                                             }
@@ -61215,7 +61215,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -61249,7 +61249,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'O' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -61283,7 +61283,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'K' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -61317,7 +61317,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -61351,7 +61351,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -61385,7 +61385,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         }
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break;
                                                                                                                                                                                             }
@@ -61419,7 +61419,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     }
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                             break;
                                                                                                                                                                                                         }
@@ -61453,7 +61453,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 }
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                                                         break;
                                                                                                                                                                                                                     }
@@ -61514,7 +61514,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -61560,7 +61560,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 17764919000440427781;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -61592,7 +61592,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'R' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -61628,7 +61628,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 17764919000440427781;
                                                                                                                                                     break '_restart;
                                                                                                                                                 }
@@ -61669,7 +61669,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -61700,7 +61700,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_16386;
                                                                                                 }
@@ -61725,7 +61725,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -65773,7 +65773,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break;
                                                                                                 }
@@ -65812,7 +65812,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                             {
                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -65855,7 +65855,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -65882,7 +65882,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                 }
                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                         current_block = 5416586951667240475;
                                                                                                                         break 's_16386;
                                                                                                                     }
@@ -65917,7 +65917,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break 's_16386;
                                                                                                                             }
@@ -65951,7 +65951,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break 's_16386;
                                                                                                                                             } else {
@@ -65997,7 +65997,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -66040,7 +66040,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     } else {
@@ -66070,7 +66070,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int
                                                                                                                                                             {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -66110,7 +66110,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -66150,7 +66150,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_16386;
                                                                                                                                                                     }
@@ -66211,7 +66211,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     match current_block {
                                                                                                                                                         5204856584197453084 => {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             } else {
@@ -66290,7 +66290,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             }
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                                                     break '_restart;
                                                                                                                                                                 }
@@ -66332,7 +66332,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -66375,7 +66375,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -66418,7 +66418,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -66461,7 +66461,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -66504,7 +66504,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -66555,7 +66555,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -66598,7 +66598,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break 's_16386;
                                                                                                                                                                         }
@@ -66641,7 +66641,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                             }
@@ -66684,7 +66684,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                 }
@@ -66727,7 +66727,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break 's_16386;
                                                                                                                                                                                     }
@@ -66770,7 +66770,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                             break 's_16386;
                                                                                                                                                                                         }
@@ -66813,7 +66813,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break 's_16386;
                                                                                                                                                                                             }
@@ -66856,7 +66856,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break 's_16386;
                                                                                                                                                                                                 }
@@ -66907,7 +66907,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= ')' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break 's_16386;
                                                                                                                                                             }
@@ -66950,7 +66950,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         }
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 17764919000440427781;
                                                                                                                                                                 break '_restart;
                                                                                                                                                             }
@@ -67007,7 +67007,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             }
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_16386;
                                                                                                                                                 }
@@ -67029,7 +67029,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_16386;
                                                                                                                                                     }
@@ -67185,7 +67185,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -67218,7 +67218,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -67263,7 +67263,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -67308,7 +67308,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -67353,7 +67353,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -67398,7 +67398,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -67443,7 +67443,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                                     break;
                                                                                                                                                                                                 }
@@ -67488,7 +67488,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                                 break;
                                                                                                                                                                                                             }
@@ -67533,7 +67533,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                                             break;
                                                                                                                                                                                                                         }
@@ -67599,7 +67599,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'W' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -67633,7 +67633,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -67667,7 +67667,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -67701,7 +67701,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -67735,7 +67735,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'C' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -67783,7 +67783,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 2444329534137535567;
                                                                                                                                         break '_restart;
                                                                                                                                     }
@@ -67828,7 +67828,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break;
                                                                                                                                                 }
@@ -67873,7 +67873,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                 break;
                                                                                                                                                             }
@@ -67918,7 +67918,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                             break;
                                                                                                                                                                         }
@@ -67963,7 +67963,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                         break;
                                                                                                                                                                                     }
@@ -68019,7 +68019,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 2444329534137535567;
                                                                                                                                 break '_restart;
                                                                                                                             }
@@ -68047,7 +68047,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                             }
                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 2444329534137535567;
                                                                                                                                     break '_restart;
                                                                                                                                 }
@@ -68081,7 +68081,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                         }
                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                         if yych as ::core::ffi::c_int <= 'O' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -68115,7 +68115,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     }
                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                     if yych as ::core::ffi::c_int <= 'K' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -68149,7 +68149,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break;
                                                                                                                                                                     }
@@ -68183,7 +68183,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                             }
                                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                             if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                                     break;
                                                                                                                                                                                 }
@@ -68217,7 +68217,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                         }
                                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                         if yych as ::core::ffi::c_int <= 'D' as i32 {
-                                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                                                                 break;
                                                                                                                                                                                             }
@@ -68251,7 +68251,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                     }
                                                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                     if yych as ::core::ffi::c_int <= 'M' as i32 {
-                                                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                                                                             break;
                                                                                                                                                                                                         }
@@ -68285,7 +68285,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                                                                 }
                                                                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                                                                 if yych as ::core::ffi::c_int <= 'S' as i32 {
-                                                                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                                                                         break;
                                                                                                                                                                                                                     }
@@ -68346,7 +68346,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -68392,7 +68392,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 17764919000440427781;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -68424,7 +68424,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'R' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -68460,7 +68460,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 17764919000440427781;
                                                                                                                                                     break '_restart;
                                                                                                                                                 }
@@ -68501,7 +68501,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -68532,7 +68532,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     return 0 as ::core::ffi::c_int;
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_16386;
                                                                                                 }
@@ -68557,7 +68557,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 }
                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                         current_block = 5416586951667240475;
                                                                                                         break 's_16386;
                                                                                                     }
@@ -73857,7 +73857,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                         }
                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                 current_block = 5416586951667240475;
                                                                                                 break;
                                                                                             }
@@ -73894,7 +73894,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                     if yych as ::core::ffi::c_int <= ' ' as i32 {
                                                                                                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                 current_block = 5416586951667240475;
                                                                                                                 break 's_19868;
                                                                                                             }
@@ -73933,7 +73933,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             }
                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                     current_block = 5416586951667240475;
                                                                                                                     break 's_19868;
                                                                                                                 }
@@ -73964,7 +73964,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                             }
                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                     current_block = 5416586951667240475;
                                                                                                                     break 's_19868;
                                                                                                                 }
@@ -73999,7 +73999,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                     }
                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                             current_block = 5416586951667240475;
                                                                                                                             break 's_19868;
                                                                                                                         }
@@ -74033,7 +74033,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break 's_19868;
                                                                                                                                         } else {
@@ -74078,7 +74078,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                 if yych as ::core::ffi::c_int <= '#' as i32 {
                                                                                                                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break 's_19868;
                                                                                                                                         }
@@ -74128,7 +74128,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                             if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break 's_19868;
                                                                                                                                                     } else {
@@ -74156,7 +74156,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                         if yych as ::core::ffi::c_int <= '"' as i32 {
                                                                                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                                     break 's_19868;
                                                                                                                                                                 }
@@ -74196,7 +74196,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_19868;
                                                                                                                                                                     }
@@ -74236,7 +74236,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 }
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                                         break 's_19868;
                                                                                                                                                                     }
@@ -74421,7 +74421,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '/' as i32 {
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 14717841756736006317;
                                                                                                                                                                             break '_restart;
                                                                                                                                                                         }
@@ -74456,7 +74456,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '#' as i32 {
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 8452832548850253778;
                                                                                                                                                                                 break '_restart;
                                                                                                                                                                             }
@@ -74532,7 +74532,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                             }
                                                                                                                                             156183757209513879 => {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_19868;
                                                                                                                                                 }
@@ -74544,7 +74544,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                             }
                                                                                                                                             16007972345609814213 => {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_19868;
                                                                                                                                                 }
@@ -74585,7 +74585,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                             }
                                                                                                                                             11122598931243242792 => {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_19868;
                                                                                                                                                 }
@@ -74626,7 +74626,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 8452832548850253778;
                                                                                                                                                             break '_restart;
                                                                                                                                                         } else {
@@ -74690,7 +74690,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                             }
                                                                                                                                             17667778621503250768 => {
-                                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                                     break 's_19868;
                                                                                                                                                 } else {
@@ -74736,7 +74736,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 8452832548850253778;
                                                                                                                                                         break '_restart;
                                                                                                                                                     }
@@ -74791,7 +74791,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                 }
                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                         break 's_19868;
                                                                                                                                     }
@@ -74813,7 +74813,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break 's_19868;
                                                                                                                                         }
@@ -74920,7 +74920,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                             if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                     current_block = 5416586951667240475;
                                                                                                                                     break;
                                                                                                                                 }
@@ -74964,7 +74964,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                         if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                                 break;
                                                                                                                                             }
@@ -75008,7 +75008,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= '\r' as i32 {
                                                                                                                                                     if yych as ::core::ffi::c_int <= '\t' as i32 {
-                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                                             break;
                                                                                                                                                         }
@@ -75052,7 +75052,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '9' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 14717841756736006317;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -75176,7 +75176,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                     }
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                             current_block = 8452832548850253778;
                                                                                                                                                                             break '_restart;
                                                                                                                                                                         }
@@ -75216,7 +75216,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                         }
                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                         if yych as ::core::ffi::c_int <= 'Q' as i32 {
-                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                 current_block = 5416586951667240475;
                                                                                                                                 break;
                                                                                                                             }
@@ -75250,7 +75250,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                     }
                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
                                                                                                                                     if yych as ::core::ffi::c_int <= 'N' as i32 {
-                                                                                                                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                        if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                             current_block = 5416586951667240475;
                                                                                                                                             break;
                                                                                                                                         }
@@ -75284,7 +75284,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                 }
                                                                                                                                                 yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                 if yych as ::core::ffi::c_int <= 'L' as i32 {
-                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                         current_block = 5416586951667240475;
                                                                                                                                                         break;
                                                                                                                                                     }
@@ -75319,7 +75319,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                             if yych as ::core::ffi::c_int <= '@' as i32 {
                                                                                                                                                                 if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 14717841756736006317;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -75343,7 +75343,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         }
                                                                                                                                                                         yych = *language_scanner_globals.yy_cursor;
                                                                                                                                                                         if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                                 current_block = 8452832548850253778;
                                                                                                                                                                                 break '_restart;
                                                                                                                                                                             }
@@ -75406,7 +75406,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                                                                                         return 0 as ::core::ffi::c_int;
                                                                                                                                                                     }
                                                                                                                                                                     yych = *language_scanner_globals.yy_cursor;
-                                                                                                                                                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                                                                                    if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                                                                                         current_block = 8452832548850253778;
                                                                                                                                                                         break '_restart;
                                                                                                                                                                     }
@@ -75453,7 +75453,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_19868;
                                                                                                 }
@@ -75484,7 +75484,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                                 return 0 as ::core::ffi::c_int;
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
-                                                                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                            if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                 current_block = 5416586951667240475;
                                                                                                 break 's_19868;
                                                                                             }
@@ -75509,7 +75509,7 @@ pub unsafe extern "C" fn lex_scan(
                                                                                             }
                                                                                             yych = *language_scanner_globals.yy_cursor;
                                                                                             if yych as ::core::ffi::c_int <= '*' as i32 {
-                                                                                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                                                                                if crate::zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                                                                     current_block = 5416586951667240475;
                                                                                                     break 's_19868;
                                                                                                 }
@@ -97769,7 +97769,7 @@ pub unsafe extern "C" fn lex_scan(
                 if !(*language_scanner_globals.yy_cursor as ::core::ffi::c_int == '?' as i32) {
                     continue;
                 }
-                if !(compiler_globals.short_tags as ::core::ffi::c_int != 0
+                if !(crate::zend_type_core::value_is_nonzero(compiler_globals.short_tags as ::core::ffi::c_int)
                     || *language_scanner_globals
                         .yy_cursor
                         .offset(1 as ::core::ffi::c_int as isize)
@@ -98077,7 +98077,7 @@ pub unsafe extern "C" fn lex_scan(
                         (*__z_3).value.lval = strtoll(
                             lnum,
                             &raw mut end_0,
-                            if is_octal as ::core::ffi::c_int != 0 {
+                            if crate::zend_type_core::value_is_nonzero(is_octal as ::core::ffi::c_int) {
                                 8 as ::core::ffi::c_int
                             } else {
                                 10 as ::core::ffi::c_int
@@ -98467,7 +98467,7 @@ pub unsafe extern "C" fn lex_scan(
                     112195778610454779 => {}
                     _ => {
                         language_scanner_globals.yy_cursor = saved_cursor;
-                        if is_heredoc as ::core::ffi::c_int != 0
+                        if crate::zend_type_core::value_is_nonzero(is_heredoc as ::core::ffi::c_int)
                             && !language_scanner_globals.heredoc_scan_ahead
                         {
                             let mut current_state: zend_lex_state = _zend_lex_state {

@@ -1215,7 +1215,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1224,7 +1224,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1551,7 +1551,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -1631,7 +1631,7 @@ unsafe extern "C" fn i_smart_str_erealloc(
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(SMART_STR_OVERHEAD as size_t);
-        let mut s: *mut zend_string = (if fallible as ::core::ffi::c_int != 0 {
+        let mut s: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
             _ferealloc2(
                 (*str).s as *mut ::core::ffi::c_void,
                 a_0.wrapping_add(24 as size_t).wrapping_add(1 as size_t),
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn i_smart_str_realloc(
                 a_0,
                 (24 as size_t).wrapping_add(1 as size_t),
             )
-        } else if fallible as ::core::ffi::c_int != 0 {
+        } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
             _safe_ferealloc(
                 (*str).s as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -1810,7 +1810,7 @@ pub unsafe extern "C" fn smart_str_append_double(
         &raw mut buf as *mut ::core::ffi::c_char,
     );
     smart_str_appends(str, &raw mut buf as *mut ::core::ffi::c_char);
-    if zero_fraction as ::core::ffi::c_int != 0
+    if crate::zend_type_core::value_is_nonzero(zero_fraction as ::core::ffi::c_int)
         && crate::zend_type_core::value_is_nonzero(num.is_finite() as i32)
         && strchr(&raw mut buf as *mut ::core::ffi::c_char, '.' as i32).is_null()
     {

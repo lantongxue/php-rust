@@ -1391,7 +1391,7 @@ pub unsafe extern "C" fn zend_get_func_info(
                 ce_is_instanceof,
                 !(*call_info).is_prototype,
             );
-            if (*call_info).is_prototype as ::core::ffi::c_int != 0
+            if crate::zend_type_core::value_is_nonzero((*call_info).is_prototype as ::core::ffi::c_int)
                 && ret & !MAY_BE_REF as uint32_t != 0
             {
                 ret |= MAY_BE_REF as uint32_t;
@@ -1483,7 +1483,7 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
     } else {
         let mut tmp: uint32_t =
             ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
             tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
                 as uint32_t;
         } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {

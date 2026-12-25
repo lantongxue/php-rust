@@ -1349,7 +1349,7 @@ unsafe extern "C" fn dummy_encoding_list_parser(
     mut return_size: *mut size_t,
     mut persistent: bool,
 ) -> zend_result {
-    *return_list = (if persistent as ::core::ffi::c_int != 0 {
+    *return_list = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(0 as size_t)
     } else if 0 != 0 {
         if 0 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {

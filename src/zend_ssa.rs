@@ -1510,7 +1510,7 @@ unsafe extern "C" fn pi_range(
     (*constraint).range.max = max;
     (*constraint).range.underflow = crate::zend_type_core::value_is_nonzero(underflow);
     (*constraint).range.overflow = crate::zend_type_core::value_is_nonzero(overflow);
-    (*constraint).negative = (if negative as ::core::ffi::c_int != 0 {
+    (*constraint).negative = (if crate::zend_type_core::value_is_nonzero(negative as ::core::ffi::c_int) {
         NEG_INIT as ::core::ffi::c_int
     } else {
         NEG_NONE as ::core::ffi::c_int
@@ -5461,7 +5461,7 @@ unsafe extern "C" fn zend_ssa_rename(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    work.buf = (if work_use_heap as ::core::ffi::c_int != 0 {
+    work.buf = (if crate::zend_type_core::value_is_nonzero(work_use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*ssa).cfg.blocks_count as usize)
@@ -6149,7 +6149,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    dfg.tmp = (if dfg_use_heap as ::core::ffi::c_int != 0 {
+    dfg.tmp = (if crate::zend_type_core::value_is_nonzero(dfg_use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (set_size as usize)
                 .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
@@ -6521,7 +6521,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    var = (if var_use_heap as ::core::ffi::c_int != 0 {
+    var = (if crate::zend_type_core::value_is_nonzero(var_use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize).wrapping_mul(
                 ((*op_array).last_var as uint32_t).wrapping_add((*op_array).T) as usize,
@@ -7673,7 +7673,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
             }
             j += 1;
         }
-        if update_types as ::core::ffi::c_int != 0
+        if crate::zend_type_core::value_is_nonzero(update_types as ::core::ffi::c_int)
             && (*(*ssa).var_info.offset(new as isize)).type_0
                 & !(*(*ssa).var_info.offset((*phi).ssa_var as isize)).type_0
                 != 0
@@ -7699,7 +7699,7 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
     } else {
         let mut tmp: uint32_t =
             ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
             tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
                 as uint32_t;
         } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {

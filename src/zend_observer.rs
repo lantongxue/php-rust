@@ -1513,7 +1513,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while crate::zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1540,7 +1540,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1561,7 +1561,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -1604,7 +1604,7 @@ unsafe extern "C" fn zend_observer_fcall_install(mut execute_data: *mut zend_exe
             (*function).common.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
-                (if (*function).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_not_one((*function).type_0 as ::core::ffi::c_int) {
                     zend_observer_fcall_op_array_extension
                 } else {
                     zend_observer_fcall_internal_function_extension
@@ -1719,7 +1719,7 @@ pub unsafe extern "C" fn zend_observer_add_begin_handler(
             (*function).common.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
-                (if (*function).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_not_one((*function).type_0 as ::core::ffi::c_int) {
                     zend_observer_fcall_op_array_extension
                 } else {
                     zend_observer_fcall_internal_function_extension
@@ -1769,7 +1769,7 @@ pub unsafe extern "C" fn zend_observer_remove_begin_handler(
             (*function).common.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
-                (if (*function).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_not_one((*function).type_0 as ::core::ffi::c_int) {
                     zend_observer_fcall_op_array_extension
                 } else {
                     zend_observer_fcall_internal_function_extension
@@ -1811,7 +1811,7 @@ pub unsafe extern "C" fn zend_observer_add_end_handler(
             (*function).common.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
-                (if (*function).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_not_one((*function).type_0 as ::core::ffi::c_int) {
                     zend_observer_fcall_op_array_extension
                 } else {
                     zend_observer_fcall_internal_function_extension
@@ -1856,7 +1856,7 @@ pub unsafe extern "C" fn zend_observer_remove_end_handler(
             (*function).common.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
-                (if (*function).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_not_one((*function).type_0 as ::core::ffi::c_int) {
                     zend_observer_fcall_op_array_extension
                 } else {
                     zend_observer_fcall_internal_function_extension
@@ -1889,7 +1889,7 @@ unsafe extern "C" fn prev_observed_frame(
             .wrapping_add(::core::mem::size_of::<zval>() as usize)
             .wrapping_sub(1 as usize)
             .wrapping_div(::core::mem::size_of::<zval>() as usize) as ::core::ffi::c_int
-            + (if (*func).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+            + (if crate::zend_type_core::value_is_not_one((*func).type_0 as ::core::ffi::c_int) {
                 (*func).op_array.last_var as uint32_t
             } else {
                 (*execute_data).This.u2.num_args
@@ -1973,7 +1973,7 @@ unsafe extern "C" fn call_end_observers(
             (*func).common.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
-                (if (*func).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_not_one((*func).type_0 as ::core::ffi::c_int) {
                     zend_observer_fcall_op_array_extension
                 } else {
                     zend_observer_fcall_internal_function_extension
@@ -2202,7 +2202,7 @@ unsafe extern "C" fn zend_observer_fcall_has_no_observers(
         (*function).common.run_time_cache__ptr as *mut ::core::ffi::c_void;
     if (*function).common.fn_flags
         & (ZEND_ACC_CALL_VIA_TRAMPOLINE
-            | (if allow_generator as ::core::ffi::c_int != 0 {
+            | (if crate::zend_type_core::value_is_nonzero(allow_generator as ::core::ffi::c_int) {
                 0 as ::core::ffi::c_int
             } else {
                 ZEND_ACC_GENERATOR

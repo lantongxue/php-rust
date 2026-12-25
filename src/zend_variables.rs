@@ -1044,7 +1044,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1053,7 +1053,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1376,7 +1376,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -1425,7 +1425,7 @@ unsafe extern "C" fn zend_string_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -1582,7 +1582,7 @@ pub unsafe extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
             (*zval_ptr).u1.type_info = IS_NULL as uint32_t;
@@ -1594,7 +1594,7 @@ pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
             if crate::zend_type_core::internal_dtor_is_string(zval_get_type(zval_ptr) as i32) {
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
 pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
     // pure-Rust line: decision in forbid zend-type-core.
     match crate::zend_type_core::add_ref_decision(
-        (*p).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int,
+        crate::zend_type_core::value_is_nonzero((*p).u1.v.type_flags as ::core::ffi::c_int),
         zval_get_type(p) as i32,
         &|| zval_refcount_p(p),
     ) {

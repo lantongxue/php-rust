@@ -2343,7 +2343,7 @@ unsafe extern "C" fn _zend_hash_append_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -2355,7 +2355,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_tmp_string(
@@ -2547,9 +2547,9 @@ unsafe extern "C" fn zend_type_list_copy_ctor(
         ((*old_list).num_types.wrapping_sub(1 as uint32_t) as size_t)
             .wrapping_mul(::core::mem::size_of::<zend_type>() as size_t),
     );
-    let mut new_list: *mut zend_type_list = (if use_arena as ::core::ffi::c_int != 0 {
+    let mut new_list: *mut zend_type_list = (if crate::zend_type_core::value_is_nonzero(use_arena as ::core::ffi::c_int) {
         zend_arena_alloc(&raw mut compiler_globals.arena, size)
-    } else if persistent as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(size)
     } else if 0 != 0 {
         if size <= 8 as size_t {
@@ -2766,7 +2766,7 @@ unsafe extern "C" fn zend_duplicate_function(
     mut func: *mut zend_function,
     mut ce: *const zend_class_entry,
 ) -> *mut zend_function {
-    if ((*func).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_one((*func).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3015,7 +3015,7 @@ unsafe extern "C" fn lookup_class_ex(
         ce = zend_hash_find_ptr(compiler_globals.class_table, lc_name as *mut zend_string)
             as *mut zend_class_entry;
         zend_string_release(lc_name as *mut zend_string);
-        if register_unresolved as ::core::ffi::c_int != 0 && crate::zend_type_core::ptr_is_absent(ce.is_null()) {
+        if crate::zend_type_core::value_is_nonzero(register_unresolved as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_absent(ce.is_null()) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"%s must be registered before %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3030,7 +3030,7 @@ unsafe extern "C" fn lookup_class_ex(
         ::core::ptr::null_mut::<zend_string>(),
         (ZEND_FETCH_CLASS_ALLOW_UNLINKED | ZEND_FETCH_CLASS_NO_AUTOLOAD) as uint32_t,
     );
-    if !compiler_globals.in_compilation || in_preload as ::core::ffi::c_int != 0 {
+    if !compiler_globals.in_compilation || crate::zend_type_core::value_is_nonzero(in_preload as ::core::ffi::c_int) {
         if crate::zend_type_core::ptr_is_present(ce.is_null()) {
             return ce;
         }
@@ -3038,7 +3038,7 @@ unsafe extern "C" fn lookup_class_ex(
             register_unresolved_class(name);
         }
     } else {
-        if crate::zend_type_core::ptr_is_present(ce.is_null()) && class_visible(ce) as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::ptr_is_present(ce.is_null()) && crate::zend_type_core::value_is_nonzero(class_visible(ce) as ::core::ffi::c_int) {
             return ce;
         }
         if (*(*scope).name).len == (*name).len
@@ -3081,7 +3081,7 @@ unsafe extern "C" fn unlinked_instanceof(
                 (ZEND_FETCH_CLASS_ALLOW_UNLINKED | ZEND_FETCH_CLASS_NO_AUTOLOAD) as uint32_t,
             );
         }
-        if crate::zend_type_core::ptr_is_present(parent_ce.is_null()) && unlinked_instanceof(parent_ce, ce2) as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::ptr_is_present(parent_ce.is_null()) && crate::zend_type_core::value_is_nonzero(unlinked_instanceof(parent_ce, ce2) as ::core::ffi::c_int) {
             return 1 as ::core::ffi::c_int != 0;
         }
     }
@@ -3106,7 +3106,7 @@ unsafe extern "C" fn unlinked_instanceof(
                 );
                 if crate::zend_type_core::ptr_is_present(ce.is_null())
                     && ce != ce1
-                    && unlinked_instanceof(ce, ce2) as ::core::ffi::c_int != 0
+                    && crate::zend_type_core::value_is_nonzero(unlinked_instanceof(ce, ce2) as ::core::ffi::c_int)
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
@@ -3141,7 +3141,7 @@ unsafe extern "C" fn zend_type_permits_self(
             let mut name: *mut zend_string =
                 resolve_class_name(scope, (*single_type).ptr as *mut zend_string);
             let mut ce: *const zend_class_entry = lookup_class(self_0, name);
-            if crate::zend_type_core::ptr_is_present(ce.is_null()) && unlinked_instanceof(self_0, ce) as ::core::ffi::c_int != 0 {
+            if crate::zend_type_core::ptr_is_present(ce.is_null()) && crate::zend_type_core::value_is_nonzero(unlinked_instanceof(self_0, ce) as ::core::ffi::c_int) {
                 return 1 as ::core::ffi::c_int != 0;
             }
         }
@@ -3408,7 +3408,7 @@ unsafe extern "C" fn zend_is_intersection_subtype_of_class(
             unreachable!();
         }
     }
-    return (if have_unresolved as ::core::ffi::c_int != 0 {
+    return (if crate::zend_type_core::value_is_nonzero(have_unresolved as ::core::ffi::c_int) {
         INHERITANCE_UNRESOLVED as ::core::ffi::c_int
     } else {
         INHERITANCE_ERROR as ::core::ffi::c_int
@@ -3575,7 +3575,7 @@ pub unsafe extern "C" fn zend_perform_covariant_type_check(
     let mut added_types: uint32_t = fe_type_mask & !proto_type_mask;
     if crate::zend_type_core::value_is_nonzero(added_types) {
         if crate::zend_type_core::flags_any_set(added_types, MAY_BE_STATIC as uint32_t)
-            && zend_type_permits_self(proto_type, proto_scope, fe_scope) as ::core::ffi::c_int != 0
+            && crate::zend_type_core::value_is_nonzero(zend_type_permits_self(proto_type, proto_scope, fe_scope) as ::core::ffi::c_int)
         {
             added_types &= !MAY_BE_STATIC as uint32_t;
         }
@@ -3720,7 +3720,7 @@ unsafe extern "C" fn zend_do_perform_implementation_check(
     }
     proto_is_variadic = crate::zend_type_core::flags_any_set((*proto).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
     fe_is_variadic = crate::zend_type_core::flags_any_set((*fe).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
-    if proto_is_variadic as ::core::ffi::c_int != 0 && !fe_is_variadic {
+    if crate::zend_type_core::value_is_nonzero(proto_is_variadic as ::core::ffi::c_int) && !fe_is_variadic {
         return INHERITANCE_ERROR;
     }
     proto_num_args = (*proto)
@@ -3741,7 +3741,7 @@ unsafe extern "C" fn zend_do_perform_implementation_check(
     while i < num_args {
         let mut proto_arg_info: *mut zend_arg_info = if i < proto_num_args {
             (*proto).common.arg_info.offset(i as isize) as *mut zend_arg_info
-        } else if proto_is_variadic as ::core::ffi::c_int != 0 {
+        } else if crate::zend_type_core::value_is_nonzero(proto_is_variadic as ::core::ffi::c_int) {
             (*proto)
                 .common
                 .arg_info
@@ -3752,7 +3752,7 @@ unsafe extern "C" fn zend_do_perform_implementation_check(
         };
         let mut fe_arg_info: *mut zend_arg_info = if i < fe_num_args {
             (*fe).common.arg_info.offset(i as isize) as *mut zend_arg_info
-        } else if fe_is_variadic as ::core::ffi::c_int != 0 {
+        } else if crate::zend_type_core::value_is_nonzero(fe_is_variadic as ::core::ffi::c_int) {
             (*fe)
                 .common
                 .arg_info
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn emit_incompatible_method_error(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if (crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -4518,7 +4518,7 @@ unsafe extern "C" fn do_inherit_method(
         zend_hash_find_known_hash(&raw mut (*ce).function_table, key) as *mut zval;
     if crate::zend_type_core::ptr_is_present(child.is_null()) {
         let mut func: *mut zend_function = (*child).value.ptr as *mut zend_function;
-        if is_interface as ::core::ffi::c_int != 0
+        if crate::zend_type_core::value_is_nonzero(is_interface as ::core::ffi::c_int)
             && (func == parent) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             return;
@@ -4533,7 +4533,7 @@ unsafe extern "C" fn do_inherit_method(
             flags,
         );
     } else {
-        if is_interface as ::core::ffi::c_int != 0
+        if crate::zend_type_core::value_is_nonzero(is_interface as ::core::ffi::c_int)
             || (*parent).common.fn_flags
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 != 0
@@ -4672,9 +4672,9 @@ unsafe extern "C" fn verify_property_type_compatibility(
     let mut result: inheritance_status =
         full_property_types_compatible(parent_info, child_info, variance);
     if result as ::core::ffi::c_int == INHERITANCE_ERROR as ::core::ffi::c_int
-        && throw_on_error as ::core::ffi::c_int != 0
+        && crate::zend_type_core::value_is_nonzero(throw_on_error as ::core::ffi::c_int)
         || result as ::core::ffi::c_int == INHERITANCE_UNRESOLVED as ::core::ffi::c_int
-            && throw_on_unresolved as ::core::ffi::c_int != 0
+            && crate::zend_type_core::value_is_nonzero(throw_on_unresolved as ::core::ffi::c_int)
     {
         emit_incompatible_property_error(child_info, parent_info, variance);
     }
@@ -4706,9 +4706,9 @@ unsafe extern "C" fn verify_property_type_compatibility(
                 (*child_info).type_0,
             );
             if result_0 as ::core::ffi::c_int == INHERITANCE_ERROR as ::core::ffi::c_int
-                && throw_on_error as ::core::ffi::c_int != 0
+                && crate::zend_type_core::value_is_nonzero(throw_on_error as ::core::ffi::c_int)
                 || result_0 as ::core::ffi::c_int == INHERITANCE_UNRESOLVED as ::core::ffi::c_int
-                    && throw_on_unresolved as ::core::ffi::c_int != 0
+                    && crate::zend_type_core::value_is_nonzero(throw_on_unresolved as ::core::ffi::c_int)
             {
                 emit_set_hook_type_error(child_info, parent_info);
             }
@@ -4744,7 +4744,7 @@ unsafe extern "C" fn inherit_property_hook(
     };
     if crate::zend_type_core::ptr_is_present(child.is_null())
         && crate::zend_type_core::flags_any_set((*child).common.fn_flags, ZEND_ACC_OVERRIDE as uint32_t)
-        && property_has_operation(parent_info, kind) as ::core::ffi::c_int != 0
+        && crate::zend_type_core::value_is_nonzero(property_has_operation(parent_info, kind) as ::core::ffi::c_int)
     {
         (*child).common.fn_flags &= !ZEND_ACC_OVERRIDE as uint32_t;
     }
@@ -4809,7 +4809,7 @@ unsafe extern "C" fn inherit_property_hook(
 }
 unsafe extern "C" fn prop_get_variance(mut prop_info: *const zend_property_info) -> prop_variance {
     let mut unbacked: bool = crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t);
-    if unbacked as ::core::ffi::c_int != 0 && crate::zend_type_core::ptr_is_present((*prop_info).hooks.is_null()) {
+    if crate::zend_type_core::value_is_nonzero(unbacked as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*prop_info).hooks.is_null()) {
         if (*(*prop_info)
             .hooks
             .offset(ZEND_PROPERTY_HOOK_SET as ::core::ffi::c_int as isize))
@@ -4980,7 +4980,7 @@ unsafe extern "C" fn do_inherit_property(
             {
                 let mut use_child_prop: bool =
                     crate::zend_type_core::ptr_is_absent((*parent_info).hooks.is_null()) && crate::zend_type_core::ptr_is_present((*child_info).hooks.is_null());
-                if use_child_prop as ::core::ffi::c_int != 0
+                if crate::zend_type_core::value_is_nonzero(use_child_prop as ::core::ffi::c_int)
                     && (*child_info).offset == ZEND_VIRTUAL_PROPERTY_OFFSET
                 {
                     (*child_info).offset = (40 as usize).wrapping_add(
@@ -4989,7 +4989,7 @@ unsafe extern "C" fn do_inherit_property(
                     ) as uint32_t;
                     (*ce).default_properties_count += 1;
                     (*ce).default_properties_table =
-                        (if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+                        (if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                             __zend_realloc(
                                 (*ce).default_properties_table as *mut ::core::ffi::c_void,
                                 (::core::mem::size_of::<zval>() as size_t)
@@ -5480,7 +5480,7 @@ pub unsafe extern "C" fn zend_build_properties_info_table(mut ce: *mut zend_clas
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -5811,7 +5811,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
         if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
             let mut table: *mut zval =
-                (if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                     __zend_malloc((::core::mem::size_of::<zval>() as size_t).wrapping_mul(
                         ((*ce).default_properties_count + (*parent_ce).default_properties_count)
                             as size_t,
@@ -6032,14 +6032,14 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
                     break;
                 }
             }
-            if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+            if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                 free(src as *mut ::core::ffi::c_void);
             } else {
                 _efree(src as *mut ::core::ffi::c_void);
             };
             end = (*ce).default_properties_table as *mut zval;
         } else {
-            end = (if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+            end = (if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                 __zend_malloc(
                     (::core::mem::size_of::<zval>() as size_t)
                         .wrapping_mul((*parent_ce).default_properties_count as size_t),
@@ -6498,14 +6498,14 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
                     break;
                 }
             }
-            if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+            if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                 free(src_0 as *mut ::core::ffi::c_void);
             } else {
                 _efree(src_0 as *mut ::core::ffi::c_void);
             };
             end_0 = (*ce).default_static_members_table as *mut zval;
         } else {
-            end_0 = (if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+            end_0 = (if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                 __zend_malloc(
                     (::core::mem::size_of::<zval>() as size_t)
                         .wrapping_mul((*parent_ce).default_static_members_count as size_t),
@@ -6729,7 +6729,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -6775,7 +6775,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -6803,7 +6803,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -6841,7 +6841,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             {
                 _z_2 = (*_z_2).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -6883,7 +6883,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             {
                 _z_3 = (*_z_3).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_3) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -7226,7 +7226,7 @@ unsafe extern "C" fn do_interface_implementation(
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -7251,7 +7251,7 @@ unsafe extern "C" fn do_interface_implementation(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -7300,7 +7300,7 @@ unsafe extern "C" fn do_interface_implementation(
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -7377,7 +7377,7 @@ pub unsafe extern "C" fn zend_do_implement_interface(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -7477,7 +7477,7 @@ unsafe extern "C" fn zend_do_implement_interfaces(
                     {
                         _z = (*_z).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -7555,7 +7555,7 @@ pub unsafe extern "C" fn zend_inheritance_check_override(mut ce: *const zend_cla
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -7594,7 +7594,7 @@ pub unsafe extern "C" fn zend_inheritance_check_override(mut ce: *const zend_cla
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -7702,7 +7702,7 @@ unsafe extern "C" fn zend_add_trait_method(
             );
         }
     }
-    if ((*fn_0).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_one((*fn_0).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8252,7 +8252,7 @@ unsafe extern "C" fn zend_do_traits_method_binding(
                     {
                         _z = (*_z).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -8441,7 +8441,7 @@ unsafe extern "C" fn zend_do_traits_method_binding(
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -8663,7 +8663,7 @@ unsafe extern "C" fn zend_do_traits_constant_binding(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -8690,7 +8690,7 @@ unsafe extern "C" fn zend_do_traits_constant_binding(
                         }
                         (*constant).ce = ce;
                         let mut _pz: *mut zval = &raw mut (*constant).value;
-                        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                             zval_addref_p(_pz as *mut zval);
                         }
                         (*constant).doc_comment = (if crate::zend_type_core::ptr_is_present((*constant).doc_comment.is_null()) {
@@ -8769,7 +8769,7 @@ unsafe extern "C" fn zend_do_traits_property_binding(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -9099,7 +9099,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -9127,7 +9127,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
         );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while crate::zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -9150,7 +9150,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
         }
     }
     if crate::zend_type_core::value_is_nonzero(ai.cnt) {
-        if !is_explicit_abstract && can_be_abstract as ::core::ffi::c_int != 0 {
+        if !is_explicit_abstract && crate::zend_type_core::value_is_nonzero(can_be_abstract as ::core::ffi::c_int) {
             zend_error_noreturn(
                 E_ERROR,
                 b"%s %s contains %d abstract method%s and must therefore be declared abstract or implement the remaining method%s (%s%s%s%s%s%s%s%s%s%s%s%s)\0"
@@ -10280,7 +10280,7 @@ unsafe extern "C" fn resolve_delayed_variance_obligations(mut ce: *mut zend_clas
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while crate::zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -11857,7 +11857,7 @@ pub unsafe extern "C" fn zend_do_link_class(
             > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0;
-        traits_and_interfaces = (if use_heap as ::core::ffi::c_int != 0 {
+        traits_and_interfaces = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
             if 0 != 0 {
                 if (::core::mem::size_of::<*mut zend_class_entry>() as usize)
                     .wrapping_mul((*ce).num_traits.wrapping_add((*ce).num_interfaces) as usize)
@@ -12244,7 +12244,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -12287,7 +12287,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
                     }
-                    if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -12710,7 +12710,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 {
                     _z_1 = (*_z_1).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -12758,7 +12758,7 @@ pub unsafe extern "C" fn zend_do_link_class(
             (*ce).ce_flags |= ZEND_ACC_RESOLVED_INTERFACES as uint32_t;
             (*ce).num_interfaces = (*ce).num_interfaces.wrapping_add(1);
             (*ce).c2rust_unnamed_1.interfaces =
-                (if (*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+                (if crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int) {
                     __zend_realloc(
                         (*ce).c2rust_unnamed_1.interfaces as *mut ::core::ffi::c_void,
                         (::core::mem::size_of::<*mut zend_class_entry>() as size_t)
@@ -12920,7 +12920,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 _efree(ht as *mut ::core::ffi::c_void);
             }
         }
-    } else if was_cacheable as ::core::ffi::c_int != 0 && crate::zend_type_core::ptr_is_present((*ce).inheritance_cache.is_null()) {
+    } else if crate::zend_type_core::value_is_nonzero(was_cacheable as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*ce).inheritance_cache.is_null()) {
         let mut ht_0: *mut HashTable = (*ce).inheritance_cache as *mut HashTable;
         (*ce).inheritance_cache = ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
         zend_hash_destroy(ht_0);
@@ -13049,7 +13049,7 @@ unsafe extern "C" fn zend_can_early_bind(
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -13101,7 +13101,7 @@ unsafe extern "C" fn zend_can_early_bind(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -13153,7 +13153,7 @@ unsafe extern "C" fn zend_can_early_bind(
         {
             _z_1 = (*_z_1).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {

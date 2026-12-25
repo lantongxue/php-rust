@@ -1303,7 +1303,7 @@ unsafe extern "C" fn zend_mark_reachable(
     ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    work.stack.buf = (if list_use_heap as ::core::ffi::c_int != 0 {
+    work.stack.buf = (if crate::zend_type_core::value_is_nonzero(list_use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
@@ -2310,7 +2310,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while crate::zend_type_core::value_is_positive(_count) {
-                    if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -2394,7 +2394,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                 current_block_187 = 9974864727789713748;
             }
             ZEND_FREE | ZEND_FE_FREE => {
-                if zend_optimizer_is_loop_var_free(opline) as ::core::ffi::c_int != 0
+                if crate::zend_type_core::value_is_nonzero(zend_optimizer_is_loop_var_free(opline) as ::core::ffi::c_int)
                     && ((*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode
                         as ::core::ffi::c_int
                         != ZEND_MATCH_ERROR
@@ -2670,7 +2670,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                         );
                     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
                     while crate::zend_type_core::value_is_positive(_count_0) {
-                        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                             as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0)
@@ -2849,7 +2849,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    let mut postnum: *mut ::core::ffi::c_int = (if use_heap as ::core::ffi::c_int != 0 {
+    let mut postnum: *mut ::core::ffi::c_int = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
@@ -3182,7 +3182,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
     ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    work.stack.buf = (if list_use_heap as ::core::ffi::c_int != 0 {
+    work.stack.buf = (if crate::zend_type_core::value_is_nonzero(list_use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
@@ -3599,7 +3599,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    entry_times = (if tree_use_heap as ::core::ffi::c_int != 0 {
+    entry_times = (if crate::zend_type_core::value_is_nonzero(tree_use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (3 as usize)
                 .wrapping_mul(::core::mem::size_of::<::core::ffi::c_int>() as usize)

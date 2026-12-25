@@ -2071,7 +2071,7 @@ unsafe extern "C" fn zend_mm_check_limit(
         || add_size > (*heap).limit.wrapping_sub((*heap).real_size))
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if gc as ::core::ffi::c_int != 0 && zend_mm_gc(heap) != 0 {
+        if crate::zend_type_core::value_is_nonzero(gc as ::core::ffi::c_int) && zend_mm_gc(heap) != 0 {
             if crate::zend_type_core::ptr_is_present(did_gc.is_null()) {
                 *did_gc = true_0 != 0;
             }
@@ -2115,7 +2115,7 @@ unsafe extern "C" fn zend_mm_check_limit(
                     oom_args[1] as size_t,
                 );
             }
-            return (if (*heap).fallible as ::core::ffi::c_int != 0 {
+            return (if crate::zend_type_core::value_is_nonzero((*heap).fallible as ::core::ffi::c_int) {
                 FAILURE as ::core::ffi::c_int
             } else {
                 SUCCESS as ::core::ffi::c_int
@@ -2141,7 +2141,7 @@ unsafe extern "C" fn zend_mm_mmap(mut size: size_t) -> *mut ::core::ffi::c_void 
     let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if zend_mm_use_huge_pages as ::core::ffi::c_int != 0 && size == ZEND_MM_CHUNK_SIZE {
+    if crate::zend_type_core::value_is_nonzero(zend_mm_use_huge_pages as ::core::ffi::c_int) && size == ZEND_MM_CHUNK_SIZE {
         let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
         let mut mflags: ::core::ffi::c_int = MAP_PRIVATE | MAP_ANON;
         mflags |= MAP_HUGETLB;
@@ -3311,7 +3311,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
                     if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         current_block = 159618882467703219;
                     } else {
-                        copy_size = if use_copy_size as ::core::ffi::c_int != 0 {
+                        copy_size = if crate::zend_type_core::value_is_nonzero(use_copy_size as ::core::ffi::c_int) {
                             if size < copy_size { size } else { copy_size }
                         } else {
                             size
@@ -3330,7 +3330,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
                 if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 159618882467703219;
                 } else {
-                    copy_size = if use_copy_size as ::core::ffi::c_int != 0 {
+                    copy_size = if crate::zend_type_core::value_is_nonzero(use_copy_size as ::core::ffi::c_int) {
                         if old_size < copy_size { old_size } else { copy_size }
                     } else {
                         old_size
@@ -6182,7 +6182,7 @@ unsafe extern "C" fn tracked_max_allocs_error(
             oom_args[1] as size_t,
         );
     }
-    return (if (*heap).fallible as ::core::ffi::c_int != 0 {
+    return (if crate::zend_type_core::value_is_nonzero((*heap).fallible as ::core::ffi::c_int) {
         FAILURE as ::core::ffi::c_int
     } else {
         SUCCESS as ::core::ffi::c_int
@@ -6312,7 +6312,7 @@ unsafe extern "C" fn tracked_free_all(mut heap: *mut zend_mm_heap) {
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             h = __h;
@@ -7083,7 +7083,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -7092,7 +7092,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -7415,7 +7415,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int

@@ -1571,7 +1571,7 @@ pub unsafe extern "C" fn zend_objects_store_put(mut object: *mut zend_object) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
-    if (zval_gc_type((*object).gc.u.type_info) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    if (crate::zend_type_core::value_is_one(zval_gc_type((*object).gc.u.type_info) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -1645,7 +1645,7 @@ pub unsafe extern "C" fn zend_get_property_info_for_slot_slow(
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {

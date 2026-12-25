@@ -1385,7 +1385,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1394,7 +1394,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1721,7 +1721,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -1986,7 +1986,7 @@ pub unsafe extern "C" fn zend_ini_deactivate() {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -2284,7 +2284,7 @@ pub unsafe extern "C" fn zend_register_ini_entries(
         as *mut zval;
     while crate::zend_type_core::value_is_positive(_idx) {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -2338,7 +2338,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries(mut module_number: ::core::
         as *mut zval;
     while crate::zend_type_core::value_is_positive(_idx) {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -2534,7 +2534,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_ex(
             stage,
         ) == SUCCESS as ::core::ffi::c_int
     {
-        if modified as ::core::ffi::c_int != 0 && (*ini_entry).orig_value != prev_value {
+        if crate::zend_type_core::value_is_nonzero(modified as ::core::ffi::c_int) && (*ini_entry).orig_value != prev_value {
             zend_string_release(prev_value as *mut zend_string);
         }
         if (*ini_entry).value == prev_value {
@@ -2601,7 +2601,7 @@ pub unsafe extern "C" fn zend_ini_long(
     ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
-        if crate::zend_type_core::value_is_nonzero(orig) && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(orig) && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
             return (if crate::zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
                 strtoll(
                     &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char,
@@ -2635,7 +2635,7 @@ pub unsafe extern "C" fn zend_ini_double(
     ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
-        if crate::zend_type_core::value_is_nonzero(orig) && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(orig) && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
             return if crate::zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
                 zend_strtod(
                     &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char,
@@ -2698,7 +2698,7 @@ pub unsafe extern "C" fn zend_ini_str_ex(
         if crate::zend_type_core::ptr_is_present(exists.is_null()) {
             *exists = 1 as ::core::ffi::c_int != 0;
         }
-        if orig as ::core::ffi::c_int != 0 && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(orig as ::core::ffi::c_int) && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
             return if crate::zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
                 (*ini_entry).orig_value
             } else {
@@ -2862,7 +2862,7 @@ pub unsafe extern "C" fn zend_ini_boolean_displayer_cb(
 ) {
     let mut value: ::core::ffi::c_int = 0;
     let mut tmp_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if type_0 == ZEND_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+    if type_0 == ZEND_INI_DISPLAY_ORIG && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
         tmp_value = if crate::zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
             (*ini_entry).orig_value
         } else {
@@ -2896,7 +2896,7 @@ pub unsafe extern "C" fn zend_ini_color_displayer_cb(
     mut type_0: ::core::ffi::c_int,
 ) {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if type_0 == ZEND_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+    if type_0 == ZEND_INI_DISPLAY_ORIG && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if crate::zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
         value = &raw mut (*(*ini_entry).value).val as *mut ::core::ffi::c_char;
@@ -2931,7 +2931,7 @@ pub unsafe extern "C" fn display_link_numbers(
     mut type_0: ::core::ffi::c_int,
 ) {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if type_0 == ZEND_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0 {
+    if type_0 == ZEND_INI_DISPLAY_ORIG && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if crate::zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
         value = &raw mut (*(*ini_entry).value).val as *mut ::core::ffi::c_char;

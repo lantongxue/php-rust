@@ -1654,7 +1654,7 @@ unsafe extern "C" fn cleanup_loop_var_free_block(
         let mut ssa_op: *mut zend_ssa_op =
             (*(*scdf).ssa).ops.offset(i as isize) as *mut zend_ssa_op;
         if !((*opline).opcode as ::core::ffi::c_int == ZEND_NOP
-            || is_live_loop_var_free(scdf, opline, ssa_op) as ::core::ffi::c_int != 0)
+            || crate::zend_type_core::value_is_nonzero(is_live_loop_var_free(scdf, opline, ssa_op) as ::core::ffi::c_int))
         {
             zend_ssa_remove_defs_of_instr(ssa, ssa_op);
             zend_ssa_remove_instr(ssa, opline, ssa_op);

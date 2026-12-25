@@ -1758,7 +1758,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -1797,7 +1797,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
         if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -1927,7 +1927,7 @@ pub unsafe extern "C" fn zend_lazy_object_decr_lazy_props(mut obj: *const zend_o
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
-    if ((*ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int)
         && ce != zend_standard_class_def as *const zend_class_entry) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1936,7 +1936,7 @@ pub unsafe extern "C" fn zend_class_can_be_lazy(mut ce: *const zend_class_entry)
     }
     let mut parent: *mut zend_class_entry = (*ce).c2rust_unnamed.parent as *mut zend_class_entry;
     while crate::zend_type_core::ptr_is_present(parent.is_null()) {
-        if ((*parent).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+        if (crate::zend_type_core::value_is_one((*parent).type_0 as ::core::ffi::c_int)
             && parent != zend_standard_class_def) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -1955,12 +1955,12 @@ unsafe extern "C" fn zlo_hash_remove_dyn_props_func(mut pDest: *mut zval) -> ::c
 }
 unsafe extern "C" fn zlo_is_iterating(mut object: *mut zend_object) -> bool {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null())
-        && (*(*object).properties).u.v.nIteratorsCount as ::core::ffi::c_int != 0
+        && crate::zend_type_core::value_is_nonzero((*(*object).properties).u.v.nIteratorsCount as ::core::ffi::c_int)
     {
         return true_0 != 0;
     }
-    if zend_object_is_lazy_proxy(object) as ::core::ffi::c_int != 0
-        && zend_lazy_object_initialized(object) as ::core::ffi::c_int != 0
+    if crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(object) as ::core::ffi::c_int)
     {
         return zlo_is_iterating(zend_lazy_object_get_instance(object));
     }
@@ -1974,7 +1974,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     mut initializer_fcc: *mut zend_fcall_info_cache,
     mut flags: zend_lazy_object_flags_t,
 ) -> *mut zend_object {
-    if ((*reflection_ce).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_one((*reflection_ce).type_0 as ::core::ffi::c_int)
         && reflection_ce != zend_standard_class_def) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1990,7 +1990,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     let mut parent: *mut zend_class_entry =
         (*reflection_ce).c2rust_unnamed.parent as *mut zend_class_entry;
     while crate::zend_type_core::ptr_is_present(parent.is_null()) {
-        if ((*parent).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+        if (crate::zend_type_core::value_is_one((*parent).type_0 as ::core::ffi::c_int)
             && parent != zend_standard_class_def) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2426,7 +2426,7 @@ unsafe extern "C" fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *
         );
         zval_ptr_dtor(&raw mut retval);
     } else if (retval.value.obj == obj
-        || zend_object_is_lazy(retval.value.obj) as ::core::ffi::c_int != 0)
+        || crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(retval.value.obj) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -3027,7 +3027,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {

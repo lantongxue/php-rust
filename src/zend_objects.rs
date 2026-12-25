@@ -1381,7 +1381,7 @@ unsafe extern "C" fn _zend_hash_append(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -1392,7 +1392,7 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -1540,7 +1540,7 @@ pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut ze
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
-    if (*p).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::value_is_nonzero((*p).u1.v.type_flags as ::core::ffi::c_int) {
         if (zval_get_type(p) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -1679,7 +1679,7 @@ pub unsafe extern "C" fn zend_object_std_dtor(mut object: *mut zend_object) {
 pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_object) {
     let mut destructor: *mut zend_function = (*(*object).ce).destructor as *mut zend_function;
     if crate::zend_type_core::ptr_is_present(destructor.is_null()) {
-        if (zend_object_is_lazy(object) as ::core::ffi::c_int != 0
+        if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
             || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -2237,7 +2237,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -2349,7 +2349,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {

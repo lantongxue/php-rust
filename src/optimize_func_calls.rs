@@ -1048,7 +1048,7 @@ pub const ZEND_INIT_PARENT_PROPERTY_HOOK_CALL: ::core::ffi::c_int = 209;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -1259,7 +1259,7 @@ unsafe extern "C" fn zend_vm_calc_used_stack(
     let mut used_stack: uint32_t = (ZEND_CALL_FRAME_SLOT as uint32_t)
         .wrapping_add(num_args)
         .wrapping_add((*func).common.T);
-    if ((*func).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_not_one((*func).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1599,7 +1599,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                         );
                     }
                     if ZEND_OPTIMIZER_PASS_16 as zend_long & (*ctx).optimization_level != 0
-                        && (*call_stack.offset(call as isize)).try_inline as ::core::ffi::c_int != 0
+                        && crate::zend_type_core::value_is_nonzero((*call_stack.offset(call as isize)).try_inline as ::core::ffi::c_int)
                         && (*opline).opcode as ::core::ffi::c_int != ZEND_CALLABLE_CONVERT
                     {
                         zend_try_inline_call(

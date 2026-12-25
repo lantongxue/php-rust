@@ -1107,7 +1107,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                 }
                 bucket = realpath_cache_find(path, len, *t);
                 if crate::zend_type_core::ptr_is_present(bucket.is_null()) {
-                    if is_dir as ::core::ffi::c_int != 0 && crate::zend_type_core::value_is_zero((*bucket).is_dir) {
+                    if crate::zend_type_core::value_is_nonzero(is_dir as ::core::ffi::c_int) && crate::zend_type_core::value_is_zero((*bucket).is_dir) {
                         return -(1 as ::core::ffi::c_int) as size_t;
                     } else {
                         if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
@@ -1133,7 +1133,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                 > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0;
-            tmp = (if use_heap as ::core::ffi::c_int != 0 {
+            tmp = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
                 if 0 != 0 {
                     if len.wrapping_add(1 as size_t) <= 8 as size_t {
                         _emalloc_8()
@@ -1292,7 +1292,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                         *link_is_dir = directory;
                     }
-                    if is_dir as ::core::ffi::c_int != 0 && crate::zend_type_core::value_is_zero(directory) {
+                    if crate::zend_type_core::value_is_nonzero(is_dir as ::core::ffi::c_int) && crate::zend_type_core::value_is_zero(directory) {
                         if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                             _efree(tmp as *mut ::core::ffi::c_void);
                         }
@@ -1450,7 +1450,7 @@ pub unsafe extern "C" fn virtual_file_ex(
         path_length = path_length.wrapping_add(1);
         resolved_path[fresh1 as usize] = '.' as i32 as ::core::ffi::c_char;
     }
-    if add_slash as ::core::ffi::c_int != 0
+    if crate::zend_type_core::value_is_nonzero(add_slash as ::core::ffi::c_int)
         && crate::zend_type_core::value_is_nonzero(path_length)
         && !(resolved_path[path_length.wrapping_sub(1 as size_t) as usize] as ::core::ffi::c_int
             == '/' as i32)
@@ -1628,7 +1628,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    temp = (if use_heap as ::core::ffi::c_int != 0 {
+    temp = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()

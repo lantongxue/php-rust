@@ -927,7 +927,7 @@ pub unsafe extern "C" fn zend_optimizer_nop_removal(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    shiftlist = (if use_heap as ::core::ffi::c_int != 0 {
+    shiftlist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul((*op_array).last as usize)
                 <= 8 as usize

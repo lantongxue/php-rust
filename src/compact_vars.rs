@@ -925,7 +925,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    let mut used_vars: zend_bitset = (if use_heap1 as ::core::ffi::c_int != 0 {
+    let mut used_vars: zend_bitset = (if crate::zend_type_core::value_is_nonzero(use_heap1 as ::core::ffi::c_int) {
         if 0 != 0 {
             if (used_vars_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 <= 8 as usize
@@ -1109,7 +1109,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    let mut vars_map: *mut uint32_t = (if use_heap2 as ::core::ffi::c_int != 0 {
+    let mut vars_map: *mut uint32_t = (if crate::zend_type_core::value_is_nonzero(use_heap2 as ::core::ffi::c_int) {
         if 0 != 0 {
             if (((*op_array).last_var as uint32_t).wrapping_add((*op_array).T) as usize)
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)

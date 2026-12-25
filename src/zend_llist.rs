@@ -121,7 +121,7 @@ pub unsafe extern "C" fn zend_llist_add_element(
     mut l: *mut zend_llist,
     mut element: *const ::core::ffi::c_void,
 ) {
-    let mut tmp: *mut zend_llist_element = (if (*l).persistent as ::core::ffi::c_int != 0 {
+    let mut tmp: *mut zend_llist_element = (if crate::zend_type_core::value_is_nonzero((*l).persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (::core::mem::size_of::<zend_llist_element>() as size_t)
                 .wrapping_add((*l).size)
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn zend_llist_prepend_element(
     mut l: *mut zend_llist,
     mut element: *const ::core::ffi::c_void,
 ) {
-    let mut tmp: *mut zend_llist_element = (if (*l).persistent as ::core::ffi::c_int != 0 {
+    let mut tmp: *mut zend_llist_element = (if crate::zend_type_core::value_is_nonzero((*l).persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (::core::mem::size_of::<zend_llist_element>() as size_t)
                 .wrapping_add((*l).size)
@@ -612,7 +612,7 @@ pub unsafe extern "C" fn zend_llist_del_element(
                         as *mut ::core::ffi::c_void,
                 );
             }
-            if (*l).persistent as ::core::ffi::c_int != 0 {
+            if crate::zend_type_core::value_is_nonzero((*l).persistent as ::core::ffi::c_int) {
                 free(current as *mut ::core::ffi::c_void);
             } else {
                 _efree(current as *mut ::core::ffi::c_void);
@@ -635,7 +635,7 @@ pub unsafe extern "C" fn zend_llist_destroy(mut l: *mut zend_llist) {
                 &raw mut (*current).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
             );
         }
-        if (*l).persistent as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero((*l).persistent as ::core::ffi::c_int) {
             free(current as *mut ::core::ffi::c_void);
         } else {
             _efree(current as *mut ::core::ffi::c_void);
@@ -668,7 +668,7 @@ pub unsafe extern "C" fn zend_llist_remove_tail(mut l: *mut zend_llist) {
             &raw mut (*old_tail).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
     }
-    if (*l).persistent as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::value_is_nonzero((*l).persistent as ::core::ffi::c_int) {
         free(old_tail as *mut ::core::ffi::c_void);
     } else {
         _efree(old_tail as *mut ::core::ffi::c_void);
@@ -717,7 +717,7 @@ pub unsafe extern "C" fn zend_llist_apply_with_del(
                         as *mut ::core::ffi::c_void,
                 );
             }
-            if (*l).persistent as ::core::ffi::c_int != 0 {
+            if crate::zend_type_core::value_is_nonzero((*l).persistent as ::core::ffi::c_int) {
                 free(element as *mut ::core::ffi::c_void);
             } else {
                 _efree(element as *mut ::core::ffi::c_void);

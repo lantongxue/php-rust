@@ -1582,7 +1582,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1591,7 +1591,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if crate::zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1918,7 +1918,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2016,7 +2016,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
@@ -2559,7 +2559,7 @@ unsafe extern "C" fn zend_implement_throwable(
     let mut can_extend: bool = crate::zend_type_core::flags_are_clear((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t);
     zend_error_noreturn(
         E_ERROR,
-        if can_extend as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(can_extend as ::core::ffi::c_int) {
             b"%s %s cannot implement interface %s, extend Exception or Error instead\0" as *const u8
                 as *const ::core::ffi::c_char
         } else {
@@ -2572,7 +2572,7 @@ unsafe extern "C" fn zend_implement_throwable(
 }
 #[inline]
 unsafe extern "C" fn i_get_exception_base(mut object: *const zend_object) -> *mut zend_class_entry {
-    return if instanceof_function((*object).ce, zend_ce_exception) as ::core::ffi::c_int != 0 {
+    return if crate::zend_type_core::value_is_nonzero(instanceof_function((*object).ce, zend_ce_exception) as ::core::ffi::c_int) {
         zend_ce_exception
     } else {
         zend_ce_error
@@ -2876,7 +2876,7 @@ unsafe extern "C" fn zend_default_exception_new(
             &raw mut trace,
             0 as ::core::ffi::c_int,
             crate::zend_type_core::exception_trace_options(
-                executor_globals.exception_ignore_args as ::core::ffi::c_int != 0,
+                crate::zend_type_core::value_is_nonzero(executor_globals.exception_ignore_args as ::core::ffi::c_int),
                 DEBUG_BACKTRACE_IGNORE_ARGS,
             ),
             0 as ::core::ffi::c_int,
@@ -3668,7 +3668,7 @@ unsafe extern "C" fn _build_trace_string(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
@@ -3738,7 +3738,7 @@ pub unsafe extern "C" fn zend_trace_to_string(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -4314,7 +4314,7 @@ pub unsafe extern "C" fn zend_throw_error_exception(
     if crate::zend_type_core::throw_error_update_severity(
         crate::zend_type_core::ptr_is_present(exception_ce.is_null()),
         crate::zend_type_core::ptr_is_present(exception_ce.is_null())
-            && instanceof_function(exception_ce, zend_ce_error_exception) as ::core::ffi::c_int != 0,
+            && crate::zend_type_core::value_is_nonzero(instanceof_function(exception_ce, zend_ce_error_exception) as ::core::ffi::c_int),
     ) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
