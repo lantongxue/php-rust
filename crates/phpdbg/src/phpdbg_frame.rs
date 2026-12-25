@@ -2767,7 +2767,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2828,7 +2828,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
@@ -2866,7 +2866,7 @@ unsafe extern "C" fn phpdbg_append_individual_arg(
         smart_str_appends(s, b", \0" as *const u8 as *const ::core::ffi::c_char);
     }
     if i < (*func).common.num_args {
-        if !arginfo.is_null() {
+        if php_zend_type_core::ptr_is_present(arginfo.is_null()) {
             if (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
                 arg_name = (*(arginfo.offset(i as isize) as *const zend_arg_info
                     as *mut zend_internal_arg_info))
@@ -2878,7 +2878,7 @@ unsafe extern "C" fn phpdbg_append_individual_arg(
         }
         smart_str_appends(
             s,
-            if !arg_name.is_null() {
+            if php_zend_type_core::ptr_is_present(arg_name.is_null()) {
                 arg_name as *const ::core::ffi::c_char
             } else {
                 b"?\0" as *const u8 as *const ::core::ffi::c_char
@@ -2913,7 +2913,7 @@ pub unsafe extern "C" fn phpdbg_compile_stackframe(
     if (*(*ex).func).op_array.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
         first_extra_arg = num_args;
     }
-    if !(*op_array).scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
         smart_str_append(&raw mut s, (*(*op_array).scope).name);
         smart_str_appends(
             &raw mut s,
@@ -2979,7 +2979,7 @@ pub unsafe extern "C" fn phpdbg_restore_frame() {
     if phpdbg_globals.frame.num == 0 as ::core::ffi::c_int {
         return;
     }
-    if !phpdbg_globals.frame.generator.is_null() {
+    if php_zend_type_core::ptr_is_present(phpdbg_globals.frame.generator.is_null()) {
         if !(*(*phpdbg_globals.frame.generator).execute_data).call.is_null() {
             (*phpdbg_globals.frame.generator).frozen_call_stack = zend_generator_freeze_call_stack(
                 (*phpdbg_globals.frame.generator).execute_data,
@@ -3018,7 +3018,7 @@ pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        while !execute_data.is_null() {
+        while php_zend_type_core::ptr_is_present(execute_data.is_null()) {
             let fresh0 = i;
             i = i + 1;
             if fresh0 == frame {
@@ -3026,7 +3026,7 @@ pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
             }
             loop {
                 execute_data = (*execute_data).prev_execute_data;
-                if !(!execute_data.is_null() && (*execute_data).opline.is_null()) {
+                if !(php_zend_type_core::ptr_is_present(execute_data.is_null()) && php_zend_type_core::ptr_is_absent((*execute_data).opline.is_null())) {
                     break;
                 }
             }
@@ -3042,7 +3042,7 @@ pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
         return;
     }
     phpdbg_globals.sigsegv_bailout = __orig_bailout;
-    if execute_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(execute_data.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3110,7 +3110,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         (*tmp).value.arr,
         *zend_known_strings.offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
     ) as *mut zval;
-    if !class.is_null() {
+    if php_zend_type_core::ptr_is_present(class.is_null()) {
         let mut __z: *mut zval = &raw mut class_zv;
         let mut __s: *mut zend_string = (*(*(*class).value.obj).ce).name;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -3122,7 +3122,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
             *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
         ) as *mut zval;
     }
-    if !class.is_null() {
+    if php_zend_type_core::ptr_is_present(class.is_null()) {
         let mut type_0: *mut zval = zend_hash_find(
             (*tmp).value.arr,
             *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
@@ -3145,7 +3145,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         (*tmp).value.arr,
         *zend_known_strings.offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
     ) as *mut zval;
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut func: *const zend_function = ::core::ptr::null::<zend_function>();
         let mut arginfo: *const zend_arg_info = ::core::ptr::null::<zend_arg_info>();
         let mut is_variadic: bool = 0 as ::core::ffi::c_int != 0;
@@ -3163,18 +3163,18 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         {
             func = phpdbg_get_function(
                 &raw mut (*(*funcname).value.str_0).val as *mut ::core::ffi::c_char,
-                if !class.is_null() {
+                if php_zend_type_core::ptr_is_present(class.is_null()) {
                     &raw mut (*(*class).value.str_0).val as *mut ::core::ffi::c_char
                 } else {
                     ::core::ptr::null_mut::<::core::ffi::c_char>()
                 },
             );
-            if !func.is_null() {
+            if php_zend_type_core::ptr_is_present(func.is_null()) {
                 arginfo = (*func).common.arg_info;
             }
         }
         phpdbg_globals.sigsegv_bailout = __orig_bailout;
-        m = (if !func.is_null() { (*func).common.num_args } else { 0 as uint32_t })
+        m = (if php_zend_type_core::ptr_is_present(func.is_null()) { (*func).common.num_args } else { 0 as uint32_t })
             as ::core::ffi::c_int;
         let mut __ht: *const HashTable = (*args).value.arr;
         let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -3203,7 +3203,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                     let mut arg_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
-                    if !arginfo.is_null() {
+                    if php_zend_type_core::ptr_is_present(arginfo.is_null()) {
                         if (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
                         {
                             arg_name = (*(arginfo.offset(j as isize)
@@ -3215,7 +3215,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                         }
                     }
                     if !is_variadic {
-                        is_variadic = if !arginfo.is_null() {
+                        is_variadic = if php_zend_type_core::ptr_is_present(arginfo.is_null()) {
                             ((*arginfo.offset(j as isize)).type_0.type_mask
                                 & _ZEND_IS_VARIADIC_BIT as uint32_t != 0 as uint32_t)
                                 as ::core::ffi::c_int
@@ -3226,7 +3226,7 @@ unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                     phpdbg_out_internal(
                         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                         b"%s=%s\0" as *const u8 as *const ::core::ffi::c_char,
-                        if !arg_name.is_null() {
+                        if php_zend_type_core::ptr_is_present(arg_name.is_null()) {
                             arg_name as *const ::core::ffi::c_char
                         } else {
                             b"?\0" as *const u8 as *const ::core::ffi::c_char
@@ -3359,7 +3359,7 @@ pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             tmp = _z;
-            if !file.is_null() {
+            if php_zend_type_core::ptr_is_present(file.is_null()) {
                 phpdbg_out_internal(
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                     b"frame #%d: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -3393,7 +3393,7 @@ pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
                 (*tmp).value.arr,
                 *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             ) as *mut zval;
-            if !line_zv.is_null() {
+            if php_zend_type_core::ptr_is_present(line_zv.is_null()) {
                 line = (*line_zv).value.lval;
             }
             function_name = zend_hash_find(
@@ -3405,7 +3405,7 @@ pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    if file.is_null() {
+    if php_zend_type_core::ptr_is_absent(file.is_null()) {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3437,7 +3437,7 @@ pub unsafe extern "C" fn phpdbg_open_generator_frame(mut gen: *mut zend_generato
     phpdbg_globals.frame.generator = gen;
     executor_globals.current_execute_data = (*gen).execute_data
         as *mut _zend_execute_data;
-    if !(*gen).frozen_call_stack.is_null() {
+    if php_zend_type_core::ptr_is_present((*gen).frozen_call_stack.is_null()) {
         zend_generator_restore_call_stack(gen);
     }
     (*(*gen).execute_data).prev_execute_data = ::core::ptr::null_mut::<
@@ -3466,7 +3466,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 8210996691416936779;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -3515,7 +3515,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }

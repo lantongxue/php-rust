@@ -728,13 +728,13 @@ unsafe extern "C" fn zlog_stream_buf_alloc_ex(
         (*stream).buf_init_size
     };
     size = if (zlog_limit as size_t)
-        < (if (if !(*stream).buf.data.is_null() {
+        < (if (if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
             size << 1 as ::core::ffi::c_int
         } else {
             size
         }) > needed
         {
-            (if !(*stream).buf.data.is_null() {
+            (if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
                 size << 1 as ::core::ffi::c_int
             } else {
                 size
@@ -744,13 +744,13 @@ unsafe extern "C" fn zlog_stream_buf_alloc_ex(
         })
     {
         zlog_limit as size_t
-    } else if (if !(*stream).buf.data.is_null() {
+    } else if (if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
         size << 1 as ::core::ffi::c_int
     } else {
         size
     }) > needed
     {
-        if !(*stream).buf.data.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
             size << 1 as ::core::ffi::c_int
         } else {
             size
@@ -760,7 +760,7 @@ unsafe extern "C" fn zlog_stream_buf_alloc_ex(
     };
     buf = realloc((*stream).buf.data as *mut ::core::ffi::c_void, size)
         as *mut ::core::ffi::c_char;
-    if buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         return 0 as zlog_bool;
     }
     (*stream).buf.data = buf;
@@ -769,7 +769,7 @@ unsafe extern "C" fn zlog_stream_buf_alloc_ex(
 }
 #[inline]
 unsafe extern "C" fn zlog_stream_buf_alloc(mut stream: *mut zlog_stream) -> zlog_bool {
-    if !(*stream).buf.data.is_null()
+    if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null())
         && (*stream).buf.size
             >= (if (zlog_limit as size_t) < (*stream).buf_init_size {
                 zlog_limit as size_t
@@ -876,7 +876,7 @@ unsafe extern "C" fn zlog_stream_unbuffered_write(
                 .wrapping_sub(reserved_len)
                 .wrapping_sub(1 as size_t);
             zlog_stream_direct_write(stream, buf, available_len);
-            if !append.is_null() {
+            if php_zend_type_core::ptr_is_present(append.is_null()) {
                 if (*stream).msg_quote() != 0 {
                     zlog_stream_direct_write(
                         stream,
@@ -884,7 +884,7 @@ unsafe extern "C" fn zlog_stream_unbuffered_write(
                         1 as size_t,
                     );
                 }
-                if !(*stream).msg_suffix.is_null() {
+                if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
                     zlog_stream_direct_write(
                         stream,
                         (*stream).msg_suffix,
@@ -1035,7 +1035,7 @@ unsafe extern "C" fn zlog_stream_buf_append(
         if (*stream).msg_quote() != 0 {
             zlog_stream_buf_copy_char(stream, '"' as i32 as ::core::ffi::c_char);
         }
-        if !(*stream).msg_suffix.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
             zlog_stream_buf_copy_cstr(
                 stream,
                 (*stream).msg_suffix,
@@ -1254,7 +1254,7 @@ pub unsafe extern "C" fn zlog_stream_set_msg_prefix(
         } else {
             malloc(len.wrapping_add(1 as size_t))
         }) as *mut ::core::ffi::c_char;
-        if (*stream).msg_prefix.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stream).msg_prefix.is_null()) {
             return ZLOG_FALSE as zlog_bool;
         }
     }
@@ -1277,18 +1277,18 @@ pub unsafe extern "C" fn zlog_stream_set_msg_suffix(
     if (*stream).wrap() == 0 || (*stream).decorate() == 0 {
         return ZLOG_TRUE as zlog_bool;
     }
-    if !suffix.is_null() && !final_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present(suffix.is_null()) && php_zend_type_core::ptr_is_present(final_suffix.is_null()) {
         (*stream).msg_suffix_len = strlen(suffix);
         (*stream).msg_final_suffix_len = strlen(final_suffix);
         len = (*stream)
             .msg_suffix_len
             .wrapping_add((*stream).msg_final_suffix_len)
             .wrapping_add(2 as size_t);
-        if !(*stream).msg_suffix.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
             free((*stream).msg_suffix as *mut ::core::ffi::c_void);
         }
         (*stream).msg_suffix = malloc(len) as *mut ::core::ffi::c_char;
-        if (*stream).msg_suffix.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stream).msg_suffix.is_null()) {
             return ZLOG_FALSE as zlog_bool;
         }
         (*stream).msg_final_suffix = (*stream)
@@ -1307,14 +1307,14 @@ pub unsafe extern "C" fn zlog_stream_set_msg_suffix(
         );
         return ZLOG_TRUE as zlog_bool;
     }
-    if !suffix.is_null() {
+    if php_zend_type_core::ptr_is_present(suffix.is_null()) {
         (*stream).msg_suffix_len = strlen(suffix);
         len = (*stream).msg_suffix_len.wrapping_add(1 as size_t);
-        if !(*stream).msg_suffix.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
             free((*stream).msg_suffix as *mut ::core::ffi::c_void);
         }
         (*stream).msg_suffix = malloc(len) as *mut ::core::ffi::c_char;
-        if (*stream).msg_suffix.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stream).msg_suffix.is_null()) {
             return ZLOG_FALSE as zlog_bool;
         }
         memcpy(
@@ -1324,14 +1324,14 @@ pub unsafe extern "C" fn zlog_stream_set_msg_suffix(
         );
         return ZLOG_TRUE as zlog_bool;
     }
-    if !final_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present(final_suffix.is_null()) {
         (*stream).msg_final_suffix_len = strlen(final_suffix);
         len = (*stream).msg_final_suffix_len.wrapping_add(1 as size_t);
-        if !(*stream).msg_final_suffix.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
             free((*stream).msg_final_suffix as *mut ::core::ffi::c_void);
         }
         (*stream).msg_final_suffix = malloc(len) as *mut ::core::ffi::c_char;
-        if (*stream).msg_final_suffix.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stream).msg_final_suffix.is_null()) {
             return ZLOG_FALSE as zlog_bool;
         }
         memcpy(
@@ -1353,7 +1353,7 @@ pub unsafe extern "C" fn zlog_stream_prefix_ex(
     if (*stream).prefix_buffer() == 0 {
         return 0 as ssize_t;
     }
-    if (*stream).wrap() as ::core::ffi::c_int != 0 && (*stream).function.is_null() {
+    if (*stream).wrap() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_absent((*stream).function.is_null()) {
         (*stream).function = function;
         (*stream).line = line;
     }
@@ -1391,7 +1391,7 @@ pub unsafe extern "C" fn zlog_stream_prefix_ex(
         }
         (*stream).prefix_len = len;
         (*stream).len = (*stream).prefix_len;
-        if !(*stream).msg_prefix.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).msg_prefix.is_null()) {
             zlog_stream_buf_copy_cstr(
                 stream,
                 (*stream).msg_prefix,
@@ -1422,7 +1422,7 @@ pub unsafe extern "C" fn zlog_stream_prefix_ex(
                 ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t
             },
         );
-        if !(*stream).msg_prefix.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).msg_prefix.is_null()) {
             written
                 += zlog_stream_direct_write(
                     stream,
@@ -1516,14 +1516,14 @@ unsafe extern "C" fn zlog_stream_finish_buffer_suffix(mut stream: *mut zlog_stre
     if (*stream).msg_quote() != 0 {
         zlog_stream_buf_copy_char(stream, '"' as i32 as ::core::ffi::c_char);
     }
-    if !(*stream).msg_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
         zlog_stream_buf_copy_cstr(
             stream,
             (*stream).msg_suffix,
             (*stream).msg_suffix_len,
         );
     }
-    if !(*stream).msg_final_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
         if (*stream).len.wrapping_add((*stream).msg_final_suffix_len)
             >= zlog_limit as size_t
         {
@@ -1574,11 +1574,11 @@ unsafe extern "C" fn zlog_stream_finish_direct_suffix(mut stream: *mut zlog_stre
         );
         (*stream).len = (*stream).len.wrapping_add(1);
     }
-    if !(*stream).msg_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
         zlog_stream_direct_write(stream, (*stream).msg_suffix, (*stream).msg_suffix_len);
         (*stream).len = (*stream).len.wrapping_add((*stream).msg_suffix_len);
     }
-    if !(*stream).msg_final_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
         if (*stream).len.wrapping_add((*stream).msg_final_suffix_len)
             >= zlog_limit as size_t
         {
@@ -1652,15 +1652,15 @@ pub unsafe extern "C" fn zlog_stream_finish(mut stream: *mut zlog_stream) -> zlo
 }
 #[no_mangle]
 pub unsafe extern "C" fn zlog_stream_destroy(mut stream: *mut zlog_stream) {
-    if !(*stream).buf.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
         free((*stream).buf.data as *mut ::core::ffi::c_void);
     }
-    if !(*stream).msg_prefix.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).msg_prefix.is_null()) {
         free((*stream).msg_prefix as *mut ::core::ffi::c_void);
     }
-    if !(*stream).msg_suffix.is_null() {
+    if php_zend_type_core::ptr_is_present((*stream).msg_suffix.is_null()) {
         free((*stream).msg_suffix as *mut ::core::ffi::c_void);
-    } else if !(*stream).msg_final_suffix.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
         free((*stream).msg_final_suffix as *mut ::core::ffi::c_void);
     }
 }

@@ -2209,7 +2209,7 @@ pub unsafe extern "C" fn phpdbg_clear_sigsafe_mem() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_active_sigsafe_mem() -> bool {
-    return !phpdbg_globals.sigsafe_mem.mem.is_null();
+    return php_zend_type_core::ptr_is_present(phpdbg_globals.sigsafe_mem.mem.is_null());
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

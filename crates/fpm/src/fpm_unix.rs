@@ -413,7 +413,7 @@ unsafe extern "C" fn fpm_unix_get_passwd(
     mut flags: ::core::ffi::c_int,
 ) -> *mut passwd {
     let mut pwd: *mut passwd = getpwnam(name);
-    if pwd.is_null() {
+    if php_zend_type_core::ptr_is_absent(pwd.is_null()) {
         zlog_ex(
             b"fpm_unix_get_passwd\0" as *const u8 as *const ::core::ffi::c_char,
             99 as ::core::ffi::c_int,
@@ -467,7 +467,7 @@ unsafe extern "C" fn fpm_unix_check_passwd(
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
-    if name.is_null() || *name == 0 {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || *name == 0 {
         return true_0 != 0;
     }
     if fpm_unix_is_id(name) {
@@ -482,7 +482,7 @@ unsafe extern "C" fn fpm_unix_get_group(
     mut flags: ::core::ffi::c_int,
 ) -> *mut group {
     let mut group: *mut group = getgrnam(name);
-    if group.is_null() {
+    if php_zend_type_core::ptr_is_absent(group.is_null()) {
         zlog_ex(
             b"fpm_unix_get_group\0" as *const u8 as *const ::core::ffi::c_char,
             149 as ::core::ffi::c_int,
@@ -502,7 +502,7 @@ unsafe extern "C" fn fpm_unix_check_group(
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
-    if name.is_null() || *name == 0 {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || *name == 0 {
         return true_0 != 0;
     }
     if fpm_unix_is_id(name) {
@@ -542,17 +542,17 @@ pub unsafe extern "C" fn fpm_unix_resolve_socket_permissions(
     (*wp).socket_uid = -(1 as ::core::ffi::c_int) as uid_t;
     (*wp).socket_gid = -(1 as ::core::ffi::c_int) as gid_t;
     (*wp).socket_mode = 0o660 as ::core::ffi::c_int;
-    if c.is_null() {
+    if php_zend_type_core::ptr_is_absent(c.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if !(*c).listen_mode.is_null() && *(*c).listen_mode as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*c).listen_mode.is_null()) && *(*c).listen_mode as ::core::ffi::c_int != 0 {
         (*wp).socket_mode = strtoul(
             (*c).listen_mode,
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
             8 as ::core::ffi::c_int,
         ) as ::core::ffi::c_int;
     }
-    if !(*c).listen_owner.is_null() && *(*c).listen_owner as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*c).listen_owner.is_null()) && *(*c).listen_owner as ::core::ffi::c_int != 0 {
         if fpm_unix_is_id((*c).listen_owner) {
             if !fpm_unix_parse_uid(wp, (*c).listen_owner, &raw mut (*wp).socket_uid) {
                 return -(1 as ::core::ffi::c_int);
@@ -564,14 +564,14 @@ pub unsafe extern "C" fn fpm_unix_resolve_socket_permissions(
                 (*c).listen_owner,
                 ZLOG_ERROR as ::core::ffi::c_int | ZLOG_HAVE_ERRNO,
             );
-            if pwd.is_null() {
+            if php_zend_type_core::ptr_is_absent(pwd.is_null()) {
                 return -(1 as ::core::ffi::c_int);
             }
             (*wp).socket_uid = (*pwd).pw_uid as uid_t;
             (*wp).socket_gid = (*pwd).pw_gid as gid_t;
         }
     }
-    if !(*c).listen_group.is_null() && *(*c).listen_group as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*c).listen_group.is_null()) && *(*c).listen_group as ::core::ffi::c_int != 0 {
         if fpm_unix_is_id((*c).listen_group) {
             if !fpm_unix_parse_gid(wp, (*c).listen_group, &raw mut (*wp).socket_gid) {
                 return -(1 as ::core::ffi::c_int);
@@ -583,7 +583,7 @@ pub unsafe extern "C" fn fpm_unix_resolve_socket_permissions(
                 (*c).listen_group,
                 ZLOG_ERROR as ::core::ffi::c_int | ZLOG_HAVE_ERRNO,
             );
-            if grp.is_null() {
+            if php_zend_type_core::ptr_is_absent(grp.is_null()) {
                 return -(1 as ::core::ffi::c_int);
             }
             (*wp).socket_gid = (*grp).gr_gid as gid_t;
@@ -641,7 +641,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
                     return -(1 as ::core::ffi::c_int);
                 }
                 pwd = getpwuid((*wp).set_uid as __uid_t);
-                if !pwd.is_null() {
+                if php_zend_type_core::ptr_is_present(pwd.is_null()) {
                     (*wp).set_gid = (*pwd).pw_gid as gid_t;
                     (*wp).set_user = strdup((*pwd).pw_name);
                 }
@@ -652,7 +652,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
                     (*(*wp).config).user,
                     ZLOG_ERROR as ::core::ffi::c_int,
                 );
-                if pwd_0.is_null() {
+                if php_zend_type_core::ptr_is_absent(pwd_0.is_null()) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 (*wp).set_uid = (*pwd_0).pw_uid as uid_t;
@@ -679,7 +679,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
                     (*(*wp).config).group,
                     ZLOG_ERROR as ::core::ffi::c_int,
                 );
-                if grp.is_null() {
+                if php_zend_type_core::ptr_is_absent(grp.is_null()) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 (*wp).set_gid = (*grp).gr_gid as gid_t;
@@ -746,7 +746,7 @@ unsafe extern "C" fn fpm_unix_conf_wp(
             );
         }
         pwd = getpwuid(getuid());
-        if !pwd.is_null() {
+        if php_zend_type_core::ptr_is_present(pwd.is_null()) {
             (*wp).user = strdup((*pwd).pw_name);
             (*wp).home = strdup((*pwd).pw_dir);
         }
@@ -874,7 +874,7 @@ pub unsafe extern "C" fn fpm_unix_init_child(
         if (*wp).set_uid != 0 {
             if 0 as ::core::ffi::c_int
                 > initgroups(
-                    (if !(*wp).set_user.is_null() {
+                    (if php_zend_type_core::ptr_is_present((*wp).set_user.is_null()) {
                         (*wp).set_user
                     } else {
                         (*(*wp).config).user
@@ -1147,7 +1147,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
     }
     fpm_globals.parent_pid = getpid() as pid_t;
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if 0 as ::core::ffi::c_int > fpm_unix_conf_wp(wp) {
             return -(1 as ::core::ffi::c_int);
         }

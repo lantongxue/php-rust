@@ -706,7 +706,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
         fpm_scoreboard_tick as ::core::ffi::c_double,
     );
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         let mut scoreboard_procs_size: size_t = 0;
         let mut shm_mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
             ::core::ffi::c_void,
@@ -722,7 +722,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
             );
             return -(1 as ::core::ffi::c_int);
         }
-        if !(*wp).scoreboard.is_null() {
+        if php_zend_type_core::ptr_is_present((*wp).scoreboard.is_null()) {
             zlog_ex(
                 b"fpm_scoreboard_init_main\0" as *const u8 as *const ::core::ffi::c_char,
                 52 as ::core::ffi::c_int,
@@ -740,7 +740,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
             (::core::mem::size_of::<fpm_scoreboard_s>() as size_t)
                 .wrapping_add(scoreboard_procs_size),
         );
-        if shm_mem.is_null() {
+        if php_zend_type_core::ptr_is_absent(shm_mem.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         (*wp).scoreboard = shm_mem as *mut fpm_scoreboard_s;
@@ -753,7 +753,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
             (*(*wp).config).name,
             ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         );
-        if !(*wp).shared.is_null() {
+        if php_zend_type_core::ptr_is_present((*wp).shared.is_null()) {
             (*(*wp).scoreboard).shared = (*(*wp).shared).scoreboard
                 as *mut fpm_scoreboard_s;
         }
@@ -779,10 +779,10 @@ unsafe extern "C" fn fpm_scoreboard_readers_decrement(
 unsafe extern "C" fn fpm_scoreboard_get_for_update(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) -> *mut fpm_scoreboard_s {
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard;
     }
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         zlog_ex(
             b"fpm_scoreboard_get_for_update\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -799,7 +799,7 @@ pub unsafe extern "C" fn fpm_scoreboard_update_begin(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
     scoreboard = fpm_scoreboard_get_for_update(scoreboard);
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
     let mut retries: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -865,7 +865,7 @@ pub unsafe extern "C" fn fpm_scoreboard_update_commit(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
     scoreboard = fpm_scoreboard_get_for_update(scoreboard);
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
     if action == FPM_SCOREBOARD_ACTION_SET {
@@ -983,7 +983,7 @@ unsafe extern "C" fn fpm_scoreboard_proc_get_ex(
     mut child_index: ::core::ffi::c_int,
     mut nprocs: ::core::ffi::c_uint,
 ) -> *mut fpm_scoreboard_proc_s {
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
     if child_index < 0 as ::core::ffi::c_int
@@ -999,7 +999,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_proc_s {
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard;
     }
     if child_index < 0 as ::core::ffi::c_int {
@@ -1024,12 +1024,12 @@ pub unsafe extern "C" fn fpm_scoreboard_acquire(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut nohang: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_s {
-    let mut s: *mut fpm_scoreboard_s = if !scoreboard.is_null() {
+    let mut s: *mut fpm_scoreboard_s = if php_zend_type_core::ptr_is_present(scoreboard.is_null()) {
         scoreboard
     } else {
         fpm_scoreboard
     };
-    if s.is_null() {
+    if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return ::core::ptr::null_mut::<fpm_scoreboard_s>();
     }
     let mut retries: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1067,7 +1067,7 @@ pub unsafe extern "C" fn fpm_scoreboard_acquire(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
     fpm_scoreboard_readers_decrement(scoreboard);
@@ -1089,7 +1089,7 @@ pub unsafe extern "C" fn fpm_scoreboard_copy(
     let mut mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard_get();
     }
     if copy_procs != 0 {
@@ -1101,7 +1101,7 @@ pub unsafe extern "C" fn fpm_scoreboard_copy(
     } else {
         mem = malloc(::core::mem::size_of::<fpm_scoreboard_s>() as size_t);
     }
-    if mem.is_null() {
+    if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         zlog_ex(
             b"fpm_scoreboard_copy\0" as *const u8 as *const ::core::ffi::c_char,
             350 as ::core::ffi::c_int,
@@ -1113,7 +1113,7 @@ pub unsafe extern "C" fn fpm_scoreboard_copy(
     }
     scoreboard_copy = mem as *mut fpm_scoreboard_s;
     scoreboard = fpm_scoreboard_acquire(scoreboard, FPM_SCOREBOARD_LOCK_NOHANG);
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         free(mem);
         zlog_ex(
             b"fpm_scoreboard_copy\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1163,7 +1163,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_acquire(
         fpm_scoreboard_proc_s,
     >();
     proc_0 = fpm_scoreboard_proc_get(scoreboard, child_index);
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
     if fpm_spinlock(&raw mut (*proc_0).c2rust_unnamed.lock, nohang) == 0 {
@@ -1175,7 +1175,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_acquire(
 pub unsafe extern "C" fn fpm_scoreboard_proc_release(
     mut proc_0: *mut fpm_scoreboard_proc_s,
 ) {
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
     }
     ::core::ptr::write_volatile(
@@ -1188,7 +1188,7 @@ pub unsafe extern "C" fn fpm_scoreboard_free(mut wp: *mut fpm_worker_pool_s) {
     let mut scoreboard_procs_size: size_t = 0;
     let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
         as *mut fpm_scoreboard_s;
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         zlog_ex(
             b"fpm_scoreboard_free\0" as *const u8 as *const ::core::ffi::c_char,
             417 as ::core::ffi::c_int,
@@ -1216,7 +1216,7 @@ pub unsafe extern "C" fn fpm_scoreboard_child_use(
     fpm_scoreboard = (*(*child).wp).scoreboard as *mut fpm_scoreboard_s;
     fpm_scoreboard_i = (*child).scoreboard_i;
     proc_0 = fpm_scoreboard_proc_get_from_child(child);
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
     }
     (*proc_0).pid = pid;
@@ -1228,7 +1228,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_free(mut child: *mut fpm_child_s) {
     let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
         as *mut fpm_scoreboard_s;
     let mut child_index: ::core::ffi::c_int = (*child).scoreboard_i;
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
     if child_index < 0 as ::core::ffi::c_int
@@ -1259,7 +1259,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
     let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
         as *mut fpm_scoreboard_s;
     let mut nprocs: ::core::ffi::c_int = (*(*wp).config).pm_max_children;
-    if scoreboard.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     if (*scoreboard).free_proc >= 0 as ::core::ffi::c_int

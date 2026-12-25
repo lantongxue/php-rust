@@ -2427,7 +2427,7 @@ pub unsafe extern "C" fn fpm_php_trace(mut child: *mut fpm_child_s) {
         (*(*(*child).wp).config).slowlog,
         b"a+\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut FILE;
-    if slowlog.is_null() {
+    if php_zend_type_core::ptr_is_absent(slowlog.is_null()) {
         zlog_ex(
             b"fpm_php_trace\0" as *const u8 as *const ::core::ffi::c_char,
             200 as ::core::ffi::c_int,

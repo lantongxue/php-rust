@@ -2014,7 +2014,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
             }
         }
         3 => {
-            if !msg.is_null() {
+            if php_zend_type_core::ptr_is_present(msg.is_null()) {
                 msgoutlen = _phpdbg_asprintf(
                     &raw mut msgout,
                     b"%.*s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2028,7 +2028,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
             phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
         }
         4 => {
-            if !msg.is_null() {
+            if php_zend_type_core::ptr_is_present(msg.is_null()) {
                 msgout = if 1 as ::core::ffi::c_int != 0 {
                     zend_strndup(msg, msglen as size_t)
                 } else {
@@ -2044,7 +2044,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
             }
         }
         5 | 6 => {
-            if !msg.is_null() {
+            if php_zend_type_core::ptr_is_present(msg.is_null()) {
                 phpdbg_globals.last_was_newline = *msg
                     .offset((msglen - 1 as ::core::ffi::c_int) as isize)
                     as ::core::ffi::c_int == '\n' as i32;
@@ -2053,7 +2053,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
             return msglen;
         }
         7 => {
-            if !msg.is_null() {
+            if php_zend_type_core::ptr_is_present(msg.is_null()) {
                 let mut tp: timeval = timeval { tv_sec: 0, tv_usec: 0 };
                 if gettimeofday(&raw mut tp, NULL) == SUCCESS as ::core::ffi::c_int {
                     msgoutlen = _phpdbg_asprintf(
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn phpdbg_vprint(
     let mut msglen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut len: ::core::ffi::c_int = 0;
     let mut argcpy: crate::valist::VaListImpl;
-    if !strfmt.is_null() && strlen(strfmt) > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(strfmt.is_null()) && strlen(strfmt) > 0 as size_t {
         argcpy = crate::valist::VaListImpl::from_va_list(args.clone());
         msglen = vasprintf(&raw mut msg, strfmt, argcpy.as_va_list());
     }
@@ -2115,7 +2115,7 @@ pub unsafe extern "C" fn phpdbg_vprint(
     } else {
         len = phpdbg_process_print(fd, type_0, msg, msglen);
     }
-    if !msg.is_null() {
+    if php_zend_type_core::ptr_is_present(msg.is_null()) {
         free(msg as *mut ::core::ffi::c_void);
     }
     return len;

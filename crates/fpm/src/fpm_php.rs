@@ -2267,7 +2267,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2344,7 +2344,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 static mut limit_extensions: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
@@ -2365,7 +2365,7 @@ unsafe extern "C" fn fpm_php_zend_ini_alter_master(
         name,
         name_length as size_t,
     ) as *mut zend_ini_entry;
-    if ini_entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(ini_entry.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     duplicate = zend_string_init(
@@ -2455,7 +2455,7 @@ unsafe extern "C" fn fpm_php_apply_defines(
     let mut apply_result: ::core::ffi::c_int = 0;
     let mut extension_loaded: bool = false_0 != 0;
     kv = (*(*wp).config).php_values;
-    while !kv.is_null() {
+    while php_zend_type_core::ptr_is_present(kv.is_null()) {
         apply_result = fpm_php_apply_defines_ex(kv, ZEND_INI_USER);
         if apply_result == FPM_PHP_INI_ALTERING_ERROR {
             zlog_ex(
@@ -2472,7 +2472,7 @@ unsafe extern "C" fn fpm_php_apply_defines(
         kv = (*kv).next;
     }
     kv = (*(*wp).config).php_admin_values;
-    while !kv.is_null() {
+    while php_zend_type_core::ptr_is_present(kv.is_null()) {
         apply_result = fpm_php_apply_defines_ex(kv, ZEND_INI_SYSTEM);
         if apply_result == FPM_PHP_INI_ALTERING_ERROR {
             zlog_ex(
@@ -2533,7 +2533,7 @@ unsafe extern "C" fn fpm_php_cleanup(
 ) {
     php_module_shutdown();
     sapi_shutdown();
-    if !limit_extensions.is_null() {
+    if php_zend_type_core::ptr_is_present(limit_extensions.is_null()) {
         fpm_worker_pool_free_limit_extensions(limit_extensions);
     }
 }
@@ -2569,7 +2569,7 @@ pub unsafe extern "C" fn fpm_php_init_child(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if !(*wp).limit_extensions.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).limit_extensions.is_null()) {
         limit_extensions = (*wp).limit_extensions;
         (*wp).limit_extensions = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
@@ -2584,12 +2584,12 @@ pub unsafe extern "C" fn fpm_php_limit_extensions(
         *mut ::core::ffi::c_char,
     >();
     let mut path_len: size_t = 0;
-    if path.is_null() || limit_extensions.is_null() {
+    if php_zend_type_core::ptr_is_absent(path.is_null()) || php_zend_type_core::ptr_is_absent(limit_extensions.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     p = limit_extensions;
     path_len = strlen(path);
-    while !p.is_null() && !(*p).is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && php_zend_type_core::ptr_is_present((*p).is_null()) {
         let mut ext_len: size_t = strlen(*p);
         if path_len > ext_len {
             let mut path_ext: *mut ::core::ffi::c_char = path
@@ -2624,8 +2624,8 @@ pub unsafe extern "C" fn fpm_php_is_key_in_table(
         &raw mut executor_globals.symbol_table,
         table as *mut zend_string,
     ) as *mut zval;
-    if data.is_null() || zval_get_type(data) as ::core::ffi::c_int != IS_ARRAY {
-        return !NULL_0.is_null();
+    if php_zend_type_core::ptr_is_absent(data.is_null()) || zval_get_type(data) as ::core::ffi::c_int != IS_ARRAY {
+        return php_zend_type_core::ptr_is_present(NULL_0.is_null());
     }
     let mut __ht: *const HashTable = (*data).value.arr;
     let mut __h: zend_ulong = 0;
@@ -2666,7 +2666,7 @@ pub unsafe extern "C" fn fpm_php_is_key_in_table(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             str = __key;
-            if !str.is_null()
+            if php_zend_type_core::ptr_is_present(str.is_null())
                 && zend_string_equals_cstr(str, key, key_len) as ::core::ffi::c_int != 0
             {
                 return true_0 != 0;

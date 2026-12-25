@@ -663,7 +663,7 @@ unsafe extern "C" fn fpm_stdio_child_said(
     let mut read_fail: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut create_log_stream: ::core::ffi::c_int = 0;
     let mut log_stream: *mut zlog_stream = ::core::ptr::null_mut::<zlog_stream>();
-    if arg.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg.is_null()) {
         return;
     }
     child = arg as *mut fpm_child_s;
@@ -673,7 +673,7 @@ unsafe extern "C" fn fpm_stdio_child_said(
     } else {
         event = &raw mut (*child).ev_stderr;
     }
-    create_log_stream = (*child).log_stream.is_null() as ::core::ffi::c_int;
+    create_log_stream = php_zend_type_core::ptr_is_absent((*child).log_stream.is_null()) as ::core::ffi::c_int;
     if create_log_stream != 0 {
         (*child).log_stream = malloc(::core::mem::size_of::<zlog_stream>() as size_t)
             as *mut zlog_stream;

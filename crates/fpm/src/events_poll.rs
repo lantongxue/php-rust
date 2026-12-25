@@ -170,7 +170,7 @@ unsafe extern "C" fn fpm_event_poll_init(
     pollfds = malloc(
         (::core::mem::size_of::<pollfd>() as size_t).wrapping_mul(max as size_t),
     ) as *mut pollfd;
-    if pollfds.is_null() {
+    if php_zend_type_core::ptr_is_absent(pollfds.is_null()) {
         zlog_ex(
             b"fpm_event_poll_init\0" as *const u8 as *const ::core::ffi::c_char,
             78 as ::core::ffi::c_int,
@@ -194,7 +194,7 @@ unsafe extern "C" fn fpm_event_poll_init(
     active_pollfds = malloc(
         (::core::mem::size_of::<pollfd>() as size_t).wrapping_mul(max as size_t),
     ) as *mut pollfd;
-    if active_pollfds.is_null() {
+    if php_zend_type_core::ptr_is_absent(active_pollfds.is_null()) {
         free(pollfds as *mut ::core::ffi::c_void);
         zlog_ex(
             b"fpm_event_poll_init\0" as *const u8 as *const ::core::ffi::c_char,
@@ -215,11 +215,11 @@ unsafe extern "C" fn fpm_event_poll_init(
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn fpm_event_poll_clean() -> ::core::ffi::c_int {
-    if !pollfds.is_null() {
+    if php_zend_type_core::ptr_is_present(pollfds.is_null()) {
         free(pollfds as *mut ::core::ffi::c_void);
         pollfds = ::core::ptr::null_mut::<pollfd>();
     }
-    if !active_pollfds.is_null() {
+    if php_zend_type_core::ptr_is_present(active_pollfds.is_null()) {
         free(active_pollfds as *mut ::core::ffi::c_void);
         active_pollfds = ::core::ptr::null_mut::<pollfd>();
     }
@@ -254,8 +254,8 @@ unsafe extern "C" fn fpm_event_poll_wait(
     }
     if ret > 0 as ::core::ffi::c_int {
         q = queue;
-        while !q.is_null() {
-            if !(*q).ev.is_null() && (*(*q).ev).index >= 0 as ::core::ffi::c_int
+        while php_zend_type_core::ptr_is_present(q.is_null()) {
+            if php_zend_type_core::ptr_is_present((*q).ev.is_null()) && (*(*q).ev).index >= 0 as ::core::ffi::c_int
                 && (*(*q).ev).index < npollfds
                 && (*(*q).ev).fd
                     == (*active_pollfds.offset((*(*q).ev).index as isize)).fd

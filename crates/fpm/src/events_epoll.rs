@@ -213,7 +213,7 @@ unsafe extern "C" fn fpm_event_epoll_init(
     epollfds = malloc(
         (::core::mem::size_of::<epoll_event>() as size_t).wrapping_mul(max as size_t),
     ) as *mut epoll_event;
-    if epollfds.is_null() {
+    if php_zend_type_core::ptr_is_absent(epollfds.is_null()) {
         zlog_ex(
             b"fpm_event_epoll_init\0" as *const u8 as *const ::core::ffi::c_char,
             79 as ::core::ffi::c_int,
@@ -233,7 +233,7 @@ unsafe extern "C" fn fpm_event_epoll_init(
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
-    if !epollfds.is_null() {
+    if php_zend_type_core::ptr_is_present(epollfds.is_null()) {
         free(epollfds as *mut ::core::ffi::c_void);
         epollfds = ::core::ptr::null_mut::<epoll_event>();
     }

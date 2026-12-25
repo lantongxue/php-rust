@@ -1973,7 +1973,7 @@ pub static mut phpdbg_set_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t 
 pub unsafe extern "C" fn phpdbg_do_set_prompt(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1992,7 +1992,7 @@ pub unsafe extern "C" fn phpdbg_do_set_prompt(
 pub unsafe extern "C" fn phpdbg_do_set_pagination(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2036,7 +2036,7 @@ pub unsafe extern "C" fn phpdbg_do_set_pagination(
 pub unsafe extern "C" fn phpdbg_do_set_lines(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2069,7 +2069,7 @@ pub unsafe extern "C" fn phpdbg_do_set_break(
 ) -> ::core::ffi::c_int {
     match (*param).type_0 as ::core::ffi::c_uint {
         6 => {
-            if !(*param).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*param).next.is_null()) {
                 if (*(*param).next).num != 0 {
                     phpdbg_enable_breakpoint((*param).num as zend_ulong);
                 } else {
@@ -2079,7 +2079,7 @@ pub unsafe extern "C" fn phpdbg_do_set_break(
                 let mut brake: *mut phpdbg_breakbase_t = phpdbg_find_breakbase(
                     (*param).num as zend_ulong,
                 );
-                if !brake.is_null() {
+                if php_zend_type_core::ptr_is_present(brake.is_null()) {
                     phpdbg_print(
                         P_WRITELN as ::core::ffi::c_int,
                         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2118,7 +2118,7 @@ pub unsafe extern "C" fn phpdbg_do_set_break(
 pub unsafe extern "C" fn phpdbg_do_set_breaks(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2163,7 +2163,7 @@ pub unsafe extern "C" fn phpdbg_do_set_color(
         (*(*param).next).str_0,
         (*(*param).next).len,
     );
-    if color.is_null() {
+    if php_zend_type_core::ptr_is_absent(color.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2232,7 +2232,7 @@ pub unsafe extern "C" fn phpdbg_do_set_color(
 pub unsafe extern "C" fn phpdbg_do_set_colors(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2274,7 +2274,7 @@ pub unsafe extern "C" fn phpdbg_do_set_colors(
 pub unsafe extern "C" fn phpdbg_do_set_quiet(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2316,7 +2316,7 @@ pub unsafe extern "C" fn phpdbg_do_set_quiet(
 pub unsafe extern "C" fn phpdbg_do_set_stepping(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2384,7 +2384,7 @@ pub unsafe extern "C" fn phpdbg_do_set_stepping(
 pub unsafe extern "C" fn phpdbg_do_set_refcount(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {

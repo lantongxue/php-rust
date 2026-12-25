@@ -485,7 +485,7 @@ pub unsafe extern "C" fn fpm_request_accepting() {
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         zlog_ex(
             b"fpm_request_accepting\0" as *const u8 as *const ::core::ffi::c_char,
             49 as ::core::ffi::c_int,
@@ -533,7 +533,7 @@ pub unsafe extern "C" fn fpm_request_reading_headers() {
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         zlog_ex(
             b"fpm_request_reading_headers\0" as *const u8 as *const ::core::ffi::c_char,
             81 as ::core::ffi::c_int,
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn fpm_request_info() {
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         zlog_ex(
             b"fpm_request_info\0" as *const u8 as *const ::core::ffi::c_char,
             120 as ::core::ffi::c_int,
@@ -604,28 +604,28 @@ pub unsafe extern "C" fn fpm_request_info() {
     }
     (*proc_0).request_stage = FPM_REQUEST_INFO;
     (*proc_0).tv = now;
-    if !request_uri.is_null() {
+    if php_zend_type_core::ptr_is_present(request_uri.is_null()) {
         strlcpy(
             &raw mut (*proc_0).request_uri as *mut ::core::ffi::c_char,
             request_uri,
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
         );
     }
-    if !request_method.is_null() {
+    if php_zend_type_core::ptr_is_present(request_method.is_null()) {
         strlcpy(
             &raw mut (*proc_0).request_method as *mut ::core::ffi::c_char,
             request_method,
             ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
         );
     }
-    if !query_string.is_null() {
+    if php_zend_type_core::ptr_is_present(query_string.is_null()) {
         strlcpy(
             &raw mut (*proc_0).query_string as *mut ::core::ffi::c_char,
             query_string,
             ::core::mem::size_of::<[::core::ffi::c_char; 2048]>() as size_t,
         );
     }
-    if !auth_user.is_null() {
+    if php_zend_type_core::ptr_is_present(auth_user.is_null()) {
         strlcpy(
             &raw mut (*proc_0).auth_user as *mut ::core::ffi::c_char,
             auth_user,
@@ -633,7 +633,7 @@ pub unsafe extern "C" fn fpm_request_info() {
         );
     }
     (*proc_0).content_length = content_length;
-    if !script_filename.is_null() {
+    if php_zend_type_core::ptr_is_present(script_filename.is_null()) {
         strlcpy(
             &raw mut (*proc_0).script_filename as *mut ::core::ffi::c_char,
             script_filename,
@@ -654,7 +654,7 @@ pub unsafe extern "C" fn fpm_request_executing() {
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         zlog_ex(
             b"fpm_request_executing\0" as *const u8 as *const ::core::ffi::c_char,
             163 as ::core::ffi::c_int,
@@ -688,7 +688,7 @@ pub unsafe extern "C" fn fpm_request_end() {
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         zlog_ex(
             b"fpm_request_end\0" as *const u8 as *const ::core::ffi::c_char,
             188 as ::core::ffi::c_int,
@@ -747,7 +747,7 @@ pub unsafe extern "C" fn fpm_request_finished() {
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
     );
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         zlog_ex(
             b"fpm_request_finished\0" as *const u8 as *const ::core::ffi::c_char,
             217 as ::core::ffi::c_int,
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
         (*child).scoreboard_i,
         1 as ::core::ffi::c_int,
     );
-    if proc_p.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_p.is_null()) {
         zlog_ex(
             b"fpm_request_check_timed_out\0" as *const u8 as *const ::core::ffi::c_char,
             232 as ::core::ffi::c_int,
@@ -922,7 +922,7 @@ pub unsafe extern "C" fn fpm_request_is_idle(
         fpm_scoreboard_proc_s,
     >();
     proc_0 = fpm_scoreboard_proc_get_from_child(child);
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     return ((*proc_0).request_stage as ::core::ffi::c_uint
@@ -937,11 +937,11 @@ pub unsafe extern "C" fn fpm_request_last_activity(
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
-    if tv.is_null() {
+    if php_zend_type_core::ptr_is_absent(tv.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     proc_0 = fpm_scoreboard_proc_get_from_child(child);
-    if proc_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     *tv = (*proc_0).tv;

@@ -430,7 +430,7 @@ pub unsafe extern "C" fn fpm_worker_pool_free_limit_extensions(
     mut limit_extensions: *mut *mut ::core::ffi::c_char,
 ) {
     let mut ext: *mut *mut ::core::ffi::c_char = limit_extensions;
-    while !(*ext).is_null() {
+    while php_zend_type_core::ptr_is_present((*ext).is_null()) {
         free(*ext as *mut ::core::ffi::c_void);
         ext = ext.offset(1);
     }
@@ -438,19 +438,19 @@ pub unsafe extern "C" fn fpm_worker_pool_free_limit_extensions(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
-    if !(*wp).config.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).config.is_null()) {
         free((*wp).config as *mut ::core::ffi::c_void);
     }
-    if !(*wp).user.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).user.is_null()) {
         free((*wp).user as *mut ::core::ffi::c_void);
     }
-    if !(*wp).set_user.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).set_user.is_null()) {
         free((*wp).set_user as *mut ::core::ffi::c_void);
     }
-    if !(*wp).home.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).home.is_null()) {
         free((*wp).home as *mut ::core::ffi::c_void);
     }
-    if !(*wp).limit_extensions.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).limit_extensions.is_null()) {
         fpm_worker_pool_free_limit_extensions((*wp).limit_extensions);
     }
     fpm_unix_free_socket_permissions(wp);
@@ -465,7 +465,7 @@ unsafe extern "C" fn fpm_worker_pool_cleanup(
         fpm_worker_pool_s,
     >();
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         wp_next = (*wp).next;
         fpm_worker_pool_config_free((*wp).config);
         fpm_children_free((*wp).children);
@@ -484,7 +484,7 @@ pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
     let mut ret: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     ret = malloc(::core::mem::size_of::<fpm_worker_pool_s>() as size_t)
         as *mut fpm_worker_pool_s;
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         return ::core::ptr::null_mut::<fpm_worker_pool_s>();
     }
     memset(

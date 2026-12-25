@@ -548,7 +548,7 @@ unsafe extern "C" fn fpm_children_cleanup(
 unsafe extern "C" fn fpm_child_alloc() -> *mut fpm_child_s {
     let mut ret: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     ret = malloc(::core::mem::size_of::<fpm_child_s>() as size_t) as *mut fpm_child_s;
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         return ::core::ptr::null_mut::<fpm_child_s>();
     }
     memset(
@@ -560,7 +560,7 @@ unsafe extern "C" fn fpm_child_alloc() -> *mut fpm_child_s {
     return ret;
 }
 unsafe extern "C" fn fpm_child_free(mut child: *mut fpm_child_s) {
-    if !(*child).log_stream.is_null() {
+    if php_zend_type_core::ptr_is_present((*child).log_stream.is_null()) {
         zlog_stream_close((*child).log_stream);
         free((*child).log_stream as *mut ::core::ffi::c_void);
     }
@@ -637,7 +637,7 @@ unsafe extern "C" fn fpm_child_link(mut child: *mut fpm_child_s) {
     (*wp).running_children += 1;
     fpm_globals.running_children += 1;
     (*child).next = (*wp).children;
-    if !(*child).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*child).next.is_null()) {
         (*(*child).next).prev = child;
     }
     (*child).prev = ::core::ptr::null_mut::<fpm_child_s>();
@@ -646,12 +646,12 @@ unsafe extern "C" fn fpm_child_link(mut child: *mut fpm_child_s) {
 unsafe extern "C" fn fpm_child_unlink(mut child: *mut fpm_child_s) {
     (*(*child).wp).running_children -= 1;
     fpm_globals.running_children -= 1;
-    if !(*child).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*child).prev.is_null()) {
         (*(*child).prev).next = (*child).next;
     } else {
         (*(*child).wp).children = (*child).next;
     }
-    if !(*child).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*child).next.is_null()) {
         (*(*child).next).prev = (*child).prev;
     }
 }
@@ -660,20 +660,20 @@ pub unsafe extern "C" fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         child = (*wp).children;
-        while !child.is_null() {
+        while php_zend_type_core::ptr_is_present(child.is_null()) {
             if (*child).pid == pid {
                 break;
             }
             child = (*child).next;
         }
-        if !child.is_null() {
+        if php_zend_type_core::ptr_is_present(child.is_null()) {
             break;
         }
         wp = (*wp).next;
     }
-    if child.is_null() {
+    if php_zend_type_core::ptr_is_absent(child.is_null()) {
         return ::core::ptr::null_mut::<fpm_child_s>();
     }
     return child;
@@ -733,7 +733,7 @@ pub unsafe extern "C" fn fpm_children_free(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
     let mut next: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
-    while !child.is_null() {
+    while php_zend_type_core::ptr_is_present(child.is_null()) {
         next = (*child).next;
         fpm_child_close(child, 0 as ::core::ffi::c_int);
         child = next;
@@ -761,7 +761,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                 b"with code %d\0" as *const u8 as *const ::core::ffi::c_char,
                 (status & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int,
             );
-            if !child.is_null() && (*child).idle_kill as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(child.is_null()) && (*child).idle_kill as ::core::ffi::c_int != 0 {
                 restart_child = 0 as ::core::ffi::c_int;
             }
             if (status & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int
@@ -781,7 +781,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             };
-            if signame.is_null() {
+            if php_zend_type_core::ptr_is_absent(signame.is_null()) {
                 signame = b"\0" as *const u8 as *const ::core::ffi::c_char;
             }
             ap_php_snprintf(
@@ -792,7 +792,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                 signame,
                 have_core,
             );
-            if !child.is_null() && (*child).idle_kill as ::core::ffi::c_int != 0
+            if php_zend_type_core::ptr_is_present(child.is_null()) && (*child).idle_kill as ::core::ffi::c_int != 0
                 && status & 0x7f as ::core::ffi::c_int == SIGQUIT
             {
                 restart_child = 0 as ::core::ffi::c_int;
@@ -809,12 +809,12 @@ pub unsafe extern "C" fn fpm_children_bury() {
                     as *const ::core::ffi::c_char,
                 pid,
             );
-            if !child.is_null() && (*child).tracer.is_some() {
+            if php_zend_type_core::ptr_is_present(child.is_null()) && (*child).tracer.is_some() {
                 (*child).tracer.expect("non-null function pointer")(child);
             }
             continue;
         }
-        if !child.is_null() {
+        if php_zend_type_core::ptr_is_present(child.is_null()) {
             let mut wp: *mut fpm_worker_pool_s = (*child).wp;
             let mut tv1: timeval = timeval { tv_sec: 0, tv_usec: 0 };
             let mut tv2: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -858,7 +858,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
             }
             fpm_child_close(child, 1 as ::core::ffi::c_int);
             fpm_pctl_child_exited();
-            if !last_faults.is_null()
+            if php_zend_type_core::ptr_is_present(last_faults.is_null())
                 && (status & 0x7f as ::core::ffi::c_int == SIGSEGV
                     || status & 0x7f as ::core::ffi::c_int == SIGBUS)
             {
@@ -939,7 +939,7 @@ unsafe extern "C" fn fpm_resources_prepare(
 ) -> *mut fpm_child_s {
     let mut c: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     c = fpm_child_alloc();
-    if c.is_null() {
+    if php_zend_type_core::ptr_is_absent(c.is_null()) {
         zlog_ex(
             b"fpm_resources_prepare\0" as *const u8 as *const ::core::ffi::c_char,
             365 as ::core::ffi::c_int,
@@ -972,7 +972,7 @@ unsafe extern "C" fn fpm_resources_discard(mut child: *mut fpm_child_s) {
 unsafe extern "C" fn fpm_child_resources_use(mut child: *mut fpm_child_s) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if !(wp == (*child).wp || wp == (*(*child).wp).shared) {
             fpm_scoreboard_free(wp);
         }
@@ -1018,7 +1018,7 @@ pub unsafe extern "C" fn fpm_children_make(
     {
         warned = 0 as ::core::ffi::c_int;
         child = fpm_resources_prepare(wp);
-        if child.is_null() {
+        if php_zend_type_core::ptr_is_absent(child.is_null()) {
             return 2 as ::core::ffi::c_int;
         }
         zlog_ex(
@@ -1112,7 +1112,7 @@ pub unsafe extern "C" fn fpm_children_create_initial(
     if (*(*wp).config).pm == PM_STYLE_ONDEMAND as ::core::ffi::c_int {
         (*wp).ondemand_event = malloc(::core::mem::size_of::<fpm_event_s>() as size_t)
             as *mut fpm_event_s as *mut fpm_event_s;
-        if (*wp).ondemand_event.is_null() {
+        if php_zend_type_core::ptr_is_absent((*wp).ondemand_event.is_null()) {
             zlog_ex(
                 b"fpm_children_create_initial\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1166,7 +1166,7 @@ pub unsafe extern "C" fn fpm_children_init_main() -> ::core::ffi::c_int {
             (::core::mem::size_of::<time_t>() as size_t)
                 .wrapping_mul(fpm_global_config.emergency_restart_threshold as size_t),
         ) as *mut time_t;
-        if last_faults.is_null() {
+        if php_zend_type_core::ptr_is_absent(last_faults.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         memset(

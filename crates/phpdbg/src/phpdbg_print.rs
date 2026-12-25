@@ -2586,7 +2586,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2633,7 +2633,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -2643,7 +2643,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_arena_alloc(
@@ -2772,7 +2772,7 @@ unsafe extern "C" fn zend_arena_alloc(
 unsafe extern "C" fn phpdbg_user_execute_data(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
-    while (*ex).func.is_null()
+    while php_zend_type_core::ptr_is_absent((*ex).func.is_null())
         || !((*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
     {
         ex = (*ex).prev_execute_data;
@@ -2804,7 +2804,7 @@ pub unsafe extern "C" fn phpdbg_do_print_opline(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if phpdbg_globals.in_execution as ::core::ffi::c_int != 0
-        && !executor_globals.current_execute_data.is_null()
+        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
     {
         phpdbg_print_opline(
             phpdbg_user_execute_data(
@@ -2855,7 +2855,7 @@ unsafe extern "C" fn phpdbg_print_function_helper(mut method: *mut zend_function
             }
         }
         _ => {
-            if !(*method).common.scope.is_null() {
+            if php_zend_type_core::ptr_is_present((*method).common.scope.is_null()) {
                 phpdbg_print(
                     P_WRITELN as ::core::ffi::c_int,
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2881,14 +2881,14 @@ unsafe extern "C" fn phpdbg_print_function_helper(mut method: *mut zend_function
 pub unsafe extern "C" fn phpdbg_do_print_exec(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if !phpdbg_globals.exec.is_null() {
-        if phpdbg_globals.ops.is_null()
+    if php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null()) {
+        if php_zend_type_core::ptr_is_absent(phpdbg_globals.ops.is_null())
             && phpdbg_globals.flags as ::core::ffi::c_ulonglong
                 & PHPDBG_IN_SIGNAL_HANDLER == 0
         {
             phpdbg_compile();
         }
-        if !phpdbg_globals.ops.is_null() {
+        if php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null()) {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2912,7 +2912,7 @@ pub unsafe extern "C" fn phpdbg_do_print_stack(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if phpdbg_globals.in_execution as ::core::ffi::c_int != 0
-        && !executor_globals.current_execute_data.is_null()
+        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
     {
         let mut ops: *mut zend_op_array = &raw mut (*(*(phpdbg_user_execute_data
             as unsafe extern "C" fn(
@@ -2922,8 +2922,8 @@ pub unsafe extern "C" fn phpdbg_do_print_stack(
         ))
             .func)
             .op_array;
-        if !(*ops).function_name.is_null() {
-            if !(*ops).scope.is_null() {
+        if php_zend_type_core::ptr_is_present((*ops).function_name.is_null()) {
+            if php_zend_type_core::ptr_is_present((*ops).scope.is_null()) {
                 phpdbg_print(
                     P_NOTICE as ::core::ffi::c_int,
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2943,7 +2943,7 @@ pub unsafe extern "C" fn phpdbg_do_print_stack(
                     (*ops).last,
                 );
             }
-        } else if !(*ops).filename.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*ops).filename.is_null()) {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3065,7 +3065,7 @@ pub unsafe extern "C" fn phpdbg_do_print_method(
             &raw mut (*ce).function_table,
             lcname as *mut zend_string,
         ) as *mut zend_function;
-        if !fbc.is_null() {
+        if php_zend_type_core::ptr_is_present(fbc.is_null()) {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3118,7 +3118,7 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
         == '.' as i32
     {
         let mut scope: *mut zend_class_entry = zend_get_executed_scope();
-        if !scope.is_null() {
+        if php_zend_type_core::ptr_is_present(scope.is_null()) {
             func_name = func_name.offset(1);
             func_name_len = func_name_len.wrapping_sub(1);
             func_table = &raw mut (*scope).function_table;
@@ -3130,7 +3130,7 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
             );
             return SUCCESS as ::core::ffi::c_int;
         }
-    } else if executor_globals.function_table.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(executor_globals.function_table.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3159,7 +3159,7 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
     {
         fbc = zend_hash_find_ptr(func_table, lcname as *mut zend_string)
             as *mut zend_function;
-        if !fbc.is_null() {
+        if php_zend_type_core::ptr_is_present(fbc.is_null()) {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3169,7 +3169,7 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
                 } else {
                     b"Internal\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !(*fbc).common.scope.is_null() {
+                if php_zend_type_core::ptr_is_present((*fbc).common.scope.is_null()) {
                     b"Method\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"Function\0" as *const u8 as *const ::core::ffi::c_char
@@ -3220,7 +3220,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes_function(
         function,
         len,
     ) as *mut zend_function;
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3252,7 +3252,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_method_ce(
         function,
         strlen(function),
     ) as *mut zend_function;
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3406,7 +3406,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes_class(
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
-    if function.is_null() {
+    if php_zend_type_core::ptr_is_absent(function.is_null()) {
         phpdbg_print_opcodes_main();
     } else if *function.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '*' as i32
@@ -3501,7 +3501,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 b"::\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            if method_name.is_null() {
+            if php_zend_type_core::ptr_is_absent(method_name.is_null()) {
                 phpdbg_print_opcodes_class(class_name);
             } else {
                 phpdbg_print_opcodes_method(class_name, method_name);
@@ -3527,7 +3527,7 @@ pub unsafe extern "C" fn phpdbg_print_opline(
             ::core::ptr::null::<::core::ffi::c_void>(),
         );
     }
-    if !phpdbg_globals.oplog_list.is_null() {
+    if php_zend_type_core::ptr_is_present(phpdbg_globals.oplog_list.is_null()) {
         let mut cur: *mut phpdbg_oplog_entry = zend_arena_alloc(
             &raw mut phpdbg_globals.oplog_arena,
             ::core::mem::size_of::<phpdbg_oplog_entry>() as size_t,

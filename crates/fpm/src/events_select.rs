@@ -194,8 +194,8 @@ unsafe extern "C" fn fpm_event_select_wait(
     }
     if ret > 0 as ::core::ffi::c_int {
         q = queue;
-        while !q.is_null() {
-            if !(*q).ev.is_null() {
+        while php_zend_type_core::ptr_is_present(q.is_null()) {
+            if php_zend_type_core::ptr_is_present((*q).ev.is_null()) {
                 if current_fds.fds_bits[((*(*q).ev).fd / __NFDBITS) as usize]
                     & ((1 as ::core::ffi::c_ulong) << (*(*q).ev).fd % __NFDBITS)
                         as __fd_mask != 0 as __fd_mask

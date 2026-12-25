@@ -641,16 +641,16 @@ unsafe extern "C" fn fpm_array_init(
     let mut allocated: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if a.is_null() {
+    if php_zend_type_core::ptr_is_absent(a.is_null()) {
         a = malloc(::core::mem::size_of::<fpm_array_s>() as size_t) as *mut fpm_array_s;
-        if a.is_null() {
+        if php_zend_type_core::ptr_is_absent(a.is_null()) {
             return ::core::ptr::null_mut::<fpm_array_s>();
         }
         allocated = a as *mut ::core::ffi::c_void;
     }
     (*a).sz = sz as size_t;
     (*a).data = calloc(sz as size_t, initial_num as size_t);
-    if (*a).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*a).data.is_null()) {
         free(allocated);
         return ::core::ptr::null_mut::<fpm_array_s>();
     }
@@ -706,7 +706,7 @@ unsafe extern "C" fn fpm_array_push(
         } else {
             _safe_erealloc((*a).data, (*a).sz, new_allocated, 0 as size_t)
         };
-        if new_ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(new_ptr.is_null()) {
             return ::core::ptr::null_mut::<::core::ffi::c_void>();
         }
         (*a).data = new_ptr;
@@ -799,7 +799,7 @@ unsafe extern "C" fn fpm_sockets_cleanup(
                     .wrapping_add(socket_set_buf as size_t)
                     .wrapping_add(1 as size_t),
             ) as *mut ::core::ffi::c_char;
-            if tmpenv_value.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmpenv_value.is_null()) {
                 zlog_ex(
                     b"fpm_sockets_cleanup\0" as *const u8 as *const ::core::ffi::c_char,
                     78 as ::core::ffi::c_int,
@@ -850,7 +850,7 @@ unsafe extern "C" fn fpm_sockets_cleanup(
         i = i.wrapping_add(1);
         ls = ls.offset(1);
     }
-    if !env_value.is_null() {
+    if php_zend_type_core::ptr_is_present(env_value.is_null()) {
         i = 0 as ::core::ffi::c_uint;
         while i < socket_set_count {
             fpm_sockets_get_env_name(
@@ -897,7 +897,7 @@ unsafe extern "C" fn fpm_sockets_hash_op(
     mut op: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         match type_0 {
             2 => {
                 alloca_allocations
@@ -964,7 +964,7 @@ unsafe extern "C" fn fpm_sockets_hash_op(
                 listening_socket_s,
             >();
             ls_0 = fpm_array_push(&raw mut sockets_list) as *mut listening_socket_s;
-            if !ls_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ls_0.is_null()) {
                 if op == FPM_STORE_SOCKET as ::core::ffi::c_int {
                     (*ls_0).refcount = 0 as ::core::ffi::c_int;
                 } else {
@@ -1180,7 +1180,7 @@ unsafe extern "C" fn fpm_socket_af_inet_socket_by_addr(
         return -(1 as ::core::ffi::c_int);
     }
     p = servinfo;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         inet_ntop(
             (*p).ai_family,
             fpm_get_in_addr((*p).ai_addr),
@@ -1235,7 +1235,7 @@ unsafe extern "C" fn fpm_socket_af_inet_listening_socket(
     let mut addr_len: ::core::ffi::c_int = 0;
     let mut port: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut sock: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    if !port_str.is_null() {
+    if php_zend_type_core::ptr_is_present(port_str.is_null()) {
         let fresh0 = port_str;
         port_str = port_str.offset(1);
         *fresh0 = '\0' as i32 as ::core::ffi::c_char;
@@ -1272,7 +1272,7 @@ unsafe extern "C" fn fpm_socket_af_inet_listening_socket(
         free(dup_address as *mut ::core::ffi::c_void);
         return -(1 as ::core::ffi::c_int);
     }
-    if !addr.is_null() {
+    if php_zend_type_core::ptr_is_present(addr.is_null()) {
         sock = fpm_socket_af_inet_socket_by_addr(wp, addr, port_str);
     } else {
         let mut old_level: ::core::ffi::c_int = zlog_set_level(
@@ -1373,21 +1373,21 @@ pub unsafe extern "C" fn fpm_sockets_init_main() -> ::core::ffi::c_int {
             i,
         );
         inherited = getenv(&raw mut envname as *mut ::core::ffi::c_char);
-        if inherited.is_null() {
+        if php_zend_type_core::ptr_is_absent(inherited.is_null()) {
             break;
         }
-        while !inherited.is_null() && *inherited as ::core::ffi::c_int != 0 {
+        while php_zend_type_core::ptr_is_present(inherited.is_null()) && *inherited as ::core::ffi::c_int != 0 {
             let mut comma: *mut ::core::ffi::c_char = strchr(inherited, ',' as i32);
             let mut type_0: ::core::ffi::c_int = 0;
             let mut fd_no: ::core::ffi::c_int = 0;
             let mut eq: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                 ::core::ffi::c_char,
             >();
-            if !comma.is_null() {
+            if php_zend_type_core::ptr_is_present(comma.is_null()) {
                 *comma = '\0' as i32 as ::core::ffi::c_char;
             }
             eq = strchr(inherited, '=' as i32);
-            if !eq.is_null() {
+            if php_zend_type_core::ptr_is_present(eq.is_null()) {
                 let mut sockpath_len: ::core::ffi::c_int = eq.offset_from(inherited)
                     as ::core::ffi::c_long as ::core::ffi::c_int;
                 if sockpath_len > 255 as ::core::ffi::c_int {
@@ -1422,7 +1422,7 @@ pub unsafe extern "C" fn fpm_sockets_init_main() -> ::core::ffi::c_int {
                     FPM_STORE_SOCKET as ::core::ffi::c_int,
                 );
             }
-            if !comma.is_null() {
+            if php_zend_type_core::ptr_is_present(comma.is_null()) {
                 inherited = comma.offset(1 as ::core::ffi::c_int as isize);
             } else {
                 inherited = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1431,7 +1431,7 @@ pub unsafe extern "C" fn fpm_sockets_init_main() -> ::core::ffi::c_int {
         i = i.wrapping_add(1);
     }
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         match (*wp).listen_address_domain as ::core::ffi::c_uint {
             2 => {
                 (*wp).listening_socket = fpm_socket_af_inet_listening_socket(wp);
@@ -1565,10 +1565,10 @@ pub unsafe extern "C" fn fpm_socket_get_listening_queue(
     if info.tcpi_sacked == 0 as uint32_t {
         return -(1 as ::core::ffi::c_int);
     }
-    if !cur_lq.is_null() {
+    if php_zend_type_core::ptr_is_present(cur_lq.is_null()) {
         *cur_lq = info.tcpi_unacked as ::core::ffi::c_uint;
     }
-    if !max_lq.is_null() {
+    if php_zend_type_core::ptr_is_present(max_lq.is_null()) {
         *max_lq = info.tcpi_sacked as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_int;
@@ -1579,7 +1579,7 @@ pub unsafe extern "C" fn fpm_socket_unix_test_connect(
     mut socklen: size_t,
 ) -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
-    if sock.is_null() || (*sock).sun_family as ::core::ffi::c_int != AF_UNIX {
+    if php_zend_type_core::ptr_is_absent(sock.is_null()) || (*sock).sun_family as ::core::ffi::c_int != AF_UNIX {
         return -(1 as ::core::ffi::c_int);
     }
     fd = socket(AF_UNIX, SOCK_STREAM as ::core::ffi::c_int, 0 as ::core::ffi::c_int);

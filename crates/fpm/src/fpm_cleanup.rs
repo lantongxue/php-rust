@@ -51,7 +51,7 @@ pub unsafe extern "C" fn fpm_cleanup_add(
 ) -> ::core::ffi::c_int {
     let mut c: *mut cleanup_s = ::core::ptr::null_mut::<cleanup_s>();
     c = fpm_array_push(&raw mut cleanups) as *mut cleanup_s;
-    if c.is_null() {
+    if php_zend_type_core::ptr_is_absent(c.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     (*c).type_0 = type_0;
@@ -112,7 +112,7 @@ unsafe extern "C" fn fpm_array_push(
         } else {
             _safe_erealloc((*a).data, (*a).sz, new_allocated, 0 as size_t)
         };
-        if new_ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(new_ptr.is_null()) {
             return ::core::ptr::null_mut::<::core::ffi::c_void>();
         }
         (*a).data = new_ptr;

@@ -2003,7 +2003,7 @@ pub unsafe extern "C" fn fpm_log_open(
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut fd: ::core::ffi::c_int = 0;
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if !(*(*wp).config).access_log.is_null() {
             ret = 0 as ::core::ffi::c_int;
             fd = open(
@@ -2058,7 +2058,7 @@ pub unsafe extern "C" fn fpm_log_open(
 pub unsafe extern "C" fn fpm_log_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
-    if wp.is_null() || (*wp).config.is_null() {
+    if php_zend_type_core::ptr_is_absent(wp.is_null()) || php_zend_type_core::ptr_is_absent((*wp).config.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     if !(*(*wp).config).access_log.is_null()
@@ -2069,12 +2069,12 @@ pub unsafe extern "C" fn fpm_log_init_child(
         }
     }
     let mut kv: *mut key_value_s = (*(*wp).config).access_suppress_paths;
-    while !kv.is_null() {
+    while php_zend_type_core::ptr_is_present(kv.is_null()) {
         let mut kvcopy: *mut key_value_s = calloc(
             1 as size_t,
             ::core::mem::size_of::<key_value_s>() as size_t,
         ) as *mut key_value_s;
-        if kvcopy.is_null() {
+        if php_zend_type_core::ptr_is_absent(kvcopy.is_null()) {
             zlog_ex(
                 b"fpm_log_init_child\0" as *const u8 as *const ::core::ffi::c_char,
                 83 as ::core::ffi::c_int,
@@ -2095,7 +2095,7 @@ pub unsafe extern "C" fn fpm_log_init_child(
     zlog_stream_init_ex(&raw mut fpm_log_stream, ZLOG_ACCESS_LOG, fpm_log_fd);
     zlog_stream_set_wrapping(&raw mut fpm_log_stream, 0 as zlog_bool);
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if (*wp).log_fd > -(1 as ::core::ffi::c_int) && (*wp).log_fd != fpm_log_fd {
             close((*wp).log_fd);
             (*wp).log_fd = -(1 as ::core::ffi::c_int);
@@ -2155,12 +2155,12 @@ pub unsafe extern "C" fn fpm_log_write(
     let mut format: [::core::ffi::c_char; 129] = [0; 129];
     let mut now_epoch: time_t = 0;
     let mut tms_total: clock_t = 0;
-    if log_format.is_null()
-        && (fpm_log_format.is_null() || fpm_log_fd == -(1 as ::core::ffi::c_int))
+    if php_zend_type_core::ptr_is_absent(log_format.is_null())
+        && (php_zend_type_core::ptr_is_absent(fpm_log_format.is_null()) || fpm_log_fd == -(1 as ::core::ffi::c_int))
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if log_format.is_null() {
+    if php_zend_type_core::ptr_is_absent(log_format.is_null()) {
         log_format = fpm_log_format;
         test = false_0 != 0;
     } else {
@@ -2169,7 +2169,7 @@ pub unsafe extern "C" fn fpm_log_write(
     now_epoch = time(::core::ptr::null_mut::<time_t>());
     if !test {
         scoreboard = fpm_scoreboard_get();
-        if scoreboard.is_null() {
+        if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
             zlog_ex(
                 b"fpm_log_write\0" as *const u8 as *const ::core::ffi::c_char,
                 138 as ::core::ffi::c_int,
@@ -2184,7 +2184,7 @@ pub unsafe extern "C" fn fpm_log_write(
             -(1 as ::core::ffi::c_int),
             0 as ::core::ffi::c_int,
         );
-        if proc_p.is_null() {
+        if php_zend_type_core::ptr_is_absent(proc_p.is_null()) {
             zlog_ex(
                 b"fpm_log_write\0" as *const u8 as *const ::core::ffi::c_char,
                 143 as ::core::ffi::c_int,
@@ -2383,7 +2383,7 @@ pub unsafe extern "C" fn fpm_log_write(
                         );
                         zlog_stream_cstr(
                             stream,
-                            if !env.is_null() {
+                            if php_zend_type_core::ptr_is_present(env.is_null()) {
                                 env as *const ::core::ffi::c_char
                             } else {
                                 b"-\0" as *const u8 as *const ::core::ffi::c_char
@@ -2545,7 +2545,7 @@ pub unsafe extern "C" fn fpm_log_write(
                             &raw mut (*sapi_headers).headers,
                             &raw mut pos,
                         ) as *mut sapi_header_struct;
-                        while !h.is_null() {
+                        while php_zend_type_core::ptr_is_present(h.is_null()) {
                             let mut header: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
@@ -2590,7 +2590,7 @@ pub unsafe extern "C" fn fpm_log_write(
                                 written
                                     += zlog_stream_cstr(
                                         stream,
-                                        if !header.is_null() && *header as ::core::ffi::c_int != 0 {
+                                        if php_zend_type_core::ptr_is_present(header.is_null()) && *header as ::core::ffi::c_int != 0 {
                                             header as *const ::core::ffi::c_char
                                         } else {
                                             b"-\0" as *const u8 as *const ::core::ffi::c_char
@@ -2659,7 +2659,7 @@ pub unsafe extern "C" fn fpm_log_write(
                         let mut tmp_0: *const ::core::ffi::c_char = fcgi_get_last_client_ip();
                         zlog_stream_cstr(
                             stream,
-                            if !tmp_0.is_null() {
+                            if php_zend_type_core::ptr_is_present(tmp_0.is_null()) {
                                 tmp_0
                             } else {
                                 b"-\0" as *const u8 as *const ::core::ffi::c_char
@@ -2855,8 +2855,8 @@ unsafe extern "C" fn fpm_access_log_suppress(
         return 0 as ::core::ffi::c_int;
     }
     let mut kv: *mut key_value_s = fpm_access_suppress_paths;
-    while !kv.is_null() {
-        if !(*kv).value.is_null()
+    while php_zend_type_core::ptr_is_present(kv.is_null()) {
+        if php_zend_type_core::ptr_is_present((*kv).value.is_null())
             && strcmp(
                 (*kv).value,
                 &raw mut (*proc_0).request_uri as *mut ::core::ffi::c_char,

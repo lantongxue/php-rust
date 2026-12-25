@@ -156,7 +156,7 @@ pub unsafe extern "C" fn phpdbg_btree_find(
     let mut branch: *mut phpdbg_btree_branch = (*tree).branch;
     let mut i: ::core::ffi::c_int = (*tree).depth.wrapping_sub(1 as zend_ulong)
         as ::core::ffi::c_int;
-    if branch.is_null() {
+    if php_zend_type_core::ptr_is_absent(branch.is_null()) {
         return ::core::ptr::null_mut::<phpdbg_btree_result>();
     }
     loop {
@@ -191,7 +191,7 @@ pub unsafe extern "C" fn phpdbg_btree_find_closest(
     let mut i: ::core::ffi::c_int = (*tree).depth.wrapping_sub(1 as zend_ulong)
         as ::core::ffi::c_int;
     let mut last_superior_i: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    if branch.is_null() {
+    if php_zend_type_core::ptr_is_absent(branch.is_null()) {
         return ::core::ptr::null_mut::<phpdbg_btree_result>();
     }
     loop {
@@ -288,7 +288,7 @@ pub unsafe extern "C" fn phpdbg_btree_next(
         (*pos).tree,
         (*pos).cur,
     );
-    if result.is_null() || (*result).idx < (*pos).end {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) || (*result).idx < (*pos).end {
         return ::core::ptr::null_mut::<phpdbg_btree_result>();
     }
     (*pos).cur = (*result).idx.wrapping_sub(1 as zend_ulong);
@@ -304,7 +304,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
     let mut i: ::core::ffi::c_int = (*tree).depth.wrapping_sub(1 as zend_ulong)
         as ::core::ffi::c_int;
     let mut branch: *mut *mut phpdbg_btree_branch = &raw mut (*tree).branch;
-    while !(*branch).is_null() {
+    while php_zend_type_core::ptr_is_present((*branch).is_null()) {
         branch = (&raw mut (**branch).branches as *mut *mut phpdbg_btree_branch)
             .offset((idx >> i).wrapping_rem(2 as zend_ulong) as isize)
             as *mut *mut phpdbg_btree_branch;
@@ -314,7 +314,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
             break;
         }
     }
-    if (*branch).is_null() {
+    if php_zend_type_core::ptr_is_absent((*branch).is_null()) {
         if flags & PHPDBG_BTREE_INSERT == 0 {
             return FAILURE as ::core::ffi::c_int;
         }
@@ -558,7 +558,7 @@ pub unsafe extern "C" fn phpdbg_btree_delete(
         phpdbg_btree_branch,
     >();
     loop {
-        if branch.is_null() {
+        if php_zend_type_core::ptr_is_absent(branch.is_null()) {
             return FAILURE as ::core::ffi::c_int;
         }
         if !(*branch).branches[0 as ::core::ffi::c_int as usize].is_null()
@@ -570,7 +570,7 @@ pub unsafe extern "C" fn phpdbg_btree_delete(
                 as ::core::ffi::c_int;
         }
         branch = (*branch).branches[(idx >> i).wrapping_rem(2 as zend_ulong) as usize];
-        if branch.is_null() {
+        if php_zend_type_core::ptr_is_absent(branch.is_null()) {
             return FAILURE as ::core::ffi::c_int;
         }
         let fresh5 = i;
@@ -696,7 +696,7 @@ pub unsafe extern "C" fn phpdbg_btree_clean_recursive(
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_clean(mut tree: *mut phpdbg_btree) {
-    if !(*tree).branch.is_null() {
+    if php_zend_type_core::ptr_is_present((*tree).branch.is_null()) {
         phpdbg_btree_clean_recursive((*tree).branch, (*tree).depth, (*tree).persistent);
         (*tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
         (*tree).count = 0 as zend_ulong;
@@ -707,7 +707,7 @@ pub unsafe extern "C" fn phpdbg_btree_branch_dump(
     mut branch: *mut phpdbg_btree_branch,
     mut depth: zend_ulong,
 ) {
-    if !branch.is_null() {
+    if php_zend_type_core::ptr_is_present(branch.is_null()) {
         let fresh9 = depth;
         depth = depth.wrapping_sub(1);
         if fresh9 != 0 {

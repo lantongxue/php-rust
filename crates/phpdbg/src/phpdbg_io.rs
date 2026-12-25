@@ -2018,7 +2018,7 @@ unsafe extern "C" fn phpdbg_output_pager(
             '\n' as i32,
             endp.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             break;
         }
         count += 1;

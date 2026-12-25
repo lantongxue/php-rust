@@ -485,7 +485,7 @@ pub unsafe extern "C" fn fpm_init(
 ) -> fpm_init_return_status {
     fpm_globals.argc = argc;
     fpm_globals.argv = argv;
-    if !config.is_null() && *config as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(config.is_null()) && *config as ::core::ffi::c_int != 0 {
         fpm_globals.config = strdup(config);
     }
     fpm_globals.prefix = prefix;
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn fpm_run(
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools;
     loop {
-        if wp.is_null() {
+        if php_zend_type_core::ptr_is_absent(wp.is_null()) {
             current_block = 14523784380283086299;
             break;
         }

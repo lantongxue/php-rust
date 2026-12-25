@@ -65,7 +65,7 @@ pub unsafe extern "C" fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_
         );
         return NULL;
     }
-    if mem.is_null() {
+    if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         zlog_ex(
             b"fpm_shm_alloc\0" as *const u8 as *const ::core::ffi::c_char,
             32 as ::core::ffi::c_int,
@@ -84,7 +84,7 @@ pub unsafe extern "C" fn fpm_shm_free(
     mut mem: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
-    if mem.is_null() {
+    if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         zlog_ex(
             b"fpm_shm_free\0" as *const u8 as *const ::core::ffi::c_char,
             44 as ::core::ffi::c_int,

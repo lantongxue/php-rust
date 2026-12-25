@@ -2203,7 +2203,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
             line_count = line_count.wrapping_add(1);
         }
         if (line_count >= term_width) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && !last_new_blank.is_null()
+            && php_zend_type_core::ptr_is_present(last_new_blank.is_null())
         {
             *last_new_blank = '\n' as i32 as ::core::ffi::c_char;
             last_new_blank = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2253,7 +2253,7 @@ unsafe extern "C" fn get_help(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const phpdbg_help_text_t = ::core::ptr::null::<phpdbg_help_text_t>();
     p = &raw const phpdbg_help_text as *const phpdbg_help_text_t;
-    while !(*p).key.is_null() {
+    while php_zend_type_core::ptr_is_present((*p).key.is_null()) {
         if strcmp((*p).key, key) == 0 {
             return (*p).text;
         }
@@ -2271,12 +2271,12 @@ unsafe extern "C" fn get_command(
     let mut num_matches: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if len == 1 as size_t {
         c = commands;
-        while !(*c).name.is_null() {
+        while php_zend_type_core::ptr_is_present((*c).name.is_null()) {
             if (*c).alias as ::core::ffi::c_int
                 == *key.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             {
                 num_matches = num_matches.wrapping_add(1);
-                if num_matches == 1 as ::core::ffi::c_uint && !command.is_null() {
+                if num_matches == 1 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present(command.is_null()) {
                     *command = c;
                 }
             }
@@ -2284,10 +2284,10 @@ unsafe extern "C" fn get_command(
         }
     } else {
         c = commands;
-        while !(*c).name.is_null() {
+        while php_zend_type_core::ptr_is_present((*c).name.is_null()) {
             if strncmp((*c).name, key, len) == 0 {
                 num_matches = num_matches.wrapping_add(1);
-                if num_matches == 1 as ::core::ffi::c_uint && !command.is_null() {
+                if num_matches == 1 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present(command.is_null()) {
                     *command = c;
                 }
             }
@@ -2301,14 +2301,14 @@ pub unsafe extern "C" fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_ch
     let mut help: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    if type_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(type_0.is_null()) {
         pretty_print(
             get_help(b"overview!\0" as *const u8 as *const ::core::ffi::c_char),
         );
         return;
     }
     help = get_help(type_0);
-    if help.is_null()
+    if php_zend_type_core::ptr_is_absent(help.is_null())
         || memcmp(
             help as *const ::core::ffi::c_void,
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn phpdbg_do_help(
 ) -> ::core::ffi::c_int {
     let mut cmd: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut n: ::core::ffi::c_int = 0;
-    if param.is_null()
+    if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2342,7 +2342,7 @@ pub unsafe extern "C" fn phpdbg_do_help(
         );
         return SUCCESS as ::core::ffi::c_int;
     }
-    if !param.is_null()
+    if php_zend_type_core::ptr_is_present(param.is_null())
         && (*param).type_0 as ::core::ffi::c_uint
             == STR_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2359,7 +2359,7 @@ pub unsafe extern "C" fn phpdbg_do_help(
         } else if n > 1 as ::core::ffi::c_int {
             if (*param).len > 1 as size_t {
                 cmd = &raw const phpdbg_prompt_commands as *const phpdbg_command_t;
-                while !(*cmd).name.is_null() {
+                while php_zend_type_core::ptr_is_present((*cmd).name.is_null()) {
                     if strncmp((*cmd).name, (*param).str_0, (*param).len) == 0 {
                         summary_print(cmd);
                     }
@@ -2421,7 +2421,7 @@ pub unsafe extern "C" fn phpdbg_do_help_aliases(
             as *const ::core::ffi::c_char,
     );
     c = &raw const phpdbg_prompt_commands as *const phpdbg_command_t;
-    while !(*c).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*c).name.is_null()) {
         if (*c).alias as ::core::ffi::c_int != 0
             && (*c).alias as ::core::ffi::c_int != 'h' as i32
         {
@@ -2433,7 +2433,7 @@ pub unsafe extern "C" fn phpdbg_do_help_aliases(
                 (*c).name,
                 (*c).tip,
             );
-            if !(*c).subs.is_null() {
+            if php_zend_type_core::ptr_is_present((*c).subs.is_null()) {
                 len = ((20 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
                     .wrapping_sub((*c).name_len) as ::core::ffi::c_int;
                 c_sub = (*c).subs;

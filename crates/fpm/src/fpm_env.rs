@@ -186,7 +186,7 @@ static mut fpm_env_argv_len: size_t = 0 as size_t;
 #[no_mangle]
 pub unsafe extern "C" fn fpm_env_setproctitle(mut title: *mut ::core::ffi::c_char) {
     let mut prefixlen: size_t = strlen(SETPROCTITLE_PREFIX.as_ptr());
-    if !fpm_env_argv.is_null() && fpm_env_argv_len > prefixlen.wrapping_add(3 as size_t)
+    if php_zend_type_core::ptr_is_present(fpm_env_argv.is_null()) && fpm_env_argv_len > prefixlen.wrapping_add(3 as size_t)
     {
         memset(
             *fpm_env_argv.offset(0 as ::core::ffi::c_int as isize)
@@ -229,18 +229,18 @@ pub unsafe extern "C" fn fpm_env_init_child(
         clearenv();
     }
     kv = (*(*wp).config).env;
-    while !kv.is_null() {
+    while php_zend_type_core::ptr_is_present(kv.is_null()) {
         setenv((*kv).key, (*kv).value, 1 as ::core::ffi::c_int);
         kv = (*kv).next;
     }
-    if !(*wp).user.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).user.is_null()) {
         setenv(
             b"USER\0" as *const u8 as *const ::core::ffi::c_char,
             (*wp).user,
             1 as ::core::ffi::c_int,
         );
     }
-    if !(*wp).home.is_null() {
+    if php_zend_type_core::ptr_is_present((*wp).home.is_null()) {
         setenv(
             b"HOME\0" as *const u8 as *const ::core::ffi::c_char,
             (*wp).home,
@@ -254,12 +254,12 @@ unsafe extern "C" fn fpm_env_conf_wp(
 ) -> ::core::ffi::c_int {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     kv = (*(*wp).config).env;
-    while !kv.is_null() {
+    while php_zend_type_core::ptr_is_present(kv.is_null()) {
         if *(*kv).value as ::core::ffi::c_int == '$' as i32 {
             let mut value: *mut ::core::ffi::c_char = getenv(
                 (*kv).value.offset(1 as ::core::ffi::c_int as isize),
             );
-            if value.is_null() {
+            if php_zend_type_core::ptr_is_absent(value.is_null()) {
                 value = b"\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_char;
             }
@@ -283,7 +283,7 @@ unsafe extern "C" fn fpm_env_cleanup(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut allocated_environ: *mut *mut ::core::ffi::c_char = environ;
-    if !allocated_environ.is_null() {
+    if php_zend_type_core::ptr_is_present(allocated_environ.is_null()) {
         environ = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
         let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
         while !(*allocated_environ.offset(i as isize)).is_null() {
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
         ::core::ffi::c_char,
     >();
     wp = fpm_worker_all_pools;
-    while !wp.is_null() {
+    while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if 0 as ::core::ffi::c_int > fpm_env_conf_wp(wp) {
             return -(1 as ::core::ffi::c_int);
         }
@@ -315,10 +315,10 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
     >();
     i = 0 as ::core::ffi::c_int;
     while i < fpm_globals.argc {
-        if first.is_null() {
+        if php_zend_type_core::ptr_is_absent(first.is_null()) {
             first = *fpm_globals.argv.offset(i as isize);
         }
-        if last.is_null()
+        if php_zend_type_core::ptr_is_absent(last.is_null())
             || *fpm_globals.argv.offset(i as isize)
                 == last.offset(1 as ::core::ffi::c_int as isize)
         {
@@ -327,13 +327,13 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
         }
         i += 1;
     }
-    if !environ.is_null() {
+    if php_zend_type_core::ptr_is_present(environ.is_null()) {
         i = 0 as ::core::ffi::c_int;
         while !(*environ.offset(i as isize)).is_null() {
-            if first.is_null() {
+            if php_zend_type_core::ptr_is_absent(first.is_null()) {
                 first = *environ.offset(i as isize);
             }
-            if last.is_null()
+            if php_zend_type_core::ptr_is_absent(last.is_null())
                 || *environ.offset(i as isize)
                     == last.offset(1 as ::core::ffi::c_int as isize)
             {
@@ -343,12 +343,12 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
             i += 1;
         }
     }
-    if first.is_null() || last.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(last.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     fpm_env_argv_len = last.offset_from(first) as ::core::ffi::c_long as size_t;
     fpm_env_argv = fpm_globals.argv;
-    if !environ.is_null() {
+    if php_zend_type_core::ptr_is_present(environ.is_null()) {
         let mut new_environ: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             *mut ::core::ffi::c_char,
         >();
@@ -377,7 +377,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
                     ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                 ),
         ) as *mut *mut ::core::ffi::c_char;
-        if new_environ.is_null() {
+        if php_zend_type_core::ptr_is_absent(new_environ.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         let ref mut fresh1 = *new_environ.offset(env_nb as isize);

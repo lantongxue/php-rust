@@ -2280,7 +2280,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_ptr(
@@ -2289,7 +2289,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -2299,7 +2299,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -2633,7 +2633,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2705,7 +2705,7 @@ pub static mut phpdbg_list_commands: [phpdbg_command_t; 5] = [_phpdbg_command_t 
 pub unsafe extern "C" fn phpdbg_do_list_lines(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if phpdbg_globals.exec.is_null() && !zend_is_executing() {
+    if php_zend_type_core::ptr_is_absent(phpdbg_globals.exec.is_null()) && !zend_is_executing() {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2803,7 +2803,7 @@ pub unsafe extern "C" fn phpdbg_do_list_method(
             lcname,
             strlen(lcname),
         ) as *mut zend_function;
-        if !function.is_null() {
+        if php_zend_type_core::ptr_is_present(function.is_null()) {
             phpdbg_list_function(function);
         } else {
             phpdbg_print(
@@ -2837,7 +2837,7 @@ pub unsafe extern "C" fn phpdbg_do_list_class(
     ) == SUCCESS as ::core::ffi::c_int
     {
         if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
-            if !(*ce).info.user.filename.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
                 phpdbg_list_file(
                     (*ce).info.user.filename,
                     (*ce)
@@ -2894,7 +2894,7 @@ pub unsafe extern "C" fn phpdbg_list_file(
         &raw mut phpdbg_globals.file_sources,
         filename as *mut zend_string,
     ) as *mut phpdbg_file_source;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -2995,7 +2995,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
         == '.' as i32
     {
         let mut scope: *mut zend_class_entry = zend_get_executed_scope();
-        if !scope.is_null() {
+        if php_zend_type_core::ptr_is_present(scope.is_null()) {
             func_name = func_name.offset(1);
             func_name_len = func_name_len.wrapping_sub(1);
             func_table = &raw mut (*scope).function_table;
@@ -3007,7 +3007,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
             );
             return;
         }
-    } else if executor_globals.function_table.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(executor_globals.function_table.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3030,7 +3030,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
     {
         fbc = zend_hash_str_find_ptr(func_table, func_name, func_name_len)
             as *mut zend_function;
-        if !fbc.is_null() {
+        if php_zend_type_core::ptr_is_present(fbc.is_null()) {
             phpdbg_list_function(fbc);
         } else {
             phpdbg_print(
@@ -3133,7 +3133,7 @@ pub unsafe extern "C" fn phpdbg_compile_file(
     data.buf = _estrndup(bufptr, len);
     data.len = len;
     ret = phpdbg_globals.compile_file.expect("non-null function pointer")(file, type_0);
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         _efree(data.buf as *mut ::core::ffi::c_void);
         return ret;
     }
@@ -3428,7 +3428,7 @@ pub unsafe extern "C" fn phpdbg_init_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
-    let mut filename: *mut zend_string = if !(*file).opened_path.is_null() {
+    let mut filename: *mut zend_string = if php_zend_type_core::ptr_is_present((*file).opened_path.is_null()) {
         (*file).opened_path as *mut zend_string
     } else {
         (*file).filename as *mut zend_string
@@ -3449,7 +3449,7 @@ pub unsafe extern "C" fn phpdbg_init_compile_file(
             strlen(&raw mut resolved_path_buf as *mut ::core::ffi::c_char),
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        if !(*file).opened_path.is_null() {
+        if php_zend_type_core::ptr_is_present((*file).opened_path.is_null()) {
             zend_string_release((*file).opened_path);
             (*file).opened_path = filename as *mut zend_string;
         } else {
@@ -3460,7 +3460,7 @@ pub unsafe extern "C" fn phpdbg_init_compile_file(
     op_array = phpdbg_globals
         .init_compile_file
         .expect("non-null function pointer")(file, type_0);
-    if op_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(op_array.is_null()) {
         return ::core::ptr::null_mut::<zend_op_array>();
     }
     dataptr = zend_hash_find_ptr(
@@ -3468,7 +3468,7 @@ pub unsafe extern "C" fn phpdbg_init_compile_file(
         (*op_array).filename as *mut zend_string,
     ) as *mut phpdbg_file_source;
     (*dataptr).op_array = *op_array;
-    if !(*dataptr).op_array.refcount.is_null() {
+    if php_zend_type_core::ptr_is_present((*dataptr).op_array.refcount.is_null()) {
         *(*dataptr).op_array.refcount = (*(*dataptr).op_array.refcount).wrapping_add(1);
     }
     return op_array;
@@ -3767,7 +3767,7 @@ pub unsafe extern "C" fn phpdbg_compile_string(
     op_array = phpdbg_globals
         .compile_string
         .expect("non-null function pointer")(source_string, filename, position);
-    if op_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(op_array.is_null()) {
         _efree((*dataptr).buf as *mut ::core::ffi::c_void);
         _efree(dataptr as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<zend_op_array>();
@@ -3794,7 +3794,7 @@ pub unsafe extern "C" fn phpdbg_compile_string(
     );
     zend_string_release(fake_name as *mut zend_string);
     (*dataptr).op_array = *op_array;
-    if !(*dataptr).op_array.refcount.is_null() {
+    if php_zend_type_core::ptr_is_present((*dataptr).op_array.refcount.is_null()) {
         *(*dataptr).op_array.refcount = (*(*dataptr).op_array.refcount).wrapping_add(1);
     }
     return op_array;

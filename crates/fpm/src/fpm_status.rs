@@ -2243,7 +2243,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2321,7 +2321,7 @@ static mut fpm_status_ping_response: *mut ::core::ffi::c_char = ::core::ptr::nul
 pub unsafe extern "C" fn fpm_status_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
-    if wp.is_null() || (*wp).config.is_null() {
+    if php_zend_type_core::ptr_is_absent(wp.is_null()) || php_zend_type_core::ptr_is_absent((*wp).config.is_null()) {
         zlog_ex(
             b"fpm_status_init_child\0" as *const u8 as *const ::core::ffi::c_char,
             27 as ::core::ffi::c_int,
@@ -2419,7 +2419,7 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
         1 as ::core::ffi::c_int,
     );
-    if scoreboard_p.is_null() {
+    if php_zend_type_core::ptr_is_absent(scoreboard_p.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     now_epoch = time(::core::ptr::null_mut::<time_t>());
@@ -2727,10 +2727,10 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
     let mut full_separator: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if sapi_globals.request_info.request_uri.is_null() {
+    if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.request_uri.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if !fpm_status_ping_uri.is_null() && !fpm_status_ping_response.is_null()
+    if php_zend_type_core::ptr_is_present(fpm_status_ping_uri.is_null()) && php_zend_type_core::ptr_is_present(fpm_status_ping_response.is_null())
         && strcmp(fpm_status_ping_uri, sapi_globals.request_info.request_uri) == 0
     {
         fpm_request_executing();
@@ -2765,7 +2765,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
         php_output_write(__str, strlen(__str));
         return 1 as ::core::ffi::c_int;
     }
-    if !fpm_status_uri.is_null()
+    if php_zend_type_core::ptr_is_present(fpm_status_uri.is_null())
         && strcmp(fpm_status_uri, sapi_globals.request_info.request_uri) == 0
     {
         let mut _GET_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2791,9 +2791,9 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
         encode_json = false_0 != 0;
         has_start_time = 1 as ::core::ffi::c_int;
         scoreboard_p = fpm_scoreboard_get();
-        if !scoreboard_p.is_null() {
+        if php_zend_type_core::ptr_is_present(scoreboard_p.is_null()) {
             scoreboard_p = fpm_scoreboard_copy(
-                if !(*scoreboard_p).shared.is_null() {
+                if php_zend_type_core::ptr_is_present((*scoreboard_p).shared.is_null()) {
                     (*scoreboard_p).shared
                 } else {
                     scoreboard_p
@@ -2801,7 +2801,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 full,
             );
         }
-        if scoreboard_p.is_null() {
+        if php_zend_type_core::ptr_is_absent(scoreboard_p.is_null()) {
             zlog_ex(
                 b"fpm_status_handle_request\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3127,11 +3127,11 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             _GET_str as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
-        if !short_post.is_null() {
+        if php_zend_type_core::ptr_is_present(short_post.is_null()) {
             let mut __str_3: *const ::core::ffi::c_char = short_post;
             php_output_write(__str_3, strlen(__str_3));
         }
-        if !full_syntax.is_null() {
+        if php_zend_type_core::ptr_is_present(full_syntax.is_null()) {
             let mut i: ::core::ffi::c_uint = 0;
             let mut first: ::core::ffi::c_int = 0;
             let mut tmp_request_method_string: *mut zend_string = ::core::ptr::null_mut::<
@@ -3168,7 +3168,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             let mut now: timeval = timeval { tv_sec: 0, tv_usec: 0 };
             let mut cpu: ::core::ffi::c_float = 0.;
             fpm_clock_get(&raw mut now);
-            if !full_pre.is_null() {
+            if php_zend_type_core::ptr_is_present(full_pre.is_null()) {
                 let mut __str_4: *const ::core::ffi::c_char = full_pre;
                 php_output_write(__str_4, strlen(__str_4));
             }
@@ -3184,7 +3184,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                         .offset(i as isize) as *mut fpm_scoreboard_proc_s;
                     if first != 0 {
                         first = 0 as ::core::ffi::c_int;
-                    } else if !full_separator.is_null() {
+                    } else if php_zend_type_core::ptr_is_present(full_separator.is_null()) {
                         let mut __str_5: *const ::core::ffi::c_char = full_separator;
                         php_output_write(__str_5, strlen(__str_5));
                     }
@@ -3267,33 +3267,33 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                         (duration.tv_sec as ::core::ffi::c_ulong)
                             .wrapping_mul(1000000 as ::core::ffi::c_ulong)
                             .wrapping_add(duration.tv_usec as ::core::ffi::c_ulong),
-                        if !request_method_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(request_method_string.is_null()) {
                             request_method_string as *const ::core::ffi::c_char
                         } else {
                             b"-\0" as *const u8 as *const ::core::ffi::c_char
                         },
-                        if !request_uri_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(request_uri_string.is_null()) {
                             request_uri_string as *const ::core::ffi::c_char
                         } else {
                             b"-\0" as *const u8 as *const ::core::ffi::c_char
                         },
-                        if !query_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(query_string.is_null()) {
                             b"?\0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
                         },
-                        if !query_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(query_string.is_null()) {
                             query_string as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
                         },
                         (*proc_0).content_length,
-                        if !auth_user_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(auth_user_string.is_null()) {
                             auth_user_string as *const ::core::ffi::c_char
                         } else {
                             b"-\0" as *const u8 as *const ::core::ffi::c_char
                         },
-                        if !script_filename_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(script_filename_string.is_null()) {
                             script_filename_string as *const ::core::ffi::c_char
                         } else {
                             b"-\0" as *const u8 as *const ::core::ffi::c_char
@@ -3318,25 +3318,25 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                     let mut __str_6: *const ::core::ffi::c_char = buffer;
                     php_output_write(__str_6, strlen(__str_6));
                     _efree(buffer as *mut ::core::ffi::c_void);
-                    if !tmp_request_method_string.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmp_request_method_string.is_null()) {
                         zend_string_free(tmp_request_method_string as *mut zend_string);
                     }
-                    if !tmp_request_uri_string.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmp_request_uri_string.is_null()) {
                         zend_string_free(tmp_request_uri_string as *mut zend_string);
                     }
-                    if !tmp_query_string.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmp_query_string.is_null()) {
                         zend_string_free(tmp_query_string as *mut zend_string);
                     }
-                    if !tmp_auth_user_string.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmp_auth_user_string.is_null()) {
                         zend_string_free(tmp_auth_user_string as *mut zend_string);
                     }
-                    if !tmp_script_filename_string.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmp_script_filename_string.is_null()) {
                         zend_string_free(tmp_script_filename_string as *mut zend_string);
                     }
                 }
                 i = i.wrapping_add(1);
             }
-            if !full_post.is_null() {
+            if php_zend_type_core::ptr_is_present(full_post.is_null()) {
                 let mut __str_7: *const ::core::ffi::c_char = full_post;
                 php_output_write(__str_7, strlen(__str_7));
             }

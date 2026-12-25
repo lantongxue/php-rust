@@ -1994,7 +1994,7 @@ unsafe extern "C" fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi
         msg,
     );
     let mut top: *const phpdbg_param_t = phpdbg_globals.parser_stack;
-    while !top.is_null() {
+    while php_zend_type_core::ptr_is_present(top.is_null()) {
         phpdbg_param_debug(top, b"--> \0" as *const u8 as *const ::core::ffi::c_char);
         top = (*top).next;
     }
@@ -2008,7 +2008,7 @@ pub unsafe extern "C" fn phpdbg_do_parse(
     if *input == 0 {
         return 0 as ::core::ffi::c_int;
     }
-    if !phpdbg_globals.cur_command.is_null() {
+    if php_zend_type_core::ptr_is_present(phpdbg_globals.cur_command.is_null()) {
         free(phpdbg_globals.cur_command as *mut ::core::ffi::c_void);
     }
     phpdbg_globals.cur_command = strdup(input);
@@ -2704,7 +2704,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
                 && yyx != YYSYMBOL_YYerror as ::core::ffi::c_int
                 && 0 as ::core::ffi::c_int == 0
             {
-                if yyarg.is_null() {
+                if php_zend_type_core::ptr_is_absent(yyarg.is_null()) {
                     yycount += 1;
                 } else if yycount == yyargn {
                     return 0 as ::core::ffi::c_int
@@ -2717,7 +2717,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
             yyx += 1;
         }
     }
-    if !yyarg.is_null() && yycount == 0 as ::core::ffi::c_int
+    if php_zend_type_core::ptr_is_present(yyarg.is_null()) && yycount == 0 as ::core::ffi::c_int
         && (0 as ::core::ffi::c_int) < yyargn
     {
         *yyarg.offset(0 as ::core::ffi::c_int as isize) = YYSYMBOL_YYEMPTY;
@@ -2744,20 +2744,20 @@ unsafe extern "C" fn yytnamerr(
                     }
                 }
                 34 => {
-                    if !yyres.is_null() {
+                    if php_zend_type_core::ptr_is_present(yyres.is_null()) {
                         *yyres.offset(yyn as isize) = '\0' as i32 as ::core::ffi::c_char;
                     }
                     return yyn;
                 }
                 _ => {}
             }
-            if !yyres.is_null() {
+            if php_zend_type_core::ptr_is_present(yyres.is_null()) {
                 *yyres.offset(yyn as isize) = *yyp;
             }
             yyn += 1;
         }
     }
-    if !yyres.is_null() {
+    if php_zend_type_core::ptr_is_present(yyres.is_null()) {
         return stpcpy(yyres, yystr).offset_from(yyres) as ::core::ffi::c_long
     } else {
         return strlen(yystr) as ::core::ffi::c_long
@@ -2771,13 +2771,13 @@ unsafe extern "C" fn yy_syntax_error_arguments(
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*yyctx).yytoken as ::core::ffi::c_int != YYSYMBOL_YYEMPTY as ::core::ffi::c_int {
         let mut yyn: ::core::ffi::c_int = 0;
-        if !yyarg.is_null() {
+        if php_zend_type_core::ptr_is_present(yyarg.is_null()) {
             *yyarg.offset(yycount as isize) = (*yyctx).yytoken;
         }
         yycount += 1;
         yyn = yypcontext_expected_tokens(
             yyctx,
-            if !yyarg.is_null() {
+            if php_zend_type_core::ptr_is_present(yyarg.is_null()) {
                 yyarg.offset(1 as ::core::ffi::c_int as isize)
             } else {
                 yyarg
@@ -2917,7 +2917,7 @@ unsafe extern "C" fn yydestruct(
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut PHPDBG_STYPE,
 ) {
-    if yymsg.is_null() {
+    if php_zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
 }
@@ -3026,7 +3026,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
                     + (::core::mem::size_of::<yyalloc>() as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long)) as size_t,
             ) as *mut yyalloc;
-            if yyptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(yyptr.is_null()) {
                 current_block = 4842125554312600915;
                 break;
             }
@@ -3179,7 +3179,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
                                 }
                                 yymsg = malloc(yymsg_alloc as size_t)
                                     as *mut ::core::ffi::c_char;
-                                if !yymsg.is_null() {
+                                if php_zend_type_core::ptr_is_present(yymsg.is_null()) {
                                     yysyntax_error_status = yysyntax_error(
                                         &raw mut yymsg_alloc,
                                         &raw mut yymsg,
@@ -3299,7 +3299,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
                                     )
                                     .wrapping_add(1 as size_t),
                             ) as *mut ::core::ffi::c_char;
-                            if !yyval.file.name.is_null() {
+                            if php_zend_type_core::ptr_is_present(yyval.file.name.is_null()) {
                                 memcpy(
                                     yyval.file.name.offset(0 as ::core::ffi::c_int as isize)
                                         as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -3344,7 +3344,7 @@ pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
                                     )
                                     .wrapping_add(1 as size_t),
                             ) as *mut ::core::ffi::c_char;
-                            if !yyval.file.name.is_null() {
+                            if php_zend_type_core::ptr_is_present(yyval.file.name.is_null()) {
                                 memcpy(
                                     yyval.file.name.offset(0 as ::core::ffi::c_int as isize)
                                         as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,

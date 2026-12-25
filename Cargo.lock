@@ -270,6 +270,7 @@ dependencies = [
 name = "php-c2rust-fpm"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "libc",
 ]
 
@@ -450,6 +451,7 @@ dependencies = [
 name = "php-c2rust-phpdbg"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "libc",
  "php-zend-numeric-core",
 ]
