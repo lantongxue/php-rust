@@ -2633,7 +2633,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2719,13 +2719,13 @@ unsafe extern "C" fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if (*attr).value.is_null() {
-        if !len.is_null() {
+    if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
+        if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = 0 as size_t;
         }
         return ::core::ptr::null::<lxb_char_t>();
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*(*attr).value).length;
     }
     return (*(*attr).value).data;
@@ -2767,16 +2767,16 @@ unsafe extern "C" fn lxb_dom_document_type_name(
         (*(*doc_type).node.owner_document).attrs,
         (*doc_type).name,
     );
-    if data.is_null()
+    if php_zend_type_core::ptr_is_absent(data.is_null())
         || (*doc_type).name
             == LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as lxb_dom_attr_id_t
     {
-        if !len.is_null() {
+        if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = 0 as size_t;
         }
         return &raw const lxb_empty as *const lxb_char_t;
     }
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
@@ -2786,7 +2786,7 @@ unsafe extern "C" fn lxb_dom_document_type_public_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).public_id.length;
     }
     return (*doc_type).public_id.data;
@@ -2796,7 +2796,7 @@ unsafe extern "C" fn lxb_dom_document_type_system_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
-    if !len.is_null() {
+    if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).system_id.length;
     }
     return (*doc_type).system_id.data;
@@ -2838,7 +2838,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_work_list_item_push(
 ) -> bool {
     let mut item: *mut work_list_item = lexbor_array_obj_push_wo_cls(array)
         as *mut work_list_item;
-    if item.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(item.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return false_0 != 0;
     }
     (*item).node = node;
@@ -2897,7 +2897,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_new_text_node_fast(
             .expect(
                 "non-null function pointer",
             )(::core::mem::size_of::<xmlNode>() as size_t) as xmlNodePtr;
-        if lxml_text.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(lxml_text.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return ::core::ptr::null_mut::<xmlNode>();
         }
         memset(
@@ -2909,7 +2909,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_new_text_node_fast(
         (*lxml_text).type_0 = XML_TEXT_NODE;
         (*lxml_text).doc = lxml_doc as *mut _xmlDoc;
         (*lxml_text).content = &raw mut (*lxml_text).properties as *mut xmlChar;
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             memcpy(
                 (*lxml_text).content as *mut ::core::ffi::c_void,
                 data as *const ::core::ffi::c_void,
@@ -2960,7 +2960,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
         return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
     }
     let mut node: *mut lxb_dom_node_t = start_node;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if !lexbor_libxml2_bridge_work_list_item_push(
             &raw mut work_list,
             node,
@@ -2981,7 +2981,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
     loop {
         current_stack_item = lexbor_array_obj_pop(&raw mut work_list)
             as *mut work_list_item;
-        if current_stack_item.is_null() {
+        if php_zend_type_core::ptr_is_absent(current_stack_item.is_null()) {
             break;
         }
         let mut node_0: *mut lxb_dom_node_t = (*current_stack_item).node;
@@ -3001,7 +3001,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                 name as *const xmlChar,
                 ::core::ptr::null::<xmlChar>(),
             );
-            if lxml_element.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(lxml_element.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
                 break;
             } else {
@@ -3033,7 +3033,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                             uri,
                         );
                         zend_string_release_ex(uri as *mut zend_string, false_0 != 0);
-                        if !current_lxml_ns.is_null() as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_present(current_lxml_ns.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
                             (*current_lxml_ns)._private = ns.token
@@ -3052,7 +3052,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                     child_in_template = true_0 != 0;
                     if create_default_ns {
                         lxml_child_parent = xmlNewDocFragment(lxml_doc);
-                        if lxml_child_parent.is_null() as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_absent(lxml_child_parent.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
                             retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -3069,11 +3069,11 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                     }
                     let mut template: *mut lxb_html_template_element_t = &raw mut (*element)
                         .node as *mut lxb_html_template_element_t;
-                    if !(*template).content.is_null() {
+                    if php_zend_type_core::ptr_is_present((*template).content.is_null()) {
                         child_node = (*(*template).content).node.last_child;
                     }
                 }
-                while !child_node.is_null() {
+                while php_zend_type_core::ptr_is_present(child_node.is_null()) {
                     if !lexbor_libxml2_bridge_work_list_item_push(
                         &raw mut work_list,
                         child_node,
@@ -3098,7 +3098,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                 }
                 let mut last_added_attr: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
                 let mut attr: *mut lxb_dom_attr_t = (*element).first_attr;
-                while !attr.is_null() {
+                while php_zend_type_core::ptr_is_present(attr.is_null()) {
                     let mut local_name_length: size_t = 0;
                     let mut value_length: size_t = 0;
                     let mut local_name: *const lxb_char_t = lxb_dom_attr_qualified_name(
@@ -3110,7 +3110,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                             local_name as *const ::core::ffi::c_char,
                             ':' as i32,
                         );
-                        if !pos.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                        if php_zend_type_core::ptr_is_present(pos.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
                             local_name = (pos as *const lxb_char_t)
@@ -3132,7 +3132,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                             .expect(
                                 "non-null function pointer",
                             )(::core::mem::size_of::<xmlAttr>() as size_t) as xmlAttrPtr;
-                        if lxml_attr.is_null() as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_absent(lxml_attr.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
                             retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -3157,7 +3157,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                 value_length,
                                 true_0 != 0,
                             );
-                            if lxml_text.is_null() as ::core::ffi::c_int
+                            if php_zend_type_core::ptr_is_absent(lxml_text.is_null()) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
                             {
                                 xmlFreeProp(lxml_attr);
@@ -3181,7 +3181,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                         b"xmlns\0" as *const u8 as *const ::core::ffi::c_char,
                                     ) != 0 as ::core::ffi::c_int
                                     {
-                                        if prefixed_xmlns_ns.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(prefixed_xmlns_ns.is_null()) {
                                             prefixed_xmlns_ns = php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
                                                 ns_mapper as *mut php_dom_libxml_ns_mapper,
                                                 b"xmlns\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3200,7 +3200,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                     && (*attr).node.ns
                                         == LXB_NS_XLINK as ::core::ffi::c_int as uintptr_t
                                 {
-                                    if xlink_ns.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(xlink_ns.is_null()) {
                                         xlink_ns = php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
                                             ns_mapper as *mut php_dom_libxml_ns_mapper,
                                             b"xlink\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3214,7 +3214,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                     && (*attr).node.ns
                                         == LXB_NS_XML as ::core::ffi::c_int as uintptr_t
                                 {
-                                    if xml_ns.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(xml_ns.is_null()) {
                                         xml_ns = php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
                                             ns_mapper as *mut php_dom_libxml_ns_mapper,
                                             b"xml\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3225,7 +3225,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                     }
                                     (*lxml_attr).ns = xml_ns as *mut xmlNs;
                                 }
-                                if last_added_attr.is_null() {
+                                if php_zend_type_core::ptr_is_absent(last_added_attr.is_null()) {
                                     (*lxml_element).properties = lxml_attr as *mut _xmlAttr;
                                 } else {
                                     (*last_added_attr).next = lxml_attr as *mut _xmlAttr;
@@ -3237,7 +3237,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                         as ::core::ffi::c_int == 'i' as i32
                                     && *local_name.offset(1 as ::core::ffi::c_int as isize)
                                         as ::core::ffi::c_int == 'd' as i32
-                                    && (*lxml_attr).ns.is_null()
+                                    && php_zend_type_core::ptr_is_absent((*lxml_attr).ns.is_null())
                                 {
                                     if in_template as ::core::ffi::c_int != 0
                                         || xmlAddID(
@@ -3275,7 +3275,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                     data_length,
                     compact_text_nodes,
                 );
-                if lxml_text_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                if php_zend_type_core::ptr_is_absent(lxml_text_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -3325,7 +3325,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                     ::core::ptr::null::<xmlChar>()
                 },
             );
-            if !(lxml_dtd.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
+            if !(php_zend_type_core::ptr_is_absent(lxml_dtd.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
                 continue;
             }
             retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -3342,7 +3342,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                 lxml_doc,
                 (*comment).char_data.data.data,
             );
-            if lxml_comment.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(lxml_comment.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
                 break;
             } else {
@@ -3382,7 +3382,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_document(
     mut private_data: *mut php_dom_private_data,
 ) -> lexbor_libxml2_bridge_status {
     let mut lxml_doc: xmlDocPtr = php_dom_create_html_doc();
-    if lxml_doc.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(lxml_doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
     }
     let mut status: lexbor_libxml2_bridge_status = lexbor_libxml2_bridge_convert(
@@ -3418,7 +3418,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_fragment(
     mut private_data: *mut php_dom_private_data,
 ) -> lexbor_libxml2_bridge_status {
     let mut fragment: xmlNodePtr = xmlNewDocFragment(lxml_doc);
-    if fragment.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(fragment.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
     }
     let mut status: lexbor_libxml2_bridge_status = lexbor_libxml2_bridge_convert(
@@ -3457,7 +3457,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
     let mut index: size_t = *error_index_offset_tokenizer;
     loop {
         error = lexbor_array_obj_get(parse_errors, index);
-        if error.is_null() {
+        if php_zend_type_core::ptr_is_absent(error.is_null()) {
             break;
         }
         let mut token_error: *mut lxb_html_tokenizer_error_t = error
@@ -3482,7 +3482,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
     index = *error_index_offset_tree;
     loop {
         error = lexbor_array_obj_get(parse_errors, index);
-        if error.is_null() {
+        if php_zend_type_core::ptr_is_absent(error.is_null()) {
             break;
         }
         let mut tree_error: *mut lxb_html_tree_error_t = error

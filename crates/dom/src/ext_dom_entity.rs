@@ -1841,7 +1841,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1885,13 +1885,13 @@ pub unsafe extern "C" fn dom_entity_public_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     if (*nodep).etype as ::core::ffi::c_uint
         != XML_EXTERNAL_GENERAL_UNPARSED_ENTITY as ::core::ffi::c_int
-            as ::core::ffi::c_uint || (*nodep).ExternalID.is_null()
+            as ::core::ffi::c_uint || php_zend_type_core::ptr_is_absent((*nodep).ExternalID.is_null())
     {
         (*retval).u1.type_info = IS_NULL as uint32_t;
     } else {
@@ -1914,7 +1914,7 @@ pub unsafe extern "C" fn dom_entity_system_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1943,7 +1943,7 @@ pub unsafe extern "C" fn dom_entity_notation_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1952,7 +1952,7 @@ pub unsafe extern "C" fn dom_entity_notation_name_read(
             as ::core::ffi::c_uint
     {
         (*retval).u1.type_info = IS_NULL as uint32_t;
-    } else if (*nodep).content.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*nodep).content.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1982,7 +1982,7 @@ pub unsafe extern "C" fn dom_entity_actual_encoding_read(
             b"Property DOMEntity::$actualEncoding is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -2002,7 +2002,7 @@ pub unsafe extern "C" fn dom_entity_encoding_read(
             b"Property DOMEntity::$encoding is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -2022,7 +2022,7 @@ pub unsafe extern "C" fn dom_entity_version_read(
             b"Property DOMEntity::$version is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;

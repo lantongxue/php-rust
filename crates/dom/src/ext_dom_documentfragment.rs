@@ -1681,13 +1681,13 @@ pub unsafe extern "C" fn zim_DOMDocumentFragment___construct(
         return;
     }
     nodep = xmlNewDocFragment(::core::ptr::null_mut::<xmlDoc>());
-    if nodep.is_null() {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     oldnode = dom_object_get_node(intern);
-    if !oldnode.is_null() {
+    if php_zend_type_core::ptr_is_present(oldnode.is_null()) {
         php_libxml_node_decrement_resource(intern as *mut php_libxml_node_object);
     }
     php_libxml_increment_node_ptr(
@@ -1721,7 +1721,7 @@ pub unsafe extern "C" fn zim_DOMDocumentFragment_appendXML(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1738,7 +1738,7 @@ pub unsafe extern "C" fn zim_DOMDocumentFragment_appendXML(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !data.is_null() {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         let mut xml_old_loadsubset_parse: ::core::ffi::c_int = *__xmlLoadExtDtdDefaultValue();
         *__xmlLoadExtDtdDefaultValue() = 0 as ::core::ffi::c_int;
         let mut xml_old_validate_parse: ::core::ffi::c_int = *__xmlDoValidityCheckingDefaultValue();

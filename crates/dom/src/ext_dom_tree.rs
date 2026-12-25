@@ -1382,7 +1382,7 @@ unsafe extern "C" fn php_libxml_invalidate_cache_tag(
 unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
-    if !doc_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
         php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
     }
 }
@@ -1395,7 +1395,7 @@ unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom
 unsafe extern "C" fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    return !document.is_null()
+    return php_zend_type_core::ptr_is_present(document.is_null())
         && (*document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
@@ -1442,12 +1442,12 @@ pub unsafe extern "C" fn dom_parent_node_first_element_child_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     let mut first: xmlNodePtr = (*nodep).children as xmlNodePtr;
-    while !first.is_null()
+    while php_zend_type_core::ptr_is_present(first.is_null())
         && (*first).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1462,12 +1462,12 @@ pub unsafe extern "C" fn dom_parent_node_last_element_child_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     let mut last: xmlNodePtr = (*nodep).last as xmlNodePtr;
-    while !last.is_null()
+    while php_zend_type_core::ptr_is_present(last.is_null())
         && (*last).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1482,13 +1482,13 @@ pub unsafe extern "C" fn dom_parent_node_child_element_count(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     let mut count: zend_long = 0 as zend_long;
     let mut first: xmlNodePtr = (*nodep).children as xmlNodePtr;
-    while !first.is_null() {
+    while php_zend_type_core::ptr_is_present(first.is_null()) {
         if (*first).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -1549,7 +1549,7 @@ unsafe extern "C" fn dom_add_child_without_merging(
     mut parent: xmlNodePtr,
     mut child: xmlNodePtr,
 ) {
-    if (*parent).children.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parent).children.is_null()) {
         (*parent).children = child as *mut _xmlNode;
     } else {
         let mut last: xmlNodePtr = (*parent).last as xmlNodePtr;
@@ -1564,7 +1564,7 @@ unsafe extern "C" fn dom_fragment_assign_parent_node(
     mut fragment: xmlNodePtr,
 ) {
     let mut node: xmlNodePtr = (*fragment).children as xmlNodePtr;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         (*node).parent = parentNode as *mut _xmlNode;
         if node == (*fragment).last {
             break;
@@ -1578,7 +1578,7 @@ unsafe extern "C" fn dom_fragment_common_hierarchy_check_part(
 ) -> bool {
     let mut iter: xmlNodePtr = (*node).children as xmlNodePtr;
     *seen_element = false_0 != 0;
-    while !iter.is_null() {
+    while php_zend_type_core::ptr_is_present(iter.is_null()) {
         if (*iter).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -1629,7 +1629,7 @@ pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_pre_insertio
             );
             return false_0 != 0;
         }
-        if !child.is_null()
+        if php_zend_type_core::ptr_is_present(child.is_null())
             && ((*child).type_0 as ::core::ffi::c_uint
                 == XML_DTD_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                 || php_dom_has_sibling_following_node(child, XML_DTD_NODE)
@@ -1658,7 +1658,7 @@ pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_replace(
     }
     if seen_element {
         let mut iter: xmlNodePtr = (*parent).children as xmlNodePtr;
-        while !iter.is_null() {
+        while php_zend_type_core::ptr_is_present(iter.is_null()) {
             if (*iter).type_0 as ::core::ffi::c_uint
                 == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                 && iter != child
@@ -1713,7 +1713,7 @@ unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
         php_dom_throw_error(WRONG_DOCUMENT_ERR, dom_get_strict_error(document));
         return false_0 != 0;
     }
-    if !child.is_null() && (*child).parent != parentNode {
+    if php_zend_type_core::ptr_is_present(child.is_null()) && (*child).parent != parentNode {
         php_dom_throw_error(NOT_FOUND_ERR, dom_get_strict_error(document));
         return false_0 != 0;
     }
@@ -1793,7 +1793,7 @@ unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
                     );
                     return false_0 != 0;
                 }
-                if !child.is_null()
+                if php_zend_type_core::ptr_is_present(child.is_null())
                     && ((*child).type_0 as ::core::ffi::c_uint
                         == XML_DTD_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                         || php_dom_has_sibling_following_node(child, XML_DTD_NODE)
@@ -1819,10 +1819,10 @@ unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
                     );
                     return false_0 != 0;
                 }
-                if !child.is_null()
+                if php_zend_type_core::ptr_is_present(child.is_null())
                     && php_dom_has_sibling_preceding_node(child, XML_ELEMENT_NODE)
                         as ::core::ffi::c_int != 0
-                    || child.is_null()
+                    || php_zend_type_core::ptr_is_absent(child.is_null())
                         && php_dom_has_child_of_type(parentNode, XML_ELEMENT_NODE)
                             as ::core::ffi::c_int != 0
                 {
@@ -1844,10 +1844,10 @@ unsafe extern "C" fn dom_free_node_after_zval_single_node_creation(
 ) {
     let mut next: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
-    while !child.is_null() {
+    while php_zend_type_core::ptr_is_present(child.is_null()) {
         next = (*child).next as xmlNodePtr;
         xmlUnlinkNode(child);
-        if (*child)._private.is_null() {
+        if php_zend_type_core::ptr_is_absent((*child)._private.is_null()) {
             xmlFreeNode(child);
         }
         child = next;
@@ -1878,14 +1878,14 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
                     as *mut xmlChar,
                 (*(*nodes).value.str_0).len as ::core::ffi::c_int,
             );
-            if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 dom_cannot_create_temp_nodes();
             }
             return node as *mut xmlNode;
         }
     }
     node = xmlNewDocFragment(documentNode as xmlDocPtr);
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         dom_cannot_create_temp_nodes();
         return ::core::ptr::null_mut::<xmlNode>();
     }
@@ -1902,7 +1902,7 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
                 (*nodes.offset(i as isize)).value.obj as *mut zend_object,
             );
             newNode = dom_object_get_node(newNodeObj) as *mut xmlNode;
-            if newNode.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(newNode.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
                 current_block = 12090461608865907087;
                 break;
@@ -1917,7 +1917,7 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
                     current_block = 12090461608865907087;
                     break;
                 }
-                if !(*newNode).parent.is_null() {
+                if php_zend_type_core::ptr_is_present((*newNode).parent.is_null()) {
                     xmlUnlinkNode(newNode as xmlNodePtr);
                 }
                 if (*newNode).type_0 as ::core::ffi::c_uint
@@ -1925,7 +1925,7 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
                         as ::core::ffi::c_uint
                 {
                     newNode = (*newNode).children as *mut xmlNode;
-                    while !newNode.is_null() {
+                    while php_zend_type_core::ptr_is_present(newNode.is_null()) {
                         let mut next: xmlNodePtr = (*newNode).next as xmlNodePtr;
                         xmlUnlinkNode(newNode as xmlNodePtr);
                         dom_add_child_without_merging(node, newNode as xmlNodePtr);
@@ -1942,7 +1942,7 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
                     as *mut ::core::ffi::c_char as *mut xmlChar,
                 (*(*nodes.offset(i as isize)).value.str_0).len as ::core::ffi::c_int,
             ) as *mut xmlNode;
-            if newNode.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(newNode.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 dom_cannot_create_temp_nodes();
                 current_block = 12090461608865907087;
                 break;
@@ -2016,8 +2016,8 @@ unsafe extern "C" fn php_dom_pre_insert_helper(
     mut newchild: xmlNodePtr,
     mut last: xmlNodePtr,
 ) {
-    if insertion_point.is_null() {
-        if !(*parentNode).children.is_null() {
+    if php_zend_type_core::ptr_is_absent(insertion_point.is_null()) {
+        if php_zend_type_core::ptr_is_present((*parentNode).children.is_null()) {
             (*newchild).prev = (*parentNode).last;
             (*(*parentNode).last).next = newchild as *mut _xmlNode;
         } else {
@@ -2026,7 +2026,7 @@ unsafe extern "C" fn php_dom_pre_insert_helper(
         (*parentNode).last = last as *mut _xmlNode;
     } else {
         (*last).next = insertion_point as *mut _xmlNode;
-        if !(*insertion_point).prev.is_null() {
+        if php_zend_type_core::ptr_is_present((*insertion_point).prev.is_null()) {
             (*(*insertion_point).prev).next = newchild as *mut _xmlNode;
             (*newchild).prev = (*insertion_point).prev;
         }
@@ -2037,7 +2037,7 @@ unsafe extern "C" fn php_dom_pre_insert_helper(
     };
 }
 unsafe extern "C" fn dom_insert_node_list_cleanup(mut node: xmlNodePtr) {
-    if !(*node)._private.is_null() {
+    if php_zend_type_core::ptr_is_present((*node)._private.is_null()) {
         return;
     }
     if (*node).type_0 as ::core::ffi::c_uint
@@ -2063,14 +2063,14 @@ unsafe extern "C" fn dom_insert_node_list_unchecked(
         == XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut newchild: xmlNodePtr = (*node).children as xmlNodePtr;
-        if !newchild.is_null() {
+        if php_zend_type_core::ptr_is_present(newchild.is_null()) {
             let mut last: xmlNodePtr = (*node).last as xmlNodePtr;
             php_dom_pre_insert_helper(insertion_point, parent, newchild, last);
             dom_fragment_assign_parent_node(parent, node);
             if !php_dom_follow_spec_doc_ref(document) {
                 dom_reconcile_ns_list((*parent).doc as xmlDocPtr, newchild, last);
             }
-            if !(*parent).doc.is_null()
+            if php_zend_type_core::ptr_is_present((*parent).doc.is_null())
                 && (*newchild).type_0 as ::core::ffi::c_uint
                     == XML_DTD_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn dom_insert_node_list_unchecked(
                 (*newchild).parent = (*parent).doc as xmlNodePtr as *mut _xmlNode;
             }
         }
-        if (*node)._private.is_null() {
+        if php_zend_type_core::ptr_is_absent((*node)._private.is_null()) {
             xmlFree
                 .expect("non-null function pointer")(node as *mut ::core::ffi::c_void);
         } else {
@@ -2092,7 +2092,7 @@ unsafe extern "C" fn dom_insert_node_list_unchecked(
         xmlUnlinkNode(node);
         php_dom_pre_insert_helper(insertion_point, parent, node, node);
         (*node).parent = parent as *mut _xmlNode;
-        if !(*parent).doc.is_null()
+        if php_zend_type_core::ptr_is_present((*parent).doc.is_null())
             && (*node).type_0 as ::core::ffi::c_uint
                 == XML_DTD_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -2110,7 +2110,7 @@ pub unsafe extern "C" fn php_dom_pre_insert(
     mut parent: xmlNodePtr,
     mut insertion_point: xmlNodePtr,
 ) -> bool {
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return false_0 != 0;
     }
     if dom_is_pre_insert_valid_without_step_1(
@@ -2173,7 +2173,7 @@ pub unsafe extern "C" fn dom_parent_node_append(
         nodes,
         nodesc,
     ) as xmlNodePtr;
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     php_dom_node_append((*context).document, node, parentNode as xmlNodePtr);
@@ -2185,7 +2185,7 @@ pub unsafe extern "C" fn dom_parent_node_prepend(
     mut nodesc: uint32_t,
 ) {
     let mut parentNode: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
-    if (*parentNode).children.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parentNode).children.is_null()) {
         dom_parent_node_append(context, nodes, nodesc);
         return;
     }
@@ -2205,7 +2205,7 @@ pub unsafe extern "C" fn dom_parent_node_prepend(
         nodes,
         nodesc,
     ) as xmlNodePtr;
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     php_dom_pre_insert(
@@ -2232,11 +2232,11 @@ pub unsafe extern "C" fn dom_parent_node_after(
     }
     let mut thisp: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
     let mut parentNode: xmlNodePtr = (*thisp).parent as xmlNodePtr;
-    if parentNode.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(parentNode.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut viable_next_sibling: xmlNodePtr = (*thisp).next as xmlNodePtr;
-    while !viable_next_sibling.is_null()
+    while php_zend_type_core::ptr_is_present(viable_next_sibling.is_null())
         && dom_is_node_in_list(nodes, nodesc, viable_next_sibling as *const xmlNode)
             as ::core::ffi::c_int != 0
     {
@@ -2268,11 +2268,11 @@ pub unsafe extern "C" fn dom_parent_node_before(
     }
     let mut thisp: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
     let mut parentNode: xmlNodePtr = (*thisp).parent as xmlNodePtr;
-    if parentNode.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(parentNode.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut viable_previous_sibling: xmlNodePtr = (*thisp).prev as xmlNodePtr;
-    while !viable_previous_sibling.is_null()
+    while php_zend_type_core::ptr_is_present(viable_previous_sibling.is_null())
         && dom_is_node_in_list(nodes, nodesc, viable_previous_sibling as *const xmlNode)
             as ::core::ffi::c_int != 0
     {
@@ -2285,7 +2285,7 @@ pub unsafe extern "C" fn dom_parent_node_before(
         nodes,
         nodesc,
     ) as xmlNodePtr;
-    if viable_previous_sibling.is_null() {
+    if php_zend_type_core::ptr_is_absent(viable_previous_sibling.is_null()) {
         viable_previous_sibling = (*parentNode).children as xmlNodePtr;
     } else {
         viable_previous_sibling = (*viable_previous_sibling).next as xmlNodePtr;
@@ -2302,7 +2302,7 @@ unsafe extern "C" fn dom_child_removal_preconditions(
     mut context: *const dom_object,
 ) -> zend_result {
     if dom_node_is_read_only(child) as ::core::ffi::c_int != 0
-        || !(*child).parent.is_null()
+        || php_zend_type_core::ptr_is_present((*child).parent.is_null())
             && dom_node_is_read_only((*child).parent) as ::core::ffi::c_int != 0
     {
         php_dom_throw_error(
@@ -2311,7 +2311,7 @@ unsafe extern "C" fn dom_child_removal_preconditions(
         );
         return FAILURE;
     }
-    if (*child).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*child).parent.is_null()) {
         php_dom_throw_error(NOT_FOUND_ERR, dom_get_strict_error((*context).document));
         return FAILURE;
     }
@@ -2346,11 +2346,11 @@ pub unsafe extern "C" fn dom_child_replace_with(
     }
     let mut child: xmlNodePtr = dom_object_get_node(context);
     let mut parentNode: xmlNodePtr = (*child).parent as xmlNodePtr;
-    if parentNode.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(parentNode.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut viable_next_sibling: xmlNodePtr = (*child).next as xmlNodePtr;
-    while !viable_next_sibling.is_null()
+    while php_zend_type_core::ptr_is_present(viable_next_sibling.is_null())
         && dom_is_node_in_list(nodes, nodesc, viable_next_sibling as *const xmlNode)
             as ::core::ffi::c_int != 0
     {
@@ -2369,7 +2369,7 @@ pub unsafe extern "C" fn dom_child_replace_with(
         nodes,
         nodesc,
     ) as xmlNodePtr;
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     if dom_is_pre_insert_valid_without_step_1(
@@ -2415,7 +2415,7 @@ pub unsafe extern "C" fn dom_parent_node_replace_children(
         nodes,
         nodesc,
     ) as xmlNodePtr;
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     if dom_is_pre_insert_valid_without_step_1(

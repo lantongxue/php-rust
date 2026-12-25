@@ -1308,13 +1308,13 @@ pub unsafe extern "C" fn zim_DOMEntityReference___construct(
     }
     node = xmlNewReference(::core::ptr::null::<xmlDoc>(), name as *mut xmlChar)
         as *mut xmlNode;
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     oldnode = dom_object_get_node(intern);
-    if !oldnode.is_null() {
+    if php_zend_type_core::ptr_is_present(oldnode.is_null()) {
         php_libxml_node_decrement_resource(intern as *mut php_libxml_node_object);
     }
     php_libxml_increment_node_ptr(
@@ -1330,7 +1330,7 @@ pub unsafe extern "C" fn dom_entity_reference_fetch_and_sync_declaration(
     let mut entity: xmlEntityPtr = xmlGetDocEntity((*reference).doc, (*reference).name);
     (*reference).children = entity as xmlNodePtr as *mut _xmlNode;
     (*reference).last = entity as xmlNodePtr as *mut _xmlNode;
-    (*reference).content = if !entity.is_null() {
+    (*reference).content = if php_zend_type_core::ptr_is_present(entity.is_null()) {
         (*entity).content
     } else {
         ::core::ptr::null_mut::<xmlChar>()
@@ -1343,7 +1343,7 @@ pub unsafe extern "C" fn dom_entity_reference_child_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1359,7 +1359,7 @@ pub unsafe extern "C" fn dom_entity_reference_text_content_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1372,7 +1372,7 @@ pub unsafe extern "C" fn dom_entity_reference_child_nodes_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1385,7 +1385,7 @@ pub unsafe extern "C" fn dom_modern_entity_reference_child_nodes_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }

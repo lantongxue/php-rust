@@ -1638,7 +1638,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1680,7 +1680,7 @@ unsafe extern "C" fn zend_string_init(
 unsafe extern "C" fn php_dom_get_content_or_empty(
     mut node: *const xmlNode,
 ) -> *const xmlChar {
-    return if !(*node).content.is_null() {
+    return if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
         (*node).content
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom
 unsafe extern "C" fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    return !document.is_null()
+    return php_zend_type_core::ptr_is_present(document.is_null())
         && (*document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
@@ -1729,7 +1729,7 @@ pub unsafe extern "C" fn dom_characterdata_data_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1742,7 +1742,7 @@ pub unsafe extern "C" fn dom_characterdata_data_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1760,12 +1760,12 @@ pub unsafe extern "C" fn dom_characterdata_length_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     let mut length: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
-    if !(*nodep).content.is_null() {
+    if php_zend_type_core::ptr_is_present((*nodep).content.is_null()) {
         length = xmlUTF8Strlen((*nodep).content) as ::core::ffi::c_long;
     }
     let mut __z: *mut zval = retval;
@@ -1798,7 +1798,7 @@ pub unsafe extern "C" fn zim_DOMCharacterData_substringData(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1837,7 +1837,7 @@ pub unsafe extern "C" fn zim_DOMCharacterData_substringData(
         offset as ::core::ffi::c_int,
         count as ::core::ffi::c_int,
     );
-    if !substring.is_null() {
+    if php_zend_type_core::ptr_is_present(substring.is_null()) {
         let mut _s: *const ::core::ffi::c_char = substring as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -1876,7 +1876,7 @@ unsafe extern "C" fn dom_character_data_append_data(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1935,7 +1935,7 @@ unsafe extern "C" fn dom_character_data_insert_data(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn dom_character_data_delete_data(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2114,7 +2114,7 @@ unsafe extern "C" fn dom_character_data_replace_data(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2163,7 +2163,7 @@ unsafe extern "C" fn dom_character_data_replace_data(
     substring = xmlStrcat(substring, arg as *mut xmlChar);
     substring = xmlStrcat(substring, second);
     xmlNodeSetContent(node, substring);
-    if !second.is_null() {
+    if php_zend_type_core::ptr_is_present(second.is_null()) {
         xmlFree.expect("non-null function pointer")(second as *mut ::core::ffi::c_void);
     }
     xmlFree.expect("non-null function pointer")(substring as *mut ::core::ffi::c_void);

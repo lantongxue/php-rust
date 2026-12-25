@@ -1500,7 +1500,7 @@ unsafe extern "C" fn dom_html_collection_named_item(
     let mut intern: *mut dom_object = php_dom_obj_from_obj(zobj);
     let mut objmap: *mut dom_nnodemap_object = (*intern).ptr as *mut dom_nnodemap_object;
     let mut basep: xmlNodePtr = dom_object_get_node((*objmap).baseobj);
-    if !basep.is_null() && !(*basep).children.is_null() {
+    if php_zend_type_core::ptr_is_present(basep.is_null()) && php_zend_type_core::ptr_is_present((*basep).children.is_null()) {
         let mut iter: php_dom_obj_map_collection_iter = php_dom_obj_map_collection_iter {
             cur: 0 as zend_long,
             next: 0,
@@ -1514,7 +1514,7 @@ unsafe extern "C" fn dom_html_collection_named_item(
                 .expect(
                     "non-null function pointer",
                 )(objmap as *mut dom_nnodemap_object, &raw mut iter);
-            if iter.candidate.is_null() {
+            if php_zend_type_core::ptr_is_absent(iter.candidate.is_null()) {
                 break;
             }
             let mut attr: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -1523,7 +1523,7 @@ unsafe extern "C" fn dom_html_collection_named_item(
                 b"id\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
                 ::core::ptr::null::<xmlChar>(),
             );
-            if !attr.is_null()
+            if php_zend_type_core::ptr_is_present(attr.is_null())
                 && dom_compare_value(
                     attr as *const xmlAttr,
                     &raw mut (*key).val as *mut ::core::ffi::c_char as *mut xmlChar,
@@ -1541,7 +1541,7 @@ unsafe extern "C" fn dom_html_collection_named_item(
                     b"name\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
                     ::core::ptr::null::<xmlChar>(),
                 );
-                if !attr.is_null()
+                if php_zend_type_core::ptr_is_present(attr.is_null())
                     && dom_compare_value(
                         attr as *const xmlAttr,
                         &raw mut (*key).val as *mut ::core::ffi::c_char as *mut xmlChar,
@@ -1562,7 +1562,7 @@ unsafe extern "C" fn dom_html_collection_named_item_into_zval(
     mut zobj: *mut zend_object,
 ) {
     let mut named_item: dom_named_item = dom_html_collection_named_item(key, zobj);
-    if !named_item.node.is_null() {
+    if php_zend_type_core::ptr_is_present(named_item.node.is_null()) {
         php_dom_create_object(named_item.node, return_value, named_item.context_intern);
     } else {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -1656,7 +1656,7 @@ pub unsafe extern "C" fn dom_html_collection_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if offset.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot append to %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1722,11 +1722,11 @@ pub unsafe extern "C" fn dom_html_collection_get_gc(
 ) -> *mut HashTable {
     let mut objmap: *mut dom_nnodemap_object = (*php_dom_obj_from_obj(object)).ptr
         as *mut dom_nnodemap_object;
-    if !(*objmap).baseobj.is_null() {
+    if php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null()) {
         let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
         zend_get_gc_buffer_add_obj(gc_buffer, &raw mut (*(*objmap).baseobj).std);
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
-        if (*object).properties.is_null()
+        if php_zend_type_core::ptr_is_absent((*object).properties.is_null())
             && (*(*object).ce).default_properties_count == 0 as ::core::ffi::c_int
         {
             return ::core::ptr::null_mut::<HashTable>()

@@ -1702,7 +1702,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -2042,7 +2042,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2187,7 +2187,7 @@ unsafe extern "C" fn php_libxml_is_cache_tag_stale(
 unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
-    if !doc_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
         php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
     }
 }
@@ -2365,8 +2365,8 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
         } else {
             zv = zend_hash_str_find(token_set, start, length) as *mut zval;
         }
-        if !zv.is_null() {
-            if !(*zv).value.str_0.is_null() {
+        if php_zend_type_core::ptr_is_present(zv.is_null()) {
+            if php_zend_type_core::ptr_is_present((*zv).value.str_0.is_null()) {
                 still_needed = still_needed.wrapping_sub(1);
                 (*zv).value.str_0 = ::core::ptr::null_mut::<zend_string>();
             }
@@ -2395,7 +2395,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
         {
             k = (*_p).key as *mut zend_string;
             zv = _z;
-            if (*zv).value.str_0.is_null() {
+            if php_zend_type_core::ptr_is_absent((*zv).value.str_0.is_null()) {
                 (*zv).value.str_0 = k as *mut zend_string;
             }
         }
@@ -2654,7 +2654,7 @@ unsafe extern "C" fn dom_token_list_update(mut intern: *mut dom_token_list_objec
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     php_libxml_invalidate_cache_tag(&raw mut (*intern).cache_tag);
     php_libxml_invalidate_node_list_cache((*intern).dom.document);
-    if attr.is_null() && zend_hash_num_elements(token_set) == 0 as uint32_t {
+    if php_zend_type_core::ptr_is_absent(attr.is_null()) && zend_hash_num_elements(token_set) == 0 as uint32_t {
         return;
     }
     let mut value: *mut ::core::ffi::c_char = dom_ordered_set_serializer(token_set);
@@ -2671,7 +2671,7 @@ unsafe extern "C" fn dom_token_list_get_class_value(
     mut attr: *const xmlAttr,
     mut should_free: *mut bool,
 ) -> *mut xmlChar {
-    if !attr.is_null() && !(*attr).children.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) && php_zend_type_core::ptr_is_present((*attr).children.is_null()) {
         return php_libxml_attr_value(attr, should_free);
     }
     *should_free = false_0 != 0;
@@ -2687,7 +2687,7 @@ unsafe extern "C" fn dom_token_list_update_set(
         attr,
         &raw mut should_free,
     );
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         dom_ordered_set_parser(
             token_set,
             value as *const ::core::ffi::c_char,
@@ -2744,7 +2744,7 @@ pub unsafe extern "C" fn dom_token_list_ctor(
 pub unsafe extern "C" fn dom_token_list_free_obj(mut object: *mut zend_object) {
     let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(object);
     zend_object_std_dtor(object);
-    if !(*intern).dom.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).dom.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut node: xmlNodePtr = dom_token_list_get_element(intern) as xmlNodePtr;
         if php_libxml_decrement_node_ptr_ref(
             (*intern).dom.ptr as *mut php_libxml_node_ptr,
@@ -2849,7 +2849,7 @@ pub unsafe extern "C" fn dom_token_list_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if offset.is_null() {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot append to Dom\\TokenList\0" as *const u8
@@ -2931,7 +2931,7 @@ pub unsafe extern "C" fn dom_token_list_value_read(
         attr,
         &raw mut should_free,
     );
-    let mut _s: *const ::core::ffi::c_char = if !value.is_null() {
+    let mut _s: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(value.is_null()) {
         value as *const ::core::ffi::c_char
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -3482,7 +3482,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut found_token: *mut zval = zend_hash_find(token_set, token as *mut zend_string)
         as *mut zval;
-    if !found_token.is_null() {
+    if php_zend_type_core::ptr_is_present(found_token.is_null()) {
         let mut bucket: *mut Bucket = found_token as *mut Bucket;
         if force_not_given as ::core::ffi::c_int != 0 || !force {
             zend_hash_del_bucket(token_set, bucket);
@@ -3621,7 +3621,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut found_token: *mut zval = zend_hash_find(token_set, token as *mut zend_string)
         as *mut zval;
-    if found_token.is_null() {
+    if php_zend_type_core::ptr_is_absent(found_token.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

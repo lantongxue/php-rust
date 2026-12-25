@@ -1409,7 +1409,7 @@ unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom
 unsafe extern "C" fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    return !document.is_null()
+    return php_zend_type_core::ptr_is_present(document.is_null())
         && (*document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
@@ -1583,8 +1583,8 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     objmap = (*intern).ptr as *mut dom_nnodemap_object;
-    if !objmap.is_null() {
-        if urilen == 0 as size_t && !(*objmap).baseobj.is_null()
+    if php_zend_type_core::ptr_is_present(objmap.is_null()) {
+        if urilen == 0 as size_t && php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null())
             && php_dom_follow_spec_intern((*objmap).baseobj) as ::core::ffi::c_int != 0
         {
             uri = ::core::ptr::null_mut::<::core::ffi::c_char>();

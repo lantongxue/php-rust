@@ -1727,7 +1727,7 @@ unsafe extern "C" fn lxb_selectors_adapted_cmp_ns(
     mut b: *const xmlNode,
 ) -> bool {
     return (*a).ns == (*b).ns
-        || !(*a).ns.is_null() && !(*b).ns.is_null()
+        || php_zend_type_core::ptr_is_present((*a).ns.is_null()) && php_zend_type_core::ptr_is_present((*b).ns.is_null())
             && xmlStrEqual((*(*a).ns).href, (*(*b).ns).href) != 0;
 }
 #[inline(always)]
@@ -1755,7 +1755,7 @@ unsafe extern "C" fn lxb_selectors_adapted_attr(
     let mut attr: *const xmlAttr = ::core::ptr::null::<xmlAttr>();
     if php_dom_ns_is_html_and_document_is_html(node) {
         let mut cur: *const xmlAttr = (*node).properties;
-        while !cur.is_null() {
+        while php_zend_type_core::ptr_is_present(cur.is_null()) {
             if lxb_selectors_str_cmp_loright(
                 name as *const ::core::ffi::c_char,
                 (*cur).name as *const ::core::ffi::c_char,
@@ -1769,7 +1769,7 @@ unsafe extern "C" fn lxb_selectors_adapted_attr(
     } else {
         attr = xmlHasProp(node, name as *const xmlChar) as *const xmlAttr;
     }
-    if !attr.is_null() && !(*attr).ns.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) && php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
         return ::core::ptr::null::<xmlAttr>();
     }
     return attr;
@@ -2105,7 +2105,7 @@ unsafe extern "C" fn lxb_selectors_adapted_set_entry_id(
     mut selector: *const lxb_css_selector_t,
     mut node: *const xmlNode,
 ) {
-    if (*entry).id.name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry).id.name.is_null()) {
         lxb_selectors_adapted_set_entry_id_ex(entry, selector, node);
     }
 }
@@ -2162,7 +2162,7 @@ unsafe extern "C" fn lxb_selectors_state_entry_create(
         (*entry).combinator = (*selector).combinator;
         (*entry).selector = selector;
         (*entry).node = node;
-        if !(*root).prev.is_null() {
+        if php_zend_type_core::ptr_is_present((*root).prev.is_null()) {
             (*(*root).prev).next = entry;
             (*entry).prev = (*root).prev;
         }
@@ -2170,7 +2170,7 @@ unsafe extern "C" fn lxb_selectors_state_entry_create(
         (*root).prev = entry;
         if !((*selector).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
-                as ::core::ffi::c_uint && !(*selector).prev.is_null())
+                as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*selector).prev.is_null()))
         {
             break;
         }
@@ -2211,13 +2211,13 @@ unsafe extern "C" fn lxb_selectors_entry_make_first(
         entry = lexbor_dobject_calloc((*selectors).objs) as *mut lxb_selectors_entry_t;
         (*entry).selector = selector;
         (*entry).combinator = LXB_CSS_SELECTOR_COMBINATOR_CLOSE;
-        if !prev.is_null() {
+        if php_zend_type_core::ptr_is_present(prev.is_null()) {
             (*prev).next = entry;
             (*entry).prev = prev;
         }
         if (*selector).combinator as ::core::ffi::c_uint
             != LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
-                as ::core::ffi::c_uint || (*selector).prev.is_null()
+                as ::core::ffi::c_uint || php_zend_type_core::ptr_is_absent((*selector).prev.is_null())
         {
             break;
         }
@@ -2233,7 +2233,7 @@ unsafe extern "C" fn lxb_selectors_descendant(
     mut node: *const xmlNode,
 ) -> *const xmlNode {
     node = (*node).parent;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int != 0
@@ -2252,14 +2252,14 @@ unsafe extern "C" fn lxb_selectors_descendant_forward(
 ) -> *const xmlNode {
     let mut root: *const xmlNode = ::core::ptr::null::<xmlNode>();
     let mut current: *mut lxb_selectors_nested_t = (*selectors).current;
-    if !(*entry).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).prev.is_null()) {
         root = (*(*entry).prev).node;
     } else {
         root = (*current).root;
     }
     let mut current_block_13: u64;
     's_28: loop {
-        if !(*node).children.is_null() {
+        if php_zend_type_core::ptr_is_present((*node).children.is_null()) {
             node = (*node).children;
             current_block_13 = 12800627514080957624;
         } else {
@@ -2277,7 +2277,7 @@ unsafe extern "C" fn lxb_selectors_descendant_forward(
                     }
                 }
                 _ => {
-                    while node != root && (*node).next.is_null() {
+                    while node != root && php_zend_type_core::ptr_is_absent((*node).next.is_null()) {
                         node = (*node).parent;
                     }
                     if node == root {
@@ -2291,7 +2291,7 @@ unsafe extern "C" fn lxb_selectors_descendant_forward(
         if lxb_selectors_match(selectors, entry, node) {
             return node;
         }
-        if node.is_null() {
+        if php_zend_type_core::ptr_is_absent(node.is_null()) {
             break;
         }
     }
@@ -2326,7 +2326,7 @@ unsafe extern "C" fn lxb_selectors_child(
     mut root: *const xmlNode,
 ) -> *const xmlNode {
     root = (*root).parent;
-    if !root.is_null()
+    if php_zend_type_core::ptr_is_present(root.is_null())
         && (*root).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
         && lxb_selectors_match(selectors, entry, root) as ::core::ffi::c_int != 0
@@ -2341,7 +2341,7 @@ unsafe extern "C" fn lxb_selectors_child_forward(
     mut entry: *mut lxb_selectors_entry_t,
     mut root: *const xmlNode,
 ) -> *const xmlNode {
-    if !(*entry).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).prev.is_null()) {
         if (*(*entry).prev).node == root {
             root = (*root).children;
         } else {
@@ -2352,7 +2352,7 @@ unsafe extern "C" fn lxb_selectors_child_forward(
     } else {
         root = (*root).next;
     }
-    while !root.is_null() {
+    while php_zend_type_core::ptr_is_present(root.is_null()) {
         if (*root).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && lxb_selectors_match(selectors, entry, root) as ::core::ffi::c_int != 0
@@ -2370,7 +2370,7 @@ unsafe extern "C" fn lxb_selectors_sibling(
     mut node: *const xmlNode,
 ) -> *const xmlNode {
     node = (*node).prev;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
         {
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn lxb_selectors_sibling_forward(
     mut node: *const xmlNode,
 ) -> *const xmlNode {
     node = (*node).next;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
         {
@@ -2410,7 +2410,7 @@ unsafe extern "C" fn lxb_selectors_following(
     mut node: *const xmlNode,
 ) -> *const xmlNode {
     node = (*node).prev;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int != 0
@@ -2428,7 +2428,7 @@ unsafe extern "C" fn lxb_selectors_following_forward(
     mut node: *const xmlNode,
 ) -> *const xmlNode {
     node = (*node).next;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int != 0
@@ -2580,7 +2580,7 @@ unsafe extern "C" fn lxb_selectors_tree(
     let mut status: lxb_status_t = 0;
     let mut node: *const xmlNode = ::core::ptr::null::<xmlNode>();
     node = (*root).children;
-    if !node.is_null() {
+    if php_zend_type_core::ptr_is_present(node.is_null()) {
         loop {
             if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                 == XML_ELEMENT_NODE as ::core::ffi::c_int
@@ -2592,12 +2592,12 @@ unsafe extern "C" fn lxb_selectors_tree(
                     }
                     lxb_selectors_clean(selectors);
                     return status;
-                } else if !(*node).children.is_null() {
+                } else if php_zend_type_core::ptr_is_present((*node).children.is_null()) {
                     node = (*node).children;
                     continue;
                 }
             }
-            while node != root && (*node).next.is_null() {
+            while node != root && php_zend_type_core::ptr_is_absent((*node).next.is_null()) {
                 node = (*node).parent;
             }
             if node == root {
@@ -2629,7 +2629,7 @@ unsafe extern "C" fn lxb_selectors_run(
     ) as lxb_selectors_state_cb_f;
     loop {
         entry = (*selectors).state.expect("non-null function pointer")(selectors, entry);
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             break;
         }
     }
@@ -2670,7 +2670,7 @@ unsafe extern "C" fn lxb_selectors_state_find(
             return ::core::ptr::null_mut::<lxb_selectors_entry_t>();
         }
     }
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         (*selectors).state = Some(
             lxb_selectors_state_not_found
                 as unsafe extern "C" fn(
@@ -2716,10 +2716,10 @@ unsafe extern "C" fn lxb_selectors_state_find_forward(
             return ::core::ptr::null_mut::<lxb_selectors_entry_t>();
         }
     }
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         loop {
             loop {
-                if (*entry).prev.is_null() {
+                if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
                     return lxb_selectors_next_list_forward(selectors, entry);
                 }
                 entry = (*entry).prev;
@@ -2755,7 +2755,7 @@ unsafe extern "C" fn lxb_selectors_done(
     mut selectors: *mut lxb_selectors_t,
 ) -> *mut lxb_selectors_entry_t {
     let mut current: *mut lxb_selectors_nested_t = (*selectors).current;
-    if (*current).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*current).parent.is_null()) {
         return ::core::ptr::null_mut::<lxb_selectors_entry_t>();
     }
     (*selectors).current = (*current).parent;
@@ -2766,7 +2766,7 @@ unsafe extern "C" fn lxb_selectors_exit(
     mut selectors: *mut lxb_selectors_t,
 ) -> *mut lxb_selectors_entry_t {
     let mut current: *mut lxb_selectors_nested_t = (*selectors).current;
-    if (*current).parent.is_null() {
+    if php_zend_type_core::ptr_is_absent((*current).parent.is_null()) {
         return ::core::ptr::null_mut::<lxb_selectors_entry_t>();
     }
     (*selectors).state = (*current).return_state;
@@ -2789,15 +2789,15 @@ unsafe extern "C" fn lxb_selectors_state_found_check(
     current = (*selectors).current;
     entry = (*current).entry;
     node = (*entry).node;
-    if (*entry).prev.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
         selector = (*entry).selector;
         while (*selector).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
-                as ::core::ffi::c_uint && !(*selector).prev.is_null()
+                as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*selector).prev.is_null())
         {
             selector = (*selector).prev;
         }
-        if (*selector).prev.is_null() {
+        if php_zend_type_core::ptr_is_absent((*selector).prev.is_null()) {
             return lxb_selectors_state_found(selectors, entry);
         }
         prev = lxb_selectors_state_entry_create(selectors, selector, entry, node);
@@ -2839,9 +2839,9 @@ unsafe extern "C" fn lxb_selectors_state_found_check_forward(
     current = (*selectors).current;
     entry = (*current).entry;
     node = (*entry).node;
-    if (*entry).next.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
         selector = (*entry).selector;
-        if (*selector).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*selector).next.is_null()) {
             return lxb_selectors_state_found_forward(selectors, entry);
         }
         next = lxb_selectors_state_entry_create_forward(
@@ -2897,7 +2897,7 @@ unsafe extern "C" fn lxb_selectors_state_found(
         )((*current).root, (*(*selector).list).specificity, (*current).ctx);
     if (*selectors).options as ::core::ffi::c_uint
         & LXB_SELECTORS_OPT_MATCH_FIRST as ::core::ffi::c_int as ::core::ffi::c_uint
-        == 0 as ::core::ffi::c_uint && (*current).parent.is_null()
+        == 0 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_absent((*current).parent.is_null())
     {
         if (*selectors).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             entry = (*(*selectors).current).first;
@@ -2932,7 +2932,7 @@ unsafe extern "C" fn lxb_selectors_state_found_forward(
         )((*current).root, (*(*selector).list).specificity, (*current).ctx);
     if (*selectors).options as ::core::ffi::c_uint
         & LXB_SELECTORS_OPT_MATCH_FIRST as ::core::ffi::c_int as ::core::ffi::c_uint
-        == 0 as ::core::ffi::c_uint && (*current).parent.is_null()
+        == 0 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_absent((*current).parent.is_null())
     {
         if (*selectors).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             entry = (*(*selectors).current).first;
@@ -2951,7 +2951,7 @@ unsafe extern "C" fn lxb_selectors_state_not_found(
     current = (*selectors).current;
     entry = (*current).entry;
     '_try_next: loop {
-        if (*entry).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
             return lxb_selectors_next_list(selectors, entry);
         }
         entry = (*entry).next;
@@ -2959,7 +2959,7 @@ unsafe extern "C" fn lxb_selectors_state_not_found(
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
         {
-            if (*entry).next.is_null() {
+            if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
                 continue '_try_next;
             }
             entry = (*entry).next;
@@ -2986,14 +2986,14 @@ unsafe extern "C" fn lxb_selectors_state_not_found_forward(
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
     '_try_next: loop {
-        if (*entry).prev.is_null() {
+        if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
             return lxb_selectors_next_list_forward(selectors, entry);
         }
         while (*entry).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
         {
-            if (*entry).prev.is_null() {
+            if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
                 continue '_try_next;
             }
             entry = (*entry).prev;
@@ -3004,7 +3004,7 @@ unsafe extern "C" fn lxb_selectors_state_not_found_forward(
         {
             break;
         }
-        if !(*entry).prev.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).prev.is_null()) {
             entry = (*entry).prev;
         }
     }
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn lxb_selectors_make_following(
     >();
     selector = (*entry).selector;
     current = (*selectors).current;
-    if !(*entry).following.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).following.is_null()) {
         (*(*entry).following).node = (*current).root;
         (*current).first = (*entry).following;
         (*current).entry = (*entry).following;
@@ -3093,7 +3093,7 @@ unsafe extern "C" fn lxb_selectors_make_following_forward(
     >();
     selector = (*entry).selector;
     current = (*selectors).current;
-    if !(*entry).following.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).following.is_null()) {
         (*(*entry).following).node = (*current).root;
         (*current).first = (*entry).following;
         (*current).entry = (*entry).following;
@@ -3134,7 +3134,7 @@ unsafe extern "C" fn lxb_selectors_state_nth_child_node(
             as ::core::ffi::c_uint
     {
         node = (*node).prev;
-        while !node.is_null() {
+        while php_zend_type_core::ptr_is_present(node.is_null()) {
             if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                 == XML_ELEMENT_NODE as ::core::ffi::c_int
             {
@@ -3144,7 +3144,7 @@ unsafe extern "C" fn lxb_selectors_state_nth_child_node(
         }
     } else {
         node = (*node).next;
-        while !node.is_null() {
+        while php_zend_type_core::ptr_is_present(node.is_null()) {
             if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                 == XML_ELEMENT_NODE as ::core::ffi::c_int
             {
@@ -3190,7 +3190,7 @@ unsafe extern "C" fn lxb_selectors_state_after_nth_child(
     }
     pseudo = &raw const (*(*(*(*current).parent).entry).selector).u.pseudo;
     node = lxb_selectors_state_nth_child_node(pseudo, (*current).root);
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         (*selectors).current = (*(*selectors).current).parent;
         return lxb_selectors_state_nth_child_done(selectors, pseudo, (*current).index);
     }
@@ -3219,7 +3219,7 @@ unsafe extern "C" fn lxb_selectors_state_nth_child_found(
     current = (*entry).nested;
     pseudo = &raw const (*(*entry).selector).u.pseudo;
     node = lxb_selectors_state_nth_child_node(pseudo, (*current).root);
-    if node.is_null() {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         return lxb_selectors_state_nth_child_done(selectors, pseudo, (*current).index);
     }
     (*current).root = node;
@@ -3257,7 +3257,7 @@ unsafe extern "C" fn lxb_selectors_match(
                 b"class\0" as *const u8 as *const ::core::ffi::c_char
                     as *const lxb_char_t,
             );
-            if dom_attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(dom_attr.is_null()) {
                 return false_0 != 0;
             }
             let mut trg: dom_lxb_str_wrapper = lxb_selectors_adapted_attr_value(
@@ -3310,7 +3310,7 @@ unsafe extern "C" fn lxb_selectors_match_id(
         node,
         b"id\0" as *const u8 as *const ::core::ffi::c_char as *const lxb_char_t,
     );
-    if dom_attr.is_null() {
+    if php_zend_type_core::ptr_is_absent(dom_attr.is_null()) {
         return false_0 != 0;
     }
     let mut src: *const lexbor_str_t = &raw const (*selector).name;
@@ -3498,11 +3498,11 @@ unsafe extern "C" fn lxb_selectors_match_attribute(
         node,
         (*entry).id.name as *const lxb_char_t,
     );
-    if dom_attr.is_null() {
+    if php_zend_type_core::ptr_is_absent(dom_attr.is_null()) {
         return false_0 != 0;
     }
     let mut src: *const lexbor_str_t = &raw const (*attr).value;
-    if (*src).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*src).data.is_null()) {
         return true_0 != 0;
     }
     let mut trg: dom_lxb_str_wrapper = lxb_selectors_adapted_attr_value(dom_attr);
@@ -3549,7 +3549,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class(
             return false_0 != 0;
         }
         3 => {
-            if executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 php_dom_throw_error_with_message(
                     NOT_SUPPORTED_ERR,
                     b":blank selector is not implemented because CSSWG has not yet decided its semantics (https://github.com/w3c/csswg-drafts/issues/1967)\0"
@@ -3572,7 +3572,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class(
                     b"type\0" as *const u8 as *const ::core::ffi::c_char
                         as *const lxb_char_t,
                 );
-                if dom_attr.is_null() {
+                if php_zend_type_core::ptr_is_absent(dom_attr.is_null()) {
                     return false_0 != 0;
                 }
                 let mut str: dom_lxb_str_wrapper = lxb_selectors_adapted_attr_value(
@@ -3619,7 +3619,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class(
         7 => return lxb_selectors_pseudo_class_disabled(node),
         8 => {
             node = (*node).children;
-            while !node.is_null() {
+            while php_zend_type_core::ptr_is_present(node.is_null()) {
                 if !((*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                     == XML_COMMENT_NODE as ::core::ffi::c_int)
                     && !((*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
@@ -3734,7 +3734,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class(
             return false_0 != 0;
         }
         34 => {
-            return !(*node).parent.is_null()
+            return php_zend_type_core::ptr_is_present((*node).parent.is_null())
                 && ((*(*node).parent).type_0 as ::core::ffi::c_uint
                     == XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int
                         as ::core::ffi::c_uint
@@ -3763,7 +3763,7 @@ unsafe extern "C" fn lxb_selectors_nested_make(
     >();
     entry = (*(*selectors).current).entry;
     (*entry).node = node;
-    if (*entry).nested.is_null() {
+    if php_zend_type_core::ptr_is_absent((*entry).nested.is_null()) {
         if !forward {
             next = lxb_selectors_entry_make_first(selectors, selector);
         } else {
@@ -3901,7 +3901,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_function(
         }
         8 | 10 => {
             anb = (*pseudo).data as *const lxb_css_selector_anb_of_t;
-            if !(*anb).of.is_null() {
+            if php_zend_type_core::ptr_is_present((*anb).of.is_null()) {
                 current = lxb_selectors_nested_make(
                     selectors,
                     node,
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_function(
                 == LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_CHILD as ::core::ffi::c_int
                     as ::core::ffi::c_uint
             {
-                while !node.is_null() {
+                while php_zend_type_core::ptr_is_present(node.is_null()) {
                     if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                         == XML_ELEMENT_NODE as ::core::ffi::c_int
                     {
@@ -3947,7 +3947,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_function(
                     node = (*node).prev;
                 }
             } else {
-                while !node.is_null() {
+                while php_zend_type_core::ptr_is_present(node.is_null()) {
                     if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                         == XML_ELEMENT_NODE as ::core::ffi::c_int
                     {
@@ -3968,7 +3968,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_function(
                 == LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_OF_TYPE
                     as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                while !node.is_null() {
+                while php_zend_type_core::ptr_is_present(node.is_null()) {
                     if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                         == XML_ELEMENT_NODE as ::core::ffi::c_int
                         && xmlStrEqual((*node).name, (*base).name) != 0
@@ -3980,7 +3980,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_function(
                     node = (*node).prev;
                 }
             } else {
-                while !node.is_null() {
+                while php_zend_type_core::ptr_is_present(node.is_null()) {
                     if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                         == XML_ELEMENT_NODE as ::core::ffi::c_int
                         && xmlStrEqual((*node).name, (*base).name) != 0
@@ -4054,7 +4054,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_disabled(
     ) {
         let mut fieldset: *const xmlNode = node;
         node = (*node).parent;
-        while !node.is_null()
+        while php_zend_type_core::ptr_is_present(node.is_null())
             && (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                 == XML_ELEMENT_NODE as ::core::ffi::c_int
         {
@@ -4088,14 +4088,14 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_disabled(
                                 return false_0 != 0;
                             }
                             inner_search_current = (*inner_search_current).parent;
-                            if inner_search_current.is_null() {
+                            if php_zend_type_core::ptr_is_absent(inner_search_current.is_null()) {
                                 break;
                             }
                         }
                         return true_0 != 0;
                     }
                     search_current = (*search_current).next;
-                    if search_current.is_null() {
+                    if php_zend_type_core::ptr_is_absent(search_current.is_null()) {
                         break;
                     }
                 }
@@ -4109,7 +4109,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_first_child(
     mut node: *const xmlNode,
 ) -> bool {
     node = (*node).prev;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
         {
@@ -4124,7 +4124,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_first_of_type(
 ) -> bool {
     let mut root: *const xmlNode = node;
     node = (*node).prev;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && xmlStrEqual((*node).name, (*root).name) != 0
@@ -4140,7 +4140,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_last_child(
     mut node: *const xmlNode,
 ) -> bool {
     node = (*node).next;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
         {
@@ -4155,7 +4155,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_last_of_type(
 ) -> bool {
     let mut root: *const xmlNode = node;
     node = (*node).next;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && xmlStrEqual((*node).name, (*root).name) != 0
@@ -4194,7 +4194,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_read_write(
                 b"contenteditable\0" as *const u8 as *const ::core::ffi::c_char
                     as *const lxb_char_t,
             );
-            return !attr.is_null()
+            return php_zend_type_core::ptr_is_present(attr.is_null())
                 && !dom_compare_value(
                     attr,
                     b"false\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,

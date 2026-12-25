@@ -1757,7 +1757,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1804,7 +1804,7 @@ unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom
 unsafe extern "C" fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    return !document.is_null()
+    return php_zend_type_core::ptr_is_present(document.is_null())
         && (*document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
@@ -1820,7 +1820,7 @@ unsafe extern "C" fn itemHashScanner(
     let mut priv_0: *mut nodeIterator = data as *mut nodeIterator;
     if (*priv_0).cur < (*priv_0).index {
         (*priv_0).cur += 1;
-    } else if (*priv_0).node.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*priv_0).node.is_null()) {
         (*priv_0).node = payload as *mut xmlNode;
     }
 }
@@ -1932,7 +1932,7 @@ unsafe extern "C" fn php_dom_iterator_current_key(
         let mut intern: *mut dom_object = php_dom_obj_from_obj(
             (*iterator).curobj.value.obj as *mut zend_object,
         );
-        if !(*intern).ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
             let mut curnode: xmlNodePtr = (*((*intern).ptr as *mut php_libxml_node_ptr))
                 .node;
             if (*curnode).type_0 as ::core::ffi::c_uint
@@ -1983,7 +1983,7 @@ unsafe extern "C" fn php_dom_iterator_move_forward(mut iter: *mut zend_object_it
         (*iterator).curobj.value.obj as *mut zend_object,
     );
     let mut objmap: *mut dom_nnodemap_object = php_dom_iterator_get_nnmap(iterator);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         if !php_dom_follow_spec_intern(intern)
             && ((*objmap).handler == &raw const php_dom_obj_map_attributes
                 || (*objmap).handler == &raw const php_dom_obj_map_child_nodes)
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn php_dom_iterator_move_forward(mut iter: *mut zend_object_it
             let mut curnode: xmlNodePtr = (*((*intern).ptr as *mut php_libxml_node_ptr))
                 .node;
             curnode = (*curnode).next as xmlNodePtr;
-            if !curnode.is_null() {
+            if php_zend_type_core::ptr_is_present(curnode.is_null()) {
                 php_dom_create_object(
                     curnode,
                     &raw mut (*iterator).curobj,

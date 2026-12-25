@@ -2016,7 +2016,7 @@ unsafe extern "C" fn dom_quirks_opt(
     mut options: lxb_selectors_opt_t,
     mut intern: *const dom_object,
 ) -> lxb_selectors_opt_t {
-    if !(*intern).document.is_null()
+    if php_zend_type_core::ptr_is_present((*intern).document.is_null())
         && (*(*intern).document).quirks_mode() as ::core::ffi::c_int != 0
     {
         options = ::core::mem::transmute::<
@@ -2111,7 +2111,7 @@ unsafe extern "C" fn dom_parse_selector(
             as *const lxb_char_t,
         (*selectors_str).len,
     );
-    if list.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut nr_of_messages: size_t = lexbor_array_obj_length(
             &raw mut (*(*parser).log).messages,
         );
@@ -2236,7 +2236,7 @@ unsafe extern "C" fn dom_query_selector_common(
         options,
         intern,
     );
-    if list.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     } else {
         status = lxb_selectors_find(&raw mut selectors, root, list, cb, ctx);
@@ -2312,7 +2312,7 @@ unsafe extern "C" fn dom_query_matches(
         LXB_SELECTORS_OPT_MATCH_FIRST,
         intern,
     );
-    if list.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     } else {
         status = lxb_selectors_match_node(
@@ -2400,9 +2400,9 @@ unsafe extern "C" fn dom_query_closest(
         LXB_SELECTORS_OPT_MATCH_FIRST,
         intern,
     );
-    if !list.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut current: *const xmlNode = root;
-        while !current.is_null() {
+        while php_zend_type_core::ptr_is_present(current.is_null()) {
             let mut ctx: dom_query_selector_matches_ctx = dom_query_selector_matches_ctx {
                 reference: current,
                 result: false_0 != 0,
@@ -2460,7 +2460,7 @@ pub unsafe extern "C" fn dom_parent_node_query_selector(
         ),
         &raw mut result as *mut ::core::ffi::c_void,
         LXB_SELECTORS_OPT_MATCH_FIRST,
-    ) != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t || result.is_null()
+    ) != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t || php_zend_type_core::ptr_is_absent(result.is_null())
     {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
@@ -2558,7 +2558,7 @@ pub unsafe extern "C" fn dom_element_closest(
         intern,
         selectors_str,
     );
-    if !result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_create_object(result as xmlNodePtr, return_value, intern);
     }
 }

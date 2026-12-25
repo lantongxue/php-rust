@@ -1204,7 +1204,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -1213,7 +1213,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const LIBXML_NS_TAG_HOOK: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
@@ -1223,11 +1223,11 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
 ) -> xmlNodePtr {
     if (*nodep).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !(*nodep).children.is_null()
+        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
     {
         return (*nodep).children as xmlNodePtr;
     }
-    if !(*nodep).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
         return (*nodep).next as xmlNodePtr
     } else {
         loop {
@@ -1235,7 +1235,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -1243,7 +1243,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
                 );
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if !(*nodep).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
                 break;
             }
         }
@@ -1268,7 +1268,7 @@ unsafe extern "C" fn php_dom_libxml_private_data_ns_hook(
 pub unsafe extern "C" fn php_dom_libxml_private_data_header(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_libxml_private_data_header {
-    return if private_data.is_null() {
+    return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
         ::core::ptr::null_mut::<php_libxml_private_data_header>()
     } else {
         &raw mut (*private_data).header
@@ -1278,7 +1278,7 @@ pub unsafe extern "C" fn php_dom_libxml_private_data_header(
 pub unsafe extern "C" fn php_dom_ns_mapper_from_private(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_dom_libxml_ns_mapper {
-    return if private_data.is_null() {
+    return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
         ::core::ptr::null_mut::<php_dom_libxml_ns_mapper>()
     } else {
         &raw mut (*private_data).ns_mapper
@@ -1423,7 +1423,7 @@ pub unsafe extern "C" fn php_dom_private_data_destroy(
     mut data: *mut php_dom_private_data,
 ) {
     zend_hash_destroy(&raw mut (*data).ns_mapper.uri_to_prefix_map);
-    if !(*data).template_fragments.is_null() {
+    if php_zend_type_core::ptr_is_present((*data).template_fragments.is_null()) {
         let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
         let mut __ht: *const HashTable = (*data).template_fragments;
         let mut _p: *mut Bucket = (*__ht)
@@ -1535,12 +1535,12 @@ pub unsafe extern "C" fn php_dom_remove_templated_content_in_subtree(
     mut private_data: *mut php_dom_private_data,
     mut base: xmlNodePtr,
 ) {
-    if (*private_data).template_fragments.is_null() {
+    if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         return;
     }
     if zend_hash_num_elements((*private_data).template_fragments) > 0 as uint32_t {
         let mut current: xmlNodePtr = (*base).children as xmlNodePtr;
-        while !current.is_null() {
+        while php_zend_type_core::ptr_is_present(current.is_null()) {
             if (*current).type_0 as ::core::ffi::c_uint
                 == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -1569,7 +1569,7 @@ pub unsafe extern "C" fn php_dom_add_templated_content(
     mut template_node: *const xmlNode,
     mut fragment: xmlNodePtr,
 ) {
-    if (*private_data).template_fragments.is_null() {
+    if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         (*private_data).template_fragments = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -1661,7 +1661,7 @@ pub unsafe extern "C" fn php_dom_retrieve_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) -> xmlNodePtr {
-    if (*private_data).template_fragments.is_null() {
+    if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         return ::core::ptr::null_mut::<xmlNode>();
     }
     return zend_hash_index_find_ptr(
@@ -1679,9 +1679,9 @@ pub unsafe extern "C" fn php_dom_ensure_templated_content(
         private_data,
         template_node as *const xmlNode,
     );
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         result = xmlNewDocFragment((*template_node).doc as xmlDocPtr);
-        if !result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             (*result).parent = template_node as *mut _xmlNode;
             dom_add_element_ns_hook(private_data, template_node);
             php_dom_add_templated_content(
@@ -1698,13 +1698,13 @@ pub unsafe extern "C" fn php_dom_remove_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) {
-    if !(*private_data).template_fragments.is_null() {
+    if php_zend_type_core::ptr_is_present((*private_data).template_fragments.is_null()) {
         let mut zv: *mut zval = zend_hash_index_find(
             (*private_data).template_fragments,
             dom_mangle_pointer_for_key(template_node as *const ::core::ffi::c_void)
                 as zend_ulong,
         ) as *mut zval;
-        if !zv.is_null() {
+        if php_zend_type_core::ptr_is_present(zv.is_null()) {
             let mut node: xmlNodePtr = (*zv).value.ptr as xmlNodePtr;
             let mut bucket: *mut Bucket = zv as *mut Bucket;
             zend_hash_del_bucket((*private_data).template_fragments, bucket);
@@ -1716,7 +1716,7 @@ pub unsafe extern "C" fn php_dom_remove_templated_content(
 pub unsafe extern "C" fn php_dom_get_template_count(
     mut private_data: *const php_dom_private_data,
 ) -> uint32_t {
-    if !(*private_data).template_fragments.is_null() {
+    if php_zend_type_core::ptr_is_present((*private_data).template_fragments.is_null()) {
         return zend_hash_num_elements((*private_data).template_fragments)
     } else {
         return 0 as uint32_t

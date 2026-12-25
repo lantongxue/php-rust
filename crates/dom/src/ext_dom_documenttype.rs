@@ -1825,7 +1825,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1916,7 +1916,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1927,7 +1927,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -1965,7 +1965,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 16149848969199850203;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2005,7 +2005,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -2015,7 +2015,7 @@ unsafe extern "C" fn smart_str_trim_to_size_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc(
             (*str).s as *mut zend_string,
             (*(*str).s).len,
@@ -2029,7 +2029,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);
@@ -2095,11 +2095,11 @@ pub unsafe extern "C" fn dom_documenttype_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if dtdptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    let mut _s: *const ::core::ffi::c_char = if !(*dtdptr).name.is_null() {
+    let mut _s: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present((*dtdptr).name.is_null()) {
         (*dtdptr).name as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2120,7 +2120,7 @@ pub unsafe extern "C" fn dom_documenttype_entities_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if dtdptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2150,7 +2150,7 @@ pub unsafe extern "C" fn dom_documenttype_notations_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if dtdptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2180,11 +2180,11 @@ pub unsafe extern "C" fn dom_documenttype_public_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if dtdptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    if !(*dtdptr).ExternalID.is_null() {
+    if php_zend_type_core::ptr_is_present((*dtdptr).ExternalID.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*dtdptr).ExternalID
             as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = retval;
@@ -2209,11 +2209,11 @@ pub unsafe extern "C" fn dom_documenttype_system_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if dtdptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    if !(*dtdptr).SystemID.is_null() {
+    if php_zend_type_core::ptr_is_present((*dtdptr).SystemID.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*dtdptr).SystemID
             as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = retval;
@@ -2238,15 +2238,15 @@ pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if dtdptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
     let mut intsubset: xmlDtdPtr = ::core::ptr::null_mut::<xmlDtd>();
-    if !(*dtdptr).doc.is_null()
+    if php_zend_type_core::ptr_is_present((*dtdptr).doc.is_null())
         && {
             intsubset = xmlGetIntSubset((*dtdptr).doc);
-            !intsubset.is_null()
+            php_zend_type_core::ptr_is_present(intsubset.is_null())
         }
     {
         let mut ret_buf: smart_str = smart_str {
@@ -2254,11 +2254,11 @@ pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
             a: 0,
         };
         let mut cur: xmlNodePtr = (*intsubset).children as xmlNodePtr;
-        while !cur.is_null() {
+        while php_zend_type_core::ptr_is_present(cur.is_null()) {
             let mut buff: *mut xmlOutputBuffer = xmlAllocOutputBuffer(
                 ::core::ptr::null_mut::<xmlCharEncodingHandler>(),
             ) as *mut xmlOutputBuffer;
-            if !buff.is_null() {
+            if php_zend_type_core::ptr_is_present(buff.is_null()) {
                 xmlNodeDumpOutput(
                     buff as xmlOutputBufferPtr,
                     ::core::ptr::null_mut::<xmlDoc>(),
@@ -2278,7 +2278,7 @@ pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
             }
             cur = (*cur).next as xmlNodePtr;
         }
-        if !ret_buf.s.is_null() {
+        if php_zend_type_core::ptr_is_present(ret_buf.s.is_null()) {
             let mut __z: *mut zval = retval;
             let mut __s: *mut zend_string = smart_str_extract(&raw mut ret_buf);
             (*__z).value.str_0 = __s as *mut zend_string;

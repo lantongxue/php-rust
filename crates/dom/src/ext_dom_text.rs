@@ -1699,7 +1699,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1767,7 +1767,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1778,7 +1778,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -1804,7 +1804,7 @@ unsafe extern "C" fn zend_string_realloc(
 unsafe extern "C" fn php_dom_get_content_or_empty(
     mut node: *const xmlNode,
 ) -> *const xmlChar {
-    return if !(*node).content.is_null() {
+    return if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
         (*node).content
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar
@@ -1818,7 +1818,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 16149848969199850203;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -1858,7 +1858,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -1868,7 +1868,7 @@ unsafe extern "C" fn smart_str_trim_to_size_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc(
             (*str).s as *mut zend_string,
             (*(*str).s).len,
@@ -1882,7 +1882,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);
@@ -1945,7 +1945,7 @@ unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom
 unsafe extern "C" fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    return !document.is_null()
+    return php_zend_type_core::ptr_is_present(document.is_null())
         && (*document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
@@ -1975,13 +1975,13 @@ pub unsafe extern "C" fn zim_DOMText___construct(
         return;
     }
     nodep = xmlNewText(value as *mut xmlChar);
-    if nodep.is_null() {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     oldnode = dom_object_get_node(intern);
-    if !oldnode.is_null() {
+    if php_zend_type_core::ptr_is_present(oldnode.is_null()) {
         php_libxml_node_decrement_resource(intern as *mut php_libxml_node_object);
     }
     php_libxml_increment_node_ptr(
@@ -1996,7 +1996,7 @@ pub unsafe extern "C" fn dom_text_whole_text_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut node: xmlNodePtr = dom_object_get_node(obj);
-    if node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2004,7 +2004,7 @@ pub unsafe extern "C" fn dom_text_whole_text_read(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    while !(*node).prev.is_null()
+    while php_zend_type_core::ptr_is_present((*node).prev.is_null())
         && ((*(*node).prev).type_0 as ::core::ffi::c_uint
             == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             || (*(*node).prev).type_0 as ::core::ffi::c_uint
@@ -2012,13 +2012,13 @@ pub unsafe extern "C" fn dom_text_whole_text_read(
     {
         node = (*node).prev as xmlNodePtr;
     }
-    while !node.is_null()
+    while php_zend_type_core::ptr_is_present(node.is_null())
         && ((*node).type_0 as ::core::ffi::c_uint
             == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             || (*node).type_0 as ::core::ffi::c_uint
                 == XML_CDATA_SECTION_NODE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
-        if !(*node).content.is_null() {
+        if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
             smart_str_appends(
                 &raw mut str,
                 (*node).content as *const ::core::ffi::c_char,
@@ -2061,7 +2061,7 @@ pub unsafe extern "C" fn zim_DOMText_splitText(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2099,11 +2099,11 @@ pub unsafe extern "C" fn zim_DOMText_splitText(
     nnode = xmlNewDocText((*node).doc, second);
     xmlFree.expect("non-null function pointer")(first as *mut ::core::ffi::c_void);
     xmlFree.expect("non-null function pointer")(second as *mut ::core::ffi::c_void);
-    if nnode.is_null() {
+    if php_zend_type_core::ptr_is_absent(nnode.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
-    if !(*node).parent.is_null() {
+    if php_zend_type_core::ptr_is_present((*node).parent.is_null()) {
         (*nnode).type_0 = XML_ELEMENT_NODE;
         xmlAddNextSibling(node, nnode);
         (*nnode).type_0 = XML_TEXT_NODE;
@@ -2131,7 +2131,7 @@ pub unsafe extern "C" fn zim_DOMText_isWhitespaceInElementContent(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,

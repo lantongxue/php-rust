@@ -1450,7 +1450,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocumentType(
         return;
     }
     uri = xmlParseURI(name);
-    if !uri.is_null() && !(*uri).opaque.is_null() {
+    if php_zend_type_core::ptr_is_present(uri.is_null()) && php_zend_type_core::ptr_is_present((*uri).opaque.is_null()) {
         localname = xmlStrdup((*uri).opaque as *mut xmlChar);
         if !xmlStrchr(localname, ':' as i32 as xmlChar).is_null() {
             php_dom_throw_error(NAMESPACE_ERR, true_0 != 0);
@@ -1465,7 +1465,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocumentType(
     } else {
         localname = xmlStrdup(name as *mut xmlChar);
     }
-    if !uri.is_null() {
+    if php_zend_type_core::ptr_is_present(uri.is_null()) {
         xmlFreeURI(uri);
     }
     doctype = xmlCreateIntSubset(
@@ -1475,7 +1475,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocumentType(
         pch2,
     ) as *mut xmlDtd;
     xmlFree.expect("non-null function pointer")(localname as *mut ::core::ffi::c_void);
-    if doctype.is_null() {
+    if php_zend_type_core::ptr_is_absent(doctype.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
@@ -1535,7 +1535,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocumentType(
             ::core::ptr::null_mut::<xmlChar>()
         },
     );
-    if doctype.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(doctype.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
@@ -1585,9 +1585,9 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
     {
         return;
     }
-    if !node.is_null() {
+    if php_zend_type_core::ptr_is_present(node.is_null()) {
         doctobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-        if (*doctobj).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*doctobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1606,7 +1606,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
             );
             return;
         }
-        if !(*doctype).doc.is_null() {
+        if php_zend_type_core::ptr_is_present((*doctype).doc.is_null()) {
             php_dom_throw_error(WRONG_DOCUMENT_ERR, true_0 != 0);
             return;
         }
@@ -1628,17 +1628,17 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
                     uri as *mut xmlChar,
                     prefix as *mut xmlChar,
                 );
-                nsptr.is_null()
+                php_zend_type_core::ptr_is_absent(nsptr.is_null())
             }
         {
             errorcode = NAMESPACE_ERR as ::core::ffi::c_int;
         }
     }
-    if !prefix.is_null() {
+    if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
     }
     if errorcode != 0 as ::core::ffi::c_int {
-        if !localname.is_null() {
+        if php_zend_type_core::ptr_is_present(localname.is_null()) {
             xmlFree
                 .expect(
                     "non-null function pointer",
@@ -1648,8 +1648,8 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
         return;
     }
     docp = xmlNewDoc(::core::ptr::null::<xmlChar>()) as *mut xmlDoc;
-    if docp.is_null() {
-        if !localname.is_null() {
+    if php_zend_type_core::ptr_is_absent(docp.is_null()) {
+        if php_zend_type_core::ptr_is_present(localname.is_null()) {
             xmlFree
                 .expect(
                     "non-null function pointer",
@@ -1658,22 +1658,22 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
-    if !doctype.is_null() {
+    if php_zend_type_core::ptr_is_present(doctype.is_null()) {
         (*docp).intSubset = doctype as *mut _xmlDtd;
         (*doctype).parent = docp as *mut _xmlDoc;
         (*doctype).doc = docp as *mut _xmlDoc;
         (*docp).children = doctype as xmlNodePtr as *mut _xmlNode;
         (*docp).last = doctype as xmlNodePtr as *mut _xmlNode;
     }
-    if !localname.is_null() {
+    if php_zend_type_core::ptr_is_present(localname.is_null()) {
         nodep = xmlNewDocNode(
             docp as xmlDocPtr,
             nsptr,
             localname as *mut xmlChar,
             ::core::ptr::null::<xmlChar>(),
         ) as *mut xmlNode;
-        if nodep.is_null() {
-            if !doctype.is_null() {
+        if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
+            if php_zend_type_core::ptr_is_present(doctype.is_null()) {
                 (*docp).intSubset = ::core::ptr::null_mut::<_xmlDtd>();
                 (*doctype).parent = ::core::ptr::null_mut::<_xmlDoc>();
                 (*doctype).doc = ::core::ptr::null_mut::<_xmlDoc>();
@@ -1698,7 +1698,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
         return_value,
         ::core::ptr::null_mut::<dom_object>(),
     );
-    if !doctobj.is_null() {
+    if php_zend_type_core::ptr_is_present(doctobj.is_null()) {
         (*doctobj).document = (*((*((*docp)._private as *mut php_libxml_node_ptr))
             ._private as *mut dom_object))
             .document;
@@ -1732,9 +1732,9 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
     {
         return;
     }
-    if !dtd.is_null() {
+    if php_zend_type_core::ptr_is_present(dtd.is_null()) {
         doctobj = php_dom_obj_from_obj((*dtd).value.obj as *mut zend_object);
-        if (*doctobj).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*doctobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1754,7 +1754,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
     document = xmlNewDoc(
         b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     );
-    if document.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block = 10242585452487516661;
     } else {
         (*document).encoding = xmlStrdup(
@@ -1783,7 +1783,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
                     localname,
                     ::core::ptr::null::<xmlChar>(),
                 );
-                if element.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(element.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 10242585452487516661;
                 } else {
                     xmlFree
@@ -1819,13 +1819,13 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
                 (*(*intern).document).private_data = php_dom_libxml_private_data_header(
                     private_data,
                 ) as *mut php_libxml_private_data_header;
-                if !doctype.is_null() {
+                if php_zend_type_core::ptr_is_present(doctype.is_null()) {
                     php_dom_adopt_node(doctype as xmlNodePtr, intern, document);
                     xmlAddChild(document as xmlNodePtr, doctype as xmlNodePtr);
                     (*doctype).doc = document as *mut _xmlDoc;
                     (*document).intSubset = doctype as *mut _xmlDtd;
                 }
-                if !element.is_null() {
+                if php_zend_type_core::ptr_is_present(element.is_null()) {
                     xmlAddChild(document as xmlNodePtr, element);
                 }
                 return;
@@ -1862,7 +1862,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createHTMLDocument(
         return;
     }
     let mut doc: xmlDocPtr = php_dom_create_html_doc();
-    if doc.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
@@ -1897,7 +1897,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createHTMLDocument(
     );
     xmlAddChild(html_element, head_element);
     let mut title_element: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if !title.is_null() {
+    if php_zend_type_core::ptr_is_present(title.is_null()) {
         title_element = xmlNewDocRawNode(
             doc,
             html_ns,
@@ -1913,8 +1913,8 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createHTMLDocument(
         ::core::ptr::null::<xmlChar>(),
     );
     xmlAddChild(html_element, body_element);
-    if (dtd.is_null() || html_element.is_null() || head_element.is_null()
-        || !title.is_null() && title_element.is_null() || body_element.is_null())
+    if (php_zend_type_core::ptr_is_absent(dtd.is_null()) || php_zend_type_core::ptr_is_absent(html_element.is_null()) || php_zend_type_core::ptr_is_absent(head_element.is_null())
+        || php_zend_type_core::ptr_is_present(title.is_null()) && php_zend_type_core::ptr_is_absent(title_element.is_null()) || php_zend_type_core::ptr_is_absent(body_element.is_null()))
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);

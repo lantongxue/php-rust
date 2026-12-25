@@ -1623,7 +1623,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1667,11 +1667,11 @@ pub unsafe extern "C" fn dom_notation_public_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    if !(*nodep).ExternalID.is_null() {
+    if php_zend_type_core::ptr_is_present((*nodep).ExternalID.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*nodep).ExternalID
             as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = retval;
@@ -1696,11 +1696,11 @@ pub unsafe extern "C" fn dom_notation_system_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    if !(*nodep).SystemID.is_null() {
+    if php_zend_type_core::ptr_is_present((*nodep).SystemID.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*nodep).SystemID
             as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = retval;

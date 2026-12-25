@@ -180,6 +180,7 @@ version = "0.1.0"
 name = "php-c2rust-dom"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 

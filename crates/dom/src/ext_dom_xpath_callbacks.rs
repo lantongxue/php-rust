@@ -1998,10 +1998,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         >();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2019,11 +2019,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -2033,10 +2033,10 @@ unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
     }
 }
@@ -2484,7 +2484,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2554,7 +2554,7 @@ unsafe extern "C" fn zend_hash_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add_new(ht, key, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_ptr(
@@ -2563,7 +2563,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -2573,7 +2573,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_get_gc_buffer_add_obj(
@@ -2625,7 +2625,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -2662,10 +2662,10 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
 unsafe extern "C" fn php_dom_follow_spec_node(mut node: *const xmlNode) -> bool {
     let mut _private: *mut php_libxml_node_ptr = (*node)._private
         as *mut php_libxml_node_ptr;
-    if !_private.is_null() {
+    if php_zend_type_core::ptr_is_present(_private.is_null()) {
         let mut object_private: *mut php_libxml_node_object = (*_private)._private
             as *mut php_libxml_node_object;
-        if !(*object_private).document.is_null() {
+        if php_zend_type_core::ptr_is_present((*object_private).document.is_null()) {
             return php_dom_follow_spec_doc_ref((*object_private).document);
         }
     }
@@ -2680,7 +2680,7 @@ unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom
 unsafe extern "C" fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
-    return !document.is_null()
+    return php_zend_type_core::ptr_is_present(document.is_null())
         && (*document).class_type() as ::core::ffi::c_int
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
@@ -2720,7 +2720,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_ctor(
 pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_node_list(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
-    if !(*registry).node_list.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).node_list.is_null()) {
         zend_hash_destroy((*registry).node_list);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -2818,13 +2818,13 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_argument_stack(
 pub unsafe extern "C" fn php_dom_xpath_callbacks_dtor(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
-    if !(*registry).php_ns.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).php_ns.is_null()) {
         let mut php_ns: *mut php_dom_xpath_callback_ns = (*registry).php_ns;
         (*registry).php_ns = ::core::ptr::null_mut::<php_dom_xpath_callback_ns>();
         php_dom_xpath_callback_ns_dtor(php_ns);
         _efree(php_ns as *mut ::core::ffi::c_void);
     }
-    if !(*registry).namespaces.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).namespaces.is_null()) {
         let mut namespaces: *mut HashTable = (*registry).namespaces;
         (*registry).namespaces = ::core::ptr::null_mut::<HashTable>();
         let mut ns: *mut php_dom_xpath_callback_ns = ::core::ptr::null_mut::<
@@ -2973,10 +2973,10 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
     mut registry: *mut php_dom_xpath_callbacks,
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
-    if !(*registry).php_ns.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).php_ns.is_null()) {
         php_dom_xpath_callback_ns_get_gc((*registry).php_ns, gc_buffer);
     }
-    if !(*registry).namespaces.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).namespaces.is_null()) {
         let mut ns: *mut php_dom_xpath_callback_ns = ::core::ptr::null_mut::<
             php_dom_xpath_callback_ns,
         >();
@@ -3013,11 +3013,11 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc_for_whole_object(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    if !(*registry).php_ns.is_null() || !(*registry).namespaces.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).php_ns.is_null()) || php_zend_type_core::ptr_is_present((*registry).namespaces.is_null()) {
         let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
         php_dom_xpath_callbacks_get_gc(registry, gc_buffer);
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
-        if (*object).properties.is_null()
+        if php_zend_type_core::ptr_is_absent((*object).properties.is_null())
             && (*(*object).ce).default_properties_count == 0 as ::core::ffi::c_int
         {
             return ::core::ptr::null_mut::<HashTable>()
@@ -3089,7 +3089,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_delayed_lib_registration(
     mut ctxt: *mut ::core::ffi::c_void,
     mut register_func: php_dom_xpath_callbacks_register_func_ctx,
 ) {
-    if !(*registry).namespaces.is_null() {
+    if php_zend_type_core::ptr_is_present((*registry).namespaces.is_null()) {
         let mut namespace: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut ns: *mut php_dom_xpath_callback_ns = ::core::ptr::null_mut::<
             php_dom_xpath_callback_ns,
@@ -3162,7 +3162,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if !callable_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(callable_ht.is_null()) {
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut __ht: *const HashTable = callable_ht;
         let mut __h: zend_ulong = 0;
@@ -3363,7 +3363,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
                 zend_fcc_addref(fcc);
                 registered_value.value.ptr = fcc as *mut ::core::ffi::c_void;
                 registered_value.u1.type_info = IS_PTR as uint32_t;
-                if key.is_null() {
+                if php_zend_type_core::ptr_is_absent(key.is_null()) {
                     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<
                         zend_string,
                     >();
@@ -3371,7 +3371,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
                         entry as *mut zval,
                         &raw mut tmp_str,
                     );
-                    if !str.is_null()
+                    if php_zend_type_core::ptr_is_present(str.is_null())
                         && php_dom_xpath_is_callback_name_valid_and_throw(
                             str,
                             name_validation,
@@ -3422,7 +3422,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
             _count = _count.wrapping_sub(1);
         }
         (*ns).mode = PHP_DOM_REG_FUNC_MODE_SET;
-    } else if !name.is_null() {
+    } else if php_zend_type_core::ptr_is_present(name.is_null()) {
         if !php_dom_xpath_is_callback_name_valid(name, name_validation) {
             zend_argument_value_error(
                 1 as uint32_t,
@@ -3619,8 +3619,8 @@ unsafe extern "C" fn php_dom_xpath_callbacks_ensure_ns(
     mut registry: *mut php_dom_xpath_callbacks,
     mut ns: *mut zend_string,
 ) -> *mut php_dom_xpath_callback_ns {
-    if ns.is_null() {
-        if (*registry).php_ns.is_null() {
+    if php_zend_type_core::ptr_is_absent(ns.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*registry).php_ns.is_null()) {
             (*registry).php_ns = (if 0 != 0 {
                 if ::core::mem::size_of::<php_dom_xpath_callback_ns>() as usize
                     <= 8 as usize
@@ -3760,7 +3760,7 @@ unsafe extern "C" fn php_dom_xpath_callbacks_ensure_ns(
         }
         return (*registry).php_ns;
     } else {
-        if (*registry).namespaces.is_null() {
+        if php_zend_type_core::ptr_is_absent((*registry).namespaces.is_null()) {
             (*registry).namespaces = if 0 != 0 {
                 if 1 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
@@ -3775,7 +3775,7 @@ unsafe extern "C" fn php_dom_xpath_callbacks_ensure_ns(
             (*registry).namespaces,
             ns as *mut zend_string,
         ) as *mut php_dom_xpath_callback_ns;
-        if namespace.is_null() {
+        if php_zend_type_core::ptr_is_absent(namespace.is_null()) {
             namespace = (if 0 != 0 {
                 if ::core::mem::size_of::<php_dom_xpath_callback_ns>() as usize
                     <= 8 as usize
@@ -4177,7 +4177,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
                     == PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET as ::core::ffi::c_int
                         as ::core::ffi::c_uint
                 {
-                    if !(*obj).nodesetval.is_null()
+                    if php_zend_type_core::ptr_is_present((*obj).nodesetval.is_null())
                         && (*(*obj).nodesetval).nodeNr > 0 as ::core::ffi::c_int
                     {
                         let mut __arr: *mut zend_array = if 0 != 0 {
@@ -4280,14 +4280,14 @@ unsafe extern "C" fn php_dom_xpath_callback_cleanup_args(
     mut params: *mut zval,
     mut param_count: uint32_t,
 ) {
-    if !params.is_null() {
+    if php_zend_type_core::ptr_is_present(params.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < param_count {
             let mut param: *mut zval = params.offset(i as isize) as *mut zval;
             if zval_get_type(param) as ::core::ffi::c_int == IS_OBJECT
                 || zval_get_type(param) as ::core::ffi::c_int == IS_ARRAY
             {
-                if (*xpath_callbacks).node_list.is_null() {
+                if php_zend_type_core::ptr_is_absent((*xpath_callbacks).node_list.is_null()) {
                     (*xpath_callbacks).node_list = if 0 != 0 {
                         if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t
                         {
@@ -4325,7 +4325,7 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (ns.is_null()
+    if (php_zend_type_core::ptr_is_absent(ns.is_null())
         || (*ns).mode as ::core::ffi::c_uint
             == PHP_DOM_REG_FUNC_MODE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4374,7 +4374,7 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
             fci.function_name.value.str_0 as *mut zend_string,
             false_0 != 0,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -4385,7 +4385,7 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
             function_name,
             function_name_length,
         ) as *mut zval;
-        if !fcc_wrapper.is_null() {
+        if php_zend_type_core::ptr_is_present(fcc_wrapper.is_null()) {
             zend_call_known_fcc(
                 (*fcc_wrapper).value.ptr as *const zend_fcall_info_cache,
                 &raw mut callback_retval,
@@ -4414,7 +4414,7 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
         {
             let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
             let mut obj: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-            if (*xpath_callbacks).node_list.is_null() {
+            if php_zend_type_core::ptr_is_absent((*xpath_callbacks).node_list.is_null()) {
                 (*xpath_callbacks).node_list = if 0 != 0 {
                     if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                         _zend_new_array_0()
@@ -4506,7 +4506,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
             proxy_factory,
         );
         obj = valuePop(ctxt);
-        if (*obj).stringval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*obj).stringval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_type_error(
                 b"Handler name must be a string\0" as *const u8
                     as *const ::core::ffi::c_char,

@@ -1187,7 +1187,7 @@ unsafe extern "C" fn dom_html5_serialize_comment(
     {
         return FAILURE;
     }
-    if !(*node).content.is_null() {
+    if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
         if ((*ctx)
             .write_string
             .expect(
@@ -1249,7 +1249,7 @@ unsafe extern "C" fn dom_html5_serialize_processing_instruction(
     {
         return FAILURE;
     }
-    if !(*node).content.is_null() {
+    if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
         if ((*ctx)
             .write_string
             .expect(
@@ -1496,11 +1496,11 @@ unsafe extern "C" fn dom_html5_serialize_text_node(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
-    if (*node).content.is_null() {
+    if php_zend_type_core::ptr_is_absent((*node).content.is_null()) {
         return SUCCESS;
     }
     let mut parent: *const xmlNode = (*node).parent;
-    if !parent.is_null()
+    if php_zend_type_core::ptr_is_present(parent.is_null())
         && (*parent).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_dom_ns_is_fast(parent, php_dom_ns_is_html_magic_token)
@@ -1572,7 +1572,7 @@ unsafe extern "C" fn dom_html5_serialize_element_tag_name(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
-    if !(*node).ns.is_null() && !(*(*node).ns).prefix.is_null()
+    if php_zend_type_core::ptr_is_present((*node).ns.is_null()) && !(*(*node).ns).prefix.is_null()
         && !(php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
             as ::core::ffi::c_int != 0
             || php_dom_ns_is_fast(node, php_dom_ns_is_mathml_magic_token)
@@ -1636,7 +1636,7 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
         return FAILURE;
     }
     let mut attr: *const xmlAttr = (*node).properties;
-    while !attr.is_null() {
+    while php_zend_type_core::ptr_is_present(attr.is_null()) {
         if ((*ctx)
             .write_string_len
             .expect(
@@ -1650,7 +1650,7 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
         {
             return FAILURE;
         }
-        if (*attr).ns.is_null() {
+        if php_zend_type_core::ptr_is_absent((*attr).ns.is_null()) {
             if ((*ctx)
                 .write_string
                 .expect(
@@ -1826,11 +1826,11 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
             return FAILURE;
         }
         let mut child: xmlNodePtr = (*attr).children as xmlNodePtr;
-        while !child.is_null() {
+        while php_zend_type_core::ptr_is_present(child.is_null()) {
             if (*child).type_0 as ::core::ffi::c_uint
                 == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                if !(*child).content.is_null() {
+                if php_zend_type_core::ptr_is_present((*child).content.is_null()) {
                     if (dom_html5_escape_string(
                         ctx,
                         (*child).content as *const ::core::ffi::c_char,
@@ -2065,7 +2065,7 @@ unsafe extern "C" fn dom_html5_serialize_node(
     mut node: *const xmlNode,
     mut bound: *const xmlNode,
 ) -> zend_result {
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         match (*node).type_0 as ::core::ffi::c_uint {
             14 => {
                 if (dom_html5_serialize_doctype(ctx, node as *const xmlDtd)
@@ -2120,7 +2120,7 @@ unsafe extern "C" fn dom_html5_serialize_node(
                         node,
                     ) as *const xmlNode;
                 }
-                if !children.is_null() {
+                if php_zend_type_core::ptr_is_present(children.is_null()) {
                     if !dom_html5_serializes_as_void(node) {
                         node = children;
                         continue;
@@ -2133,7 +2133,7 @@ unsafe extern "C" fn dom_html5_serialize_node(
                 }
             }
             11 => {
-                if !(*node).children.is_null() {
+                if php_zend_type_core::ptr_is_present((*node).children.is_null()) {
                     node = (*node).children;
                     continue;
                 }
@@ -2148,7 +2148,7 @@ unsafe extern "C" fn dom_html5_serialize_node(
             }
             _ => {}
         }
-        if !(*node).next.is_null() {
+        if php_zend_type_core::ptr_is_present((*node).next.is_null()) {
             node = (*node).next;
         } else {
             loop {
@@ -2166,7 +2166,7 @@ unsafe extern "C" fn dom_html5_serialize_node(
                         return FAILURE;
                     }
                 }
-                if !(*node).next.is_null() {
+                if php_zend_type_core::ptr_is_present((*node).next.is_null()) {
                     break;
                 }
             }
@@ -2201,7 +2201,7 @@ pub unsafe extern "C" fn dom_html5_serialize(
         (*ctx).private_data,
         node,
     );
-    if children.is_null() {
+    if php_zend_type_core::ptr_is_absent(children.is_null()) {
         children = (*node).children as xmlNodePtr;
     }
     return dom_html5_serialize_node(ctx, children as *const xmlNode, node);
@@ -2219,7 +2219,7 @@ pub unsafe extern "C" fn dom_html5_serialize_outer(
             == XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         node = (*node).children;
-        if node.is_null() {
+        if php_zend_type_core::ptr_is_absent(node.is_null()) {
             return SUCCESS;
         }
         return dom_html5_serialize_node(ctx, node, (*node).parent);
