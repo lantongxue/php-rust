@@ -1229,7 +1229,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -1569,7 +1569,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1745,7 +1745,7 @@ pub unsafe extern "C" fn zif_textdomain(
         }
         return;
     }
-    if !domain.is_null() {
+    if php_zend_type_core::ptr_is_present(domain.is_null()) {
         if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -2388,12 +2388,12 @@ pub unsafe extern "C" fn zif_bindtextdomain(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if dir.is_null() {
+    if php_zend_type_core::ptr_is_absent(dir.is_null()) {
         btd_result = bindtextdomain(
             &raw mut (*domain).val as *mut ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
         );
-        if btd_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(btd_result.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -3250,13 +3250,13 @@ pub unsafe extern "C" fn zif_bind_textdomain_codeset(
     }
     retval = bind_textdomain_codeset(
         &raw mut (*domain).val as *mut ::core::ffi::c_char,
-        if !codeset.is_null() {
+        if php_zend_type_core::ptr_is_present(codeset.is_null()) {
             &raw mut (*codeset).val as *mut ::core::ffi::c_char
         } else {
             ::core::ptr::null_mut::<::core::ffi::c_char>()
         },
     );
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

@@ -158,6 +158,7 @@ dependencies = [
 name = "php-c2rust-calendar"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-calendar-algorithms",
 ]
 
@@ -190,6 +191,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-dl-test"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-dom"
@@ -317,6 +321,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-gettext"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-gmp"
@@ -518,6 +525,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-posix"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-random"
@@ -561,6 +571,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-shmop"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-simplexml"
@@ -572,6 +585,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-skeleton"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-snmp"
@@ -598,6 +614,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-sodium"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-spl"
@@ -631,6 +650,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-sysvmsg"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-sysvsem"
@@ -639,6 +661,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-sysvshm"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-tidy"
@@ -651,6 +676,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-tokenizer"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-uri"

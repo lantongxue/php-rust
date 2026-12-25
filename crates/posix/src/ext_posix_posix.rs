@@ -2161,7 +2161,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2179,7 +2179,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -2200,7 +2200,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2557,7 +2557,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3463,7 +3463,7 @@ pub unsafe extern "C" fn zif_posix_getlogin(
         return;
     }
     p = getlogin();
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3990,7 +3990,7 @@ unsafe extern "C" fn php_posix_stream_get_fd(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return FAILURE;
     }
     let mut fd: php_socket_t = -(1 as php_socket_t);
@@ -4138,7 +4138,7 @@ pub unsafe extern "C" fn zif_posix_ttyname(
         }
     }
     p = ttyname(fd as ::core::ffi::c_int);
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -4278,7 +4278,7 @@ pub unsafe extern "C" fn zif_posix_getcwd(
         return;
     }
     p = getcwd(&raw mut buffer as *mut ::core::ffi::c_char, 4096 as size_t);
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -4663,7 +4663,7 @@ unsafe extern "C" fn php_posix_group_to_array(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_real_init_packed(array_members.value.arr as *mut HashTable);
-    if !(*g).gr_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*g).gr_name.is_null()) {
         add_assoc_string(
             array_group,
             b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4675,7 +4675,7 @@ unsafe extern "C" fn php_posix_group_to_array(
             b"name\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*g).gr_passwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*g).gr_passwd.is_null()) {
         add_assoc_string(
             array_group,
             b"passwd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4705,7 +4705,7 @@ unsafe extern "C" fn php_posix_group_to_array(
             entry as *const ::core::ffi::c_void,
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         );
-        if gr_mem.is_null() {
+        if php_zend_type_core::ptr_is_absent(gr_mem.is_null()) {
             break;
         }
         add_next_index_string(&raw mut array_members, gr_mem);
@@ -4848,7 +4848,7 @@ pub unsafe extern "C" fn zif_posix_access(
         return;
     }
     path = expand_filepath(filename, ::core::ptr::null_mut::<::core::ffi::c_char>());
-    if path.is_null() {
+    if php_zend_type_core::ptr_is_absent(path.is_null()) {
         posix_globals.last_error = EIO;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -4988,7 +4988,7 @@ pub unsafe extern "C" fn zif_posix_eaccess(
         return;
     }
     path = expand_filepath(filename, ::core::ptr::null_mut::<::core::ffi::c_char>());
-    if path.is_null() {
+    if php_zend_type_core::ptr_is_absent(path.is_null()) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -5087,7 +5087,7 @@ pub unsafe extern "C" fn zif_posix_getgrnam(
         return;
     }
     g = getgrnam(name);
-    if g.is_null() {
+    if php_zend_type_core::ptr_is_absent(g.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5183,7 +5183,7 @@ pub unsafe extern "C" fn zif_posix_getgrgid(
         return;
     }
     g = getgrgid(gid as __gid_t);
-    if g.is_null() {
+    if php_zend_type_core::ptr_is_absent(g.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5206,7 +5206,7 @@ unsafe extern "C" fn php_posix_passwd_to_array(
     mut pw: *mut passwd,
     mut return_value: *mut zval,
 ) {
-    if !(*pw).pw_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*pw).pw_name.is_null()) {
         add_assoc_string(
             return_value,
             b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5218,7 +5218,7 @@ unsafe extern "C" fn php_posix_passwd_to_array(
             b"name\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*pw).pw_passwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*pw).pw_passwd.is_null()) {
         add_assoc_string(
             return_value,
             b"passwd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5240,7 +5240,7 @@ unsafe extern "C" fn php_posix_passwd_to_array(
         b"gid\0" as *const u8 as *const ::core::ffi::c_char,
         (*pw).pw_gid as zend_long,
     );
-    if !(*pw).pw_gecos.is_null() {
+    if php_zend_type_core::ptr_is_present((*pw).pw_gecos.is_null()) {
         add_assoc_string(
             return_value,
             b"gecos\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5252,7 +5252,7 @@ unsafe extern "C" fn php_posix_passwd_to_array(
             b"gecos\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*pw).pw_dir.is_null() {
+    if php_zend_type_core::ptr_is_present((*pw).pw_dir.is_null()) {
         add_assoc_string(
             return_value,
             b"dir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5264,7 +5264,7 @@ unsafe extern "C" fn php_posix_passwd_to_array(
             b"dir\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*pw).pw_shell.is_null() {
+    if php_zend_type_core::ptr_is_present((*pw).pw_shell.is_null()) {
         add_assoc_string(
             return_value,
             b"shell\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5357,7 +5357,7 @@ pub unsafe extern "C" fn zif_posix_getpwnam(
         return;
     }
     pw = getpwnam(name);
-    if pw.is_null() {
+    if php_zend_type_core::ptr_is_absent(pw.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5453,7 +5453,7 @@ pub unsafe extern "C" fn zif_posix_getpwuid(
         return;
     }
     pw = getpwuid(uid as __uid_t);
-    if pw.is_null() {
+    if php_zend_type_core::ptr_is_absent(pw.is_null()) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5675,7 +5675,7 @@ pub unsafe extern "C" fn zif_posix_getrlimit(
         (*__z_0).value.arr = __arr_0 as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
         l = &raw const limits as *const limitlist as *const limitlist;
-        while !(*l).name.is_null() {
+        while php_zend_type_core::ptr_is_present((*l).name.is_null()) {
             if posix_addlimit((*l).limit, (*l).name, return_value) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
             {

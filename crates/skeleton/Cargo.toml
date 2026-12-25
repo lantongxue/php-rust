@@ -15,3 +15,6 @@ license = "PHP-3.01"
 name = "skeleton"
 crate-type = ["cdylib"]
 path = "src/lib.rs"
+
+[dependencies]
+php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60

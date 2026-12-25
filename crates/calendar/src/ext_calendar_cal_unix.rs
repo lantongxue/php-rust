@@ -1000,7 +1000,7 @@ pub unsafe extern "C" fn zif_unixtojd(
         return;
     }
     ta = localtime_r(&raw mut ts, &raw mut tmbuf);
-    if ta.is_null() {
+    if php_zend_type_core::ptr_is_absent(ta.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

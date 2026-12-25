@@ -1012,7 +1012,7 @@ unsafe extern "C" fn _cal_easter(
         let mut res: *mut tm = ::core::ptr::null_mut::<tm>();
         time(&raw mut a);
         res = localtime_r(&raw mut a, &raw mut b);
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             year = 1900 as zend_long;
         } else {
             year = (1900 as ::core::ffi::c_int + b.tm_year) as zend_long;

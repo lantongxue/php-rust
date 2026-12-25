@@ -2503,7 +2503,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2567,7 +2567,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 static mut sodium_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn sodium_remove_param_values_from_backtrace(
         false_0 != 0,
         &raw mut rv,
     );
-    if !trace.is_null() && zval_get_type(trace) as ::core::ffi::c_int == IS_ARRAY {
+    if php_zend_type_core::ptr_is_present(trace.is_null()) && zval_get_type(trace) as ::core::ffi::c_int == IS_ARRAY {
         let mut frame: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut __ht: *const HashTable = (*trace).value.arr;
         let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -2694,7 +2694,7 @@ unsafe extern "C" fn sodium_remove_param_values_from_backtrace(
                         *zend_known_strings
                             .offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
                     ) as *mut zval;
-                    if !args.is_null() {
+                    if php_zend_type_core::ptr_is_present(args.is_null()) {
                         zval_ptr_dtor(args as *mut zval);
                         let mut __z: *mut zval = args;
                         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array

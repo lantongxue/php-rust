@@ -1547,7 +1547,7 @@ unsafe extern "C" fn sysvshm_get_constructor(
 }
 unsafe extern "C" fn sysvshm_free_obj(mut object: *mut zend_object) {
     let mut sysvshm: *mut sysvshm_shm = sysvshm_from_obj(object);
-    if !(*sysvshm).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*sysvshm).ptr.is_null()) {
         shmdt((*sysvshm).ptr as *mut ::core::ffi::c_void);
     }
     zend_object_std_dtor(&raw mut (*sysvshm).std);
@@ -1841,7 +1841,7 @@ pub unsafe extern "C" fn zif_shm_detach(
         return;
     }
     shm_list_ptr = sysvshm_from_obj((*shm_id).value.obj as *mut zend_object);
-    if (*shm_list_ptr).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Shared memory block has already been destroyed\0" as *const u8
@@ -1871,7 +1871,7 @@ pub unsafe extern "C" fn zif_shm_remove(
         return;
     }
     shm_list_ptr = sysvshm_from_obj((*shm_id).value.obj as *mut zend_object);
-    if (*shm_list_ptr).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Shared memory block has already been destroyed\0" as *const u8
@@ -1928,7 +1928,7 @@ pub unsafe extern "C" fn zif_shm_put_var(
         return;
     }
     shm_list_ptr = sysvshm_from_obj((*shm_id).value.obj as *mut zend_object);
-    if (*shm_list_ptr).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Shared memory block has already been destroyed\0" as *const u8
@@ -1939,7 +1939,7 @@ pub unsafe extern "C" fn zif_shm_put_var(
     var_hash = php_var_serialize_init();
     php_var_serialize(&raw mut shm_var, arg_var, &raw mut var_hash);
     php_var_serialize_destroy(var_hash);
-    if (*shm_list_ptr).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         smart_str_free(&raw mut shm_var);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1948,7 +1948,7 @@ pub unsafe extern "C" fn zif_shm_put_var(
         );
         return;
     }
-    if shm_var.s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(shm_var.s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut ret: bool = php_put_shm_data((*shm_list_ptr).ptr, shm_key, shm_var.s);
@@ -1991,7 +1991,7 @@ pub unsafe extern "C" fn zif_shm_get_var(
         return;
     }
     shm_list_ptr = sysvshm_from_obj((*shm_id).value.obj as *mut zend_object);
-    if (*shm_list_ptr).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Shared memory block has already been destroyed\0" as *const u8
@@ -2057,7 +2057,7 @@ pub unsafe extern "C" fn zif_shm_has_var(
         return;
     }
     shm_list_ptr = sysvshm_from_obj((*shm_id).value.obj as *mut zend_object);
-    if (*shm_list_ptr).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Shared memory block has already been destroyed\0" as *const u8
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn zif_shm_remove_var(
         return;
     }
     shm_list_ptr = sysvshm_from_obj((*shm_id).value.obj as *mut zend_object);
-    if (*shm_list_ptr).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Shared memory block has already been destroyed\0" as *const u8
@@ -2420,7 +2420,7 @@ unsafe extern "C" fn register_class_SysvSharedMemory() -> *mut zend_class_entry 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }

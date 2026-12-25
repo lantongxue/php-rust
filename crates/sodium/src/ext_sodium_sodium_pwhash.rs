@@ -1430,7 +1430,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1524,7 +1524,7 @@ unsafe extern "C" fn get_options(
     let mut opt: *mut zval = ::core::ptr::null_mut::<zval>();
     *opslimit = PHP_SODIUM_PWHASH_OPSLIMIT as size_t;
     *memlimit = (PHP_SODIUM_PWHASH_MEMLIMIT << 10 as ::core::ffi::c_int) as size_t;
-    if options.is_null() {
+    if php_zend_type_core::ptr_is_absent(options.is_null()) {
         return SUCCESS as ::core::ffi::c_int;
     }
     opt = zend_hash_str_find(
@@ -1532,7 +1532,7 @@ unsafe extern "C" fn get_options(
         b"memory_cost\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"memory_cost\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !opt.is_null() {
+    if php_zend_type_core::ptr_is_present(opt.is_null()) {
         let mut smemlimit: zend_long = zval_get_long(opt);
         if smemlimit < 0 as zend_long
             || smemlimit
@@ -1561,7 +1561,7 @@ unsafe extern "C" fn get_options(
         b"time_cost\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"time_cost\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !opt.is_null() {
+    if php_zend_type_core::ptr_is_present(opt.is_null()) {
         *opslimit = zval_get_long(opt) as size_t;
         if *opslimit < crypto_pwhash_OPSLIMIT_MIN as size_t
             || *opslimit > crypto_pwhash_OPSLIMIT_MAX as size_t
@@ -1578,7 +1578,7 @@ unsafe extern "C" fn get_options(
         b"threads\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"threads\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !opt.is_null() && zval_get_long(opt) != 1 as zend_long {
+    if php_zend_type_core::ptr_is_present(opt.is_null()) && zval_get_long(opt) != 1 as zend_long {
         zend_value_error(
             b"A thread value other than 1 is not supported by this implementation\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -1672,7 +1672,7 @@ unsafe extern "C" fn php_sodium_argon2_get_info(
     let mut threads: zend_long = 1 as zend_long;
     let mut memory_cost: zend_long = PHP_SODIUM_PWHASH_MEMLIMIT as zend_long;
     let mut time_cost: zend_long = PHP_SODIUM_PWHASH_OPSLIMIT as zend_long;
-    if hash.is_null()
+    if php_zend_type_core::ptr_is_absent(hash.is_null())
         || (*hash).len < ::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize
     {
         return FAILURE as ::core::ffi::c_int;
