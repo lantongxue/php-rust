@@ -71,13 +71,13 @@ unsafe extern "C" fn lexbor_diyfp_2d(mut v: lexbor_diyfp_t) -> ::core::ffi::c_do
         return 0.0f64;
     }
     while exp > LEXBOR_DBL_EXPONENT_DENORMAL
-        && significand & LEXBOR_DBL_HIDDEN_BIT == 0 as uint64_t
+        && php_zend_type_core::flags_are_clear(significand, LEXBOR_DBL_HIDDEN_BIT)
     {
         significand <<= 1 as ::core::ffi::c_int;
         exp -= 1;
     }
     if exp == LEXBOR_DBL_EXPONENT_DENORMAL
-        && significand & LEXBOR_DBL_HIDDEN_BIT == 0 as uint64_t
+        && php_zend_type_core::flags_are_clear(significand, LEXBOR_DBL_HIDDEN_BIT)
     {
         biased_exp = 0 as uint64_t;
     } else {

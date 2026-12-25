@@ -11822,8 +11822,7 @@ unsafe extern "C" fn apc_cache_link_info(
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

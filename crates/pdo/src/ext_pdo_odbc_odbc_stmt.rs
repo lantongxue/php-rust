@@ -3626,8 +3626,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
                 if (*P).is_unicode() != 0 {
                     ctype = SQL_C_BINARY as SQLSMALLINT;
                 }
-                if (*param).param_type as ::core::ffi::c_uint
-                    & PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
+                if (*param).param_type as ::core::ffi::c_uint & PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
                     == PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
                 {
                     (*P).paramtype = SQL_PARAM_INPUT_OUTPUT as SQLSMALLINT;
@@ -5153,8 +5152,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                 let mut __z: *mut zval = result;
                 let mut __s: *mut zend_string = str;
                 (*__z).value.str_0 = __s as *mut zend_string;
-                (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -5196,8 +5194,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
                     data_len as size_t,
                 ) as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {

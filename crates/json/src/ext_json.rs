@@ -2431,7 +2431,7 @@ pub unsafe extern "C" fn zif_json_encode(
         options as ::core::ffi::c_int,
         &raw mut encoder,
     );
-    if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0
+    if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long)
         || php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long)
     {
         json_globals.error_code = encoder.error_code;

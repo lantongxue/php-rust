@@ -4067,8 +4067,7 @@ pub unsafe extern "C" fn dom_element_inner_html_read(
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string = serialization;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4619,8 +4618,7 @@ pub unsafe extern "C" fn dom_element_outer_html_read(
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string = serialization;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

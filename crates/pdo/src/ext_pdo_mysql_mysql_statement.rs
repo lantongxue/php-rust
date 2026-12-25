@@ -4146,9 +4146,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
                                     zend_empty_string as *mut zend_string
                                 };
                                 (*__z).value.str_0 = __s as *mut zend_string;
-                                (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                                    & IS_STR_INTERNED as uint32_t
-                                    != 0
+                                (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                                 {
                                     IS_INTERNED_STRING_EX
                                 } else {
@@ -4390,7 +4388,7 @@ unsafe extern "C" fn pdo_mysql_stmt_get_col(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     } else {
@@ -4400,7 +4398,7 @@ unsafe extern "C" fn pdo_mysql_stmt_get_col(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     }

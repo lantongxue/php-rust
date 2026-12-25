@@ -844,19 +844,16 @@ unsafe extern "C" fn lxb_dom_element_class(
 unsafe extern "C" fn lxb_dom_element_is_custom(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
-    return (*element).custom_state as ::core::ffi::c_uint
-        & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
+    return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0;
 }
 #[inline]
 unsafe extern "C" fn lxb_dom_element_custom_is_defined(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
-    return (*element).custom_state as ::core::ffi::c_uint
-        & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
+    return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0
-        || (*element).custom_state as ::core::ffi::c_uint
-            & LXB_DOM_ELEMENT_CUSTOM_STATE_UNCUSTOMIZED as ::core::ffi::c_int
+        || (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_UNCUSTOMIZED as ::core::ffi::c_int
                 as ::core::ffi::c_uint != 0;
 }
 #[inline]

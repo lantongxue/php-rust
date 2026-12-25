@@ -2053,7 +2053,7 @@ unsafe extern "C" fn php_zlib_deflate_filter(
         consumed = consumed.wrapping_add((*bucket).buflen);
         php_stream_bucket_delref(bucket);
     }
-    if flags & PSFS_FLAG_FLUSH_CLOSE != 0
+    if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE)
         || php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_INC) && !(*data).finished
     {
         status = Z_OK;

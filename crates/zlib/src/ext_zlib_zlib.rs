@@ -4551,7 +4551,7 @@ unsafe extern "C" fn php_zlib_output_handler(
     {
         return FAILURE;
     }
-    if (*output_context).op & PHP_OUTPUT_HANDLER_CLEAN == 0
+    if php_zend_type_core::flags_are_clear((*output_context).op, PHP_OUTPUT_HANDLER_CLEAN)
         || php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
             && php_zend_type_core::flags_are_clear((*output_context).op, PHP_OUTPUT_HANDLER_FINAL)
     {
@@ -13606,8 +13606,7 @@ pub unsafe extern "C" fn zif_zlib_encode(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = out;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13741,8 +13740,7 @@ pub unsafe extern "C" fn zif_gzdeflate(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = out;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13808,8 +13806,7 @@ pub unsafe extern "C" fn zif_gzencode(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = out;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -13875,8 +13872,7 @@ pub unsafe extern "C" fn zif_gzcompress(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = out;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -14649,8 +14645,7 @@ pub unsafe extern "C" fn zif_inflate_add(
     let mut __z_0: *mut zval = return_value;
     let mut __s_0: *mut zend_string = out;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -14972,8 +14967,7 @@ pub unsafe extern "C" fn zif_deflate_add(
             let mut __z_0: *mut zval = return_value;
             let mut __s_0: *mut zend_string = out;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -14991,8 +14985,7 @@ pub unsafe extern "C" fn zif_deflate_add(
             let mut __z_1: *mut zval = return_value;
             let mut __s_1: *mut zend_string = out;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-            (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {

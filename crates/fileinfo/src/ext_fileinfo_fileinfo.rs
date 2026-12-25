@@ -3617,8 +3617,7 @@ unsafe extern "C" fn register_fileinfo_symbols(mut module_number: ::core::ffi::c
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3645,8 +3644,7 @@ unsafe extern "C" fn register_fileinfo_symbols(mut module_number: ::core::ffi::c
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_finfo_close_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

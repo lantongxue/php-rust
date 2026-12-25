@@ -7055,8 +7055,7 @@ unsafe extern "C" fn dom_canonicalization(
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(tmp.is_null()) && zval_get_type(tmp) as ::core::ffi::c_int == IS_ARRAY
-                && !((*(*tmp).value.arr).u.flags & HASH_FLAG_PACKED as uint32_t
-                    != 0 as uint32_t)
+                && !(php_zend_type_core::flags_any_set((*(*tmp).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t))
             {
                 let mut tmpns: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut prefix: *mut zend_string = ::core::ptr::null_mut::<

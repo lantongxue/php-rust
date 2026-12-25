@@ -4443,8 +4443,7 @@ unsafe extern "C" fn xml_xmlchar_zval(
     let mut __z: *mut zval = ret;
     let mut __s: *mut zend_string = xml_utf8_decode(s, len as size_t, encoding);
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4917,15 +4916,14 @@ pub unsafe extern "C" fn xml_startElementHandler(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         let mut __z: *mut zval = (&raw mut args as *mut zval)
             .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
         let mut __s: *mut zend_string = xml_stripped_tag(tag_name, (*parser).toffset);
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -4965,8 +4963,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
             let mut __z_1: *mut zval = &raw mut tmp;
             let mut __s_0: *mut zend_string = val;
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
-            (*__z_1).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -5108,8 +5105,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
                 let mut __z_4: *mut zval = &raw mut tmp_0;
                 let mut __s_1: *mut zend_string = val;
                 (*__z_4).value.str_0 = __s_1 as *mut zend_string;
-                (*__z_4).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_4).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -5197,15 +5193,14 @@ pub unsafe extern "C" fn xml_endElementHandler(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         let mut __z: *mut zval = (&raw mut args as *mut zval)
             .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
         let mut __s: *mut zend_string = xml_stripped_tag(tag_name, (*parser).toffset);
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -5332,7 +5327,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         xml_xmlchar_zval(
@@ -5607,7 +5602,7 @@ pub unsafe extern "C" fn xml_processingInstructionHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -5666,7 +5661,7 @@ pub unsafe extern "C" fn xml_defaultHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -5718,7 +5713,7 @@ pub unsafe extern "C" fn xml_unparsedEntityDeclHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -5812,7 +5807,7 @@ pub unsafe extern "C" fn xml_notationDeclHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -5902,7 +5897,7 @@ pub unsafe extern "C" fn xml_externalEntityRefHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -5991,7 +5986,7 @@ pub unsafe extern "C" fn xml_startNamespaceDeclHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -6049,7 +6044,7 @@ pub unsafe extern "C" fn xml_endNamespaceDeclHandler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     xml_xmlchar_zval(
@@ -7358,7 +7353,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     if php_zend_type_core::ptr_is_present(info.is_null()) {
@@ -7369,7 +7364,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     }
@@ -8089,8 +8084,7 @@ unsafe extern "C" fn register_xml_symbols(mut module_number: ::core::ffi::c_int)
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8117,8 +8111,7 @@ unsafe extern "C" fn register_xml_symbols(mut module_number: ::core::ffi::c_int)
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_xml_set_object_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8149,8 +8142,7 @@ unsafe extern "C" fn register_xml_symbols(mut module_number: ::core::ffi::c_int)
     let mut __s_1: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8177,8 +8169,7 @@ unsafe extern "C" fn register_xml_symbols(mut module_number: ::core::ffi::c_int)
         .value;
     let mut __s_2: *mut zend_string = attribute_Deprecated_func_xml_parser_free_0_arg1_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

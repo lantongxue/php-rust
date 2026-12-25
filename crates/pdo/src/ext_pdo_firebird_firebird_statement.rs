@@ -3621,8 +3621,7 @@ unsafe extern "C" fn php_firebird_fetch_blob(
                         let mut __z: *mut zval = result;
                         let mut __s: *mut zend_string = str;
                         (*__z).value.str_0 = __s as *mut zend_string;
-                        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t != 0
+                        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {
@@ -3768,8 +3767,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
         let mut __z: *mut zval = result;
         let mut __s: *mut zend_string = str;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -3804,8 +3802,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
                     *((*var).sqldata as *mut ::core::ffi::c_short) as size_t,
                 ) as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -3820,8 +3817,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
                     (*var).sqllen as size_t,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -3858,8 +3854,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
                     php_get_float_from_sqldata((*var).sqldata) as ::core::ffi::c_double,
                 );
                 (*__z_5).value.str_0 = __s_2 as *mut zend_string;
-                (*__z_5).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -3875,8 +3870,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
                     php_get_double_from_sqldata((*var).sqldata),
                 );
                 (*__z_6).value.str_0 = __s_3 as *mut zend_string;
-                (*__z_6).u1.type_info = (if zval_gc_flags((*__s_3).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_6).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -4003,8 +3997,7 @@ unsafe extern "C" fn php_firebird_bind_blob(
         let mut __z: *mut zval = &raw mut data;
         let mut __s: *mut zend_string = zval_get_string_func(param as *mut zval);
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -4508,8 +4501,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                             zend_empty_string as *mut zend_string
                         };
                         (*__z).value.str_0 = __s as *mut zend_string;
-                        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t != 0
+                        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {

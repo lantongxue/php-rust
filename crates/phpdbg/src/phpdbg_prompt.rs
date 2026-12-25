@@ -3951,7 +3951,7 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     };
@@ -5968,8 +5968,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                     );
                 }
                 if php_zend_type_core::ptr_is_present(ex.is_null())
-                    && (*ex).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t
-                        != 0
+                    && php_zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
                 {
                     zend_hash_clean((*ex).symbol_table as *mut HashTable);
                 } else {
@@ -6004,8 +6003,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                 } else {
                     executor_globals.bailout = __orig_bailout;
                     phpdbg_globals.in_execution = 0 as ::core::ffi::c_int != 0;
-                    if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                        & PHPDBG_IS_STOPPING == 0
+                    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING == 0
                     {
                         restore = 0 as ::core::ffi::c_int != 0;
                     } else {
@@ -6045,8 +6043,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                     } else {
                         executor_globals.bailout = __orig_bailout_0;
                         phpdbg_globals.in_execution = 0 as ::core::ffi::c_int != 0;
-                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                            & PHPDBG_IS_STOPPING != 0
+                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING != 0
                         {
                             _zend_bailout(
                                 b"/home/hatch/workspace/php-src/sapi/phpdbg/phpdbg_prompt.c\0"
@@ -6287,13 +6284,12 @@ pub unsafe extern "C" fn phpdbg_do_generator(
             .object_buckets
             .offset(i as isize);
         if (i as uint32_t) < executor_globals.objects_store.top && php_zend_type_core::ptr_is_present((*obj).is_null())
-            && *obj as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0
+            && php_zend_type_core::flags_are_clear(*obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t)
             && (**obj).ce == zend_ce_generator
         {
             let mut gen: *mut zend_generator = *obj as *mut zend_generator;
             if php_zend_type_core::ptr_is_present((*gen).execute_data.is_null()) {
-                if (*zend_generator_get_current(gen)).flags as ::core::ffi::c_int
-                    & ZEND_GENERATOR_CURRENTLY_RUNNING as ::core::ffi::c_int != 0
+                if (*zend_generator_get_current(gen)).flags as ::core::ffi::c_int & ZEND_GENERATOR_CURRENTLY_RUNNING as ::core::ffi::c_int != 0
                 {
                     phpdbg_print(
                         P_ERROR as ::core::ffi::c_int,
@@ -6327,7 +6323,7 @@ pub unsafe extern "C" fn phpdbg_do_generator(
                 .object_buckets
                 .offset(i as isize);
             if php_zend_type_core::ptr_is_present(obj_0.is_null())
-                && obj_0 as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0
+                && php_zend_type_core::flags_are_clear(obj_0 as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t)
                 && (*obj_0).ce == zend_ce_generator
             {
                 let mut gen_0: *mut zend_generator = obj_0 as *mut zend_generator;
@@ -7391,8 +7387,7 @@ pub unsafe extern "C" fn phpdbg_interactive(
             executor_globals.bailout = __orig_bailout;
             match ret {
                 -1 => {
-                    if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                        & PHPDBG_IS_STOPPING == 0
+                    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING == 0
                     {
                         if !allow_async_unsafe
                             || phpdbg_call_register(&raw mut stack)
@@ -7411,8 +7406,7 @@ pub unsafe extern "C" fn phpdbg_interactive(
                     phpdbg_activate_err_buf(0 as ::core::ffi::c_int != 0);
                     phpdbg_free_err_buf();
                     if !phpdbg_globals.in_execution
-                        && phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                            & PHPDBG_IS_STOPPING == 0
+                        && phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING == 0
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
@@ -7497,8 +7491,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                 1663 as uint32_t,
             );
         }
-        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_PREVENT_INTERACTIVE
-            != 0
+        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_PREVENT_INTERACTIVE != 0
         {
             phpdbg_print_opline(execute_data, 0 as ::core::ffi::c_int != 0);
         } else {
@@ -7646,24 +7639,20 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                         & (PHPDBG_IN_COND_BP | PHPDBG_IS_INITIALIZING) != 0)
                     {
                         phpdbg_print_opline(execute_data, 0 as ::core::ffi::c_int != 0);
-                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                            & PHPDBG_SEEK_MASK != 0
-                            && phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                & PHPDBG_IN_EVAL == 0
+                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_SEEK_MASK != 0
+                            && phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_EVAL == 0
                         {
                             let mut address: zend_ulong = (*execute_data).opline
                                 as zend_ulong;
                             if phpdbg_globals.seek_ex != execute_data {
-                                if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                    & PHPDBG_IS_STEPPING != 0
+                                if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STEPPING != 0
                                 {
                                     current_block = 14492261565926183070;
                                 } else {
                                     current_block = 12763772211291961065;
                                 }
                             } else {
-                                if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                    & PHPDBG_IN_UNTIL != 0
+                                if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_UNTIL != 0
                                 {
                                     if zend_hash_index_exists(
                                         &raw mut phpdbg_globals.seek,
@@ -7686,8 +7675,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                 match current_block {
                                     12763772211291961065 => {}
                                     _ => {
-                                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                            & PHPDBG_IN_FINISH != 0
+                                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_FINISH != 0
                                         {
                                             if zend_hash_index_exists(
                                                 &raw mut phpdbg_globals.seek,
@@ -7703,8 +7691,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                 zend_hash_clean(&raw mut phpdbg_globals.seek);
                                             }
                                             current_block = 12763772211291961065;
-                                        } else if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                            & PHPDBG_IN_LEAVE != 0
+                                        } else if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_LEAVE != 0
                                         {
                                             if zend_hash_index_exists(
                                                 &raw mut phpdbg_globals.seek,
@@ -7793,10 +7780,8 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                             _ => {
                                 match current_block {
                                     9879896046554623444 => {
-                                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                            & PHPDBG_IS_STEPPING != 0
-                                            && (phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                                & PHPDBG_STEP_OPCODE != 0
+                                        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STEPPING != 0
+                                            && (phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_STEP_OPCODE != 0
                                                 || (*(*execute_data).opline).lineno
                                                     != phpdbg_globals.last_line)
                                         {
@@ -7859,8 +7844,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                 let mut brake: *mut phpdbg_breakbase_t = ::core::ptr::null_mut::<
                                                     phpdbg_breakbase_t,
                                                 >();
-                                                if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                                    & PHPDBG_BP_MASK != 0
+                                                if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_BP_MASK != 0
                                                     && {
                                                         brake = phpdbg_find_breakpoint(execute_data);
                                                         php_zend_type_core::ptr_is_present(brake.is_null())
@@ -7921,8 +7905,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                             ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                                         );
                                                     }
-                                                } else if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                                                    & PHPDBG_IS_SIGNALED != 0
+                                                } else if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_SIGNALED != 0
                                                 {
                                                     phpdbg_globals.flags = (phpdbg_globals.flags
                                                         as ::core::ffi::c_ulonglong & !PHPDBG_IS_SIGNALED)

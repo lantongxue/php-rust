@@ -8639,7 +8639,7 @@ pub unsafe extern "C" fn zif_imagesettile(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -8788,7 +8788,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -18908,7 +18908,7 @@ unsafe extern "C" fn php_imagettftext_common(
     if php_zend_type_core::ptr_is_present(EXT.is_null()) {
         let mut item: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        if !((*(*EXT).value.arr).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t)
+        if !(php_zend_type_core::flags_any_set((*(*EXT).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t))
         {
             let mut __ht: *const HashTable = (*EXT).value.arr;
             let mut _p: *mut Bucket = (*__ht)
@@ -24624,8 +24624,7 @@ unsafe extern "C" fn register_gd_symbols(mut module_number: ::core::ffi::c_int) 
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -24652,8 +24651,7 @@ unsafe extern "C" fn register_gd_symbols(mut module_number: ::core::ffi::c_int) 
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_imagedestroy_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

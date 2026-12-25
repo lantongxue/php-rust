@@ -2169,8 +2169,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                     q,
                                     0 as size_t,
                                 );
-                                if (*inp.offset(i as isize)).pi_type
-                                    & CDF_VECTOR as uint32_t != 0
+                                if php_zend_type_core::flags_any_set((*inp.offset(i as isize)).pi_type, CDF_VECTOR as uint32_t)
                                 {
                                     if left
                                         < (::core::mem::size_of::<uint32_t>() as usize)
@@ -2198,8 +2197,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                 {
                                     current_block = 14773049600953913434;
                                 } else {
-                                    match (*inp.offset(i as isize)).pi_type
-                                        & CDF_TYPEMASK as uint32_t
+                                    match (*inp.offset(i as isize)).pi_type & CDF_TYPEMASK as uint32_t
                                     {
                                         1 | 0 => {
                                             current_block = 15976848397966268834;
@@ -2208,8 +2206,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                             current_block = 15434825724739113921;
                                             match current_block {
                                                 4794716766642717001 => {
-                                                    if (*inp.offset(i as isize)).pi_type
-                                                        & CDF_VECTOR as uint32_t != 0
+                                                    if php_zend_type_core::flags_any_set((*inp.offset(i as isize)).pi_type, CDF_VECTOR as uint32_t)
                                                     {
                                                         current_block = 14773049600953913434;
                                                     } else {
@@ -2315,8 +2312,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                             current_block = 6798438764439344713;
                                             match current_block {
                                                 4794716766642717001 => {
-                                                    if (*inp.offset(i as isize)).pi_type
-                                                        & CDF_VECTOR as uint32_t != 0
+                                                    if php_zend_type_core::flags_any_set((*inp.offset(i as isize)).pi_type, CDF_VECTOR as uint32_t)
                                                     {
                                                         current_block = 14773049600953913434;
                                                     } else {
@@ -2422,8 +2418,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                             current_block = 13527475858526308767;
                                             match current_block {
                                                 4794716766642717001 => {
-                                                    if (*inp.offset(i as isize)).pi_type
-                                                        & CDF_VECTOR as uint32_t != 0
+                                                    if php_zend_type_core::flags_any_set((*inp.offset(i as isize)).pi_type, CDF_VECTOR as uint32_t)
                                                     {
                                                         current_block = 14773049600953913434;
                                                     } else {
@@ -2529,8 +2524,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                             current_block = 9088435282720400533;
                                             match current_block {
                                                 4794716766642717001 => {
-                                                    if (*inp.offset(i as isize)).pi_type
-                                                        & CDF_VECTOR as uint32_t != 0
+                                                    if php_zend_type_core::flags_any_set((*inp.offset(i as isize)).pi_type, CDF_VECTOR as uint32_t)
                                                     {
                                                         current_block = 14773049600953913434;
                                                     } else {
@@ -2636,8 +2630,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                             current_block = 4794716766642717001;
                                             match current_block {
                                                 4794716766642717001 => {
-                                                    if (*inp.offset(i as isize)).pi_type
-                                                        & CDF_VECTOR as uint32_t != 0
+                                                    if php_zend_type_core::flags_any_set((*inp.offset(i as isize)).pi_type, CDF_VECTOR as uint32_t)
                                                     {
                                                         current_block = 14773049600953913434;
                                                     } else {

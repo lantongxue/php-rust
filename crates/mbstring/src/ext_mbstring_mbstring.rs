@@ -7576,7 +7576,7 @@ pub unsafe extern "C" fn zif_mb_output_handler(
     let mut in_0: *mut ::core::ffi::c_uchar =
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     let mut in_len: size_t = (*str).len;
-    let mut last_feed: bool = arg_status & PHP_OUTPUT_HANDLER_END as zend_long != 0 as zend_long;
+    let mut last_feed: bool = php_zend_type_core::flags_any_set(arg_status, PHP_OUTPUT_HANDLER_END as zend_long);
     while php_zend_type_core::value_is_nonzero(in_len) {
         let mut out_len: size_t = (*mbstring_globals.current_internal_encoding)
             .to_wchar
@@ -11112,7 +11112,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
     let mut current_block_98: u64;
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -11180,7 +11180,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                 let mut _t: uint32_t = (*_z2).u1.type_info;
                                 (*_z1).value.counted = _gc;
                                 (*_z1).u1.type_info = _t;
-                                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                                     zend_gc_addref(&raw mut (*_gc).gc);
                                 }
                                 current_block_98 = 9500030526577190060;
@@ -11206,9 +11206,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                     if php_zend_type_core::ptr_is_present(key.is_null()) {
                                         zend_string_release(key as *mut zend_string);
                                     }
-                                    if zval_gc_flags((*input).gc.u.type_info)
-                                        & GC_IMMUTABLE as uint32_t
-                                        == 0
+                                    if php_zend_type_core::flags_are_clear(zval_gc_flags((*input).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                     {
                                         (*input).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                                             << 5 as ::core::ffi::c_int)
@@ -11259,9 +11257,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                     let mut __z_0: *mut zval = &raw mut entry_tmp;
                                     let mut __s: *mut zend_string = converted_key_0;
                                     (*__z_0).value.str_0 = __s as *mut zend_string;
-                                    (*__z_0).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                                        & IS_STR_INTERNED as uint32_t
-                                        != 0
+                                    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                                     {
                                         IS_INTERNED_STRING_EX
                                     } else {
@@ -13982,7 +13978,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
         || zval_get_type(var) as ::core::ffi::c_int == IS_OBJECT
     {
         if (*var).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
-            if zval_gc_flags((*(*var).value.counted).gc.u.type_info) & GC_PROTECTED as uint32_t != 0
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*(*var).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 return count;
             }
@@ -14020,7 +14016,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             while php_zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
-                if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z = __z.offset(1);
                     __h = _idx as zend_ulong;
                     _idx = _idx.wrapping_add(1);
@@ -14078,7 +14074,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
         || zval_get_type(var) as ::core::ffi::c_int == IS_OBJECT
     {
         if (*var).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
-            if zval_gc_flags((*(*var).value.counted).gc.u.type_info) & GC_PROTECTED as uint32_t != 0
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*(*var).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 return php_zend_type_core::value_is_nonzero(true_0);
             }
@@ -14116,7 +14112,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             while php_zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
-                if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z = __z.offset(1);
                     __h = _idx as zend_ulong;
                     _idx = _idx.wrapping_add(1);
@@ -14292,8 +14288,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                             }
                         }
                         if php_zend_type_core::ptr_is_present(orig_ht.is_null()) {
-                            if zval_gc_flags((*orig_ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t
-                                == 0
+                            if php_zend_type_core::flags_are_clear(zval_gc_flags((*orig_ht).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                             {
                                 (*orig_ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                                     << 5 as ::core::ffi::c_int)
@@ -15591,9 +15586,7 @@ unsafe extern "C" fn _php_mbstr_parse_mail_headers(
                                     let mut __z: *mut zval = &raw mut val;
                                     let mut __s: *mut zend_string = fld_val;
                                     (*__z).value.str_0 = __s as *mut zend_string;
-                                    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                                        & IS_STR_INTERNED as uint32_t
-                                        != 0
+                                    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                                     {
                                         IS_INTERNED_STRING_EX
                                     } else {
@@ -17033,7 +17026,7 @@ unsafe extern "C" fn php_mb_check_encoding_recursive(
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);

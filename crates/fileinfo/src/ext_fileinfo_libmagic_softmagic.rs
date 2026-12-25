@@ -2145,8 +2145,7 @@ unsafe extern "C" fn match_0(
         ebuf: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         elen: 0,
     };
-    let mut print: ::core::ffi::c_int = ((*ms).flags & MAGIC_NODESC
-        == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+    let mut print: ::core::ffi::c_int = ((*ms).flags & MAGIC_NODESC == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent(returnval.is_null()) {
         returnval = &raw mut returnvalv;
     }
@@ -2425,8 +2424,7 @@ unsafe extern "C" fn match_0(
                                                             }
                                                         }
                                                         if *need_separator != 0
-                                                            && (*m).flag as ::core::ffi::c_int & NOSPACE
-                                                                == 0 as ::core::ffi::c_int
+                                                            && (*m).flag as ::core::ffi::c_int & NOSPACE == 0 as ::core::ffi::c_int
                                                         {
                                                             if file_printf(
                                                                 ms,
@@ -3230,7 +3228,7 @@ unsafe extern "C" fn moffset(
                 as int32_t;
         }
         FILE_REGEX => {
-            if (*m)._u._s._flags & REGEX_OFFSET_START as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, REGEX_OFFSET_START as uint32_t) {
                 o = (*ms).search.offset.wrapping_sub(offset) as int32_t;
             } else {
                 o = (*ms)
@@ -3241,7 +3239,7 @@ unsafe extern "C" fn moffset(
             }
         }
         FILE_SEARCH => {
-            if (*m)._u._s._flags & REGEX_OFFSET_START as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, REGEX_OFFSET_START as uint32_t) {
                 o = (*ms).search.offset.wrapping_sub(offset) as int32_t;
             } else {
                 o = (*ms)

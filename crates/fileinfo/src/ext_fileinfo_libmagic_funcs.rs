@@ -2652,8 +2652,7 @@ pub unsafe extern "C" fn file_buffer(
                         match current_block {
                             1741198370269048870 => {}
                             _ => {
-                                if (*ms).flags & MAGIC_NO_CHECK_SIMH
-                                    == 0 as ::core::ffi::c_int
+                                if (*ms).flags & MAGIC_NO_CHECK_SIMH == 0 as ::core::ffi::c_int
                                 {
                                     m = file_is_simh(ms, &raw mut b);
                                     if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
@@ -2679,8 +2678,7 @@ pub unsafe extern "C" fn file_buffer(
                                 match current_block {
                                     1741198370269048870 => {}
                                     _ => {
-                                        if (*ms).flags & MAGIC_NO_CHECK_CDF
-                                            == 0 as ::core::ffi::c_int
+                                        if (*ms).flags & MAGIC_NO_CHECK_CDF == 0 as ::core::ffi::c_int
                                         {
                                             m = file_trycdf(ms, &raw mut b);
                                             if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {
@@ -2706,8 +2704,7 @@ pub unsafe extern "C" fn file_buffer(
                                         match current_block {
                                             1741198370269048870 => {}
                                             _ => {
-                                                if (*ms).flags & MAGIC_NO_CHECK_SOFT
-                                                    == 0 as ::core::ffi::c_int
+                                                if (*ms).flags & MAGIC_NO_CHECK_SOFT == 0 as ::core::ffi::c_int
                                                 {
                                                     m = file_softmagic(
                                                         ms,
@@ -2759,8 +2756,7 @@ pub unsafe extern "C" fn file_buffer(
                                                 match current_block {
                                                     1741198370269048870 => {}
                                                     _ => {
-                                                        if (*ms).flags & MAGIC_NO_CHECK_TEXT
-                                                            == 0 as ::core::ffi::c_int
+                                                        if (*ms).flags & MAGIC_NO_CHECK_TEXT == 0 as ::core::ffi::c_int
                                                         {
                                                             m = file_ascmagic(ms, &raw mut b, looks_text);
                                                             if (*ms).flags & MAGIC_DEBUG != 0 as ::core::ffi::c_int {

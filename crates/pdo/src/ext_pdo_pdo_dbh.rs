@@ -3609,12 +3609,8 @@ pub unsafe extern "C" fn php_pdo_stmt_valid_db_obj_handle(mut stmt: *const pdo_s
         && *executor_globals
             .objects_store
             .object_buckets
-            .offset((*(*stmt).database_object_handle).handle as isize) as uintptr_t
-            & OBJ_BUCKET_INVALID as uintptr_t
-            == 0
-        && zval_gc_flags((*(*stmt).database_object_handle).gc.u.type_info)
-            & IS_OBJ_FREE_CALLED as uint32_t
-            == 0;
+            .offset((*(*stmt).database_object_handle).handle as isize) as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0
+        && php_zend_type_core::flags_are_clear(zval_gc_flags((*(*stmt).database_object_handle).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn pdo_raise_impl_error(
@@ -4619,7 +4615,7 @@ pub unsafe extern "C" fn php_pdo_internal_construct_driver(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_3;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z_3 = __z_3.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -5451,7 +5447,7 @@ unsafe extern "C" fn pdo_dbh_attribute_set(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             }

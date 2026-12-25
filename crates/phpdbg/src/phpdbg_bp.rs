@@ -3689,7 +3689,7 @@ pub unsafe extern "C" fn phpdbg_export_breakpoints_to_string(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -7378,8 +7378,7 @@ pub unsafe extern "C" fn phpdbg_find_breakpoint(
             match current_block {
                 13502804720212611734 => {}
                 _ => {
-                    if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                        & PHPDBG_HAS_OPLINE_BP != 0
+                    if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPLINE_BP != 0
                         && {
                             base = phpdbg_find_breakpoint_opline(
                                 (*execute_data).opline as phpdbg_opline_ptr_t,
@@ -7387,8 +7386,7 @@ pub unsafe extern "C" fn phpdbg_find_breakpoint(
                             php_zend_type_core::ptr_is_present(base.is_null())
                         })
                     {
-                        if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                            & PHPDBG_HAS_OPCODE_BP != 0
+                        if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPCODE_BP != 0
                             && {
                                 base = phpdbg_find_breakpoint_opcode(
                                     (*(*execute_data).opline).opcode,
@@ -9025,7 +9023,7 @@ pub unsafe extern "C" fn phpdbg_find_breakbase_ex(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -9119,8 +9117,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         4 => {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_METHOD_BP
-                != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_METHOD_BP != 0
             {
                 let mut class_table: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
@@ -9288,8 +9285,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     _p_2 = _p_2.offset(1);
                 }
             }
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                & PHPDBG_HAS_PENDING_FILE_BP != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_PENDING_FILE_BP != 0
             {
                 let mut points_0: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 phpdbg_out_internal(
@@ -9374,8 +9370,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         3 => {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPLINE_BP
-                != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPLINE_BP != 0
             {
                 let mut brake_3: *mut phpdbg_breakline_t = ::core::ptr::null_mut::<
                     phpdbg_breakline_t,
@@ -9493,8 +9488,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         8 => {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                & PHPDBG_HAS_METHOD_OPLINE_BP != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_METHOD_OPLINE_BP != 0
             {
                 let mut class_table_0: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
@@ -9609,8 +9603,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         7 => {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                & PHPDBG_HAS_FUNCTION_OPLINE_BP != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_FUNCTION_OPLINE_BP != 0
             {
                 let mut function_table: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
@@ -9697,8 +9690,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         9 => {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong
-                & PHPDBG_HAS_FILE_OPLINE_BP != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_FILE_OPLINE_BP != 0
             {
                 let mut file_table: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
@@ -9971,8 +9963,7 @@ pub unsafe extern "C" fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         6 => {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPCODE_BP
-                != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPCODE_BP != 0
             {
                 let mut brake_8: *mut phpdbg_breakop_t = ::core::ptr::null_mut::<
                     phpdbg_breakop_t,

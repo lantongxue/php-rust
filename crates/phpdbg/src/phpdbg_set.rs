@@ -2000,8 +2000,7 @@ pub unsafe extern "C" fn phpdbg_do_set_pagination(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Pagination %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_PAGINATION
-                != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_PAGINATION != 0
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -2126,8 +2125,7 @@ pub unsafe extern "C" fn phpdbg_do_set_breaks(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoints %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_BP_ENABLED
-                != 0
+            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_BP_ENABLED != 0
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {

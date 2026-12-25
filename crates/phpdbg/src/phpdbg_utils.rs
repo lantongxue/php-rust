@@ -3655,8 +3655,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
                         while php_zend_type_core::value_is_positive(_count) {
                             let mut _z: *mut zval = __z;
-                            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
-                                != 0 as uint32_t
+                            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t)
                             {
                                 __z = __z.offset(1);
                                 __h = _idx as zend_ulong;

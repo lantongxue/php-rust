@@ -3354,7 +3354,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*array).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         if (*array).nNumUsed == (*array).nNumOfElements {
             return 1 as ::core::ffi::c_int != 0;
         }
@@ -3957,7 +3957,7 @@ unsafe extern "C" fn php_ldap_is_numerically_indexed_array(
     mut arr: *const zend_array,
 ) -> bool {
     if zend_hash_num_elements(arr as *const HashTable) == 0 as uint32_t
-        || (*arr).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t
+        || php_zend_type_core::flags_any_set((*arr).u.flags, HASH_FLAG_PACKED as uint32_t)
     {
         return true_0 != 0;
     }
@@ -7033,8 +7033,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                             break;
                                         }
                                         let mut _z_0: *mut zval = __z_8;
-                                        if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
-                                            != 0 as uint32_t
+                                        if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                                         {
                                             __z_8 = __z_8.offset(1);
                                             __h = _idx as zend_ulong;
@@ -7567,7 +7566,7 @@ pub unsafe extern "C" fn zif_ldap_first_entry(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*resultentry).data = entry;
@@ -7623,7 +7622,7 @@ pub unsafe extern "C" fn zif_ldap_next_entry(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*resultentry_next).data = entry_next;
@@ -8385,7 +8384,7 @@ unsafe extern "C" fn php_ldap_do_modify(
             break;
         }
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -11155,7 +11154,7 @@ pub unsafe extern "C" fn zif_ldap_first_reference(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*resultentry).data = entry;
@@ -11211,7 +11210,7 @@ pub unsafe extern "C" fn zif_ldap_next_reference(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*resultentry_next).data = entry_next;

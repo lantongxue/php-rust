@@ -3340,7 +3340,7 @@ unsafe extern "C" fn php_iconv_output_handler(
             }) as *mut ::core::ffi::c_char;
         }
         if php_zend_type_core::ptr_is_present(mimetype.is_null())
-            && ((*output_context).op & PHP_OUTPUT_HANDLER_CLEAN == 0
+            && (php_zend_type_core::flags_are_clear((*output_context).op, PHP_OUTPUT_HANDLER_CLEAN)
                 || php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
                     && php_zend_type_core::flags_are_clear((*output_context).op, PHP_OUTPUT_HANDLER_FINAL))
         {
@@ -5870,8 +5870,7 @@ pub unsafe extern "C" fn zif_iconv_substr(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = smart_str_extract(&raw mut retval);
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -6196,8 +6195,7 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = smart_str_extract(&raw mut retval);
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -6273,8 +6271,7 @@ pub unsafe extern "C" fn zif_iconv_mime_decode(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = smart_str_extract(&raw mut retval);
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {

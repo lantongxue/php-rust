@@ -4718,8 +4718,7 @@ unsafe extern "C" fn pdo_pgsql_get_attribute(
             let mut __z_7: *mut zval = return_value;
             let mut __s_7: *mut zend_string = str_info;
             (*__z_7).value.str_0 = __s_7 as *mut zend_string;
-            (*__z_7).u1.type_info = (if zval_gc_flags((*__s_7).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -6178,8 +6177,7 @@ pub unsafe extern "C" fn pgsqlLOBCreate_internal(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = buf;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {

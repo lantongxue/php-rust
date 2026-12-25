@@ -3715,8 +3715,7 @@ unsafe extern "C" fn odbc_result_free(mut res: *mut odbc_result) {
         (*res).numcols = 0 as SQLSMALLINT;
     }
     if php_zend_type_core::ptr_is_present((*res).stmt.is_null())
-        && core_globals.connection_status as ::core::ffi::c_int & PHP_CONNECTION_TIMEOUT
-            == 0
+        && core_globals.connection_status as ::core::ffi::c_int & PHP_CONNECTION_TIMEOUT == 0
     {
         SQLFreeStmt((*res).stmt as SQLHSTMT, SQL_DROP as SQLUSMALLINT);
         (*res).stmt = NULL_1 as SQLHANDLE;
@@ -8485,7 +8484,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-                if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_0).gc);
                 }
             }
@@ -8520,7 +8519,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             }
@@ -11451,8 +11450,7 @@ unsafe extern "C" fn register_odbc_symbols(mut module_number: ::core::ffi::c_int
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

@@ -2735,8 +2735,7 @@ unsafe extern "C" fn sodium_separate_string(mut zv: *mut zval) {
         let mut __z: *mut zval = zv;
         let mut __s: *mut zend_string = copy;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -3358,8 +3357,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_init(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = state;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3718,8 +3716,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_keypair_from_secretkey_and_public
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3772,8 +3769,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_secretkey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = secretkey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3826,8 +3822,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_publickey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = publickey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3877,8 +3872,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_publickey_from_secretkey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = publickey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4388,8 +4382,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publi
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4448,8 +4441,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_publickey_from_secretkey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = publickey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4502,8 +4494,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_secretkey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = secretkey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4557,8 +4548,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_publickey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = publickey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -6913,8 +6903,7 @@ pub unsafe extern "C" fn zif_sodium_bin2hex(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = hex;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -7079,8 +7068,7 @@ pub unsafe extern "C" fn zif_sodium_bin2base64(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = b64;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -7430,8 +7418,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_seed_keypair(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -7484,8 +7471,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_keypair(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -7536,8 +7522,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_secretkey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = secretkey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -7588,8 +7573,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_publickey(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = publickey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -7907,8 +7891,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_auth(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = mac;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8027,8 +8010,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = ecdhkey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8086,8 +8068,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = ecdhkey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8572,8 +8553,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = subkey;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8690,8 +8670,7 @@ pub unsafe extern "C" fn zif_sodium_pad(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = padded;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8769,8 +8748,7 @@ pub unsafe extern "C" fn zif_sodium_unpad(
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = unpadded;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

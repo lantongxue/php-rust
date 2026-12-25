@@ -3744,7 +3744,7 @@ unsafe extern "C" fn php_snmp_getvalue(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -3979,7 +3979,7 @@ unsafe extern "C" fn php_snmp_internal(
                     keepwalking = true_0 != 0;
                     continue 's_111;
                 } else {
-                    if !(st & SNMP_CMD_WALK == 0
+                    if !(php_zend_type_core::flags_are_clear(st, SNMP_CMD_WALK)
                         || (*response).errstat
                             != SNMP_ERR_NOSUCHNAME as ::core::ffi::c_long
                         || zval_get_type(return_value) as ::core::ffi::c_int == IS_TRUE
@@ -4630,8 +4630,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
                         (*(*objid_query).vars.offset((*objid_query).count as isize))
                             .type_0 = *pptr;
                     } else if php_zend_type_core::ptr_is_present(type_ht.is_null()) {
-                        if (*type_ht).u.flags & HASH_FLAG_PACKED as uint32_t
-                            != 0 as uint32_t
+                        if php_zend_type_core::flags_any_set((*type_ht).u.flags, HASH_FLAG_PACKED as uint32_t)
                         {
                             while idx_type < (*type_ht).nNumUsed {
                                 tmp_type = (*type_ht)
@@ -4700,8 +4699,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
                             .value;
                         *fresh4 = &raw mut (*value_str).val as *mut ::core::ffi::c_char;
                     } else if php_zend_type_core::ptr_is_present(value_ht.is_null()) {
-                        if (*value_ht).u.flags & HASH_FLAG_PACKED as uint32_t
-                            != 0 as uint32_t
+                        if php_zend_type_core::flags_any_set((*value_ht).u.flags, HASH_FLAG_PACKED as uint32_t)
                         {
                             while idx_value < (*value_ht).nNumUsed {
                                 tmp_value = (*value_ht)
@@ -8429,14 +8427,13 @@ pub unsafe extern "C" fn php_snmp_write_property(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             if !zend_verify_property_type(
                 prop,
                 &raw mut tmp,
-                (*(*executor_globals.current_execute_data).func).common.fn_flags
-                    & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t,
+                php_zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
             ) {
                 zval_ptr_dtor(&raw mut tmp);
                 return &raw mut executor_globals.error_zval;
@@ -8777,7 +8774,7 @@ unsafe extern "C" fn php_snmp_write_quick_print(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     convert_to_boolean(&raw mut ztmp);
@@ -8806,7 +8803,7 @@ unsafe extern "C" fn php_snmp_write_enum_print(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     convert_to_boolean(&raw mut ztmp);
@@ -8834,7 +8831,7 @@ unsafe extern "C" fn php_snmp_write_oid_increasing_check(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     convert_to_boolean(&raw mut ztmp);

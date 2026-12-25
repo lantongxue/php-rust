@@ -2164,7 +2164,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_stream(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         while php_zend_type_core::value_is_positive(_idx) {
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(-1);
                 _z = __z;
                 __h = _idx.wrapping_sub(1 as uint32_t) as zend_ulong;

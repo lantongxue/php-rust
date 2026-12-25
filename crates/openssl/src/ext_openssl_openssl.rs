@@ -6626,8 +6626,7 @@ pub unsafe extern "C" fn zif_openssl_spki_export_challenge(
                 ASN1_STRING_length((*(*spki).spkac).challenge) as size_t,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -7046,8 +7045,7 @@ pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
         let mut __z_2: *mut zval = return_value;
         let mut __s: *mut zend_string = fingerprint;
         (*__z_2).value.str_0 = __s as *mut zend_string;
-        (*__z_2).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -12215,8 +12213,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_encrypt(
                                             break;
                                         }
                                         let mut _z_0: *mut zval = __z;
-                                        if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
-                                            != 0 as uint32_t
+                                        if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                                         {
                                             __z = __z.offset(1);
                                             __h = _idx as zend_ulong;
@@ -12909,8 +12906,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                                             break;
                                         }
                                         let mut _z: *mut zval = __z_6;
-                                        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
-                                            != 0 as uint32_t
+                                        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t)
                                         {
                                             __z_6 = __z_6.offset(1);
                                             __h = _idx as zend_ulong;
@@ -14041,8 +14037,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                             break;
                                         }
                                         let mut _z_0: *mut zval = __z_6;
-                                        if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
-                                            != 0 as uint32_t
+                                        if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                                         {
                                             __z_6 = __z_6.offset(1);
                                             __h = _idx as zend_ulong;
@@ -14894,8 +14889,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                             break;
                                         }
                                         let mut _z: *mut zval = __z_7;
-                                        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
-                                            != 0 as uint32_t
+                                        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t)
                                         {
                                             __z_7 = __z_7.offset(1);
                                             __h = _idx as zend_ulong;
@@ -17874,8 +17868,7 @@ pub unsafe extern "C" fn zif_openssl_digest(
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = sigbuf;
             (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -17979,8 +17972,7 @@ pub unsafe extern "C" fn zif_openssl_encrypt(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = ret;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -18062,8 +18054,7 @@ pub unsafe extern "C" fn zif_openssl_decrypt(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = ret;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -19431,8 +19422,7 @@ unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -19459,8 +19449,7 @@ unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_openssl_x509_free_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -19636,8 +19625,7 @@ unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_
     let mut __s_1: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -19664,8 +19652,7 @@ unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_2: *mut zend_string = attribute_Deprecated_func_openssl_pkey_free_0_arg1_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -19696,8 +19683,7 @@ unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_
     let mut __s_3: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
-    (*__z_3).u1.type_info = (if zval_gc_flags((*__s_3).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

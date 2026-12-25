@@ -3183,7 +3183,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -3571,8 +3571,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
         let mut __z_0: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = name;
         (*__z_0).value.str_0 = __s as *mut zend_string;
-        (*__z_0).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {

@@ -314,8 +314,7 @@ unsafe extern "C" fn uriAddBaseUriImplA(
     } else {
         URI_FALSE
     }) as UriBool;
-    if options as ::core::ffi::c_uint
-        & URI_RESOLVE_IDENTICAL_SCHEME_COMPAT as ::core::ffi::c_int
+    if options as ::core::ffi::c_uint & URI_RESOLVE_IDENTICAL_SCHEME_COMPAT as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0 && php_zend_type_core::ptr_is_present((*absBase).scheme.first.is_null())
         && php_zend_type_core::ptr_is_present((*relSource).scheme.first.is_null())
         && uriRangeEqualsA(&raw const (*absBase).scheme, &raw const (*relSource).scheme)
@@ -558,8 +557,7 @@ unsafe extern "C" fn uriAddBaseUriImplW(
     } else {
         URI_FALSE
     }) as UriBool;
-    if options as ::core::ffi::c_uint
-        & URI_RESOLVE_IDENTICAL_SCHEME_COMPAT as ::core::ffi::c_int
+    if options as ::core::ffi::c_uint & URI_RESOLVE_IDENTICAL_SCHEME_COMPAT as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0 && php_zend_type_core::ptr_is_present((*absBase).scheme.first.is_null())
         && php_zend_type_core::ptr_is_present((*relSource).scheme.first.is_null())
         && uriRangeEqualsW(&raw const (*absBase).scheme, &raw const (*relSource).scheme)

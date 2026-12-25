@@ -2117,7 +2117,7 @@ unsafe extern "C" fn php_bz2_compress_filter(
         }
         php_stream_bucket_delref(bucket);
     }
-    if flags & PSFS_FLAG_FLUSH_CLOSE != 0
+    if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE)
         || php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_INC) && (*data).is_flushed() == 0
     {
         loop {

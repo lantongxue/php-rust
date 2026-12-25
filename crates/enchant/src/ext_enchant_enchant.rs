@@ -2782,7 +2782,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_dict(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     } else {
@@ -2836,7 +2836,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_pwl_dict(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     } else {
@@ -3687,8 +3687,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3715,8 +3714,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_func_enchant_broker_free_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3747,8 +3745,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_1: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3779,8 +3776,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_2: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3811,8 +3807,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_3: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
-    (*__z_3).u1.type_info = (if zval_gc_flags((*__s_3).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3839,8 +3834,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_4: *mut zend_string = attribute_Deprecated_func_enchant_broker_free_dict_0_arg1_str;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
-    (*__z_4).u1.type_info = (if zval_gc_flags((*__s_4).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_4).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3871,8 +3865,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_5: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
-    (*__z_5).u1.type_info = (if zval_gc_flags((*__s_5).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3898,8 +3891,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_6: *mut zend_string = attribute_Deprecated_func_enchant_dict_add_to_personal_0_arg1_str;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_6).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3930,8 +3922,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_7: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
-    (*__z_7).u1.type_info = (if zval_gc_flags((*__s_7).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3958,8 +3949,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_8: *mut zend_string = attribute_Deprecated_func_enchant_dict_is_in_session_0_arg1_str;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
-    (*__z_8).u1.type_info = (if zval_gc_flags((*__s_8).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_8).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -3985,8 +3975,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_9: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
-    (*__z_9).u1.type_info = (if zval_gc_flags((*__s_9).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_9).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4013,8 +4002,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_10: *mut zend_string = attribute_Deprecated_const_ENCHANT_MYSPELL_0_arg1_str;
     (*__z_10).value.str_0 = __s_10 as *mut zend_string;
-    (*__z_10).u1.type_info = (if zval_gc_flags((*__s_10).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_10).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4040,8 +4028,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     let mut __s_11: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
-    (*__z_11).u1.type_info = (if zval_gc_flags((*__s_11).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_11).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

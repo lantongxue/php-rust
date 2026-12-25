@@ -2960,8 +2960,7 @@ unsafe extern "C" fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi
     let mut auto_global: *mut zend_auto_global = (*ptrzv).value.ptr
         as *mut zend_auto_global;
     if (*auto_global).armed {
-        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER
-            != 0
+        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER != 0
         {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
@@ -3723,8 +3722,7 @@ unsafe extern "C" fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
     } else {
         b"Internal\0" as *const u8 as *const ::core::ffi::c_char
     };
-    let mut type_0: *const ::core::ffi::c_char = if (*ce).ce_flags
-        & ZEND_ACC_INTERFACE as uint32_t != 0
+    let mut type_0: *const ::core::ffi::c_char = if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t)
     {
         b"Interface\0" as *const u8 as *const ::core::ffi::c_char
     } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ABSTRACT as uint32_t) {
@@ -3832,7 +3830,7 @@ pub unsafe extern "C" fn phpdbg_do_info_classes(
         b"User Classes (%d)\0" as *const u8 as *const ::core::ffi::c_char,
         zend_hash_num_elements(&raw mut classes),
     );
-    if classes.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t == 0 as uint32_t {
+    if php_zend_type_core::flags_are_clear(classes.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut __ht_0: *const HashTable = &raw mut classes;
         let mut _idx: zend_ulong = 0 as zend_ulong;
         let mut _z_0: *mut zval = (*__ht_0)
@@ -3991,7 +3989,7 @@ pub unsafe extern "C" fn phpdbg_do_info_funcs(
         b"User Functions (%d)\0" as *const u8 as *const ::core::ffi::c_char,
         zend_hash_num_elements(&raw mut functions),
     );
-    if functions.u.flags & HASH_FLAG_UNINITIALIZED as uint32_t == 0 as uint32_t {
+    if php_zend_type_core::flags_are_clear(functions.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut __ht_0: *const HashTable = &raw mut functions;
         let mut _idx: zend_ulong = 0 as zend_ulong;
         let mut _z_0: *mut zval = (*__ht_0)

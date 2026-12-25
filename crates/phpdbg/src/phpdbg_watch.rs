@@ -4497,7 +4497,7 @@ unsafe extern "C" fn phpdbg_zval_is_bucket_of(
     mut ht: *mut HashTable,
     mut zv: *mut zval,
 ) -> bool {
-    if php_zend_type_core::ptr_is_absent(ht.is_null()) || (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::ptr_is_absent(ht.is_null()) || php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         return false_0 != 0;
     }
     if (zv as uintptr_t) < (*ht).c2rust_unnamed.arData as uintptr_t
@@ -5076,7 +5076,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -5717,8 +5717,7 @@ pub unsafe extern "C" fn phpdbg_dissociate_watch_element(
             break;
         } else {
             if php_zend_type_core::ptr_is_absent((*child).child.is_null())
-                || (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT
-                    != 0
+                || (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0
             {
                 phpdbg_backup_watch_element(child);
             }
@@ -6065,8 +6064,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                         .offset((_idx as size_t).wrapping_mul(_size) as isize)
                         as *mut zval;
                     while php_zend_type_core::value_is_positive(_idx) {
-                        if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
-                            != 0 as uint32_t
+                        if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                         {
                             __z = __z.offset(-1);
                             _z_0 = __z;
@@ -6129,8 +6127,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                                         as ::core::ffi::c_long != 0)
                                     {
                                         element = (*_z_1).value.ptr as *mut phpdbg_watch_element;
-                                        if (*element).flags as ::core::ffi::c_int
-                                            & PHPDBG_WATCH_RECURSIVE != 0
+                                        if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0
                                         {
                                             phpdbg_add_recursive_watch_from_ht(element, idx, str, zv);
                                         }

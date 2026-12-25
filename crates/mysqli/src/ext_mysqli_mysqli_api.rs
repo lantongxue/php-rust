@@ -10380,7 +10380,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*array).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         if (*array).nNumUsed == (*array).nNumOfElements {
             return 1 as ::core::ffi::c_int != 0;
         }

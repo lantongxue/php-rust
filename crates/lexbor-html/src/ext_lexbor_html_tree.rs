@@ -1911,8 +1911,7 @@ pub unsafe extern "C" fn lxb_html_tree_construction_dispatcher(
         return (*tree).mode.expect("non-null function pointer")(tree, token);
     }
     if lxb_html_tree_mathml_text_integration_point(adjusted) {
-        if (*token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+        if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int == 0 as ::core::ffi::c_int
             && (*token).tag_id != LXB_TAG_MGLYPH as ::core::ffi::c_int as lxb_tag_id_t
             && (*token).tag_id
                 != LXB_TAG_MALIGNMARK as ::core::ffi::c_int as lxb_tag_id_t
@@ -1926,15 +1925,13 @@ pub unsafe extern "C" fn lxb_html_tree_construction_dispatcher(
     if (*adjusted).local_name
         == LXB_TAG_ANNOTATION_XML as ::core::ffi::c_int as uintptr_t
         && (*adjusted).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t
-        && (*token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+        && (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int == 0 as ::core::ffi::c_int
         && (*token).tag_id == LXB_TAG_SVG as ::core::ffi::c_int as lxb_tag_id_t
     {
         return (*tree).mode.expect("non-null function pointer")(tree, token);
     }
     if lxb_html_tree_html_integration_point(adjusted) {
-        if (*token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+        if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int == 0 as ::core::ffi::c_int
             || (*token).tag_id == LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t
         {
             return (*tree).mode.expect("non-null function pointer")(tree, token);

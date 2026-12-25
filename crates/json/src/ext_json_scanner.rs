@@ -2217,9 +2217,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                             let mut __z_4: *mut zval = &raw mut (*s).value;
                             let mut __s_1: *mut zend_string = str;
                             (*__z_4).value.str_0 = __s_1 as *mut zend_string;
-                            (*__z_4).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-                                & IS_STR_INTERNED as uint32_t
-                                != 0
+                            (*__z_4).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                             {
                                 IS_INTERNED_STRING_EX
                             } else {

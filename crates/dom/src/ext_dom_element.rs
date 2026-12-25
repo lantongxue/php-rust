@@ -7205,8 +7205,7 @@ unsafe extern "C" fn dom_element_get_in_scope_namespace_info(
                         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
                     let mut __s: *mut zend_string = prefix_0;
                     (*__z).value.str_0 = __s as *mut zend_string;
-                    if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t
-                        != 0
+                    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {

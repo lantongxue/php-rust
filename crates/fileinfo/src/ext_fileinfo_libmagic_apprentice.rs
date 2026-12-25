@@ -3455,8 +3455,7 @@ unsafe extern "C" fn set_text_binary(
                 } else {
                     b"(no description)\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if (*(*me.offset(i as isize)).mp).flag as ::core::ffi::c_int & BINTEST
-                    != 0
+                if (*(*me.offset(i as isize)).mp).flag as ::core::ffi::c_int & BINTEST != 0
                 {
                     &raw const binary as *const ::core::ffi::c_char
                 } else {
@@ -4027,9 +4026,9 @@ unsafe extern "C" fn string_modifier_check(
         return 0 as ::core::ffi::c_int;
     }
     if ((*m).type_0 as ::core::ffi::c_int != FILE_REGEX
-        || (*m)._u._s._flags & REGEX_LINE_COUNT as uint32_t == 0 as uint32_t)
+        || php_zend_type_core::flags_are_clear((*m)._u._s._flags, REGEX_LINE_COUNT as uint32_t))
         && ((*m).type_0 as ::core::ffi::c_int != FILE_PSTRING
-            && (*m)._u._s._flags & PSTRING_LEN as uint32_t != 0 as uint32_t)
+            && php_zend_type_core::flags_any_set((*m)._u._s._flags, PSTRING_LEN as uint32_t))
     {
         file_magwarn(
             ms,
@@ -4050,7 +4049,7 @@ unsafe extern "C" fn string_modifier_check(
             }
         }
         FILE_STRING | FILE_PSTRING => {
-            if (*m)._u._s._flags & REGEX_OFFSET_START as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, REGEX_OFFSET_START as uint32_t) {
                 file_magwarn(
                     ms,
                     b"'/%c' only allowed on regex and search\n\0" as *const u8
@@ -4073,7 +4072,7 @@ unsafe extern "C" fn string_modifier_check(
             }
         }
         FILE_REGEX => {
-            if (*m)._u._s._flags & STRING_COMPACT_WHITESPACE as uint32_t != 0 as uint32_t
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_COMPACT_WHITESPACE as uint32_t)
             {
                 file_magwarn(
                     ms,
@@ -4083,8 +4082,7 @@ unsafe extern "C" fn string_modifier_check(
                 );
                 return -(1 as ::core::ffi::c_int);
             }
-            if (*m)._u._s._flags & STRING_COMPACT_OPTIONAL_WHITESPACE as uint32_t
-                != 0 as uint32_t
+            if php_zend_type_core::flags_any_set((*m)._u._s._flags, STRING_COMPACT_OPTIONAL_WHITESPACE as uint32_t)
             {
                 file_magwarn(
                     ms,

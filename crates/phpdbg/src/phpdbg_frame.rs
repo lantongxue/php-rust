@@ -2910,7 +2910,7 @@ pub unsafe extern "C" fn phpdbg_compile_stackframe(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int))
                 as isize,
         );
-    if (*(*ex).func).op_array.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*(*ex).func).op_array.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t) {
         first_extra_arg = num_args;
     }
     if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {

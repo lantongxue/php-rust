@@ -3383,7 +3383,7 @@ unsafe extern "C" fn php_zval_filter(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
         }
@@ -3694,8 +3694,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
             zend_call_stack_size_error();
             return;
         }
-        if zval_gc_flags((*(*value).value.counted).gc.u.type_info)
-            & GC_PROTECTED as uint32_t != 0
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*(*value).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
         {
             return;
         }
@@ -3859,7 +3858,7 @@ unsafe extern "C" fn php_filter_call(
     if php_zend_type_core::ptr_is_absent(filter_args_ht.is_null()) {
         if filter != -(1 as ::core::ffi::c_int) as zend_long {
             filter_flags = filter_args_long;
-            if !(filter_flags & FILTER_REQUIRE_ARRAY as zend_long != 0
+            if !(php_zend_type_core::flags_any_set(filter_flags, FILTER_REQUIRE_ARRAY as zend_long)
                 || php_zend_type_core::flags_any_set(filter_flags, FILTER_FORCE_ARRAY as zend_long))
             {
                 filter_flags |= FILTER_REQUIRE_SCALAR as zend_long;
@@ -3902,7 +3901,7 @@ unsafe extern "C" fn php_filter_call(
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(option.is_null()) {
             filter_flags = zval_get_long(option);
-            if !(filter_flags & FILTER_REQUIRE_ARRAY as zend_long != 0
+            if !(php_zend_type_core::flags_any_set(filter_flags, FILTER_REQUIRE_ARRAY as zend_long)
                 || php_zend_type_core::flags_any_set(filter_flags, FILTER_FORCE_ARRAY as zend_long))
             {
                 filter_flags |= FILTER_REQUIRE_SCALAR as zend_long;
@@ -4013,7 +4012,7 @@ unsafe extern "C" fn php_filter_array_handler(
             (*__z).value.arr = __arr as *mut zend_array;
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
         } else {
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             (*_z1).value.counted = _gc;
@@ -4061,7 +4060,7 @@ unsafe extern "C" fn php_filter_array_handler(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_1;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z_1 = __z_1.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -4139,7 +4138,7 @@ unsafe extern "C" fn php_filter_array_handler(
                         (*__z_2).value.arr = __arr_1 as *mut zend_array;
                         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
                     } else {
-                        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zend_gc_addref(&raw mut (*_gc_0).gc);
                         }
                         (*_z1_0).value.counted = _gc_0;
@@ -4467,7 +4466,7 @@ pub unsafe extern "C" fn zif_filter_input(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
                 return;
@@ -4492,7 +4491,7 @@ pub unsafe extern "C" fn zif_filter_input(
         (*__z_3).value.arr = __arr_3 as *mut zend_array;
         (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
     } else {
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
         (*_z1_0).value.counted = _gc_0;
@@ -4671,7 +4670,7 @@ pub unsafe extern "C" fn zif_filter_var(
         (*__z_2).value.arr = __arr_2 as *mut zend_array;
         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     } else {
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*_z1).value.counted = _gc;
@@ -5667,8 +5666,7 @@ unsafe extern "C" fn register_filter_symbols(mut module_number: ::core::ffi::c_i
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -5694,8 +5692,7 @@ unsafe extern "C" fn register_filter_symbols(mut module_number: ::core::ffi::c_i
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_const_FILTER_SANITIZE_STRING_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -5721,8 +5718,7 @@ unsafe extern "C" fn register_filter_symbols(mut module_number: ::core::ffi::c_i
     let mut __s_1: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_1 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

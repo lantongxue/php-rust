@@ -3246,8 +3246,7 @@ unsafe extern "C" fn lxb_selectors_match(
             return lxb_selectors_match_id(
                 (*entry).selector,
                 node,
-                (*selectors).options as ::core::ffi::c_uint
-                    & LXB_SELECTORS_OPT_QUIRKS_MODE as ::core::ffi::c_int
+                (*selectors).options as ::core::ffi::c_uint & LXB_SELECTORS_OPT_QUIRKS_MODE as ::core::ffi::c_int
                         as ::core::ffi::c_uint != 0,
             );
         }
@@ -3270,8 +3269,7 @@ unsafe extern "C" fn lxb_selectors_match(
             let mut ret: bool = lxb_selectors_match_class(
                 &raw mut trg.str_0,
                 &raw const (*(*entry).selector).name,
-                (*selectors).options as ::core::ffi::c_uint
-                    & LXB_SELECTORS_OPT_QUIRKS_MODE as ::core::ffi::c_int
+                (*selectors).options as ::core::ffi::c_uint & LXB_SELECTORS_OPT_QUIRKS_MODE as ::core::ffi::c_int
                         as ::core::ffi::c_uint != 0,
             );
             dom_lxb_str_wrapper_release(&raw mut trg);

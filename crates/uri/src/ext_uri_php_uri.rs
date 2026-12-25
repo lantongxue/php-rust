@@ -2429,7 +2429,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*array).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         if (*array).nNumUsed == (*array).nNumOfElements {
             return 1 as ::core::ffi::c_int != 0;
         }
@@ -3286,7 +3286,7 @@ pub unsafe extern "C" fn php_uri_instantiate_uri(
             return;
         }
     } else {
-        if (*(*execute_data).func).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*(*execute_data).func).common.fn_flags, ZEND_ACC_STATIC as uint32_t) {
             object_init_ex(
                 return_value,
                 (*execute_data).This.value.ce as *mut zend_class_entry,

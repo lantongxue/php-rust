@@ -1687,7 +1687,7 @@ unsafe extern "C" fn apc_persist_calc_ht(
                 .wrapping_sub(1 as usize) & ZEND_MM_ALIGNMENT_MASK)
                 as ::core::ffi::c_ulong,
         ) as size_t as size_t;
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         (*ctxt).size = ((*ctxt).size as ::core::ffi::c_ulong)
             .wrapping_add(
                 (((*ht).nTableMask.wrapping_neg() as size_t)
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn apc_persist_copy_ht(
     }
     (*ht).nNextFreeElement = 0 as zend_long;
     (*ht).nInternalPointer = HT_INVALID_IDX;
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         (*ht).c2rust_unnamed.arData = (apc_persist_alloc_copy(
             ctxt,
             ((*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char)
@@ -2161,8 +2161,7 @@ unsafe extern "C" fn apc_persist_copy_zval_impl(
             let mut __z: *mut zval = zv;
             let mut __s: *mut zend_string = ptr as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -2567,7 +2566,7 @@ unsafe extern "C" fn apc_unpersist_ref(
 }
 #[inline(always)]
 unsafe extern "C" fn apc_compute_ht_data_size(mut ht: *const HashTable) -> size_t {
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         return ((*ht).nTableSize as size_t)
             .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
             .wrapping_add(
@@ -2825,7 +2824,7 @@ unsafe extern "C" fn apc_unpersist_ht(
         ((*ht).nTableMask.wrapping_neg() as size_t)
             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
     );
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         let mut p: *mut zval = (*ht).c2rust_unnamed.arPacked as *mut zval;
         let mut q: *mut zval = apc_unpersist_compute_pointer(
             (*orig_ht).c2rust_unnamed.arPacked as *mut ::core::ffi::c_void,

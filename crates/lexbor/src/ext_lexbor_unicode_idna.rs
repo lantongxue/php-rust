@@ -608,8 +608,7 @@ unsafe extern "C" fn lxb_unicode_idna_processing_body(
                     break;
                 }
                 1 => {
-                    if flags as ::core::ffi::c_uint
-                        & LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING
+                    if flags as ::core::ffi::c_uint & LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING
                             as ::core::ffi::c_int as ::core::ffi::c_uint != 0
                     {
                         type_0 = LXB_UNICODE_IDNA_MAPPED as ::core::ffi::c_int
@@ -1044,8 +1043,7 @@ unsafe extern "C" fn lxb_unicode_idna_validity_criteria_h(
             }),
         );
     end = (data as *const lxb_char_t).offset(len as isize);
-    if flags as ::core::ffi::c_uint
-        & LXB_UNICODE_IDNA_FLAG_CHECK_HYPHENS as ::core::ffi::c_int
+    if flags as ::core::ffi::c_uint & LXB_UNICODE_IDNA_FLAG_CHECK_HYPHENS as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0
     {
         if is_cp {
@@ -1142,8 +1140,7 @@ unsafe extern "C" fn lxb_unicode_idna_validity_criteria_h(
                 current_block_54 = 12497913735442871383;
             }
             1 => {
-                if flags as ::core::ffi::c_uint
-                    & LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING as ::core::ffi::c_int
+                if flags as ::core::ffi::c_uint & LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING as ::core::ffi::c_int
                         as ::core::ffi::c_uint == 0
                 {
                     current_block_54 = 12497913735442871383;

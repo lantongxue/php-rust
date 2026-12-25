@@ -3572,8 +3572,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
     };
     let mut net: *mut MYSQLND_PFC = (*conn).protocol_frame_codec;
     let mut vio: *mut MYSQLND_VIO = (*conn).vio;
-    let mut is_local_infile_enabled: bool = (*(*conn).options).flags
-        & CLIENT_LOCAL_FILES as ::core::ffi::c_uint
+    let mut is_local_infile_enabled: bool = (*(*conn).options).flags & CLIENT_LOCAL_FILES as ::core::ffi::c_uint
         == CLIENT_LOCAL_FILES as ::core::ffi::c_uint;
     let mut local_infile_directory: *const ::core::ffi::c_char =
         (*(*conn).options).local_infile_directory;

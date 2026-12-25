@@ -674,14 +674,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_start(
         );
         (*(*tkz).token).text_start = (*tkz).start;
         (*(*tkz).token).text_end = (*tkz).pos;
-        if (*tkz).opt
-            & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+        if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t == 0
         {
             lxb_html_tokenizer_attr_last_duplicate(tkz);
         }
-        if (*(*tkz).token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+        if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
         {
             lxb_html_tokenizer_validate_close_tag(tkz);
         }
@@ -742,14 +740,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_start_dash(
         );
         (*(*tkz).token).text_start = (*tkz).start;
         (*(*tkz).token).text_end = (*tkz).pos;
-        if (*tkz).opt
-            & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+        if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t == 0
         {
             lxb_html_tokenizer_attr_last_duplicate(tkz);
         }
-        if (*(*tkz).token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+        if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
         {
             lxb_html_tokenizer_validate_close_tag(tkz);
         }
@@ -776,14 +772,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_start_dash(
             );
             (*(*tkz).token).text_start = (*tkz).start;
             (*(*tkz).token).text_end = (*tkz).pos;
-            if (*tkz).opt
-                & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+            if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                     as lxb_html_tokenizer_opt_t == 0
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int
-                & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -914,14 +908,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment(
                     );
                     (*(*tkz).token).text_start = (*tkz).start;
                     (*(*tkz).token).text_end = (*tkz).pos;
-                    if (*tkz).opt
-                        & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE
+                    if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE
                             as ::core::ffi::c_int as lxb_html_tokenizer_opt_t == 0
                     {
                         lxb_html_tokenizer_attr_last_duplicate(tkz);
                     }
-                    if (*(*tkz).token).type_0 as ::core::ffi::c_int
-                        & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+                    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
                     {
                         lxb_html_tokenizer_validate_close_tag(tkz);
                     }
@@ -1122,14 +1114,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end_dash(
             );
             (*(*tkz).token).text_start = (*tkz).start;
             (*(*tkz).token).text_end = (*tkz).pos;
-            if (*tkz).opt
-                & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+            if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                     as lxb_html_tokenizer_opt_t == 0
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int
-                & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -1184,14 +1174,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end(
         ) as lxb_html_tokenizer_state_f;
         (*(*tkz).token).text_start = (*tkz).start;
         (*(*tkz).token).text_end = (*tkz).pos;
-        if (*tkz).opt
-            & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+        if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t == 0
         {
             lxb_html_tokenizer_attr_last_duplicate(tkz);
         }
-        if (*(*tkz).token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+        if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
         {
             lxb_html_tokenizer_validate_close_tag(tkz);
         }
@@ -1233,14 +1221,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end(
             );
             (*(*tkz).token).text_start = (*tkz).start;
             (*(*tkz).token).text_end = (*tkz).pos;
-            if (*tkz).opt
-                & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+            if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                     as lxb_html_tokenizer_opt_t == 0
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int
-                & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }
@@ -1315,14 +1301,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end_bang(
         );
         (*(*tkz).token).text_start = (*tkz).start;
         (*(*tkz).token).text_end = (*tkz).pos;
-        if (*tkz).opt
-            & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+        if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t == 0
         {
             lxb_html_tokenizer_attr_last_duplicate(tkz);
         }
-        if (*(*tkz).token).type_0 as ::core::ffi::c_int
-            & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+        if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
         {
             lxb_html_tokenizer_validate_close_tag(tkz);
         }
@@ -1349,14 +1333,12 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end_bang(
             );
             (*(*tkz).token).text_start = (*tkz).start;
             (*(*tkz).token).text_end = (*tkz).pos;
-            if (*tkz).opt
-                & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
+            if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTR_KEEP_DUPLICATE as ::core::ffi::c_int
                     as lxb_html_tokenizer_opt_t == 0
             {
                 lxb_html_tokenizer_attr_last_duplicate(tkz);
             }
-            if (*(*tkz).token).type_0 as ::core::ffi::c_int
-                & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
             {
                 lxb_html_tokenizer_validate_close_tag(tkz);
             }

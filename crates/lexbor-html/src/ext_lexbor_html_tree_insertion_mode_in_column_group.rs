@@ -833,8 +833,7 @@ unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) {
-    if (*token).type_0 as ::core::ffi::c_int
-        & LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+    if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int == 0 as ::core::ffi::c_int
     {
         return;
     }
@@ -1008,8 +1007,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_column_group(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    if (*token).type_0 as ::core::ffi::c_int
-        & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+    if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
     {
         match (*token).tag_id {
             41 => {

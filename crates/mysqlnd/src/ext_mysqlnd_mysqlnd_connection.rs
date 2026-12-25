@@ -4840,7 +4840,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_get_updated_connect_flags_pub(
         (mysql_flags as ::core::ffi::c_ulong | MYSQLND_CAPABILITIES) as ::core::ffi::c_uint;
     mysql_flags |= (*(*conn).options).flags;
     if php_zend_type_core::ptr_is_present(pfc.is_null())
-        && (*(*pfc).data).flags & MYSQLND_PROTOCOL_FLAG_USE_COMPRESSION as uint64_t != 0
+        && php_zend_type_core::flags_any_set((*(*pfc).data).flags, MYSQLND_PROTOCOL_FLAG_USE_COMPRESSION as uint64_t)
     {
         mysql_flags |= CLIENT_COMPRESS as ::core::ffi::c_uint;
     }
@@ -5789,9 +5789,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_escape_string_pub(
         b"server_status=%u\0" as *const u8 as *const ::core::ffi::c_char,
         (*(*conn).upsert_status).server_status,
     );
-    if (*(*conn).upsert_status).server_status
-        & SERVER_STATUS_NO_BACKSLASH_ESCAPES as ::core::ffi::c_uint
-        != 0
+    if (*(*conn).upsert_status).server_status & SERVER_STATUS_NO_BACKSLASH_ESCAPES as ::core::ffi::c_uint != 0
     {
         ret = mysqlnd_cset_escape_quotes((*conn).charset, newstr, escapestr, escapestr_len);
     } else {

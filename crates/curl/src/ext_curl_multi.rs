@@ -4551,8 +4551,7 @@ unsafe extern "C" fn curl_multi_free_obj(mut object: *mut zend_object) {
     }
     pz_ch = zend_llist_get_first_ex(&raw mut (*mh).easyh, &raw mut pos) as *mut zval;
     while php_zend_type_core::ptr_is_present(pz_ch.is_null()) {
-        if zval_gc_flags((*(*pz_ch).value.obj).gc.u.type_info)
-            & IS_OBJ_FREE_CALLED as uint32_t == 0
+        if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*pz_ch).value.obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t)
         {
             ch = curl_from_obj((*pz_ch).value.obj as *mut zend_object);
             _php_curl_verify_handlers(ch, false_0 != 0);

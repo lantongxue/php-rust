@@ -5278,8 +5278,7 @@ unsafe extern "C" fn php_xmlwriter_flush(
             let mut __z_0: *mut zval = return_value;
             let mut __s_0: *mut zend_string = smart_str_extract(output);
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {

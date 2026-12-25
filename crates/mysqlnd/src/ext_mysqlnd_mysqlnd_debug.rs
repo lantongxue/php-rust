@@ -2060,8 +2060,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     {
         return php_zend_type_core::value_is_nonzero(FALSE);
     }
-    if (*self_0).flags & MYSQLND_DEBUG_TRACE_MEMORY_CALLS as ::core::ffi::c_uint
-        == 0 as ::core::ffi::c_uint
+    if (*self_0).flags & MYSQLND_DEBUG_TRACE_MEMORY_CALLS as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
         && php_zend_type_core::ptr_is_present((*self_0).skip_functions.is_null())
     {
         let mut p: *mut *const ::core::ffi::c_char = (*self_0).skip_functions;

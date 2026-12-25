@@ -4965,7 +4965,7 @@ unsafe extern "C" fn _php_tidy_apply_config_array(
 ) -> zend_result {
     let mut opt_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut opt_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !((*ht_options).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t) {
+    if !(php_zend_type_core::flags_any_set((*ht_options).u.flags, HASH_FLAG_PACKED as uint32_t)) {
         let mut has_failures: bool = false_0 != 0;
         let mut __ht: *const HashTable = ht_options;
         let mut _p: *mut Bucket = (*__ht)
@@ -6443,8 +6443,7 @@ pub unsafe extern "C" fn zif_tidy_getopt(
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = optval as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {

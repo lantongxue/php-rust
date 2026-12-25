@@ -3609,8 +3609,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
     {
         if (*param).param_type as ::core::ffi::c_uint & !PDO_PARAM_FLAGS
             == PDO_PARAM_BOOL as ::core::ffi::c_int as ::core::ffi::c_uint
-            && (*param).param_type as ::core::ffi::c_uint
-                & PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
+            && (*param).param_type as ::core::ffi::c_uint & PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
                 != PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint
         {
             let mut s: *const ::core::ffi::c_char = if zend_is_true(
@@ -3944,8 +3943,7 @@ unsafe extern "C" fn pgsql_stmt_get_col(
                 let mut __s: *mut zend_string = zend_string_init_fast(ptr, len)
                     as *mut zend_string;
                 (*__z_7).value.str_0 = __s as *mut zend_string;
-                (*__z_7).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {

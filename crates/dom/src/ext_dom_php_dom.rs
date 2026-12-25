@@ -6166,14 +6166,13 @@ pub unsafe extern "C" fn dom_write_property(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         if !zend_verify_property_type(
             prop,
             &raw mut tmp,
-            (*(*executor_globals.current_execute_data).func).common.fn_flags
-                & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t,
+            php_zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
         ) {
             zval_ptr_dtor(&raw mut tmp);
             return &raw mut executor_globals.error_zval;
@@ -12258,8 +12257,7 @@ pub unsafe extern "C" fn php_dom_get_content_into_zval(
             let mut __s_0: *mut zend_string = zend_string_init_fast(_s_0, strlen(_s_0))
                 as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                & IS_STR_INTERNED as uint32_t != 0
+            (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 IS_INTERNED_STRING_EX
             } else {
@@ -15446,8 +15444,7 @@ unsafe extern "C" fn register_php_dom_symbols(mut module_number: ::core::ffi::c_
     let mut __s: *mut zend_string = *zend_known_strings
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -15470,8 +15467,7 @@ unsafe extern "C" fn register_php_dom_symbols(mut module_number: ::core::ffi::c_
         .value;
     let mut __s_0: *mut zend_string = attribute_Deprecated_const_DOM_PHP_ERR_0_arg1_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -23863,8 +23859,7 @@ unsafe extern "C" fn register_class_Dom_AdjacentPosition() -> *mut zend_class_en
     let mut __z: *mut zval = &raw mut enum_case_BeforeBegin_value;
     let mut __s: *mut zend_string = enum_case_BeforeBegin_value_str;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -23888,8 +23883,7 @@ unsafe extern "C" fn register_class_Dom_AdjacentPosition() -> *mut zend_class_en
     let mut __z_0: *mut zval = &raw mut enum_case_AfterBegin_value;
     let mut __s_0: *mut zend_string = enum_case_AfterBegin_value_str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -23913,8 +23907,7 @@ unsafe extern "C" fn register_class_Dom_AdjacentPosition() -> *mut zend_class_en
     let mut __z_1: *mut zval = &raw mut enum_case_BeforeEnd_value;
     let mut __s_1: *mut zend_string = enum_case_BeforeEnd_value_str;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -23938,8 +23931,7 @@ unsafe extern "C" fn register_class_Dom_AdjacentPosition() -> *mut zend_class_en
     let mut __z_2: *mut zval = &raw mut enum_case_AfterEnd_value;
     let mut __s_2: *mut zend_string = enum_case_AfterEnd_value_str;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

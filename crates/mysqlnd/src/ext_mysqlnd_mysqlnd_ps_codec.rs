@@ -4955,7 +4955,7 @@ unsafe extern "C" fn mysqlnd_stmt_copy_it(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         return PASS;
@@ -5275,8 +5275,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             current_block = 15925075030174552612;
                         }
                         9824693891555012828 => {
-                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint
-                                & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
+                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
                                     as ::core::ffi::c_uint
                                 == 0
                             {
@@ -5425,8 +5424,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             current_block = 15925075030174552612;
                         }
                         9824693891555012828 => {
-                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint
-                                & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
+                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
                                     as ::core::ffi::c_uint
                                 == 0
                             {
@@ -5575,8 +5573,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             current_block = 15925075030174552612;
                         }
                         9824693891555012828 => {
-                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint
-                                & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
+                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
                                     as ::core::ffi::c_uint
                                 == 0
                             {
@@ -5725,8 +5722,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             current_block = 15925075030174552612;
                         }
                         9824693891555012828 => {
-                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint
-                                & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
+                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
                                     as ::core::ffi::c_uint
                                 == 0
                             {
@@ -5875,8 +5871,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             current_block = 15925075030174552612;
                         }
                         9824693891555012828 => {
-                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint
-                                & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
+                            if (*(*stmt).param_bind.offset(i as isize)).flags as ::core::ffi::c_uint & MYSQLND_PARAM_BIND_BLOB_USED as ::core::ffi::c_int
                                     as ::core::ffi::c_uint
                                 == 0
                             {

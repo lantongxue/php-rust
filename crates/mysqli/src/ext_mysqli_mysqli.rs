@@ -5148,7 +5148,7 @@ pub unsafe extern "C" fn mysqli_write_property(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
                 if !zend_verify_property_type(
@@ -5156,9 +5156,7 @@ pub unsafe extern "C" fn mysqli_write_property(
                     &raw mut tmp,
                     (*(*executor_globals.current_execute_data).func)
                         .common
-                        .fn_flags
-                        & ZEND_ACC_STRICT_TYPES as uint32_t
-                        != 0 as uint32_t,
+                        .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t,
                 ) {
                     zval_ptr_dtor(&raw mut tmp);
                     return &raw mut executor_globals.error_zval;

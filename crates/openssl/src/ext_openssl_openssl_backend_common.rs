@@ -4527,7 +4527,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -4580,8 +4580,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
                                 .wrapping_sub(_idx_0);
                             while php_zend_type_core::value_is_positive(_count_0) {
                                 let mut _z_0: *mut zval = __z_0;
-                                if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
-                                    != 0 as uint32_t
+                                if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                                 {
                                     __z_0 = __z_0.offset(1);
                                     __h_0 = _idx_0 as zend_ulong;
@@ -4748,7 +4747,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
             let mut _count_1: uint32_t = (*__ht_1).nNumUsed.wrapping_sub(_idx_1);
             while php_zend_type_core::value_is_positive(_count_1) {
                 let mut _z_1: *mut zval = __z_1;
-                if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*__ht_1).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z_1 = __z_1.offset(1);
                     __h_1 = _idx_1 as zend_ulong;
                     _idx_1 = _idx_1.wrapping_add(1);
@@ -4996,7 +4995,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             if !try_convert_to_string(&raw mut tmp) {

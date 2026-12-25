@@ -4107,7 +4107,7 @@ unsafe extern "C" fn close_pconnection(mut rsrc: *mut zend_resource) {
     (*rsrc).ptr = NULL_0;
 }
 unsafe extern "C" fn dba_close_connection(mut connection: *mut dba_connection) {
-    let mut persistent: bool = (*(*connection).info).flags & DBA_PERSISTENT != 0;
+    let mut persistent: bool = php_zend_type_core::flags_any_set((*(*connection).info).flags, DBA_PERSISTENT);
     if !persistent {
         dba_close_info((*connection).info);
     } else if php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
@@ -5065,7 +5065,7 @@ unsafe extern "C" fn php_dba_open(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         connection_0 = dba_connection_from_obj(
@@ -5988,8 +5988,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
     let mut __z_5: *mut zval = return_value;
     let mut __s: *mut zend_string = val;
     (*__z_5).value.str_0 = __s as *mut zend_string;
-    (*__z_5).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -6112,8 +6111,7 @@ pub unsafe extern "C" fn zif_dba_firstkey(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = fkey;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -6155,8 +6153,7 @@ pub unsafe extern "C" fn zif_dba_nextkey(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = nkey;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {

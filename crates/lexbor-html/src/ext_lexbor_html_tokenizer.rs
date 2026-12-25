@@ -1177,14 +1177,12 @@ pub unsafe extern "C" fn lxb_html_tokenizer_destroy(
         return ::core::ptr::null_mut::<lxb_html_tokenizer_t>();
     }
     if php_zend_type_core::ptr_is_absent((*tkz).base.is_null()) {
-        if (*tkz).opt
-            & LXB_HTML_TOKENIZER_OPT_TAGS_SELF as ::core::ffi::c_int
+        if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_TAGS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t != 0
         {
             lxb_html_tokenizer_tags_destroy(tkz);
         }
-        if (*tkz).opt
-            & LXB_HTML_TOKENIZER_OPT_ATTRS_SELF as ::core::ffi::c_int
+        if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_ATTRS_SELF as ::core::ffi::c_int
                 as lxb_html_tokenizer_opt_t != 0
         {
             lxb_html_tokenizer_attrs_destroy(tkz);
@@ -1784,8 +1782,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_chunk(
     mut size: size_t,
 ) -> lxb_status_t {
     let mut end: *const lxb_char_t = data.offset(size as isize);
-    if (*tkz).opt
-        & LXB_HTML_TOKENIZER_OPT_VALIDATE_INPUT as ::core::ffi::c_int
+    if (*tkz).opt & LXB_HTML_TOKENIZER_OPT_VALIDATE_INPUT as ::core::ffi::c_int
             as lxb_html_tokenizer_opt_t != 0
     {
         lxb_html_tokenizer_validate_input(tkz, data, size);
@@ -1988,8 +1985,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_validate_close_tag(
             LXB_HTML_TOKENIZER_ERROR_ENTAWIAT,
         );
     }
-    if (*(*tkz).token).type_0 as ::core::ffi::c_int
-        & LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int != 0
+    if (*(*tkz).token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE_SELF as ::core::ffi::c_int != 0
     {
         lxb_html_tokenizer_error_add(
             (*tkz).parse_errors,

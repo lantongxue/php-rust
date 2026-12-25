@@ -796,8 +796,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_body(
             current_block_29 = 15768484401365413375;
         }
         101 => {
-            if (*token).type_0 as ::core::ffi::c_int
-                & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
+            if (*token).type_0 as ::core::ffi::c_int & LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int != 0
             {
                 if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) {
                     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNCLTO);
