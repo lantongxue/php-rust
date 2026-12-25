@@ -1861,7 +1861,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1987,7 +1987,7 @@ pub unsafe extern "C" fn dba_open_flatfile(
 #[no_mangle]
 pub unsafe extern "C" fn dba_close_flatfile(mut info: *mut dba_info) {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
     if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
@@ -2015,7 +2015,7 @@ pub unsafe extern "C" fn dba_fetch_flatfile(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len;
     gval = flatfile_fetch(dba, gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         fetched_val = zend_string_init(gval.dptr, gval.dsize, false_0 != 0)
             as *mut zend_string;
         _efree(gval.dptr as *mut ::core::ffi::c_void);
@@ -2085,7 +2085,7 @@ pub unsafe extern "C" fn dba_exists_flatfile(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len;
     gval = flatfile_fetch(dba, gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         _efree(gval.dptr as *mut ::core::ffi::c_void);
         return SUCCESS;
     }
@@ -2114,11 +2114,11 @@ pub unsafe extern "C" fn dba_firstkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
     (*dba).nextkey = flatfile_firstkey(dba);
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         return zend_string_init((*dba).nextkey.dptr, (*dba).nextkey.dsize, false_0 != 0)
             as *mut zend_string;
     }
@@ -2129,14 +2129,14 @@ pub unsafe extern "C" fn dba_nextkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
-    if (*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dba).nextkey.dptr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
     (*dba).nextkey = flatfile_nextkey(dba);
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         return zend_string_init((*dba).nextkey.dptr, (*dba).nextkey.dsize, false_0 != 0)
             as *mut zend_string;
     }

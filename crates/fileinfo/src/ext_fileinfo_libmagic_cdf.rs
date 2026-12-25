@@ -374,7 +374,7 @@ unsafe extern "C" fn cdf_calloc(
     } else {
         _safe_emalloc(n, u, 0 as size_t)
     };
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return NULL;
     }
     memset(data, 0 as ::core::ffi::c_int, n.wrapping_mul(u));
@@ -1050,7 +1050,7 @@ unsafe extern "C" fn cdf_read(
 ) -> ssize_t {
     let mut siz: size_t = (off as size_t).wrapping_add(len);
     if !((off as size_t).wrapping_add(len) as zend_off_t != siz as zend_off_t) {
-        if !(*info).i_buf.is_null() && (*info).i_len >= siz {
+        if php_zend_type_core::ptr_is_present((*info).i_buf.is_null()) && (*info).i_len >= siz {
             memcpy(
                 buf,
                 (*info).i_buf.offset(off as isize) as *const ::core::ffi::c_uchar
@@ -1227,7 +1227,7 @@ pub unsafe extern "C" fn cdf_read_sat(
         (*sat).sat_len,
         ss,
     ) as *mut cdf_secid_t;
-    if (*sat).sat_tab.is_null() {
+    if php_zend_type_core::ptr_is_absent((*sat).sat_tab.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     i = 0 as size_t;
@@ -1266,7 +1266,7 @@ pub unsafe extern "C" fn cdf_read_sat(
                 1 as size_t,
                 ss,
             ) as *mut cdf_secid_t;
-            if !msa.is_null() {
+            if php_zend_type_core::ptr_is_present(msa.is_null()) {
                 mid = (*h).h_secid_first_sector_in_master_sat;
                 j = 0 as size_t;
                 's_91: loop {
@@ -1435,7 +1435,7 @@ pub unsafe extern "C" fn cdf_read_long_sector_chain(
             (*scn).sst_len,
             ss,
         );
-        if (*scn).sst_tab.is_null() {
+        if php_zend_type_core::ptr_is_absent((*scn).sst_tab.is_null()) {
             return cdf_zero_stream(scn);
         }
         i = 0 as size_t;
@@ -1508,7 +1508,7 @@ pub unsafe extern "C" fn cdf_read_short_sector_chain(
             (*scn).sst_len,
             ss,
         );
-        if (*scn).sst_tab.is_null() {
+        if php_zend_type_core::ptr_is_absent((*scn).sst_tab.is_null()) {
             return cdf_zero_stream(scn);
         }
         i = 0 as size_t;
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn cdf_read_sector_chain(
     mut len: size_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
-    if len < (*h).h_min_size_standard_stream as size_t && !(*sst).sst_tab.is_null() {
+    if len < (*h).h_min_size_standard_stream as size_t && php_zend_type_core::ptr_is_present((*sst).sst_tab.is_null()) {
         return cdf_read_short_sector_chain(h, ssat, sst, sid, len, scn)
     } else {
         return cdf_read_long_sector_chain(info, h, sat, sid, len, scn)
@@ -1596,7 +1596,7 @@ pub unsafe extern "C" fn cdf_read_dir(
         (*dir).dir_len,
         ::core::mem::size_of::<cdf_directory_t>() as size_t,
     ) as *mut cdf_directory_t;
-    if (*dir).dir_tab.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dir).dir_tab.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     buf = cdf_malloc(
@@ -1605,7 +1605,7 @@ pub unsafe extern "C" fn cdf_read_dir(
         728 as size_t,
         ss,
     ) as *mut ::core::ffi::c_char;
-    if buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         _efree((*dir).dir_tab as *mut ::core::ffi::c_void);
         return -(1 as ::core::ffi::c_int);
     }
@@ -1697,7 +1697,7 @@ pub unsafe extern "C" fn cdf_read_ssat(
             (*ssat).sat_len,
             ss,
         ) as *mut cdf_secid_t;
-        if (*ssat).sat_tab.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ssat).sat_tab.is_null()) {
             current_block = 1587765154656886194;
         } else {
             i = 0 as size_t;
@@ -1994,7 +1994,7 @@ unsafe extern "C" fn cdf_grow_info(
             newcount
                 .wrapping_mul(::core::mem::size_of::<cdf_property_info_t>() as size_t),
         ) as *mut cdf_property_info_t;
-        if !inp.is_null() {
+        if php_zend_type_core::ptr_is_present(inp.is_null()) {
             *info = inp;
             *maxcount = newcount;
             return inp;
@@ -2122,7 +2122,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                 };
                 if !(sh.sh_properties as usize > CDF_PROP_LIMIT) {
                     inp = cdf_grow_info(info, maxcount, sh.sh_properties as size_t);
-                    if !inp.is_null() {
+                    if php_zend_type_core::ptr_is_present(inp.is_null()) {
                         inp = inp.offset(*count as isize);
                         *count = (*count).wrapping_add(sh.sh_properties as size_t);
                         p = cdf_offset(
@@ -2152,7 +2152,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                     break;
                                 }
                                 q = cdf_get_property_info_pos(sst, h, p, e, i);
-                                if q.is_null() {
+                                if php_zend_type_core::ptr_is_absent(q.is_null()) {
                                     current_block = 17048110522133565;
                                     break;
                                 }
@@ -2263,7 +2263,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                                         let mut nelem: size_t = inp.offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
-                                                        if inp.is_null() {
+                                                        if php_zend_type_core::ptr_is_absent(inp.is_null()) {
                                                             current_block = 17048110522133565;
                                                             break;
                                                         }
@@ -2370,7 +2370,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                                         let mut nelem: size_t = inp.offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
-                                                        if inp.is_null() {
+                                                        if php_zend_type_core::ptr_is_absent(inp.is_null()) {
                                                             current_block = 17048110522133565;
                                                             break;
                                                         }
@@ -2477,7 +2477,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                                         let mut nelem: size_t = inp.offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
-                                                        if inp.is_null() {
+                                                        if php_zend_type_core::ptr_is_absent(inp.is_null()) {
                                                             current_block = 17048110522133565;
                                                             break;
                                                         }
@@ -2584,7 +2584,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                                         let mut nelem: size_t = inp.offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
-                                                        if inp.is_null() {
+                                                        if php_zend_type_core::ptr_is_absent(inp.is_null()) {
                                                             current_block = 17048110522133565;
                                                             break;
                                                         }
@@ -2691,7 +2691,7 @@ pub unsafe extern "C" fn cdf_read_property_info(
                                                         let mut nelem: size_t = inp.offset_from(*info)
                                                             as ::core::ffi::c_long as size_t;
                                                         inp = cdf_grow_info(info, maxcount, nelements);
-                                                        if inp.is_null() {
+                                                        if php_zend_type_core::ptr_is_absent(inp.is_null()) {
                                                             current_block = 17048110522133565;
                                                             break;
                                                         }
@@ -2902,7 +2902,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
                 nr.wrapping_mul(::core::mem::size_of::<cdf_catalog_entry_t>() as size_t),
             ),
     ) as *mut cdf_catalog_t;
-    if (*cat).is_null() {
+    if php_zend_type_core::ptr_is_absent((*cat).is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     ce = &raw mut (**cat).cat_e as *mut cdf_catalog_entry_t;

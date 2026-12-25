@@ -248,10 +248,10 @@ pub unsafe extern "C" fn file_encoding(
     let mut ucs_type: ::core::ffi::c_int = 0;
     let mut udefbuf: *mut file_unichar_t = ::core::ptr::null_mut::<file_unichar_t>();
     let mut udeflen: size_t = 0;
-    if ubuf.is_null() {
+    if php_zend_type_core::ptr_is_absent(ubuf.is_null()) {
         ubuf = &raw mut udefbuf;
     }
-    if ulen.is_null() {
+    if php_zend_type_core::ptr_is_absent(ulen.is_null()) {
         ulen = &raw mut udeflen;
     }
     *type_0 = b"text\0" as *const u8 as *const ::core::ffi::c_char;
@@ -265,7 +265,7 @@ pub unsafe extern "C" fn file_encoding(
         .wrapping_add(1 as size_t)
         .wrapping_mul(::core::mem::size_of::<file_unichar_t>() as size_t);
     *ubuf = _ecalloc(1 as ::core::ffi::c_int as size_t, mlen) as *mut file_unichar_t;
-    if (*ubuf).is_null() {
+    if php_zend_type_core::ptr_is_absent((*ubuf).is_null()) {
         file_oomem(ms, mlen);
     } else if looks_ascii(buf, nbytes, *ubuf, ulen) != 0 {
         if looks_utf7(buf, nbytes, *ubuf, ulen) > 0 as ::core::ffi::c_int {
@@ -401,7 +401,7 @@ pub unsafe extern "C" fn file_encoding(
                 } else {
                     _emalloc(mlen)
                 }) as *mut ::core::ffi::c_uchar;
-                if nbuf.is_null() {
+                if php_zend_type_core::ptr_is_absent(nbuf.is_null()) {
                     file_oomem(ms, mlen);
                 } else {
                     from_ebcdic(buf, nbytes, nbuf);
@@ -1072,7 +1072,7 @@ pub unsafe extern "C" fn file_looks_utf8(
     let mut c: file_unichar_t = 0;
     let mut gotone: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut ctrl: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !ubuf.is_null() {
+    if php_zend_type_core::ptr_is_present(ubuf.is_null()) {
         *ulen = 0 as size_t;
     }
     i = 0 as size_t;
@@ -1083,7 +1083,7 @@ pub unsafe extern "C" fn file_looks_utf8(
             if text_chars[*buf.offset(i as isize) as usize] as ::core::ffi::c_int != T {
                 ctrl = 1 as ::core::ffi::c_int;
             }
-            if !ubuf.is_null() {
+            if php_zend_type_core::ptr_is_present(ubuf.is_null()) {
                 let fresh6 = *ulen;
                 *ulen = (*ulen).wrapping_add(1);
                 *ubuf.offset(fresh6 as isize) = *buf.offset(i as isize)
@@ -1164,7 +1164,7 @@ pub unsafe extern "C" fn file_looks_utf8(
                     );
                 n += 1;
             }
-            if !ubuf.is_null() {
+            if php_zend_type_core::ptr_is_present(ubuf.is_null()) {
                 let fresh7 = *ulen;
                 *ulen = (*ulen).wrapping_add(1);
                 *ubuf.offset(fresh7 as isize) = c;
@@ -1221,7 +1221,7 @@ unsafe extern "C" fn looks_utf7(
     {
         match *buf.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
             56 | 57 | 43 | 47 => {
-                if !ubuf.is_null() {
+                if php_zend_type_core::ptr_is_present(ubuf.is_null()) {
                     *ulen = 0 as size_t;
                 }
                 return 1 as ::core::ffi::c_int;

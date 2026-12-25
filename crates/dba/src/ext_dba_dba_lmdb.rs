@@ -1948,7 +1948,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2130,7 +2130,7 @@ pub unsafe extern "C" fn dba_open_lmdb(
     } else {
         _emalloc(::core::mem::size_of::<php_lmdb_info>() as size_t)
     };
-    if (*info).dbf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*info).dbf.is_null()) {
         *error = b"Failed to allocate php_lmdb_info.\0" as *const u8
             as *const ::core::ffi::c_char;
         return FAILURE;
@@ -2232,7 +2232,7 @@ pub unsafe extern "C" fn dba_fetch_lmdb(
         mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !v.mv_data.is_null() {
+    if php_zend_type_core::ptr_is_present(v.mv_data.is_null()) {
         ret = zend_string_init(
             v.mv_data as *const ::core::ffi::c_char,
             v.mv_size,
@@ -2500,7 +2500,7 @@ pub unsafe extern "C" fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend
         }
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !k.mv_data.is_null() {
+    if php_zend_type_core::ptr_is_present(k.mv_data.is_null()) {
         ret = zend_string_init(
             k.mv_data as *const ::core::ffi::c_char,
             k.mv_size,
@@ -2553,7 +2553,7 @@ pub unsafe extern "C" fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_
         }
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !k.mv_data.is_null() {
+    if php_zend_type_core::ptr_is_present(k.mv_data.is_null()) {
         ret = zend_string_init(
             k.mv_data as *const ::core::ffi::c_char,
             k.mv_size,

@@ -1509,7 +1509,7 @@ pub unsafe extern "C" fn cdb_make_addend(
 ) -> ::core::ffi::c_int {
     let mut head: *mut cdb_hplist = ::core::ptr::null_mut::<cdb_hplist>();
     head = (*c).head;
-    if head.is_null() || (*head).num >= CDB_HPLIST {
+    if php_zend_type_core::ptr_is_absent(head.is_null()) || (*head).num >= CDB_HPLIST {
         head = (if 0 != 0 {
             if ::core::mem::size_of::<cdb_hplist>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -1581,7 +1581,7 @@ pub unsafe extern "C" fn cdb_make_addend(
         } else {
             _emalloc(::core::mem::size_of::<cdb_hplist>() as size_t)
         }) as *mut cdb_hplist;
-        if head.is_null() {
+        if php_zend_type_core::ptr_is_absent(head.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         (*head).num = 0 as ::core::ffi::c_int;
@@ -1667,7 +1667,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         i += 1;
     }
     x = (*c).head;
-    while !x.is_null() {
+    while php_zend_type_core::ptr_is_present(x.is_null()) {
         i = (*x).num;
         loop {
             let fresh0 = i;
@@ -1705,7 +1705,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         ::core::mem::size_of::<cdb_hp>() as size_t,
         0 as size_t,
     ) as *mut cdb_hp;
-    if (*c).split.is_null() {
+    if php_zend_type_core::ptr_is_absent((*c).split.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     (*c).hash = (*c).split.offset((*c).numentries as isize);
@@ -1717,7 +1717,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         i += 1;
     }
     x = (*c).head;
-    while !x.is_null() {
+    while php_zend_type_core::ptr_is_present(x.is_null()) {
         i = (*x).num;
         loop {
             let fresh1 = i;
@@ -1796,11 +1796,11 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         }
         i += 1;
     }
-    if !(*c).split.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).split.is_null()) {
         _efree((*c).split as *mut ::core::ffi::c_void);
     }
     x = (*c).head;
-    while !x.is_null() {
+    while php_zend_type_core::ptr_is_present(x.is_null()) {
         x = (*x).next;
         _efree((*c).head as *mut ::core::ffi::c_void);
         (*c).head = x;

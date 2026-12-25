@@ -499,12 +499,12 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
             } else {
                 _emalloc(mlen)
             }) as *mut ::core::ffi::c_uchar;
-            if utf8_buf.is_null() {
+            if php_zend_type_core::ptr_is_absent(utf8_buf.is_null()) {
                 file_oomem(ms, mlen);
                 current_block = 898516265783063357;
             } else {
                 utf8_end = encode_utf8(utf8_buf, mlen, ubuf, ulen);
-                if utf8_end.is_null() {
+                if php_zend_type_core::ptr_is_absent(utf8_end.is_null()) {
                     rv = 0 as ::core::ffi::c_int;
                     current_block = 898516265783063357;
                 } else {
@@ -707,7 +707,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                     {
                                         current_block = 898516265783063357;
                                     } else {
-                                        if !subtype.is_null() {
+                                        if php_zend_type_core::ptr_is_present(subtype.is_null()) {
                                             if file_printf(
                                                 ms,
                                                 b" %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -968,7 +968,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
             }
         }
     }
-    if !utf8_buf.is_null() {
+    if php_zend_type_core::ptr_is_present(utf8_buf.is_null()) {
         _efree(utf8_buf as *mut ::core::ffi::c_void);
     }
     return rv;

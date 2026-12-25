@@ -235,7 +235,7 @@ pub unsafe extern "C" fn file_fsmagic(
     let mut did: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut mime: ::core::ffi::c_int = (*ms).flags & MAGIC_MIME;
     let mut silent: ::core::ffi::c_int = (*ms).flags & (MAGIC_APPLE | MAGIC_EXTENSION);
-    if fn_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     ret = stat(fn_0, sb as *mut stat);

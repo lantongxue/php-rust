@@ -2059,7 +2059,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2170,7 +2170,7 @@ unsafe extern "C" fn file_checkfield(
     if fw < 1024 as ::core::ffi::c_int {
         return 1 as ::core::ffi::c_int;
     }
-    if !msg.is_null() {
+    if php_zend_type_core::ptr_is_present(msg.is_null()) {
         ap_php_snprintf(
             msg,
             mlen,
@@ -2202,7 +2202,7 @@ pub unsafe extern "C" fn file_checkfmt(
                     p = p.offset(1);
                 }
                 if *p as ::core::ffi::c_int == '*' as i32 {
-                    if !msg.is_null() {
+                    if php_zend_type_core::ptr_is_present(msg.is_null()) {
                         ap_php_snprintf(
                             msg,
                             mlen,
@@ -2239,7 +2239,7 @@ pub unsafe extern "C" fn file_checkfmt(
                     & _ISalpha as ::core::ffi::c_int as ::core::ffi::c_ushort
                         as ::core::ffi::c_int == 0
                 {
-                    if !msg.is_null() {
+                    if php_zend_type_core::ptr_is_present(msg.is_null()) {
                         ap_php_snprintf(
                             msg,
                             mlen,
@@ -2295,7 +2295,7 @@ pub unsafe extern "C" fn file_vprintf(
             > (1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t
     {
         let mut blen: size_t = (*ms).o.blen;
-        if !buf.is_null() {
+        if php_zend_type_core::ptr_is_present(buf.is_null()) {
             _efree(buf as *mut ::core::ffi::c_void);
         }
         file_clearbuf(ms);
@@ -2309,7 +2309,7 @@ pub unsafe extern "C" fn file_vprintf(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if !(*ms).o.buf.is_null() {
+    if php_zend_type_core::ptr_is_present((*ms).o.buf.is_null()) {
         len = zend_spprintf(
             &raw mut newstr,
             0 as size_t,
@@ -2355,7 +2355,7 @@ unsafe extern "C" fn file_error_core(
             lineno,
         );
     }
-    if !(*ms).o.buf.is_null() && *(*ms).o.buf as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*ms).o.buf.is_null()) && *(*ms).o.buf as ::core::ffi::c_int != 0 {
         file_printf(ms, b" \0" as *const u8 as *const ::core::ffi::c_char);
     }
     file_vprintf(ms, f, va);
@@ -2424,7 +2424,7 @@ pub unsafe extern "C" fn file_separator(mut ms: *mut magic_set) -> ::core::ffi::
 }
 unsafe extern "C" fn trim_separator(mut ms: *mut magic_set) {
     let mut l: size_t = 0;
-    if (*ms).o.buf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ms).o.buf.is_null()) {
         return;
     }
     l = strlen((*ms).o.buf);
@@ -2546,7 +2546,7 @@ pub unsafe extern "C" fn file_buffer(
         elen: 0,
     };
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut _fd: ::core::ffi::c_int = 0;
         let mut _ret: ::core::ffi::c_int = _php_stream_cast(
             stream,
@@ -2725,7 +2725,7 @@ pub unsafe extern "C" fn file_buffer(
                                                             m,
                                                         );
                                                     }
-                                                    if m == 1 as ::core::ffi::c_int && !rbuf.is_null() {
+                                                    if m == 1 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(rbuf.is_null()) {
                                                         if file_printf(
                                                             ms,
                                                             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2849,7 +2849,7 @@ pub unsafe extern "C" fn file_reset(
         return -(1 as ::core::ffi::c_int);
     }
     file_clearbuf(ms);
-    if !(*ms).o.pbuf.is_null() {
+    if php_zend_type_core::ptr_is_present((*ms).o.pbuf.is_null()) {
         _efree((*ms).o.pbuf as *mut ::core::ffi::c_void);
         (*ms).o.pbuf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -2878,7 +2878,7 @@ pub unsafe extern "C" fn file_getbuffer(
     if (*ms).flags & MAGIC_RAW != 0 {
         return (*ms).o.buf;
     }
-    if (*ms).o.buf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ms).o.buf.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     len = strlen((*ms).o.buf);
@@ -2889,7 +2889,7 @@ pub unsafe extern "C" fn file_getbuffer(
     psize = len.wrapping_mul(4 as size_t).wrapping_add(1 as size_t);
     pbuf = _erealloc((*ms).o.pbuf as *mut ::core::ffi::c_void, psize)
         as *mut ::core::ffi::c_char;
-    if pbuf.is_null() {
+    if php_zend_type_core::ptr_is_absent(pbuf.is_null()) {
         file_oomem(ms, psize);
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -2939,7 +2939,7 @@ pub unsafe extern "C" fn file_check_mem(
     if level as size_t >= (*ms).c.len {
         (*ms).c.len = (20 as ::core::ffi::c_uint).wrapping_add(level) as size_t;
         len = (*ms).c.len.wrapping_mul(::core::mem::size_of::<level_info>() as size_t);
-        (*ms).c.li = (if (*ms).c.li.is_null() {
+        (*ms).c.li = (if php_zend_type_core::ptr_is_absent((*ms).c.li.is_null()) {
             if 0 != 0 {
                 if len <= 8 as size_t {
                     _emalloc_8()
@@ -3019,7 +3019,7 @@ pub unsafe extern "C" fn file_check_mem(
         } else {
             _erealloc((*ms).c.li as *mut ::core::ffi::c_void, len)
         }) as *mut level_info;
-        if (*ms).c.li.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ms).c.li.is_null()) {
             file_oomem(ms, len);
             return -(1 as ::core::ffi::c_int);
         }
@@ -3049,7 +3049,7 @@ pub unsafe extern "C" fn file_replace(
     pattern = convert_libmagic_pattern(pat, strlen(pat), opts);
     pce = pcre_get_compiled_regex_cache_ex(pattern, 0 as ::core::ffi::c_int != 0);
     zend_string_release_ex(pattern as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    if pce.is_null() {
+    if php_zend_type_core::ptr_is_absent(pce.is_null()) {
         rep_cnt = -(1 as ::core::ffi::c_int) as size_t;
     } else {
         repl = zend_string_init(rep, strlen(rep), 0 as ::core::ffi::c_int != 0)
@@ -3064,7 +3064,7 @@ pub unsafe extern "C" fn file_replace(
             &raw mut rep_cnt,
         );
         zend_string_release_ex(repl as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             rep_cnt = -(1 as ::core::ffi::c_int) as size_t;
         } else {
             memcpy(
@@ -3167,7 +3167,7 @@ pub unsafe extern "C" fn file_push_buffer(
     } else {
         _emalloc(::core::mem::size_of::<file_pushbuf_t>() as size_t)
     }) as *mut file_pushbuf_t;
-    if pb.is_null() {
+    if php_zend_type_core::ptr_is_absent(pb.is_null()) {
         return ::core::ptr::null_mut::<file_pushbuf_t>();
     }
     (*pb).buf = (*ms).o.buf;

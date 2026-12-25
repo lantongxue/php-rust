@@ -2173,7 +2173,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2233,7 +2233,7 @@ pub unsafe extern "C" fn dba_open_tcadb(
         return FAILURE;
     }
     tcadb = tcadbnew();
-    if !tcadb.is_null() {
+    if php_zend_type_core::ptr_is_present(tcadb.is_null()) {
         match (*info).mode as ::core::ffi::c_uint {
             1 => {
                 zend_spprintf(
@@ -2398,7 +2398,7 @@ pub unsafe extern "C" fn dba_fetch_tcadb(
         (*key).len as ::core::ffi::c_int,
         &raw mut value_size,
     ) as *mut ::core::ffi::c_char;
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         fetched_val = zend_string_init(value, value_size as size_t, false_0 != 0)
             as *mut zend_string;
         tcfree(value as *mut ::core::ffi::c_void);
@@ -2458,7 +2458,7 @@ pub unsafe extern "C" fn dba_exists_tcadb(
         (*key).len as ::core::ffi::c_int,
         &raw mut value_len,
     ) as *mut ::core::ffi::c_char;
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         tcfree(value as *mut ::core::ffi::c_void);
         return SUCCESS;
     }
@@ -2493,7 +2493,7 @@ pub unsafe extern "C" fn dba_firstkey_tcadb(
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     tcadbiterinit((*dba).tcadb);
     value = tcadbiternext((*dba).tcadb, &raw mut value_size) as *mut ::core::ffi::c_char;
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         key = zend_string_init(value, value_size as size_t, false_0 != 0)
             as *mut zend_string;
         tcfree(value as *mut ::core::ffi::c_void);
@@ -2509,7 +2509,7 @@ pub unsafe extern "C" fn dba_nextkey_tcadb(mut info: *mut dba_info) -> *mut zend
     >();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     value = tcadbiternext((*dba).tcadb, &raw mut value_size) as *mut ::core::ffi::c_char;
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         key = zend_string_init(value, value_size as size_t, false_0 != 0)
             as *mut zend_string;
         tcfree(value as *mut ::core::ffi::c_void);

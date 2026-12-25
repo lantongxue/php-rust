@@ -653,7 +653,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -817,7 +817,7 @@ unsafe extern "C" fn ps_files_path_create(
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut i: ::core::ffi::c_int = 0;
     let mut n: size_t = 0;
-    if data.is_null() || (*key).len <= (*data).dirdepth
+    if php_zend_type_core::ptr_is_absent(data.is_null()) || (*key).len <= (*data).dirdepth
         || buflen
             < (*(*data).basedir)
                 .len
@@ -900,10 +900,10 @@ unsafe extern "C" fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_s
         __glibc_reserved: [0; 3],
     };
     let mut ret: ::core::ffi::c_int = 0;
-    if (*data).fd < 0 as ::core::ffi::c_int || (*data).last_key.is_null()
+    if (*data).fd < 0 as ::core::ffi::c_int || php_zend_type_core::ptr_is_absent((*data).last_key.is_null())
         || !zend_string_equals(key, (*data).last_key)
     {
-        if !(*data).last_key.is_null() {
+        if php_zend_type_core::ptr_is_present((*data).last_key.is_null()) {
             zend_string_release_ex((*data).last_key as *mut zend_string, false_0 != 0);
             (*data).last_key = ::core::ptr::null_mut::<zend_string>();
         }
@@ -1062,7 +1062,7 @@ unsafe extern "C" fn ps_files_cleanup_dir(
     let mut now: time_t = 0;
     let mut nrdels: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     dir = opendir(&raw const (*dirname).val as *const ::core::ffi::c_char);
-    if dir.is_null() {
+    if php_zend_type_core::ptr_is_absent(dir.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,
@@ -1095,7 +1095,7 @@ unsafe extern "C" fn ps_files_cleanup_dir(
     buf[(*dirname).len as usize] = PHP_DIR_SEPARATOR as ::core::ffi::c_char;
     loop {
         entry = readdir(dir);
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             break;
         }
         if strncmp(
@@ -1157,7 +1157,7 @@ unsafe extern "C" fn ps_files_key_exists(
         st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
         __glibc_reserved: [0; 3],
     };
-    if key.is_null()
+    if php_zend_type_core::ptr_is_absent(key.is_null())
         || ps_files_path_create(
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
@@ -1198,7 +1198,7 @@ pub unsafe extern "C" fn ps_open_files(
     }
     last = save_path;
     p = strchr(save_path, ';' as i32);
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         let fresh4 = argc;
         argc = argc + 1;
         argv[fresh4 as usize] = last;
@@ -1254,7 +1254,7 @@ pub unsafe extern "C" fn ps_open_files(
     (*data).filemode = filemode;
     (*data).basedir = zend_string_init(save_path, strlen(save_path), false_0 != 0)
         as *mut zend_string;
-    if !(*mod_data).is_null() {
+    if php_zend_type_core::ptr_is_present((*mod_data).is_null()) {
         ps_close_files(mod_data);
     }
     *mod_data = data as *mut ::core::ffi::c_void;
@@ -1266,7 +1266,7 @@ pub unsafe extern "C" fn ps_close_files(
 ) -> zend_result {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     ps_files_close(data);
-    if !(*data).last_key.is_null() {
+    if php_zend_type_core::ptr_is_present((*data).last_key.is_null()) {
         zend_string_release_ex((*data).last_key as *mut zend_string, false_0 != 0);
         (*data).last_key = ::core::ptr::null_mut::<zend_string>();
     }
@@ -1438,12 +1438,12 @@ pub unsafe extern "C" fn ps_create_sid_files(
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     loop {
         sid = php_session_create_id(&raw mut data as *mut *mut ::core::ffi::c_void);
-        if sid.is_null() {
+        if php_zend_type_core::ptr_is_absent(sid.is_null()) {
             maxfail -= 1;
             if maxfail < 0 as ::core::ffi::c_int {
                 return ::core::ptr::null_mut::<zend_string>();
             }
-        } else if !data.is_null()
+        } else if php_zend_type_core::ptr_is_present(data.is_null())
             && ps_files_key_exists(data, sid) as ::core::ffi::c_int
                 == SUCCESS as ::core::ffi::c_int
         {
@@ -1457,7 +1457,7 @@ pub unsafe extern "C" fn ps_create_sid_files(
                 return ::core::ptr::null_mut::<zend_string>();
             }
         }
-        if !sid.is_null() {
+        if php_zend_type_core::ptr_is_present(sid.is_null()) {
             break;
         }
     }

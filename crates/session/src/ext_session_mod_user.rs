@@ -1794,7 +1794,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1967,7 +1967,7 @@ unsafe extern "C" fn verify_bool_return_type_userland_calls(
     if zval_get_type(value) as ::core::ffi::c_int == IS_LONG
         && (*value).value.lval == -(1 as ::core::ffi::c_int) as zend_long
     {
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
@@ -1981,7 +1981,7 @@ unsafe extern "C" fn verify_bool_return_type_userland_calls(
     if zval_get_type(value) as ::core::ffi::c_int == IS_LONG
         && (*value).value.lval == 0 as zend_long
     {
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
@@ -1992,7 +1992,7 @@ unsafe extern "C" fn verify_bool_return_type_userland_calls(
         }
         return SUCCESS;
     }
-    if executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
         zend_type_error(
             b"Session callback must have a return value of type bool, %s returned\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -2312,7 +2312,7 @@ pub unsafe extern "C" fn ps_create_sid_user(
             }
             zval_ptr_dtor(&raw mut retval);
         } else {
-            if executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"No session id returned by function\0" as *const u8
@@ -2321,8 +2321,8 @@ pub unsafe extern "C" fn ps_create_sid_user(
             }
             return ::core::ptr::null_mut::<zend_string>();
         }
-        if id.is_null() {
-            if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(id.is_null()) {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Session id must be a string\0" as *const u8

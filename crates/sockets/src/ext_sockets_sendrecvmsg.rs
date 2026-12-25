@@ -1426,7 +1426,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline]
 unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
@@ -1659,7 +1659,7 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
     ) as *mut ancillary_reg_entry;
-    if !entry.is_null() {
+    if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return entry
     } else {
         return ::core::ptr::null_mut::<ancillary_reg_entry>()
@@ -1957,7 +1957,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         level as ::core::ffi::c_int,
         type_0 as ::core::ffi::c_int,
     );
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         zend_value_error(
             b"Pair level %ld and/or type %ld is not supported\0" as *const u8
                 as *const ::core::ffi::c_char,

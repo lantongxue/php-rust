@@ -127,7 +127,7 @@ pub unsafe extern "C" fn buffer_init(
     mut len: size_t,
 ) {
     (*b).fd = fd;
-    if !st.is_null() {
+    if php_zend_type_core::ptr_is_present(st.is_null()) {
         memcpy(
             &raw mut (*b).st as *mut ::core::ffi::c_void,
             st as *const ::core::ffi::c_void,
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_in
         } else {
             _emalloc((*b).elen)
         };
-        if !(*b).ebuf.is_null() {
+        if php_zend_type_core::ptr_is_present((*b).ebuf.is_null()) {
             (*b).eoff = ((*b).st.st_size as size_t).wrapping_sub((*b).elen)
                 as zend_off_t;
             if lseek((*b).fd, (*b).eoff as __off_t, SEEK_SET) as zend_off_t

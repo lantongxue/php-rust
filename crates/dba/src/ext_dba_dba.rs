@@ -2438,7 +2438,7 @@ unsafe extern "C" fn zend_parse_arg_object(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -2816,7 +2816,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2929,7 +2929,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
@@ -3219,13 +3219,13 @@ unsafe extern "C" fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_st
     zend_hash_internal_pointer_reset_ex(key, &raw mut pos);
     group = zend_hash_get_current_data_ex(key, &raw mut pos) as *mut zval;
     group_str = zval_try_get_string(group as *mut zval);
-    if group_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(group_str.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     zend_hash_move_forward_ex(key, &raw mut pos);
     name = zend_hash_get_current_data_ex(key, &raw mut pos) as *mut zval;
     name_str = zval_try_get_string(name as *mut zval);
-    if name_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(name_str.is_null()) {
         zend_string_release_ex(group_str as *mut zend_string, false_0 != 0);
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4016,7 +4016,7 @@ static mut dba_connection_object_handlers: zend_object_handlers = _zend_object_h
     get_properties_for: None,
 };
 unsafe extern "C" fn dba_close_info(mut info: *mut dba_info) {
-    if !(*info).hnd.is_null() {
+    if php_zend_type_core::ptr_is_present((*info).hnd.is_null()) {
         (*(*info).hnd).close.expect("non-null function pointer")(info);
         (*info).hnd = ::core::ptr::null::<dba_handler>();
     }
@@ -4025,7 +4025,7 @@ unsafe extern "C" fn dba_close_info(mut info: *mut dba_info) {
         (*info).flags & DBA_PERSISTENT != 0,
     );
     (*info).path = ::core::ptr::null_mut::<zend_string>();
-    if !(*info).fp.is_null() && (*info).fp != (*info).lock.fp {
+    if php_zend_type_core::ptr_is_present((*info).fp.is_null()) && (*info).fp != (*info).lock.fp {
         if (*info).flags & DBA_PERSISTENT != 0 {
             _php_stream_free((*info).fp, PHP_STREAM_FREE_CLOSE_PERSISTENT);
         } else {
@@ -4036,7 +4036,7 @@ unsafe extern "C" fn dba_close_info(mut info: *mut dba_info) {
             );
         }
     }
-    if !(*info).lock.fp.is_null() {
+    if php_zend_type_core::ptr_is_present((*info).lock.fp.is_null()) {
         if (*info).flags & DBA_PERSISTENT != 0 {
             _php_stream_free((*info).lock.fp, PHP_STREAM_FREE_CLOSE_PERSISTENT);
         } else {
@@ -4072,13 +4072,13 @@ unsafe extern "C" fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             let mut le: *mut zend_resource = (*_z).value.ptr as *mut zend_resource;
-            if !((*le).type_0 != le_pdb || (*le).ptr.is_null()
+            if !((*le).type_0 != le_pdb || php_zend_type_core::ptr_is_absent((*le).ptr.is_null())
                 || (*le).ptr == info as *mut ::core::ffi::c_void)
             {
                 let mut other: *const dba_info = (*le).ptr as *const dba_info;
-                if !(*info).fp.is_null()
+                if php_zend_type_core::ptr_is_present((*info).fp.is_null())
                     && ((*info).fp == (*other).fp || (*info).fp == (*other).lock.fp)
-                    || !(*info).lock.fp.is_null()
+                    || php_zend_type_core::ptr_is_present((*info).lock.fp.is_null())
                         && ((*info).lock.fp == (*other).fp
                             || (*info).lock.fp == (*other).lock.fp)
                 {
@@ -4110,17 +4110,17 @@ unsafe extern "C" fn dba_close_connection(mut connection: *mut dba_connection) {
     let mut persistent: bool = (*(*connection).info).flags & DBA_PERSISTENT != 0;
     if !persistent {
         dba_close_info((*connection).info);
-    } else if !(*connection).hash.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         let mut le: *mut zend_resource = zend_hash_find_ptr(
             &raw mut executor_globals.persistent_list,
             (*connection).hash as *mut zend_string,
         ) as *mut zend_resource;
-        if !le.is_null() {
+        if php_zend_type_core::ptr_is_present(le.is_null()) {
             zend_gc_delref(&raw mut (*le).gc);
         }
     }
     (*connection).info = ::core::ptr::null_mut::<dba_info>();
-    if !(*connection).hash.is_null() {
+    if php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         zend_hash_del(
             &raw mut dba_globals.connections,
             (*connection).hash as *mut zend_string,
@@ -4172,7 +4172,7 @@ unsafe extern "C" fn dba_connection_from_obj(
 }
 unsafe extern "C" fn dba_connection_free_obj(mut obj: *mut zend_object) {
     let mut connection: *mut dba_connection = dba_connection_from_obj(obj);
-    if !(*connection).info.is_null() {
+    if php_zend_type_core::ptr_is_present((*connection).info.is_null()) {
         dba_close_connection(connection);
     }
     zend_object_std_dtor(&raw mut (*connection).std);
@@ -4191,7 +4191,7 @@ unsafe extern "C" fn OnUpdateDefaultHandler(
         return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     }
     hptr = &raw const handler as *const dba_handler;
-    while !(*hptr).name.is_null()
+    while php_zend_type_core::ptr_is_present((*hptr).name.is_null())
         && strcasecmp(
             (*hptr).name,
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
@@ -4199,7 +4199,7 @@ unsafe extern "C" fn OnUpdateDefaultHandler(
     {
         hptr = hptr.offset(1);
     }
-    if (*hptr).name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*hptr).name.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4317,7 +4317,7 @@ pub unsafe extern "C" fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
         a: 0,
     };
     let mut hptr: *const dba_handler = &raw const handler as *const dba_handler;
-    while !(*hptr).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*hptr).name.is_null()) {
         smart_str_appends(&raw mut handlers, (*hptr).name);
         smart_str_appendc(&raw mut handlers, ' ' as i32 as ::core::ffi::c_char);
         hptr = hptr.offset(1);
@@ -4328,7 +4328,7 @@ pub unsafe extern "C" fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
         b"DBA support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if !handlers.s.is_null() {
+    if php_zend_type_core::ptr_is_present(handlers.s.is_null()) {
         smart_str_0(&raw mut handlers);
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
@@ -4469,7 +4469,7 @@ unsafe extern "C" fn php_dba_update(
                                             0 as ::core::ffi::c_int != 0,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            if !dba_connection_ce.is_null() {
+                                            if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                                 _error = &raw mut (*(*dba_connection_ce).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -4504,7 +4504,7 @@ unsafe extern "C" fn php_dba_update(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -4528,9 +4528,9 @@ unsafe extern "C" fn php_dba_update(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         key_str = php_dba_make_key(key_ht);
-        if key_str.is_null() {
+        if php_zend_type_core::ptr_is_absent(key_str.is_null()) {
             return;
         }
     }
@@ -4543,7 +4543,7 @@ unsafe extern "C" fn php_dba_update(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
 }
@@ -4573,7 +4573,7 @@ unsafe extern "C" fn php_dba_find(mut path: *const zend_string) -> *mut dba_info
                 (*zv).value.obj as *mut zend_object,
             ))
                 .info;
-            if !info.is_null()
+            if php_zend_type_core::ptr_is_present(info.is_null())
                 && zend_string_equals(path as *const zend_string, (*info).path)
                     as ::core::ffi::c_int != 0
             {
@@ -4603,7 +4603,7 @@ unsafe extern "C" fn php_dba_find(mut path: *const zend_string) -> *mut dba_info
                 && zend_gc_refcount(&raw mut (*le).gc) > 1 as uint32_t
             {
                 let mut info_0: *mut dba_info = (*le).ptr as *mut dba_info;
-                if !info_0.is_null()
+                if php_zend_type_core::ptr_is_present(info_0.is_null())
                     && zend_string_equals(path as *const zend_string, (*info_0).path)
                         as ::core::ffi::c_int != 0
                 {
@@ -4705,7 +4705,7 @@ unsafe extern "C" fn php_dba_open(
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if !handler_str.is_null() && (*handler_str).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_present(handler_str.is_null()) && (*handler_str).len == 0 as size_t {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
@@ -4740,7 +4740,7 @@ unsafe extern "C" fn php_dba_open(
         },
         &raw mut (*path).val as *mut ::core::ffi::c_char,
         &raw mut (*mode).val as *mut ::core::ffi::c_char,
-        if !handler_str.is_null() {
+        if php_zend_type_core::ptr_is_present(handler_str.is_null()) {
             &raw mut (*handler_str).val as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_char
         } else {
@@ -4753,7 +4753,7 @@ unsafe extern "C" fn php_dba_open(
             &raw mut executor_globals.persistent_list,
             resource_key as *mut zend_string,
         ) as *mut zend_resource;
-        if !le.is_null() {
+        if php_zend_type_core::ptr_is_present(le.is_null()) {
             if (*le).type_0 != le_pdb {
                 zend_string_release_ex(resource_key as *mut zend_string, false_0 != 0);
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -4787,9 +4787,9 @@ unsafe extern "C" fn php_dba_open(
             return;
         }
     }
-    if handler_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(handler_str.is_null()) {
         hptr = dba_globals.default_hptr;
-        if hptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(hptr.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4802,7 +4802,7 @@ unsafe extern "C" fn php_dba_open(
         }
     } else {
         hptr = &raw const handler as *const dba_handler;
-        while !(*hptr).name.is_null()
+        while php_zend_type_core::ptr_is_present((*hptr).name.is_null())
             && strcasecmp(
                 (*hptr).name,
                 &raw mut (*handler_str).val as *mut ::core::ffi::c_char,
@@ -4810,7 +4810,7 @@ unsafe extern "C" fn php_dba_open(
         {
             hptr = hptr.offset(1);
         }
-        if (*hptr).name.is_null() {
+        if php_zend_type_core::ptr_is_absent((*hptr).name.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4977,7 +4977,7 @@ unsafe extern "C" fn php_dba_open(
             return;
         }
     }
-    if lock_file_mode.is_null() {
+    if php_zend_type_core::ptr_is_absent(lock_file_mode.is_null()) {
         lock_file_mode = file_mode;
     }
     if is_test_lock {
@@ -5026,7 +5026,7 @@ unsafe extern "C" fn php_dba_open(
         &raw mut dba_globals.connections,
         resource_key as *mut zend_string,
     ) as *mut zval;
-    if connection_zval.is_null() {
+    if php_zend_type_core::ptr_is_absent(connection_zval.is_null()) {
         object_init_ex(return_value, dba_connection_ce);
         connection_0 = dba_connection_from_obj(
             (*return_value).value.obj as *mut zend_object,
@@ -5075,7 +5075,7 @@ unsafe extern "C" fn php_dba_open(
     if (*hptr).flags & DBA_LOCK_ALL != 0 {
         let mut other: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
         other = php_dba_find((*(*connection_0).info).path);
-        if !other.is_null() {
+        if php_zend_type_core::ptr_is_present(other.is_null()) {
             if lock_mode & LOCK_EX != 0 && (*other).lock.mode & (LOCK_EX | LOCK_SH) != 0
                 || (*other).lock.mode & LOCK_EX != 0
                     && lock_mode & (LOCK_EX | LOCK_SH) != 0
@@ -5085,7 +5085,7 @@ unsafe extern "C" fn php_dba_open(
             }
         }
     }
-    if error.is_null() && lock_mode != 0 {
+    if php_zend_type_core::ptr_is_absent(error.is_null()) && lock_mode != 0 {
         if is_db_lock {
             lock_name = &raw mut (*path).val as *mut ::core::ffi::c_char;
         } else {
@@ -5131,7 +5131,7 @@ unsafe extern "C" fn php_dba_open(
                     php_dba_fixup_regular_list((*(*connection_0).info).lock.fp);
                 }
                 if is_db_lock {
-                    if !opened_path.is_null() {
+                    if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
                         zend_string_release_ex(
                             (*(*connection_0).info).path as *mut zend_string,
                             persistent,
@@ -5146,7 +5146,7 @@ unsafe extern "C" fn php_dba_open(
                     }
                 }
             }
-            if !opened_path.is_null() {
+            if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
                 zend_string_release_ex(
                     opened_path as *mut zend_string,
                     0 as ::core::ffi::c_int != 0,
@@ -5160,7 +5160,7 @@ unsafe extern "C" fn php_dba_open(
         if (*(*connection_0).info).lock.fp.is_null() {
             current_block = 15408232921423629912;
         } else {
-            if error.is_null()
+            if php_zend_type_core::ptr_is_absent(error.is_null())
                 && (if _php_stream_set_option(
                     (*(*connection_0).info).lock.fp,
                     PHP_STREAM_OPTION_LOCKING,
@@ -5176,7 +5176,7 @@ unsafe extern "C" fn php_dba_open(
                 error = b"Stream does not support locking\0" as *const u8
                     as *const ::core::ffi::c_char;
             }
-            if error.is_null()
+            if php_zend_type_core::ptr_is_absent(error.is_null())
                 && _php_stream_set_option(
                     (*(*connection_0).info).lock.fp,
                     PHP_STREAM_OPTION_LOCKING,
@@ -5194,7 +5194,7 @@ unsafe extern "C" fn php_dba_open(
     }
     match current_block {
         6055351187523413397 => {
-            if error.is_null() && (*hptr).flags & DBA_STREAM_OPEN == DBA_STREAM_OPEN {
+            if php_zend_type_core::ptr_is_absent(error.is_null()) && (*hptr).flags & DBA_STREAM_OPEN == DBA_STREAM_OPEN {
                 if !(*(*connection_0).info).lock.fp.is_null()
                     && is_db_lock as ::core::ffi::c_int != 0
                 {
@@ -5258,7 +5258,7 @@ unsafe extern "C" fn php_dba_open(
             match current_block {
                 15408232921423629912 => {}
                 _ => {
-                    if !error.is_null()
+                    if php_zend_type_core::ptr_is_present(error.is_null())
                         || (*hptr)
                             .open
                             .expect(
@@ -5266,10 +5266,10 @@ unsafe extern "C" fn php_dba_open(
                             )((*connection_0).info, &raw mut error) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int
                     {
-                        if executor_globals.exception.is_null() as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
-                            if !error.is_null() {
+                            if php_zend_type_core::ptr_is_present(error.is_null()) {
                                 php_error_docref(
                                     ::core::ptr::null::<::core::ffi::c_char>(),
                                     E_WARNING,
@@ -5296,7 +5296,7 @@ unsafe extern "C" fn php_dba_open(
                                 (*connection_0).info as *mut ::core::ffi::c_void,
                                 le_pdb,
                             );
-                            if le_0.is_null() {
+                            if php_zend_type_core::ptr_is_absent(le_0.is_null()) {
                                 php_error_docref(
                                     ::core::ptr::null::<::core::ffi::c_char>(),
                                     E_WARNING,
@@ -5368,7 +5368,7 @@ pub unsafe extern "C" fn zif_dba_close(
         return;
     }
     connection = dba_connection_from_obj((*id).value.obj as *mut zend_object);
-    if (*connection).info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*connection).info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -5378,14 +5378,14 @@ pub unsafe extern "C" fn zif_dba_close(
     }
     let mut info: *mut dba_info = (*connection).info;
     let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
-    if (*info).flags & DBA_PERSISTENT != 0 && !(*connection).hash.is_null() {
+    if (*info).flags & DBA_PERSISTENT != 0 && php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         le = zend_hash_find_ptr(
             &raw mut executor_globals.persistent_list,
             (*connection).hash as *mut zend_string,
         ) as *mut zend_resource;
     }
     dba_close_connection(connection);
-    if !le.is_null() && zend_gc_refcount(&raw mut (*le).gc) == 1 as uint32_t
+    if php_zend_type_core::ptr_is_present(le.is_null()) && zend_gc_refcount(&raw mut (*le).gc) == 1 as uint32_t
         && !dba_info_shares_stream(info)
     {
         zend_hash_apply_with_argument(
@@ -5492,7 +5492,7 @@ pub unsafe extern "C" fn zif_dba_exists(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !dba_connection_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                     _error = &raw mut (*(*dba_connection_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5524,7 +5524,7 @@ pub unsafe extern "C" fn zif_dba_exists(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -5532,9 +5532,9 @@ pub unsafe extern "C" fn zif_dba_exists(
         );
         return;
     }
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         key_str = php_dba_make_key(key_ht);
-        if key_str.is_null() {
+        if php_zend_type_core::ptr_is_absent(key_str.is_null()) {
             return;
         }
     }
@@ -5547,7 +5547,7 @@ pub unsafe extern "C" fn zif_dba_exists(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
 }
@@ -5679,7 +5679,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                                                 0 as ::core::ffi::c_int != 0,
                                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                             {
-                                                if !dba_connection_ce.is_null() {
+                                                if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                                     _error = &raw mut (*(*dba_connection_ce).name).val
                                                         as *mut ::core::ffi::c_char;
                                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5724,7 +5724,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                 b"Calling dba_fetch() with $dba at the 3rd parameter is deprecated\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -5823,7 +5823,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                                         0 as ::core::ffi::c_int != 0,
                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
-                                        if !dba_connection_ce.is_null() {
+                                        if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                             _error_0 = &raw mut (*(*dba_connection_ce).name).val
                                                 as *mut ::core::ffi::c_char;
                                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -5915,7 +5915,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -5923,9 +5923,9 @@ pub unsafe extern "C" fn zif_dba_fetch(
         );
         return;
     }
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         key_str = php_dba_make_key(key_ht);
-        if key_str.is_null() {
+        if php_zend_type_core::ptr_is_absent(key_str.is_null()) {
             return;
         }
     }
@@ -5975,14 +5975,14 @@ pub unsafe extern "C" fn zif_dba_fetch(
     val = (*(*info).hnd)
         .fetch
         .expect("non-null function pointer")(info, key_str, skip as ::core::ffi::c_int);
-    if val.is_null() {
-        if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_absent(val.is_null()) {
+        if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
             zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
         }
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
     let mut __z_5: *mut zval = return_value;
@@ -6053,7 +6053,7 @@ pub unsafe extern "C" fn zif_dba_key_split(
     if *key.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '[' as i32
         && {
             name = strchr(key, ']' as i32);
-            !name.is_null()
+            php_zend_type_core::ptr_is_present(name.is_null())
         }
     {
         add_next_index_stringl(
@@ -6097,7 +6097,7 @@ pub unsafe extern "C" fn zif_dba_firstkey(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -6108,7 +6108,7 @@ pub unsafe extern "C" fn zif_dba_firstkey(
     let mut fkey: *mut zend_string = (*(*info).hnd)
         .firstkey
         .expect("non-null function pointer")(info);
-    if !fkey.is_null() {
+    if php_zend_type_core::ptr_is_present(fkey.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = fkey;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -6140,7 +6140,7 @@ pub unsafe extern "C" fn zif_dba_nextkey(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -6151,7 +6151,7 @@ pub unsafe extern "C" fn zif_dba_nextkey(
     let mut nkey: *mut zend_string = (*(*info).hnd)
         .nextkey
         .expect("non-null function pointer")(info);
-    if !nkey.is_null() {
+    if php_zend_type_core::ptr_is_present(nkey.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = nkey;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -6257,7 +6257,7 @@ pub unsafe extern "C" fn zif_dba_delete(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !dba_connection_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                     _error = &raw mut (*(*dba_connection_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6289,7 +6289,7 @@ pub unsafe extern "C" fn zif_dba_delete(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -6313,9 +6313,9 @@ pub unsafe extern "C" fn zif_dba_delete(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         key_str = php_dba_make_key(key_ht);
-        if key_str.is_null() {
+        if php_zend_type_core::ptr_is_absent(key_str.is_null()) {
             return;
         }
     }
@@ -6328,7 +6328,7 @@ pub unsafe extern "C" fn zif_dba_delete(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !key_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
 }
@@ -6363,7 +6363,7 @@ pub unsafe extern "C" fn zif_dba_optimize(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -6412,7 +6412,7 @@ pub unsafe extern "C" fn zif_dba_sync(
         return;
     }
     info = (*dba_connection_from_obj((*id).value.obj as *mut zend_object)).info;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"DBA connection has already been closed\0" as *const u8
@@ -6455,7 +6455,7 @@ pub unsafe extern "C" fn zif_dba_handlers(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut hptr: *const dba_handler = &raw const handler as *const dba_handler;
-    while !(*hptr).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*hptr).name.is_null()) {
         if full_info {
             let mut str: *mut ::core::ffi::c_char = (*hptr)
                 .info
@@ -6522,7 +6522,7 @@ pub unsafe extern "C" fn zif_dba_list(
             let mut connection: *mut dba_connection = dba_connection_from_obj(
                 (*zv).value.obj as *mut zend_object,
             );
-            if !(*connection).info.is_null() {
+            if php_zend_type_core::ptr_is_present((*connection).info.is_null()) {
                 add_index_str(
                     return_value,
                     (*connection).std.handle as zend_ulong,
@@ -6809,7 +6809,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 1378388292117409146;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -6858,7 +6858,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -6870,7 +6870,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }

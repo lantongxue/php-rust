@@ -1859,7 +1859,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1926,7 +1926,7 @@ pub unsafe extern "C" fn dba_open_ndbm(
         gmode,
         filemode,
     );
-    if dbf.is_null() {
+    if php_zend_type_core::ptr_is_absent(dbf.is_null()) {
         return FAILURE;
     }
     (*pinfo).dbf = dbf as *mut ::core::ffi::c_void;
@@ -1953,7 +1953,7 @@ pub unsafe extern "C" fn dba_fetch_ndbm(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len as ::core::ffi::c_int;
     gval = dbm_fetch((*info).dbf as *mut DBM, gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         return zend_string_init(gval.dptr, gval.dsize as size_t, false_0 != 0)
             as *mut zend_string;
     }
@@ -2005,7 +2005,7 @@ pub unsafe extern "C" fn dba_exists_ndbm(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len as ::core::ffi::c_int;
     gval = dbm_fetch((*info).dbf as *mut DBM, gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         return SUCCESS;
     }
     return FAILURE;
@@ -2034,7 +2034,7 @@ pub unsafe extern "C" fn dba_firstkey_ndbm(mut info: *mut dba_info) -> *mut zend
         dsize: 0,
     };
     gkey = dbm_firstkey((*info).dbf as *mut DBM);
-    if !gkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gkey.dptr.is_null()) {
         return zend_string_init(gkey.dptr, gkey.dsize as size_t, false_0 != 0)
             as *mut zend_string;
     }
@@ -2047,7 +2047,7 @@ pub unsafe extern "C" fn dba_nextkey_ndbm(mut info: *mut dba_info) -> *mut zend_
         dsize: 0,
     };
     gkey = dbm_nextkey((*info).dbf as *mut DBM);
-    if !gkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gkey.dptr.is_null()) {
         return zend_string_init(gkey.dptr, gkey.dsize as size_t, false_0 != 0)
             as *mut zend_string;
     }

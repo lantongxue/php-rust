@@ -1779,7 +1779,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1883,7 +1883,7 @@ unsafe extern "C" fn zend_memnstr(
                 (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *const ::core::ffi::c_char;
-            if !p.is_null() {
+            if php_zend_type_core::ptr_is_present(p.is_null()) {
                 if ne as ::core::ffi::c_int
                     == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
@@ -2056,11 +2056,11 @@ pub unsafe extern "C" fn file_softmagic(
     let mut firstline: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut nc: uint16_t = 0;
     let mut ic: uint16_t = 0;
-    if name_count.is_null() {
+    if php_zend_type_core::ptr_is_absent(name_count.is_null()) {
         nc = 0 as uint16_t;
         name_count = &raw mut nc;
     }
-    if indir_count.is_null() {
+    if php_zend_type_core::ptr_is_absent(indir_count.is_null()) {
         ic = 0 as uint16_t;
         indir_count = &raw mut ic;
     }
@@ -2147,10 +2147,10 @@ unsafe extern "C" fn match_0(
     };
     let mut print: ::core::ffi::c_int = ((*ms).flags & MAGIC_NODESC
         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    if returnval.is_null() {
+    if php_zend_type_core::ptr_is_absent(returnval.is_null()) {
         returnval = &raw mut returnvalv;
     }
-    if found_match.is_null() {
+    if php_zend_type_core::ptr_is_absent(found_match.is_null()) {
         found_match = &raw mut found_matchv;
     }
     if file_check_mem(ms, cont_level) == -(1 as ::core::ffi::c_int) {
@@ -2521,7 +2521,7 @@ unsafe extern "C" fn check_fmt(
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     pce = pcre_get_compiled_regex_cache_ex(pattern, 0 as ::core::ffi::c_int != 0);
-    if pce.is_null() {
+    if php_zend_type_core::ptr_is_absent(pce.is_null()) {
         rv = -(1 as ::core::ffi::c_int);
     } else {
         let mut re: *mut pcre2_code_8 = php_pcre_pce_re(pce);
@@ -2529,7 +2529,7 @@ unsafe extern "C" fn check_fmt(
             0 as uint32_t,
             re,
         );
-        if !match_data.is_null() {
+        if php_zend_type_core::ptr_is_present(match_data.is_null()) {
             rv = (php_pcre2_match(
                 re,
                 fmt as PCRE2_SPTR8,
@@ -2563,7 +2563,7 @@ unsafe extern "C" fn varexpand(
     sptr = str;
     loop {
         ptr = strstr(sptr, b"${\0" as *const u8 as *const ::core::ffi::c_char);
-        if ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             break;
         }
         l = ptr.offset_from(sptr) as ::core::ffi::c_long as size_t;
@@ -3021,7 +3021,7 @@ unsafe extern "C" fn mprint(
                 (*ms).search.s as uintptr_t as *const ::core::ffi::c_char,
                 (*ms).search.rm_len,
             );
-            if cp.is_null() {
+            if php_zend_type_core::ptr_is_absent(cp.is_null()) {
                 file_oomem(ms, (*ms).search.rm_len);
                 return -(1 as ::core::ffi::c_int);
             }
@@ -3917,7 +3917,7 @@ unsafe extern "C" fn mcopy(
                 let mut lines: size_t = 0;
                 let mut linecnt: size_t = 0;
                 let mut bytecnt: size_t = 0;
-                if s.is_null() || nbytes < offset as size_t {
+                if php_zend_type_core::ptr_is_absent(s.is_null()) || nbytes < offset as size_t {
                     (*ms).search.s_len = 0 as size_t;
                     (*ms).search.s = ::core::ptr::null::<::core::ffi::c_char>();
                     return 0 as ::core::ffi::c_int;
@@ -3953,14 +3953,14 @@ unsafe extern "C" fn mcopy(
                             '\n' as i32,
                             end.offset_from(b) as ::core::ffi::c_long as size_t,
                         ) as *const ::core::ffi::c_char;
-                        !b.is_null()
+                        php_zend_type_core::ptr_is_present(b.is_null())
                             || {
                                 b = memchr(
                                     c as *const ::core::ffi::c_void,
                                     '\r' as i32,
                                     end.offset_from(c) as ::core::ffi::c_long as size_t,
                                 ) as *const ::core::ffi::c_char;
-                                !b.is_null()
+                                php_zend_type_core::ptr_is_present(b.is_null())
                             }
                     }
                 {
@@ -4328,7 +4328,7 @@ unsafe extern "C" fn save_cont(
     } else {
         _emalloc(len)
     }) as *mut level_info;
-    if (*ms).c.li.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ms).c.li.is_null()) {
         (*ms).c = *c;
         return -(1 as ::core::ffi::c_int);
     }
@@ -5264,7 +5264,7 @@ unsafe extern "C" fn mget(
                 return 0 as ::core::ffi::c_int;
             }
             pb = file_push_buffer(ms);
-            if pb.is_null() {
+            if php_zend_type_core::ptr_is_absent(pb.is_null()) {
                 return -(1 as ::core::ffi::c_int);
             }
             *indir_count = (*indir_count).wrapping_add(1);
@@ -5309,7 +5309,7 @@ unsafe extern "C" fn mget(
                 );
             }
             rbuf = file_pop_buffer(ms, pb);
-            if rbuf.is_null() && (*ms).event_flags & EVENT_HAD_ERR != 0 {
+            if php_zend_type_core::ptr_is_absent(rbuf.is_null()) && (*ms).event_flags & EVENT_HAD_ERR != 0 {
                 return -(1 as ::core::ffi::c_int);
             }
             if rv == 1 as ::core::ffi::c_int {
@@ -5320,7 +5320,7 @@ unsafe extern "C" fn mget(
                         offset,
                     ) == -(1 as ::core::ffi::c_int)
                 {
-                    if !rbuf.is_null() {
+                    if php_zend_type_core::ptr_is_present(rbuf.is_null()) {
                         _efree(rbuf as *mut ::core::ffi::c_void);
                     }
                     return -(1 as ::core::ffi::c_int);
@@ -5331,13 +5331,13 @@ unsafe extern "C" fn mget(
                     rbuf,
                 ) == -(1 as ::core::ffi::c_int)
                 {
-                    if !rbuf.is_null() {
+                    if php_zend_type_core::ptr_is_present(rbuf.is_null()) {
                         _efree(rbuf as *mut ::core::ffi::c_void);
                     }
                     return -(1 as ::core::ffi::c_int);
                 }
             }
-            if !rbuf.is_null() {
+            if php_zend_type_core::ptr_is_present(rbuf.is_null()) {
                 _efree(rbuf as *mut ::core::ffi::c_void);
             }
             return rv;
@@ -5807,7 +5807,7 @@ unsafe extern "C" fn magiccheck(
         FILE_SEARCH => {
             let mut slen: size_t = 0;
             let mut idx: size_t = 0;
-            if (*ms).search.s.is_null() {
+            if php_zend_type_core::ptr_is_absent((*ms).search.s.is_null()) {
                 return 0 as ::core::ffi::c_int;
             }
             slen = (if ((*m).vallen as usize)
@@ -5833,7 +5833,7 @@ unsafe extern "C" fn magiccheck(
                     slen,
                     (*ms).search.s.offset(idx as isize),
                 );
-                if found.is_null() {
+                if php_zend_type_core::ptr_is_absent(found.is_null()) {
                     v = 1 as uint64_t;
                 } else {
                     idx = found.offset_from((*ms).search.s) as ::core::ffi::c_long
@@ -5886,7 +5886,7 @@ unsafe extern "C" fn magiccheck(
             v = 0 as uint64_t;
             l = v;
             pce = pcre_get_compiled_regex_cache(pattern);
-            if pce.is_null() {
+            if php_zend_type_core::ptr_is_absent(pce.is_null()) {
                 zend_string_release(pattern as *mut zend_string);
                 return -(1 as ::core::ffi::c_int);
             } else {
@@ -5932,7 +5932,7 @@ unsafe extern "C" fn magiccheck(
                         let mut pzval: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut ht: *mut HashTable = subpats.value.arr as *mut HashTable;
                         pzval = zend_hash_index_find(ht, 0 as zend_ulong) as *mut zval;
-                        if !pzval.is_null()
+                        if php_zend_type_core::ptr_is_present(pzval.is_null())
                             && zval_get_type(pzval) as ::core::ffi::c_int == IS_ARRAY
                         {
                             let mut match_1: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5941,13 +5941,13 @@ unsafe extern "C" fn magiccheck(
                                 (*pzval).value.arr,
                                 0 as zend_ulong,
                             ) as *mut zval;
-                            if !match_1.is_null()
+                            if php_zend_type_core::ptr_is_present(match_1.is_null())
                                 && {
                                     offset = zend_hash_index_find(
                                         (*pzval).value.arr,
                                         1 as zend_ulong,
                                     ) as *mut zval;
-                                    !offset.is_null()
+                                    php_zend_type_core::ptr_is_present(offset.is_null())
                                 }
                             {
                                 if zval_get_type(match_1) as ::core::ffi::c_int != IS_STRING

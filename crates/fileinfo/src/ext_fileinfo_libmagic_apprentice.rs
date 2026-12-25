@@ -2073,7 +2073,7 @@ unsafe extern "C" fn get_type(
         if strncmp(l, &raw const (*p).name as *const ::core::ffi::c_char, (*p).len)
             == 0 as ::core::ffi::c_int
         {
-            if !t.is_null() {
+            if php_zend_type_core::ptr_is_present(t.is_null()) {
                 *t = l.offset((*p).len as isize);
             }
             break;
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn get_standard_integer_type(
         type_0 = FILE_LONG;
         l = l.offset(1);
     }
-    if !t.is_null() {
+    if php_zend_type_core::ptr_is_present(t.is_null()) {
         *t = l;
     }
     return type_0;
@@ -2271,7 +2271,7 @@ unsafe extern "C" fn add_mlist(
     } else {
         _emalloc(::core::mem::size_of::<mlist>() as size_t)
     }) as *mut mlist;
-    if ml.is_null() {
+    if php_zend_type_core::ptr_is_absent(ml.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     (*ml).map = (if idx == 0 as size_t {
@@ -2307,13 +2307,13 @@ unsafe extern "C" fn apprentice_1(
     }
     if action == FILE_COMPILE {
         map = apprentice_load(ms, fn_0, action);
-        if map.is_null() {
+        if php_zend_type_core::ptr_is_absent(map.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         return apprentice_compile(ms, map, fn_0);
     }
     map = apprentice_map(ms, fn_0);
-    if map.is_null() {
+    if php_zend_type_core::ptr_is_absent(map.is_null()) {
         if (*ms).flags & MAGIC_CHECK != 0 {
             file_magwarn(
                 ms,
@@ -2323,7 +2323,7 @@ unsafe extern "C" fn apprentice_1(
             );
         }
         map = apprentice_load(ms, fn_0, action);
-        if map.is_null() {
+        if php_zend_type_core::ptr_is_absent(map.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
     }
@@ -2359,7 +2359,7 @@ unsafe extern "C" fn apprentice_1(
 #[no_mangle]
 pub unsafe extern "C" fn file_ms_free(mut ms: *mut magic_set) {
     let mut i: size_t = 0;
-    if ms.is_null() {
+    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return;
     }
     i = 0 as size_t;
@@ -2381,7 +2381,7 @@ pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut ma
         1 as ::core::ffi::c_uint as size_t,
         ::core::mem::size_of::<magic_set>() as size_t,
     ) as *mut magic_set;
-    if ms.is_null() {
+    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return ::core::ptr::null_mut::<magic_set>();
     }
     if magic_setflags(ms as magic_t, flags) == -(1 as ::core::ffi::c_int) {
@@ -2468,7 +2468,7 @@ pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut ma
         } else {
             _emalloc(len)
         }) as *mut level_info;
-        if !(*ms).c.li.is_null() {
+        if php_zend_type_core::ptr_is_present((*ms).c.li.is_null()) {
             (*ms).event_flags = 0 as ::core::ffi::c_int;
             (*ms).error = -(1 as ::core::ffi::c_int);
             i = 0 as size_t;
@@ -2496,14 +2496,14 @@ pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut ma
     return ::core::ptr::null_mut::<magic_set>();
 }
 unsafe extern "C" fn apprentice_unmap(mut map: *mut magic_map) {
-    if map.is_null() {
+    if php_zend_type_core::ptr_is_absent(map.is_null()) {
         return;
     }
     if (*map).p
         != &raw const php_magic_database as *const [::core::ffi::c_uchar; 1024]
             as *mut ::core::ffi::c_void
     {
-        if (*map).p.is_null() {
+        if php_zend_type_core::ptr_is_absent((*map).p.is_null()) {
             let mut j: ::core::ffi::c_int = 0;
             j = 0 as ::core::ffi::c_int;
             while j < MAGIC_SETS {
@@ -2537,7 +2537,7 @@ unsafe extern "C" fn mlist_free_all(mut ms: *mut magic_set) {
     }
 }
 unsafe extern "C" fn mlist_free_one(mut ml: *mut mlist) {
-    if !(*ml).map.is_null() {
+    if php_zend_type_core::ptr_is_present((*ml).map.is_null()) {
         apprentice_unmap((*ml).map as *mut magic_map);
     }
     _efree(ml as *mut ::core::ffi::c_void);
@@ -2545,7 +2545,7 @@ unsafe extern "C" fn mlist_free_one(mut ml: *mut mlist) {
 unsafe extern "C" fn mlist_free(mut mlist: *mut mlist) {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     let mut next: *mut mlist = ::core::ptr::null_mut::<mlist>();
-    if mlist.is_null() {
+    if php_zend_type_core::ptr_is_absent(mlist.is_null()) {
         return;
     }
     ml = (*mlist).next;
@@ -2574,17 +2574,17 @@ pub unsafe extern "C" fn file_apprentice(
         (*ms).mlist[i as usize] = mlist_alloc();
         i = i.wrapping_add(1);
     }
-    if fn_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
         fn_0 = getenv(b"MAGIC\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if fn_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
         return apprentice_1(ms, fn_0, action);
     }
     let mut mfn: *mut ::core::ffi::c_char = _estrdup(fn_0);
     fn_0 = mfn;
-    while !fn_0.is_null() {
+    while php_zend_type_core::ptr_is_present(fn_0.is_null()) {
         p = strchr(fn_0, ':' as i32) as uintptr_t as *mut ::core::ffi::c_char;
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             let fresh0 = p;
             p = p.offset(1);
             *fresh0 = '\0' as i32 as ::core::ffi::c_char;
@@ -3121,7 +3121,7 @@ unsafe extern "C" fn addentry(
             (*mset.offset(i as isize)).me as *mut ::core::ffi::c_void,
             (::core::mem::size_of::<magic_entry>() as size_t).wrapping_mul(incr),
         ) as *mut magic_entry;
-        if mp.is_null() {
+        if php_zend_type_core::ptr_is_absent(mp.is_null()) {
             file_oomem(
                 ms,
                 (::core::mem::size_of::<magic_entry>() as size_t).wrapping_mul(incr),
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn load_1(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         if *__errno_location() != ENOENT {
             file_error(
                 ms,
@@ -3203,7 +3203,7 @@ unsafe extern "C" fn load_1(
             8192 as size_t,
             &raw mut len,
         );
-        if line.is_null() {
+        if php_zend_type_core::ptr_is_absent(line.is_null()) {
             break;
         }
         if (*ms).magwarn as ::core::ffi::c_int >= (*ms).magwarn_max as ::core::ffi::c_int
@@ -3251,7 +3251,7 @@ unsafe extern "C" fn load_1(
                                         line,
                                     );
                                     *errs += 1;
-                                } else if me.mp.is_null() {
+                                } else if php_zend_type_core::ptr_is_absent(me.mp.is_null()) {
                                     file_error(
                                         ms,
                                         0 as ::core::ffi::c_int,
@@ -3339,7 +3339,7 @@ unsafe extern "C" fn load_1(
                                         line,
                                     );
                                     *errs += 1;
-                                } else if me.mp.is_null() {
+                                } else if php_zend_type_core::ptr_is_absent(me.mp.is_null()) {
                                     file_error(
                                         ms,
                                         0 as ::core::ffi::c_int,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn load_1(
         }
         (*ms).line = (*ms).line.wrapping_add(1);
     }
-    if !me.mp.is_null() {
+    if php_zend_type_core::ptr_is_present(me.mp.is_null()) {
         addentry(ms, &raw mut me, mset);
     }
     _efree(line as *mut ::core::ffi::c_void);
@@ -3469,7 +3469,7 @@ unsafe extern "C" fn set_text_binary(
                         as *mut ::core::ffi::c_char,
                     &raw const text as *const ::core::ffi::c_char,
                 );
-                if !p.is_null()
+                if php_zend_type_core::ptr_is_present(p.is_null())
                     && (p
                         == &raw mut (*(*me.offset(i as isize)).mp).desc
                             as *mut ::core::ffi::c_char
@@ -3648,7 +3648,7 @@ unsafe extern "C" fn coalesce_entries(
     } else {
         _emalloc(slen)
     }) as *mut magic;
-    if (*ma).is_null() {
+    if php_zend_type_core::ptr_is_absent((*ma).is_null()) {
         file_oomem(ms, slen);
         return -(1 as ::core::ffi::c_int);
     }
@@ -3669,7 +3669,7 @@ unsafe extern "C" fn coalesce_entries(
 }
 unsafe extern "C" fn magic_entry_free(mut me: *mut magic_entry, mut nme: uint32_t) {
     let mut i: uint32_t = 0;
-    if me.is_null() {
+    if php_zend_type_core::ptr_is_absent(me.is_null()) {
         return;
     }
     i = 0 as uint32_t;
@@ -3729,7 +3729,7 @@ unsafe extern "C" fn apprentice_load(
     (*ms).flags |= MAGIC_CHECK;
     map = _ecalloc(1 as size_t, ::core::mem::size_of::<magic_map>() as size_t)
         as *mut magic_map;
-    if map.is_null() {
+    if php_zend_type_core::ptr_is_absent(map.is_null()) {
         file_oomem(ms, ::core::mem::size_of::<magic_map>() as size_t);
         return ::core::ptr::null_mut::<magic_map>();
     }
@@ -3751,7 +3751,7 @@ unsafe extern "C" fn apprentice_load(
             0x8 as ::core::ffi::c_int,
             ::core::ptr::null_mut::<php_stream_context>(),
         );
-        if dir.is_null() {
+        if php_zend_type_core::ptr_is_absent(dir.is_null()) {
             errs += 1;
             current_block = 2538023875843229656;
         } else {
@@ -3798,7 +3798,7 @@ unsafe extern "C" fn apprentice_load(
                             );
                         filearr = _erealloc(filearr as *mut ::core::ffi::c_void, mlen)
                             as *mut *mut ::core::ffi::c_char;
-                        if filearr.is_null() {
+                        if php_zend_type_core::ptr_is_absent(filearr.is_null()) {
                             file_oomem(ms, mlen);
                             _php_stream_free(dir, PHP_STREAM_FREE_CLOSE);
                             errs += 1;
@@ -3829,7 +3829,7 @@ unsafe extern "C" fn apprentice_load(
                 2538023875843229656 => {}
                 _ => {
                     _php_stream_free(dir, PHP_STREAM_FREE_CLOSE);
-                    if !filearr.is_null() {
+                    if php_zend_type_core::ptr_is_present(filearr.is_null()) {
                         qsort(
                             filearr as *mut ::core::ffi::c_void,
                             files,
@@ -4173,7 +4173,7 @@ unsafe extern "C" fn get_cond(
                 & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
                     as ::core::ffi::c_int != 0
         {
-            if !t.is_null() {
+            if php_zend_type_core::ptr_is_present(t.is_null()) {
                 *t = l.offset((*p).len as isize);
             }
             break;
@@ -4504,7 +4504,7 @@ unsafe extern "C" fn parse(
     }
     last_cont_level = cont_level;
     if cont_level != 0 as uint32_t {
-        if (*me).mp.is_null() {
+        if php_zend_type_core::ptr_is_absent((*me).mp.is_null()) {
             file_magerror(
                 ms,
                 b"No current entry for continuation\0" as *const u8
@@ -4539,7 +4539,7 @@ unsafe extern "C" fn parse(
                 (*me).mp as *mut ::core::ffi::c_void,
                 (::core::mem::size_of::<magic>() as size_t).wrapping_mul(cnt),
             ) as *mut magic;
-            if nm.is_null() {
+            if php_zend_type_core::ptr_is_absent(nm.is_null()) {
                 file_oomem(
                     ms,
                     (::core::mem::size_of::<magic>() as size_t).wrapping_mul(cnt),
@@ -4559,7 +4559,7 @@ unsafe extern "C" fn parse(
         );
         (*m).cont_level = cont_level as uint16_t;
     } else {
-        if !(*me).mp.is_null() {
+        if php_zend_type_core::ptr_is_present((*me).mp.is_null()) {
             return 1 as ::core::ffi::c_int;
         }
         m = (if 0 != 0 {
@@ -4638,7 +4638,7 @@ unsafe extern "C" fn parse(
         } else {
             _emalloc(apprentice_len)
         }) as *mut magic;
-        if m.is_null() {
+        if php_zend_type_core::ptr_is_absent(m.is_null()) {
             file_oomem(ms, apprentice_len);
             return -(1 as ::core::ffi::c_int);
         }
@@ -5766,7 +5766,7 @@ unsafe extern "C" fn getvalue(
         | FILE_DER
         | FILE_OCTAL => {
             *p = getstr(ms, m, *p, (action == FILE_COMPILE) as ::core::ffi::c_int);
-            if (*p).is_null() {
+            if php_zend_type_core::ptr_is_absent((*p).is_null()) {
                 if (*ms).flags & MAGIC_CHECK != 0 {
                     file_magwarn(
                         ms,
@@ -5791,7 +5791,7 @@ unsafe extern "C" fn getvalue(
                     options as uint32_t,
                 );
                 pce = pcre_get_compiled_regex_cache(pattern);
-                if pce.is_null() {
+                if php_zend_type_core::ptr_is_absent(pce.is_null()) {
                     zend_string_release(pattern as *mut zend_string);
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -6431,12 +6431,12 @@ unsafe extern "C" fn apprentice_map(
     };
     map = _ecalloc(1 as size_t, ::core::mem::size_of::<magic_map>() as size_t)
         as *mut magic_map;
-    if fn_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
         (*map).p = &raw const php_magic_database as *mut ::core::ffi::c_void;
         current_block = 4365961094118741773;
     } else {
         dbname = mkdbname(ms, fn_0, 0 as ::core::ffi::c_int);
-        if dbname.is_null() {
+        if php_zend_type_core::ptr_is_absent(dbname.is_null()) {
             current_block = 15634194180160433553;
         } else {
             stream = _php_stream_open_wrapper_ex(
@@ -6446,7 +6446,7 @@ unsafe extern "C" fn apprentice_map(
                 ::core::ptr::null_mut::<*mut zend_string>(),
                 ::core::ptr::null_mut::<php_stream_context>(),
             );
-            if stream.is_null() {
+            if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                 current_block = 15634194180160433553;
             } else if _php_stream_stat(stream, &raw mut st) < 0 as ::core::ffi::c_int {
                 file_error(
@@ -6605,7 +6605,7 @@ unsafe extern "C" fn apprentice_map(
                             version,
                         );
                     } else {
-                        if needsbyteswap != 0 && fn_0.is_null() {
+                        if needsbyteswap != 0 && php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
                             (*map).p = if 0 != 0 {
                                 if ::core::mem::size_of::<
                                     [[::core::ffi::c_uchar; 1024]; 10113],
@@ -6790,7 +6790,7 @@ unsafe extern "C" fn apprentice_map(
                                 >() as size_t,
                             );
                         }
-                        if !fn_0.is_null() {
+                        if php_zend_type_core::ptr_is_present(fn_0.is_null()) {
                             nentries = (st.sb.st_size as usize)
                                 .wrapping_div(::core::mem::size_of::<magic>() as usize)
                                 as uint32_t;
@@ -6842,7 +6842,7 @@ unsafe extern "C" fn apprentice_map(
                                     nentries = nentries.wrapping_add((*map).nmagic[i as usize]);
                                     i = i.wrapping_add(1);
                                 }
-                                if !fn_0.is_null()
+                                if php_zend_type_core::ptr_is_present(fn_0.is_null())
                                     && entries != nentries.wrapping_add(1 as uint32_t)
                                 {
                                     file_error(
@@ -6865,7 +6865,7 @@ unsafe extern "C" fn apprentice_map(
                                             i = i.wrapping_add(1);
                                         }
                                     }
-                                    if !dbname.is_null() {
+                                    if php_zend_type_core::ptr_is_present(dbname.is_null()) {
                                         _efree(dbname as *mut ::core::ffi::c_void);
                                     }
                                     return map;
@@ -6878,11 +6878,11 @@ unsafe extern "C" fn apprentice_map(
         }
         _ => {}
     }
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     apprentice_unmap(map);
-    if !dbname.is_null() {
+    if php_zend_type_core::ptr_is_present(dbname.is_null()) {
         _efree(dbname as *mut ::core::ffi::c_void);
     }
     return ::core::ptr::null_mut::<magic_map>();
@@ -6925,7 +6925,7 @@ unsafe extern "C" fn apprentice_compile(
         },
     };
     dbname = mkdbname(ms, fn_0, 1 as ::core::ffi::c_int);
-    if !dbname.is_null() {
+    if php_zend_type_core::ptr_is_present(dbname.is_null()) {
         stream = _php_stream_open_wrapper_ex(
             fn_0 as *mut ::core::ffi::c_char,
             b"wb+\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6933,7 +6933,7 @@ unsafe extern "C" fn apprentice_compile(
             ::core::ptr::null_mut::<*mut zend_string>(),
             ::core::ptr::null_mut::<php_stream_context>(),
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             file_error(
                 ms,
                 *__errno_location(),
@@ -6998,7 +6998,7 @@ unsafe extern "C" fn apprentice_compile(
                     12191150502053839988 => {}
                     _ => {
                         rv = 0 as ::core::ffi::c_int;
-                        if !stream.is_null() {
+                        if php_zend_type_core::ptr_is_present(stream.is_null()) {
                             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
                         }
                     }
@@ -7024,7 +7024,7 @@ unsafe extern "C" fn mkdbname(
     >();
     if strip != 0 {
         p = strrchr(fn_0, '/' as i32);
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             p = p.offset(1);
             fn_0 = p;
         }
@@ -7156,7 +7156,7 @@ pub unsafe extern "C" fn file_varint2uintmax_t(
             }
             c = c.offset(1);
         }
-        if !l.is_null() {
+        if php_zend_type_core::ptr_is_present(l.is_null()) {
             *l = (c.offset_from(us) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                 as size_t;
         }
@@ -7177,7 +7177,7 @@ pub unsafe extern "C" fn file_varint2uintmax_t(
             x <<= 7 as ::core::ffi::c_int;
             c = c.offset(1);
         }
-        if !l.is_null() {
+        if php_zend_type_core::ptr_is_present(l.is_null()) {
             *l = (c.offset_from(us) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                 as size_t;
         }

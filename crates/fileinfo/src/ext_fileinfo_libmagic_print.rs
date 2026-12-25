@@ -766,7 +766,7 @@ unsafe extern "C" fn file_vmagwarn(
         f,
         va,
     );
-    if expanded_len >= 0 as ::core::ffi::c_int && !expanded_format.is_null() {
+    if expanded_len >= 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(expanded_format.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -855,9 +855,9 @@ pub unsafe extern "C" fn file_fmtdatetime(
         } else {
             tm = gmtime_r(&raw mut t, &raw mut tmz);
         }
-        if !tm.is_null() {
+        if php_zend_type_core::ptr_is_present(tm.is_null()) {
             pp = asctime_r(tm, buf);
-            if !pp.is_null() {
+            if php_zend_type_core::ptr_is_present(pp.is_null()) {
                 *pp
                     .offset(
                         strcspn(pp, b"\n\0" as *const u8 as *const ::core::ffi::c_char)

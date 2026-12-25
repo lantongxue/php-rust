@@ -326,7 +326,7 @@ unsafe extern "C" fn is_tar(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[::core::ffi::c_char; 100]>() as size_t,
     ) as *const ::core::ffi::c_char;
-    if !nulp.is_null()
+    if php_zend_type_core::ptr_is_present(nulp.is_null())
         && nulp
             >= (&raw const (*header).header.name as *const ::core::ffi::c_char)
                 .offset(

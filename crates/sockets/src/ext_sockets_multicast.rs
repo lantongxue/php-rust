@@ -1143,7 +1143,7 @@ unsafe extern "C" fn zend_string_release_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -1223,7 +1223,7 @@ unsafe extern "C" fn php_get_if_index_from_zval(
             val as *mut zval,
             &raw mut tmp_str,
         );
-        if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return FAILURE;
         }
         ret = php_string_to_if_index(
@@ -1242,7 +1242,7 @@ unsafe extern "C" fn php_get_if_index_from_array(
 ) -> zend_result {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     val = zend_hash_str_find(ht, key, strlen(key)) as *mut zval;
-    if val.is_null() {
+    if php_zend_type_core::ptr_is_absent(val.is_null()) {
         *if_index = 0 as ::core::ffi::c_uint;
         return SUCCESS;
     }
@@ -1259,7 +1259,7 @@ unsafe extern "C" fn php_get_address_from_array(
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     val = zend_hash_str_find(ht, key, strlen(key)) as *mut zval;
-    if val.is_null() {
+    if php_zend_type_core::ptr_is_absent(val.is_null()) {
         zend_value_error(
             b"No key \"%s\" passed in optval\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1268,7 +1268,7 @@ unsafe extern "C" fn php_get_address_from_array(
         return FAILURE;
     }
     str = zval_try_get_tmp_string(val as *mut zval, &raw mut tmp_str);
-    if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return FAILURE;
     }
     if php_set_inet46_addr(ss, ss_len, str, sock) == 0 {
@@ -2271,7 +2271,7 @@ pub unsafe extern "C" fn php_add4_to_if_index(
         }
         _ => {}
     }
-    if !buf.is_null() {
+    if php_zend_type_core::ptr_is_present(buf.is_null()) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
     return FAILURE;

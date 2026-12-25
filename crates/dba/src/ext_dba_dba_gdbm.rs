@@ -1877,7 +1877,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1952,7 +1952,7 @@ pub unsafe extern "C" fn dba_open_gdbm(
         filemode,
         None,
     );
-    if !dbf.is_null() {
+    if php_zend_type_core::ptr_is_present(dbf.is_null()) {
         (*info).dbf = if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
             __zend_malloc(::core::mem::size_of::<dba_gdbm_data>() as size_t)
         } else if 0 != 0 {
@@ -2041,7 +2041,7 @@ pub unsafe extern "C" fn dba_open_gdbm(
 #[no_mangle]
 pub unsafe extern "C" fn dba_close_gdbm(mut info: *mut dba_info) {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         free((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
     gdbm_close((*dba).dbf);
@@ -2070,7 +2070,7 @@ pub unsafe extern "C" fn dba_fetch_gdbm(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len as ::core::ffi::c_int;
     gval = gdbm_fetch((*dba).dbf, gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         fetched_val = zend_string_init(gval.dptr, gval.dsize as size_t, false_0 != 0)
             as *mut zend_string;
         free(gval.dptr as *mut ::core::ffi::c_void);
@@ -2168,11 +2168,11 @@ pub unsafe extern "C" fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend
         dsize: 0,
     };
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !(*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         free((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
     }
     gkey = gdbm_firstkey((*dba).dbf);
-    if !gkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gkey.dptr.is_null()) {
         key = zend_string_init(gkey.dptr, gkey.dsize as size_t, false_0 != 0)
             as *mut zend_string;
         (*dba).nextkey = gkey;
@@ -2189,12 +2189,12 @@ pub unsafe extern "C" fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
     };
-    if (*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dba).nextkey.dptr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     gkey = gdbm_nextkey((*dba).dbf, (*dba).nextkey);
     free((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
-    if !gkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gkey.dptr.is_null()) {
         key = zend_string_init(gkey.dptr, gkey.dsize as size_t, false_0 != 0)
             as *mut zend_string;
         (*dba).nextkey = gkey;

@@ -199,7 +199,7 @@ pub unsafe extern "C" fn cdf_ctime(
     } else {
         ctime_r(sec, buf)
     };
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         return buf;
     }
     ap_php_snprintf(

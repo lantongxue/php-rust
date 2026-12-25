@@ -1891,7 +1891,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1942,7 +1942,7 @@ pub unsafe extern "C" fn dba_open_inifile(
             as ::core::ffi::c_int,
         (*info).flags & DBA_PERSISTENT,
     ) as *mut ::core::ffi::c_void;
-    return (if !(*info).dbf.is_null() {
+    return (if php_zend_type_core::ptr_is_present((*info).dbf.is_null()) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -1968,7 +1968,7 @@ pub unsafe extern "C" fn dba_fetch_inifile(
         name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
     let mut fetched_val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -1979,7 +1979,7 @@ pub unsafe extern "C" fn dba_fetch_inifile(
     ini_key = inifile_key_split(&raw mut (*key).val as *mut ::core::ffi::c_char);
     ini_val = inifile_fetch(dba, &raw mut ini_key, skip);
     inifile_key_free(&raw mut ini_key);
-    if !ini_val.value.is_null() {
+    if php_zend_type_core::ptr_is_present(ini_val.value.is_null()) {
         fetched_val = zend_string_init(
             ini_val.value,
             strlen(ini_val.value),
@@ -2005,7 +2005,7 @@ pub unsafe extern "C" fn dba_update_inifile(
         group: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2047,7 +2047,7 @@ pub unsafe extern "C" fn dba_exists_inifile(
         group: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2058,7 +2058,7 @@ pub unsafe extern "C" fn dba_exists_inifile(
     ini_key = inifile_key_split(&raw mut (*key).val as *mut ::core::ffi::c_char);
     ini_val = inifile_fetch(dba, &raw mut ini_key, 0 as ::core::ffi::c_int);
     inifile_key_free(&raw mut ini_key);
-    if !ini_val.value.is_null() {
+    if php_zend_type_core::ptr_is_present(ini_val.value.is_null()) {
         inifile_val_free(&raw mut ini_val);
         return SUCCESS;
     }
@@ -2076,7 +2076,7 @@ pub unsafe extern "C" fn dba_delete_inifile(
         group: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2118,7 +2118,7 @@ pub unsafe extern "C" fn dba_nextkey_inifile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
-    if (*dba).curr.key.group.is_null() && (*dba).curr.key.name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dba).curr.key.group.is_null()) && php_zend_type_core::ptr_is_absent((*dba).curr.key.name.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     if inifile_nextkey(dba) != 0 {

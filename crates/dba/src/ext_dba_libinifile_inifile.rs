@@ -1522,10 +1522,10 @@ pub unsafe extern "C" fn inifile_version() -> *const ::core::ffi::c_char {
 }
 #[no_mangle]
 pub unsafe extern "C" fn inifile_key_free(mut key: *mut key_type) {
-    if !(*key).group.is_null() {
+    if php_zend_type_core::ptr_is_present((*key).group.is_null()) {
         _efree((*key).group as *mut ::core::ffi::c_void);
     }
-    if !(*key).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*key).name.is_null()) {
         _efree((*key).name as *mut ::core::ffi::c_void);
     }
     memset(
@@ -1536,7 +1536,7 @@ pub unsafe extern "C" fn inifile_key_free(mut key: *mut key_type) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn inifile_val_free(mut val: *mut val_type) {
-    if !(*val).value.is_null() {
+    if php_zend_type_core::ptr_is_present((*val).value.is_null()) {
         _efree((*val).value as *mut ::core::ffi::c_void);
     }
     memset(
@@ -1665,7 +1665,7 @@ pub unsafe extern "C" fn inifile_free(
     mut dba: *mut inifile,
     mut persistent: ::core::ffi::c_int,
 ) {
-    if !dba.is_null() {
+    if php_zend_type_core::ptr_is_present(dba.is_null()) {
         inifile_line_free(&raw mut (*dba).curr);
         inifile_line_free(&raw mut (*dba).next);
         if persistent != 0 {
@@ -1690,7 +1690,7 @@ pub unsafe extern "C" fn inifile_key_split(
         == '[' as i32
         && {
             name = strchr(group_name, ']' as i32);
-            !name.is_null()
+            php_zend_type_core::ptr_is_present(name.is_null())
         }
     {
         key.group = _estrndup(
@@ -1709,7 +1709,7 @@ pub unsafe extern "C" fn inifile_key_split(
 pub unsafe extern "C" fn inifile_key_string(
     mut key: *const key_type,
 ) -> *mut ::core::ffi::c_char {
-    if !(*key).group.is_null() && *(*key).group as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*key).group.is_null()) && *(*key).group as ::core::ffi::c_int != 0 {
         let mut result: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -1718,14 +1718,14 @@ pub unsafe extern "C" fn inifile_key_string(
             0 as size_t,
             b"[%s]%s\0" as *const u8 as *const ::core::ffi::c_char,
             (*key).group,
-            if !(*key).name.is_null() {
+            if php_zend_type_core::ptr_is_present((*key).name.is_null()) {
                 (*key).name as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
         );
         return result;
-    } else if !(*key).name.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*key).name.is_null()) {
         return _estrdup((*key).name)
     } else {
         return ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -1738,7 +1738,7 @@ unsafe extern "C" fn etrim(
         ::core::ffi::c_char,
     >();
     let mut l: size_t = 0;
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     val = str as *mut ::core::ffi::c_char;
@@ -1781,17 +1781,17 @@ unsafe extern "C" fn inifile_read(
             0 as size_t,
             ::core::ptr::null_mut::<size_t>(),
         );
-        if fline.is_null() {
+        if php_zend_type_core::ptr_is_absent(fline.is_null()) {
             break;
         }
-        if fline.is_null() {
+        if php_zend_type_core::ptr_is_absent(fline.is_null()) {
             continue;
         }
         if *fline.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '[' as i32
         {
             pos = strchr(fline.offset(1 as ::core::ffi::c_int as isize), ']' as i32);
-            if !pos.is_null() {
+            if php_zend_type_core::ptr_is_present(pos.is_null()) {
                 *pos = '\0' as i32 as ::core::ffi::c_char;
                 inifile_key_free(&raw mut (*ln).key);
                 (*ln).key.group = etrim(fline.offset(1 as ::core::ffi::c_int as isize));
@@ -1806,14 +1806,14 @@ unsafe extern "C" fn inifile_read(
             }
         } else {
             pos = strchr(fline, '=' as i32);
-            if !pos.is_null() {
+            if php_zend_type_core::ptr_is_present(pos.is_null()) {
                 *pos = '\0' as i32 as ::core::ffi::c_char;
-                if (*ln).key.group.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ln).key.group.is_null()) {
                     (*ln).key.group = _estrdup(
                         b"\0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                if !(*ln).key.name.is_null() {
+                if php_zend_type_core::ptr_is_present((*ln).key.name.is_null()) {
                     _efree((*ln).key.name as *mut ::core::ffi::c_void);
                 }
                 (*ln).key.name = etrim(fline);
@@ -1864,8 +1864,8 @@ pub unsafe extern "C" fn inifile_fetch(
     };
     let mut res: ::core::ffi::c_int = 0;
     let mut grp_eq: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if skip == -(1 as ::core::ffi::c_int) && !(*dba).next.key.group.is_null()
-        && !(*dba).next.key.name.is_null()
+    if skip == -(1 as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*dba).next.key.group.is_null())
+        && php_zend_type_core::ptr_is_present((*dba).next.key.name.is_null())
         && inifile_key_cmp(&raw mut (*dba).next.key, key) == 0
     {
         _php_stream_seek(
@@ -1886,7 +1886,7 @@ pub unsafe extern "C" fn inifile_fetch(
         if res == 0 {
             if skip == 0 {
                 val.value = _estrdup(
-                    if !ln.val.value.is_null() {
+                    if php_zend_type_core::ptr_is_present(ln.val.value.is_null()) {
                         ln.val.value as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1928,7 +1928,7 @@ pub unsafe extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::
     };
     _php_stream_seek((*dba).fp, (*dba).curr.pos as zend_off_t, 0 as ::core::ffi::c_int);
     ln.key.group = _estrdup(
-        if !(*dba).curr.key.group.is_null() {
+        if php_zend_type_core::ptr_is_present((*dba).curr.key.group.is_null()) {
             (*dba).curr.key.group as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::
     inifile_read(dba, &raw mut ln);
     inifile_line_free(&raw mut (*dba).curr);
     (*dba).curr = ln;
-    return (!ln.key.group.is_null() || !ln.key.name.is_null()) as ::core::ffi::c_int;
+    return (php_zend_type_core::ptr_is_present(ln.key.group.is_null()) || php_zend_type_core::ptr_is_present(ln.key.name.is_null())) as ::core::ffi::c_int;
 }
 unsafe extern "C" fn inifile_truncate(
     mut dba: *mut inifile,
@@ -1967,7 +1967,7 @@ unsafe extern "C" fn inifile_find_group(
     _php_stream_seek((*dba).fp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     inifile_line_free(&raw mut (*dba).curr);
     inifile_line_free(&raw mut (*dba).next);
-    if !(*key).group.is_null() && strlen((*key).group) != 0 {
+    if php_zend_type_core::ptr_is_present((*key).group.is_null()) && strlen((*key).group) != 0 {
         let mut res: ::core::ffi::c_int = 0;
         let mut ln: line_type = line_type {
             key: key_type {
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn inifile_copy_to(
         0 as ::core::ffi::c_int,
         (64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t,
     );
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2054,7 +2054,7 @@ unsafe extern "C" fn inifile_copy_to(
         return FAILURE as ::core::ffi::c_int;
     }
     *ini_copy = inifile_alloc(fp, 1 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
-    if (*ini_copy).is_null() {
+    if php_zend_type_core::ptr_is_absent((*ini_copy).is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     _php_stream_seek((*dba).fp, pos_start as zend_off_t, 0 as ::core::ffi::c_int);
@@ -2103,7 +2103,7 @@ unsafe extern "C" fn inifile_filter(
     while inifile_read(from, &raw mut ln) != 0 {
         match inifile_key_cmp(&raw mut ln.key, key) {
             0 => {
-                if !found.is_null() {
+                if php_zend_type_core::ptr_is_present(found.is_null()) {
                     *found = 1 as ::core::ffi::c_int != 0;
                 }
                 pos_curr = _php_stream_tell((*from).fp) as size_t;
@@ -2194,7 +2194,7 @@ unsafe extern "C" fn inifile_delete_replace_append(
             0 as ::core::ffi::c_int,
             (64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t,
         );
-        if fp_tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(fp_tmp.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2230,7 +2230,7 @@ unsafe extern "C" fn inifile_delete_replace_append(
         }
     }
     if ret == SUCCESS as ::core::ffi::c_int {
-        if value.is_null() || !(*key).name.is_null() && strlen((*key).name) != 0 {
+        if php_zend_type_core::ptr_is_absent(value.is_null()) || php_zend_type_core::ptr_is_present((*key).name.is_null()) && strlen((*key).name) != 0 {
             ret = inifile_truncate(
                 dba,
                 if append != 0 { pos_grp_next } else { pos_grp_start },
@@ -2238,12 +2238,12 @@ unsafe extern "C" fn inifile_delete_replace_append(
         }
     }
     if ret == SUCCESS as ::core::ffi::c_int {
-        if !(*key).name.is_null() && strlen((*key).name) != 0 {
-            if append == 0 && !ini_tmp.is_null() {
+        if php_zend_type_core::ptr_is_present((*key).name.is_null()) && strlen((*key).name) != 0 {
+            if append == 0 && php_zend_type_core::ptr_is_present(ini_tmp.is_null()) {
                 ret = inifile_filter(dba, ini_tmp, key, found);
             }
-            if !value.is_null() {
-                if pos_grp_start == pos_grp_next && !(*key).group.is_null()
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
+                if pos_grp_start == pos_grp_next && php_zend_type_core::ptr_is_present((*key).group.is_null())
                     && strlen((*key).group) != 0
                 {
                     _php_stream_printf(
@@ -2256,7 +2256,7 @@ unsafe extern "C" fn inifile_delete_replace_append(
                     (*dba).fp,
                     b"%s=%s\n\0" as *const u8 as *const ::core::ffi::c_char,
                     (*key).name,
-                    if !(*value).value.is_null() {
+                    if php_zend_type_core::ptr_is_present((*value).value.is_null()) {
                         (*value).value as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2264,7 +2264,7 @@ unsafe extern "C" fn inifile_delete_replace_append(
                 );
             }
         }
-        if !fp_tmp.is_null() && _php_stream_tell(fp_tmp) != 0 {
+        if php_zend_type_core::ptr_is_present(fp_tmp.is_null()) && _php_stream_tell(fp_tmp) != 0 {
             _php_stream_seek(fp_tmp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
             _php_stream_seek((*dba).fp, 0 as zend_off_t, 2 as ::core::ffi::c_int);
             if SUCCESS as ::core::ffi::c_int
@@ -2284,11 +2284,11 @@ unsafe extern "C" fn inifile_delete_replace_append(
             }
         }
     }
-    if !ini_tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(ini_tmp.is_null()) {
         _php_stream_free((*ini_tmp).fp, PHP_STREAM_FREE_CLOSE);
         inifile_free(ini_tmp, 0 as ::core::ffi::c_int);
     }
-    if !fp_tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(fp_tmp.is_null()) {
         _php_stream_free(fp_tmp, PHP_STREAM_FREE_CLOSE);
     }
     _php_stream_flush((*dba).fp, 0 as ::core::ffi::c_int);

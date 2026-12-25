@@ -1162,7 +1162,7 @@ pub unsafe extern "C" fn php_set_inet6_addr(
             &raw mut hints,
             &raw mut addrinfo,
         );
-        if addrinfo.is_null() {
+        if php_zend_type_core::ptr_is_absent(addrinfo.is_null()) {
             let mut _err: ::core::ffi::c_int = -(10000 as ::core::ffi::c_int)
                 - *__h_errno_location();
             (*php_sock).error = _err;
@@ -1202,7 +1202,7 @@ pub unsafe extern "C" fn php_set_inet6_addr(
         );
         freeaddrinfo(addrinfo);
     }
-    if !scope.is_null() {
+    if php_zend_type_core::ptr_is_present(scope.is_null()) {
         let mut lval: zend_long = 0 as zend_long;
         let mut dval: ::core::ffi::c_double = 0 as ::core::ffi::c_int
             as ::core::ffi::c_double;
@@ -1248,7 +1248,7 @@ pub unsafe extern "C" fn php_set_inet_addr(
                 host_entry = php_network_gethostbyname(
                     &raw mut (*string).val as *mut ::core::ffi::c_char,
                 );
-                host_entry.is_null()
+                php_zend_type_core::ptr_is_absent(host_entry.is_null())
             }
         {
             let mut _err: ::core::ffi::c_int = -(10000 as ::core::ffi::c_int)

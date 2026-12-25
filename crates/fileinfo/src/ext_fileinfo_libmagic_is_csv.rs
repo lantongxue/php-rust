@@ -286,12 +286,12 @@ pub unsafe extern "C" fn file_is_csv(
     if file_printf(
         ms,
         b"CSV %s%stext\0" as *const u8 as *const ::core::ffi::c_char,
-        (if !code.is_null() {
+        (if php_zend_type_core::ptr_is_present(code.is_null()) {
             code
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         }),
-        (if !code.is_null() {
+        (if php_zend_type_core::ptr_is_present(code.is_null()) {
             b" \0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char

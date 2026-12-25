@@ -1417,7 +1417,7 @@ pub unsafe extern "C" fn zim_SessionHandler_open(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1481,7 +1481,7 @@ pub unsafe extern "C" fn zim_SessionHandler_close(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1555,7 +1555,7 @@ pub unsafe extern "C" fn zim_SessionHandler_read(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn zim_SessionHandler_write(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1673,7 +1673,7 @@ pub unsafe extern "C" fn zim_SessionHandler_destroy(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1726,7 +1726,7 @@ pub unsafe extern "C" fn zim_SessionHandler_gc(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1784,7 +1784,7 @@ pub unsafe extern "C" fn zim_SessionHandler_create_sid(
         );
         return;
     }
-    if ps_globals.default_mod.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -1795,8 +1795,8 @@ pub unsafe extern "C" fn zim_SessionHandler_create_sid(
     id = (*ps_globals.default_mod)
         .s_create_sid
         .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-    if id.is_null() {
-        if executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_absent(id.is_null()) {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Failed to create session ID: %s\0" as *const u8

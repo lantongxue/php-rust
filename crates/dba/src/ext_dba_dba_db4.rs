@@ -5069,7 +5069,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -5114,7 +5114,7 @@ unsafe extern "C" fn php_dba_db4_errcall_fcn(
     mut msg: *const ::core::ffi::c_char,
 ) {
     let mut function: *const ::core::ffi::c_char = get_active_function_name();
-    if !function.is_null()
+    if php_zend_type_core::ptr_is_present(function.is_null())
         && (strcmp(function, b"dba_popen\0" as *const u8 as *const ::core::ffi::c_char)
             == 0
             || strcmp(function, b"dba_open\0" as *const u8 as *const ::core::ffi::c_char)
@@ -5138,7 +5138,7 @@ unsafe extern "C" fn php_dba_db4_errcall_fcn(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_NOTICE,
         b"%s%s\0" as *const u8 as *const ::core::ffi::c_char,
-        if !errpfx.is_null() {
+        if php_zend_type_core::ptr_is_present(errpfx.is_null()) {
             errpfx
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5377,7 +5377,7 @@ pub unsafe extern "C" fn dba_open_db4(
 #[no_mangle]
 pub unsafe extern "C" fn dba_close_db4(mut info: *mut dba_info) {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
-    if !(*dba).cursor.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).cursor.is_null()) {
         (*(*dba).cursor).c_close.expect("non-null function pointer")((*dba).cursor);
     }
     (*(*dba).dbp).close.expect("non-null function pointer")((*dba).dbp, 0 as u_int32_t);
@@ -5611,7 +5611,7 @@ pub unsafe extern "C" fn dba_delete_db4(
 #[no_mangle]
 pub unsafe extern "C" fn dba_firstkey_db4(mut info: *mut dba_info) -> *mut zend_string {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
-    if !(*dba).cursor.is_null() {
+    if php_zend_type_core::ptr_is_present((*dba).cursor.is_null()) {
         (*(*dba).cursor).c_close.expect("non-null function pointer")((*dba).cursor);
     }
     (*dba).cursor = ::core::ptr::null_mut::<DBC>();
@@ -5666,7 +5666,7 @@ pub unsafe extern "C" fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_s
         gkey.flags |= DB_DBT_MALLOC as u_int32_t;
         gval.flags |= DB_DBT_MALLOC as u_int32_t;
     }
-    if !(*dba).cursor.is_null()
+    if php_zend_type_core::ptr_is_present((*dba).cursor.is_null())
         && (*(*dba).cursor)
             .c_get
             .expect(
@@ -5674,7 +5674,7 @@ pub unsafe extern "C" fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_s
             )((*dba).cursor, &raw mut gkey, &raw mut gval, DB_NEXT as u_int32_t)
             == 0 as ::core::ffi::c_int
     {
-        if !gkey.data.is_null() {
+        if php_zend_type_core::ptr_is_present(gkey.data.is_null()) {
             key = zend_string_init(
                 gkey.data as *const ::core::ffi::c_char,
                 gkey.size as size_t,
@@ -5682,10 +5682,10 @@ pub unsafe extern "C" fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_s
             ) as *mut zend_string;
         }
         if (*info).flags & DBA_PERSISTENT != 0 {
-            if !gkey.data.is_null() {
+            if php_zend_type_core::ptr_is_present(gkey.data.is_null()) {
                 free(gkey.data);
             }
-            if !gval.data.is_null() {
+            if php_zend_type_core::ptr_is_present(gval.data.is_null()) {
                 free(gval.data);
             }
         }

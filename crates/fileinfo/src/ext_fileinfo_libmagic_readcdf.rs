@@ -676,7 +676,7 @@ unsafe extern "C" fn cdf_file_property_info(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<timespec>() as size_t,
     );
-    if !((*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int) && !root_storage.is_null()
+    if !((*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(root_storage.is_null())
     {
         str = cdf_clsid_to_mime(
             &raw const (*root_storage).d_storage_uuid as *const uint64_t,
@@ -814,7 +814,7 @@ unsafe extern "C" fn cdf_file_property_info(
                                 return -(1 as ::core::ffi::c_int);
                             }
                         }
-                    } else if str.is_null()
+                    } else if php_zend_type_core::ptr_is_absent(str.is_null())
                         && (*info.offset(i as isize)).pi_id
                             == CDF_PROPERTY_NAME_OF_APPLICATION as uint32_t
                     {
@@ -860,10 +860,10 @@ unsafe extern "C" fn cdf_file_property_info(
                             &raw mut ts.tv_sec,
                             &raw mut tbuf as *mut ::core::ffi::c_char,
                         );
-                        if !c.is_null()
+                        if php_zend_type_core::ptr_is_present(c.is_null())
                             && {
                                 ec = strchr(c, '\n' as i32);
-                                !ec.is_null()
+                                php_zend_type_core::ptr_is_present(ec.is_null())
                             }
                         {
                             *ec = '\0' as i32 as ::core::ffi::c_char;
@@ -887,7 +887,7 @@ unsafe extern "C" fn cdf_file_property_info(
         i = i.wrapping_add(1);
     }
     if (*ms).flags & MAGIC_MIME_TYPE != 0 {
-        if str.is_null() {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) {
             return 0 as ::core::ffi::c_int;
         }
         if file_printf(
@@ -1050,12 +1050,12 @@ unsafe extern "C" fn cdf_file_summary_info(
                 }
             }
         }
-        if !root_storage.is_null() {
+        if php_zend_type_core::ptr_is_present(root_storage.is_null()) {
             str = cdf_clsid_to_mime(
                 &raw const (*root_storage).d_storage_uuid as *const uint64_t,
                 &raw const clsid2desc as *const cv,
             );
-            if !str.is_null() {
+            if php_zend_type_core::ptr_is_present(str.is_null()) {
                 if file_printf(
                     ms,
                     b", %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1129,7 +1129,7 @@ unsafe extern "C" fn cdf_check_summary_info(
         return i;
     }
     j = 0 as size_t;
-    while str.is_null() && j < (*dir).dir_len {
+    while php_zend_type_core::ptr_is_absent(str.is_null()) && j < (*dir).dir_len {
         d = (*dir).dir_tab.offset(j as isize) as *mut cdf_directory_t;
         k = 0 as size_t;
         while k < ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize {
@@ -1147,7 +1147,7 @@ unsafe extern "C" fn cdf_check_summary_info(
         j = j.wrapping_add(1);
     }
     if (*ms).flags & MAGIC_MIME == 0 as ::core::ffi::c_int {
-        if !str.is_null() {
+        if php_zend_type_core::ptr_is_present(str.is_null()) {
             if file_printf(ms, b"%s\0" as *const u8 as *const ::core::ffi::c_char, str)
                 == -(1 as ::core::ffi::c_int)
             {
@@ -1156,7 +1156,7 @@ unsafe extern "C" fn cdf_check_summary_info(
             i = 1 as ::core::ffi::c_int;
         }
     } else if (*ms).flags & MAGIC_MIME_TYPE != 0 {
-        if str.is_null() {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) {
             str = b"vnd.ms-office\0" as *const u8 as *const ::core::ffi::c_char;
         }
         if file_printf(

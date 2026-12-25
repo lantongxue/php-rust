@@ -1867,7 +1867,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2105,7 +2105,7 @@ pub unsafe extern "C" fn dba_fetch_dbm(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len as ::core::ffi::c_int;
     gval = fetch(gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         return zend_string_init(gval.dptr, gval.dsize as size_t, false_0 != 0)
             as *mut zend_string;
     }
@@ -2130,7 +2130,7 @@ pub unsafe extern "C" fn dba_update_dbm(
     gkey.dsize = (*key).len as ::core::ffi::c_int;
     if mode == 1 as ::core::ffi::c_int {
         gval = fetch(gkey);
-        if !gval.dptr.is_null() {
+        if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
             return FAILURE;
         }
     }
@@ -2158,7 +2158,7 @@ pub unsafe extern "C" fn dba_exists_dbm(
     gkey.dptr = &raw mut (*key).val as *mut ::core::ffi::c_char;
     gkey.dsize = (*key).len as ::core::ffi::c_int;
     gval = fetch(gkey);
-    if !gval.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gval.dptr.is_null()) {
         return SUCCESS;
     }
     return FAILURE;
@@ -2189,7 +2189,7 @@ pub unsafe extern "C" fn dba_firstkey_dbm(mut info: *mut dba_info) -> *mut zend_
     };
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     gkey = firstkey();
-    if !gkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gkey.dptr.is_null()) {
         key = zend_string_init(gkey.dptr, gkey.dsize as size_t, false_0 != 0)
             as *mut zend_string;
         (*dba).nextkey = gkey;
@@ -2206,11 +2206,11 @@ pub unsafe extern "C" fn dba_nextkey_dbm(mut info: *mut dba_info) -> *mut zend_s
         dsize: 0,
     };
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (*dba).nextkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dba).nextkey.dptr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     gkey = nextkey((*dba).nextkey);
-    if !gkey.dptr.is_null() {
+    if php_zend_type_core::ptr_is_present(gkey.dptr.is_null()) {
         key = zend_string_init(gkey.dptr, gkey.dsize as size_t, false_0 != 0)
             as *mut zend_string;
         (*dba).nextkey = gkey;
