@@ -4694,7 +4694,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4823,12 +4823,12 @@ pub unsafe extern "C" fn zim_Imagick_pingImageFile(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return;
     }
     result = php_imagick_stream_handler(intern, stream, ImagickPingImageFile);
     if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to ping image from the filehandle\0" as *const u8
@@ -4837,7 +4837,7 @@ pub unsafe extern "C" fn zim_Imagick_pingImageFile(
         }
         return;
     }
-    if !filename.is_null() {
+    if php_zend_type_core::ptr_is_present(filename.is_null()) {
         MagickSetImageFilename((*intern).magick_wand, filename);
         MagickSetLastIterator((*intern).magick_wand);
     }
@@ -5775,7 +5775,7 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
         return;
     }
     color = NewPixelWand();
-    if color.is_null() {
+    if php_zend_type_core::ptr_is_absent(color.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Failed to allocate PixelWand structure\0" as *const u8
@@ -5784,7 +5784,7 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
         return;
     }
     draw = NewDrawingWand();
-    if draw.is_null() {
+    if php_zend_type_core::ptr_is_absent(draw.is_null()) {
         DestroyPixelWand(color);
         php_imagick_throw_exception(
             IMAGICK_CLASS,
@@ -5794,7 +5794,7 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
         return;
     }
     mask_image = NewMagickWand();
-    if mask_image.is_null() {
+    if php_zend_type_core::ptr_is_absent(mask_image.is_null()) {
         DestroyPixelWand(color);
         DestroyDrawingWand(draw);
         php_imagick_throw_exception(
@@ -5811,13 +5811,13 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !color.is_null() {
+        if php_zend_type_core::ptr_is_present(color.is_null()) {
             color = DestroyPixelWand(color);
         }
-        if !draw.is_null() {
+        if php_zend_type_core::ptr_is_present(draw.is_null()) {
             draw = DestroyDrawingWand(draw);
         }
-        if !mask_image.is_null() {
+        if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
             mask_image = DestroyMagickWand(mask_image);
         }
         php_imagick_throw_exception(
@@ -5835,13 +5835,13 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !color.is_null() {
+        if php_zend_type_core::ptr_is_present(color.is_null()) {
             color = DestroyPixelWand(color);
         }
-        if !draw.is_null() {
+        if php_zend_type_core::ptr_is_present(draw.is_null()) {
             draw = DestroyDrawingWand(draw);
         }
-        if !mask_image.is_null() {
+        if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
             mask_image = DestroyMagickWand(mask_image);
         }
         php_imagick_throw_exception(
@@ -5855,13 +5855,13 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !color.is_null() {
+        if php_zend_type_core::ptr_is_present(color.is_null()) {
             color = DestroyPixelWand(color);
         }
-        if !draw.is_null() {
+        if php_zend_type_core::ptr_is_present(draw.is_null()) {
             draw = DestroyDrawingWand(draw);
         }
-        if !mask_image.is_null() {
+        if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
             mask_image = DestroyMagickWand(mask_image);
         }
         php_imagick_throw_exception(
@@ -5875,13 +5875,13 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !color.is_null() {
+        if php_zend_type_core::ptr_is_present(color.is_null()) {
             color = DestroyPixelWand(color);
         }
-        if !draw.is_null() {
+        if php_zend_type_core::ptr_is_present(draw.is_null()) {
             draw = DestroyDrawingWand(draw);
         }
-        if !mask_image.is_null() {
+        if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
             mask_image = DestroyMagickWand(mask_image);
         }
         php_imagick_throw_exception(
@@ -5904,19 +5904,19 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     old_locale = php_imagick_set_locale();
     status = MagickDrawImage(mask_image, draw);
     php_imagick_restore_locale(old_locale);
-    if !old_locale.is_null() {
+    if php_zend_type_core::ptr_is_present(old_locale.is_null()) {
         _efree(old_locale as *mut ::core::ffi::c_void);
     }
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !color.is_null() {
+        if php_zend_type_core::ptr_is_present(color.is_null()) {
             color = DestroyPixelWand(color);
         }
-        if !draw.is_null() {
+        if php_zend_type_core::ptr_is_present(draw.is_null()) {
             draw = DestroyDrawingWand(draw);
         }
-        if !mask_image.is_null() {
+        if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
             mask_image = DestroyMagickWand(mask_image);
         }
         php_imagick_throw_exception(
@@ -5935,13 +5935,13 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !color.is_null() {
+        if php_zend_type_core::ptr_is_present(color.is_null()) {
             color = DestroyPixelWand(color);
         }
-        if !draw.is_null() {
+        if php_zend_type_core::ptr_is_present(draw.is_null()) {
             draw = DestroyDrawingWand(draw);
         }
-        if !mask_image.is_null() {
+        if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
             mask_image = DestroyMagickWand(mask_image);
         }
         php_imagick_throw_exception(
@@ -5950,13 +5950,13 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
         );
         return;
     }
-    if !color.is_null() {
+    if php_zend_type_core::ptr_is_present(color.is_null()) {
         color = DestroyPixelWand(color);
     }
-    if !draw.is_null() {
+    if php_zend_type_core::ptr_is_present(draw.is_null()) {
         draw = DestroyDrawingWand(draw);
     }
-    if !mask_image.is_null() {
+    if php_zend_type_core::ptr_is_present(mask_image.is_null()) {
         mask_image = DestroyMagickWand(mask_image);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -6087,7 +6087,7 @@ pub unsafe extern "C" fn zim_Imagick_transformImage(
         return;
     }
     transformed = MagickTransformImage((*intern).magick_wand, crop, geometry);
-    if transformed.is_null() {
+    if php_zend_type_core::ptr_is_absent(transformed.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Transforming image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6296,7 +6296,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperty(
         return;
     }
     value = MagickGetImageProperty((*intern).magick_wand, name);
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut _s: *const ::core::ffi::c_char = value;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -6306,7 +6306,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperty(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             MagickRelinquishMemory(value as *mut ::core::ffi::c_void);
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -6465,7 +6465,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyFormat(
     image = GetImageFromMagickWand((*intern).magick_wand);
     result = InterpretImageProperties(image_info, image, embedText);
     image_info = DestroyImageInfo(image_info);
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         let mut _s: *const ::core::ffi::c_char = result;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -6475,7 +6475,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyFormat(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             MagickRelinquishMemory(result as *mut ::core::ffi::c_void);
             result = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -6882,7 +6882,7 @@ pub unsafe extern "C" fn zim_Imagick_paintFloodfillImage(
         IMAGICK_CLASS,
         &raw mut fill_allocated,
     );
-    if fill_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(fill_wand.is_null()) {
         return;
     }
     if zval_get_type(border_param) as ::core::ffi::c_int == IS_NULL {
@@ -6901,7 +6901,7 @@ pub unsafe extern "C" fn zim_Imagick_paintFloodfillImage(
             IMAGICK_CLASS,
             &raw mut border_allocated,
         );
-        if border_wand.is_null() {
+        if php_zend_type_core::ptr_is_absent(border_wand.is_null()) {
             if fill_allocated {
                 DestroyPixelWand(fill_wand);
             }
@@ -6920,7 +6920,7 @@ pub unsafe extern "C" fn zim_Imagick_paintFloodfillImage(
     if fill_allocated {
         DestroyPixelWand(fill_wand);
     }
-    if !border_wand.is_null() {
+    if php_zend_type_core::ptr_is_present(border_wand.is_null()) {
         DestroyPixelWand(border_wand);
     }
     if status as ::core::ffi::c_uint
@@ -7049,7 +7049,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperties(
         pattern,
         &raw mut properties_count,
     );
-    if properties.is_null() {
+    if php_zend_type_core::ptr_is_absent(properties.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Unable to get image properties\0" as *const u8
@@ -7077,7 +7077,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperties(
                 *properties.offset(i as isize),
             );
             add_assoc_string(return_value, *properties.offset(i as isize), property);
-            if !property.is_null() {
+            if php_zend_type_core::ptr_is_present(property.is_null()) {
                 MagickRelinquishMemory(property as *mut ::core::ffi::c_void);
                 property = ::core::ptr::null_mut::<::core::ffi::c_char>();
             }
@@ -7090,7 +7090,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperties(
             i = i.wrapping_add(1);
         }
     }
-    if !properties.is_null() {
+    if php_zend_type_core::ptr_is_present(properties.is_null()) {
         MagickRelinquishMemory(properties as *mut ::core::ffi::c_void);
         properties = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
@@ -7147,7 +7147,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
         pattern,
         &raw mut profiles_count,
     );
-    if profiles.is_null() {
+    if php_zend_type_core::ptr_is_absent(profiles.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Unable to get image profiles\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7180,7 +7180,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
                 profile,
                 length,
             );
-            if !profile.is_null() {
+            if php_zend_type_core::ptr_is_present(profile.is_null()) {
                 MagickRelinquishMemory(profile as *mut ::core::ffi::c_void);
                 profile = ::core::ptr::null_mut::<::core::ffi::c_char>();
             }
@@ -7193,7 +7193,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
             i = i.wrapping_add(1);
         }
     }
-    if !profiles.is_null() {
+    if php_zend_type_core::ptr_is_present(profiles.is_null()) {
         MagickRelinquishMemory(profiles as *mut ::core::ffi::c_void);
         profiles = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
@@ -7241,7 +7241,7 @@ pub unsafe extern "C" fn zim_Imagick_distortImage(
         return;
     }
     arguments = php_imagick_zval_to_double_array(arg_array, &raw mut elements);
-    if arguments.is_null() {
+    if php_zend_type_core::ptr_is_absent(arguments.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Can't read argument array\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7314,7 +7314,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImageFile(
     {
         return;
     }
-    if !format.is_null() {
+    if php_zend_type_core::ptr_is_present(format.is_null()) {
         orig_name = MagickGetImageFilename((*intern).magick_wand);
         zend_spprintf(
             &raw mut buffer,
@@ -7331,16 +7331,16 @@ pub unsafe extern "C" fn zim_Imagick_writeImageFile(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return;
     }
     result = php_imagick_stream_handler(intern, stream, ImagickWriteImageFile);
-    if !orig_name.is_null() {
+    if php_zend_type_core::ptr_is_present(orig_name.is_null()) {
         MagickSetImageFilename((*intern).magick_wand, orig_name);
         MagickRelinquishMemory(orig_name as *mut ::core::ffi::c_void);
     }
     if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to write image to the filehandle\0" as *const u8
@@ -7398,7 +7398,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImagesFile(
     {
         return;
     }
-    if !format.is_null() {
+    if php_zend_type_core::ptr_is_present(format.is_null()) {
         orig_name = MagickGetImageFilename((*intern).magick_wand);
         zend_spprintf(
             &raw mut buffer,
@@ -7415,16 +7415,16 @@ pub unsafe extern "C" fn zim_Imagick_writeImagesFile(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return;
     }
     result = php_imagick_stream_handler(intern, stream, ImagickWriteImagesFile);
-    if !orig_name.is_null() {
+    if php_zend_type_core::ptr_is_present(orig_name.is_null()) {
         MagickSetImageFilename((*intern).magick_wand, orig_name);
         MagickRelinquishMemory(orig_name as *mut ::core::ffi::c_void);
     }
     if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to write images to the filehandle\0" as *const u8
@@ -7525,7 +7525,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageClipMask(
         return;
     }
     tmp_wand = MagickGetImageClipMask((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to get image clip mask\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7692,7 +7692,7 @@ pub unsafe extern "C" fn zim_Imagick_recolorImage(
         return;
     }
     array = php_imagick_zval_to_double_array(matrix, &raw mut num_elements);
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The map contains disallowed characters\0" as *const u8
@@ -7769,7 +7769,7 @@ pub unsafe extern "C" fn zim_Imagick_setFont(
     );
     if !php_imagick_check_font(font, font_len as ::core::ffi::c_int) {
         absolute = expand_filepath(font, ::core::ptr::null_mut::<::core::ffi::c_char>());
-        if absolute.is_null() {
+        if php_zend_type_core::ptr_is_absent(absolute.is_null()) {
             php_imagick_throw_exception(
                 IMAGICK_CLASS,
                 b"Unable to set font\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7834,7 +7834,7 @@ pub unsafe extern "C" fn zim_Imagick_getFont(
             .obj as *mut zend_object,
     );
     font = MagickGetFont((*intern).magick_wand);
-    if !font.is_null() {
+    if php_zend_type_core::ptr_is_present(font.is_null()) {
         let mut _s: *const ::core::ffi::c_char = font;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -7844,7 +7844,7 @@ pub unsafe extern "C" fn zim_Imagick_getFont(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !font.is_null() {
+        if php_zend_type_core::ptr_is_present(font.is_null()) {
             MagickRelinquishMemory(font as *mut ::core::ffi::c_void);
             font = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -7969,7 +7969,7 @@ pub unsafe extern "C" fn zim_Imagick_mergeImageLayers(
         (*intern).magick_wand,
         layer_method as ImageLayerMethod,
     );
-    if merged.is_null() {
+    if php_zend_type_core::ptr_is_absent(merged.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to merge image layers\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8037,7 +8037,7 @@ pub unsafe extern "C" fn zim_Imagick_floodfillPaintImage(
         IMAGICK_CLASS,
         &raw mut fill_allocated,
     );
-    if fill_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(fill_wand.is_null()) {
         return;
     }
     border_wand = php_imagick_zval_to_pixelwand(
@@ -8045,7 +8045,7 @@ pub unsafe extern "C" fn zim_Imagick_floodfillPaintImage(
         IMAGICK_CLASS,
         &raw mut border_allocated,
     );
-    if border_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(border_wand.is_null()) {
         if fill_allocated {
             fill_wand = DestroyPixelWand(fill_wand);
         }
@@ -8130,7 +8130,7 @@ pub unsafe extern "C" fn zim_Imagick_opaquePaintImage(
         IMAGICK_CLASS,
         &raw mut fill_allocated,
     );
-    if fill_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(fill_wand.is_null()) {
         return;
     }
     target_wand = php_imagick_zval_to_pixelwand(
@@ -8138,7 +8138,7 @@ pub unsafe extern "C" fn zim_Imagick_opaquePaintImage(
         IMAGICK_CLASS,
         &raw mut target_allocated,
     );
-    if target_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(target_wand.is_null()) {
         if fill_allocated {
             DestroyPixelWand(fill_wand);
         }
@@ -8216,7 +8216,7 @@ pub unsafe extern "C" fn zim_Imagick_transparentPaintImage(
         IMAGICK_CLASS,
         &raw mut target_allocated,
     );
-    if target_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(target_wand.is_null()) {
         return;
     }
     status = MagickTransparentPaintImage(
@@ -8893,7 +8893,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
                 pixels,
                 &raw mut num_elements,
             );
-            if double_array.is_null() {
+            if php_zend_type_core::ptr_is_absent(double_array.is_null()) {
                 php_imagick_throw_exception(
                     IMAGICK_CLASS,
                     b"The map must contain only numeric values\0" as *const u8
@@ -8916,7 +8916,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
         7 | 4 | 5 => {
             storage = LongPixel as ::core::ffi::c_int as zend_long;
             long_array = php_imagick_zval_to_long_array(pixels, &raw mut num_elements);
-            if long_array.is_null() {
+            if php_zend_type_core::ptr_is_absent(long_array.is_null()) {
                 php_imagick_throw_exception(
                     IMAGICK_CLASS,
                     b"The map must contain only numeric values\0" as *const u8
@@ -8938,7 +8938,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
         }
         1 => {
             char_array = php_imagick_zval_to_char_array(pixels, &raw mut num_elements);
-            if char_array.is_null() {
+            if php_zend_type_core::ptr_is_absent(char_array.is_null()) {
                 php_imagick_throw_exception(
                     IMAGICK_CLASS,
                     b"The character array contains incorrect values\0" as *const u8
@@ -9124,7 +9124,7 @@ pub unsafe extern "C" fn zim_Imagick_sparseColorImage(
         return;
     }
     double_array = php_imagick_zval_to_double_array(arguments, &raw mut num_elements);
-    if double_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(double_array.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The map must contain only numeric values\0" as *const u8
@@ -10821,7 +10821,7 @@ pub unsafe extern "C" fn zim_Imagick_functionImage(
         return;
     }
     array = php_imagick_zval_to_double_array(arguments, &raw mut num_elements);
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The arguments array contains disallowed characters or is empty.\0"
@@ -11150,7 +11150,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageArtifact(
         return;
     }
     value = MagickGetImageArtifact((*intern).magick_wand, artifact);
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut _s: *const ::core::ffi::c_char = value;
@@ -11162,7 +11162,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageArtifact(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             MagickRelinquishMemory(value as *mut ::core::ffi::c_void);
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -11385,7 +11385,7 @@ pub unsafe extern "C" fn zim_Imagick_smushImages(
         }) as MagickBooleanType,
         offset as ssize_t,
     );
-    if retwand.is_null() {
+    if php_zend_type_core::ptr_is_absent(retwand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to smush images\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11417,7 +11417,7 @@ pub unsafe extern "C" fn zim_Imagick___construct(
     {
         return;
     }
-    if files.is_null() {
+    if php_zend_type_core::ptr_is_absent(files.is_null()) {
         return;
     }
     intern = php_imagick_fetch_object(
@@ -11591,7 +11591,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
         return;
     }
     buffer = MagickGetImageFormat((*intern).magick_wand);
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         let mut _s_0: *const ::core::ffi::c_char = b"\0" as *const u8
             as *const ::core::ffi::c_char;
         let mut __z_0: *mut zval = return_value;
@@ -11603,7 +11603,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
-    } else if !buffer.is_null() {
+    } else if php_zend_type_core::ptr_is_present(buffer.is_null()) {
         MagickRelinquishMemory(buffer as *mut ::core::ffi::c_void);
         buffer = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -11616,7 +11616,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
-    if !image.is_null() {
+    if php_zend_type_core::ptr_is_present(image.is_null()) {
         MagickRelinquishMemory(image as *mut ::core::ffi::c_void);
         image = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
@@ -11700,7 +11700,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFormats(
         }
         i = i.wrapping_add(1);
     }
-    if !supported_formats.is_null() {
+    if php_zend_type_core::ptr_is_present(supported_formats.is_null()) {
         MagickRelinquishMemory(supported_formats as *mut ::core::ffi::c_void);
         supported_formats = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
@@ -11752,7 +11752,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFonts(
         }
         i = i.wrapping_add(1);
     }
-    if !fonts.is_null() {
+    if php_zend_type_core::ptr_is_present(fonts.is_null()) {
         MagickRelinquishMemory(fonts as *mut ::core::ffi::c_void);
         fonts = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
@@ -11794,7 +11794,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
     {
         return;
     }
-    if multiline.is_null() {
+    if php_zend_type_core::ptr_is_absent(multiline.is_null()) {
         if !strchr(text, '\n' as i32).is_null() {
             query_multiline = 1 as ::core::ffi::c_int != 0;
         }
@@ -11820,7 +11820,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
         let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
         let mut status: MagickBooleanType = MagickFalse;
         pixel_wand = NewPixelWand();
-        if pixel_wand.is_null() {
+        if php_zend_type_core::ptr_is_absent(pixel_wand.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to allocate background color for the temporary canvas\0"
@@ -11863,7 +11863,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
     if remove_canvas {
         MagickRemoveImage((*intern).magick_wand);
     }
-    if metrics.is_null() {
+    if php_zend_type_core::ptr_is_absent(metrics.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Failed to query the font metrics\0" as *const u8
@@ -11972,7 +11972,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
             b"originY\0" as *const u8 as *const ::core::ffi::c_char,
             *metrics.offset(12 as ::core::ffi::c_int as isize),
         );
-        if !metrics.is_null() {
+        if php_zend_type_core::ptr_is_present(metrics.is_null()) {
             MagickRelinquishMemory(metrics as *mut ::core::ffi::c_void);
             metrics = ::core::ptr::null_mut::<::core::ffi::c_double>();
         }
@@ -12325,12 +12325,12 @@ pub unsafe extern "C" fn zim_Imagick_readImageFile(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return;
     }
     result = php_imagick_stream_handler(intern, stream, ImagickReadImageFile);
     if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to read image from the filehandle\0" as *const u8
@@ -12339,7 +12339,7 @@ pub unsafe extern "C" fn zim_Imagick_readImageFile(
         }
         return;
     }
-    if !filename.is_null() {
+    if php_zend_type_core::ptr_is_present(filename.is_null()) {
         MagickSetImageFilename((*intern).magick_wand, filename);
         MagickSetLastIterator((*intern).magick_wand);
     }
@@ -12642,7 +12642,7 @@ pub unsafe extern "C" fn zim_Imagick_clear(
             .value
             .obj as *mut zend_object,
     );
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -13168,7 +13168,7 @@ pub unsafe extern "C" fn zim_Imagick_coalesceImages(
         return;
     }
     tmp_wand = MagickCoalesceImages((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Coalesce image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13239,7 +13239,7 @@ pub unsafe extern "C" fn zim_Imagick_colorFloodfillImage(
         IMAGICK_CLASS,
         &raw mut fill_allocated,
     );
-    if fill_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(fill_wand.is_null()) {
         return;
     }
     border_wand = php_imagick_zval_to_pixelwand(
@@ -13247,7 +13247,7 @@ pub unsafe extern "C" fn zim_Imagick_colorFloodfillImage(
         IMAGICK_CLASS,
         &raw mut border_allocated,
     );
-    if border_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(border_wand.is_null()) {
         if fill_allocated {
             fill_wand = DestroyPixelWand(fill_wand);
         }
@@ -13317,7 +13317,7 @@ pub unsafe extern "C" fn zim_Imagick_combineImages(
         return;
     }
     tmp_wand = MagickCombineImages((*intern).magick_wand, channel_type as ChannelType);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Combine images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13426,7 +13426,7 @@ pub unsafe extern "C" fn zim_Imagick_getImage(
         return;
     }
     tmp_wand = MagickGetImage((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Get image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13533,7 +13533,7 @@ pub unsafe extern "C" fn zim_Imagick_newImage(
             .obj as *mut zend_object,
     );
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickNewImage(
@@ -13554,7 +13554,7 @@ pub unsafe extern "C" fn zim_Imagick_newImage(
         );
         return;
     }
-    if !format.is_null() && format_len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(format.is_null()) && format_len > 0 as size_t {
         status = MagickSetImageFormat((*intern).magick_wand, format);
         if status as ::core::ffi::c_uint
             == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -14037,7 +14037,7 @@ pub unsafe extern "C" fn zim_Imagick_matteFloodfillImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickMatteFloodfillImage(
@@ -14224,7 +14224,7 @@ pub unsafe extern "C" fn zim_Imagick_paintOpaqueImage(
         IMAGICK_CLASS,
         &raw mut target_allocated,
     );
-    if target_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(target_wand.is_null()) {
         return;
     }
     fill_wand = php_imagick_zval_to_pixelwand(
@@ -14232,7 +14232,7 @@ pub unsafe extern "C" fn zim_Imagick_paintOpaqueImage(
         IMAGICK_CLASS,
         &raw mut fill_allocated,
     );
-    if fill_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(fill_wand.is_null()) {
         if target_allocated {
             target_wand = DestroyPixelWand(target_wand);
         }
@@ -14302,7 +14302,7 @@ pub unsafe extern "C" fn zim_Imagick_optimizeImageLayers(
         return;
     }
     tmp_wand = MagickOptimizeImageLayers((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Optimize image layers failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14363,7 +14363,7 @@ pub unsafe extern "C" fn zim_Imagick_paintTransparentImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickPaintTransparentImage((*intern).magick_wand, color_wand, alpha, fuzz);
@@ -14420,7 +14420,7 @@ pub unsafe extern "C" fn zim_Imagick_previewImages(
         return;
     }
     tmp_wand = MagickPreviewImages((*intern).magick_wand, preview as PreviewType);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Preview images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14715,7 +14715,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImageProfile(
         name,
         &raw mut profile_len,
     );
-    if profile.is_null() {
+    if php_zend_type_core::ptr_is_absent(profile.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"The image profile does not exist\0" as *const u8
@@ -14732,7 +14732,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImageProfile(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !profile.is_null() {
+    if php_zend_type_core::ptr_is_present(profile.is_null()) {
         MagickRelinquishMemory(profile as *mut ::core::ffi::c_void);
         profile = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
@@ -14982,7 +14982,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageBorderColor(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickSetImageBorderColor((*intern).magick_wand, color_wand);
@@ -15093,7 +15093,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageColormapColor(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickSetImageColormapColor(
@@ -15720,7 +15720,7 @@ pub unsafe extern "C" fn zim_Imagick_stereoImage(
         return;
     }
     tmp_wand = MagickStereoImage((*intern).magick_wand, (*intern_second).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Stereo image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15783,7 +15783,7 @@ pub unsafe extern "C" fn zim_Imagick_textureImage(
         return;
     }
     tmp_wand = MagickTextureImage((*intern).magick_wand, (*intern_second).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Texture image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15843,7 +15843,7 @@ pub unsafe extern "C" fn zim_Imagick_tintImage(
         IMAGICK_CLASS,
         &raw mut tint_allocated,
     );
-    if tint_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tint_wand.is_null()) {
         return;
     }
     if legacy {
@@ -15859,7 +15859,7 @@ pub unsafe extern "C" fn zim_Imagick_tintImage(
             &raw mut opacity_allocated,
         );
     }
-    if opacity_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(opacity_wand.is_null()) {
         if tint_allocated {
             tint_wand = DestroyPixelWand(tint_wand);
         }
@@ -15986,7 +15986,7 @@ pub unsafe extern "C" fn zim_Imagick_convolveImage(
         return;
     }
     kernel = php_imagick_zval_to_double_array(kernel_array, &raw mut num_elements);
-    if kernel.is_null() {
+    if php_zend_type_core::ptr_is_absent(kernel.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Unable to read matrix array\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16099,7 +16099,7 @@ pub unsafe extern "C" fn zim_Imagick_deconstructImages(
         return;
     }
     tmp_wand = MagickDeconstructImages((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Deconstruct image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16162,7 +16162,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRegion(
         x as ssize_t,
         y as ssize_t,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Get image region failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16520,7 +16520,7 @@ pub unsafe extern "C" fn zim_Imagick_evaluateImages(
         (*intern).magick_wand,
         evaluate_operator as MagickEvaluateOperator,
     );
-    if evaluated_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(evaluated_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Evaluating images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16688,7 +16688,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageAttribute(
             .obj as *mut zend_object,
     );
     attribute = MagickGetImageAttribute((*intern).magick_wand, key);
-    if attribute.is_null() {
+    if php_zend_type_core::ptr_is_absent(attribute.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -16701,7 +16701,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageAttribute(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !attribute.is_null() {
+    if php_zend_type_core::ptr_is_present(attribute.is_null()) {
         MagickRelinquishMemory(attribute as *mut ::core::ffi::c_void);
         attribute = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -16748,7 +16748,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBackgroundColor(
     }
     tmp_wand = NewPixelWand();
     status = MagickGetImageBackgroundColor((*intern).magick_wand, tmp_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to get image background color\0" as *const u8
@@ -16879,7 +16879,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBorderColor(
     }
     tmp_wand = NewPixelWand();
     status = MagickGetImageBorderColor((*intern).magick_wand, tmp_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to get image border color\0" as *const u8
@@ -17331,7 +17331,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageColormapColor(
         index as size_t,
         tmp_wand,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to get image colormap color\0" as *const u8
@@ -17923,7 +17923,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageHistogram(
         }
         i = i.wrapping_add(1);
     }
-    if !wand_array.is_null() {
+    if php_zend_type_core::ptr_is_present(wand_array.is_null()) {
         MagickRelinquishMemory(wand_array as *mut ::core::ffi::c_void);
         wand_array = ::core::ptr::null_mut::<*mut PixelWand>();
     }
@@ -18053,7 +18053,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMatteColor(
     }
     tmp_wand = NewPixelWand();
     status = MagickGetImageMatteColor((*intern).magick_wand, tmp_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to get image matte color\0" as *const u8
@@ -18207,7 +18207,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagePixelColor(
         return;
     }
     tmp_wand = NewPixelWand();
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Failed to allocate new PixelWand\0" as *const u8
@@ -18280,7 +18280,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfile(
     }
     profile = MagickGetImageProfile((*intern).magick_wand, name, &raw mut length)
         as *mut ::core::ffi::c_char;
-    if !profile.is_null() {
+    if php_zend_type_core::ptr_is_present(profile.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             profile,
@@ -18289,7 +18289,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfile(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !profile.is_null() {
+        if php_zend_type_core::ptr_is_present(profile.is_null()) {
             MagickRelinquishMemory(profile as *mut ::core::ffi::c_void);
             profile = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -18559,7 +18559,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageSignature(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !signature.is_null() {
+    if php_zend_type_core::ptr_is_present(signature.is_null()) {
         MagickRelinquishMemory(signature as *mut ::core::ffi::c_void);
         signature = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -19281,7 +19281,7 @@ pub unsafe extern "C" fn zim_Imagick_resetIterator(
     {
         return;
     }
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         return;
     }
     (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
@@ -19317,7 +19317,7 @@ pub unsafe extern "C" fn zim_Imagick_rewind(
     {
         return;
     }
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         return;
     }
     (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
@@ -19353,7 +19353,7 @@ pub unsafe extern "C" fn zim_Imagick_setFirstIterator(
     {
         return;
     }
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -19391,7 +19391,7 @@ pub unsafe extern "C" fn zim_Imagick_setLastIterator(
     {
         return;
     }
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -19766,7 +19766,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFilename(
         return;
     }
     filename = MagickGetImageFilename((*intern).magick_wand);
-    if filename.is_null() {
+    if php_zend_type_core::ptr_is_absent(filename.is_null()) {
         return;
     }
     let mut _s: *const ::core::ffi::c_char = filename;
@@ -19778,7 +19778,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFilename(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !filename.is_null() {
+    if php_zend_type_core::ptr_is_present(filename.is_null()) {
         MagickRelinquishMemory(filename as *mut ::core::ffi::c_void);
         filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -19818,8 +19818,8 @@ unsafe extern "C" fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zen
     >();
     let mut ret: zend_bool = false;
     buffer = MagickGetImageFormat(magick_wand);
-    ret = !buffer.is_null() && *buffer as ::core::ffi::c_int != '\0' as i32;
-    if !buffer.is_null() {
+    ret = php_zend_type_core::ptr_is_present(buffer.is_null()) && *buffer as ::core::ffi::c_int != '\0' as i32;
+    if php_zend_type_core::ptr_is_present(buffer.is_null()) {
         MagickRelinquishMemory(buffer as *mut ::core::ffi::c_void);
     }
     return ret;
@@ -19871,7 +19871,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBlob(
         return;
     }
     image_contents = MagickGetImageBlob((*intern).magick_wand, &raw mut image_size);
-    if image_contents.is_null() {
+    if php_zend_type_core::ptr_is_absent(image_contents.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Failed to get the image contents (empty or invalid image?)\0" as *const u8
@@ -19887,7 +19887,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBlob(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !image_contents.is_null() {
+    if php_zend_type_core::ptr_is_present(image_contents.is_null()) {
         MagickRelinquishMemory(image_contents as *mut ::core::ffi::c_void);
         image_contents = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
@@ -19956,7 +19956,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
         return;
     }
     image_contents = MagickGetImagesBlob((*intern).magick_wand, &raw mut image_size);
-    if image_contents.is_null() {
+    if php_zend_type_core::ptr_is_absent(image_contents.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Failed to get the image contents (empty or invalid image?)\0" as *const u8
@@ -19972,7 +19972,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !image_contents.is_null() {
+    if php_zend_type_core::ptr_is_present(image_contents.is_null()) {
         MagickRelinquishMemory(image_contents as *mut ::core::ffi::c_void);
         image_contents = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
@@ -20032,7 +20032,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFormat(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !format.is_null() {
+    if php_zend_type_core::ptr_is_present(format.is_null()) {
         MagickRelinquishMemory(format as *mut ::core::ffi::c_void);
         format = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -20087,11 +20087,11 @@ pub unsafe extern "C" fn zim_Imagick_getImageMimeType(
     }
     format = MagickGetImageFormat((*intern).magick_wand);
     mime_type = MagickToMime(format);
-    if !format.is_null() {
+    if php_zend_type_core::ptr_is_present(format.is_null()) {
         MagickRelinquishMemory(format as *mut ::core::ffi::c_void);
         format = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if mime_type.is_null() {
+    if php_zend_type_core::ptr_is_absent(mime_type.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Unable to get image mime-type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -20107,7 +20107,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMimeType(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !mime_type.is_null() {
+    if php_zend_type_core::ptr_is_present(mime_type.is_null()) {
         MagickRelinquishMemory(mime_type as *mut ::core::ffi::c_void);
         mime_type = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -20120,7 +20120,7 @@ unsafe extern "C" fn s_add_assoc_str(
     add_assoc_string(
         array,
         key,
-        (if !value.is_null() {
+        (if php_zend_type_core::ptr_is_present(value.is_null()) {
             value
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -20171,7 +20171,7 @@ unsafe extern "C" fn s_add_named_strings(
         b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut last_ptr,
     );
-    while (found as size_t) < num_keys && !line.is_null() {
+    while (found as size_t) < num_keys && php_zend_type_core::ptr_is_present(line.is_null()) {
         line_string = zend_string_init(line, strlen(line), 0 as ::core::ffi::c_int != 0)
             as *mut zend_string;
         trim = php_trim(
@@ -20180,7 +20180,7 @@ unsafe extern "C" fn s_add_named_strings(
             0 as size_t,
             3 as ::core::ffi::c_int,
         );
-        if !trim.is_null() {
+        if php_zend_type_core::ptr_is_present(trim.is_null()) {
             i = 0 as ::core::ffi::c_uint;
             while (i as size_t) < num_keys {
                 if strncmp(
@@ -20282,20 +20282,20 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
         b"imageName\0" as *const u8 as *const ::core::ffi::c_char,
         filename,
     );
-    if !filename.is_null() {
+    if php_zend_type_core::ptr_is_present(filename.is_null()) {
         MagickRelinquishMemory(filename as *mut ::core::ffi::c_void);
         filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     format = MagickGetImageFormat((*intern).magick_wand);
-    if !format.is_null() {
+    if php_zend_type_core::ptr_is_present(format.is_null()) {
         let mut mime_type: *mut ::core::ffi::c_char = MagickToMime(format);
-        if !mime_type.is_null() {
+        if php_zend_type_core::ptr_is_present(mime_type.is_null()) {
             s_add_assoc_str(
                 return_value,
                 b"mimetype\0" as *const u8 as *const ::core::ffi::c_char,
                 mime_type,
             );
-            if !mime_type.is_null() {
+            if php_zend_type_core::ptr_is_present(mime_type.is_null()) {
                 MagickRelinquishMemory(mime_type as *mut ::core::ffi::c_void);
                 mime_type = ::core::ptr::null_mut::<::core::ffi::c_char>();
             }
@@ -20306,7 +20306,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
                 b"unknown\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if !format.is_null() {
+        if php_zend_type_core::ptr_is_present(format.is_null()) {
             MagickRelinquishMemory(format as *mut ::core::ffi::c_void);
             format = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -20388,7 +20388,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
         b"signature\0" as *const u8 as *const ::core::ffi::c_char,
         signature,
     );
-    if !signature.is_null() {
+    if php_zend_type_core::ptr_is_present(signature.is_null()) {
         MagickRelinquishMemory(signature as *mut ::core::ffi::c_void);
         signature = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -20399,7 +20399,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
             identify,
         );
     }
-    if !identify.is_null() {
+    if php_zend_type_core::ptr_is_present(identify.is_null()) {
         MagickRelinquishMemory(identify as *mut ::core::ffi::c_void);
         identify = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -20644,7 +20644,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageBackgroundColor(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickSetImageBackgroundColor((*intern).magick_wand, color_wand);
@@ -20888,7 +20888,7 @@ pub unsafe extern "C" fn zim_Imagick_colorizeImage(
         IMAGICK_CLASS,
         &raw mut color_allocated,
     );
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     if legacy {
@@ -20904,7 +20904,7 @@ pub unsafe extern "C" fn zim_Imagick_colorizeImage(
             &raw mut opacity_allocated,
         );
     }
-    if opacity_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(opacity_wand.is_null()) {
         if color_allocated {
             color_wand = DestroyPixelWand(color_wand);
         }
@@ -20912,7 +20912,7 @@ pub unsafe extern "C" fn zim_Imagick_colorizeImage(
     }
     if legacy {
         param_wand = php_imagick_clone_pixelwand(color_wand);
-        if param_wand.is_null() {
+        if php_zend_type_core::ptr_is_absent(param_wand.is_null()) {
             php_imagick_throw_exception(
                 IMAGICK_CLASS,
                 b"Failed to allocate\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21008,7 +21008,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImageChannels(
         metric_type as MetricType,
         &raw mut distortion,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Compare image channels failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21075,7 +21075,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImageLayers(
         (*intern).magick_wand,
         compare_method as ImageLayerMethod,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Compare image layers failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21129,7 +21129,7 @@ pub unsafe extern "C" fn zim_Imagick_flattenImages(
     }
     MagickSetFirstIterator((*intern).magick_wand);
     tmp_wand = MagickFlattenImages((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Flatten images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21283,7 +21283,7 @@ pub unsafe extern "C" fn zim_Imagick_frameImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickFrameImage(
@@ -21356,7 +21356,7 @@ pub unsafe extern "C" fn zim_Imagick_fxImage(
         channel as ChannelType,
         expression,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Fx image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21551,7 +21551,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImages(
         metric_type as MetricType,
         &raw mut distortion,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Compare images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21786,7 +21786,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageMatteColor(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickSetImageMatteColor((*intern).magick_wand, color_wand);
@@ -22386,9 +22386,9 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
     {
         return;
     }
-    if filename.is_null() {
+    if php_zend_type_core::ptr_is_absent(filename.is_null()) {
         filename = MagickGetImageFilename((*intern).magick_wand);
-        if filename.is_null() {
+        if php_zend_type_core::ptr_is_absent(filename.is_null()) {
             php_imagick_throw_exception(
                 IMAGICK_CLASS,
                 b"No image filename specified\0" as *const u8
@@ -22426,7 +22426,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
     {
         php_imagick_rw_fail_to_exception((*intern).magick_wand, rc, filename);
         if free_filename {
-            if !filename.is_null() {
+            if php_zend_type_core::ptr_is_present(filename.is_null()) {
                 MagickRelinquishMemory(filename as *mut ::core::ffi::c_void);
                 filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
             }
@@ -22434,7 +22434,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
         return;
     }
     if free_filename {
-        if !filename.is_null() {
+        if php_zend_type_core::ptr_is_present(filename.is_null()) {
             MagickRelinquishMemory(filename as *mut ::core::ffi::c_void);
             filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -22558,7 +22558,7 @@ pub unsafe extern "C" fn zim_Imagick_drawImage(
     old_locale = php_imagick_set_locale();
     status = MagickDrawImage((*intern).magick_wand, (*internd).drawing_wand);
     php_imagick_restore_locale(old_locale);
-    if !old_locale.is_null() {
+    if php_zend_type_core::ptr_is_present(old_locale.is_null()) {
         _efree(old_locale as *mut ::core::ffi::c_void);
     }
     if status as ::core::ffi::c_uint
@@ -22957,7 +22957,7 @@ pub unsafe extern "C" fn zim_Imagick_montageImage(
         montage_mode as MontageMode,
         frame,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Montage image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23062,7 +23062,7 @@ pub unsafe extern "C" fn zim_Imagick_averageImages(
         return;
     }
     tmp_wand = MagickAverageImages((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Averaging images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23116,7 +23116,7 @@ pub unsafe extern "C" fn zim_Imagick_borderImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickBorderImage(
@@ -23391,7 +23391,7 @@ pub unsafe extern "C" fn zim_Imagick_shearImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickShearImage((*intern).magick_wand, color_wand, x_shear, y_shear);
@@ -23521,7 +23521,7 @@ pub unsafe extern "C" fn zim_Imagick_steganoImage(
         (*intern_second).magick_wand,
         offset as ssize_t,
     );
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Stegano image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23576,7 +23576,7 @@ pub unsafe extern "C" fn zim_Imagick_clone(
             .obj as *mut zend_object,
     );
     tmp_wand = CloneMagickWand((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Cloning Imagick object failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23628,7 +23628,7 @@ pub unsafe extern "C" fn zim_Imagick_rotateImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickRotateImage((*intern).magick_wand, color_wand, degrees);
@@ -23907,7 +23907,7 @@ pub unsafe extern "C" fn zim_Imagick_mosaicImages(
     }
     MagickSetFirstIterator((*intern).magick_wand);
     tmp_wand = MagickMosaicImages((*intern).magick_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Mosaic image failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23958,7 +23958,7 @@ pub unsafe extern "C" fn zim_Imagick_morphImages(
         return;
     }
     tmp_wand = MagickMorphImages((*intern).magick_wand, frames as size_t);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Morphing images failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24221,7 +24221,7 @@ pub unsafe extern "C" fn zim_Imagick_blackThresholdImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickBlackThresholdImage((*intern).magick_wand, color_wand);
@@ -24463,7 +24463,7 @@ pub unsafe extern "C" fn zim_Imagick_appendImages(
         return;
     }
     tmp_wand = MagickAppendImages((*intern).magick_wand, stack as MagickBooleanType);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"Unable to append images\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24513,7 +24513,7 @@ pub unsafe extern "C" fn zim_Imagick_whiteThresholdImage(
         return;
     }
     color_wand = php_imagick_zval_to_pixelwand(param, IMAGICK_CLASS, &raw mut allocated);
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = MagickWhiteThresholdImage((*intern).magick_wand, color_wand);
@@ -24569,7 +24569,7 @@ pub unsafe extern "C" fn zim_Imagick_getPixelIterator(
         return;
     }
     pixel_it = NewPixelIterator((*intern).magick_wand);
-    if pixel_it.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_it.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -24626,7 +24626,7 @@ pub unsafe extern "C" fn zim_Imagick_getPixelRegionIterator(
         columns as size_t,
         rows as size_t,
     );
-    if pixel_it.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_it.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -24846,7 +24846,7 @@ pub unsafe extern "C" fn zim_Imagick_getFilename(
             .obj as *mut zend_object,
     );
     filename = MagickGetFilename((*intern).magick_wand);
-    if !filename.is_null() {
+    if php_zend_type_core::ptr_is_present(filename.is_null()) {
         let mut _s: *const ::core::ffi::c_char = filename;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -24856,7 +24856,7 @@ pub unsafe extern "C" fn zim_Imagick_getFilename(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !filename.is_null() {
+        if php_zend_type_core::ptr_is_present(filename.is_null()) {
             MagickRelinquishMemory(filename as *mut ::core::ffi::c_void);
             filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -24896,7 +24896,7 @@ pub unsafe extern "C" fn zim_Imagick_getFormat(
             .obj as *mut zend_object,
     );
     format = MagickGetFormat((*intern).magick_wand);
-    if !format.is_null() {
+    if php_zend_type_core::ptr_is_present(format.is_null()) {
         let mut _s: *const ::core::ffi::c_char = format;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -24906,7 +24906,7 @@ pub unsafe extern "C" fn zim_Imagick_getFormat(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !format.is_null() {
+        if php_zend_type_core::ptr_is_present(format.is_null()) {
             MagickRelinquishMemory(format as *mut ::core::ffi::c_void);
             format = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -24932,7 +24932,7 @@ pub unsafe extern "C" fn zim_Imagick_getHomeURL(
         return;
     }
     home_url = MagickGetHomeURL();
-    if !home_url.is_null() {
+    if php_zend_type_core::ptr_is_present(home_url.is_null()) {
         let mut _s: *const ::core::ffi::c_char = home_url;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -24942,7 +24942,7 @@ pub unsafe extern "C" fn zim_Imagick_getHomeURL(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !home_url.is_null() {
+        if php_zend_type_core::ptr_is_present(home_url.is_null()) {
             MagickRelinquishMemory(home_url as *mut ::core::ffi::c_void);
             home_url = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -25018,7 +25018,7 @@ pub unsafe extern "C" fn zim_Imagick_getOption(
             .obj as *mut zend_object,
     );
     value = MagickGetOption((*intern).magick_wand, key);
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut _s: *const ::core::ffi::c_char = value;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -25028,7 +25028,7 @@ pub unsafe extern "C" fn zim_Imagick_getOption(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             MagickRelinquishMemory(value as *mut ::core::ffi::c_void);
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -25548,7 +25548,7 @@ pub unsafe extern "C" fn zim_Imagick_setBackgroundColor(
         IMAGICK_CLASS,
         &raw mut allocated,
     );
-    if background_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(background_wand.is_null()) {
         return;
     }
     status = MagickSetBackgroundColor((*intern).magick_wand, background_wand);
@@ -25934,7 +25934,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageProgressMonitor(
         php_imagick_rw_fail_to_exception((*intern).magick_wand, rc, filename);
         return;
     }
-    if !(*intern).progress_monitor_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).progress_monitor_name.is_null()) {
         _efree((*intern).progress_monitor_name as *mut ::core::ffi::c_void);
     }
     (*intern).progress_monitor_name = _estrdup(filename);
@@ -25974,7 +25974,7 @@ pub unsafe extern "C" fn zim_Imagick_setProgressMonitor(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if user_callback.is_null()
+    if php_zend_type_core::ptr_is_absent(user_callback.is_null())
         || !zend_is_callable(
             user_callback,
             0 as uint32_t,
@@ -26230,7 +26230,7 @@ pub unsafe extern "C" fn zim_Imagick_setSamplingFactors(
         return;
     }
     double_array = php_imagick_zval_to_double_array(factors, &raw mut elements);
-    if double_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(double_array.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Can't read array\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26412,7 +26412,7 @@ unsafe extern "C" fn php_imagick_getKernelInfo(
 ) -> *mut KernelInfo {
     let mut kernel_info: *mut KernelInfo = ::core::ptr::null_mut::<KernelInfo>();
     kernel_info = AcquireKernelInfo(::core::ptr::null::<::core::ffi::c_char>());
-    if kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent(kernel_info.is_null()) {
         return ::core::ptr::null_mut::<KernelInfo>();
     }
     (*kernel_info).width = order;
@@ -26471,7 +26471,7 @@ pub unsafe extern "C" fn zim_Imagick_colorMatrixImage(
         return;
     }
     colors = php_imagick_zval_to_double_array(color_matrix_array, &raw mut num_elements);
-    if colors.is_null() {
+    if php_zend_type_core::ptr_is_absent(colors.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Unable to read color matrix array\0" as *const u8
@@ -26744,19 +26744,19 @@ pub unsafe extern "C" fn zim_Imagick_subimageMatch(
         &raw mut best_match_offset,
         &raw mut similarity,
     );
-    if new_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_wand.is_null()) {
         php_imagick_convert_imagick_exception(
             (*intern).magick_wand,
             b"subimagematch failed\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if !z_similarity.is_null() {
+    if php_zend_type_core::ptr_is_present(z_similarity.is_null()) {
         let mut __z: *mut zval = z_similarity;
         (*__z).value.dval = similarity;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     }
-    if !z_best_match_offset.is_null() {
+    if php_zend_type_core::ptr_is_present(z_best_match_offset.is_null()) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -26872,7 +26872,7 @@ pub unsafe extern "C" fn zim_Imagick_getRegistry(
         return;
     }
     ex_info = DestroyExceptionInfo(ex_info);
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut _s: *const ::core::ffi::c_char = value;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -26882,7 +26882,7 @@ pub unsafe extern "C" fn zim_Imagick_getRegistry(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             MagickRelinquishMemory(value as *mut ::core::ffi::c_void);
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -26927,7 +26927,7 @@ pub unsafe extern "C" fn zim_Imagick_listRegistry(
     ResetImageRegistryIterator();
     loop {
         registry = GetNextImageRegistry();
-        if registry.is_null() {
+        if php_zend_type_core::ptr_is_absent(registry.is_null()) {
             break;
         }
         value = GetImageRegistry(
@@ -26936,7 +26936,7 @@ pub unsafe extern "C" fn zim_Imagick_listRegistry(
             ::core::ptr::null_mut::<ExceptionInfo>(),
         ) as *mut ::core::ffi::c_char;
         add_assoc_string(return_value, registry, value);
-        if !value.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             MagickRelinquishMemory(value as *mut ::core::ffi::c_void);
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -26982,7 +26982,7 @@ pub unsafe extern "C" fn zim_Imagick_morphology(
             .obj as *mut zend_object,
     );
     kernel = php_imagickkernel_fetch_object((*objvar).value.obj as *mut zend_object);
-    if (*kernel).kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*kernel).kernel_info.is_null()) {
         zend_throw_exception(
             php_imagickkernel_exception_class_entry,
             b"ImagickKernel is empty, cannot be used\0" as *const u8

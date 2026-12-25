@@ -1133,7 +1133,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator___construct(
             .obj as *mut zend_object,
     );
     intern = php_imagick_fetch_object((*magick_object).value.obj as *mut zend_object);
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Invalid Imagick object passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1146,7 +1146,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator___construct(
         return;
     }
     (*internpix).pixel_iterator = NewPixelIterator((*intern).magick_wand);
-    if (*internpix).pixel_iterator.is_null() {
+    if php_zend_type_core::ptr_is_absent((*internpix).pixel_iterator.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -1381,7 +1381,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelIterator(
         return;
     }
     intern = php_imagick_fetch_object((*magick_object).value.obj as *mut zend_object);
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Invalid Imagick object passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1394,7 +1394,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelIterator(
         return;
     }
     pixel_it = NewPixelIterator((*intern).magick_wand);
-    if pixel_it.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_it.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
             .obj as *mut zend_object,
     );
     intern = php_imagick_fetch_object((*magick_object).value.obj as *mut zend_object);
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Invalid Imagick object passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1460,7 +1460,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
         return;
     }
     pixel_it = NewPixelIterator((*intern).magick_wand);
-    if pixel_it.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_it.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -1469,7 +1469,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
         return;
     }
     if (*internpix).initialized as ::core::ffi::c_int != 0
-        && !(*internpix).pixel_iterator.is_null()
+        && php_zend_type_core::ptr_is_present((*internpix).pixel_iterator.is_null())
     {
         DestroyPixelIterator((*internpix).pixel_iterator);
     }
@@ -1505,7 +1505,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelRegionIterator(
         return;
     }
     intern = php_imagick_fetch_object((*magick_object).value.obj as *mut zend_object);
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Invalid Imagick object passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1524,7 +1524,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelRegionIterator(
         columns as size_t,
         rows as size_t,
     );
-    if pixel_it.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_it.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -1585,7 +1585,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
             .obj as *mut zend_object,
     );
     intern = php_imagick_fetch_object((*magick_object).value.obj as *mut zend_object);
-    if (*intern).magick_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Invalid Imagick object passed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1604,7 +1604,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
         columns as size_t,
         rows as size_t,
     );
-    if pixel_it.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_it.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXELITERATOR_CLASS,
             b"Can not allocate ImagickPixelIterator\0" as *const u8
@@ -1613,7 +1613,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
         return;
     }
     if (*internpix).initialized as ::core::ffi::c_int != 0
-        && !(*internpix).pixel_iterator.is_null()
+        && php_zend_type_core::ptr_is_present((*internpix).pixel_iterator.is_null())
     {
         DestroyPixelIterator((*internpix).pixel_iterator);
     }
@@ -1793,7 +1793,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPreviousIteratorRow(
         (*internpix).pixel_iterator,
         &raw mut num_wands,
     );
-    if wand_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(wand_array.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -1843,7 +1843,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getCurrentIteratorRow(
         (*internpix).pixel_iterator,
         &raw mut num_wands,
     );
-    if wand_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(wand_array.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -1934,7 +1934,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getNextIteratorRow(
         (*internpix).pixel_iterator,
         &raw mut num_wands,
     );
-    if wand_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(wand_array.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }

@@ -1311,7 +1311,7 @@ pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    while !kernel_info.is_null() {
+    while php_zend_type_core::ptr_is_present(kernel_info.is_null()) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -1366,14 +1366,14 @@ unsafe extern "C" fn imagick_createKernel(
 ) -> *mut KernelInfo {
     let mut kernel_info: *mut KernelInfo = ::core::ptr::null_mut::<KernelInfo>();
     kernel_info = AcquireKernelInfo(::core::ptr::null::<::core::ffi::c_char>());
-    if kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent(kernel_info.is_null()) {
         return ::core::ptr::null_mut::<KernelInfo>();
     }
     (*kernel_info).width = width;
     (*kernel_info).height = height;
     (*kernel_info).x = origin_x as ssize_t;
     (*kernel_info).y = origin_y as ssize_t;
-    if !(*kernel_info).values.is_null() {
+    if php_zend_type_core::ptr_is_present((*kernel_info).values.is_null()) {
         RelinquishAlignedMemory((*kernel_info).values as *mut ::core::ffi::c_void);
     }
     (*kernel_info).values = values;
@@ -1487,7 +1487,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
         }
         pzval_outer = zend_hash_index_find((*kernel_array).value.arr, row as zend_ulong)
             as *mut zval;
-        if pzval_outer.is_null() {
+        if php_zend_type_core::ptr_is_absent(pzval_outer.is_null()) {
             php_imagick_throw_exception(
                 IMAGICKKERNEL_CLASS,
                 MATRIX_ERROR_UNEVEN.as_ptr(),
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
                     current_block = 11813970045762840806;
                     break;
                 } else {
-                    if values.is_null() {
+                    if php_zend_type_core::ptr_is_absent(values.is_null()) {
                         values = AcquireAlignedMemory(
                             num_columns as size_t,
                             (num_rows as size_t)
@@ -1542,7 +1542,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
                             inner_array,
                             column as zend_ulong,
                         ) as *mut zval;
-                        if pzval_inner.is_null() {
+                        if php_zend_type_core::ptr_is_absent(pzval_inner.is_null()) {
                             php_imagick_throw_exception(
                                 IMAGICKKERNEL_CLASS,
                                 MATRIX_ERROR_UNEVEN.as_ptr(),
@@ -1596,7 +1596,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
     }
     match current_block {
         2116367355679836638 => {
-            if origin_array.is_null() {
+            if php_zend_type_core::ptr_is_absent(origin_array.is_null()) {
                 if num_columns.wrapping_rem(2 as ::core::ffi::c_ulong)
                     == 0 as ::core::ffi::c_ulong
                     || num_rows.wrapping_rem(2 as ::core::ffi::c_ulong)
@@ -1621,7 +1621,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
                 origin_array_ht = (*origin_array).value.arr as *mut HashTable;
                 tmp = zend_hash_index_find(origin_array_ht, 0 as zend_ulong)
                     as *mut zval;
-                if !tmp.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                     if (zval_get_type(tmp) as ::core::ffi::c_int
                         == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
@@ -1641,7 +1641,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
                     } else {
                         tmp = zend_hash_index_find(origin_array_ht, 1 as zend_ulong)
                             as *mut zval;
-                        if !tmp.is_null() {
+                        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                             if (zval_get_type(tmp) as ::core::ffi::c_int
                                 == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
@@ -1694,7 +1694,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
         }
         _ => {}
     }
-    if !values.is_null() {
+    if php_zend_type_core::ptr_is_present(values.is_null()) {
         RelinquishAlignedMemory(values as *mut ::core::ffi::c_void);
     }
 }
@@ -1861,7 +1861,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_addKernel(
             .value
             .obj as *mut zend_object,
     );
-    if (*kernel).kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*kernel).kernel_info.is_null()) {
         zend_throw_exception(
             php_imagickkernel_exception_class_entry,
             b"ImagickKernel is empty, cannot be used\0" as *const u8
@@ -1875,7 +1875,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_addKernel(
     loop {
         kernel_info_target = kernel_info;
         kernel_info = (*kernel_info).next as *mut KernelInfo;
-        if kernel_info.is_null() {
+        if php_zend_type_core::ptr_is_absent(kernel_info.is_null()) {
             break;
         }
     }
@@ -1923,7 +1923,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_separate(
             .value
             .obj as *mut zend_object,
     );
-    if (*internp).kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
             php_imagickkernel_exception_class_entry,
             b"ImagickKernel is empty, cannot be used\0" as *const u8
@@ -1945,7 +1945,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_separate(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    while !kernel_info.is_null() {
+    while php_zend_type_core::ptr_is_present(kernel_info.is_null()) {
         number_values = (*kernel_info).width.wrapping_mul((*kernel_info).height)
             as ::core::ffi::c_int;
         values_copy = AcquireAlignedMemory(
@@ -2002,7 +2002,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_getMatrix(
             .value
             .obj as *mut zend_object,
     );
-    if (*internp).kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
             php_imagickkernel_exception_class_entry,
             b"ImagickKernel is empty, cannot be used\0" as *const u8
@@ -2055,7 +2055,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_scale(
             .value
             .obj as *mut zend_object,
     );
-    if (*internp).kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
             php_imagickkernel_exception_class_entry,
             b"ImagickKernel is empty, cannot be used\0" as *const u8
@@ -2094,7 +2094,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_addUnityKernel(
             .value
             .obj as *mut zend_object,
     );
-    if (*internp).kernel_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
             php_imagickkernel_exception_class_entry,
             b"ImagickKernel is empty, cannot be used\0" as *const u8

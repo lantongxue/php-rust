@@ -3219,7 +3219,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3237,7 +3237,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -3258,7 +3258,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3328,7 +3328,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3362,7 +3362,7 @@ unsafe extern "C" fn zend_parse_arg_object(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -3771,7 +3771,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3836,7 +3836,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3936,7 +3936,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3947,7 +3947,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4089,7 +4089,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -4108,7 +4108,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
@@ -4135,7 +4135,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -4666,7 +4666,7 @@ unsafe extern "C" fn pgsql_link_free(mut link: *mut pgsql_link_handle) {
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     loop {
         res = PQgetResult((*link).conn);
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             break;
         }
         PQclear(res);
@@ -4679,7 +4679,7 @@ unsafe extern "C" fn pgsql_link_free(mut link: *mut pgsql_link_handle) {
     zend_hash_del(&raw mut pgsql_globals.connections, (*link).hash as *mut zend_string);
     (*link).conn = ::core::ptr::null_mut::<PGconn>();
     zend_string_release((*link).hash as *mut zend_string);
-    if !(*link).notices.is_null() {
+    if php_zend_type_core::ptr_is_present((*link).notices.is_null()) {
         zend_hash_destroy((*link).notices);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -4763,7 +4763,7 @@ unsafe extern "C" fn pgsql_link_free(mut link: *mut pgsql_link_handle) {
 }
 unsafe extern "C" fn pgsql_link_free_obj(mut obj: *mut zend_object) {
     let mut link: *mut pgsql_link_handle = pgsql_link_from_obj(obj);
-    if !(*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_present((*link).conn.is_null()) {
         pgsql_link_free(link);
     }
     zend_object_std_dtor(&raw mut (*link).std);
@@ -4802,7 +4802,7 @@ unsafe extern "C" fn pgsql_result_free(mut pg_result: *mut pgsql_result_handle) 
 }
 unsafe extern "C" fn pgsql_result_free_obj(mut obj: *mut zend_object) {
     let mut pg_result: *mut pgsql_result_handle = pgsql_result_from_obj(obj);
-    if !(*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_present((*pg_result).result.is_null()) {
         pgsql_result_free(pg_result);
     }
     zend_object_std_dtor(&raw mut (*pg_result).std);
@@ -4864,7 +4864,7 @@ unsafe extern "C" fn _php_pgsql_trim_message(
 }
 unsafe extern "C" fn php_pgsql_set_default_link(mut obj: *mut zend_object) {
     zend_gc_addref(&raw mut (*obj).gc);
-    if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
         zend_object_release(pgsql_globals.default_link);
     }
     pgsql_globals.default_link = obj;
@@ -4874,7 +4874,7 @@ unsafe extern "C" fn _close_pgsql_plink(mut rsrc: *mut zend_resource) {
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     loop {
         res = PQgetResult(link);
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             break;
         }
         PQclear(res);
@@ -4888,7 +4888,7 @@ unsafe extern "C" fn _php_pgsql_notice_handler(
     mut l: *mut ::core::ffi::c_void,
     mut message: *const ::core::ffi::c_char,
 ) {
-    if l.is_null() {
+    if php_zend_type_core::ptr_is_absent(l.is_null()) {
         return;
     }
     if pgsql_globals.ignore_notices {
@@ -4900,7 +4900,7 @@ unsafe extern "C" fn _php_pgsql_notice_handler(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut link: *mut pgsql_link_handle = l as *mut pgsql_link_handle;
-    if (*link).notices.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).notices.is_null()) {
         (*link).notices = if 0 != 0 {
             if 1 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
@@ -4972,7 +4972,7 @@ unsafe extern "C" fn _rollback_transactions(mut el: *mut zval) -> ::core::ffi::c
     }
     loop {
         res = PQgetResult(link);
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             break;
         }
         PQclear(res);
@@ -5034,12 +5034,12 @@ unsafe extern "C" fn PQchangePassword(
         user,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return ::core::ptr::null_mut::<PGresult>();
     }
     let mut fmtenc: *mut ::core::ffi::c_char = PQescapeLiteral(conn, enc, strlen(enc));
     PQfreemem(enc as *mut ::core::ffi::c_void);
-    if fmtenc.is_null() {
+    if php_zend_type_core::ptr_is_absent(fmtenc.is_null()) {
         return ::core::ptr::null_mut::<PGresult>();
     }
     let mut fmtuser: *mut ::core::ffi::c_char = PQescapeIdentifier(
@@ -5047,7 +5047,7 @@ unsafe extern "C" fn PQchangePassword(
         user,
         strlen(user),
     );
-    if fmtuser.is_null() {
+    if php_zend_type_core::ptr_is_absent(fmtuser.is_null()) {
         PQfreemem(fmtenc as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<PGresult>();
     }
@@ -5419,7 +5419,7 @@ pub unsafe extern "C" fn zm_deactivate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
         zend_object_release(pgsql_globals.default_link);
         pgsql_globals.default_link = ::core::ptr::null_mut::<zend_object>();
     }
@@ -5623,7 +5623,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
             &raw mut executor_globals.persistent_list,
             str.s as *mut zend_string,
         ) as *mut zend_resource;
-        if le.is_null() {
+        if php_zend_type_core::ptr_is_absent(le.is_null()) {
             if pgsql_globals.max_links != -(1 as ::core::ffi::c_int) as zend_long
                 && pgsql_globals.num_links >= pgsql_globals.max_links
             {
@@ -5649,14 +5649,14 @@ unsafe extern "C" fn php_pgsql_do_connect(
                 current_block = 18237837126532952187;
             } else {
                 pgsql = PQconnectdb(connstring);
-                if pgsql.is_null()
+                if php_zend_type_core::ptr_is_absent(pgsql.is_null())
                     || PQstatus(pgsql) as ::core::ffi::c_uint
                         == CONNECTION_BAD as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
                     let mut msgbuf: *mut zend_string = _php_pgsql_trim_message(
                         PQerrorMessage(pgsql),
                     );
-                    if !pgsql.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql.is_null()) {
                         PQfinish(pgsql);
                     }
                     php_error_docref(
@@ -5690,7 +5690,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
                 let mut pg_result_0: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
                 loop {
                     pg_result_0 = PQgetResult((*le).ptr as *mut PGconn);
-                    if pg_result_0.is_null() {
+                    if php_zend_type_core::ptr_is_absent(pg_result_0.is_null()) {
                         break;
                     }
                     PQclear(pg_result_0);
@@ -5708,12 +5708,12 @@ unsafe extern "C" fn php_pgsql_do_connect(
             if PQstatus((*le).ptr as *const PGconn) as ::core::ffi::c_uint
                 == CONNECTION_BAD as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                if (*le).ptr.is_null() {
+                if php_zend_type_core::ptr_is_absent((*le).ptr.is_null()) {
                     (*le).ptr = PQconnectdb(connstring) as *mut ::core::ffi::c_void;
                 } else {
                     PQreset((*le).ptr as *mut PGconn);
                 }
-                if (*le).ptr.is_null()
+                if php_zend_type_core::ptr_is_absent((*le).ptr.is_null())
                     || PQstatus((*le).ptr as *const PGconn) as ::core::ffi::c_uint
                         == CONNECTION_BAD as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
@@ -5780,7 +5780,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
                     &raw mut pgsql_globals.connections,
                     str.s as *mut zend_string,
                 ) as *mut zval;
-                !index_ptr.is_null()
+                php_zend_type_core::ptr_is_present(index_ptr.is_null())
             }
         {
             php_pgsql_set_default_link((*index_ptr).value.obj as *mut zend_object);
@@ -5808,14 +5808,14 @@ unsafe extern "C" fn php_pgsql_do_connect(
         } else {
             if connect_type & PGSQL_CONNECT_ASYNC as zend_long != 0 {
                 pgsql = PQconnectStart(connstring);
-                if pgsql.is_null()
+                if php_zend_type_core::ptr_is_absent(pgsql.is_null())
                     || PQstatus(pgsql) as ::core::ffi::c_uint
                         == CONNECTION_BAD as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
                     let mut msgbuf_0: *mut zend_string = _php_pgsql_trim_message(
                         PQerrorMessage(pgsql),
                     );
-                    if !pgsql.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql.is_null()) {
                         PQfinish(pgsql);
                     }
                     php_error_docref(
@@ -5832,14 +5832,14 @@ unsafe extern "C" fn php_pgsql_do_connect(
                 }
             } else {
                 pgsql = PQconnectdb(connstring);
-                if pgsql.is_null()
+                if php_zend_type_core::ptr_is_absent(pgsql.is_null())
                     || PQstatus(pgsql) as ::core::ffi::c_uint
                         == CONNECTION_BAD as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
                     let mut msgbuf_1: *mut zend_string = _php_pgsql_trim_message(
                         PQerrorMessage(pgsql),
                     );
-                    if !pgsql.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql.is_null()) {
                         PQfinish(pgsql);
                     }
                     php_error_docref(
@@ -5974,7 +5974,7 @@ pub unsafe extern "C" fn zif_pg_connect_poll(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6003,7 +6003,7 @@ pub unsafe extern "C" fn zif_pg_connect_poll(
         return;
     }
     pgsql_handle = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*pgsql_handle).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql_handle).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -6082,7 +6082,7 @@ pub unsafe extern "C" fn zif_pg_close(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -6110,8 +6110,8 @@ pub unsafe extern "C" fn zif_pg_close(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -6122,7 +6122,7 @@ pub unsafe extern "C" fn zif_pg_close(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -6136,7 +6136,7 @@ pub unsafe extern "C" fn zif_pg_close(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -6145,7 +6145,7 @@ pub unsafe extern "C" fn zif_pg_close(
         return;
     }
     if link
-        == (if !pgsql_globals.default_link.is_null() {
+        == (if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -6227,7 +6227,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -6255,8 +6255,8 @@ unsafe extern "C" fn php_pgsql_get_link_info(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -6267,7 +6267,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -6277,7 +6277,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -6356,7 +6356,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"server_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"server_encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6372,7 +6372,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"client_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"client_encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6388,7 +6388,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"is_superuser\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"is_superuser\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6404,7 +6404,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"session_authorization\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"session_authorization\0" as *const u8
@@ -6421,7 +6421,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"DateStyle\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"DateStyle\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6437,7 +6437,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"IntervalStyle\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"IntervalStyle\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6453,7 +6453,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"TimeZone\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"TimeZone\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6469,7 +6469,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"integer_datetimes\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"integer_datetimes\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6486,7 +6486,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 b"standard_conforming_strings\0" as *const u8
                     as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"standard_conforming_strings\0" as *const u8
@@ -6504,7 +6504,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                 pgsql,
                 b"application_name\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut ::core::ffi::c_char;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 add_assoc_string(
                     return_value,
                     b"application_name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6576,7 +6576,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
             unreachable!();
         }
     }
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         let mut _s: *const ::core::ffi::c_char = result;
         let mut __z_3: *mut zval = return_value;
         let mut __s_0: *mut zend_string = zend_string_init(
@@ -6749,7 +6749,7 @@ pub unsafe extern "C" fn zif_pg_parameter_status(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -6760,7 +6760,7 @@ pub unsafe extern "C" fn zif_pg_parameter_status(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -6770,7 +6770,7 @@ pub unsafe extern "C" fn zif_pg_parameter_status(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -6781,7 +6781,7 @@ pub unsafe extern "C" fn zif_pg_parameter_status(
     }
     pgsql = (*link).conn;
     param = PQparameterStatus(pgsql, param) as *mut ::core::ffi::c_char;
-    if !param.is_null() {
+    if php_zend_type_core::ptr_is_present(param.is_null()) {
         let mut _s: *const ::core::ffi::c_char = param;
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -6857,7 +6857,7 @@ pub unsafe extern "C" fn zif_pg_ping(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -6885,8 +6885,8 @@ pub unsafe extern "C" fn zif_pg_ping(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -6897,7 +6897,7 @@ pub unsafe extern "C" fn zif_pg_ping(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -6907,7 +6907,7 @@ pub unsafe extern "C" fn zif_pg_ping(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -7026,7 +7026,7 @@ pub unsafe extern "C" fn zif_pg_query(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -7037,7 +7037,7 @@ pub unsafe extern "C" fn zif_pg_query(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -7099,7 +7099,7 @@ pub unsafe extern "C" fn zif_pg_query(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -7169,7 +7169,7 @@ pub unsafe extern "C" fn zif_pg_query(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -7194,7 +7194,7 @@ pub unsafe extern "C" fn zif_pg_query(
     }
     loop {
         pgsql_result = PQgetResult(pgsql);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -7217,7 +7217,7 @@ pub unsafe extern "C" fn zif_pg_query(
         PQreset(pgsql);
         pgsql_result = PQexec(pgsql, query);
     }
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus(pgsql) as ExecStatusType;
@@ -7239,7 +7239,7 @@ pub unsafe extern "C" fn zif_pg_query(
             return;
         }
         1 | _ => {
-            if !pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
                 object_init_ex(return_value, pgsql_result_ce);
                 let mut pg_result: *mut pgsql_result_handle = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
@@ -7404,7 +7404,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -7415,7 +7415,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -7477,7 +7477,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -7581,7 +7581,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -7606,7 +7606,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
     }
     loop {
         pgsql_result = PQgetResult(pgsql);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -7657,7 +7657,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                     let mut param_str: *mut zend_string = zval_try_get_string(
                         tmp as *mut zval,
                     );
-                    if param_str.is_null() {
+                    if php_zend_type_core::ptr_is_absent(param_str.is_null()) {
                         _php_pgsql_free_params(params, i);
                         return;
                     }
@@ -7701,7 +7701,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
             0 as ::core::ffi::c_int,
         );
     }
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus(pgsql) as ExecStatusType;
@@ -7724,7 +7724,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
             return;
         }
         1 | _ => {
-            if !pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
                 object_init_ex(return_value, pgsql_result_ce);
                 pg_result = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
@@ -7874,7 +7874,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -7885,7 +7885,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -7947,7 +7947,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -8052,7 +8052,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -8077,7 +8077,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
     }
     loop {
         pgsql_result = PQgetResult(pgsql);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -8112,7 +8112,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
             ::core::ptr::null::<Oid>(),
         );
     }
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus(pgsql) as ExecStatusType;
@@ -8134,7 +8134,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
             return;
         }
         1 | _ => {
-            if !pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
                 object_init_ex(return_value, pgsql_result_ce);
                 pg_result = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
@@ -8285,7 +8285,7 @@ pub unsafe extern "C" fn zif_pg_execute(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -8296,7 +8296,7 @@ pub unsafe extern "C" fn zif_pg_execute(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -8358,7 +8358,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -8462,7 +8462,7 @@ pub unsafe extern "C" fn zif_pg_execute(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -8487,7 +8487,7 @@ pub unsafe extern "C" fn zif_pg_execute(
     }
     loop {
         pgsql_result = PQgetResult(pgsql);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -8580,7 +8580,7 @@ pub unsafe extern "C" fn zif_pg_execute(
             0 as ::core::ffi::c_int,
         );
     }
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus(pgsql) as ExecStatusType;
@@ -8603,7 +8603,7 @@ pub unsafe extern "C" fn zif_pg_execute(
             return;
         }
         1 | _ => {
-            if !pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
                 object_init_ex(return_value, pgsql_result_ce);
                 pg_result = pgsql_result_from_obj(
                     (*return_value).value.obj as *mut zend_object,
@@ -8682,7 +8682,7 @@ unsafe extern "C" fn php_pgsql_get_result_info(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8711,7 +8711,7 @@ unsafe extern "C" fn php_pgsql_get_result_info(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -8822,7 +8822,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8887,7 +8887,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -8898,10 +8898,10 @@ pub unsafe extern "C" fn zif_pg_last_notice(
     notices = (*link).notices;
     match option {
         1 => {
-            if !notices.is_null() {
+            if php_zend_type_core::ptr_is_present(notices.is_null()) {
                 zend_hash_internal_pointer_end(notices);
                 notice = zend_hash_get_current_data(notices) as *mut zval;
-                if notice.is_null() {
+                if php_zend_type_core::ptr_is_absent(notice.is_null()) {
                     let mut __z_1: *mut zval = return_value;
                     let mut __s: *mut zend_string = zend_empty_string
                         as *mut zend_string;
@@ -8928,7 +8928,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
             }
         }
         2 => {
-            if !notices.is_null() {
+            if php_zend_type_core::ptr_is_present(notices.is_null()) {
                 let mut __arr_1: *mut zend_array = zend_array_dup(notices)
                     as *mut zend_array;
                 let mut __z_3: *mut zval = return_value;
@@ -8952,7 +8952,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
             }
         }
         3 => {
-            if !notices.is_null() {
+            if php_zend_type_core::ptr_is_present(notices.is_null()) {
                 zend_hash_clean(notices);
             }
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -8992,7 +8992,7 @@ unsafe extern "C" fn get_field_name(
         &raw mut pgsql_globals.field_oids,
         oid as zend_ulong,
     ) as *mut zend_string;
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_addref(ret as *mut zend_string);
         return ret;
     }
@@ -9000,11 +9000,11 @@ unsafe extern "C" fn get_field_name(
         pgsql,
         b"select oid,typname from pg_type\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if result.is_null()
+    if php_zend_type_core::ptr_is_absent(result.is_null())
         || PQresultStatus(result) as ::core::ffi::c_uint
             != PGRES_TUPLES_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             PQclear(result);
         }
         return zend_empty_string as *mut zend_string;
@@ -9025,13 +9025,13 @@ unsafe extern "C" fn get_field_name(
             i,
             oid_offset,
         );
-        if !tmp_oid_str.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_oid_str.is_null()) {
             let mut tmp_name: *mut ::core::ffi::c_char = PQgetvalue(
                 result,
                 i,
                 name_offset,
             );
-            if !tmp_name.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp_name.is_null()) {
                 let mut tmp_oid: Oid = strtoul(
                     tmp_oid_str,
                     ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
@@ -9047,7 +9047,7 @@ unsafe extern "C" fn get_field_name(
                     tmp_oid as zend_ulong,
                     name as *mut ::core::ffi::c_void,
                 );
-                if ret.is_null() && tmp_oid == oid {
+                if php_zend_type_core::ptr_is_absent(ret.is_null()) && tmp_oid == oid {
                     ret = zend_string_copy(name as *mut zend_string) as *mut zend_string;
                 }
             }
@@ -9118,7 +9118,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -9218,7 +9218,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -9257,7 +9257,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
         &raw mut pgsql_globals.table_oids,
         oid as zend_ulong,
     ) as *mut zend_string;
-    if !field_table.is_null() {
+    if php_zend_type_core::ptr_is_present(field_table.is_null()) {
         let mut __z_3: *mut zval = return_value;
         let mut __s: *mut zend_string = field_table;
         (*__z_3).value.str_0 = __s as *mut zend_string;
@@ -9285,11 +9285,11 @@ pub unsafe extern "C" fn zif_pg_field_table(
         &raw mut (*querystr.s).val as *mut ::core::ffi::c_char,
     );
     smart_str_free(&raw mut querystr);
-    if tmp_res.is_null()
+    if php_zend_type_core::ptr_is_absent(tmp_res.is_null())
         || PQresultStatus(tmp_res) as ::core::ffi::c_uint
             != PGRES_TUPLES_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if !tmp_res.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_res.is_null()) {
             PQclear(tmp_res);
         }
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -9300,7 +9300,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
-    if table_name.is_null() {
+    if php_zend_type_core::ptr_is_absent(table_name.is_null()) {
         PQclear(tmp_res);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -9392,7 +9392,7 @@ unsafe extern "C" fn php_pgsql_get_field_info(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -9456,7 +9456,7 @@ unsafe extern "C" fn php_pgsql_get_field_info(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -9624,7 +9624,7 @@ pub unsafe extern "C" fn zif_pg_field_num(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -9688,7 +9688,7 @@ pub unsafe extern "C" fn zif_pg_field_num(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -9707,7 +9707,7 @@ unsafe extern "C" fn field_arg_to_offset(
     mut field_offset: zend_long,
     mut arg_num: ::core::ffi::c_int,
 ) -> zend_long {
-    if !field_name.is_null() {
+    if php_zend_type_core::ptr_is_present(field_name.is_null()) {
         field_offset = PQfnumber(
             result,
             &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -9767,7 +9767,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                 b"Calling pg_fetch_result() with 2 arguments is deprecated, use the 3-parameter signature with a null $row parameter instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -9824,7 +9824,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_result_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error = &raw mut (*(*pgsql_result_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -9948,7 +9948,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_result_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_result_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -10113,7 +10113,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -10253,7 +10253,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_result_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error = &raw mut (*(*pgsql_result_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10387,7 +10387,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
             }
             return;
         }
-        if ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             ce = zend_standard_class_def as *mut zend_class_entry;
         }
         result_type = PGSQL_ASSOC as zend_long;
@@ -10445,7 +10445,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_result_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_result_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -10568,7 +10568,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -10629,7 +10629,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                 pgsql_row,
                 i,
             );
-            if !element.is_null() {
+            if php_zend_type_core::ptr_is_present(element.is_null()) {
                 let element_len: size_t = strlen(element) as size_t;
                 if result_type & PGSQL_NUM as zend_long != 0 {
                     add_index_stringl(
@@ -10666,14 +10666,14 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
             zval_ptr_dtor(&raw mut dataset);
             return;
         }
-        if (*ce).default_properties_count == 0 && (*ce).__set.is_null() {
+        if (*ce).default_properties_count == 0 && php_zend_type_core::ptr_is_absent((*ce).__set.is_null()) {
             (*(*return_value).value.obj).properties = dataset.value.arr
                 as *mut HashTable;
         } else {
             zend_merge_properties(return_value, dataset.value.arr as *mut HashTable);
             zval_ptr_dtor(&raw mut dataset);
         }
-        if !(*ce).constructor.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
             zend_call_known_function(
                 (*ce).constructor as *mut zend_function,
                 (*return_value).value.obj as *mut zend_object,
@@ -10683,7 +10683,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                 ::core::ptr::null_mut::<zval>(),
                 ctor_params,
             );
-        } else if !ctor_params.is_null()
+        } else if php_zend_type_core::ptr_is_present(ctor_params.is_null())
             && zend_hash_num_elements(ctor_params) > 0 as uint32_t
         {
             zend_argument_value_error(
@@ -10808,7 +10808,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10881,7 +10881,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -10972,7 +10972,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all_columns(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11037,7 +11037,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all_columns(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -11158,7 +11158,7 @@ pub unsafe extern "C" fn zif_pg_result_seek(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11222,7 +11222,7 @@ pub unsafe extern "C" fn zif_pg_result_seek(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -11264,7 +11264,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                 &raw mut (*(*(*execute_data).func).common.function_name).val
                     as *mut ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -11321,7 +11321,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_result_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error = &raw mut (*(*pgsql_result_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11445,7 +11445,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_result_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_result_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -11602,7 +11602,7 @@ unsafe extern "C" fn php_pgsql_data_info(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -11765,7 +11765,7 @@ pub unsafe extern "C" fn zif_pg_free_result(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11794,7 +11794,7 @@ pub unsafe extern "C" fn zif_pg_free_result(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -11866,7 +11866,7 @@ pub unsafe extern "C" fn zif_pg_last_oid(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11895,7 +11895,7 @@ pub unsafe extern "C" fn zif_pg_last_oid(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -12046,7 +12046,7 @@ pub unsafe extern "C" fn zif_pg_trace(
                                             1 as ::core::ffi::c_int != 0,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            if !pgsql_link_ce.is_null() {
+                                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                                 _error = &raw mut (*(*pgsql_link_ce).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -12115,8 +12115,8 @@ pub unsafe extern "C" fn zif_pg_trace(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12127,7 +12127,7 @@ pub unsafe extern "C" fn zif_pg_trace(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12137,7 +12137,7 @@ pub unsafe extern "C" fn zif_pg_trace(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12154,7 +12154,7 @@ pub unsafe extern "C" fn zif_pg_trace(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -12247,7 +12247,7 @@ pub unsafe extern "C" fn zif_pg_untrace(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -12275,8 +12275,8 @@ pub unsafe extern "C" fn zif_pg_untrace(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12287,7 +12287,7 @@ pub unsafe extern "C" fn zif_pg_untrace(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12297,7 +12297,7 @@ pub unsafe extern "C" fn zif_pg_untrace(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12410,8 +12410,8 @@ pub unsafe extern "C" fn zif_pg_lo_create(
         oid = pgsql_link;
         pgsql_link = ::core::ptr::null_mut::<zval>();
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12422,7 +12422,7 @@ pub unsafe extern "C" fn zif_pg_lo_create(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12435,7 +12435,7 @@ pub unsafe extern "C" fn zif_pg_lo_create(
             as ::core::ffi::c_int != 0
     {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12452,7 +12452,7 @@ pub unsafe extern "C" fn zif_pg_lo_create(
         return;
     }
     pgsql = (*link).conn;
-    if !oid.is_null() {
+    if php_zend_type_core::ptr_is_present(oid.is_null()) {
         match zval_get_type(oid) as ::core::ffi::c_int {
             IS_STRING => {
                 if !is_valid_oid_string(
@@ -12543,7 +12543,7 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12568,7 +12568,7 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
         }
         oid = oid_long as Oid;
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12589,7 +12589,7 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
             );
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12600,7 +12600,7 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12622,7 +12622,7 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
             return;
         }
         oid = oid_long as Oid;
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12633,7 +12633,7 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12696,7 +12696,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12722,7 +12722,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
         }
         oid = oid_long as Oid;
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -12744,7 +12744,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
             );
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12755,7 +12755,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12778,7 +12778,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
             return;
         }
         oid = oid_long as Oid;
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -12789,7 +12789,7 @@ pub unsafe extern "C" fn zif_pg_lo_open(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -12953,7 +12953,7 @@ pub unsafe extern "C" fn zif_pg_lo_close(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -12982,7 +12982,7 @@ pub unsafe extern "C" fn zif_pg_lo_close(
         return;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_lofp).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -13064,7 +13064,7 @@ pub unsafe extern "C" fn zif_pg_lo_read(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13129,7 +13129,7 @@ pub unsafe extern "C" fn zif_pg_lo_read(
         return;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_id).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -13232,7 +13232,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13352,7 +13352,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
         len = (*str).len;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_id).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -13434,7 +13434,7 @@ pub unsafe extern "C" fn zif_pg_lo_read_all(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13463,7 +13463,7 @@ pub unsafe extern "C" fn zif_pg_lo_read_all(
         return;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_id).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -13517,7 +13517,7 @@ pub unsafe extern "C" fn zif_pg_lo_import(
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -13533,7 +13533,7 @@ pub unsafe extern "C" fn zif_pg_lo_import(
         &raw mut oid,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -13544,7 +13544,7 @@ pub unsafe extern "C" fn zif_pg_lo_import(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -13561,7 +13561,7 @@ pub unsafe extern "C" fn zif_pg_lo_import(
         return;
     }
     pgsql = (*link).conn;
-    if !oid.is_null() {
+    if php_zend_type_core::ptr_is_present(oid.is_null()) {
         let mut wanted_oid: Oid = 0;
         match zval_get_type(oid) as ::core::ffi::c_int {
             IS_STRING => {
@@ -13649,7 +13649,7 @@ pub unsafe extern "C" fn zif_pg_lo_export(
         }
         oid = oid_long as Oid;
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -13675,7 +13675,7 @@ pub unsafe extern "C" fn zif_pg_lo_export(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -13699,7 +13699,7 @@ pub unsafe extern "C" fn zif_pg_lo_export(
             return;
         }
         oid = oid_long as Oid;
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -13710,7 +13710,7 @@ pub unsafe extern "C" fn zif_pg_lo_export(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -13733,7 +13733,7 @@ pub unsafe extern "C" fn zif_pg_lo_export(
             );
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -13744,7 +13744,7 @@ pub unsafe extern "C" fn zif_pg_lo_export(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -13834,7 +13834,7 @@ pub unsafe extern "C" fn zif_pg_lo_seek(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13944,7 +13944,7 @@ pub unsafe extern "C" fn zif_pg_lo_seek(
         return;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_id).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -14033,7 +14033,7 @@ pub unsafe extern "C" fn zif_pg_lo_tell(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14062,7 +14062,7 @@ pub unsafe extern "C" fn zif_pg_lo_tell(
         return;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_id).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -14134,7 +14134,7 @@ pub unsafe extern "C" fn zif_pg_lo_truncate(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_lob_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14198,7 +14198,7 @@ pub unsafe extern "C" fn zif_pg_lo_truncate(
         return;
     }
     pgsql = pgsql_lob_from_obj((*pgsql_id).value.obj as *mut zend_object);
-    if (*pgsql).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pgsql).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL large object has already been closed\0" as *const u8
@@ -14301,7 +14301,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -14312,7 +14312,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -14374,7 +14374,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -14444,7 +14444,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -14531,7 +14531,7 @@ pub unsafe extern "C" fn zif_pg_set_error_context_visibility(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14595,7 +14595,7 @@ pub unsafe extern "C" fn zif_pg_set_error_context_visibility(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -14684,7 +14684,7 @@ pub unsafe extern "C" fn zif_pg_result_memory_size(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14713,7 +14713,7 @@ pub unsafe extern "C" fn zif_pg_result_memory_size(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -14814,7 +14814,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -14825,7 +14825,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -14887,7 +14887,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -14957,7 +14957,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -15033,7 +15033,7 @@ pub unsafe extern "C" fn zif_pg_client_encoding(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -15061,8 +15061,8 @@ pub unsafe extern "C" fn zif_pg_client_encoding(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -15073,7 +15073,7 @@ pub unsafe extern "C" fn zif_pg_client_encoding(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -15083,7 +15083,7 @@ pub unsafe extern "C" fn zif_pg_client_encoding(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -15164,7 +15164,7 @@ pub unsafe extern "C" fn zif_pg_end_copy(
                     1 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -15192,8 +15192,8 @@ pub unsafe extern "C" fn zif_pg_end_copy(
         }
         return;
     }
-    if pgsql_link.is_null() {
-        link = if !pgsql_globals.default_link.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_link.is_null()) {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -15204,7 +15204,7 @@ pub unsafe extern "C" fn zif_pg_end_copy(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -15214,7 +15214,7 @@ pub unsafe extern "C" fn zif_pg_end_copy(
         }
     } else {
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -15331,7 +15331,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
             }
             return;
         }
-        link = if !pgsql_globals.default_link.is_null() {
+        link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
             pgsql_link_from_obj(pgsql_globals.default_link)
         } else {
             ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -15342,7 +15342,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
             b"Automatic fetching of PostgreSQL connection is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if link.is_null() {
+        if php_zend_type_core::ptr_is_absent(link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No PostgreSQL connection opened yet\0" as *const u8
@@ -15404,7 +15404,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
                         0 as ::core::ffi::c_int != 0,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
-                        if !pgsql_link_ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                 as *mut ::core::ffi::c_char;
                             _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -15474,7 +15474,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
             return;
         }
         link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-        if (*link).conn.is_null() {
+        if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"PostgreSQL connection has already been closed\0" as *const u8
@@ -15575,7 +15575,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15708,7 +15708,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -15717,7 +15717,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
         return;
     }
     pgsql = (*link).conn;
-    if pg_delimiter.is_null() {
+    if php_zend_type_core::ptr_is_absent(pg_delimiter.is_null()) {
         pg_delimiter = zend_one_char_string['\t' as i32 as usize] as *mut zend_string;
     } else if (*pg_delimiter).len != 1 as size_t {
         zend_argument_value_error(
@@ -15726,7 +15726,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
         );
         return;
     }
-    if pg_null_as.is_null() {
+    if php_zend_type_core::ptr_is_absent(pg_null_as.is_null()) {
         pg_null_as = _estrdup(b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char);
         free_pg_null = true_0 != 0;
     }
@@ -15742,7 +15742,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
     );
     loop {
         pgsql_result = PQgetResult(pgsql);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -15752,14 +15752,14 @@ pub unsafe extern "C" fn zif_pg_copy_to(
         _efree(pg_null_as as *mut ::core::ffi::c_void);
     }
     _efree(query as *mut ::core::ffi::c_void);
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus(pgsql) as ExecStatusType;
     }
     match status as ::core::ffi::c_uint {
         3 => {
-            if !pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
                 let mut copydone: bool = false_0 != 0;
                 PQclear(pgsql_result);
                 let mut __arr_3: *mut zend_array = if 0 != 0 {
@@ -15808,7 +15808,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                 }
                 loop {
                     pgsql_result = PQgetResult(pgsql);
-                    if pgsql_result.is_null() {
+                    if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                         break;
                     }
                     PQclear(pgsql_result);
@@ -15842,7 +15842,7 @@ unsafe extern "C" fn pgsql_copy_from_query(
     mut value: *mut zval,
 ) -> zend_result {
     let mut tmp: *mut zend_string = zval_try_get_string(value as *mut zval);
-    if tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return FAILURE;
     }
     let mut zquery: *mut zend_string = zend_string_alloc(
@@ -15953,7 +15953,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -16119,7 +16119,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -16128,7 +16128,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
         return;
     }
     pgsql = (*link).conn;
-    if pg_delimiter.is_null() {
+    if php_zend_type_core::ptr_is_absent(pg_delimiter.is_null()) {
         pg_delimiter = zend_one_char_string['\t' as i32 as usize] as *mut zend_string;
     } else if (*pg_delimiter).len != 1 as size_t {
         zend_argument_value_error(
@@ -16137,7 +16137,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
         );
         return;
     }
-    if pg_null_as.is_null() {
+    if php_zend_type_core::ptr_is_absent(pg_null_as.is_null()) {
         pg_null_as = _estrdup(b"\\\\N\0" as *const u8 as *const ::core::ffi::c_char);
         pg_null_as_free = true_0 != 0;
     }
@@ -16153,7 +16153,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
     );
     loop {
         pgsql_result = PQgetResult(pgsql);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -16163,14 +16163,14 @@ pub unsafe extern "C" fn zif_pg_copy_from(
         _efree(pg_null_as as *mut ::core::ffi::c_void);
     }
     _efree(query as *mut ::core::ffi::c_void);
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus(pgsql) as ExecStatusType;
     }
     match status as ::core::ffi::c_uint {
         4 => {
-            if !pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
                 PQclear(pgsql_result);
                 let mut command_failed: bool = false_0 != 0;
                 if zval_get_type(pg_rows) as ::core::ffi::c_int == IS_ARRAY {
@@ -16225,7 +16225,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                         pg_rows as *mut zval,
                         0 as ::core::ffi::c_int,
                     ) as *mut zend_object_iterator;
-                    if (!executor_globals.exception.is_null() || iter.is_null())
+                    if (php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::ptr_is_absent(iter.is_null()))
                         as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return;
@@ -16243,7 +16243,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                             "non-null function pointer",
                         )(iter as *mut zend_object_iterator) as ::core::ffi::c_int
                         == SUCCESS as ::core::ffi::c_int
-                        && executor_globals.exception.is_null()
+                        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
                     {
                         let mut value_0: *mut zval = (*(*iter).funcs)
                             .get_current_data
@@ -16295,7 +16295,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                 }
                 loop {
                     pgsql_result = PQgetResult(pgsql);
-                    if pgsql_result.is_null() {
+                    if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                         break;
                     }
                     if PGRES_COMMAND_OK as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -16435,7 +16435,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                 }
                 return;
             }
-            link = if !pgsql_globals.default_link.is_null() {
+            link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
                 pgsql_link_from_obj(pgsql_globals.default_link)
             } else {
                 ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -16503,7 +16503,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                             0 as ::core::ffi::c_int != 0,
                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                         {
-                            if !pgsql_link_ce.is_null() {
+                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                 _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -16572,7 +16572,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                 return;
             }
             link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-            if (*link).conn.is_null() {
+            if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"PostgreSQL connection has already been closed\0" as *const u8
@@ -16588,7 +16588,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
         0 as size_t,
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    if !link.is_null() {
+    if php_zend_type_core::ptr_is_present(link.is_null()) {
         let mut err: ::core::ffi::c_int = 0;
         pgsql = (*link).conn;
         (*to).len = PQescapeStringConn(
@@ -16716,7 +16716,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                 }
                 return;
             }
-            link = if !pgsql_globals.default_link.is_null() {
+            link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
                 pgsql_link_from_obj(pgsql_globals.default_link)
             } else {
                 ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -16784,7 +16784,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                             0 as ::core::ffi::c_int != 0,
                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                         {
-                            if !pgsql_link_ce.is_null() {
+                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                 _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -16853,7 +16853,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                 return;
             }
             link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-            if (*link).conn.is_null() {
+            if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"PostgreSQL connection has already been closed\0" as *const u8
@@ -16863,7 +16863,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
             }
         }
     }
-    if !link.is_null() {
+    if php_zend_type_core::ptr_is_present(link.is_null()) {
         pgsql = (*link).conn;
         to = PQescapeByteaConn(
             pgsql,
@@ -16880,7 +16880,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
             &raw mut to_len,
         ) as *mut ::core::ffi::c_char;
     }
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         zend_argument_value_error(
             (*execute_data).This.u2.num_args,
             b"Escape failure\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16981,7 +16981,7 @@ pub unsafe extern "C" fn zif_pg_unescape_bytea(
     }
     tmp = PQunescapeBytea(from as *mut ::core::ffi::c_uchar, &raw mut to_len)
         as *mut ::core::ffi::c_char;
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         zend_error_noreturn(
             E_ERROR,
             b"Out of memory\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17089,7 +17089,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                 }
                 return;
             }
-            link = if !pgsql_globals.default_link.is_null() {
+            link = if php_zend_type_core::ptr_is_present(pgsql_globals.default_link.is_null()) {
                 pgsql_link_from_obj(pgsql_globals.default_link)
             } else {
                 ::core::ptr::null_mut::<pgsql_link_handle>()
@@ -17100,7 +17100,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                 b"Automatic fetching of PostgreSQL connection is deprecated\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if link.is_null() {
+            if php_zend_type_core::ptr_is_absent(link.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"No PostgreSQL connection opened yet\0" as *const u8
@@ -17165,7 +17165,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                             0 as ::core::ffi::c_int != 0,
                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                         {
-                            if !pgsql_link_ce.is_null() {
+                            if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                 _error_0 = &raw mut (*(*pgsql_link_ce).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code_0 = if 0 as ::core::ffi::c_int != 0 {
@@ -17234,7 +17234,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                 return;
             }
             link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-            if (*link).conn.is_null() {
+            if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"PostgreSQL connection has already been closed\0" as *const u8
@@ -17258,7 +17258,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
             (*from).len,
         );
     }
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -17355,7 +17355,7 @@ pub unsafe extern "C" fn zif_pg_result_error(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17385,7 +17385,7 @@ pub unsafe extern "C" fn zif_pg_result_error(
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
     pgsql_result = (*pg_result).result;
-    if pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -17464,7 +17464,7 @@ pub unsafe extern "C" fn zif_pg_result_error_field(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17529,7 +17529,7 @@ pub unsafe extern "C" fn zif_pg_result_error_field(
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
     pgsql_result = (*pg_result).result;
-    if pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -17541,7 +17541,7 @@ pub unsafe extern "C" fn zif_pg_result_error_field(
             as zend_long != 0
     {
         field = PQresultErrorField(pgsql_result, fieldcode as ::core::ffi::c_int);
-        if field.is_null() {
+        if php_zend_type_core::ptr_is_absent(field.is_null()) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
             return;
         } else {
@@ -17619,7 +17619,7 @@ pub unsafe extern "C" fn zif_pg_connection_status(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17648,7 +17648,7 @@ pub unsafe extern "C" fn zif_pg_connection_status(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -17719,7 +17719,7 @@ pub unsafe extern "C" fn zif_pg_transaction_status(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17748,7 +17748,7 @@ pub unsafe extern "C" fn zif_pg_transaction_status(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -17819,7 +17819,7 @@ pub unsafe extern "C" fn zif_pg_connection_reset(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17848,7 +17848,7 @@ pub unsafe extern "C" fn zif_pg_connection_reset(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -17884,7 +17884,7 @@ unsafe extern "C" fn php_pgsql_flush_query(
     }
     loop {
         res = PQgetResult(pgsql);
-        if res.is_null() {
+        if php_zend_type_core::ptr_is_absent(res.is_null()) {
             break;
         }
         PQclear(res);
@@ -17952,7 +17952,7 @@ unsafe extern "C" fn php_pgsql_do_async(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17981,7 +17981,7 @@ unsafe extern "C" fn php_pgsql_do_async(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -18032,7 +18032,7 @@ unsafe extern "C" fn php_pgsql_do_async(
             }
             loop {
                 pgsql_result = PQgetResult(pgsql);
-                if pgsql_result.is_null() {
+                if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                     break;
                 }
                 PQclear(pgsql_result);
@@ -18069,7 +18069,7 @@ pub unsafe extern "C" fn zif_pg_connection_busy(
 unsafe extern "C" fn _php_pgsql_link_has_results(mut pgsql: *mut PGconn) -> bool {
     let mut result: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     result = PQgetResult(pgsql);
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         PQclear(result);
         return true_0 != 0;
     }
@@ -18139,7 +18139,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18203,7 +18203,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -18361,7 +18361,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18459,7 +18459,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -18692,7 +18692,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18791,7 +18791,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -18964,7 +18964,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19062,7 +19062,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -19129,7 +19129,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                     let mut tmp_str: *mut zend_string = zval_try_get_string(
                         tmp as *mut zval,
                     );
-                    if tmp_str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                    if php_zend_type_core::ptr_is_absent(tmp_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         _php_pgsql_free_params(params, i);
@@ -19289,7 +19289,7 @@ pub unsafe extern "C" fn zif_pg_get_result(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19318,7 +19318,7 @@ pub unsafe extern "C" fn zif_pg_get_result(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -19328,7 +19328,7 @@ pub unsafe extern "C" fn zif_pg_get_result(
     }
     pgsql = (*link).conn;
     pgsql_result = PQgetResult(pgsql);
-    if pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -19400,7 +19400,7 @@ pub unsafe extern "C" fn zif_pg_result_status(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19465,7 +19465,7 @@ pub unsafe extern "C" fn zif_pg_result_status(
         return;
     }
     pg_result = pgsql_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*pg_result).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pg_result).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL result has already been closed\0" as *const u8
@@ -19560,7 +19560,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19625,7 +19625,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -19644,7 +19644,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
     }
     PQconsumeInput(pgsql);
     pgsql_notify = PQnotifies(pgsql);
-    if pgsql_notify.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_notify.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -19764,7 +19764,7 @@ pub unsafe extern "C" fn zif_pg_get_pid(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19793,7 +19793,7 @@ pub unsafe extern "C" fn zif_pg_get_pid(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -19855,7 +19855,7 @@ unsafe extern "C" fn php_pgsql_fd_cast(
             if fd_number == -(1 as ::core::ffi::c_int) {
                 return FAILURE as ::core::ffi::c_int;
             }
-            if !ret.is_null() {
+            if php_zend_type_core::ptr_is_present(ret.is_null()) {
                 *(ret as *mut php_socket_t) = fd_number as php_socket_t;
             }
             return SUCCESS as ::core::ffi::c_int;
@@ -19922,7 +19922,7 @@ pub unsafe extern "C" fn zif_pg_socket(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19951,7 +19951,7 @@ pub unsafe extern "C" fn zif_pg_socket(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -19966,7 +19966,7 @@ pub unsafe extern "C" fn zif_pg_socket(
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.res = (*stream).res;
         (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
@@ -20033,7 +20033,7 @@ pub unsafe extern "C" fn zif_pg_consume_input(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20062,7 +20062,7 @@ pub unsafe extern "C" fn zif_pg_consume_input(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -20137,7 +20137,7 @@ pub unsafe extern "C" fn zif_pg_flush(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20166,7 +20166,7 @@ pub unsafe extern "C" fn zif_pg_flush(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -20256,7 +20256,7 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
         b".\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut tmp_name2,
     );
-    if tmp_name.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_name.is_null()) {
         _efree(src as *mut ::core::ffi::c_void);
         zend_argument_value_error(
             2 as uint32_t,
@@ -20265,7 +20265,7 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
         );
         return FAILURE;
     }
-    if tmp_name2.is_null() || *tmp_name2 == 0 {
+    if php_zend_type_core::ptr_is_absent(tmp_name2.is_null()) || *tmp_name2 == 0 {
         tmp_name2 = tmp_name;
         tmp_name = b"public\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
@@ -20533,7 +20533,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20632,7 +20632,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -21040,12 +21040,12 @@ unsafe extern "C" fn php_pgsql_convert_match(
         i = i.wrapping_add(1);
     }
     centry = pcre_get_compiled_regex_cache(regex);
-    if centry.is_null() {
+    if php_zend_type_core::ptr_is_absent(centry.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     re = php_pcre_pce_re(centry);
     match_data = php_pcre_create_match_data(0 as uint32_t, re);
-    if match_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -21187,7 +21187,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
             }
             new_val.u1.type_info = IS_NULL as uint32_t;
-            if err == 0 && field.is_null() {
+            if err == 0 && php_zend_type_core::ptr_is_absent(field.is_null()) {
                 zend_value_error(
                     b"Array of values must be an associative array with string keys\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -21198,7 +21198,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 && {
                     def = zend_hash_find(meta.value.arr, field as *mut zend_string)
                         as *mut zval;
-                    def.is_null()
+                    php_zend_type_core::ptr_is_absent(def.is_null())
                 }
             {
                 php_error_docref(
@@ -21218,7 +21218,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    type_0.is_null()
+                    php_zend_type_core::ptr_is_absent(type_0.is_null())
                 }
             {
                 php_error_docref(
@@ -21237,7 +21237,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    not_null.is_null()
+                    php_zend_type_core::ptr_is_absent(not_null.is_null())
                 }
             {
                 php_error_docref(
@@ -21256,7 +21256,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    has_default.is_null()
+                    php_zend_type_core::ptr_is_absent(has_default.is_null())
                 }
             {
                 php_error_docref(
@@ -21275,7 +21275,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    is_enum.is_null()
+                    php_zend_type_core::ptr_is_absent(is_enum.is_null())
                 }
             {
                 php_error_docref(
@@ -22671,7 +22671,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                                     (*(*val).value.str_0).len,
                                     &raw mut to_len,
                                 );
-                                if tmp.is_null() {
+                                if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                                     php_error_docref(
                                         ::core::ptr::null::<::core::ffi::c_char>(),
                                         E_NOTICE,
@@ -22925,7 +22925,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                         &raw mut (*field).val as *mut ::core::ffi::c_char,
                         (*field).len,
                     );
-                    if escaped.is_null() {
+                    if php_zend_type_core::ptr_is_absent(escaped.is_null()) {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_NOTICE,
@@ -23011,7 +23011,7 @@ pub unsafe extern "C" fn zif_pg_convert(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -23156,7 +23156,7 @@ pub unsafe extern "C" fn zif_pg_convert(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -23242,7 +23242,7 @@ unsafe extern "C" fn build_tablename(
         '.' as i32,
         (*table).len,
     ) as *const ::core::ffi::c_char;
-    let mut len: size_t = if !dot.is_null() {
+    let mut len: size_t = if php_zend_type_core::ptr_is_present(dot.is_null()) {
         dot.offset_from(&raw const (*table).val as *const ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t
     } else {
@@ -23263,7 +23263,7 @@ unsafe extern "C" fn build_tablename(
             &raw const (*table).val as *const ::core::ffi::c_char,
             len,
         );
-        if escaped.is_null() {
+        if php_zend_type_core::ptr_is_absent(escaped.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_NOTICE,
@@ -23276,7 +23276,7 @@ unsafe extern "C" fn build_tablename(
         smart_str_appends(querystr, escaped);
         PQfreemem(escaped as *mut ::core::ffi::c_void);
     }
-    if !dot.is_null() {
+    if php_zend_type_core::ptr_is_present(dot.is_null()) {
         let mut after_dot: *const ::core::ffi::c_char = dot
             .offset(1 as ::core::ffi::c_int as isize);
         len = (*table).len.wrapping_sub(len).wrapping_sub(1 as size_t);
@@ -23289,7 +23289,7 @@ unsafe extern "C" fn build_tablename(
                 after_dot,
                 len,
             );
-            if escaped_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(escaped_0.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_NOTICE,
@@ -23444,7 +23444,7 @@ pub unsafe extern "C" fn php_pgsql_insert(
                             as ::core::ffi::c_long != 0)
                         {
                             fld = __key;
-                            if fld.is_null() {
+                            if php_zend_type_core::ptr_is_absent(fld.is_null()) {
                                 zend_value_error(
                                     b"Array of values must be an associative array with string keys\0"
                                         as *const u8 as *const ::core::ffi::c_char,
@@ -23458,7 +23458,7 @@ pub unsafe extern "C" fn php_pgsql_insert(
                                         &raw mut (*fld).val as *mut ::core::ffi::c_char,
                                         (*fld).len,
                                     );
-                                    if tmp.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                                         php_error_docref(
                                             ::core::ptr::null::<::core::ffi::c_char>(),
                                             E_NOTICE,
@@ -23742,7 +23742,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -23890,7 +23890,7 @@ pub unsafe extern "C" fn zif_pg_insert(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -23931,7 +23931,7 @@ pub unsafe extern "C" fn zif_pg_insert(
             pg_result = PQexec(pg_link, &raw mut (*sql).val as *mut ::core::ffi::c_char);
         }
         _efree(sql as *mut ::core::ffi::c_void);
-        if !pg_result.is_null() {
+        if php_zend_type_core::ptr_is_present(pg_result.is_null()) {
             status = PQresultStatus(pg_result);
         } else {
             status = PQstatus(pg_link) as ExecStatusType;
@@ -23953,7 +23953,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                 return;
             }
             1 | _ => {
-                if !pg_result.is_null() {
+                if php_zend_type_core::ptr_is_present(pg_result.is_null()) {
                     object_init_ex(return_value, pgsql_result_ce);
                     let mut pg_res: *mut pgsql_result_handle = pgsql_result_from_obj(
                         (*return_value).value.obj as *mut zend_object,
@@ -24047,7 +24047,7 @@ unsafe extern "C" fn build_assignment_string(
         {
             fld = __key;
             val = _z;
-            if fld.is_null() {
+            if php_zend_type_core::ptr_is_absent(fld.is_null()) {
                 zend_value_error(
                     b"Array of values must be an associative array with string keys\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -24060,7 +24060,7 @@ unsafe extern "C" fn build_assignment_string(
                     &raw mut (*fld).val as *mut ::core::ffi::c_char,
                     (*fld).len,
                 );
-                if tmp.is_null() {
+                if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_NOTICE,
@@ -24184,7 +24184,7 @@ unsafe extern "C" fn build_assignment_string(
         }
         _count = _count.wrapping_sub(1);
     }
-    if !(*querystr).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*querystr).s.is_null()) {
         (*(*querystr).s).len = (*(*querystr).s).len.wrapping_sub(pad_len as size_t);
     }
     return 0 as ::core::ffi::c_int;
@@ -24405,7 +24405,7 @@ pub unsafe extern "C" fn zif_pg_update(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -24587,7 +24587,7 @@ pub unsafe extern "C" fn zif_pg_update(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -24791,7 +24791,7 @@ pub unsafe extern "C" fn zif_pg_delete(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -24939,7 +24939,7 @@ pub unsafe extern "C" fn zif_pg_delete(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -25027,7 +25027,7 @@ pub unsafe extern "C" fn php_pgsql_result2array(
                     pg_row,
                     i as ::core::ffi::c_int,
                 );
-                if !element.is_null() {
+                if php_zend_type_core::ptr_is_present(element.is_null()) {
                     let element_len: size_t = strlen(element) as size_t;
                     if result_type & PGSQL_ASSOC as ::core::ffi::c_long != 0 {
                         add_assoc_stringl(
@@ -25070,8 +25070,8 @@ pub unsafe extern "C" fn php_pgsql_select(
     };
     let mut ret: zend_result = FAILURE;
     let mut pg_result: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
-    !ids_array.is_null();
-    let mut is_valid_ids_array: zend_bool = !ids_array.is_null()
+    php_zend_type_core::ptr_is_present(ids_array.is_null());
+    let mut is_valid_ids_array: zend_bool = php_zend_type_core::ptr_is_present(ids_array.is_null())
         && zend_hash_num_elements((*ids_array).value.arr) != 0 as uint32_t;
     if is_valid_ids_array {
         ids_converted.u1.type_info = IS_UNDEF as uint32_t;
@@ -25248,7 +25248,7 @@ pub unsafe extern "C" fn zif_pg_select(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -25439,7 +25439,7 @@ pub unsafe extern "C" fn zif_pg_select(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -25557,7 +25557,7 @@ pub unsafe extern "C" fn zif_pg_change_password(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -25662,7 +25662,7 @@ pub unsafe extern "C" fn zif_pg_change_password(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -25742,7 +25742,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_data(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -25805,7 +25805,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_data(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -25882,7 +25882,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !pgsql_link_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -25946,7 +25946,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
         return;
     }
     link = pgsql_link_from_obj((*pgsql_link).value.obj as *mut zend_object);
-    if (*link).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*link).conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -25954,7 +25954,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
         );
         return;
     }
-    if !error.is_null() && (*error).len != 0 as size_t {
+    if php_zend_type_core::ptr_is_present(error.is_null()) && (*error).len != 0 as size_t {
         err = &raw mut (*error).val as *mut ::core::ffi::c_char;
     }
     let mut __z_1: *mut zval = return_value;
@@ -26022,7 +26022,7 @@ pub unsafe extern "C" fn zif_pg_socket_poll(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -29489,7 +29489,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 4421914194923400176;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -29538,7 +29538,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -29550,7 +29550,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }

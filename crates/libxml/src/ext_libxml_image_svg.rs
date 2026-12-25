@@ -1884,7 +1884,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2023,7 +2023,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_handle(
     xmlSubstituteEntitiesDefault(xml_old_substitute_reader_for_stream);
     xmlLineNumbersDefault(xml_old_linenrs_reader_for_stream);
     xmlKeepBlanksDefault(xml_old_blanks_reader_for_stream);
-    if reader.is_null() {
+    if php_zend_type_core::ptr_is_absent(reader.is_null()) {
         return FAILURE;
     }
     let mut is_svg: bool = false_0 != 0;
@@ -2034,7 +2034,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_handle(
             continue;
         }
         let mut name: *const xmlChar = xmlTextReaderConstLocalName(reader);
-        if name.is_null()
+        if php_zend_type_core::ptr_is_absent(name.is_null())
             || strcasecmp(
                 name as *const ::core::ffi::c_char,
                 b"svg\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2052,7 +2052,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_handle(
         );
         let mut width_unit_position: *const xmlChar = ::core::ptr::null::<xmlChar>();
         let mut height_unit_position: *const xmlChar = ::core::ptr::null::<xmlChar>();
-        if width.is_null() || height.is_null()
+        if php_zend_type_core::ptr_is_absent(width.is_null()) || php_zend_type_core::ptr_is_absent(height.is_null())
             || !php_libxml_parse_dimension(width, &raw mut width_unit_position)
             || !php_libxml_parse_dimension(height, &raw mut height_unit_position)
         {
@@ -2063,7 +2063,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_handle(
             break;
         } else {
             is_svg = true_0 != 0;
-            if !result.is_null() {
+            if php_zend_type_core::ptr_is_present(result.is_null()) {
                 *result = _ecalloc(
                     1 as size_t,
                     ::core::mem::size_of::<php_gfxinfo>() as size_t,

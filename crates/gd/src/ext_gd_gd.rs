@@ -3018,7 +3018,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -3039,7 +3039,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3082,7 +3082,7 @@ unsafe extern "C" fn zend_parse_arg_object(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -3481,7 +3481,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3562,7 +3562,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_deref(
@@ -3570,7 +3570,7 @@ unsafe extern "C" fn zend_hash_index_find_deref(
     mut h: zend_ulong,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3874,7 +3874,7 @@ pub unsafe extern "C" fn php_gd_image_object_create(
 }
 unsafe extern "C" fn php_gd_image_object_free(mut intern: *mut zend_object) {
     let mut img_obj_ptr: *mut php_gd_image_object = php_gd_exgdimage_from_zobj_p(intern);
-    if !(*img_obj_ptr).image.is_null() {
+    if php_zend_type_core::ptr_is_present((*img_obj_ptr).image.is_null()) {
         gdImageDestroy((*img_obj_ptr).image);
     }
     zval_ptr_dtor(&raw mut (*img_obj_ptr).brush);
@@ -3998,7 +3998,7 @@ unsafe extern "C" fn php_gd_font_object_create(
 }
 unsafe extern "C" fn php_gd_font_object_free(mut zobj: *mut zend_object) {
     let mut obj: *mut php_gd_font_object = php_gd_font_object_from_zend_object(zobj);
-    if !(*obj).font.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).font.is_null()) {
         if !(*(*obj).font).data.is_null() {
             _efree((*(*obj).font).data as *mut ::core::ffi::c_void);
         }
@@ -4445,7 +4445,7 @@ pub unsafe extern "C" fn zif_imageloadfont(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4799,7 +4799,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5031,7 +5031,7 @@ pub unsafe extern "C" fn zif_imagecreatetruecolor(
         x_size as ::core::ffi::c_int,
         y_size as ::core::ffi::c_int,
     );
-    if im.is_null() {
+    if php_zend_type_core::ptr_is_absent(im.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5094,7 +5094,7 @@ pub unsafe extern "C" fn zif_imageistruecolor(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5188,7 +5188,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5373,7 +5373,7 @@ pub unsafe extern "C" fn zif_imagepalettetotruecolor(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5470,7 +5470,7 @@ pub unsafe extern "C" fn zif_imagecolormatch(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5511,7 +5511,7 @@ pub unsafe extern "C" fn zif_imagecolormatch(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5638,7 +5638,7 @@ pub unsafe extern "C" fn zif_imagesetthickness(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5767,7 +5767,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6059,7 +6059,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6447,7 +6447,7 @@ pub unsafe extern "C" fn zif_imagealphablending(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6572,7 +6572,7 @@ pub unsafe extern "C" fn zif_imagesavealpha(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6697,7 +6697,7 @@ pub unsafe extern "C" fn zif_imagelayereffect(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6826,7 +6826,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -7107,7 +7107,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -7383,7 +7383,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -7659,7 +7659,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -7949,7 +7949,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -7990,7 +7990,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8374,7 +8374,7 @@ pub unsafe extern "C" fn zif_imagerotate(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8489,7 +8489,7 @@ pub unsafe extern "C" fn zif_imagerotate(
         degrees as ::core::ffi::c_float,
         color as ::core::ffi::c_int,
     );
-    if im_dst.is_null() {
+    if php_zend_type_core::ptr_is_absent(im_dst.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -8554,7 +8554,7 @@ pub unsafe extern "C" fn zif_imagesettile(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8595,7 +8595,7 @@ pub unsafe extern "C" fn zif_imagesettile(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8703,7 +8703,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8744,7 +8744,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -8920,7 +8920,7 @@ pub unsafe extern "C" fn zif_imagecreate(
         return;
     }
     im = gdImageCreate(x_size as ::core::ffi::c_int, y_size as ::core::ffi::c_int);
-    if im.is_null() {
+    if php_zend_type_core::ptr_is_absent(im.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9023,7 +9023,7 @@ unsafe extern "C" fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi:
         0x1 as ::core::ffi::c_int,
         data,
     );
-    if !image_stream.is_null() {
+    if php_zend_type_core::ptr_is_present(image_stream.is_null()) {
         let mut is_avif: bool = php_is_image_avif(image_stream);
         _php_stream_free(image_stream, PHP_STREAM_FREE_CLOSE);
         if is_avif {
@@ -9050,12 +9050,12 @@ unsafe extern "C" fn _php_image_create_from_string(
         &raw mut (*data).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
     ) as *mut gdIOCtx;
-    if io_ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(io_ctx.is_null()) {
         return ::core::ptr::null_mut::<gdImage>();
     }
     im = Some(ioctx_func_p.expect("non-null function pointer"))
         .expect("non-null function pointer")(io_ctx as gdIOCtxPtr);
-    if im.is_null() {
+    if php_zend_type_core::ptr_is_absent(im.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -9245,7 +9245,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
             return;
         }
     }
-    if im.is_null() {
+    if php_zend_type_core::ptr_is_absent(im.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -9324,7 +9324,7 @@ unsafe extern "C" fn _php_image_create_from(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9352,7 +9352,7 @@ unsafe extern "C" fn _php_image_create_from(
             -(1 as ::core::ffi::c_int) as size_t,
             0 as ::core::ffi::c_int != 0,
         );
-        if buff.is_null() {
+        if php_zend_type_core::ptr_is_absent(buff.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -9386,7 +9386,7 @@ unsafe extern "C" fn _php_image_create_from(
                 pstr as *mut ::core::ffi::c_void,
                 0 as ::core::ffi::c_int,
             ) as *mut gdIOCtx;
-            if io_ctx.is_null() {
+            if php_zend_type_core::ptr_is_absent(io_ctx.is_null()) {
                 if 1 as ::core::ffi::c_int != 0 {
                     free(pstr as *mut ::core::ffi::c_void);
                 } else {
@@ -9456,7 +9456,7 @@ unsafe extern "C" fn _php_image_create_from(
     }
     match current_block {
         8545136480011357681 => {
-            if im.is_null() && !fp.is_null() {
+            if php_zend_type_core::ptr_is_absent(im.is_null()) && php_zend_type_core::ptr_is_present(fp.is_null()) {
                 match image_type {
                     PHP_GDIMG_TYPE_GD2PART => {
                         im = gdImageCreateFromGd2Part(
@@ -9492,7 +9492,7 @@ unsafe extern "C" fn _php_image_create_from(
                 }
                 fflush(fp);
             }
-            if !im.is_null() {
+            if php_zend_type_core::ptr_is_present(im.is_null()) {
                 _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
                 php_gd_assign_libgdimageptr_as_extgdimage(return_value, im);
                 return;
@@ -9740,7 +9740,7 @@ unsafe extern "C" fn _php_image_output(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     if file_len != 0 {
-        if file.is_null() || php_check_open_basedir(file) != 0 {
+        if php_zend_type_core::ptr_is_absent(file.is_null()) || php_check_open_basedir(file) != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -9753,7 +9753,7 @@ unsafe extern "C" fn _php_image_output(
             file,
             b"wb\0" as *const u8 as *const ::core::ffi::c_char,
         ) as *mut FILE;
-        if fp.is_null() {
+        if php_zend_type_core::ptr_is_absent(fp.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -9795,7 +9795,7 @@ unsafe extern "C" fn _php_image_output(
             ::core::ptr::null::<::core::ffi::c_char>(),
             &raw mut path,
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -9913,7 +9913,7 @@ pub unsafe extern "C" fn zif_imagexbm(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10013,7 +10013,7 @@ pub unsafe extern "C" fn zif_imagexbm(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
-    if !file.is_null() {
+    if php_zend_type_core::ptr_is_present(file.is_null()) {
         let mut stream: *mut php_stream = _php_stream_open_wrapper_ex(
             file,
             b"wb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10021,7 +10021,7 @@ pub unsafe extern "C" fn zif_imagexbm(
             ::core::ptr::null_mut::<*mut zend_string>(),
             ::core::ptr::null_mut::<php_stream_context>(),
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -10057,7 +10057,7 @@ pub unsafe extern "C" fn zif_imagexbm(
     }
     gdImageXbmCtx(
         im,
-        (if !file.is_null() {
+        (if php_zend_type_core::ptr_is_present(file.is_null()) {
             file as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -10089,7 +10089,7 @@ pub unsafe extern "C" fn zif_imagegif(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     ctx = create_output_context(to_zval, 2 as uint32_t);
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10122,7 +10122,7 @@ pub unsafe extern "C" fn zif_imagepng(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     ctx = create_output_context(to_zval, 2 as uint32_t);
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10161,7 +10161,7 @@ pub unsafe extern "C" fn zif_imagewebp(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     ctx = create_output_context(to_zval, 2 as uint32_t);
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10201,7 +10201,7 @@ pub unsafe extern "C" fn zif_imagejpeg(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     ctx = create_output_context(to_zval, 2 as uint32_t);
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10278,7 +10278,7 @@ pub unsafe extern "C" fn zif_imagewbmp(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10368,7 +10368,7 @@ pub unsafe extern "C" fn zif_imagewbmp(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     ctx = create_output_context(to_zval, 2 as uint32_t);
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10486,7 +10486,7 @@ pub unsafe extern "C" fn zif_imagebmp(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10576,7 +10576,7 @@ pub unsafe extern "C" fn zif_imagebmp(
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
     ctx = create_output_context(to_zval, 2 as uint32_t);
-    if ctx.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -10640,7 +10640,7 @@ pub unsafe extern "C" fn zif_imagedestroy(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10731,7 +10731,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -10965,7 +10965,7 @@ pub unsafe extern "C" fn zif_imagepalettecopy(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11006,7 +11006,7 @@ pub unsafe extern "C" fn zif_imagepalettecopy(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11100,7 +11100,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11200,7 +11200,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
     if (*im).trueColor != 0 {
-        if !(*im).tpixels.is_null()
+        if php_zend_type_core::ptr_is_present((*im).tpixels.is_null())
             && gdImageBoundsSafe(im, x as ::core::ffi::c_int, y as ::core::ffi::c_int)
                 != 0
         {
@@ -11220,7 +11220,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    } else if !(*im).pixels.is_null()
+    } else if php_zend_type_core::ptr_is_present((*im).pixels.is_null())
         && gdImageBoundsSafe(im, x as ::core::ffi::c_int, y as ::core::ffi::c_int) != 0
     {
         let mut __z_3: *mut zval = return_value;
@@ -11300,7 +11300,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11530,7 +11530,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11759,7 +11759,7 @@ pub unsafe extern "C" fn zif_imagecolordeallocate(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -11901,7 +11901,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -12131,7 +12131,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -12364,7 +12364,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -12675,7 +12675,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -12860,7 +12860,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13109,7 +13109,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13313,7 +13313,7 @@ pub unsafe extern "C" fn zif_imageline(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13593,7 +13593,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -13869,7 +13869,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14145,7 +14145,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14425,7 +14425,7 @@ pub unsafe extern "C" fn zif_imagearc(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -14781,7 +14781,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15056,7 +15056,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15294,7 +15294,7 @@ pub unsafe extern "C" fn zif_imagefill(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15493,7 +15493,7 @@ pub unsafe extern "C" fn zif_imagecolorstotal(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15585,7 +15585,7 @@ pub unsafe extern "C" fn zif_imagecolortransparent(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15716,7 +15716,7 @@ pub unsafe extern "C" fn zif_imageinterlace(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -15856,7 +15856,7 @@ unsafe extern "C" fn php_imagepolygon(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -16049,14 +16049,14 @@ unsafe extern "C" fn php_imagepolygon(
             (*POINTS).value.arr,
             (i * 2 as ::core::ffi::c_int) as zend_ulong,
         ) as *mut zval;
-        if !var.is_null() {
+        if php_zend_type_core::ptr_is_present(var.is_null()) {
             (*points.offset(i as isize)).x = zval_get_long(var) as ::core::ffi::c_int;
         }
         var = zend_hash_index_find(
             (*POINTS).value.arr,
             (i * 2 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as zend_ulong,
         ) as *mut zval;
-        if !var.is_null() {
+        if php_zend_type_core::ptr_is_present(var.is_null()) {
             (*points.offset(i as isize)).y = zval_get_long(var) as ::core::ffi::c_int;
         }
         i += 1;
@@ -16105,7 +16105,7 @@ unsafe extern "C" fn php_find_gd_font(
     mut font_obj: *mut zend_object,
     mut font_int: zend_long,
 ) -> gdFontPtr {
-    if !font_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(font_obj.is_null()) {
         return (*php_gd_font_object_from_zend_object(font_obj)).font;
     }
     match font_int {
@@ -16323,7 +16323,7 @@ unsafe extern "C" fn php_imagechar(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -16594,7 +16594,7 @@ unsafe extern "C" fn php_imagechar(
         }
         _ => {}
     }
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         _efree(str as *mut ::core::ffi::c_void);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -16698,7 +16698,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -16739,7 +16739,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17064,7 +17064,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17105,7 +17105,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17466,7 +17466,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17507,7 +17507,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17870,7 +17870,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -17911,7 +17911,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !gd_image_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18320,7 +18320,7 @@ pub unsafe extern "C" fn zif_imagesx(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18410,7 +18410,7 @@ pub unsafe extern "C" fn zif_imagesy(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18504,7 +18504,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18743,7 +18743,7 @@ pub unsafe extern "C" fn zif_imagegetclip(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -18905,7 +18905,7 @@ unsafe extern "C" fn php_imagettftext_common(
         return;
     }
     angle = angle * (M_PI / 180 as ::core::ffi::c_int as ::core::ffi::c_double);
-    if !EXT.is_null() {
+    if php_zend_type_core::ptr_is_present(EXT.is_null()) {
         let mut item: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         if !((*(*EXT).value.arr).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t)
@@ -18931,7 +18931,7 @@ unsafe extern "C" fn php_imagettftext_common(
                 {
                     key = (*_p).key as *mut zend_string;
                     item = _z;
-                    if !key.is_null() {
+                    if php_zend_type_core::ptr_is_present(key.is_null()) {
                         if zend_string_equals_cstr(
                             key,
                             b"linespacing\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18948,7 +18948,7 @@ unsafe extern "C" fn php_imagettftext_common(
             }
         }
     }
-    if !EXT.is_null() {
+    if php_zend_type_core::ptr_is_present(EXT.is_null()) {
         error = gdImageStringFTEx(
             im,
             &raw mut brect as *mut ::core::ffi::c_int,
@@ -18974,7 +18974,7 @@ unsafe extern "C" fn php_imagettftext_common(
             str,
         );
     }
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -19107,7 +19107,7 @@ unsafe extern "C" fn php_image_filter_brightness(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19274,7 +19274,7 @@ unsafe extern "C" fn php_image_filter_contrast(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19444,7 +19444,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -19838,7 +19838,7 @@ unsafe extern "C" fn php_image_filter_smooth(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20006,7 +20006,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20212,7 +20212,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20403,7 +20403,7 @@ unsafe extern "C" fn php_image_filter_scatter(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if !hash_colors.is_null() {
+    if php_zend_type_core::ptr_is_present(hash_colors.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
         let mut num_colors: uint32_t = zend_hash_num_elements((*hash_colors).value.arr);
         let mut color: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -20648,7 +20648,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20792,7 +20792,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
     while (i as ::core::ffi::c_int) < 3 as ::core::ffi::c_int {
         var = zend_hash_index_find_deref((*hash_matrix).value.arr, i as zend_ulong)
             as *mut zval;
-        if !var.is_null() && zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
+        if php_zend_type_core::ptr_is_present(var.is_null()) && zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
             if zend_hash_num_elements((*var).value.arr) != 3 as uint32_t {
                 zend_argument_value_error(
                     2 as uint32_t,
@@ -20807,7 +20807,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
             while (j as ::core::ffi::c_int) < 3 as ::core::ffi::c_int {
                 var2 = zend_hash_index_find((*var).value.arr, j as zend_ulong)
                     as *mut zval;
-                if !var2.is_null() {
+                if php_zend_type_core::ptr_is_present(var2.is_null()) {
                     matrix[i as usize][j as usize] = zval_get_double(var2)
                         as ::core::ffi::c_float;
                 } else {
@@ -20918,7 +20918,7 @@ pub unsafe extern "C" fn zif_imageflip(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -21061,7 +21061,7 @@ pub unsafe extern "C" fn zif_imageantialias(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -21196,7 +21196,7 @@ pub unsafe extern "C" fn zif_imagecrop(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -21265,7 +21265,7 @@ pub unsafe extern "C" fn zif_imagecrop(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         rect.x = zval_get_long(tmp) as ::core::ffi::c_int;
     } else {
         zend_argument_value_error(
@@ -21280,7 +21280,7 @@ pub unsafe extern "C" fn zif_imagecrop(
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         rect.y = zval_get_long(tmp) as ::core::ffi::c_int;
     } else {
         zend_argument_value_error(
@@ -21295,7 +21295,7 @@ pub unsafe extern "C" fn zif_imagecrop(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         rect.width = zval_get_long(tmp) as ::core::ffi::c_int;
     } else {
         zend_argument_value_error(
@@ -21310,7 +21310,7 @@ pub unsafe extern "C" fn zif_imagecrop(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         rect.height = zval_get_long(tmp) as ::core::ffi::c_int;
     } else {
         zend_argument_value_error(
@@ -21352,7 +21352,7 @@ pub unsafe extern "C" fn zif_imagecrop(
         return;
     }
     im_crop = gdImageCrop(im, &raw mut rect);
-    if im_crop.is_null() {
+    if php_zend_type_core::ptr_is_absent(im_crop.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -21419,7 +21419,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -21583,7 +21583,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
             return;
         }
     }
-    if im_crop.is_null() {
+    if php_zend_type_core::ptr_is_absent(im_crop.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -21654,7 +21654,7 @@ pub unsafe extern "C" fn zif_imagescale(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -21870,7 +21870,7 @@ pub unsafe extern "C" fn zif_imagescale(
         );
     }
     gdImageSetInterpolationMethod(im, old_method);
-    if im_scaled.is_null() {
+    if php_zend_type_core::ptr_is_absent(im_scaled.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -21944,7 +21944,7 @@ pub unsafe extern "C" fn zif_imageaffine(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -22056,7 +22056,7 @@ pub unsafe extern "C" fn zif_imageaffine(
             (*z_affine).value.arr,
             i as zend_ulong,
         ) as *mut zval;
-        if !zval_affine_elem.is_null() {
+        if php_zend_type_core::ptr_is_present(zval_affine_elem.is_null()) {
             match zval_get_type(zval_affine_elem) as ::core::ffi::c_int {
                 IS_LONG | IS_DOUBLE | IS_STRING => {
                     affine[i as usize] = zval_get_double(zval_affine_elem);
@@ -22087,7 +22087,7 @@ pub unsafe extern "C" fn zif_imageaffine(
         }
         i = i.wrapping_add(1);
     }
-    if !z_rect.is_null() {
+    if php_zend_type_core::ptr_is_present(z_rect.is_null()) {
         let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
         tmp = zend_hash_str_find(
             (*z_rect).value.arr,
@@ -22095,7 +22095,7 @@ pub unsafe extern "C" fn zif_imageaffine(
             (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             rect.x = zval_get_long(tmp) as ::core::ffi::c_int;
         } else {
             zend_argument_value_error(
@@ -22110,7 +22110,7 @@ pub unsafe extern "C" fn zif_imageaffine(
             (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             rect.y = zval_get_long(tmp) as ::core::ffi::c_int;
         } else {
             zend_argument_value_error(
@@ -22125,7 +22125,7 @@ pub unsafe extern "C" fn zif_imageaffine(
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             rect.width = zval_get_long(tmp) as ::core::ffi::c_int;
         } else {
             zend_argument_value_error(
@@ -22140,7 +22140,7 @@ pub unsafe extern "C" fn zif_imageaffine(
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             rect.height = zval_get_long(tmp) as ::core::ffi::c_int;
         } else {
             zend_argument_value_error(
@@ -22162,7 +22162,7 @@ pub unsafe extern "C" fn zif_imageaffine(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if dst.is_null() {
+    if php_zend_type_core::ptr_is_absent(dst.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -22290,7 +22290,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixget(
                 (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 x = zval_get_double(tmp);
             } else {
                 zend_argument_value_error(
@@ -22306,7 +22306,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixget(
                 (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 y = zval_get_double(tmp);
             } else {
                 zend_argument_value_error(
@@ -22512,7 +22512,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
     while i < 6 as ::core::ffi::c_int {
         tmp = zend_hash_index_find_deref((*z_m1).value.arr, i as zend_ulong)
             as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             match zval_get_type(tmp) as ::core::ffi::c_int {
                 IS_LONG | IS_DOUBLE | IS_STRING => {
                     m1[i as usize] = zval_get_double(tmp);
@@ -22530,7 +22530,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
         }
         tmp = zend_hash_index_find_deref((*z_m2).value.arr, i as zend_ulong)
             as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             match zval_get_type(tmp) as ::core::ffi::c_int {
                 IS_LONG | IS_DOUBLE | IS_STRING => {
                     m2[i as usize] = zval_get_double(tmp);
@@ -22633,7 +22633,7 @@ pub unsafe extern "C" fn zif_imagegetinterpolation(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -22724,7 +22724,7 @@ pub unsafe extern "C" fn zif_imagesetinterpolation(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -22863,7 +22863,7 @@ pub unsafe extern "C" fn zif_imageresolution(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !gd_image_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -23123,14 +23123,14 @@ unsafe extern "C" fn _php_image_stream_putbuf(
     ) as ::core::ffi::c_int;
 }
 unsafe extern "C" fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
-    if !(*ctx).data.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
         (*ctx).data = NULL_0;
     }
     _efree(ctx as *mut ::core::ffi::c_void);
 }
 unsafe extern "C" fn _php_image_stream_ctxfreeandclose(mut ctx: *mut gdIOCtx) {
-    if !(*ctx).data.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
         _php_stream_free((*ctx).data as *mut php_stream, PHP_STREAM_FREE_CLOSE);
         (*ctx).data = NULL_0;
@@ -23182,7 +23182,7 @@ unsafe extern "C" fn create_output_context(
     mut arg_num: uint32_t,
 ) -> *mut gdIOCtx {
     let mut ctx: *mut gdIOCtx = ::core::ptr::null_mut::<gdIOCtx>();
-    if !to_zval.is_null() {
+    if php_zend_type_core::ptr_is_present(to_zval.is_null()) {
         let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
         let mut close_stream: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
         if zval_get_type(to_zval) as ::core::ffi::c_int == IS_RESOURCE {
@@ -23192,7 +23192,7 @@ unsafe extern "C" fn create_output_context(
                 php_file_le_stream(),
                 php_file_le_pstream(),
             ) as *mut php_stream;
-            if stream.is_null() {
+            if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                 return ::core::ptr::null_mut::<gdIOCtx>();
             }
             close_stream = 0 as ::core::ffi::c_int;
@@ -23212,7 +23212,7 @@ unsafe extern "C" fn create_output_context(
                 ::core::ptr::null_mut::<*mut zend_string>(),
                 ::core::ptr::null_mut::<php_stream_context>(),
             );
-            if stream.is_null() {
+            if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                 return ::core::ptr::null_mut::<gdIOCtx>();
             }
         } else {

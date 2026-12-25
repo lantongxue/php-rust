@@ -1781,7 +1781,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2198,7 +2198,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_stream(
                         ' ' as i32,
                         (*(*header).value.str_0).len,
                     ) as *const ::core::ffi::c_char;
-                    if colon.is_null() || space < colon {
+                    if php_zend_type_core::ptr_is_absent(colon.is_null()) || space < colon {
                         return ::core::ptr::null_mut::<zend_string>();
                     }
                     if zend_string_starts_with_cstr_ci(

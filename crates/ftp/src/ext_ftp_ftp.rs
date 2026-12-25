@@ -2407,7 +2407,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2583,14 +2583,14 @@ pub unsafe extern "C" fn ftp_open(
 }
 #[no_mangle]
 pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return;
     }
-    if !(*ftp).last_ssl_session.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).last_ssl_session.is_null()) {
         SSL_SESSION_free((*ftp).last_ssl_session);
     }
     data_close(ftp);
-    if !(*ftp).stream.is_null() && (*ftp).closestream as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*ftp).stream.is_null()) && (*ftp).closestream as ::core::ffi::c_int != 0 {
         _php_stream_free((*ftp).stream, PHP_STREAM_FREE_CLOSE);
     }
     if (*ftp).fd != -(1 as ::core::ffi::c_int) {
@@ -2604,21 +2604,21 @@ pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn ftp_gc(mut ftp: *mut ftpbuf_t) {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return;
     }
-    if !(*ftp).pwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).pwd.is_null()) {
         _efree((*ftp).pwd as *mut ::core::ffi::c_void);
         (*ftp).pwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*ftp).syst.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).syst.is_null()) {
         _efree((*ftp).syst as *mut ::core::ffi::c_void);
         (*ftp).syst = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn ftp_quit(mut ftp: *mut ftpbuf_t) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -2634,7 +2634,7 @@ pub unsafe extern "C" fn ftp_quit(mut ftp: *mut ftpbuf_t) -> bool {
     if !ftp_getresp(ftp) || (*ftp).resp != 221 as ::core::ffi::c_int {
         return false_0 != 0;
     }
-    if !(*ftp).pwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).pwd.is_null()) {
         _efree((*ftp).pwd as *mut ::core::ffi::c_void);
         (*ftp).pwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -2646,7 +2646,7 @@ unsafe extern "C" fn ftp_ssl_new_session_cb(
 ) -> ::core::ffi::c_int {
     let mut ftp: *mut ftpbuf_t = SSL_get_ex_data(ssl, 0 as ::core::ffi::c_int)
         as *mut ftpbuf_t;
-    if !(*ftp).last_ssl_session.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).last_ssl_session.is_null()) {
         SSL_SESSION_free((*ftp).last_ssl_session);
     }
     (*ftp).last_ssl_session = SSL_get1_session(ssl);
@@ -2665,7 +2665,7 @@ pub unsafe extern "C" fn ftp_login(
     let mut err: ::core::ffi::c_int = 0;
     let mut res: ::core::ffi::c_int = 0;
     let mut retry: bool = false;
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if (*ftp).use_ssl as ::core::ffi::c_int != 0 && !(*ftp).ssl_active {
@@ -2706,7 +2706,7 @@ pub unsafe extern "C" fn ftp_login(
             }
         }
         ctx = SSL_CTX_new(TLS_client_method());
-        if ctx.is_null() {
+        if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2743,7 +2743,7 @@ pub unsafe extern "C" fn ftp_login(
             ftp as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
         SSL_CTX_free(ctx);
-        if (*ftp).ssl_handle.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ftp).ssl_handle.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2867,7 +2867,7 @@ pub unsafe extern "C" fn ftp_login(
 }
 #[no_mangle]
 pub unsafe extern "C" fn ftp_reinit(mut ftp: *mut ftpbuf_t) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     ftp_gc(ftp);
@@ -2895,10 +2895,10 @@ pub unsafe extern "C" fn ftp_syst(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi:
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if !(*ftp).syst.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).syst.is_null()) {
         return (*ftp).syst;
     }
     if !ftp_putcmd(
@@ -2919,11 +2919,11 @@ pub unsafe extern "C" fn ftp_syst(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi:
         syst = syst.offset(1);
     }
     end = strchr(syst, ' ' as i32);
-    if !end.is_null() {
+    if php_zend_type_core::ptr_is_present(end.is_null()) {
         *end = 0 as ::core::ffi::c_char;
     }
     (*ftp).syst = _estrdup(syst);
-    if !end.is_null() {
+    if php_zend_type_core::ptr_is_present(end.is_null()) {
         *end = ' ' as i32 as ::core::ffi::c_char;
     }
     return (*ftp).syst;
@@ -2936,10 +2936,10 @@ pub unsafe extern "C" fn ftp_pwd(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if !(*ftp).pwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).pwd.is_null()) {
         return (*ftp).pwd;
     }
     if !ftp_putcmd(
@@ -2956,12 +2956,12 @@ pub unsafe extern "C" fn ftp_pwd(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     pwd = strchr(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char, '"' as i32);
-    if pwd.is_null() {
+    if php_zend_type_core::ptr_is_absent(pwd.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     pwd = pwd.offset(1);
     end = strrchr(pwd, '"' as i32);
-    if end.is_null() {
+    if php_zend_type_core::ptr_is_absent(end.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     (*ftp).pwd = _estrndup(pwd, end.offset_from(pwd) as ::core::ffi::c_long as size_t);
@@ -2973,7 +2973,7 @@ pub unsafe extern "C" fn ftp_exec(
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
 ) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -2998,7 +2998,7 @@ pub unsafe extern "C" fn ftp_raw(
     cmd_len: size_t,
     mut return_value: *mut zval,
 ) {
-    if ftp.is_null() || cmd.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || php_zend_type_core::ptr_is_absent(cmd.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -3063,10 +3063,10 @@ pub unsafe extern "C" fn ftp_chdir(
     mut dir: *const ::core::ffi::c_char,
     dir_len: size_t,
 ) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
-    if !(*ftp).pwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).pwd.is_null()) {
         _efree((*ftp).pwd as *mut ::core::ffi::c_void);
         (*ftp).pwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -3087,10 +3087,10 @@ pub unsafe extern "C" fn ftp_chdir(
 }
 #[no_mangle]
 pub unsafe extern "C" fn ftp_cdup(mut ftp: *mut ftpbuf_t) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
-    if !(*ftp).pwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).pwd.is_null()) {
         _efree((*ftp).pwd as *mut ::core::ffi::c_void);
         (*ftp).pwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -3122,7 +3122,7 @@ pub unsafe extern "C" fn ftp_mkdir(
         ::core::ffi::c_char,
     >();
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     if !ftp_putcmd(
@@ -3139,13 +3139,13 @@ pub unsafe extern "C" fn ftp_mkdir(
         return ::core::ptr::null_mut::<zend_string>();
     }
     mkd = strchr(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char, '"' as i32);
-    if mkd.is_null() {
+    if php_zend_type_core::ptr_is_absent(mkd.is_null()) {
         return zend_string_init(dir, dir_len, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string;
     }
     mkd = mkd.offset(1);
     end = strrchr(mkd, '"' as i32);
-    if end.is_null() {
+    if php_zend_type_core::ptr_is_absent(end.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     *end = 0 as ::core::ffi::c_char;
@@ -3163,7 +3163,7 @@ pub unsafe extern "C" fn ftp_rmdir(
     mut dir: *const ::core::ffi::c_char,
     dir_len: size_t,
 ) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -3192,7 +3192,7 @@ pub unsafe extern "C" fn ftp_chmod(
         ::core::ffi::c_char,
     >();
     let mut buffer_len: size_t = 0;
-    if ftp.is_null() || filename_len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || filename_len == 0 as size_t {
         return false_0 != 0;
     }
     buffer_len = zend_spprintf(
@@ -3202,7 +3202,7 @@ pub unsafe extern "C" fn ftp_chmod(
         mode,
         filename,
     );
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -3230,7 +3230,7 @@ pub unsafe extern "C" fn ftp_alloc(
 ) -> bool {
     let mut buffer: [::core::ffi::c_char; 64] = [0; 64];
     let mut buffer_len: ::core::ffi::c_int = 0;
-    if ftp.is_null() || size <= 0 as zend_long {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) || size <= 0 as zend_long {
         return false_0 != 0;
     }
     buffer_len = ap_php_snprintf(
@@ -3256,7 +3256,7 @@ pub unsafe extern "C" fn ftp_alloc(
     if !ftp_getresp(ftp) {
         return false_0 != 0;
     }
-    if !response.is_null() {
+    if php_zend_type_core::ptr_is_present(response.is_null()) {
         *response = zend_string_init(
             &raw mut (*ftp).inbuf as *mut ::core::ffi::c_char,
             strlen(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char),
@@ -3341,7 +3341,7 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
         ' ' as i32,
         end.offset_from(input) as ::core::ffi::c_long as size_t,
     ) as *const ::core::ffi::c_char;
-    if sp.is_null() {
+    if php_zend_type_core::ptr_is_absent(sp.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3377,7 +3377,7 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
             ';' as i32,
             end.offset_from(input) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-        if semi.is_null() {
+        if php_zend_type_core::ptr_is_absent(semi.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3391,7 +3391,7 @@ pub unsafe extern "C" fn ftp_mlsd_parse_line(
             '=' as i32,
             semi.offset_from(input) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-        if eq.is_null() {
+        if php_zend_type_core::ptr_is_absent(eq.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3423,7 +3423,7 @@ unsafe extern "C" fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> 
     let mut typechar: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if type_0 as ::core::ffi::c_uint == (*ftp).type_0 as ::core::ffi::c_uint {
@@ -3471,7 +3471,7 @@ pub unsafe extern "C" fn ftp_pasv(
     let mut n: socklen_t = 0;
     let mut sa: *mut sockaddr = ::core::ptr::null_mut::<sockaddr>();
     let mut sin: *mut sockaddr_in = ::core::ptr::null_mut::<sockaddr_in>();
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if pasv != 0 && (*ftp).pasv == 2 as ::core::ffi::c_int {
@@ -3614,7 +3614,7 @@ pub unsafe extern "C" fn ftp_get(
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut rcvd: size_t = 0;
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if (*ftp).in_use {
@@ -3629,7 +3629,7 @@ pub unsafe extern "C" fn ftp_get(
     (*ftp).in_use = true_0 != 0;
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             if resumepos > 0 as zend_long {
                 let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                     &raw mut arg as *mut ::core::ffi::c_char,
@@ -3672,7 +3672,7 @@ pub unsafe extern "C" fn ftp_get(
                                 && (*ftp).resp != 125 as ::core::ffi::c_int)
                         {
                             data = data_accept(data, ftp);
-                            if !data.is_null() {
+                            if php_zend_type_core::ptr_is_present(data.is_null()) {
                                 loop {
                                     rcvd = my_recv(
                                         ftp,
@@ -3707,7 +3707,7 @@ pub unsafe extern "C" fn ftp_get(
                                                     '\r' as i32,
                                                     e.offset_from(ptr) as ::core::ffi::c_long as size_t,
                                                 ) as *mut ::core::ffi::c_char;
-                                                !s.is_null()
+                                                php_zend_type_core::ptr_is_present(s.is_null())
                                             }
                                         {
                                             _php_stream_write(
@@ -3887,7 +3887,7 @@ pub unsafe extern "C" fn ftp_put(
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if (*ftp).in_use {
@@ -3902,7 +3902,7 @@ pub unsafe extern "C" fn ftp_put(
     (*ftp).in_use = true_0 != 0;
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             if startpos > 0 as zend_long {
                 let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                     &raw mut arg as *mut ::core::ffi::c_char,
@@ -3945,7 +3945,7 @@ pub unsafe extern "C" fn ftp_put(
                                 && (*ftp).resp != 125 as ::core::ffi::c_int)
                         {
                             data = data_accept(data, ftp);
-                            if !data.is_null() {
+                            if php_zend_type_core::ptr_is_present(data.is_null()) {
                                 if !(ftp_send_stream_to_data_socket(
                                     ftp,
                                     data,
@@ -3984,7 +3984,7 @@ pub unsafe extern "C" fn ftp_append(
     mut type_0: ftptype_t,
 ) -> bool {
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if (*ftp).in_use {
@@ -3999,7 +3999,7 @@ pub unsafe extern "C" fn ftp_append(
     (*ftp).in_use = true_0 != 0;
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             (*ftp).data = data;
             if ftp_putcmd(
                 ftp,
@@ -4014,7 +4014,7 @@ pub unsafe extern "C" fn ftp_append(
                         && (*ftp).resp != 125 as ::core::ffi::c_int)
                 {
                     data = data_accept(data, ftp);
-                    if !data.is_null() {
+                    if php_zend_type_core::ptr_is_present(data.is_null()) {
                         if !(ftp_send_stream_to_data_socket(
                             ftp,
                             data,
@@ -4048,7 +4048,7 @@ pub unsafe extern "C" fn ftp_size(
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> zend_long {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
     if !ftp_type(ftp, FTPTYPE_IMAGE) {
@@ -4107,7 +4107,7 @@ pub unsafe extern "C" fn ftp_mdtm(
         ::core::ffi::c_char,
     >();
     let mut n: ::core::ffi::c_int = 0;
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return -(1 as ::core::ffi::c_int) as time_t;
     }
     if !ftp_putcmd(
@@ -4151,7 +4151,7 @@ pub unsafe extern "C" fn ftp_mdtm(
     tm.tm_isdst = -(1 as ::core::ffi::c_int);
     stamp = time(::core::ptr::null_mut::<time_t>());
     gmt = gmtime_r(&raw mut stamp, &raw mut tmbuf);
-    if gmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(gmt.is_null()) {
         return -(1 as ::core::ffi::c_int) as time_t;
     }
     (*gmt).tm_isdst = -(1 as ::core::ffi::c_int);
@@ -4166,7 +4166,7 @@ pub unsafe extern "C" fn ftp_delete(
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -4192,7 +4192,7 @@ pub unsafe extern "C" fn ftp_rename(
     mut dest: *const ::core::ffi::c_char,
     dest_len: size_t,
 ) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -4229,7 +4229,7 @@ pub unsafe extern "C" fn ftp_site(
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
 ) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -4261,7 +4261,7 @@ unsafe extern "C" fn ftp_putcmd(
     if !strpbrk(cmd, b"\r\n\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
         return false_0 != 0;
     }
-    if !args.is_null()
+    if php_zend_type_core::ptr_is_present(args.is_null())
         && *args.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
     {
         if cmd_len.wrapping_add(args_len).wrapping_add(4 as size_t)
@@ -4315,7 +4315,7 @@ unsafe extern "C" fn ftp_readline(mut ftp: *mut ftpbuf_t) -> bool {
     >();
     size = FTP_BUFSIZE as ::core::ffi::c_long;
     rcvd = 0 as ::core::ffi::c_long;
-    if !(*ftp).extra.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).extra.is_null()) {
         memmove(
             &raw mut (*ftp).inbuf as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void,
@@ -4381,7 +4381,7 @@ unsafe extern "C" fn ftp_readline(mut ftp: *mut ftpbuf_t) -> bool {
     return false_0 != 0;
 }
 unsafe extern "C" fn ftp_getresp(mut ftp: *mut ftpbuf_t) -> bool {
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
     (*ftp).resp = 0 as ::core::ffi::c_int;
@@ -4454,7 +4454,7 @@ unsafe extern "C" fn ftp_getresp(mut ftp: *mut ftpbuf_t) -> bool {
             .offset(4 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
         (FTP_BUFSIZE - 4 as ::core::ffi::c_int) as size_t,
     );
-    if !(*ftp).extra.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).extra.is_null()) {
         (*ftp).extra = (*ftp).extra.offset(-(4 as ::core::ffi::c_int as isize));
     }
     return true_0 != 0;
@@ -4676,7 +4676,7 @@ unsafe extern "C" fn my_recv(
         handle = (*(*ftp).data).ssl_handle;
         fd = (*(*ftp).data).fd;
     }
-    if !handle.is_null() {
+    if php_zend_type_core::ptr_is_present(handle.is_null()) {
         loop {
             nr_bytes = SSL_read(handle, buf, len as ::core::ffi::c_int);
             err = SSL_get_error(handle, nr_bytes);
@@ -5041,7 +5041,7 @@ unsafe extern "C" fn data_accept(
         && (*ftp).use_ssl_for_data as ::core::ffi::c_int != 0
     {
         ctx = SSL_get_SSL_CTX((*ftp).ssl_handle);
-        if ctx.is_null() {
+        if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5051,7 +5051,7 @@ unsafe extern "C" fn data_accept(
             return ::core::ptr::null_mut::<databuf_t>();
         }
         (*data).ssl_handle = SSL_new(ctx);
-        if (*data).ssl_handle.is_null() {
+        if php_zend_type_core::ptr_is_absent((*data).ssl_handle.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5065,7 +5065,7 @@ unsafe extern "C" fn data_accept(
             SSL_copy_session_id((*data).ssl_handle, (*ftp).ssl_handle);
         }
         session = (*ftp).last_ssl_session;
-        if session.is_null() {
+        if php_zend_type_core::ptr_is_absent(session.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5214,7 +5214,7 @@ unsafe extern "C" fn ftp_ssl_shutdown(
 }
 unsafe extern "C" fn data_close(mut ftp: *mut ftpbuf_t) {
     let mut data: *mut databuf_t = (*ftp).data;
-    if data.is_null() {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return;
     }
     if (*data).listener != -(1 as ::core::ffi::c_int) {
@@ -5271,7 +5271,7 @@ unsafe extern "C" fn ftp_genlist(
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
     tmpstream = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
-    if tmpstream.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmpstream.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5282,7 +5282,7 @@ unsafe extern "C" fn ftp_genlist(
     }
     if ftp_type(ftp, FTPTYPE_ASCII) {
         data = ftp_getdata(ftp);
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             (*ftp).data = data;
             if ftp_putcmd(ftp, cmd, cmd_len, path, path_len) {
                 if !(!ftp_getresp(ftp)
@@ -5299,7 +5299,7 @@ unsafe extern "C" fn ftp_genlist(
                         ) as *mut *mut ::core::ffi::c_char;
                     }
                     data = data_accept(data, ftp);
-                    if !data.is_null() {
+                    if php_zend_type_core::ptr_is_present(data.is_null()) {
                         size = 0 as size_t;
                         lines = 0 as size_t;
                         lastch = 0 as ::core::ffi::c_int;
@@ -5394,7 +5394,7 @@ unsafe extern "C" fn ftp_genlist(
     }
     data_close(ftp);
     _php_stream_free(tmpstream, PHP_STREAM_FREE_CLOSE);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         _efree(ret as *mut ::core::ffi::c_void);
     }
     return ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
@@ -5411,7 +5411,7 @@ pub unsafe extern "C" fn ftp_nb_get(
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return PHP_FTP_FAILED;
     }
     if (*ftp).in_use {
@@ -5423,7 +5423,7 @@ pub unsafe extern "C" fn ftp_nb_get(
         );
         return PHP_FTP_FAILED;
     }
-    if !(*ftp).data.is_null() {
+    if php_zend_type_core::ptr_is_present((*ftp).data.is_null()) {
         data_close(ftp);
         if !ftp_getresp(ftp)
             || (*ftp).resp != 226 as ::core::ffi::c_int
@@ -5440,7 +5440,7 @@ pub unsafe extern "C" fn ftp_nb_get(
         8515828400728868193 => {
             if ftp_type(ftp, type_0) {
                 data = ftp_getdata(ftp);
-                if !data.is_null() {
+                if php_zend_type_core::ptr_is_present(data.is_null()) {
                     if resumepos > 0 as zend_long {
                         let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                             &raw mut arg as *mut ::core::ffi::c_char,
@@ -5488,7 +5488,7 @@ pub unsafe extern "C" fn ftp_nb_get(
                                         && (*ftp).resp != 125 as ::core::ffi::c_int)
                                 {
                                     data = data_accept(data, ftp);
-                                    if !data.is_null() {
+                                    if php_zend_type_core::ptr_is_present(data.is_null()) {
                                         (*ftp).data = data;
                                         (*ftp).stream = outstream;
                                         (*ftp).lastch = 0 as ::core::ffi::c_char;
@@ -5615,7 +5615,7 @@ pub unsafe extern "C" fn ftp_nb_put(
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
-    if ftp.is_null() {
+    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if (*ftp).in_use {
@@ -5629,7 +5629,7 @@ pub unsafe extern "C" fn ftp_nb_put(
     }
     if ftp_type(ftp, type_0) {
         data = ftp_getdata(ftp);
-        if !data.is_null() {
+        if php_zend_type_core::ptr_is_present(data.is_null()) {
             if startpos > 0 as zend_long {
                 let mut arg_len: ::core::ffi::c_int = ap_php_snprintf(
                     &raw mut arg as *mut ::core::ffi::c_char,
@@ -5672,7 +5672,7 @@ pub unsafe extern "C" fn ftp_nb_put(
                                 && (*ftp).resp != 125 as ::core::ffi::c_int)
                         {
                             data = data_accept(data, ftp);
-                            if !data.is_null() {
+                            if php_zend_type_core::ptr_is_present(data.is_null()) {
                                 (*ftp).data = data;
                                 (*ftp).stream = instream;
                                 (*ftp).lastch = 0 as ::core::ffi::c_char;

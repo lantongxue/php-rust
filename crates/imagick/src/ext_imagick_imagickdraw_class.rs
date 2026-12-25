@@ -2780,7 +2780,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3368,7 +3368,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFillColor(
         IMAGICKDRAW_CLASS,
         &raw mut allocated,
     );
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3432,7 +3432,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setResolution(
     }
     _efree(buf as *mut ::core::ffi::c_void);
     draw_info = DestroyDrawInfo(draw_info);
-    if d_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(d_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Failed to allocate new DrawingWand structure\0" as *const u8
@@ -3478,7 +3478,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeColor(
         IMAGICKDRAW_CLASS,
         &raw mut allocated,
     );
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3707,7 +3707,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFont(
     );
     if !php_imagick_check_font(font, font_len as ::core::ffi::c_int) {
         absolute = expand_filepath(font, ::core::ptr::null_mut::<::core::ffi::c_char>());
-        if absolute.is_null() {
+        if php_zend_type_core::ptr_is_absent(absolute.is_null()) {
             php_imagick_throw_exception(
                 IMAGICKDRAW_CLASS,
                 b"Unable to set font, file path expansion failed\0" as *const u8
@@ -4086,7 +4086,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextUnderColor(
         IMAGICKDRAW_CLASS,
         &raw mut allocated,
     );
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4173,7 +4173,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFont(
             .obj as *mut zend_object,
     );
     font = DrawGetFont((*internd).drawing_wand);
-    if font.is_null() {
+    if php_zend_type_core::ptr_is_absent(font.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -4186,7 +4186,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFont(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !font.is_null() {
+        if php_zend_type_core::ptr_is_present(font.is_null()) {
             MagickRelinquishMemory(font as *mut ::core::ffi::c_void);
             font = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -4226,7 +4226,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontFamily(
             .obj as *mut zend_object,
     );
     font_family = DrawGetFontFamily((*internd).drawing_wand);
-    if font_family.is_null() {
+    if php_zend_type_core::ptr_is_absent(font_family.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -4239,7 +4239,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontFamily(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !font_family.is_null() {
+        if php_zend_type_core::ptr_is_present(font_family.is_null()) {
             MagickRelinquishMemory(font_family as *mut ::core::ffi::c_void);
             font_family = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -4456,7 +4456,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextEncoding(
             .obj as *mut zend_object,
     );
     encoding = DrawGetTextEncoding((*internd).drawing_wand);
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -4469,7 +4469,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextEncoding(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !encoding.is_null() {
+        if php_zend_type_core::ptr_is_present(encoding.is_null()) {
             MagickRelinquishMemory(encoding as *mut ::core::ffi::c_void);
             encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -4613,7 +4613,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_polygon(
         coordinate_array,
         &raw mut num_elements,
     );
-    if coordinates.is_null() {
+    if php_zend_type_core::ptr_is_absent(coordinates.is_null()) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Unable to read coordinate array\0" as *const u8
@@ -4659,7 +4659,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_bezier(
         coordinate_array,
         &raw mut num_elements,
     );
-    if coordinates.is_null() {
+    if php_zend_type_core::ptr_is_absent(coordinates.is_null()) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Unable to read coordinate array\0" as *const u8
@@ -4794,7 +4794,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_clone(
             .obj as *mut zend_object,
     );
     tmp_wand = CloneDrawingWand((*internd).drawing_wand);
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Failed to allocate DrawingWand structure\0" as *const u8
@@ -4866,7 +4866,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_affine(
         {
             pzval = &raw mut (*(*pzval).value.ref_0).val as *mut zval;
         }
-        if pzval.is_null() {
+        if php_zend_type_core::ptr_is_absent(pzval.is_null()) {
             php_imagick_throw_exception(
                 IMAGICKDRAW_CLASS,
                 b"AffineMatrix must contain keys: sx, rx, ry, sy, tx and ty\0"
@@ -5102,7 +5102,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipPath(
             .obj as *mut zend_object,
     );
     clip_path = DrawGetClipPath((*internd).drawing_wand);
-    if clip_path.is_null() {
+    if php_zend_type_core::ptr_is_absent(clip_path.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -5115,7 +5115,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipPath(
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-        if !clip_path.is_null() {
+        if php_zend_type_core::ptr_is_present(clip_path.is_null()) {
             MagickRelinquishMemory(clip_path as *mut ::core::ffi::c_void);
             clip_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -5483,7 +5483,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashArray(
         add_next_index_double(return_value, *stroke_array.offset(i as isize));
         i = i.wrapping_add(1);
     }
-    if !stroke_array.is_null() {
+    if php_zend_type_core::ptr_is_present(stroke_array.is_null()) {
         MagickRelinquishMemory(stroke_array as *mut ::core::ffi::c_void);
         stroke_array = ::core::ptr::null_mut::<::core::ffi::c_double>();
     }
@@ -5521,7 +5521,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeDashArray(
             .value
             .obj as *mut zend_object,
     );
-    if param_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(param_array.is_null()) {
         DrawSetStrokeDashArray(
             (*internd).drawing_wand,
             0 as size_t,
@@ -5531,7 +5531,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeDashArray(
         return;
     }
     double_array = php_imagick_zval_to_double_array(param_array, &raw mut elements);
-    if double_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(double_array.is_null()) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Cannot read stroke dash array parameter\0" as *const u8
@@ -5895,7 +5895,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getVectorGraphics(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !vector.is_null() {
+    if php_zend_type_core::ptr_is_present(vector.is_null()) {
         MagickRelinquishMemory(vector as *mut ::core::ffi::c_void);
         vector = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -5935,7 +5935,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextUnderColor(
             .obj as *mut zend_object,
     );
     tmp_wand = NewPixelWand();
-    if tmp_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Failed to allocate space for new PixelWand\0" as *const u8
@@ -6728,7 +6728,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_polyline(
         coordinate_array,
         &raw mut num_elements,
     );
-    if coordinates.is_null() {
+    if php_zend_type_core::ptr_is_absent(coordinates.is_null()) {
         php_imagick_throw_exception(
             IMAGICKDRAW_CLASS,
             b"Unable to read coordinate array\0" as *const u8
@@ -7009,7 +7009,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_render(
     old_locale = php_imagick_set_locale();
     status = DrawRender((*internd).drawing_wand);
     php_imagick_restore_locale(old_locale);
-    if !old_locale.is_null() {
+    if php_zend_type_core::ptr_is_present(old_locale.is_null()) {
         _efree(old_locale as *mut ::core::ffi::c_void);
     }
     if status as ::core::ffi::c_uint
@@ -7916,7 +7916,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setBorderColor(
         IMAGICKDRAW_CLASS,
         &raw mut allocated,
     );
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -8073,7 +8073,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getDensity(
             .obj as *mut zend_object,
     );
     density = DrawGetDensity((*internd).drawing_wand);
-    if density.is_null() {
+    if php_zend_type_core::ptr_is_absent(density.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     } else {

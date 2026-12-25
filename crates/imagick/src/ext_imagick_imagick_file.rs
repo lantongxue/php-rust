@@ -1998,7 +1998,7 @@ pub unsafe extern "C" fn php_imagick_file_init(
         &raw mut buffer as *mut ::core::ffi::c_char,
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
-    if (*file).absolute_path.is_null() {
+    if php_zend_type_core::ptr_is_absent((*file).absolute_path.is_null()) {
         (*file).absolute_path = _estrdup(
             b"\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -2007,7 +2007,7 @@ pub unsafe extern "C" fn php_imagick_file_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_file_deinit(mut file: *mut php_imagick_file_t) {
-    if !(*file).absolute_path.is_null() {
+    if php_zend_type_core::ptr_is_present((*file).absolute_path.is_null()) {
         _efree((*file).absolute_path as *mut ::core::ffi::c_void);
         (*file).absolute_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -2092,7 +2092,7 @@ unsafe extern "C" fn php_imagick_read_image_using_php_streams(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         zend_restore_error_handling(&raw mut error_handling);
         return IMAGICK_RW_UNDERLYING_LIBRARY as ::core::ffi::c_int;
     }
@@ -2146,7 +2146,7 @@ unsafe extern "C" fn php_imagick_read_image_using_php_streams(
 pub unsafe extern "C" fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if !core_globals.open_basedir.is_null()
+    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
         && php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int) != 0
     {
         return IMAGICK_RW_OPEN_BASEDIR_ERROR as ::core::ffi::c_int;
@@ -2258,7 +2258,7 @@ pub unsafe extern "C" fn php_imagick_stream_handler(
         return 0 as ::core::ffi::c_int != 0;
     }
     zend_restore_error_handling(&raw mut error_handling);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     match type_0 as ::core::ffi::c_uint {

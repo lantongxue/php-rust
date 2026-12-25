@@ -2944,10 +2944,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         >();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2965,11 +2965,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -3122,7 +3122,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -3143,7 +3143,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3522,7 +3522,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3587,7 +3587,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3689,7 +3689,7 @@ unsafe extern "C" fn zend_hash_add_mem(
     tmp.value.ptr = ::core::ptr::null_mut::<::core::ffi::c_void>();
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         (*zv).value.ptr = if zval_gc_flags((*ht).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -3775,7 +3775,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -3785,7 +3785,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
@@ -4041,7 +4041,7 @@ unsafe extern "C" fn php_zip_set_file_comment(
         &raw mut current_comment_len,
         ZIP_FL_ENC_RAW as zip_flags_t,
     );
-    if !current_comment.is_null() && current_comment_len as size_t == comment_len
+    if php_zend_type_core::ptr_is_present(current_comment.is_null()) && current_comment_len as size_t == comment_len
         && memcmp(
             current_comment as *const ::core::ffi::c_void,
             comment as *const ::core::ffi::c_void,
@@ -4073,7 +4073,7 @@ unsafe extern "C" fn php_zip_make_relative_path(
 ) -> *mut ::core::ffi::c_char {
     let mut path_begin: *mut ::core::ffi::c_char = path;
     let mut i: size_t = 0;
-    if path_len < 1 as size_t || path.is_null() {
+    if path_len < 1 as size_t || php_zend_type_core::ptr_is_absent(path.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
@@ -4111,7 +4111,7 @@ unsafe extern "C" fn php_zip_file_error(
     mut message: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut err: *mut zip_error_t = zip_file_get_error(zf as *mut zip_file_t);
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         *message = zip_error_strerror(err);
     }
     return zip_error_code_zip(err);
@@ -4258,7 +4258,7 @@ unsafe extern "C" fn php_zip_extract_file(
     new_state.cwd_length = 0 as size_t;
     virtual_file_ex(&raw mut new_state, file, None, CWD_EXPAND);
     path_cleaned = php_zip_make_relative_path(new_state.cwd, new_state.cwd_length);
-    if path_cleaned.is_null() {
+    if php_zend_type_core::ptr_is_absent(path_cleaned.is_null()) {
         _efree(new_state.cwd as *mut ::core::ffi::c_void);
         return 0 as ::core::ffi::c_int;
     }
@@ -4407,7 +4407,7 @@ unsafe extern "C" fn php_zip_extract_file(
     }
     zf = zip_fopen_index(za as *mut zip_t, idx as zip_uint64_t, 0 as zip_flags_t)
         as *mut zip_file;
-    if zf.is_null() {
+    if php_zend_type_core::ptr_is_absent(zf.is_null()) {
         n = -(1 as ::core::ffi::c_int);
     } else {
         stream = _php_stream_open_wrapper_ex(
@@ -4417,7 +4417,7 @@ unsafe extern "C" fn php_zip_extract_file(
             ::core::ptr::null_mut::<*mut zend_string>(),
             ::core::ptr::null_mut::<php_stream_context>(),
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             n = -(1 as ::core::ffi::c_int);
             zip_fclose(zf as *mut zip_file_t);
         } else {
@@ -4563,7 +4563,7 @@ unsafe extern "C" fn php_zip_add_file(
             &raw mut resolved_path as *mut ::core::ffi::c_char,
             b"rb\0" as *const u8 as *const ::core::ffi::c_char,
         ) as *mut FILE;
-        if fd.is_null() {
+        if php_zend_type_core::ptr_is_absent(fd.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         flags = (flags as ::core::ffi::c_uint ^ ZIP_FL_OPEN_FILE_NOW) as zip_flags_t;
@@ -4573,7 +4573,7 @@ unsafe extern "C" fn php_zip_add_file(
             offset_start,
             offset_len as zip_int64_t,
         ) as *mut zip_source;
-        if zs.is_null() {
+        if php_zend_type_core::ptr_is_absent(zs.is_null()) {
             fclose(fd);
             return FAILURE as ::core::ffi::c_int;
         }
@@ -4584,7 +4584,7 @@ unsafe extern "C" fn php_zip_add_file(
             offset_start,
             offset_len as zip_int64_t,
         ) as *mut zip_source;
-        if zs.is_null() {
+        if php_zend_type_core::ptr_is_absent(zs.is_null()) {
             return FAILURE as ::core::ffi::c_int;
         }
     }
@@ -4626,7 +4626,7 @@ unsafe extern "C" fn php_zip_parse_options(
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !option.is_null() {
+    if php_zend_type_core::ptr_is_present(option.is_null()) {
         if zval_get_type(option) as ::core::ffi::c_int != IS_FALSE
             && zval_get_type(option) as ::core::ffi::c_int != IS_TRUE
         {
@@ -4646,7 +4646,7 @@ unsafe extern "C" fn php_zip_parse_options(
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !option.is_null() {
+    if php_zend_type_core::ptr_is_present(option.is_null()) {
         if zval_get_type(option) as ::core::ffi::c_int != IS_LONG {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4663,7 +4663,7 @@ unsafe extern "C" fn php_zip_parse_options(
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !option.is_null() {
+        if php_zend_type_core::ptr_is_present(option.is_null()) {
             if zval_get_type(option) as ::core::ffi::c_int != IS_LONG {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4682,7 +4682,7 @@ unsafe extern "C" fn php_zip_parse_options(
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !option.is_null() {
+    if php_zend_type_core::ptr_is_present(option.is_null()) {
         if zval_get_type(option) as ::core::ffi::c_int != IS_LONG {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4699,7 +4699,7 @@ unsafe extern "C" fn php_zip_parse_options(
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !option.is_null() {
+        if php_zend_type_core::ptr_is_present(option.is_null()) {
             if zval_get_type(option) as ::core::ffi::c_int != IS_STRING {
                 zend_type_error(
                     b"Option \"enc_password\" must be of type string, %s given\0"
@@ -4718,7 +4718,7 @@ unsafe extern "C" fn php_zip_parse_options(
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !option.is_null() {
+    if php_zend_type_core::ptr_is_present(option.is_null()) {
         if zval_get_type(option) as ::core::ffi::c_int != IS_STRING {
             zend_type_error(
                 b"Option \"remove_path\" must be of type string, %s given\0" as *const u8
@@ -4752,7 +4752,7 @@ unsafe extern "C" fn php_zip_parse_options(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !option.is_null() {
+    if php_zend_type_core::ptr_is_present(option.is_null()) {
         if zval_get_type(option) as ::core::ffi::c_int != IS_STRING {
             zend_type_error(
                 b"Option \"add_path\" must be of type string, %s given\0" as *const u8
@@ -4786,7 +4786,7 @@ unsafe extern "C" fn php_zip_parse_options(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !option.is_null() {
+    if php_zend_type_core::ptr_is_present(option.is_null()) {
         if zval_get_type(option) as ::core::ffi::c_int != IS_LONG {
             zend_type_error(
                 b"Option \"flags\" must be of type int, %s given\0" as *const u8
@@ -4802,7 +4802,7 @@ unsafe extern "C" fn php_zip_parse_options(
 unsafe extern "C" fn php_zip_status(mut obj: *mut ze_zip_object) -> zend_long {
     let mut za: *mut zip = php_zip_object_za(obj);
     let mut zep: ::core::ffi::c_int = (*obj).err_zip;
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         let mut err: *mut zip_error_t = ::core::ptr::null_mut::<zip_error_t>();
         err = zip_get_error(za as *mut zip_t);
         zep = zip_error_code_zip(err);
@@ -4816,7 +4816,7 @@ unsafe extern "C" fn php_zip_last_id(mut obj: *mut ze_zip_object) -> zend_long {
 unsafe extern "C" fn php_zip_status_sys(mut obj: *mut ze_zip_object) -> zend_long {
     let mut za: *mut zip = php_zip_object_za(obj);
     let mut syp: ::core::ffi::c_int = (*obj).err_sys;
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         let mut err: *mut zip_error_t = ::core::ptr::null_mut::<zip_error_t>();
         err = zip_get_error(za as *mut zip_t);
         syp = zip_error_code_system(err);
@@ -4826,7 +4826,7 @@ unsafe extern "C" fn php_zip_status_sys(mut obj: *mut ze_zip_object) -> zend_lon
 }
 unsafe extern "C" fn php_zip_get_num_files(mut obj: *mut ze_zip_object) -> zend_long {
     let mut za: *mut zip = php_zip_object_za(obj);
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         let mut num: zip_int64_t = zip_get_num_entries(
             za as *mut zip_t,
             0 as zip_flags_t,
@@ -4843,7 +4843,7 @@ unsafe extern "C" fn php_zipobj_get_filename(
     mut obj: *mut ze_zip_object,
     mut len: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    if !obj.is_null() && !(*obj).filename.is_null() {
+    if php_zend_type_core::ptr_is_present(obj.is_null()) && php_zend_type_core::ptr_is_present((*obj).filename.is_null()) {
         *len = strlen((*obj).filename) as ::core::ffi::c_int;
         return (*obj).filename;
     }
@@ -4854,14 +4854,14 @@ unsafe extern "C" fn php_zipobj_get_zip_comment(
     mut len: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     let mut za: *mut zip = php_zip_object_za(obj);
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         return zip_get_archive_comment(za as *mut zip_t, len, 0 as zip_flags_t)
             as *mut ::core::ffi::c_char;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
 unsafe extern "C" fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
-    if !(*obj).archive.is_null() && (*(*obj).archive).close as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) && (*(*obj).archive).close as ::core::ffi::c_int != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Already being closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4926,7 +4926,7 @@ pub unsafe extern "C" fn php_zip_glob(
         }
         return 0 as ::core::ffi::c_int;
     }
-    if globbuf.gl_pathc == 0 || globbuf.gl_pathv.is_null() {
+    if globbuf.gl_pathc == 0 || php_zend_type_core::ptr_is_absent(globbuf.gl_pathv.is_null()) {
         php_globfree(&raw mut globbuf);
         return 0 as ::core::ffi::c_int;
     }
@@ -5053,7 +5053,7 @@ pub unsafe extern "C" fn php_zip_pcre(
         let mut capture_count: uint32_t = 0;
         let mut rc: ::core::ffi::c_int = 0;
         re = pcre_get_compiled_regex(regexp, &raw mut capture_count);
-        if re.is_null() {
+        if php_zend_type_core::ptr_is_absent(re.is_null()) {
             i = 0 as uint32_t;
             while i < files_cnt as uint32_t {
                 zend_string_release_ex(
@@ -5146,7 +5146,7 @@ pub unsafe extern "C" fn php_zip_pcre(
                 break;
             } else {
                 match_data = php_pcre_create_match_data(capture_count, re);
-                if match_data.is_null() {
+                if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
                     zend_string_release_ex(
                         *namelist.offset(i as isize) as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
@@ -5321,7 +5321,7 @@ unsafe extern "C" fn php_zip_property_reader(
     }
     match (*hnd).type_0 {
         IS_STRING => {
-            if !retchar.is_null() {
+            if php_zend_type_core::ptr_is_present(retchar.is_null()) {
                 let mut __z: *mut zval = rv;
                 let mut __s: *mut zend_string = zend_string_init(
                     retchar as *mut ::core::ffi::c_char,
@@ -5358,14 +5358,14 @@ unsafe extern "C" fn php_zip_get_property_ptr_ptr(
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hnd: *mut zip_prop_handler = ::core::ptr::null_mut::<zip_prop_handler>();
     obj = php_zip_fetch_object(object);
-    if !(*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         hnd = zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
             as *mut zip_prop_handler;
     }
-    if hnd.is_null() {
+    if php_zend_type_core::ptr_is_absent(hnd.is_null()) {
         retval = zend_std_get_property_ptr_ptr(object, name, type_0, cache_slot)
             as *mut zval;
-    } else if !cache_slot.is_null() {
+    } else if php_zend_type_core::ptr_is_present(cache_slot.is_null()) {
         let ref mut fresh22 = *cache_slot.offset(2 as ::core::ffi::c_int as isize);
         *fresh22 = NULL_0;
         let ref mut fresh23 = *cache_slot.offset(1 as ::core::ffi::c_int as isize);
@@ -5384,11 +5384,11 @@ unsafe extern "C" fn php_zip_write_property(
     let mut obj: *mut ze_zip_object = ::core::ptr::null_mut::<ze_zip_object>();
     let mut hnd: *mut zip_prop_handler = ::core::ptr::null_mut::<zip_prop_handler>();
     obj = php_zip_fetch_object(object);
-    if !(*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         hnd = zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
             as *mut zip_prop_handler;
     }
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot write read-only property %s::$%s\0" as *const u8
@@ -5412,13 +5412,13 @@ unsafe extern "C" fn php_zip_read_property(
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hnd: *mut zip_prop_handler = ::core::ptr::null_mut::<zip_prop_handler>();
     obj = php_zip_fetch_object(object);
-    if !(*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         hnd = zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
             as *mut zip_prop_handler;
     }
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         retval = php_zip_property_reader(obj, hnd, rv);
-        if retval.is_null() {
+        if php_zend_type_core::ptr_is_absent(retval.is_null()) {
             retval = &raw mut executor_globals.uninitialized_zval;
         }
     } else {
@@ -5442,11 +5442,11 @@ unsafe extern "C" fn php_zip_has_property(
     let mut hnd: *mut zip_prop_handler = ::core::ptr::null_mut::<zip_prop_handler>();
     let mut retval: bool = false_0 != 0;
     obj = php_zip_fetch_object(object);
-    if !(*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         hnd = zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
             as *mut zip_prop_handler;
     }
-    if !hnd.is_null() {
+    if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5457,7 +5457,7 @@ unsafe extern "C" fn php_zip_has_property(
             retval = true_0 != 0;
         } else {
             prop = php_zip_property_reader(obj, hnd, &raw mut tmp);
-            if !prop.is_null() {
+            if php_zend_type_core::ptr_is_present(prop.is_null()) {
                 if type_0 == 1 as ::core::ffi::c_int {
                     retval = zend_is_true(&raw mut tmp);
                 } else if type_0 == 0 as ::core::ffi::c_int {
@@ -5490,7 +5490,7 @@ unsafe extern "C" fn php_zip_get_properties(
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     obj = php_zip_fetch_object(object);
     props = zend_std_get_properties(object);
-    if (*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).prop_handler.is_null()) {
         return ::core::ptr::null_mut::<HashTable>();
     }
     let mut __ht: *const HashTable = (*obj).prop_handler;
@@ -5521,7 +5521,7 @@ unsafe extern "C" fn php_zip_get_properties(
                 u2: C2RustUnnamed { next: 0 },
             };
             ret = php_zip_property_reader(obj, hnd, &raw mut val);
-            if ret.is_null() {
+            if php_zend_type_core::ptr_is_absent(ret.is_null()) {
                 ret = &raw mut executor_globals.uninitialized_zval;
             }
             zend_hash_update(props, key as *mut zend_string, ret as *mut zval);
@@ -5535,7 +5535,7 @@ unsafe extern "C" fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c
     if !executor_globals.active as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    if !(*archive).progress_callback.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*archive).progress_callback.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*archive).progress_callback);
     }
 }
@@ -5544,7 +5544,7 @@ unsafe extern "C" fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_v
     if !executor_globals.active as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    if !(*archive).cancel_callback.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*archive).cancel_callback.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*archive).cancel_callback);
     }
 }
@@ -5567,7 +5567,7 @@ pub unsafe extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archi
     if (*archive).refcount != 0 as uint32_t {
         return;
     }
-    if !(*archive).za.is_null() {
+    if php_zend_type_core::ptr_is_present((*archive).za.is_null()) {
         (*archive).close = true_0 != 0;
         let mut err: ::core::ffi::c_int = zip_close((*archive).za as *mut zip_t);
         if err != 0 as ::core::ffi::c_int {
@@ -5583,7 +5583,7 @@ pub unsafe extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archi
     }
     php_zip_progress_callback_free(archive as *mut ::core::ffi::c_void);
     php_zip_cancel_callback_free(archive as *mut ::core::ffi::c_void);
-    if !(*archive).buffers.is_null() {
+    if php_zend_type_core::ptr_is_present((*archive).buffers.is_null()) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*archive).buffers_cnt {
             _efree(*(*archive).buffers.offset(i as isize) as *mut ::core::ffi::c_void);
@@ -5604,12 +5604,12 @@ unsafe extern "C" fn php_zip_object_detach_archive(
 }
 unsafe extern "C" fn php_zip_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut ze_zip_object = php_zip_fetch_object(object);
-    if !(*intern).archive.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).archive.is_null()) {
         php_zip_archive_release((*intern).archive);
         (*intern).archive = ::core::ptr::null_mut::<php_zip_archive>();
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
-    if !(*intern).filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).filename.is_null()) {
         _efree((*intern).filename as *mut ::core::ffi::c_void);
     }
 }
@@ -5629,8 +5629,8 @@ unsafe extern "C" fn php_zip_object_new(
 }
 unsafe extern "C" fn php_zip_free_dir(mut rsrc: *mut zend_resource) {
     let mut zip_int: *mut zip_rsrc = (*rsrc).ptr as *mut zip_rsrc;
-    if !zip_int.is_null() {
-        if !(*zip_int).za.is_null() {
+    if php_zend_type_core::ptr_is_present(zip_int.is_null()) {
+        if php_zend_type_core::ptr_is_present((*zip_int).za.is_null()) {
             if zip_close((*zip_int).za as *mut zip_t) != 0 as ::core::ffi::c_int {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5647,8 +5647,8 @@ unsafe extern "C" fn php_zip_free_dir(mut rsrc: *mut zend_resource) {
 }
 unsafe extern "C" fn php_zip_free_entry(mut rsrc: *mut zend_resource) {
     let mut zr_rsrc: *mut zip_read_rsrc = (*rsrc).ptr as *mut zip_read_rsrc;
-    if !zr_rsrc.is_null() {
-        if !(*zr_rsrc).zf.is_null() {
+    if php_zend_type_core::ptr_is_present(zr_rsrc.is_null()) {
+        if php_zend_type_core::ptr_is_present((*zr_rsrc).zf.is_null()) {
             zip_fclose((*zr_rsrc).zf as *mut zip_file_t);
             (*zr_rsrc).zf = ::core::ptr::null_mut::<zip_file>();
         }
@@ -5827,7 +5827,7 @@ pub unsafe extern "C" fn zif_zip_open(
         0 as ::core::ffi::c_int,
         &raw mut err,
     ) as *mut zip;
-    if (*rsrc_int).za.is_null() {
+    if php_zend_type_core::ptr_is_absent((*rsrc_int).za.is_null()) {
         _efree(rsrc_int as *mut ::core::ffi::c_void);
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = err as zend_long;
@@ -5863,7 +5863,7 @@ pub unsafe extern "C" fn zif_zip_close(
     }
     z_rsrc = zend_fetch_resource((*zip).value.res, le_zip_dir_name.as_ptr(), le_zip_dir)
         as *mut zip_rsrc;
-    if z_rsrc.is_null() {
+    if php_zend_type_core::ptr_is_absent(z_rsrc.is_null()) {
         return;
     }
     zend_list_close((*zip).value.res);
@@ -5890,10 +5890,10 @@ pub unsafe extern "C" fn zif_zip_read(
         le_zip_dir_name.as_ptr(),
         le_zip_dir,
     ) as *mut zip_rsrc;
-    if rsrc_int.is_null() {
+    if php_zend_type_core::ptr_is_absent(rsrc_int.is_null()) {
         return;
     }
-    if !rsrc_int.is_null() && !(*rsrc_int).za.is_null() {
+    if php_zend_type_core::ptr_is_present(rsrc_int.is_null()) && php_zend_type_core::ptr_is_present((*rsrc_int).za.is_null()) {
         if (*rsrc_int).index_current >= (*rsrc_int).num_files as zip_uint64_t {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -5986,7 +5986,7 @@ pub unsafe extern "C" fn zif_zip_read(
             (*rsrc_int).index_current,
             0 as zip_flags_t,
         ) as *mut zip_file;
-        if !(*zr_rsrc).zf.is_null() {
+        if php_zend_type_core::ptr_is_present((*zr_rsrc).zf.is_null()) {
             (*rsrc_int).index_current = (*rsrc_int).index_current.wrapping_add(1);
             let mut __z: *mut zval = return_value;
             (*__z).value.res = zend_register_resource(
@@ -6034,15 +6034,15 @@ pub unsafe extern "C" fn zif_zip_entry_open(
         le_zip_entry_name.as_ptr(),
         le_zip_entry,
     ) as *mut zip_read_rsrc;
-    if zr_rsrc.is_null() {
+    if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
     }
     z_rsrc = zend_fetch_resource((*zip).value.res, le_zip_dir_name.as_ptr(), le_zip_dir)
         as *mut zip_rsrc;
-    if z_rsrc.is_null() {
+    if php_zend_type_core::ptr_is_absent(z_rsrc.is_null()) {
         return;
     }
-    if !(*zr_rsrc).zf.is_null() {
+    if php_zend_type_core::ptr_is_present((*zr_rsrc).zf.is_null()) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
@@ -6070,7 +6070,7 @@ pub unsafe extern "C" fn zif_zip_entry_close(
         le_zip_entry_name.as_ptr(),
         le_zip_entry,
     ) as *mut zip_read_rsrc;
-    if zr_rsrc.is_null() {
+    if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
     }
     zend_list_close((*zip_entry).value.res);
@@ -6099,13 +6099,13 @@ pub unsafe extern "C" fn zif_zip_entry_read(
         le_zip_entry_name.as_ptr(),
         le_zip_entry,
     ) as *mut zip_read_rsrc;
-    if zr_rsrc.is_null() {
+    if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
     }
     if len <= 0 as zend_long {
         len = 1024 as zend_long;
     }
-    if !(*zr_rsrc).zf.is_null() {
+    if php_zend_type_core::ptr_is_present((*zr_rsrc).zf.is_null()) {
         buffer = zend_string_safe_alloc(
             1 as size_t,
             len as size_t,
@@ -6160,10 +6160,10 @@ unsafe extern "C" fn php_zip_entry_get_info(
         le_zip_entry_name.as_ptr(),
         le_zip_entry,
     ) as *mut zip_read_rsrc;
-    if zr_rsrc.is_null() {
+    if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
     }
-    if (*zr_rsrc).zf.is_null()
+    if php_zend_type_core::ptr_is_absent((*zr_rsrc).zf.is_null())
         || !zend_hash_index_exists(
             &raw mut executor_globals.regular_list,
             (*zr_rsrc).zip_rsrc_handle as zend_ulong,
@@ -6378,7 +6378,7 @@ pub unsafe extern "C" fn zim_ZipArchive_open(
         &raw mut (*filename).val as *mut ::core::ffi::c_char,
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
-    if resolved_path.is_null() {
+    if php_zend_type_core::ptr_is_absent(resolved_path.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6387,7 +6387,7 @@ pub unsafe extern "C" fn zim_ZipArchive_open(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !(*ze_obj).archive.is_null() {
+    if php_zend_type_core::ptr_is_present((*ze_obj).archive.is_null()) {
         if php_zipobj_closing(ze_obj) {
             _efree(resolved_path as *mut ::core::ffi::c_void);
             return;
@@ -6408,7 +6408,7 @@ pub unsafe extern "C" fn zim_ZipArchive_open(
         }
         php_zip_object_detach_archive(ze_obj, intern);
     }
-    if !(*ze_obj).filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*ze_obj).filename.is_null()) {
         _efree((*ze_obj).filename as *mut ::core::ffi::c_void);
         (*ze_obj).filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -6444,7 +6444,7 @@ pub unsafe extern "C" fn zim_ZipArchive_open(
     }
     intern = zip_open(resolved_path, flags as ::core::ffi::c_int, &raw mut err)
         as *mut zip;
-    if intern.is_null() || err != 0 {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) || err != 0 {
         _efree(resolved_path as *mut ::core::ffi::c_void);
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = err as zend_long;
@@ -6480,7 +6480,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setPassword(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6532,7 +6532,7 @@ pub unsafe extern "C" fn zim_ZipArchive_close(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6602,7 +6602,7 @@ pub unsafe extern "C" fn zim_ZipArchive_count(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6639,7 +6639,7 @@ pub unsafe extern "C" fn zim_ZipArchive_clearError(
     }
     ze_obj = php_zip_fetch_object((*self_0).value.obj as *mut zend_object);
     za = php_zip_object_za(ze_obj);
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         zip_error_clear(za as *mut zip_t);
     } else {
         (*ze_obj).err_zip = 0 as ::core::ffi::c_int;
@@ -6667,7 +6667,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getStatusString(
     }
     ze_obj = php_zip_fetch_object((*self_0).value.obj as *mut zend_object);
     za = php_zip_object_za(ze_obj);
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         let mut err: *mut zip_error_t = ::core::ptr::null_mut::<zip_error_t>();
         err = zip_get_error(za as *mut zip_t);
         let mut _s: *const ::core::ffi::c_char = zip_error_strerror(err);
@@ -6727,7 +6727,7 @@ pub unsafe extern "C" fn zim_ZipArchive_addEmptyDir(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6825,7 +6825,7 @@ unsafe extern "C" fn php_zip_add_from_pattern(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if !options.is_null() && zend_hash_num_elements(options) > 0 as uint32_t
+    if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements(options) > 0 as uint32_t
         && php_zip_parse_options(options, &raw mut opts) < 0 as ::core::ffi::c_int
     {
         return;
@@ -6871,7 +6871,7 @@ unsafe extern "C" fn php_zip_add_from_pattern(
             let mut basename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             zval_file = zend_hash_index_find((*return_value).value.arr, i as zend_ulong)
                 as *mut zval;
-            if !zval_file.is_null() {
+            if php_zend_type_core::ptr_is_present(zval_file.is_null()) {
                 if opts.remove_all_path != 0 {
                     basename = php_basename(
                         &raw mut (*(*zval_file).value.str_0).val
@@ -6882,7 +6882,7 @@ unsafe extern "C" fn php_zip_add_from_pattern(
                     );
                     file_stripped = &raw mut (*basename).val as *mut ::core::ffi::c_char;
                     file_stripped_len = (*basename).len;
-                } else if !opts.remove_path.is_null()
+                } else if php_zend_type_core::ptr_is_present(opts.remove_path.is_null())
                     && (*(*zval_file).value.str_0).len > opts.remove_path_len
                     && memcmp(
                         &raw mut (*(*zval_file).value.str_0).val
@@ -6917,11 +6917,11 @@ unsafe extern "C" fn php_zip_add_from_pattern(
                         as *mut ::core::ffi::c_char;
                     file_stripped_len = (*(*zval_file).value.str_0).len;
                 }
-                if !opts.add_path.is_null() {
+                if php_zend_type_core::ptr_is_present(opts.add_path.is_null()) {
                     if opts.add_path_len.wrapping_add(file_stripped_len)
                         > MAXPATHLEN as size_t
                     {
-                        if !basename.is_null() {
+                        if php_zend_type_core::ptr_is_present(basename.is_null()) {
                             zend_string_release_ex(
                                 basename as *mut zend_string,
                                 0 as ::core::ffi::c_int != 0,
@@ -6956,7 +6956,7 @@ unsafe extern "C" fn php_zip_add_from_pattern(
                 }
                 entry_name = &raw mut entry_name_buf as *mut ::core::ffi::c_char;
                 entry_name_len = strlen(entry_name);
-                if !basename.is_null() {
+                if php_zend_type_core::ptr_is_present(basename.is_null()) {
                     zend_string_release_ex(
                         basename as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
@@ -7201,7 +7201,7 @@ pub unsafe extern "C" fn zim_ZipArchive_addFromString(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7377,7 +7377,7 @@ pub unsafe extern "C" fn zim_ZipArchive_addFromString(
         (*buffer).len as zip_uint64_t,
         0 as ::core::ffi::c_int,
     ) as *mut zip_source;
-    if zs.is_null() {
+    if php_zend_type_core::ptr_is_absent(zs.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7431,7 +7431,7 @@ pub unsafe extern "C" fn zim_ZipArchive_statName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7539,7 +7539,7 @@ pub unsafe extern "C" fn zim_ZipArchive_statIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7632,7 +7632,7 @@ pub unsafe extern "C" fn zim_ZipArchive_locateName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7683,7 +7683,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getNameIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7695,7 +7695,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getNameIndex(
         index as zip_uint64_t,
         flags as zip_flags_t,
     );
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut _s: *const ::core::ffi::c_char = name as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -7734,7 +7734,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveComment(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7790,7 +7790,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveComment(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7802,7 +7802,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveComment(
         &raw mut comment_len,
         flags as ::core::ffi::c_int as zip_flags_t,
     );
-    if comment.is_null() {
+    if php_zend_type_core::ptr_is_absent(comment.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7837,7 +7837,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveFlag(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7884,7 +7884,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveFlag(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7934,7 +7934,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8009,7 +8009,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8082,7 +8082,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8154,7 +8154,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8222,7 +8222,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8256,7 +8256,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_try_assign_typed_ref_long(ref_0, opsys as zend_long);
@@ -8284,7 +8284,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-        if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_try_assign_typed_ref_long(ref_1, attr as zend_long);
@@ -8347,7 +8347,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8382,7 +8382,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_try_assign_typed_ref_long(ref_0, opsys as zend_long);
@@ -8410,7 +8410,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-        if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_try_assign_typed_ref_long(ref_1, attr as zend_long);
@@ -8466,7 +8466,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setEncryptionName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8542,7 +8542,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setEncryptionIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8612,7 +8612,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getCommentName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8682,7 +8682,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getCommentIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8743,7 +8743,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCompressionName(
         (*this).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8798,7 +8798,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCompressionIndex(
         (*this).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8849,7 +8849,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setMtimeName(
         (*this).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8904,7 +8904,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setMtimeIndex(
         (*this).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8946,7 +8946,7 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9005,7 +9005,7 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9067,7 +9067,7 @@ pub unsafe extern "C" fn zim_ZipArchive_renameIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9137,7 +9137,7 @@ pub unsafe extern "C" fn zim_ZipArchive_renameName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9195,7 +9195,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeIndex(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9257,7 +9257,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeName(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9313,7 +9313,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeAll(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9355,7 +9355,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeArchive(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9517,7 +9517,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9547,7 +9547,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
         }
     }
     let mut nelems: uint32_t = 0;
-    if !files_str.is_null() {
+    if php_zend_type_core::ptr_is_present(files_str.is_null()) {
         if php_zip_extract_file(
             intern,
             pathto,
@@ -9559,7 +9559,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    } else if !files_ht.is_null() {
+    } else if php_zend_type_core::ptr_is_present(files_ht.is_null()) {
         nelems = zend_hash_num_elements(files_ht);
         if nelems == 0 as uint32_t {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -9632,7 +9632,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
                 i as zip_uint64_t,
                 ZIP_FL_UNCHANGED as zip_flags_t,
             );
-            if file.is_null()
+            if php_zend_type_core::ptr_is_absent(file.is_null())
                 || php_zip_extract_file(intern, pathto, file, strlen(file), i) == 0
             {
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -9683,7 +9683,7 @@ unsafe extern "C" fn php_zip_get_from(
             (*self_0).value.obj as *mut zend_object,
         );
         intern = php_zip_object_za(obj);
-        if intern.is_null() {
+        if php_zend_type_core::ptr_is_absent(intern.is_null()) {
             zend_value_error(
                 b"Invalid or uninitialized Zip object\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -9719,7 +9719,7 @@ unsafe extern "C" fn php_zip_get_from(
             (*self_0).value.obj as *mut zend_object,
         );
         intern = php_zip_object_za(obj_0);
-        if intern.is_null() {
+        if php_zend_type_core::ptr_is_absent(intern.is_null()) {
             zend_value_error(
                 b"Invalid or uninitialized Zip object\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -9753,7 +9753,7 @@ unsafe extern "C" fn php_zip_get_from(
             flags as zip_flags_t,
         ) as *mut zip_file;
     }
-    if zf.is_null() {
+    if php_zend_type_core::ptr_is_absent(zf.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9898,7 +9898,7 @@ unsafe extern "C" fn php_zip_get_stream(
         (*self_0).value.obj as *mut zend_object,
     );
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9944,7 +9944,7 @@ unsafe extern "C" fn php_zip_get_stream(
         mode,
         flags as zip_flags_t,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.res = (*stream).res;
         (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
@@ -10044,7 +10044,7 @@ pub unsafe extern "C" fn zim_ZipArchive_registerProgressCallback(
     }
     obj = php_zip_fetch_object((*execute_data).This.value.obj as *mut zend_object);
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10155,7 +10155,7 @@ pub unsafe extern "C" fn zim_ZipArchive_registerCancelCallback(
     }
     obj = php_zip_fetch_object((*execute_data).This.value.obj as *mut zend_object);
     intern = php_zip_object_za(obj);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized Zip object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -10549,7 +10549,7 @@ unsafe extern "C" fn php_zip_fetch_object(
 }
 #[inline(always)]
 unsafe extern "C" fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
-    return if !(*obj).archive.is_null() {
+    return if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) {
         (*(*obj).archive).za
     } else {
         ::core::ptr::null_mut::<zip>()

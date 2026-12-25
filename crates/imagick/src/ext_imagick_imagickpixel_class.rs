@@ -1499,7 +1499,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1911,11 +1911,11 @@ pub unsafe extern "C" fn zim_ImagickPixel___construct(
             .value
             .obj as *mut zend_object,
     );
-    if !(*internp).pixel_wand.is_null() {
+    if php_zend_type_core::ptr_is_present((*internp).pixel_wand.is_null()) {
         DestroyPixelWand((*internp).pixel_wand);
     }
     (*internp).pixel_wand = NewPixelWand();
-    if (*internp).pixel_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent((*internp).pixel_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXEL_CLASS,
             b"Failed to allocate PixelWand structure\0" as *const u8
@@ -1923,7 +1923,7 @@ pub unsafe extern "C" fn zim_ImagickPixel___construct(
         );
         return;
     }
-    if !color_name.is_null() && color_name_len != 0 {
+    if php_zend_type_core::ptr_is_present(color_name.is_null()) && color_name_len != 0 {
         if PixelSetColor((*internp).pixel_wand, color_name) as ::core::ffi::c_uint
             == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -2068,7 +2068,7 @@ unsafe extern "C" fn s_is_pixelwand_similar(
         IMAGICKPIXEL_CLASS,
         &raw mut allocated,
     );
-    if color_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(color_wand.is_null()) {
         return;
     }
     status = IsPixelWandSimilar(
@@ -2538,7 +2538,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_getColorAsString(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    if !color_string.is_null() {
+    if php_zend_type_core::ptr_is_present(color_string.is_null()) {
         MagickRelinquishMemory(color_string as *mut ::core::ffi::c_void);
         color_string = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -2585,7 +2585,7 @@ pub unsafe extern "C" fn zim_ImagickPixel_clone(
             .obj as *mut zend_object,
     );
     pixel_wand = php_imagick_clone_pixelwand((*internp).pixel_wand);
-    if pixel_wand.is_null() {
+    if php_zend_type_core::ptr_is_absent(pixel_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXEL_CLASS,
             b"Failed to allocate\0" as *const u8 as *const ::core::ffi::c_char,

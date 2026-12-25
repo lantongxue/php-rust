@@ -1934,7 +1934,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1991,7 +1991,7 @@ pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 #[inline(always)]
 unsafe extern "C" fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
-    return if !(*obj).archive.is_null() {
+    return if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) {
         (*(*obj).archive).za
     } else {
         ::core::ptr::null_mut::<zip>()
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn php_zip_ops_read(
     let mut n: ssize_t = 0 as ssize_t;
     let mut self_0: *mut php_zip_stream_data_t = (*stream).abstract_0
         as *mut php_zip_stream_data_t;
-    if !(*self_0).zf.is_null() {
+    if php_zend_type_core::ptr_is_present((*self_0).zf.is_null()) {
         n = zip_fread(
             (*self_0).zf as *mut zip_file_t,
             buf as *mut ::core::ffi::c_void,
@@ -2039,7 +2039,7 @@ unsafe extern "C" fn php_zip_ops_write(
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
     return count as ssize_t;
@@ -2051,16 +2051,16 @@ unsafe extern "C" fn php_zip_ops_close(
     let mut self_0: *mut php_zip_stream_data_t = (*stream).abstract_0
         as *mut php_zip_stream_data_t;
     if close_handle != 0 {
-        if !(*self_0).zf.is_null() {
+        if php_zend_type_core::ptr_is_present((*self_0).zf.is_null()) {
             zip_fclose((*self_0).zf as *mut zip_file_t);
             (*self_0).zf = ::core::ptr::null_mut::<zip_file>();
         }
-        if !(*self_0).za.is_null() {
+        if php_zend_type_core::ptr_is_present((*self_0).za.is_null()) {
             zip_close((*self_0).za as *mut zip_t);
             (*self_0).za = ::core::ptr::null_mut::<zip>();
         }
     }
-    if !(*self_0).archive.is_null() {
+    if php_zend_type_core::ptr_is_present((*self_0).archive.is_null()) {
         php_zip_archive_release((*self_0).archive);
         (*self_0).archive = ::core::ptr::null_mut::<php_zip_archive>();
     }
@@ -2071,7 +2071,7 @@ unsafe extern "C" fn php_zip_ops_close(
 unsafe extern "C" fn php_zip_ops_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn php_zip_ops_stat(
     let mut err: ::core::ffi::c_int = 0;
     let mut file_basename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fragment: *const ::core::ffi::c_char = strchr(path, '#' as i32);
-    if fragment.is_null() {
+    if php_zend_type_core::ptr_is_absent(fragment.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     if strncasecmp(
@@ -2145,7 +2145,7 @@ unsafe extern "C" fn php_zip_ops_stat(
         ZIP_CREATE,
         &raw mut err,
     ) as *mut zip;
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         memset(
             ssb as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -2260,9 +2260,9 @@ pub unsafe extern "C" fn php_stream_zip_open(
     {
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if !arch.is_null() {
+    if php_zend_type_core::ptr_is_present(arch.is_null()) {
         zf = zip_fopen_index(arch as *mut zip_t, (*sb).index, flags) as *mut zip_file;
-        if !zf.is_null() {
+        if php_zend_type_core::ptr_is_present(zf.is_null()) {
             self_0 = (if 0 != 0 {
                 if ::core::mem::size_of::<php_zip_stream_data_t>() as usize <= 8 as usize
                 {
@@ -2435,7 +2435,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
         php_zip_stream_data_t,
     >();
     let mut fragment: *const ::core::ffi::c_char = strchr(path, '#' as i32);
-    if fragment.is_null() {
+    if php_zend_type_core::ptr_is_absent(fragment.is_null()) {
         return ::core::ptr::null_mut::<php_stream>();
     }
     if strncasecmp(
@@ -2483,16 +2483,16 @@ pub unsafe extern "C" fn php_stream_zip_opener(
         ZIP_CREATE,
         &raw mut err,
     ) as *mut zip;
-    if !za.is_null() {
+    if php_zend_type_core::ptr_is_present(za.is_null()) {
         let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !context.is_null()
+        if php_zend_type_core::ptr_is_present(context.is_null())
             && {
                 tmpzval = php_stream_context_get_option(
                     context,
                     b"zip\0" as *const u8 as *const ::core::ffi::c_char,
                     b"password\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-                !tmpzval.is_null()
+                php_zend_type_core::ptr_is_present(tmpzval.is_null())
             }
         {
             if zval_get_type(tmpzval) as ::core::ffi::c_int != IS_STRING
@@ -2510,7 +2510,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
             }
         }
         zf = zip_fopen(za as *mut zip_t, fragment, 0 as zip_flags_t) as *mut zip_file;
-        if !zf.is_null() {
+        if php_zend_type_core::ptr_is_present(zf.is_null()) {
             self_0 = (if 0 != 0 {
                 if ::core::mem::size_of::<php_zip_stream_data_t>() as usize <= 8 as usize
                 {
@@ -2656,7 +2656,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 mode,
             );
-            if !opened_path.is_null() {
+            if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
                 *opened_path = zend_string_init(
                     path,
                     strlen(path),
@@ -2671,7 +2671,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
         file_basename as *mut zend_string,
         0 as ::core::ffi::c_int != 0,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return ::core::ptr::null_mut::<php_stream>()
     } else {
         return stream
