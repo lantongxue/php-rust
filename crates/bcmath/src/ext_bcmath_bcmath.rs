@@ -1786,7 +1786,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -1820,7 +1820,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -2200,7 +2200,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -5348,7 +5348,7 @@ pub unsafe extern "C" fn zif_bcround(
                                             0 as ::core::ffi::c_int != 0,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            if !rounding_mode_ce.is_null() {
+                                            if php_zend_type_core::ptr_is_present(rounding_mode_ce.is_null()) {
                                                 _error = &raw mut (*(*rounding_mode_ce).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5387,7 +5387,7 @@ pub unsafe extern "C" fn zif_bcround(
     {
         return;
     }
-    if !mode_object.is_null() {
+    if php_zend_type_core::ptr_is_present(mode_object.is_null()) {
         mode = php_math_round_mode_from_enum(mode_object) as zend_long;
     }
     match mode {
@@ -5575,7 +5575,7 @@ unsafe extern "C" fn get_bcmath_number_from_zval(
 unsafe extern "C" fn bcmath_number_value_to_str(
     mut intern: *mut bcmath_number_obj_t,
 ) -> *mut zend_string {
-    if (*intern).value.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).value.is_null()) {
         (*intern).value = bc_num2str_ex((*intern).num, (*intern).scale);
     }
     return (*intern).value;
@@ -5594,11 +5594,11 @@ unsafe extern "C" fn bcmath_number_create(
 }
 unsafe extern "C" fn bcmath_number_free(mut obj: *mut zend_object) {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
-    if !(*intern).num.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).num.is_null()) {
         _bc_free_num_ex(&raw mut (*intern).num, 0 as ::core::ffi::c_int != 0);
         (*intern).num = ::core::ptr::null_mut::<bc_struct>();
     }
-    if !(*intern).value.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).value.is_null()) {
         zend_string_release((*intern).value as *mut zend_string);
         (*intern).value = ::core::ptr::null_mut::<zend_string>();
     }
@@ -5610,7 +5610,7 @@ unsafe extern "C" fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend
         bcmath_number_create(bcmath_number_ce),
     );
     (*clone).num = bc_copy_num((*original).num);
-    if !(*original).value.is_null() {
+    if php_zend_type_core::ptr_is_present((*original).value.is_null()) {
         (*clone).value = zend_string_copy((*original).value as *mut zend_string)
             as *mut zend_string;
     }
@@ -6203,18 +6203,18 @@ unsafe extern "C" fn bc_num_from_obj_or_str_or_long(
     mut str: *const zend_string,
     mut lval: zend_long,
 ) -> zend_result {
-    if !obj.is_null() {
+    if php_zend_type_core::ptr_is_present(obj.is_null()) {
         let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
         *num = (*intern).num;
-        if !full_scale.is_null() {
+        if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
             *full_scale = (*intern).scale;
         }
         return SUCCESS;
-    } else if !str.is_null() {
+    } else if php_zend_type_core::ptr_is_present(str.is_null()) {
         return php_str2num_ex(num, str, full_scale)
     } else {
         php_long2num(num, lval);
-        if !full_scale.is_null() {
+        if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
             *full_scale = 0 as size_t;
         }
         return SUCCESS;
@@ -6518,7 +6518,7 @@ unsafe extern "C" fn bc_num_from_obj_or_str_or_long_with_err(
         );
         return FAILURE;
     }
-    if !scale.is_null() {
+    if php_zend_type_core::ptr_is_present(scale.is_null()) {
         *scale = full_scale;
     }
     return SUCCESS;
@@ -6603,7 +6603,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___construct(
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_zval(
         &raw mut (*execute_data).This,
     );
-    if !(*intern).num.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).num.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_readonly_property_modification_error_ex(
             &raw mut (*(*bcmath_number_ce).name).val as *mut ::core::ffi::c_char,
             b"value\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6878,7 +6878,7 @@ unsafe extern "C" fn bcmath_number_calc_method(
             match current_block {
                 14722097688593474624 => {}
                 _ => {
-                    if num_obj.is_null() {
+                    if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
                         _bc_free_num_ex(&raw mut num, 0 as ::core::ffi::c_int != 0);
                     }
                     new_intern = bcmath_number_new_obj(ret, scale);
@@ -6890,7 +6890,7 @@ unsafe extern "C" fn bcmath_number_calc_method(
             }
         }
     }
-    if num_obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
         _bc_free_num_ex(&raw mut num, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -7118,7 +7118,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_divmod(
             } else {
                 bc_rm_trailing_zeros(quot);
                 bc_rm_trailing_zeros(rem);
-                if num_obj.is_null() {
+                if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
                     _bc_free_num_ex(&raw mut num, 0 as ::core::ffi::c_int != 0);
                 }
                 quot_intern = bcmath_number_new_obj(quot, 0 as size_t);
@@ -7150,7 +7150,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_divmod(
             }
         }
     }
-    if num_obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
         _bc_free_num_ex(&raw mut num, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -7409,13 +7409,13 @@ pub unsafe extern "C" fn zim_BcMath_Number_powmod(
                     }
                     0 => {
                         bc_rm_trailing_zeros(ret);
-                        if exponent_obj.is_null() {
+                        if php_zend_type_core::ptr_is_absent(exponent_obj.is_null()) {
                             _bc_free_num_ex(
                                 &raw mut exponent_num,
                                 0 as ::core::ffi::c_int != 0,
                             );
                         }
-                        if modulus_obj.is_null() {
+                        if php_zend_type_core::ptr_is_absent(modulus_obj.is_null()) {
                             _bc_free_num_ex(
                                 &raw mut modulus_num,
                                 0 as ::core::ffi::c_int != 0,
@@ -7435,10 +7435,10 @@ pub unsafe extern "C" fn zim_BcMath_Number_powmod(
             }
         }
     }
-    if exponent_obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(exponent_obj.is_null()) {
         _bc_free_num_ex(&raw mut exponent_num, 0 as ::core::ffi::c_int != 0);
     }
-    if modulus_obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(modulus_obj.is_null()) {
         _bc_free_num_ex(&raw mut modulus_num, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -7726,7 +7726,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_compare(
                 scale = scale_lval as size_t;
             }
             ret = bc_compare((*intern).num, num, scale) as zend_long;
-            if num_obj.is_null() {
+            if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
                 _bc_free_num_ex(&raw mut num, 0 as ::core::ffi::c_int != 0);
             }
             let mut __z_1: *mut zval = return_value;
@@ -7735,7 +7735,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_compare(
             return;
         }
     }
-    if num_obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(num_obj.is_null()) {
         _bc_free_num_ex(&raw mut num, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -7867,7 +7867,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_round(
                                 0 as ::core::ffi::c_int != 0,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                if !rounding_mode_ce.is_null() {
+                                if php_zend_type_core::ptr_is_present(rounding_mode_ce.is_null()) {
                                     _error = &raw mut (*(*rounding_mode_ce).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -7903,7 +7903,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_round(
     {
         return;
     }
-    if !mode_object.is_null() {
+    if php_zend_type_core::ptr_is_present(mode_object.is_null()) {
         rounding_mode = php_math_round_mode_from_enum(mode_object) as zend_long;
     }
     match rounding_mode {
@@ -8088,11 +8088,11 @@ pub unsafe extern "C" fn zim_BcMath_Number___unserialize(
         props,
         *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as *mut zval;
-    if !(zv.is_null() || zval_get_type(zv) as ::core::ffi::c_int != IS_STRING
+    if !(php_zend_type_core::ptr_is_absent(zv.is_null()) || zval_get_type(zv) as ::core::ffi::c_int != IS_STRING
         || (*(*zv).value.str_0).len == 0 as size_t)
     {
         intern = get_bcmath_number_from_zval(&raw mut (*execute_data).This);
-        if !(*intern).num.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*intern).num.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_readonly_property_modification_error_ex(
                 &raw mut (*(*bcmath_number_ce).name).val as *mut ::core::ffi::c_char,
                 b"value\0" as *const u8 as *const ::core::ffi::c_char,

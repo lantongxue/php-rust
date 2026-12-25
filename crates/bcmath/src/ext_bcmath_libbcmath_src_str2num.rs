@@ -155,16 +155,16 @@ pub unsafe extern "C" fn bc_str2num(
     } else {
         ::core::ptr::null::<::core::ffi::c_char>()
     };
-    if !((decimal_point.is_null() && *ptr as ::core::ffi::c_int != '\0' as i32)
+    if !((php_zend_type_core::ptr_is_absent(decimal_point.is_null()) && *ptr as ::core::ffi::c_int != '\0' as i32)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0)
     {
-        if !decimal_point.is_null() {
+        if php_zend_type_core::ptr_is_present(decimal_point.is_null()) {
             fractional_end = decimal_point.offset(1 as ::core::ffi::c_int as isize);
             fractional_ptr = fractional_end;
             if (*fractional_ptr as ::core::ffi::c_int == '\0' as i32)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
-                if !full_scale.is_null() {
+                if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
                     *full_scale = 0 as size_t;
                 }
                 current_block = 18205247673831092478;
@@ -175,7 +175,7 @@ pub unsafe extern "C" fn bc_str2num(
                 {
                     current_block = 8814961983132439004;
                 } else {
-                    if !full_scale.is_null() {
+                    if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
                         *full_scale = fractional_end.offset_from(fractional_ptr)
                             as ::core::ffi::c_long as size_t;
                     }
@@ -206,7 +206,7 @@ pub unsafe extern "C" fn bc_str2num(
                 }
             }
         } else {
-            if !full_scale.is_null() {
+            if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
                 *full_scale = 0 as size_t;
             }
             current_block = 18205247673831092478;

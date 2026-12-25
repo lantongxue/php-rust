@@ -1357,7 +1357,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2209,7 +2209,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                             }
                             str = zend_string_falloc(len, false_0 != 0, true_0 != 0)
                                 as *mut zend_string;
-                            if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                            if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                                 return PHP_JSON_T_ERROR as ::core::ffi::c_int;
                             }
                             *(&raw mut (*str).val as *mut ::core::ffi::c_char)

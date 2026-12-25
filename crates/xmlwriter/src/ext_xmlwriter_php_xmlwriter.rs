@@ -2008,7 +2008,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -2029,7 +2029,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2486,7 +2486,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2552,7 +2552,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2563,7 +2563,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2768,7 +2768,7 @@ static mut xmlwriter_object_handlers: zend_object_handlers = _zend_object_handle
 unsafe extern "C" fn xmlwriter_destroy_libxml_objects(
     mut intern: *mut ze_xmlwriter_object,
 ) {
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         xmlFreeTextWriter((*intern).ptr);
         (*intern).ptr = ::core::ptr::null_mut::<xmlTextWriter>();
         (*intern).output = ::core::ptr::null_mut::<smart_str>();
@@ -2805,7 +2805,7 @@ unsafe extern "C" fn _xmlwriter_get_valid_file_path(
     >();
     let mut isFileUri: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     uri = xmlCreateURI() as *mut xmlURI;
-    if uri.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     escsource = xmlURIEscapeStr(
@@ -2814,7 +2814,7 @@ unsafe extern "C" fn _xmlwriter_get_valid_file_path(
     );
     xmlParseURIReference(uri as xmlURIPtr, escsource as *mut ::core::ffi::c_char);
     xmlFree.expect("non-null function pointer")(escsource as *mut ::core::ffi::c_void);
-    if !(*uri).scheme.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
         if strncasecmp(
             source,
             b"file:///\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2851,7 +2851,7 @@ unsafe extern "C" fn _xmlwriter_get_valid_file_path(
             source = source.offset(16 as ::core::ffi::c_int as isize);
         }
     }
-    if (*uri).scheme.is_null() || isFileUri != 0 {
+    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || isFileUri != 0 {
         let mut file_dirname: [::core::ffi::c_char; 4096] = [0; 4096];
         let mut dir_len: size_t = 0;
         if tsrm_realpath(source, resolved_path).is_null()
@@ -3011,7 +3011,7 @@ unsafe extern "C" fn php_xmlwriter_string_arg(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3019,7 +3019,7 @@ unsafe extern "C" fn php_xmlwriter_string_arg(
         );
         return;
     }
-    if !subject_name.is_null() {
+    if php_zend_type_core::ptr_is_present(subject_name.is_null()) {
         if xmlValidateName(name as *mut xmlChar, 0 as ::core::ffi::c_int)
             != 0 as ::core::ffi::c_int
         {
@@ -3075,7 +3075,7 @@ unsafe extern "C" fn php_xmlwriter_end(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3120,7 +3120,7 @@ pub unsafe extern "C" fn zif_xmlwriter_set_indent(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3232,7 +3232,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_attribute_ns(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3310,7 +3310,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_attribute(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3399,7 +3399,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_attribute_ns(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3503,7 +3503,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_element_ns(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3609,7 +3609,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_element(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3635,7 +3635,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_element(
         );
         return;
     }
-    if content.is_null() {
+    if php_zend_type_core::ptr_is_absent(content.is_null()) {
         retval = xmlTextWriterStartElement(ptr, name as *mut xmlChar);
         if retval == -(1 as ::core::ffi::c_int) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -3707,7 +3707,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_element_ns(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3733,7 +3733,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_element_ns(
         );
         return;
     }
-    if content.is_null() {
+    if php_zend_type_core::ptr_is_absent(content.is_null()) {
         retval = xmlTextWriterStartElementNS(
             ptr,
             prefix as *mut xmlChar,
@@ -3833,7 +3833,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_pi(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -3894,7 +3894,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_cdata(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4005,7 +4005,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_comment(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4098,7 +4098,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_document(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4173,7 +4173,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4259,7 +4259,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4353,7 +4353,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd_element(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4463,7 +4463,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd_attlist(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4536,7 +4536,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd_entity(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4647,7 +4647,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd_entity(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -4721,7 +4721,7 @@ pub unsafe extern "C" fn zif_xmlwriter_open_uri(
     {
         return;
     }
-    if !self_0.is_null() {
+    if php_zend_type_core::ptr_is_present(self_0.is_null()) {
         ze_obj = php_xmlwriter_fetch_object((*self_0).value.obj as *mut zend_object);
     }
     if source_len == 0 as size_t {
@@ -4733,7 +4733,7 @@ pub unsafe extern "C" fn zif_xmlwriter_open_uri(
         &raw mut resolved_path as *mut ::core::ffi::c_char,
         MAXPATHLEN,
     );
-    if valid_file.is_null() {
+    if php_zend_type_core::ptr_is_absent(valid_file.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4743,11 +4743,11 @@ pub unsafe extern "C" fn zif_xmlwriter_open_uri(
         return;
     }
     ptr = xmlNewTextWriterFilename(valid_file, 0 as ::core::ffi::c_int);
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !self_0.is_null() {
+    if php_zend_type_core::ptr_is_present(self_0.is_null()) {
         xmlwriter_destroy_libxml_objects(ze_obj);
         (*ze_obj).ptr = ptr;
         (*ze_obj).output = ::core::ptr::null_mut::<smart_str>();
@@ -4853,7 +4853,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toUri(
         &raw mut resolved_path as *mut ::core::ffi::c_char,
         MAXPATHLEN,
     );
-    if valid_file.is_null() {
+    if php_zend_type_core::ptr_is_absent(valid_file.is_null()) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must resolve to a valid file path\0" as *const u8
@@ -4865,7 +4865,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toUri(
         valid_file,
         0 as ::core::ffi::c_int,
     );
-    if writer.is_null() {
+    if php_zend_type_core::ptr_is_absent(writer.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Could not construct libxml writer\0" as *const u8
@@ -4991,12 +4991,12 @@ unsafe extern "C" fn xml_writer_create_in_memory(
         output as *mut ::core::ffi::c_void,
         ::core::ptr::null_mut::<xmlCharEncodingHandler>(),
     );
-    if output_buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(output_buffer.is_null()) {
         _efree(output as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<xmlTextWriter>();
     }
     let mut writer: xmlTextWriterPtr = xmlNewTextWriter(output_buffer);
-    if writer.is_null() {
+    if php_zend_type_core::ptr_is_absent(writer.is_null()) {
         xmlOutputBufferClose(output_buffer);
         return ::core::ptr::null_mut::<xmlTextWriter>();
     }
@@ -5029,16 +5029,16 @@ pub unsafe extern "C" fn zif_xmlwriter_open_memory(
     {
         return;
     }
-    if !self_0.is_null() {
+    if php_zend_type_core::ptr_is_present(self_0.is_null()) {
         ze_obj = php_xmlwriter_fetch_object((*self_0).value.obj as *mut zend_object);
     }
     let mut output: *mut smart_str = ::core::ptr::null_mut::<smart_str>();
     let mut ptr: xmlTextWriterPtr = xml_writer_create_in_memory(&raw mut output);
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !self_0.is_null() {
+    if php_zend_type_core::ptr_is_present(self_0.is_null()) {
         xmlwriter_destroy_libxml_objects(ze_obj);
         (*ze_obj).ptr = ptr;
         (*ze_obj).output = output;
@@ -5069,7 +5069,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toMemory(
     }
     let mut output: *mut smart_str = ::core::ptr::null_mut::<smart_str>();
     let mut writer: xmlTextWriterPtr = xml_writer_create_in_memory(&raw mut output);
-    if writer.is_null() {
+    if php_zend_type_core::ptr_is_absent(writer.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Could not construct libxml writer\0" as *const u8
@@ -5085,7 +5085,7 @@ unsafe extern "C" fn xml_writer_stream_write(
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut resource: *mut zend_resource = context as *mut zend_resource;
-    if !(*resource).ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut stream: *mut php_stream = (*resource).ptr as *mut php_stream;
         return _php_stream_write(stream, buffer, len as size_t) as ::core::ffi::c_int;
     }
@@ -5178,7 +5178,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
         php_file_le_stream(),
         php_file_le_pstream(),
     ) as *mut php_stream;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return;
     }
     let mut output_buffer: xmlOutputBufferPtr = xmlOutputBufferCreateIO(
@@ -5197,7 +5197,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
         (*stream).res as *mut ::core::ffi::c_void,
         ::core::ptr::null_mut::<xmlCharEncodingHandler>(),
     );
-    if output_buffer.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(output_buffer.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Could not construct libxml output buffer\0" as *const u8
@@ -5207,7 +5207,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
     }
     zval_addref_p(stream_zv as *mut zval);
     let mut writer: xmlTextWriterPtr = xmlNewTextWriter(output_buffer);
-    if writer.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(writer.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         xmlOutputBufferClose(output_buffer);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5253,7 +5253,7 @@ unsafe extern "C" fn php_xmlwriter_flush(
         (*self_0).value.obj as *mut zend_object,
     );
     ptr = (*obj).ptr;
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid or uninitialized XMLWriter object\0" as *const u8
@@ -5265,7 +5265,7 @@ unsafe extern "C" fn php_xmlwriter_flush(
         (*self_0).value.obj as *mut zend_object,
     ))
         .output;
-    if force_string == 1 as ::core::ffi::c_int && output.is_null() {
+    if force_string == 1 as ::core::ffi::c_int && php_zend_type_core::ptr_is_absent(output.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -5273,7 +5273,7 @@ unsafe extern "C" fn php_xmlwriter_flush(
         return;
     }
     output_bytes = xmlTextWriterFlush(ptr);
-    if !output.is_null() {
+    if php_zend_type_core::ptr_is_present(output.is_null()) {
         if empty {
             let mut __z_0: *mut zval = return_value;
             let mut __s_0: *mut zend_string = smart_str_extract(output);
@@ -5293,7 +5293,7 @@ unsafe extern "C" fn php_xmlwriter_flush(
                 false_0 != 0,
                 true_0 != 0,
             ) as *mut zend_string;
-            if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 return;
             }
             let mut __z_1: *mut zval = return_value;
@@ -5956,7 +5956,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 15762723172795445449;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -5996,7 +5996,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -6004,21 +6004,21 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if !(*str).s.is_null() { (*(*str).s).len } else { 0 as size_t };
+    return if php_zend_type_core::ptr_is_present((*str).s.is_null()) { (*(*str).s).len } else { 0 as size_t };
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc(
             (*str).s as *mut zend_string,
             (*(*str).s).len,
@@ -6032,7 +6032,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);

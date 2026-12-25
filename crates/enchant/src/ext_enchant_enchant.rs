@@ -1587,7 +1587,7 @@ unsafe extern "C" fn zend_try_array_init_size(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
@@ -1942,7 +1942,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1988,7 +1988,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_properties_size(
@@ -2422,7 +2422,7 @@ unsafe extern "C" fn php_enchant_list_dicts_fn(
 }
 unsafe extern "C" fn php_enchant_broker_free(mut object: *mut zend_object) {
     let mut broker: *mut enchant_broker = enchant_broker_from_obj(object);
-    if !(*broker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_present((*broker).pbroker.is_null()) {
         enchant_broker_free((*broker).pbroker);
         (*broker).pbroker = ::core::ptr::null_mut::<EnchantBroker>();
     }
@@ -2430,11 +2430,11 @@ unsafe extern "C" fn php_enchant_broker_free(mut object: *mut zend_object) {
 }
 unsafe extern "C" fn php_enchant_dict_free(mut object: *mut zend_object) {
     let mut dict: *mut enchant_dict = enchant_dict_from_obj(object);
-    if !(*dict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_present((*dict).pdict.is_null()) {
         let mut broker: *mut enchant_broker = enchant_broker_from_obj(
             (*dict).zbroker.value.obj as *mut zend_object,
         );
-        if !broker.is_null() && !(*broker).pbroker.is_null() {
+        if php_zend_type_core::ptr_is_present(broker.is_null()) && php_zend_type_core::ptr_is_present((*broker).pbroker.is_null()) {
             enchant_broker_free_dict((*broker).pbroker, (*dict).pdict);
             (*broker).nb_dict -= 1;
             zval_ptr_dtor(&raw mut (*dict).zbroker);
@@ -2551,7 +2551,7 @@ pub unsafe extern "C" fn zif_enchant_broker_init(
         return;
     }
     pbroker = enchant_broker_init();
-    if !pbroker.is_null() {
+    if php_zend_type_core::ptr_is_present(pbroker.is_null()) {
         object_init_ex(return_value, enchant_broker_ce);
         broker = enchant_broker_from_obj((*return_value).value.obj as *mut zend_object);
         (*broker).pbroker = pbroker;
@@ -2578,7 +2578,7 @@ pub unsafe extern "C" fn zif_enchant_broker_free(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2593,7 +2593,7 @@ pub unsafe extern "C" fn zif_enchant_broker_free(
         );
         return;
     }
-    if !(*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_present((*pbroker).pbroker.is_null()) {
         enchant_broker_free((*pbroker).pbroker);
         (*pbroker).pbroker = ::core::ptr::null_mut::<EnchantBroker>();
     }
@@ -2617,7 +2617,7 @@ pub unsafe extern "C" fn zif_enchant_broker_get_error(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2625,7 +2625,7 @@ pub unsafe extern "C" fn zif_enchant_broker_get_error(
         return;
     }
     msg = enchant_broker_get_error((*pbroker).pbroker);
-    if !msg.is_null() {
+    if php_zend_type_core::ptr_is_present(msg.is_null()) {
         let mut _s: *const ::core::ffi::c_char = msg;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -2700,7 +2700,7 @@ pub unsafe extern "C" fn zif_enchant_broker_list_dicts(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2759,7 +2759,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_dict(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2771,7 +2771,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_dict(
         return;
     }
     pdict = enchant_broker_request_dict((*pbroker).pbroker, tag);
-    if !pdict.is_null() {
+    if php_zend_type_core::ptr_is_present(pdict.is_null()) {
         (*pbroker).nb_dict += 1;
         object_init_ex(return_value, enchant_dict_ce);
         dict = enchant_dict_from_obj((*return_value).value.obj as *mut zend_object);
@@ -2817,7 +2817,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_pwl_dict(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2825,7 +2825,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_pwl_dict(
         return;
     }
     pdict = enchant_broker_request_pwl_dict((*pbroker).pbroker, pwl);
-    if !pdict.is_null() {
+    if php_zend_type_core::ptr_is_present(pdict.is_null()) {
         (*pbroker).nb_dict += 1;
         object_init_ex(return_value, enchant_dict_ce);
         dict = enchant_dict_from_obj((*return_value).value.obj as *mut zend_object);
@@ -2861,18 +2861,18 @@ pub unsafe extern "C" fn zif_enchant_broker_free_dict(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if !(*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_present((*pdict).pdict.is_null()) {
         let mut broker: *mut enchant_broker = enchant_broker_from_obj(
             (*pdict).zbroker.value.obj as *mut zend_object,
         );
-        if !broker.is_null() && !(*broker).pbroker.is_null() {
+        if php_zend_type_core::ptr_is_present(broker.is_null()) && php_zend_type_core::ptr_is_present((*broker).pbroker.is_null()) {
             enchant_broker_free_dict((*broker).pbroker, (*pdict).pdict);
             (*broker).nb_dict -= 1;
             zval_ptr_dtor(&raw mut (*pdict).zbroker);
@@ -2904,7 +2904,7 @@ pub unsafe extern "C" fn zif_enchant_broker_dict_exists(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2954,7 +2954,7 @@ pub unsafe extern "C" fn zif_enchant_broker_set_ordering(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2998,7 +2998,7 @@ pub unsafe extern "C" fn zif_enchant_broker_describe(
         return;
     }
     pbroker = enchant_broker_from_obj((*broker).value.obj as *mut zend_object);
-    if (*pbroker).pbroker.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pbroker).pbroker.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantBroker object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3047,14 +3047,14 @@ pub unsafe extern "C" fn zif_enchant_dict_quick_check(
     {
         return;
     }
-    if !sugg.is_null() {
+    if php_zend_type_core::ptr_is_present(sugg.is_null()) {
         sugg = zend_try_array_init(sugg);
-        if sugg.is_null() {
+        if php_zend_type_core::ptr_is_absent(sugg.is_null()) {
             return;
         }
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3068,7 +3068,7 @@ pub unsafe extern "C" fn zif_enchant_dict_quick_check(
         let mut suggs: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             *mut ::core::ffi::c_char,
         >();
-        if sugg.is_null() && (*execute_data).This.u2.num_args == 2 as uint32_t {
+        if php_zend_type_core::ptr_is_absent(sugg.is_null()) && (*execute_data).This.u2.num_args == 2 as uint32_t {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -3078,7 +3078,7 @@ pub unsafe extern "C" fn zif_enchant_dict_quick_check(
             wordlen as ssize_t,
             &raw mut n_sugg,
         );
-        if !suggs.is_null() && n_sugg != 0 {
+        if php_zend_type_core::ptr_is_present(suggs.is_null()) && n_sugg != 0 {
             let mut i: size_t = 0;
             i = 0 as size_t;
             while i < n_sugg {
@@ -3115,7 +3115,7 @@ pub unsafe extern "C" fn zif_enchant_dict_check(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3160,7 +3160,7 @@ pub unsafe extern "C" fn zif_enchant_dict_suggest(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3185,7 +3185,7 @@ pub unsafe extern "C" fn zif_enchant_dict_suggest(
         wordlen as ssize_t,
         &raw mut n_sugg,
     );
-    if !suggs.is_null() && n_sugg != 0 {
+    if php_zend_type_core::ptr_is_present(suggs.is_null()) && n_sugg != 0 {
         let mut i: size_t = 0;
         i = 0 as size_t;
         while i < n_sugg {
@@ -3218,7 +3218,7 @@ pub unsafe extern "C" fn zif_enchant_dict_add(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3250,7 +3250,7 @@ pub unsafe extern "C" fn zif_enchant_dict_remove(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3282,7 +3282,7 @@ pub unsafe extern "C" fn zif_enchant_dict_add_to_session(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3314,7 +3314,7 @@ pub unsafe extern "C" fn zif_enchant_dict_remove_from_session(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3346,7 +3346,7 @@ pub unsafe extern "C" fn zif_enchant_dict_is_added(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3393,7 +3393,7 @@ pub unsafe extern "C" fn zif_enchant_dict_store_replacement(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3426,7 +3426,7 @@ pub unsafe extern "C" fn zif_enchant_dict_get_error(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3434,7 +3434,7 @@ pub unsafe extern "C" fn zif_enchant_dict_get_error(
         return;
     }
     msg = enchant_dict_get_error((*pdict).pdict);
-    if !msg.is_null() {
+    if php_zend_type_core::ptr_is_present(msg.is_null()) {
         let mut _s: *const ::core::ffi::c_char = msg as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -3465,7 +3465,7 @@ pub unsafe extern "C" fn zif_enchant_dict_describe(
         return;
     }
     pdict = enchant_dict_from_obj((*dict).value.obj as *mut zend_object);
-    if (*pdict).pdict.is_null() {
+    if php_zend_type_core::ptr_is_absent((*pdict).pdict.is_null()) {
         zend_value_error(
             b"Invalid or uninitialized EnchantDictionary object\0" as *const u8
                 as *const ::core::ffi::c_char,

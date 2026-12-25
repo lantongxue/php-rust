@@ -1783,7 +1783,7 @@ unsafe extern "C" fn zend_hash_str_find_ind(
 ) -> *mut zval {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    return if !zv.is_null() && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
         if zval_get_type((*zv).value.zv) as ::core::ffi::c_int != IS_UNDEF {
             (*zv).value.zv
         } else {
@@ -1856,12 +1856,12 @@ unsafe extern "C" fn php_bz2_decompress_filter(
     let mut status: ::core::ffi::c_int = 0;
     let mut exit_status: php_stream_filter_status_t = PSFS_FEED_ME;
     let mut streamp: *mut bz_stream = ::core::ptr::null_mut::<bz_stream>();
-    if (*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*thisfilter).abstract_0.value.ptr.is_null()) {
         return PSFS_ERR_FATAL;
     }
     data = (*thisfilter).abstract_0.value.ptr as *mut php_bz2_filter_data;
     streamp = &raw mut (*data).strm;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         let mut bin: size_t = 0 as size_t;
         let mut desired: size_t = 0;
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
@@ -1986,13 +1986,13 @@ unsafe extern "C" fn php_bz2_decompress_filter(
             }
         }
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return exit_status;
 }
 unsafe extern "C" fn php_bz2_decompress_dtor(mut thisfilter: *mut php_stream_filter) {
-    if !thisfilter.is_null() && !(*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_bz2_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_bz2_filter_data;
         if (*data).status as ::core::ffi::c_uint
@@ -2053,11 +2053,11 @@ unsafe extern "C" fn php_bz2_compress_filter(
     let mut consumed: size_t = 0 as size_t;
     let mut status: ::core::ffi::c_int = 0;
     let mut exit_status: php_stream_filter_status_t = PSFS_FEED_ME;
-    if (*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*thisfilter).abstract_0.value.ptr.is_null()) {
         return PSFS_ERR_FATAL;
     }
     data = (*thisfilter).abstract_0.value.ptr as *mut php_bz2_filter_data;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         let mut bin: size_t = 0 as size_t;
         let mut desired: size_t = 0;
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
@@ -2153,13 +2153,13 @@ unsafe extern "C" fn php_bz2_compress_filter(
             }
         }
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return exit_status;
 }
 unsafe extern "C" fn php_bz2_compress_dtor(mut thisfilter: *mut php_stream_filter) {
-    if !(*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_bz2_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_bz2_filter_data;
         BZ2_bzCompressEnd(&raw mut (*data).strm);
@@ -2404,7 +2404,7 @@ unsafe extern "C" fn php_bz2_filter_create(
     {
         (*data).set_small_footprint(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
         (*data).set_expect_concatenated(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-        if !filterparams.is_null() {
+        if php_zend_type_core::ptr_is_present(filterparams.is_null()) {
             let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
             if zval_get_type(filterparams) as ::core::ffi::c_int == IS_ARRAY
                 || zval_get_type(filterparams) as ::core::ffi::c_int == IS_OBJECT
@@ -2429,7 +2429,7 @@ unsafe extern "C" fn php_bz2_filter_create(
                     (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zval;
-                if !tmpzval.is_null() {
+                if php_zend_type_core::ptr_is_present(tmpzval.is_null()) {
                     (*data)
                         .set_expect_concatenated(
                             zend_is_true(tmpzval) as ::core::ffi::c_uint
@@ -2446,7 +2446,7 @@ unsafe extern "C" fn php_bz2_filter_create(
             } else {
                 tmpzval = filterparams;
             }
-            if !tmpzval.is_null() {
+            if php_zend_type_core::ptr_is_present(tmpzval.is_null()) {
                 (*data)
                     .set_small_footprint(
                         zend_is_true(tmpzval) as ::core::ffi::c_uint
@@ -2463,7 +2463,7 @@ unsafe extern "C" fn php_bz2_filter_create(
     {
         let mut blockSize100k: ::core::ffi::c_int = PHP_BZ2_FILTER_DEFAULT_BLOCKSIZE;
         let mut workFactor: ::core::ffi::c_int = PHP_BZ2_FILTER_DEFAULT_WORKFACTOR;
-        if !filterparams.is_null() {
+        if php_zend_type_core::ptr_is_present(filterparams.is_null()) {
             let mut tmpzval_0: *mut zval = ::core::ptr::null_mut::<zval>();
             if zval_get_type(filterparams) as ::core::ffi::c_int == IS_ARRAY
                 || zval_get_type(filterparams) as ::core::ffi::c_int == IS_OBJECT
@@ -2488,7 +2488,7 @@ unsafe extern "C" fn php_bz2_filter_create(
                     (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zval;
-                if !tmpzval_0.is_null() {
+                if php_zend_type_core::ptr_is_present(tmpzval_0.is_null()) {
                     let mut blocks: zend_long = zval_get_long(tmpzval_0);
                     if blocks < 1 as zend_long || blocks > 9 as zend_long {
                         php_error_docref(
@@ -2508,7 +2508,7 @@ unsafe extern "C" fn php_bz2_filter_create(
                     (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zval;
-                if !tmpzval_0.is_null() {
+                if php_zend_type_core::ptr_is_present(tmpzval_0.is_null()) {
                     let mut work: zend_long = zval_get_long(tmpzval_0);
                     if work < 0 as zend_long || work > 250 as zend_long {
                         php_error_docref(

@@ -2191,7 +2191,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2257,7 +2257,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2332,7 +2332,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2703,7 +2703,7 @@ pub unsafe extern "C" fn php_random_range32(
         let mut r: php_random_result = (*algo).generate.expect("non-null function pointer")(state);
         result = result | (r.result as uint32_t) << total_size.wrapping_mul(8 as size_t);
         total_size = total_size.wrapping_add(r.size);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return 0 as uint32_t;
         }
         if !(total_size < ::core::mem::size_of::<uint32_t>() as usize) {
@@ -2739,7 +2739,7 @@ pub unsafe extern "C" fn php_random_range32(
                 (*algo).generate.expect("non-null function pointer")(state);
             result = result | (r_0.result as uint32_t) << total_size.wrapping_mul(8 as size_t);
             total_size = total_size.wrapping_add(r_0.size);
-            if !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 return 0 as uint32_t;
             }
             if !(total_size < ::core::mem::size_of::<uint32_t>() as usize) {
@@ -2764,7 +2764,7 @@ pub unsafe extern "C" fn php_random_range64(
         let mut r: php_random_result = (*algo).generate.expect("non-null function pointer")(state);
         result = result | r.result << total_size.wrapping_mul(8 as size_t);
         total_size = total_size.wrapping_add(r.size);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return 0 as uint64_t;
         }
         if !(total_size < ::core::mem::size_of::<uint64_t>() as usize) {
@@ -2801,7 +2801,7 @@ pub unsafe extern "C" fn php_random_range64(
                 (*algo).generate.expect("non-null function pointer")(state);
             result = result | r_0.result << total_size.wrapping_mul(8 as size_t);
             total_size = total_size.wrapping_add(r_0.size);
-            if !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 return 0 as uint64_t;
             }
             if !(total_size < ::core::mem::size_of::<uint64_t>() as usize) {
@@ -2940,7 +2940,7 @@ pub unsafe extern "C" fn php_random_engine_common_clone_object(
             (*old_engine).std.ce
         ) as *mut zend_object);
     (*new_engine).engine.algo = (*old_engine).engine.algo;
-    if !(*old_engine).engine.state.is_null() {
+    if php_zend_type_core::ptr_is_present((*old_engine).engine.state.is_null()) {
         (*new_engine).engine.state = php_random_status_copy(
             (*old_engine).engine.algo,
             (*old_engine).engine.state,

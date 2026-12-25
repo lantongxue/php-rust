@@ -1170,7 +1170,7 @@ unsafe extern "C" fn unserialize(
     let mut i: uint32_t = 0 as uint32_t;
     while i < 4 as uint32_t {
         t = zend_hash_index_find(data, i as zend_ulong) as *mut zval;
-        if t.is_null()
+        if php_zend_type_core::ptr_is_absent(t.is_null())
             || zval_get_type(t) as ::core::ffi::c_int != IS_STRING
             || (*(*t).value.str_0).len
                 != (2 as usize).wrapping_mul(::core::mem::size_of::<uint64_t>() as usize)
@@ -1380,7 +1380,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar___construct(
             t[2 as ::core::ffi::c_int as usize],
             t[3 as ::core::ffi::c_int as usize],
         );
-    } else if !str_seed.is_null() {
+    } else if php_zend_type_core::ptr_is_present(str_seed.is_null()) {
         if (*str_seed).len == 32 as size_t {
             let mut t_0: [uint64_t; 4] = [0; 4];
             let mut i: uint32_t = 0 as uint32_t;

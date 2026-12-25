@@ -143,10 +143,16 @@ dependencies = [
 [[package]]
 name = "php-c2rust-bcmath"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-bz2"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-calendar"
@@ -196,6 +202,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-enchant"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-exif"
@@ -350,6 +359,7 @@ dependencies = [
 name = "php-c2rust-json"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "libc",
  "php-zend-numeric-core",
 ]
@@ -463,6 +473,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-pcntl"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-pcre"
@@ -510,6 +523,7 @@ version = "0.1.0"
 name = "php-c2rust-random"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-random-algorithms",
 ]
 
@@ -562,6 +576,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-snmp"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-soap"
@@ -627,6 +644,7 @@ version = "0.1.0"
 name = "php-c2rust-tidy"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 
@@ -665,10 +683,16 @@ dependencies = [
 [[package]]
 name = "php-c2rust-xmlwriter"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-xsl"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-zend-test"

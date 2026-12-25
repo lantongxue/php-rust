@@ -41,7 +41,7 @@ pub unsafe extern "C" fn bc_divmod(
     };
     bc_init_num(&raw mut temp);
     bc_divide(num1, num2, &raw mut temp, 0 as size_t);
-    if !quot.is_null() {
+    if php_zend_type_core::ptr_is_present(quot.is_null()) {
         quotient = bc_copy_num(temp);
     }
     let mut mul_ex: bc_num = bc_multiply(temp, num2, rscale);
@@ -51,7 +51,7 @@ pub unsafe extern "C" fn bc_divmod(
     _bc_free_num_ex(rem, 0 as ::core::ffi::c_int != 0);
     *rem = sub_ex;
     _bc_free_num_ex(&raw mut temp, 0 as ::core::ffi::c_int != 0);
-    if !quot.is_null() {
+    if php_zend_type_core::ptr_is_present(quot.is_null()) {
         _bc_free_num_ex(quot, 0 as ::core::ffi::c_int != 0);
         *quot = quotient;
     }

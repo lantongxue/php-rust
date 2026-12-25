@@ -1557,7 +1557,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -1595,7 +1595,7 @@ unsafe extern "C" fn zend_parse_arg_object(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -1623,7 +1623,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -1977,7 +1977,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2028,7 +2028,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2163,7 +2163,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___construct(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !random_ce_Random_Engine.is_null() {
+                    if php_zend_type_core::ptr_is_present(random_ce_Random_Engine.is_null()) {
                         _error = &raw mut (*(*random_ce_Random_Engine).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -2189,7 +2189,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___construct(
         }
         return;
     }
-    if !param_engine.is_null() {
+    if php_zend_type_core::ptr_is_present(param_engine.is_null()) {
         let mut _z1: *mut zval = &raw mut engine;
         let mut _z2: *const zval = param_engine;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -2210,7 +2210,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___construct(
         &raw mut engine,
     );
     zend_object_release(engine.value.obj as *mut zend_object);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     randomizer_common_init(randomizer, engine.value.obj as *mut zend_object);
@@ -2239,7 +2239,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextFloat(
             (*engine.algo).generate.expect("non-null function pointer")(engine.state);
         result = result | r.result << total_size.wrapping_mul(8 as size_t);
         total_size = total_size.wrapping_add(r.size);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
         if !(total_size < ::core::mem::size_of::<uint64_t>() as usize) {
@@ -2383,7 +2383,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            if !random_ce_Random_IntervalBoundary.is_null() {
+                                            if php_zend_type_core::ptr_is_present(random_ce_Random_IntervalBoundary.is_null()) {
                                                 _error =
                                                     &raw mut (*(*random_ce_Random_IntervalBoundary)
                                                         .name)
@@ -2433,7 +2433,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
         );
         return;
     }
-    if !bounds.is_null() {
+    if php_zend_type_core::ptr_is_present(bounds.is_null()) {
         let mut case_name: *mut zval = zend_enum_fetch_case_name(bounds);
         let mut bounds_name: *mut zend_string = (*case_name).value.str_0 as *mut zend_string;
         bounds_type = (*(&raw mut (*bounds_name).val as *mut ::core::ffi::c_char)
@@ -2532,7 +2532,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextInt(
     }
     let mut result: php_random_result =
         (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if result.size > ::core::mem::size_of::<zend_long>() as usize {
@@ -2686,7 +2686,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getInt(
         result = (*engine.algo).range.expect("non-null function pointer")(engine.state, min, max)
             as uint64_t;
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -2785,7 +2785,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
             break;
         }
         result = (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_string_efree(retval as *mut zend_string);
             return;
         }
@@ -2823,7 +2823,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
                     break;
                 }
                 result = (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     zend_string_efree(retval as *mut zend_string);
                     return;
                 }
@@ -3285,7 +3285,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
                 0 as zend_long,
                 max_offset as zend_long,
             ) as uint64_t;
-            if !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 zend_string_efree(retval as *mut zend_string);
                 return;
             }
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
         while total_size < length {
             let mut result: php_random_result =
                 (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-            if !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 zend_string_efree(retval as *mut zend_string);
                 return;
             }
@@ -3470,7 +3470,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___unserialize(
         return;
     }
     members_zv = zend_hash_index_find(d, 0 as zend_ulong) as *mut zval;
-    if members_zv.is_null() || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(members_zv.is_null()) || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid serialization data for Random\\Randomizer object\0" as *const u8
@@ -3483,7 +3483,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___unserialize(
         &raw mut (*randomizer).std,
         (*members_zv).value.arr as *mut HashTable,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid serialization data for Random\\Randomizer object\0" as *const u8

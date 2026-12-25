@@ -1321,7 +1321,7 @@ unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool 
     } else {
         _zend_fnew_array(size as uint32_t) as *mut zend_array
     };
-    if ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*arg).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
     }
@@ -1962,7 +1962,7 @@ unsafe extern "C" fn yydestruct(
     mut yyvaluep: *mut PHP_JSON_YYSTYPE,
     mut parser: *mut php_json_parser,
 ) {
-    if yymsg.is_null() {
+    if php_zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
     match yykind as ::core::ffi::c_int {
@@ -2085,7 +2085,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                     + (::core::mem::size_of::<yyalloc>() as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long)) as size_t,
             ) as *mut yyalloc;
-            if yyptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(yyptr.is_null()) {
                 current_block = 1326330791909148776;
                 break;
             }

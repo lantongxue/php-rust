@@ -1182,7 +1182,7 @@ unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random
         (*s).object,
         &raw mut retval,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return _php_random_result {
             result: 0 as uint64_t,
             size: ::core::mem::size_of::<uint64_t>() as size_t,

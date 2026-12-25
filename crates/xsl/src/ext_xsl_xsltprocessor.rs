@@ -2592,7 +2592,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -2995,7 +2995,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3060,7 +3060,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3215,11 +3215,11 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
 ) -> xmlNodePtr {
     if (*nodep).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !(*nodep).children.is_null()
+        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
     {
         return (*nodep).children as xmlNodePtr;
     }
-    if !(*nodep).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
         return (*nodep).next as xmlNodePtr
     } else {
         loop {
@@ -3227,7 +3227,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if nodep.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -3235,7 +3235,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
                 );
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if !(*nodep).next.is_null() {
+            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
                 break;
             }
         }
@@ -3322,7 +3322,7 @@ unsafe extern "C" fn xsl_ext_fetch_intern(
         return ::core::ptr::null_mut::<xsl_object>();
     }
     let mut tctxt: xsltTransformContextPtr = xsltXPathGetTransformContext(ctxt);
-    if tctxt.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(tctxt.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         xsltGenericError
             .expect(
                 "non-null function pointer",
@@ -3334,7 +3334,7 @@ unsafe extern "C" fn xsl_ext_fetch_intern(
         return ::core::ptr::null_mut::<xsl_object>();
     }
     let mut intern: *mut xsl_object = (*tctxt)._private as *mut xsl_object;
-    if intern.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         xsltGenericError
             .expect(
                 "non-null function pointer",
@@ -3353,7 +3353,7 @@ unsafe extern "C" fn xsl_ext_function_php(
     mut evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
 ) {
     let mut intern: *mut xsl_object = xsl_ext_fetch_intern(ctxt);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         php_dom_xpath_callbacks_clean_argument_stack(ctxt, nargs as uint32_t);
     } else {
         php_dom_xpath_callbacks_call_php_ns(
@@ -3393,7 +3393,7 @@ unsafe extern "C" fn xsl_ext_function_trampoline(
     mut nargs: ::core::ffi::c_int,
 ) {
     let mut intern: *mut xsl_object = xsl_ext_fetch_intern(ctxt);
-    if intern.is_null() {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         php_dom_xpath_callbacks_clean_argument_stack(ctxt, nargs as uint32_t);
     } else {
         php_dom_xpath_callbacks_call_custom_ns(
@@ -3419,7 +3419,7 @@ unsafe extern "C" fn xsl_add_ns_def(mut node: xmlNodePtr) {
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut attr: xmlAttrPtr = (*node).properties as xmlAttrPtr;
-        while !attr.is_null() {
+        while php_zend_type_core::ptr_is_present(attr.is_null()) {
             if php_dom_ns_is_fast(
                 attr as *const xmlNode,
                 php_dom_ns_is_xmlns_magic_token,
@@ -3428,7 +3428,7 @@ unsafe extern "C" fn xsl_add_ns_def(mut node: xmlNodePtr) {
                     .expect(
                         "non-null function pointer",
                     )(::core::mem::size_of::<xmlNs>() as size_t) as xmlNsPtr;
-                if ns.is_null() {
+                if php_zend_type_core::ptr_is_absent(ns.is_null()) {
                     return;
                 }
                 let mut should_free: bool = false;
@@ -3462,7 +3462,7 @@ unsafe extern "C" fn xsl_add_ns_def(mut node: xmlNodePtr) {
 unsafe extern "C" fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
     let mut base: xmlNodePtr = doc as xmlNodePtr;
     let mut node: xmlNodePtr = (*base).children as xmlNodePtr;
-    while !node.is_null() {
+    while php_zend_type_core::ptr_is_present(node.is_null()) {
         xsl_add_ns_def(node);
         node = php_dom_next_in_tree_order(
             node as *const xmlNode,
@@ -3521,7 +3521,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
         return;
     }
     nodep = php_libxml_import_node(docp) as *mut xmlNode;
-    if nodep.is_null() {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid XML node\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
         && (*nodep).type_0 as ::core::ffi::c_uint
             != XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (*nodep).doc.is_null() {
+        if php_zend_type_core::ptr_is_absent((*nodep).doc.is_null()) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be part of a document\0" as *const u8
@@ -3560,17 +3560,17 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
         .clone_obj
         .expect("non-null function pointer")((*docp).value.obj as *mut zend_object);
     zval_ptr_dtor(&raw mut owner_zv);
-    if clone.is_null() {
+    if php_zend_type_core::ptr_is_absent(clone.is_null()) {
         return;
     }
     let mut __z: *mut zval = &raw mut clone_zv;
     (*__z).value.obj = clone as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     nodep = php_libxml_import_node(&raw mut clone_zv) as *mut xmlNode;
-    if !nodep.is_null() {
+    if php_zend_type_core::ptr_is_present(nodep.is_null()) {
         newdoc = (*nodep).doc as *mut xmlDoc;
     }
-    if newdoc.is_null() {
+    if php_zend_type_core::ptr_is_absent(newdoc.is_null()) {
         zend_object_release(clone);
         zend_argument_type_error(
             1 as uint32_t,
@@ -3622,13 +3622,13 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
     xmlSubstituteEntitiesDefault(xml_old_substitute_parse);
     xmlLineNumbersDefault(xml_old_linenrs_parse);
     xmlKeepBlanksDefault(xml_old_blanks_parse);
-    if sheetp.is_null() {
+    if php_zend_type_core::ptr_is_absent(sheetp.is_null()) {
         zend_object_release(clone);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     (*(*clone_lxml_obj).document).ptr = NULL_0;
-    if !(*intern).sheet_ref_obj.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).sheet_ref_obj.is_null()) {
         php_libxml_decrement_doc_ref_directly((*intern).sheet_ref_obj);
     }
     (*intern).sheet_ref_obj = (*clone_lxml_obj).document;
@@ -3652,13 +3652,13 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
     zend_string_release_ex(member as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     if !clone_docu {
         nodep = xmlDocGetRootElement((*sheetp).doc as *const xmlDoc) as *mut xmlNode;
-        if !nodep.is_null()
+        if php_zend_type_core::ptr_is_present(nodep.is_null())
             && {
                 nodep = (*nodep).children as *mut xmlNode;
-                !nodep.is_null()
+                php_zend_type_core::ptr_is_present(nodep.is_null())
             }
         {
-            while !nodep.is_null() {
+            while php_zend_type_core::ptr_is_present(nodep.is_null()) {
                 if (*nodep).type_0 as ::core::ffi::c_uint
                     == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                     && xmlStrEqual(
@@ -3732,17 +3732,17 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
         xsltSecurityPrefs,
     >();
     node = php_libxml_import_node(docp);
-    if !node.is_null() {
+    if php_zend_type_core::ptr_is_present(node.is_null()) {
         doc = (*node).doc as xmlDocPtr;
     }
-    if doc.is_null() {
+    if php_zend_type_core::ptr_is_absent(doc.is_null()) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a valid XML node\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return ::core::ptr::null_mut::<xmlDoc>();
     }
-    if style.is_null() {
+    if php_zend_type_core::ptr_is_absent(style.is_null()) {
         let mut name: *mut zend_string = get_active_function_or_method_name();
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3754,7 +3754,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
         return ::core::ptr::null_mut::<xmlDoc>();
     }
     (*intern).transform_depth = (*intern).transform_depth.wrapping_add(1);
-    if !(*intern).profiling.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).profiling.is_null()) {
         if php_check_open_basedir(
             &raw mut (*(*intern).profiling).val as *mut ::core::ffi::c_char,
         ) != 0
@@ -3912,14 +3912,14 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
     php_libxml_increment_doc_ref((*intern).doc, doc);
     ctxt = xsltNewTransformContext(style, doc);
     (*ctxt)._private = intern as *mut ::core::ffi::c_void;
-    if !(*intern).parameter.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).parameter.is_null()) {
         let mut status: zend_result = php_xsl_xslt_apply_params(
             ctxt,
             (*intern).parameter,
         );
         if (status as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && !executor_globals.exception.is_null()
+            && php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         {
             current_block = 9711488891597386267;
         } else {
@@ -4086,11 +4086,11 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
         }
         _ => {}
     }
-    if !f.is_null() {
+    if php_zend_type_core::ptr_is_present(f.is_null()) {
         fclose(f);
     }
     xsltFreeTransformContext(ctxt);
-    if !secPrefs.is_null() {
+    if php_zend_type_core::ptr_is_present(secPrefs.is_null()) {
         xsltFreeSecurityPrefs(secPrefs);
     }
     php_dom_xpath_callbacks_clean_node_list(&raw mut (*intern).xpath_callbacks);
@@ -4126,8 +4126,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToDoc(
         return;
     }
     newdocp = php_xsl_apply_stylesheet(id, intern, sheetp, docp) as *mut xmlDoc;
-    if !newdocp.is_null() {
-        if !ret_class.is_null() {
+    if php_zend_type_core::ptr_is_present(newdocp.is_null()) {
+        if php_zend_type_core::ptr_is_present(ret_class.is_null()) {
             let mut curclass_name: *mut zend_string = ::core::ptr::null_mut::<
                 zend_string,
             >();
@@ -4139,7 +4139,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToDoc(
             >();
             curce = (*(*docp).value.obj).ce as *mut zend_class_entry;
             curclass_name = (*curce).name;
-            while !(*curce).c2rust_unnamed.parent.is_null() {
+            while php_zend_type_core::ptr_is_present((*curce).c2rust_unnamed.parent.is_null()) {
                 curce = (*curce).c2rust_unnamed.parent as *mut zend_class_entry;
             }
             if !instanceof_function(ret_class, curce) {
@@ -4211,7 +4211,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToUri(
     }
     newdocp = php_xsl_apply_stylesheet(id, intern, sheetp, docp) as *mut xmlDoc;
     ret = -(1 as ::core::ffi::c_int);
-    if !newdocp.is_null() {
+    if php_zend_type_core::ptr_is_present(newdocp.is_null()) {
         ret = xsltSaveResultToFilename(
             uri,
             newdocp as xmlDocPtr,
@@ -4250,14 +4250,14 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToXml(
     }
     newdocp = php_xsl_apply_stylesheet(id, intern, sheetp, docp) as *mut xmlDoc;
     ret = -(1 as ::core::ffi::c_int);
-    if !newdocp.is_null() {
+    if php_zend_type_core::ptr_is_present(newdocp.is_null()) {
         ret = xsltSaveResultToString(
             &raw mut doc_txt_ptr,
             &raw mut doc_txt_len,
             newdocp as xmlDocPtr,
             sheetp,
         );
-        if !doc_txt_ptr.is_null() && doc_txt_len != 0 {
+        if php_zend_type_core::ptr_is_present(doc_txt_ptr.is_null()) && doc_txt_len != 0 {
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
                 doc_txt_ptr as *mut ::core::ffi::c_char,
@@ -4492,8 +4492,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
         return;
     }
     intern = php_xsl_fetch_object((*id).value.obj as *mut zend_object);
-    if !array_value.is_null() {
-        if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(array_value.is_null()) {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be null when argument #2 ($name) is an array\0" as *const u8
@@ -4547,7 +4547,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                     u2: C2RustUnnamed { next: 0 },
                 };
                 let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-                if string_key.is_null() {
+                if php_zend_type_core::ptr_is_absent(string_key.is_null()) {
                     zend_argument_type_error(
                         2 as uint32_t,
                         b"must contain only string keys\0" as *const u8
@@ -4570,11 +4570,11 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                     namespace,
                     string_key,
                 );
-                if ht_key.is_null() {
+                if php_zend_type_core::ptr_is_absent(ht_key.is_null()) {
                     return;
                 }
                 str = zval_try_get_string(entry as *mut zval);
-                if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_string_release_ex(ht_key as *mut zend_string, false_0 != 0);
                     return;
                 }
@@ -4612,7 +4612,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(value.is_null()) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"cannot be null when argument #2 ($name) is a string\0" as *const u8
@@ -4634,7 +4634,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
             namespace,
             name,
         );
-        if key.is_null() {
+        if php_zend_type_core::ptr_is_absent(key.is_null()) {
             return;
         }
         let mut __z_4: *mut zval = &raw mut new_string;
@@ -4680,13 +4680,13 @@ pub unsafe extern "C" fn zim_XSLTProcessor_getParameter(
         namespace,
         name,
     );
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         return;
     }
     intern = php_xsl_fetch_object((*id).value.obj as *mut zend_object);
     value = zend_hash_find((*intern).parameter, key as *mut zend_string) as *mut zval;
     zend_string_release_ex(key as *mut zend_string, false_0 != 0);
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*value).value.str_0 as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -4725,7 +4725,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_removeParameter(
         namespace,
         name,
     );
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         return;
     }
     intern = php_xsl_fetch_object((*id).value.obj as *mut zend_object);
@@ -4972,7 +4972,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
                                             0 as ::core::ffi::c_int != 0,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            if _error.is_null() {
+                                            if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                                                 _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                                                     Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                                 } else {
@@ -5048,10 +5048,10 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setProfiling(
         return;
     }
     intern = php_xsl_fetch_object((*id).value.obj as *mut zend_object);
-    if !(*intern).profiling.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).profiling.is_null()) {
         zend_string_release((*intern).profiling as *mut zend_string);
     }
-    if !filename.is_null() {
+    if php_zend_type_core::ptr_is_present(filename.is_null()) {
         (*intern).profiling = zend_string_copy(filename as *mut zend_string)
             as *mut zend_string;
     } else {

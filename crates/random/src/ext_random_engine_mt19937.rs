@@ -1324,7 +1324,7 @@ unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) ->
     if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_lazy_object_get_properties(object);
     }
-    if (*object).properties.is_null() {
+    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
     return (*object).properties;
@@ -1409,7 +1409,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -1773,7 +1773,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2011,7 +2011,7 @@ unsafe extern "C" fn unserialize(
     let mut i: uint32_t = 0 as uint32_t;
     while i < N as uint32_t {
         t = zend_hash_index_find(data, i as zend_ulong) as *mut zval;
-        if t.is_null()
+        if php_zend_type_core::ptr_is_absent(t.is_null())
             || zval_get_type(t) as ::core::ffi::c_int != IS_STRING
             || (*(*t).value.str_0).len
                 != (2 as usize).wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)
@@ -2028,7 +2028,7 @@ unsafe extern "C" fn unserialize(
         i = i.wrapping_add(1);
     }
     t = zend_hash_index_find(data, N as zend_ulong) as *mut zval;
-    if t.is_null() || zval_get_type(t) as ::core::ffi::c_int != IS_LONG {
+    if php_zend_type_core::ptr_is_absent(t.is_null()) || zval_get_type(t) as ::core::ffi::c_int != IS_LONG {
         return false_0 != 0;
     }
     (*s).count = (*t).value.lval as uint32_t;
@@ -2036,7 +2036,7 @@ unsafe extern "C" fn unserialize(
         return false_0 != 0;
     }
     t = zend_hash_index_find(data, (N + 1 as ::core::ffi::c_int) as zend_ulong) as *mut zval;
-    if t.is_null() || zval_get_type(t) as ::core::ffi::c_int != IS_LONG {
+    if php_zend_type_core::ptr_is_absent(t.is_null()) || zval_get_type(t) as ::core::ffi::c_int != IS_LONG {
         return false_0 != 0;
     }
     (*s).mode = (*t).value.lval as php_random_mt19937_mode;
@@ -2255,7 +2255,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937_generate(
     }
     let mut generated: php_random_result =
         (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     bytes = zend_string_alloc(generated.size, false_0 != 0) as *mut zend_string;
@@ -2429,7 +2429,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
         return;
     }
     t = zend_hash_index_find(d, 0 as zend_ulong) as *mut zval;
-    if t.is_null() || zval_get_type(t) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(t.is_null()) || zval_get_type(t) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -2440,7 +2440,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
         return;
     }
     object_properties_load(&raw mut (*engine).std, (*t).value.arr as *mut HashTable);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -2451,7 +2451,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
         return;
     }
     t = zend_hash_index_find(d, 1 as zend_ulong) as *mut zval;
-    if t.is_null() || zval_get_type(t) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(t.is_null()) || zval_get_type(t) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

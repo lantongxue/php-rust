@@ -131,7 +131,7 @@ unsafe extern "C" fn _bc_new_num_nonzeroed_ex_internal(
     );
     required_size &= ZEND_MM_ALIGNMENT.wrapping_neg();
     let mut temp: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if !persistent && !bcmath_globals.arena.is_null()
+    if !persistent && php_zend_type_core::ptr_is_present(bcmath_globals.arena.is_null())
         && required_size
             <= (BC_ARENA_SIZE as size_t).wrapping_sub(bcmath_globals.arena_offset)
     {
@@ -246,7 +246,7 @@ pub unsafe extern "C" fn _bc_new_num_nonzeroed_ex(
 }
 #[no_mangle]
 pub unsafe extern "C" fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: bool) {
-    if (*num).is_null() {
+    if php_zend_type_core::ptr_is_absent((*num).is_null()) {
         return;
     }
     (**num).n_refs = (**num).n_refs.wrapping_sub(1);

@@ -2663,7 +2663,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2972,9 +2972,9 @@ unsafe extern "C" fn xsl_objects_get_gc(
 }
 #[no_mangle]
 pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         let mut sheet: xsltStylesheetPtr = (*intern).ptr as xsltStylesheetPtr;
-        if !(*sheet)._private.is_null() {
+        if php_zend_type_core::ptr_is_present((*sheet)._private.is_null()) {
             (*sheet)._private = NULL;
         }
         xsltFreeStylesheet(sheet);
@@ -2985,7 +2985,7 @@ pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
 pub unsafe extern "C" fn xsl_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
-    if !(*intern).parameter.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).parameter.is_null()) {
         zend_hash_destroy((*intern).parameter);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -3067,14 +3067,14 @@ pub unsafe extern "C" fn xsl_objects_free_storage(mut object: *mut zend_object) 
     }
     php_dom_xpath_callbacks_dtor(&raw mut (*intern).xpath_callbacks);
     xsl_free_sheet(intern);
-    if !(*intern).doc.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).doc.is_null()) {
         php_libxml_decrement_doc_ref((*intern).doc);
         _efree((*intern).doc as *mut ::core::ffi::c_void);
     }
-    if !(*intern).sheet_ref_obj.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).sheet_ref_obj.is_null()) {
         php_libxml_decrement_doc_ref_directly((*intern).sheet_ref_obj);
     }
-    if !(*intern).profiling.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).profiling.is_null()) {
         zend_string_release((*intern).profiling as *mut zend_string);
     }
 }
@@ -3261,7 +3261,7 @@ unsafe extern "C" fn xsl_try_output_replaced_error_message(
     mut replace: *const ::core::ffi::c_char,
 ) -> bool {
     let mut msg_replace_location: *const ::core::ffi::c_char = strstr(msg, search);
-    if !msg_replace_location.is_null() {
+    if php_zend_type_core::ptr_is_present(msg_replace_location.is_null()) {
         php_libxml_ctx_error(
             ctx,
             b"%.*s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
