@@ -10,4 +10,5 @@ name = "php_c2rust_ffi"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
 php-zend-numeric-core = { path = "../zend-numeric-core" }

@@ -2553,10 +2553,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         >();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2574,11 +2574,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -2706,7 +2706,7 @@ unsafe extern "C" fn zend_try_array_init_size(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
@@ -2811,7 +2811,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3226,7 +3226,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3328,7 +3328,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_deref(
@@ -3337,7 +3337,7 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     mut len: size_t,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3404,7 +3404,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
-                if !str_idx.is_null()
+                if php_zend_type_core::ptr_is_present(str_idx.is_null())
                     || {
                         let fresh1 = expected_idx;
                         expected_idx = expected_idx.wrapping_add(1);
@@ -3865,14 +3865,14 @@ unsafe extern "C" fn ldap_link_get_constructor(
 unsafe extern "C" fn ldap_link_free(mut ld: *mut ldap_linkdata) {
     ldap_destroy((*ld).link);
     (*ld).link = ::core::ptr::null_mut::<LDAP>();
-    if !(*ld).rebind_proc_fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*ld).rebind_proc_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*ld).rebind_proc_fcc);
     }
     ldap_globals.num_links -= 1;
 }
 unsafe extern "C" fn ldap_link_free_obj(mut obj: *mut zend_object) {
     let mut ld: *mut ldap_linkdata = ldap_link_from_obj(obj);
-    if !(*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_present((*ld).link.is_null()) {
         ldap_link_free(ld);
     }
     zend_object_std_dtor(&raw mut (*ld).std);
@@ -3911,7 +3911,7 @@ unsafe extern "C" fn ldap_result_free(mut result: *mut ldap_resultdata) {
 }
 unsafe extern "C" fn ldap_result_free_obj(mut obj: *mut zend_object) {
     let mut result: *mut ldap_resultdata = ldap_result_from_obj(obj);
-    if !(*result).result.is_null() {
+    if php_zend_type_core::ptr_is_present((*result).result.is_null()) {
         ldap_result_free(result);
     }
     zend_object_std_dtor(&raw mut (*result).std);
@@ -3946,7 +3946,7 @@ unsafe extern "C" fn ldap_result_entry_get_constructor(
 }
 unsafe extern "C" fn ldap_result_entry_free_obj(mut obj: *mut zend_object) {
     let mut entry: *mut ldap_result_entry = ldap_result_entry_from_obj(obj);
-    if !(*entry).ber.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).ber.is_null()) {
         ber_free((*entry).ber, 0 as ::core::ffi::c_int);
         (*entry).ber = ::core::ptr::null_mut::<BerElement>();
     }
@@ -3982,7 +3982,7 @@ unsafe extern "C" fn php_ldap_is_numerically_indexed_array(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             str_key = (*_p).key as *mut zend_string;
-            if !str_key.is_null() {
+            if php_zend_type_core::ptr_is_present(str_key.is_null()) {
                 return false_0 != 0;
             }
         }
@@ -4171,7 +4171,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
         } else {
             add_assoc_null(array, b"value\0" as *const u8 as *const ::core::ffi::c_char);
         }
-        if !lcookie.bv_val.is_null() {
+        if php_zend_type_core::ptr_is_present(lcookie.bv_val.is_null()) {
             ldap_memfree(lcookie.bv_val as *mut ::core::ffi::c_void);
         }
     } else if strcmp((*ctrl).ldctl_oid, LDAP_CONTROL_PRE_READ.as_ptr())
@@ -4185,7 +4185,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
             bv_val: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         };
         ber = ber_init(&raw mut (*ctrl).ldctl_value);
-        if ber.is_null() {
+        if php_zend_type_core::ptr_is_absent(ber.is_null()) {
             add_assoc_null(array, b"value\0" as *const u8 as *const ::core::ffi::c_char);
         } else if ber_scanf(
             ber,
@@ -4234,7 +4234,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
                     ber,
                     b"[W]\0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut vals,
-                ) == LBER_ERROR || vals.is_null()
+                ) == LBER_ERROR || php_zend_type_core::ptr_is_absent(vals.is_null())
                 {
                     break;
                 }
@@ -4268,7 +4268,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
                 &raw mut value_1,
             );
         }
-        if !ber.is_null() {
+        if php_zend_type_core::ptr_is_present(ber.is_null()) {
             ber_free(ber, 1 as ::core::ffi::c_int);
         }
     } else if strcmp((*ctrl).ldctl_oid, LDAP_CONTROL_SORTRESPONSE.as_ptr())
@@ -4312,7 +4312,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
                 b"errcode\0" as *const u8 as *const ::core::ffi::c_char,
                 errcode as zend_long,
             );
-            if !attribute.is_null() {
+            if php_zend_type_core::ptr_is_present(attribute.is_null()) {
                 add_assoc_string(
                     &raw mut value_2,
                     b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4381,7 +4381,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
                 b"errcode\0" as *const u8 as *const ::core::ffi::c_char,
                 errcode_0 as zend_long,
             );
-            if !context.is_null() {
+            if php_zend_type_core::ptr_is_present(context.is_null()) {
                 add_assoc_stringl(
                     &raw mut value_3,
                     b"context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4438,7 +4438,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if val.is_null() {
+    if php_zend_type_core::ptr_is_absent(val.is_null()) {
         zend_value_error(
             b"%s(): Control must have an \"oid\" key\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4447,7 +4447,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
         return -(1 as ::core::ffi::c_int);
     }
     control_oid = zval_get_string(val as *mut zval);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     let mut control_iscritical: bool = false_0 != 0;
@@ -4457,7 +4457,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !val.is_null() {
+    if php_zend_type_core::ptr_is_present(val.is_null()) {
         control_iscritical = zend_is_true(val);
     }
     let mut ber: *mut BerElement = ::core::ptr::null_mut::<BerElement>();
@@ -4471,10 +4471,10 @@ unsafe extern "C" fn php_ldap_control_from_array(
         control_ht,
         *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
     ) as *mut zval;
-    if !val.is_null() {
+    if php_zend_type_core::ptr_is_present(val.is_null()) {
         if zval_get_type(val) as ::core::ffi::c_int != IS_ARRAY {
             tmpstring = zval_get_string(val as *mut zval);
-            if !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 rc = -(1 as ::core::ffi::c_int);
                 current_block = 11108253384268600595;
             } else {
@@ -4501,7 +4501,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 pagesize = zval_get_long(tmp) as ::core::ffi::c_int;
             }
             tmp = zend_hash_str_find(
@@ -4510,9 +4510,9 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 tmpstring = zval_get_string(tmp as *mut zval);
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     current_block = 11108253384268600595;
                 } else {
@@ -4560,7 +4560,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if tmp_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp_0.is_null()) {
                 rc = -(1 as ::core::ffi::c_int);
                 zend_value_error(
                     b"%s(): Control must have a \"filter\" key\0" as *const u8
@@ -4570,7 +4570,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 current_block = 10091327613172628239;
             } else {
                 let mut assert: *mut zend_string = zval_get_string(tmp_0 as *mut zval);
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     current_block = 11108253384268600595;
                 } else {
@@ -4613,7 +4613,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if tmp_1.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp_1.is_null()) {
                 rc = -(1 as ::core::ffi::c_int);
                 zend_value_error(
                     b"%s(): Control must have a \"filter\" key\0" as *const u8
@@ -4623,7 +4623,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 current_block = 10091327613172628239;
             } else {
                 ber = ber_alloc_t(LBER_USE_DER);
-                if ber.is_null() {
+                if php_zend_type_core::ptr_is_absent(ber.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4634,7 +4634,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                     current_block = 10091327613172628239;
                 } else {
                     tmpstring = zval_get_string(tmp_1 as *mut zval);
-                    if !executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         rc = -(1 as ::core::ffi::c_int);
                         current_block = 11108253384268600595;
                     } else {
@@ -4683,7 +4683,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if tmp_2.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp_2.is_null()) {
                 rc = -(1 as ::core::ffi::c_int);
                 zend_value_error(
                     b"%s(): Control must have an \"attrs\" key\0" as *const u8
@@ -4693,7 +4693,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 current_block = 10091327613172628239;
             } else {
                 ber = ber_alloc_t(LBER_USE_DER);
-                if ber.is_null() {
+                if php_zend_type_core::ptr_is_absent(ber.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4726,7 +4726,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                         }
                         attr = zend_hash_index_find((*tmp_2).value.arr, i as zend_ulong)
                             as *mut zval;
-                        if attr.is_null() {
+                        if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                             rc = -(1 as ::core::ffi::c_int);
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4740,7 +4740,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                             let ref mut fresh2 = *tmpstrings1
                                 .offset(num_tmpstrings1 as isize);
                             *fresh2 = zval_get_string(attr as *mut zval);
-                            if !executor_globals.exception.is_null() {
+                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                                 rc = -(1 as ::core::ffi::c_int);
                                 current_block = 11108253384268600595;
                                 break;
@@ -4841,7 +4841,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 }
                 sortkey = zend_hash_index_find((*val).value.arr, i_0 as zend_ulong)
                     as *mut zval;
-                if sortkey.is_null() {
+                if php_zend_type_core::ptr_is_absent(sortkey.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4858,7 +4858,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if tmp_3.is_null() {
+                    if php_zend_type_core::ptr_is_absent(tmp_3.is_null()) {
                         rc = -(1 as ::core::ffi::c_int);
                         zend_value_error(
                             b"%s(): Sort key list must have an \"attr\" key\0"
@@ -5007,7 +5007,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                         let ref mut fresh6 = *tmpstrings1
                             .offset(num_tmpstrings1 as isize);
                         *fresh6 = zval_get_string(tmp_3 as *mut zval);
-                        if !executor_globals.exception.is_null() {
+                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                             rc = -(1 as ::core::ffi::c_int);
                             current_block = 11108253384268600595;
                             break;
@@ -5025,11 +5025,11 @@ unsafe extern "C" fn php_ldap_control_from_array(
                                     as size_t)
                                     .wrapping_sub(1 as size_t),
                             ) as *mut zval;
-                            if !tmp_3.is_null() {
+                            if php_zend_type_core::ptr_is_present(tmp_3.is_null()) {
                                 let ref mut fresh8 = *tmpstrings2
                                     .offset(num_tmpstrings2 as isize);
                                 *fresh8 = zval_get_string(tmp_3 as *mut zval);
-                                if !executor_globals.exception.is_null() {
+                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                                     rc = -(1 as ::core::ffi::c_int);
                                     current_block = 11108253384268600595;
                                     break;
@@ -5053,7 +5053,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                                     as size_t)
                                     .wrapping_sub(1 as size_t),
                             ) as *mut zval;
-                            if !tmp_3.is_null() {
+                            if php_zend_type_core::ptr_is_present(tmp_3.is_null()) {
                                 (**sort_keys.offset(i_0 as isize)).reverseOrder = zend_is_true(
                                     tmp_3,
                                 ) as ::core::ffi::c_int;
@@ -5121,7 +5121,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !tmp_4.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                 vlvInfo.ldvlv_before_count = zval_get_long(tmp_4) as ber_int_t;
                 tmp_4 = zend_hash_str_find(
                     (*val).value.arr,
@@ -5129,7 +5129,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                     (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zval;
-                if !tmp_4.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                     vlvInfo.ldvlv_after_count = zval_get_long(tmp_4) as ber_int_t;
                     tmp_4 = zend_hash_str_find(
                         (*val).value.arr,
@@ -5137,9 +5137,9 @@ unsafe extern "C" fn php_ldap_control_from_array(
                         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    if !tmp_4.is_null() {
+                    if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                         tmpstring = zval_get_string(tmp_4 as *mut zval);
-                        if !executor_globals.exception.is_null() {
+                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                             rc = -(1 as ::core::ffi::c_int);
                             current_block = 11108253384268600595;
                         } else {
@@ -5157,7 +5157,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                                 as size_t)
                                 .wrapping_sub(1 as size_t),
                         ) as *mut zval;
-                        if !tmp_4.is_null() {
+                        if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                             vlvInfo.ldvlv_attrvalue = ::core::ptr::null_mut::<berval>();
                             vlvInfo.ldvlv_offset = zval_get_long(tmp_4) as ber_int_t;
                             tmp_4 = zend_hash_find(
@@ -5165,7 +5165,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                                 *zend_known_strings
                                     .offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
                             ) as *mut zval;
-                            if !tmp_4.is_null() {
+                            if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                                 vlvInfo.ldvlv_count = zval_get_long(tmp_4) as ber_int_t;
                                 current_block = 4299703460566765016;
                             } else {
@@ -5200,9 +5200,9 @@ unsafe extern "C" fn php_ldap_control_from_array(
                                     as size_t)
                                     .wrapping_sub(1 as size_t),
                             ) as *mut zval;
-                            if !tmp_4.is_null() {
+                            if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                                 context_str = zval_get_string(tmp_4 as *mut zval);
-                                if !executor_globals.exception.is_null() {
+                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                                     rc = -(1 as ::core::ffi::c_int);
                                     current_block = 11108253384268600595;
                                 } else {
@@ -5235,7 +5235,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
                                             rc,
                                         );
                                     }
-                                    if !context_str.is_null() {
+                                    if php_zend_type_core::ptr_is_present(context_str.is_null()) {
                                         zend_string_release_ex(
                                             context_str as *mut zend_string,
                                             false_0 != 0,
@@ -5292,10 +5292,10 @@ unsafe extern "C" fn php_ldap_control_from_array(
         _ => {}
     }
     zend_string_release(control_oid as *mut zend_string);
-    if !tmpstring.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpstring.is_null()) {
         zend_string_release(tmpstring as *mut zend_string);
     }
-    if !tmpstrings1.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpstrings1.is_null()) {
         let mut i_1: size_t = 0 as size_t;
         while i_1 < num_tmpstrings1 {
             zend_string_release(*tmpstrings1.offset(i_1 as isize) as *mut zend_string);
@@ -5303,7 +5303,7 @@ unsafe extern "C" fn php_ldap_control_from_array(
         }
         _efree(tmpstrings1 as *mut ::core::ffi::c_void);
     }
-    if !tmpstrings2.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpstrings2.is_null()) {
         let mut i_2: size_t = 0 as size_t;
         while i_2 < num_tmpstrings2 {
             zend_string_release(*tmpstrings2.offset(i_2 as isize) as *mut zend_string);
@@ -5311,20 +5311,20 @@ unsafe extern "C" fn php_ldap_control_from_array(
         }
         _efree(tmpstrings2 as *mut ::core::ffi::c_void);
     }
-    if !control_value.bv_val.is_null()
+    if php_zend_type_core::ptr_is_present(control_value.bv_val.is_null())
         && control_value_alloc as ::core::ffi::c_int != 0 as ::core::ffi::c_int
     {
         ber_memfree(control_value.bv_val as *mut ::core::ffi::c_void);
     }
-    if !ber.is_null() {
+    if php_zend_type_core::ptr_is_present(ber.is_null()) {
         ber_free(ber, 1 as ::core::ffi::c_int);
     }
-    if !ldap_attrs.is_null() {
+    if php_zend_type_core::ptr_is_present(ldap_attrs.is_null()) {
         _efree(ldap_attrs as *mut ::core::ffi::c_void);
     }
-    if !sort_keys.is_null() {
+    if php_zend_type_core::ptr_is_present(sort_keys.is_null()) {
         let mut sortp: *mut *mut LDAPSortKey = sort_keys;
-        while !(*sortp).is_null() {
+        while php_zend_type_core::ptr_is_present((*sortp).is_null()) {
             _efree(*sortp as *mut ::core::ffi::c_void);
             sortp = sortp.offset(1);
         }
@@ -5350,14 +5350,14 @@ unsafe extern "C" fn _php_ldap_controls_to_array(
     };
     let mut ctrlp: *mut *mut LDAPControl = ::core::ptr::null_mut::<*mut LDAPControl>();
     array = zend_try_array_init(array);
-    if array.is_null() {
+    if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return;
     }
-    if ctrls.is_null() {
+    if php_zend_type_core::ptr_is_absent(ctrls.is_null()) {
         return;
     }
     ctrlp = ctrls;
-    while !(*ctrlp).is_null() {
+    while php_zend_type_core::ptr_is_present((*ctrlp).is_null()) {
         _php_ldap_control_to_array(ld, *ctrlp, &raw mut tmp1, request);
         add_assoc_zval(array, (**ctrlp).ldctl_oid, &raw mut tmp1);
         ctrlp = ctrlp.offset(1);
@@ -5421,7 +5421,7 @@ unsafe extern "C" fn php_ldap_controls_from_array(
     }
     if has_error {
         ctrlp = ctrls;
-        while !(*ctrlp).is_null() {
+        while php_zend_type_core::ptr_is_present((*ctrlp).is_null()) {
             ldap_control_free(*ctrlp);
             ctrlp = ctrlp.offset(1);
         }
@@ -5431,9 +5431,9 @@ unsafe extern "C" fn php_ldap_controls_from_array(
     return ctrls;
 }
 unsafe extern "C" fn _php_ldap_controls_free(mut ctrls: *mut *mut *mut LDAPControl) {
-    if !(*ctrls).is_null() {
+    if php_zend_type_core::ptr_is_present((*ctrls).is_null()) {
         let mut ctrlp: *mut *mut LDAPControl = *ctrls;
-        while !(*ctrlp).is_null() {
+        while php_zend_type_core::ptr_is_present((*ctrlp).is_null()) {
             ldap_control_free(*ctrlp);
             ctrlp = ctrlp.offset(1);
         }
@@ -5685,7 +5685,7 @@ pub unsafe extern "C" fn zif_ldap_connect(
     }
     let mut rc: ::core::ffi::c_int = LDAP_SUCCESS;
     let mut url: *mut ::core::ffi::c_char = host;
-    if !url.is_null() && ldap_is_ldap_url(url) == 0 {
+    if php_zend_type_core::ptr_is_present(url.is_null()) && ldap_is_ldap_url(url) == 0 {
         let mut urllen: size_t = hostlen
             .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t);
         if port <= 0 as zend_long || port > 65535 as zend_long {
@@ -5773,7 +5773,7 @@ pub unsafe extern "C" fn zif_ldap_connect(
             port,
         );
     }
-    if ldap_globals.tls_newctx as ::core::ffi::c_int != 0 && !url.is_null()
+    if ldap_globals.tls_newctx as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(url.is_null())
         && strncmp(
             url,
             b"ldaps:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5819,7 +5819,7 @@ pub unsafe extern "C" fn zif_ldap_connect(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if ldap.is_null() {
+    if php_zend_type_core::ptr_is_absent(ldap.is_null()) {
         zval_ptr_dtor(return_value as *mut zval);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5867,7 +5867,7 @@ pub unsafe extern "C" fn zif_ldap_bind(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -5880,7 +5880,7 @@ pub unsafe extern "C" fn zif_ldap_bind(
         bv_val: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
     cred.bv_val = ldap_bind_pw;
-    cred.bv_len = (if !ldap_bind_pw.is_null() { ldap_bind_pwlen } else { 0 as size_t })
+    cred.bv_len = (if php_zend_type_core::ptr_is_present(ldap_bind_pw.is_null()) { ldap_bind_pwlen } else { 0 as size_t })
         as ber_len_t;
     rc = ldap_sasl_bind_s(
         (*ld).link,
@@ -5940,7 +5940,7 @@ pub unsafe extern "C" fn zif_ldap_bind_ext(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -5948,13 +5948,13 @@ pub unsafe extern "C" fn zif_ldap_bind_ext(
         );
         return;
     }
-    if !server_controls_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
         lserverctrls = php_ldap_controls_from_array(
             (*ld).link,
             server_controls_ht,
             4 as uint32_t,
         );
-        if lserverctrls.is_null() {
+        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             current_block = 490552406600676398;
         } else {
@@ -5972,7 +5972,7 @@ pub unsafe extern "C" fn zif_ldap_bind_ext(
             let mut msgid: ::core::ffi::c_int = 0;
             let mut rc: ::core::ffi::c_int = 0;
             cred.bv_val = ldap_bind_pw;
-            cred.bv_len = (if !ldap_bind_pw.is_null() {
+            cred.bv_len = (if php_zend_type_core::ptr_is_present(ldap_bind_pw.is_null()) {
                 ldap_bind_pwlen
             } else {
                 0 as size_t
@@ -6026,7 +6026,7 @@ pub unsafe extern "C" fn zif_ldap_bind_ext(
         }
         _ => {}
     }
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -6041,53 +6041,53 @@ unsafe extern "C" fn _php_sasl_setdefs(
     let mut ctx: *mut php_ldap_bictx = ::core::ptr::null_mut::<php_ldap_bictx>();
     ctx = ber_memalloc(::core::mem::size_of::<php_ldap_bictx>() as ber_len_t)
         as *mut php_ldap_bictx;
-    (*ctx).mech = if !sasl_mech.is_null() {
+    (*ctx).mech = if php_zend_type_core::ptr_is_present(sasl_mech.is_null()) {
         ber_strdup(sasl_mech)
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
-    (*ctx).realm = if !sasl_realm.is_null() {
+    (*ctx).realm = if php_zend_type_core::ptr_is_present(sasl_realm.is_null()) {
         ber_strdup(sasl_realm)
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
-    (*ctx).authcid = if !sasl_authc_id.is_null() {
+    (*ctx).authcid = if php_zend_type_core::ptr_is_present(sasl_authc_id.is_null()) {
         ber_strdup(sasl_authc_id)
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
-    (*ctx).passwd = if !passwd.is_null() {
+    (*ctx).passwd = if php_zend_type_core::ptr_is_present(passwd.is_null()) {
         ber_strdup(passwd)
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
-    (*ctx).authzid = if !sasl_authz_id.is_null() {
+    (*ctx).authzid = if php_zend_type_core::ptr_is_present(sasl_authz_id.is_null()) {
         ber_strdup(sasl_authz_id)
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
-    if (*ctx).mech.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).mech.is_null()) {
         ldap_get_option(
             ld,
             LDAP_OPT_X_SASL_MECH,
             &raw mut (*ctx).mech as *mut ::core::ffi::c_void,
         );
     }
-    if (*ctx).realm.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).realm.is_null()) {
         ldap_get_option(
             ld,
             LDAP_OPT_X_SASL_REALM,
             &raw mut (*ctx).realm as *mut ::core::ffi::c_void,
         );
     }
-    if (*ctx).authcid.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).authcid.is_null()) {
         ldap_get_option(
             ld,
             LDAP_OPT_X_SASL_AUTHCID,
             &raw mut (*ctx).authcid as *mut ::core::ffi::c_void,
         );
     }
-    if (*ctx).authzid.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).authzid.is_null()) {
         ldap_get_option(
             ld,
             LDAP_OPT_X_SASL_AUTHZID,
@@ -6097,19 +6097,19 @@ unsafe extern "C" fn _php_sasl_setdefs(
     return ctx;
 }
 unsafe extern "C" fn _php_sasl_freedefs(mut ctx: *mut php_ldap_bictx) {
-    if !(*ctx).mech.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).mech.is_null()) {
         ber_memfree((*ctx).mech as *mut ::core::ffi::c_void);
     }
-    if !(*ctx).realm.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).realm.is_null()) {
         ber_memfree((*ctx).realm as *mut ::core::ffi::c_void);
     }
-    if !(*ctx).authcid.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).authcid.is_null()) {
         ber_memfree((*ctx).authcid as *mut ::core::ffi::c_void);
     }
-    if !(*ctx).passwd.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).passwd.is_null()) {
         ber_memfree((*ctx).passwd as *mut ::core::ffi::c_void);
     }
-    if !(*ctx).authzid.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).authzid.is_null()) {
         ber_memfree((*ctx).authzid as *mut ::core::ffi::c_void);
     }
     ber_memfree(ctx as *mut ::core::ffi::c_void);
@@ -6140,7 +6140,7 @@ unsafe extern "C" fn _php_sasl_interact(
             }
             _ => {}
         }
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             (*interact).result = p as *const ::core::ffi::c_void;
             (*interact).len = strlen((*interact).result as *const ::core::ffi::c_char)
                 as ::core::ffi::c_uint;
@@ -6210,7 +6210,7 @@ pub unsafe extern "C" fn zif_ldap_sasl_bind(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -6226,7 +6226,7 @@ pub unsafe extern "C" fn zif_ldap_sasl_bind(
         passwd,
         sasl_authz_id,
     );
-    if !props.is_null() {
+    if php_zend_type_core::ptr_is_present(props.is_null()) {
         ldap_set_option(
             (*ld).link,
             LDAP_OPT_X_SASL_SECPROPS,
@@ -6281,7 +6281,7 @@ pub unsafe extern "C" fn zif_ldap_unbind(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -6788,7 +6788,7 @@ unsafe extern "C" fn php_ldap_do_search(
         }
         _ => {}
     }
-    if !attrs.is_null() {
+    if php_zend_type_core::ptr_is_present(attrs.is_null()) {
         let mut attributes: *const HashTable = (*attrs).value.arr;
         let mut num_attribs: uint32_t = zend_hash_num_elements(attributes);
         if num_attribs == 0 as uint32_t {
@@ -6905,7 +6905,7 @@ unsafe extern "C" fn php_ldap_do_search(
                     has_errors = true_0 != 0;
                 } else {
                     let mut num_base_dns: uint32_t = 0 as uint32_t;
-                    if !base_dn_ht.is_null() {
+                    if php_zend_type_core::ptr_is_present(base_dn_ht.is_null()) {
                         if !zend_array_is_list(base_dn_ht) {
                             zend_argument_value_error(
                                 2 as uint32_t,
@@ -6944,7 +6944,7 @@ unsafe extern "C" fn php_ldap_do_search(
                         15673384613601124361 => {}
                         _ => {
                             let mut num_filters: uint32_t = 0 as uint32_t;
-                            if !filter_ht.is_null() {
+                            if php_zend_type_core::ptr_is_present(filter_ht.is_null()) {
                                 if !zend_array_is_list(filter_ht) {
                                     zend_argument_value_error(
                                         3 as uint32_t,
@@ -7083,7 +7083,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                 let mut current_ld: *mut ldap_linkdata = ldap_link_from_obj(
                                                     (*link_zv).value.obj as *mut zend_object,
                                                 );
-                                                if (*current_ld).link.is_null() {
+                                                if php_zend_type_core::ptr_is_absent((*current_ld).link.is_null()) {
                                                     zend_throw_error(
                                                         ::core::ptr::null_mut::<zend_class_entry>(),
                                                         b"LDAP connection has already been closed\0" as *const u8
@@ -7169,14 +7169,14 @@ unsafe extern "C" fn php_ldap_do_search(
                                                             }
                                                         }
                                                     }
-                                                    if !server_controls_ht.is_null() {
+                                                    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
                                                         _php_ldap_controls_free(&raw mut lserverctrls);
                                                         lserverctrls = php_ldap_controls_from_array(
                                                             (*current_ld).link,
                                                             server_controls_ht,
                                                             9 as uint32_t,
                                                         );
-                                                        if lserverctrls.is_null() {
+                                                        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
                                                             *rcs.offset(ldap_link_index as isize) = -(1
                                                                 as ::core::ffi::c_int);
                                                             current_block = 7743659914307280874;
@@ -7282,21 +7282,21 @@ unsafe extern "C" fn php_ldap_do_search(
                     as ::core::ffi::c_int != 0
             {
                 ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-                if (*ld).link.is_null() {
+                if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
                     zend_throw_error(
                         ::core::ptr::null_mut::<zend_class_entry>(),
                         b"LDAP connection has already been closed\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
                     has_errors = true_0 != 0;
-                } else if base_dn_str.is_null() {
+                } else if php_zend_type_core::ptr_is_absent(base_dn_str.is_null()) {
                     zend_argument_type_error(
                         2 as uint32_t,
                         b"must be of type string when argument #1 ($ldap) is an LDAP\\Connection instance\0"
                             as *const u8 as *const ::core::ffi::c_char,
                     );
                     has_errors = true_0 != 0;
-                } else if filter_str.is_null() {
+                } else if php_zend_type_core::ptr_is_absent(filter_str.is_null()) {
                     zend_argument_type_error(
                         3 as uint32_t,
                         b"must be of type string when argument #1 ($ldap) is an LDAP\\Connection instance\0"
@@ -7304,13 +7304,13 @@ unsafe extern "C" fn php_ldap_do_search(
                     );
                     has_errors = true_0 != 0;
                 } else {
-                    if !server_controls_ht.is_null() {
+                    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
                         lserverctrls = php_ldap_controls_from_array(
                             (*ld).link,
                             server_controls_ht,
                             9 as uint32_t,
                         );
-                        if lserverctrls.is_null() {
+                        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
                             has_errors = true_0 != 0;
                             current_block = 15673384613601124361;
                         } else {
@@ -7349,7 +7349,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                 && ldap_errno != LDAP_ADMINLIMIT_EXCEEDED
                                 && ldap_errno != LDAP_REFERRAL
                             {
-                                if !ldap_res.is_null() {
+                                if php_zend_type_core::ptr_is_present(ldap_res.is_null()) {
                                     ldap_msgfree(ldap_res);
                                 }
                                 php_error_docref(
@@ -7395,7 +7395,7 @@ unsafe extern "C" fn php_ldap_do_search(
         }
         _ => {}
     }
-    if !ld.is_null() {
+    if php_zend_type_core::ptr_is_present(ld.is_null()) {
         php_set_opts(
             (*ld).link,
             old_ldap_sizelimit,
@@ -7406,13 +7406,13 @@ unsafe extern "C" fn php_ldap_do_search(
             &raw mut ldap_deref,
         );
     }
-    if !ldap_attrs.is_null() {
+    if php_zend_type_core::ptr_is_present(ldap_attrs.is_null()) {
         _efree(ldap_attrs as *mut ::core::ffi::c_void);
     }
     if has_errors {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -7456,7 +7456,7 @@ pub unsafe extern "C" fn zif_ldap_free_result(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -7490,7 +7490,7 @@ pub unsafe extern "C" fn zif_ldap_count_entries(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7499,7 +7499,7 @@ pub unsafe extern "C" fn zif_ldap_count_entries(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -7536,7 +7536,7 @@ pub unsafe extern "C" fn zif_ldap_first_entry(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7545,7 +7545,7 @@ pub unsafe extern "C" fn zif_ldap_first_entry(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -7554,7 +7554,7 @@ pub unsafe extern "C" fn zif_ldap_first_entry(
         return;
     }
     entry = ldap_first_entry((*ld).link, (*ldap_result_0).result);
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
         object_init_ex(return_value, ldap_result_entry_ce);
@@ -7598,7 +7598,7 @@ pub unsafe extern "C" fn zif_ldap_next_entry(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7610,7 +7610,7 @@ pub unsafe extern "C" fn zif_ldap_next_entry(
         (*result_entry).value.obj as *mut zend_object,
     );
     entry_next = ldap_next_entry((*ld).link, (*resultentry).data);
-    if entry_next.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry_next.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
         object_init_ex(return_value, ldap_result_entry_ce);
@@ -7660,7 +7660,7 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7669,7 +7669,7 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -7700,13 +7700,13 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
         return;
     }
     ldap_result_entry = ldap_first_entry(ldap, (*ldap_result_0).result);
-    if ldap_result_entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(ldap_result_entry.is_null()) {
         zend_array_destroy((*return_value).value.arr as *mut HashTable);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     num_entries = 0 as ::core::ffi::c_int;
-    while !ldap_result_entry.is_null() {
+    while php_zend_type_core::ptr_is_present(ldap_result_entry.is_null()) {
         let mut tmp1: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7730,7 +7730,7 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
             ldap_result_entry,
             &raw mut ber,
         );
-        while !attribute.is_null() {
+        while php_zend_type_core::ptr_is_present(attribute.is_null()) {
             let mut ldap_value: *mut *mut berval = ldap_get_values_len(
                 ldap,
                 ldap_result_entry,
@@ -7783,7 +7783,7 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
             ldap_memfree(attribute as *mut ::core::ffi::c_void);
             attribute = ldap_next_attribute(ldap, ldap_result_entry, ber);
         }
-        if !ber.is_null() {
+        if php_zend_type_core::ptr_is_present(ber.is_null()) {
             ber_free(ber, 0 as ::core::ffi::c_int);
         }
         add_assoc_long(
@@ -7792,7 +7792,7 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
             num_attrib as zend_long,
         );
         dn = ldap_get_dn(ldap, ldap_result_entry);
-        if !dn.is_null() {
+        if php_zend_type_core::ptr_is_present(dn.is_null()) {
             add_assoc_string(
                 &raw mut tmp1,
                 b"dn\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7845,7 +7845,7 @@ pub unsafe extern "C" fn zif_ldap_first_attribute(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7861,7 +7861,7 @@ pub unsafe extern "C" fn zif_ldap_first_attribute(
         (*resultentry).data,
         &raw mut (*resultentry).ber,
     );
-    if attribute.is_null() {
+    if php_zend_type_core::ptr_is_absent(attribute.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -7903,7 +7903,7 @@ pub unsafe extern "C" fn zif_ldap_next_attribute(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7914,7 +7914,7 @@ pub unsafe extern "C" fn zif_ldap_next_attribute(
     resultentry = ldap_result_entry_from_obj(
         (*result_entry).value.obj as *mut zend_object,
     );
-    if (*resultentry).ber.is_null() {
+    if php_zend_type_core::ptr_is_absent((*resultentry).ber.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -7925,8 +7925,8 @@ pub unsafe extern "C" fn zif_ldap_next_attribute(
         return;
     }
     attribute = ldap_next_attribute((*ld).link, (*resultentry).data, (*resultentry).ber);
-    if attribute.is_null() {
-        if !(*resultentry).ber.is_null() {
+    if php_zend_type_core::ptr_is_absent(attribute.is_null()) {
+        if php_zend_type_core::ptr_is_present((*resultentry).ber.is_null()) {
             ber_free((*resultentry).ber, 0 as ::core::ffi::c_int);
             (*resultentry).ber = ::core::ptr::null_mut::<BerElement>();
         }
@@ -7973,7 +7973,7 @@ pub unsafe extern "C" fn zif_ldap_get_attributes(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -7998,7 +7998,7 @@ pub unsafe extern "C" fn zif_ldap_get_attributes(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     num_attrib = 0 as ::core::ffi::c_int;
     attribute = ldap_first_attribute((*ld).link, (*resultentry).data, &raw mut ber);
-    while !attribute.is_null() {
+    while php_zend_type_core::ptr_is_present(attribute.is_null()) {
         let mut ldap_value: *mut *mut berval = ldap_get_values_len(
             (*ld).link,
             (*resultentry).data,
@@ -8049,7 +8049,7 @@ pub unsafe extern "C" fn zif_ldap_get_attributes(
         ldap_memfree(attribute as *mut ::core::ffi::c_void);
         attribute = ldap_next_attribute((*ld).link, (*resultentry).data, ber);
     }
-    if !ber.is_null() {
+    if php_zend_type_core::ptr_is_present(ber.is_null()) {
         ber_free(ber, 0 as ::core::ffi::c_int);
     }
     add_assoc_long(
@@ -8089,7 +8089,7 @@ pub unsafe extern "C" fn zif_ldap_get_values_len(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -8101,7 +8101,7 @@ pub unsafe extern "C" fn zif_ldap_get_values_len(
         (*result_entry).value.obj as *mut zend_object,
     );
     ldap_value_len = ldap_get_values_len((*ld).link, (*resultentry).data, attr);
-    if ldap_value_len.is_null() {
+    if php_zend_type_core::ptr_is_absent(ldap_value_len.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -8167,7 +8167,7 @@ pub unsafe extern "C" fn zif_ldap_get_dn(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -8179,7 +8179,7 @@ pub unsafe extern "C" fn zif_ldap_get_dn(
         (*result_entry).value.obj as *mut zend_object,
     );
     text = ldap_get_dn((*ld).link, (*resultentry).data);
-    if !text.is_null() {
+    if php_zend_type_core::ptr_is_present(text.is_null()) {
         let mut _s: *const ::core::ffi::c_char = text;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -8221,7 +8221,7 @@ pub unsafe extern "C" fn zif_ldap_explode_dn(
         return;
     }
     ldap_value = ldap_explode_dn(dn, with_attrib as ::core::ffi::c_int);
-    if ldap_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(ldap_value.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -8276,7 +8276,7 @@ pub unsafe extern "C" fn zif_ldap_dn2ufn(
         return;
     }
     ufn = ldap_dn2ufn(dn);
-    if !ufn.is_null() {
+    if php_zend_type_core::ptr_is_present(ufn.is_null()) {
         let mut _s: *const ::core::ffi::c_char = ufn;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -8331,7 +8331,7 @@ unsafe extern "C" fn php_ldap_do_modify(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -8406,7 +8406,7 @@ unsafe extern "C" fn php_ldap_do_modify(
         {
             attribute = __key;
             attribute_values = _z;
-            if attribute.is_null() {
+            if php_zend_type_core::ptr_is_absent(attribute.is_null()) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be an associative array of attribute => values\0" as *const u8
@@ -8545,7 +8545,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                     let mut value: *mut zend_string = php_ldap_try_get_ldap_value_from_zval(
                         attribute_values,
                     );
-                    if value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if php_zend_type_core::ptr_is_absent(value.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         (*return_value).u1.type_info = IS_FALSE as uint32_t;
                         current_block = 3241500553931835316;
@@ -8810,7 +8810,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                                     let mut value_0: *mut zend_string = php_ldap_try_get_ldap_value_from_zval(
                                         attribute_value,
                                     );
-                                    if value_0.is_null() as ::core::ffi::c_int
+                                    if php_zend_type_core::ptr_is_absent(value_0.is_null()) as ::core::ffi::c_int
                                         as ::core::ffi::c_long != 0
                                     {
                                         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -8996,13 +8996,13 @@ unsafe extern "C" fn php_ldap_do_modify(
         8225018548522317130 => {
             let ref mut fresh28 = *ldap_mods.offset(num_attribs as isize);
             *fresh28 = ::core::ptr::null_mut::<LDAPMod>();
-            if !server_controls_ht.is_null() {
+            if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
                 lserverctrls = php_ldap_controls_from_array(
                     (*ld).link,
                     server_controls_ht,
                     4 as uint32_t,
                 );
-                if lserverctrls.is_null() {
+                if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     current_block = 3241500553931835316;
                 } else {
@@ -9129,11 +9129,11 @@ unsafe extern "C" fn php_ldap_do_modify(
         _ => {}
     }
     let mut ptr: *mut *mut LDAPMod = ldap_mods;
-    while !(*ptr).is_null() {
+    while php_zend_type_core::ptr_is_present((*ptr).is_null()) {
         let mut mod_0: *mut LDAPMod = *ptr;
-        if !(*mod_0).mod_vals.modv_bvals.is_null() {
+        if php_zend_type_core::ptr_is_present((*mod_0).mod_vals.modv_bvals.is_null()) {
             let mut bval_ptr: *mut *mut berval = (*mod_0).mod_vals.modv_bvals;
-            while !(*bval_ptr).is_null() {
+            while php_zend_type_core::ptr_is_present((*bval_ptr).is_null()) {
                 let mut bval: *mut berval = *bval_ptr;
                 php_ldap_zend_string_release_from_char_pointer((*bval).bv_val);
                 _efree(bval as *mut ::core::ffi::c_void);
@@ -9145,7 +9145,7 @@ unsafe extern "C" fn php_ldap_do_modify(
         ptr = ptr.offset(1);
     }
     _efree(ldap_mods as *mut ::core::ffi::c_void);
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -9236,7 +9236,7 @@ unsafe extern "C" fn php_ldap_do_delete(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -9244,13 +9244,13 @@ unsafe extern "C" fn php_ldap_do_delete(
         );
         return;
     }
-    if !server_controls_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
         lserverctrls = php_ldap_controls_from_array(
             (*ld).link,
             server_controls_ht,
             3 as uint32_t,
         );
-        if lserverctrls.is_null() {
+        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             current_block = 776057836270815106;
         } else {
@@ -9317,7 +9317,7 @@ unsafe extern "C" fn php_ldap_do_delete(
         }
         _ => {}
     }
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -9368,7 +9368,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
     let mut ld: *mut ldap_linkdata = ldap_link_from_obj(
         (*link).value.obj as *mut zend_object,
     );
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -9447,7 +9447,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 LDAP_MODIFY_BATCH_ATTRIB.as_ptr(),
                 strlen(LDAP_MODIFY_BATCH_ATTRIB.as_ptr()),
             );
-            if attrib.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(attrib.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"a modification entry must contain the \"attrib\" option\0"
@@ -9484,7 +9484,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 LDAP_MODIFY_BATCH_MODTYPE.as_ptr(),
                 strlen(LDAP_MODIFY_BATCH_MODTYPE.as_ptr()),
             );
-            if modtype_zv.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(modtype_zv.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"a modification entry must contain the \"modtype\" option\0"
@@ -9538,7 +9538,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 LDAP_MODIFY_BATCH_VALUES.as_ptr(),
                 strlen(LDAP_MODIFY_BATCH_VALUES.as_ptr()),
             ) as *mut zval;
-            if modification_values_zv.is_null() {
+            if php_zend_type_core::ptr_is_absent(modification_values_zv.is_null()) {
                 if modtype != LDAP_MODIFY_BATCH_REMOVE_ALL as zend_long {
                     zend_argument_value_error(
                         3 as uint32_t,
@@ -9609,13 +9609,13 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    if !server_controls_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
         lserverctrls = php_ldap_controls_from_array(
             (*ld).link,
             server_controls_ht,
             4 as uint32_t,
         );
-        if lserverctrls.is_null() {
+        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
             _php_ldap_controls_free(&raw mut lserverctrls);
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -9735,7 +9735,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                         let mut modval: *mut zend_string = zval_get_string(
                             modification_value_zv as *mut zval,
                         );
-                        if !executor_globals.exception.is_null() {
+                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             let ref mut fresh33 = *(**ldap_mods
                                 .offset(modification_index as isize))
@@ -9852,7 +9852,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
         i = i.wrapping_add(1);
     }
     _efree(ldap_mods as *mut ::core::ffi::c_void);
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -9873,7 +9873,7 @@ pub unsafe extern "C" fn zif_ldap_errno(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -9929,7 +9929,7 @@ pub unsafe extern "C" fn zif_ldap_error(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -9990,7 +9990,7 @@ pub unsafe extern "C" fn zif_ldap_compare(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -9998,13 +9998,13 @@ pub unsafe extern "C" fn zif_ldap_compare(
         );
         return;
     }
-    if !server_controls_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
         lserverctrls = php_ldap_controls_from_array(
             (*ld).link,
             server_controls_ht,
             5 as uint32_t,
         );
-        if lserverctrls.is_null() {
+        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             current_block = 16436787438772480735;
         } else {
@@ -10045,7 +10045,7 @@ pub unsafe extern "C" fn zif_ldap_compare(
         }
         _ => {}
     }
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -10070,11 +10070,11 @@ pub unsafe extern "C" fn zif_ldap_get_option(
     {
         return;
     }
-    if link.is_null() {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) {
         ldap = ::core::ptr::null_mut::<LDAP>();
     } else {
         ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-        if (*ld).link.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"LDAP connection has already been closed\0" as *const u8
@@ -10104,7 +10104,7 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-                if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_long(ref_0, val as zend_long);
@@ -10134,13 +10134,13 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                 &raw mut timeout as *mut ::core::ffi::c_void,
             ) != 0
             {
-                if !timeout.is_null() {
+                if php_zend_type_core::ptr_is_present(timeout.is_null()) {
                     ldap_memfree(timeout as *mut ::core::ffi::c_void);
                 }
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
             }
-            if timeout.is_null() {
+            if php_zend_type_core::ptr_is_absent(timeout.is_null()) {
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
             }
@@ -10152,7 +10152,7 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-                if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_long(
@@ -10186,13 +10186,13 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                 &raw mut timeout_0 as *mut ::core::ffi::c_void,
             ) != 0
             {
-                if !timeout_0.is_null() {
+                if php_zend_type_core::ptr_is_present(timeout_0.is_null()) {
                     ldap_memfree(timeout_0 as *mut ::core::ffi::c_void);
                 }
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
             }
-            if timeout_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(timeout_0.is_null()) {
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
             }
@@ -10204,7 +10204,7 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_2: *mut zend_reference = (*_zv_1).value.ref_0;
-                if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_long(
@@ -10239,9 +10239,9 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                 ldap,
                 option as ::core::ffi::c_int,
                 &raw mut val_0 as *mut ::core::ffi::c_void,
-            ) != 0 || val_0.is_null() || *val_0 as ::core::ffi::c_int == '\0' as i32
+            ) != 0 || php_zend_type_core::ptr_is_absent(val_0.is_null()) || *val_0 as ::core::ffi::c_int == '\0' as i32
             {
-                if !val_0.is_null() {
+                if php_zend_type_core::ptr_is_present(val_0.is_null()) {
                     ldap_memfree(val_0 as *mut ::core::ffi::c_void);
                 }
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -10255,7 +10255,7 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_3: *mut zend_reference = (*_zv_2).value.ref_0;
-                if !(*ref_3).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_string(ref_3, val_0);
@@ -10292,9 +10292,9 @@ pub unsafe extern "C" fn zif_ldap_get_option(
                 ldap,
                 option as ::core::ffi::c_int,
                 &raw mut ctrls as *mut ::core::ffi::c_void,
-            ) != 0 || ctrls.is_null()
+            ) != 0 || php_zend_type_core::ptr_is_absent(ctrls.is_null())
             {
-                if !ctrls.is_null() {
+                if php_zend_type_core::ptr_is_present(ctrls.is_null()) {
                     ldap_memfree(ctrls as *mut ::core::ffi::c_void);
                 }
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -10334,11 +10334,11 @@ pub unsafe extern "C" fn zif_ldap_set_option(
     {
         return;
     }
-    if link.is_null() {
+    if php_zend_type_core::ptr_is_absent(link.is_null()) {
         ldap = ::core::ptr::null_mut::<LDAP>();
     } else {
         ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-        if (*ld).link.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"LDAP connection has already been closed\0" as *const u8
@@ -10455,7 +10455,7 @@ pub unsafe extern "C" fn zif_ldap_set_option(
                 (*newval).value.arr,
                 3 as uint32_t,
             );
-            if ctrls.is_null() {
+            if php_zend_type_core::ptr_is_absent(ctrls.is_null()) {
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
             } else {
@@ -10520,7 +10520,7 @@ pub unsafe extern "C" fn zif_ldap_set_option(
         }
         705155378155443635 => {
             let mut val_0: *mut zend_string = zval_try_get_string(newval as *mut zval);
-            if val_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(val_0.is_null()) {
                 return;
             }
             if ldap_set_option(
@@ -10587,7 +10587,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -10596,7 +10596,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -10608,22 +10608,22 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
         (*ld).link,
         (*ldap_result_0).result,
         &raw mut lerrcode,
-        if !matcheddn.is_null() {
+        if php_zend_type_core::ptr_is_present(matcheddn.is_null()) {
             &raw mut lmatcheddn
         } else {
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
         },
-        if !errmsg.is_null() {
+        if php_zend_type_core::ptr_is_present(errmsg.is_null()) {
             &raw mut lerrmsg
         } else {
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
         },
-        if !referrals.is_null() {
+        if php_zend_type_core::ptr_is_present(referrals.is_null()) {
             &raw mut lreferrals
         } else {
             ::core::ptr::null_mut::<*mut *mut ::core::ffi::c_char>()
         },
-        if !serverctrls.is_null() {
+        if php_zend_type_core::ptr_is_present(serverctrls.is_null()) {
             &raw mut lserverctrls
         } else {
             ::core::ptr::null_mut::<*mut *mut LDAPControl>()
@@ -10647,7 +10647,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_try_assign_typed_ref_long(ref_0, lerrcode as zend_long);
@@ -10668,25 +10668,25 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
         }
         _ => {}
     }
-    if !serverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(serverctrls.is_null()) {
         _php_ldap_controls_to_array((*ld).link, lserverctrls, serverctrls, false_0 != 0);
     }
-    if !referrals.is_null() {
+    if php_zend_type_core::ptr_is_present(referrals.is_null()) {
         referrals = zend_try_array_init(referrals);
-        if referrals.is_null() {
+        if php_zend_type_core::ptr_is_absent(referrals.is_null()) {
             return;
         }
-        if !lreferrals.is_null() {
+        if php_zend_type_core::ptr_is_present(lreferrals.is_null()) {
             let mut refp: *mut *mut ::core::ffi::c_char = lreferrals;
-            while !(*refp).is_null() {
+            while php_zend_type_core::ptr_is_present((*refp).is_null()) {
                 add_next_index_string(referrals, *refp);
                 refp = refp.offset(1);
             }
             ldap_memvfree(lreferrals as *mut *mut ::core::ffi::c_void);
         }
     }
-    if !errmsg.is_null() {
-        if lerrmsg.is_null() {
+    if php_zend_type_core::ptr_is_present(errmsg.is_null()) {
+        if php_zend_type_core::ptr_is_absent(lerrmsg.is_null()) {
             let mut current_block_79: u64;
             let mut _zv_0: *mut zval = errmsg;
             if 1 as ::core::ffi::c_int != 0
@@ -10695,7 +10695,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-                if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_empty_string(ref_1);
@@ -10727,7 +10727,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_2: *mut zend_reference = (*_zv_1).value.ref_0;
-                if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_string(ref_2, lerrmsg);
@@ -10757,8 +10757,8 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
             ldap_memfree(lerrmsg as *mut ::core::ffi::c_void);
         }
     }
-    if !matcheddn.is_null() {
-        if lmatcheddn.is_null() {
+    if php_zend_type_core::ptr_is_present(matcheddn.is_null()) {
+        if php_zend_type_core::ptr_is_absent(lmatcheddn.is_null()) {
             let mut current_block_113: u64;
             let mut _zv_2: *mut zval = matcheddn;
             if 1 as ::core::ffi::c_int != 0
@@ -10767,7 +10767,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_3: *mut zend_reference = (*_zv_2).value.ref_0;
-                if !(*ref_3).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_empty_string(ref_3);
@@ -10799,7 +10799,7 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_4: *mut zend_reference = (*_zv_3).value.ref_0;
-                if !(*ref_4).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_4).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_string(ref_4, lmatcheddn);
@@ -10863,7 +10863,7 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -10872,7 +10872,7 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -10883,12 +10883,12 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
     rc = ldap_parse_extended_result(
         (*ld).link,
         (*ldap_result_0).result,
-        if !retoid.is_null() {
+        if php_zend_type_core::ptr_is_present(retoid.is_null()) {
             &raw mut lretoid
         } else {
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
         },
-        if !retdata.is_null() {
+        if php_zend_type_core::ptr_is_present(retdata.is_null()) {
             &raw mut lretdata
         } else {
             ::core::ptr::null_mut::<*mut berval>()
@@ -10906,8 +10906,8 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !retoid.is_null() {
-        if lretoid.is_null() {
+    if php_zend_type_core::ptr_is_present(retoid.is_null()) {
+        if php_zend_type_core::ptr_is_absent(lretoid.is_null()) {
             let mut current_block_48: u64;
             let mut _zv: *mut zval = retoid;
             if 1 as ::core::ffi::c_int != 0
@@ -10915,7 +10915,7 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-                if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_empty_string(ref_0);
@@ -10947,7 +10947,7 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-                if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_string(ref_1, lretoid);
@@ -10977,8 +10977,8 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
             ldap_memfree(lretoid as *mut ::core::ffi::c_void);
         }
     }
-    if !retdata.is_null() {
-        if lretdata.is_null() {
+    if php_zend_type_core::ptr_is_present(retdata.is_null()) {
+        if php_zend_type_core::ptr_is_absent(lretdata.is_null()) {
             let mut current_block_82: u64;
             let mut _zv_1: *mut zval = retdata;
             if 1 as ::core::ffi::c_int != 0
@@ -10987,7 +10987,7 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_2: *mut zend_reference = (*_zv_1).value.ref_0;
-                if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_empty_string(ref_2);
@@ -11019,7 +11019,7 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
                     as ::core::ffi::c_long != 0
             {
                 let mut ref_3: *mut zend_reference = (*_zv_2).value.ref_0;
-                if !(*ref_3).sources.ptr.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_stringl(
@@ -11078,7 +11078,7 @@ pub unsafe extern "C" fn zif_ldap_count_references(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11087,7 +11087,7 @@ pub unsafe extern "C" fn zif_ldap_count_references(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -11124,7 +11124,7 @@ pub unsafe extern "C" fn zif_ldap_first_reference(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11133,7 +11133,7 @@ pub unsafe extern "C" fn zif_ldap_first_reference(
         return;
     }
     ldap_result_0 = ldap_result_from_obj((*result).value.obj as *mut zend_object);
-    if (*ldap_result_0).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ldap_result_0).result.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP result has already been closed\0" as *const u8
@@ -11142,7 +11142,7 @@ pub unsafe extern "C" fn zif_ldap_first_reference(
         return;
     }
     entry = ldap_first_reference((*ld).link, (*ldap_result_0).result);
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
         object_init_ex(return_value, ldap_result_entry_ce);
@@ -11186,7 +11186,7 @@ pub unsafe extern "C" fn zif_ldap_next_reference(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11198,7 +11198,7 @@ pub unsafe extern "C" fn zif_ldap_next_reference(
         (*result_entry).value.obj as *mut zend_object,
     );
     entry_next = ldap_next_reference((*ld).link, (*resultentry).data);
-    if entry_next.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry_next.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
         object_init_ex(return_value, ldap_result_entry_ce);
@@ -11246,7 +11246,7 @@ pub unsafe extern "C" fn zif_ldap_parse_reference(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11269,12 +11269,12 @@ pub unsafe extern "C" fn zif_ldap_parse_reference(
         return;
     }
     referrals = zend_try_array_init(referrals);
-    if referrals.is_null() {
+    if php_zend_type_core::ptr_is_absent(referrals.is_null()) {
         return;
     }
-    if !lreferrals.is_null() {
+    if php_zend_type_core::ptr_is_present(lreferrals.is_null()) {
         let mut refp: *mut *mut ::core::ffi::c_char = lreferrals;
-        while !(*refp).is_null() {
+        while php_zend_type_core::ptr_is_present((*refp).is_null()) {
             add_next_index_string(referrals, *refp);
             refp = refp.offset(1);
         }
@@ -11328,7 +11328,7 @@ unsafe extern "C" fn php_ldap_do_rename(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11339,13 +11339,13 @@ unsafe extern "C" fn php_ldap_do_rename(
     if newparent_len == 0 as size_t {
         newparent = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !server_controls_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
         lserverctrls = php_ldap_controls_from_array(
             (*ld).link,
             server_controls_ht,
             6 as uint32_t,
         );
-        if lserverctrls.is_null() {
+        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             current_block = 7388471381388654774;
         } else {
@@ -11409,7 +11409,7 @@ unsafe extern "C" fn php_ldap_do_rename(
         }
         _ => {}
     }
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -11452,7 +11452,7 @@ unsafe extern "C" fn _php_ldap_tls_newctx(mut ld: *mut LDAP) -> ::core::ffi::c_i
             str_opts[i as usize],
             &raw mut path as *mut ::core::ffi::c_void,
         );
-        if !path.is_null() {
+        if php_zend_type_core::ptr_is_present(path.is_null()) {
             ldap_memfree(path as *mut ::core::ffi::c_void);
         } else {
             ldap_get_option(
@@ -11460,7 +11460,7 @@ unsafe extern "C" fn _php_ldap_tls_newctx(mut ld: *mut LDAP) -> ::core::ffi::c_i
                 str_opts[i as usize],
                 &raw mut path as *mut ::core::ffi::c_void,
             );
-            if !path.is_null() {
+            if php_zend_type_core::ptr_is_present(path.is_null()) {
                 ldap_set_option(
                     ld,
                     str_opts[i as usize],
@@ -11525,7 +11525,7 @@ pub unsafe extern "C" fn zif_ldap_start_tls(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11586,7 +11586,7 @@ unsafe extern "C" fn _ldap_rebind_proc(
     };
     let mut cb_link: *mut zval = params as *mut zval;
     ld = ldap_link_from_obj((*cb_link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -11594,7 +11594,7 @@ unsafe extern "C" fn _ldap_rebind_proc(
         );
         return LDAP_OTHER;
     }
-    if (*ld).rebind_proc_fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).rebind_proc_fcc.function_handler.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -11673,7 +11673,7 @@ pub unsafe extern "C" fn zif_ldap_set_rebind_proc(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_release_fcall_info_cache(&raw mut fcc);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -11682,10 +11682,10 @@ pub unsafe extern "C" fn zif_ldap_set_rebind_proc(
         );
         return;
     }
-    if !(*ld).rebind_proc_fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*ld).rebind_proc_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*ld).rebind_proc_fcc);
     }
-    if !fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present(fcc.function_handler.is_null()) {
         ldap_set_rebind_proc(
             (*ld).link,
             Some(
@@ -12138,7 +12138,7 @@ pub unsafe extern "C" fn zif_ldap_escape(
         valuelen,
         flags,
     );
-    if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_argument_value_error(
             1 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12186,7 +12186,7 @@ unsafe extern "C" fn php_ldap_exop(
             b"Calling ldap_exop() with more than 4 arguments is deprecated, use ldap_exop_sync() instead\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;
@@ -12211,7 +12211,7 @@ unsafe extern "C" fn php_ldap_exop(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -12219,19 +12219,19 @@ unsafe extern "C" fn php_ldap_exop(
         );
         return;
     }
-    if !reqdata.is_null() {
+    if php_zend_type_core::ptr_is_present(reqdata.is_null()) {
         lreqdata.bv_val = &raw mut (*reqdata).val as *mut ::core::ffi::c_char;
         lreqdata.bv_len = (*reqdata).len as ber_len_t;
     } else {
         lreqdata.bv_len = 0 as ber_len_t;
     }
-    if !server_controls_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(server_controls_ht.is_null()) {
         lserverctrls = php_ldap_controls_from_array(
             (*ld).link,
             server_controls_ht,
             4 as uint32_t,
         );
-        if lserverctrls.is_null() {
+        if php_zend_type_core::ptr_is_absent(lserverctrls.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             current_block = 14953014298761687642;
         } else {
@@ -12242,7 +12242,7 @@ unsafe extern "C" fn php_ldap_exop(
     }
     match current_block {
         13131896068329595644 => {
-            if force_sync as ::core::ffi::c_int != 0 || !retdata.is_null() {
+            if force_sync as ::core::ffi::c_int != 0 || php_zend_type_core::ptr_is_present(retdata.is_null()) {
                 rc = ldap_extended_operation_s(
                     (*ld).link,
                     &raw mut (*reqoid).val as *mut ::core::ffi::c_char,
@@ -12253,7 +12253,7 @@ unsafe extern "C" fn php_ldap_exop(
                     },
                     lserverctrls,
                     ::core::ptr::null_mut::<*mut LDAPControl>(),
-                    if !retoid.is_null() {
+                    if php_zend_type_core::ptr_is_present(retoid.is_null()) {
                         &raw mut lretoid
                     } else {
                         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
@@ -12272,8 +12272,8 @@ unsafe extern "C" fn php_ldap_exop(
                     );
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 } else {
-                    if !retoid.is_null() {
-                        if !lretoid.is_null() {
+                    if php_zend_type_core::ptr_is_present(retoid.is_null()) {
+                        if php_zend_type_core::ptr_is_present(lretoid.is_null()) {
                             let mut current_block_62: u64;
                             let mut _zv: *mut zval = retoid;
                             if 1 as ::core::ffi::c_int != 0
@@ -12282,7 +12282,7 @@ unsafe extern "C" fn php_ldap_exop(
                                     as ::core::ffi::c_long != 0
                             {
                                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-                                if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+                                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long != 0
                                 {
                                     zend_try_assign_typed_ref_string(ref_0, lretoid);
@@ -12319,7 +12319,7 @@ unsafe extern "C" fn php_ldap_exop(
                                     as ::core::ffi::c_long != 0
                             {
                                 let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-                                if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int
+                                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long != 0
                                 {
                                     zend_try_assign_typed_ref_empty_string(ref_1);
@@ -12344,8 +12344,8 @@ unsafe extern "C" fn php_ldap_exop(
                             }
                         }
                     }
-                    if !lretdata.is_null() {
-                        if !retdata.is_null() {
+                    if php_zend_type_core::ptr_is_present(lretdata.is_null()) {
+                        if php_zend_type_core::ptr_is_present(retdata.is_null()) {
                             let mut current_block_94: u64;
                             let mut _zv_1: *mut zval = retdata;
                             if 1 as ::core::ffi::c_int != 0
@@ -12354,7 +12354,7 @@ unsafe extern "C" fn php_ldap_exop(
                                     as ::core::ffi::c_long != 0
                             {
                                 let mut ref_2: *mut zend_reference = (*_zv_1).value.ref_0;
-                                if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int
+                                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long != 0
                                 {
                                     zend_try_assign_typed_ref_stringl(
@@ -12387,7 +12387,7 @@ unsafe extern "C" fn php_ldap_exop(
                         }
                         ldap_memfree((*lretdata).bv_val as *mut ::core::ffi::c_void);
                         ldap_memfree(lretdata as *mut ::core::ffi::c_void);
-                    } else if !retdata.is_null() {
+                    } else if php_zend_type_core::ptr_is_present(retdata.is_null()) {
                         let mut current_block_112: u64;
                         let mut _zv_2: *mut zval = retdata;
                         if 1 as ::core::ffi::c_int != 0
@@ -12396,7 +12396,7 @@ unsafe extern "C" fn php_ldap_exop(
                                 as ::core::ffi::c_long != 0
                         {
                             let mut ref_3: *mut zend_reference = (*_zv_2).value.ref_0;
-                            if !(*ref_3).sources.ptr.is_null() as ::core::ffi::c_int
+                            if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
                             {
                                 zend_try_assign_typed_ref_empty_string(ref_3);
@@ -12475,7 +12475,7 @@ unsafe extern "C" fn php_ldap_exop(
         }
         _ => {}
     }
-    if !lserverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(lserverctrls.is_null()) {
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
@@ -12549,7 +12549,7 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -12557,7 +12557,7 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
         );
         return;
     }
-    if !serverctrls.is_null() {
+    if php_zend_type_core::ptr_is_present(serverctrls.is_null()) {
         if ldap_create_passwordpolicy_control((*ld).link, &raw mut ctrl) == LDAP_SUCCESS
         {
             requestctrls[0 as ::core::ffi::c_int as usize] = ctrl;
@@ -12601,7 +12601,7 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
             ::core::ptr::null_mut::<timeval>(),
             &raw mut ldap_res,
         );
-        if rc < 0 as ::core::ffi::c_int || ldap_res.is_null() {
+        if rc < 0 as ::core::ffi::c_int || php_zend_type_core::ptr_is_absent(ldap_res.is_null()) {
             rc = _get_lderrno((*ld).link);
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -12632,7 +12632,7 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
                     ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                     &raw mut errmsg,
                     ::core::ptr::null_mut::<*mut *mut ::core::ffi::c_char>(),
-                    if !serverctrls.is_null() {
+                    if php_zend_type_core::ptr_is_present(serverctrls.is_null()) {
                         &raw mut lserverctrls
                     } else {
                         ::core::ptr::null_mut::<*mut *mut LDAPControl>()
@@ -12650,7 +12650,7 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
                     );
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 } else {
-                    if !serverctrls.is_null() {
+                    if php_zend_type_core::ptr_is_present(serverctrls.is_null()) {
                         _php_ldap_controls_to_array(
                             (*ld).link,
                             lserverctrls,
@@ -12683,7 +12683,7 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
                             E_WARNING,
                             b"Passwd modify extended operation failed: %s (%d)\0"
                                 as *const u8 as *const ::core::ffi::c_char,
-                            if !errmsg.is_null() {
+                            if php_zend_type_core::ptr_is_present(errmsg.is_null()) {
                                 errmsg
                             } else {
                                 ldap_err2string(err)
@@ -12696,13 +12696,13 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
             }
         }
     }
-    if !lgenpasswd.bv_val.is_null() {
+    if php_zend_type_core::ptr_is_present(lgenpasswd.bv_val.is_null()) {
         ldap_memfree(lgenpasswd.bv_val as *mut ::core::ffi::c_void);
     }
-    if !ldap_res.is_null() {
+    if php_zend_type_core::ptr_is_present(ldap_res.is_null()) {
         ldap_msgfree(ldap_res);
     }
-    if !errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present(errmsg.is_null()) {
         ldap_memfree(errmsg as *mut ::core::ffi::c_void);
     }
 }
@@ -12725,7 +12725,7 @@ pub unsafe extern "C" fn zif_ldap_exop_whoami(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8
@@ -12751,7 +12751,7 @@ pub unsafe extern "C" fn zif_ldap_exop_whoami(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if lauthzid.is_null() {
+    if php_zend_type_core::ptr_is_absent(lauthzid.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -12797,7 +12797,7 @@ pub unsafe extern "C" fn zif_ldap_exop_refresh(
         return;
     }
     ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
-    if (*ld).link.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ld).link.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"LDAP connection has already been closed\0" as *const u8

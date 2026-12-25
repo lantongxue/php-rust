@@ -1286,7 +1286,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
@@ -1626,7 +1626,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1839,7 +1839,7 @@ unsafe extern "C" fn curlfile_ctor(
             .wrapping_sub(1 as size_t),
         fname,
     );
-    if !mime.is_null() {
+    if php_zend_type_core::ptr_is_present(mime.is_null()) {
         zend_update_property_str(
             curl_CURLFile_class,
             (*cf).value.obj as *mut zend_object,
@@ -1849,7 +1849,7 @@ unsafe extern "C" fn curlfile_ctor(
             mime,
         );
     }
-    if !postname.is_null() {
+    if php_zend_type_core::ptr_is_present(postname.is_null()) {
         zend_update_property_str(
             curl_CURLFile_class,
             (*cf).value.obj as *mut zend_object,
@@ -2233,7 +2233,7 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
             .wrapping_sub(1 as size_t),
         postname,
     );
-    if !mime.is_null() {
+    if php_zend_type_core::ptr_is_present(mime.is_null()) {
         zend_update_property_str(
             curl_CURLStringFile_class,
             (*object).value.obj as *mut zend_object,

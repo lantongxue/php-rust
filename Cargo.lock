@@ -159,6 +159,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-curl"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-date"
@@ -252,6 +255,7 @@ dependencies = [
 name = "php-c2rust-ffi"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 
@@ -324,6 +328,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-ldap"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-lexbor"
@@ -501,6 +508,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-simplexml"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-skeleton"

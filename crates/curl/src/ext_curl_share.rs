@@ -1267,7 +1267,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -1301,7 +1301,7 @@ unsafe extern "C" fn zend_parse_arg_object(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -1664,7 +1664,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1723,7 +1723,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
@@ -1953,7 +1953,7 @@ pub unsafe extern "C" fn zif_curl_share_close(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !curl_share_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(curl_share_ce.is_null()) {
                         _error = &raw mut (*(*curl_share_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -2068,7 +2068,7 @@ pub unsafe extern "C" fn zif_curl_share_setopt(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !curl_share_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(curl_share_ce.is_null()) {
                         _error = &raw mut (*(*curl_share_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -2222,7 +2222,7 @@ pub unsafe extern "C" fn zif_curl_share_errno(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !curl_share_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(curl_share_ce.is_null()) {
                         _error = &raw mut (*(*curl_share_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -2332,7 +2332,7 @@ pub unsafe extern "C" fn zif_curl_share_strerror(
         return;
     }
     str = curl_share_strerror(code as CURLSHcode);
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         let mut _s: *const ::core::ffi::c_char = str;
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -2580,7 +2580,7 @@ pub unsafe extern "C" fn zif_curl_share_init_persistent(
                     &raw mut curl_globals.persistent_curlsh,
                     persistent_id,
                 ) as *mut zval;
-                if !persisted.is_null() {
+                if php_zend_type_core::ptr_is_present(persisted.is_null()) {
                     (*sh).share = (*persisted).value.ptr as *mut ::core::ffi::c_void;
                     current_block = 6543761658435627010;
                 } else {
@@ -2649,7 +2649,7 @@ pub unsafe extern "C" fn zif_curl_share_init_persistent(
             }
         }
     }
-    if !sh.is_null() {
+    if php_zend_type_core::ptr_is_present(sh.is_null()) {
         curl_share_cleanup((*sh).share);
     }
     zval_ptr_dtor(&raw mut share_opts_prop);
