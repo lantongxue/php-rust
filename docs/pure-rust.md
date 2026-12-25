@@ -2924,3 +2924,33 @@ R601–R603 JIT helpers 带入，改造本身持平）；forbid crate
 （JIT 收尾后）或 zend 类型层 safe 化设计（单独成轮、
 先设计后试点），或扩展 crates 其余判定族。standard
 offset 下一片 1480。
+
+## 第 61 轮（2026-12-25）
+标量零判定族：zend-type-core 新增泛型内核 value_is_zero/
+value_is_nonzero（Default+PartialEq，单测 235→236，shim
+re-export 已补），src 与全部扩展 crates（opcache 除外，
+待 JIT 收尾）简单 receiver 的 ==0/!=0 整批接线 20 批、
+约 6,100 处（standard 1,135、mbstring 666、dom 约 719、
+zend 414 等）。陷阱排除：末操作数（a & CONST == 0 只
+接 CONST 会错）、字面量 cast（count == 0 as c_uint）、
+static/const 初始化表（false_0/true_0/FALSE/TRUE，E0015
+非 const 内核不可用，dom 25 处、mysqlnd 1 处回退登记）。
+13:53 CST 检查点主线仍 R603、零落后未合并（领先 660）。
+验证：各批 standard offset1480–2240 步进 40 双边一致，
+Rust 独有失败 0（双边同失败/同跳过如实）；冒烟逐字节
+一致；php -m Rust 71 模块差仅 oracle 缺 apcu/imagick/
+redis。构建 6–229 秒；等锁 b8 93 秒、b9 89 秒、其余
+0（主线验证占用时同步拒绝重试），未并发；sccache 不开，
+VPS 剩 12G、target 7.2G（接近清理阈值，留意）。
+插曲：b2 重启丢锁重拿 HELD finish-batch；b4 推送
+HTTP 422 重验后成功；b17 calendar/ctype 等零处断言改
+登记后完成；误重跑 b12 零处空推送被拒、树干净无害。
+度量（出现次数）：unsafe 103,167 持平、extern "C"
+100,135 持平、*mut 541,180 持平（无合并，改造本身
+持平，内核判定入 forbid crate）；forbid crate 11 个
+（calendar crate lib.rs 亦含 forbid 行、口径同前），
+crate 总数 86。尚未真正纯 Rust，不假装已纯。
+下一步：约 15:53 CST 检查点合并 R604+；opcache ptr/零
+接线（JIT 收尾后），或 zend 类型层 safe 化设计（单独
+成轮、先设计后试点），或其余判定族（bool 字面量比较、
+len==0、gc type_info）。standard offset 下一片 2280。
