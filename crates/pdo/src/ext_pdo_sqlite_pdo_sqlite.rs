@@ -2455,10 +2455,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         (*(*fcc).function_handler).common.function_name = ::core::ptr::null_mut::<zend_string>();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2476,11 +2476,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -2968,7 +2968,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3107,7 +3107,7 @@ unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         let mut message_str: *mut zend_string = zend_string_init_interned
             .expect("non-null function pointer")(
             message, strlen(message), true_0 != 0
@@ -3220,7 +3220,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_loadExtension(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3524,7 +3524,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
     let mut dbh: *mut pdo_dbh_t = ::core::ptr::null_mut::<pdo_dbh_t>();
     let mut db_handle: *mut pdo_sqlite_db_handle = ::core::ptr::null_mut::<pdo_sqlite_db_handle>();
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3659,7 +3659,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.res = (*stream).res;
         (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
@@ -3744,7 +3744,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_setAuthorizer(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if _error.is_null() {
+                    if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if 1 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3770,7 +3770,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_setAuthorizer(
     }
     let mut dbh: *mut pdo_dbh_t =
         php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3781,7 +3781,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_setAuthorizer(
         return;
     } else {
         db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
-        if !(*db_handle).authorizer_fcc.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present((*db_handle).authorizer_fcc.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut (*db_handle).authorizer_fcc);
         }
         if fci.size != 0 as size_t {

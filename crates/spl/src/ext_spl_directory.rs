@@ -2225,7 +2225,7 @@ unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) ->
     if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_lazy_object_get_properties(object);
     }
-    if (*object).properties.is_null() {
+    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
     return (*object).properties;
@@ -2387,7 +2387,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2733,7 +2733,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2823,7 +2823,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3078,7 +3078,7 @@ unsafe extern "C" fn spl_filesystem_iterator_to_object(
     return (*it).object as *mut spl_filesystem_object;
 }
 unsafe extern "C" fn spl_filesystem_file_free_line(mut intern: *mut spl_filesystem_object) {
-    if !(*intern).u.file.current_line.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).u.file.current_line.is_null()) {
         zend_string_release_ex(
             (*intern).u.file.current_line as *mut zend_string,
             false_0 != 0,
@@ -3095,13 +3095,13 @@ unsafe extern "C" fn spl_filesystem_object_destroy_object(mut object: *mut zend_
     zend_objects_destroy_object(object);
     match (*intern).type_0 as ::core::ffi::c_uint {
         1 => {
-            if !(*intern).u.dir.dirp.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null()) {
                 _php_stream_free((*intern).u.dir.dirp, PHP_STREAM_FREE_CLOSE);
                 (*intern).u.dir.dirp = ::core::ptr::null_mut::<php_stream>();
             }
         }
         2 => {
-            if !(*intern).u.file.stream.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) {
                 if (*(*intern).u.file.stream).is_persistent() == 0 {
                     _php_stream_free((*intern).u.file.stream, PHP_STREAM_FREE_CLOSE);
                 } else {
@@ -3116,29 +3116,29 @@ unsafe extern "C" fn spl_filesystem_object_destroy_object(mut object: *mut zend_
 }
 unsafe extern "C" fn spl_filesystem_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(object);
-    if !(*intern).oth_handler.is_null() && (*(*intern).oth_handler).dtor.is_some() {
+    if php_zend_type_core::ptr_is_present((*intern).oth_handler.is_null()) && (*(*intern).oth_handler).dtor.is_some() {
         (*(*intern).oth_handler)
             .dtor
             .expect("non-null function pointer")(intern);
     }
     zend_object_std_dtor(&raw mut (*intern).std);
-    if !(*intern).path.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).path.is_null()) {
         zend_string_release((*intern).path as *mut zend_string);
     }
-    if !(*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         zend_string_release((*intern).file_name as *mut zend_string);
     }
     match (*intern).type_0 as ::core::ffi::c_uint {
         1 => {
-            if !(*intern).u.dir.sub_path.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).u.dir.sub_path.is_null()) {
                 zend_string_release((*intern).u.dir.sub_path as *mut zend_string);
             }
         }
         2 => {
-            if !(*intern).u.file.open_mode.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).u.file.open_mode.is_null()) {
                 zend_string_release((*intern).u.file.open_mode as *mut zend_string);
             }
-            if !(*intern).orig_path.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).orig_path.is_null()) {
                 zend_string_release((*intern).orig_path as *mut zend_string);
             }
             spl_filesystem_file_free_line(intern);
@@ -3340,7 +3340,7 @@ unsafe extern "C" fn spl_filesystem_object_new(
 }
 #[inline]
 unsafe extern "C" fn spl_intern_is_glob(mut intern: *const spl_filesystem_object) -> bool {
-    return !(*intern).u.dir.dirp.is_null()
+    return php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null())
         && (*(*intern).u.dir.dirp).ops == &raw const php_glob_stream_ops;
 }
 #[no_mangle]
@@ -3359,7 +3359,7 @@ pub unsafe extern "C" fn spl_filesystem_object_get_path(
         }
         return zend_string_init(tmp, len, false_0 != 0) as *mut zend_string;
     }
-    if (*intern).path.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).path.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zend_string_copy((*intern).path as *mut zend_string) as *mut zend_string;
@@ -3367,7 +3367,7 @@ pub unsafe extern "C" fn spl_filesystem_object_get_path(
 unsafe extern "C" fn spl_filesystem_object_get_file_name(
     mut intern: *mut spl_filesystem_object,
 ) -> zend_result {
-    if !(*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         return SUCCESS;
     }
     match (*intern).type_0 as ::core::ffi::c_uint {
@@ -3393,7 +3393,7 @@ unsafe extern "C" fn spl_filesystem_object_get_file_name(
             }) as ::core::ffi::c_char;
             path = spl_filesystem_object_get_path(intern);
             name_len = strlen(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char);
-            if path.is_null() {
+            if php_zend_type_core::ptr_is_absent(path.is_null()) {
                 (*intern).file_name = zend_string_init(
                     &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
                     name_len,
@@ -3416,11 +3416,11 @@ unsafe extern "C" fn spl_filesystem_object_get_file_name(
     return SUCCESS;
 }
 unsafe extern "C" fn spl_filesystem_dir_read(mut intern: *mut spl_filesystem_object) {
-    if !(*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         zend_string_release((*intern).file_name as *mut zend_string);
         (*intern).file_name = ::core::ptr::null_mut::<zend_string>();
     }
-    if (*intern).u.dir.dirp.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null())
         || _php_stream_readdir((*intern).u.dir.dirp, &raw mut (*intern).u.dir.entry).is_null()
     {
         (*intern).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] =
@@ -3447,7 +3447,7 @@ unsafe extern "C" fn spl_filesystem_dir_open(
         0x8 as ::core::ffi::c_int,
         file_globals.default_context,
     );
-    if !(*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null()) {
         (*(*intern).u.dir.dirp).flags |= PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     }
     if (*path).len > 1 as size_t
@@ -3464,10 +3464,10 @@ unsafe extern "C" fn spl_filesystem_dir_open(
         (*intern).path = zend_string_copy(path as *mut zend_string) as *mut zend_string;
     }
     (*intern).u.dir.index = 0 as ::core::ffi::c_int;
-    if !executor_globals.exception.is_null() || (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         (*intern).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] =
             '\0' as i32 as ::core::ffi::c_char;
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_UnexpectedValueException,
                 0 as zend_long,
@@ -3512,7 +3512,7 @@ unsafe extern "C" fn spl_filesystem_file_open(
         );
         return FAILURE;
     }
-    (*intern).u.file.context = (if !(*intern).u.file.zcontext.is_null() {
+    (*intern).u.file.context = (if php_zend_type_core::ptr_is_present((*intern).u.file.zcontext.is_null()) {
         zend_fetch_resource_ex(
             (*intern).u.file.zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3521,7 +3521,7 @@ unsafe extern "C" fn spl_filesystem_file_open(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -3539,8 +3539,8 @@ unsafe extern "C" fn spl_filesystem_file_open(
         ::core::ptr::null_mut::<*mut zend_string>(),
         (*intern).u.file.context,
     );
-    if (*(*intern).file_name).len == 0 || (*intern).u.file.stream.is_null() {
-        if executor_globals.exception.is_null() {
+    if (*(*intern).file_name).len == 0 || php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_RuntimeException,
                 0 as zend_long,
@@ -3600,11 +3600,11 @@ unsafe extern "C" fn spl_filesystem_object_clone(
     (*intern).flags = (*source).flags;
     match (*source).type_0 as ::core::ffi::c_uint {
         0 => {
-            if !(*source).path.is_null() {
+            if php_zend_type_core::ptr_is_present((*source).path.is_null()) {
                 (*intern).path =
                     zend_string_copy((*source).path as *mut zend_string) as *mut zend_string;
             }
-            if !(*source).file_name.is_null() {
+            if php_zend_type_core::ptr_is_present((*source).file_name.is_null()) {
                 (*intern).file_name =
                     zend_string_copy((*source).file_name as *mut zend_string) as *mut zend_string;
             }
@@ -3644,7 +3644,7 @@ unsafe extern "C" fn spl_filesystem_object_clone(
     (*intern).oth = (*source).oth;
     (*intern).oth_handler = (*source).oth_handler;
     zend_objects_clone_members(new_object, old_object);
-    if !(*intern).oth_handler.is_null() && (*(*intern).oth_handler).clone.is_some() {
+    if php_zend_type_core::ptr_is_present((*intern).oth_handler.is_null()) && (*(*intern).oth_handler).clone.is_some() {
         (*(*intern).oth_handler)
             .clone
             .expect("non-null function pointer")(source, intern);
@@ -3656,7 +3656,7 @@ unsafe extern "C" fn spl_filesystem_info_set_filename(
     mut path: *mut zend_string,
 ) {
     let mut path_len: size_t = 0;
-    if !(*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         zend_string_release((*intern).file_name as *mut zend_string);
     }
     path_len = (*path).len;
@@ -3694,7 +3694,7 @@ unsafe extern "C" fn spl_filesystem_info_set_filename(
     if path_len != 0 {
         path_len = path_len.wrapping_sub(1);
     }
-    if !(*intern).path.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).path.is_null()) {
         zend_string_release((*intern).path as *mut zend_string);
     }
     (*intern).path = zend_string_init(
@@ -3780,7 +3780,7 @@ unsafe extern "C" fn spl_filesystem_object_create_type(
     }
     match type_0 {
         0 => {
-            ce = if !ce.is_null() {
+            ce = if php_zend_type_core::ptr_is_present(ce.is_null()) {
                 ce
             } else {
                 (*source).info_class
@@ -3820,7 +3820,7 @@ unsafe extern "C" fn spl_filesystem_object_create_type(
             }
         }
         2 => {
-            ce = if !ce.is_null() {
+            ce = if php_zend_type_core::ptr_is_present(ce.is_null()) {
                 ce
             } else {
                 (*source).file_class
@@ -3946,7 +3946,7 @@ unsafe extern "C" fn spl_filesystem_object_get_debug_info(
     let mut path_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     debug_info = zend_array_dup(zend_std_get_properties_ex(&raw mut (*intern).std));
     path_name = spl_filesystem_object_get_pathname(intern);
-    if !path_name.is_null() {
+    if php_zend_type_core::ptr_is_present(path_name.is_null()) {
         let mut __z: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = path_name;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -3969,9 +3969,9 @@ unsafe extern "C" fn spl_filesystem_object_get_debug_info(
         debug_info,
         &raw mut tmp,
     );
-    if !(*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         let mut path: *mut zend_string = spl_filesystem_object_get_path(intern);
-        if !path.is_null() && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+        if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
             let mut __z_1: *mut zval = &raw mut tmp;
             let mut __s_1: *mut zend_string = zend_string_init(
                 (&raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char)
@@ -3995,7 +3995,7 @@ unsafe extern "C" fn spl_filesystem_object_get_debug_info(
                 (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
             }
         }
-        if !path.is_null() {
+        if php_zend_type_core::ptr_is_present(path.is_null()) {
             zend_string_release_ex(path as *mut zend_string, false_0 != 0);
         }
         spl_set_private_debug_info_property(
@@ -4029,7 +4029,7 @@ unsafe extern "C" fn spl_filesystem_object_get_debug_info(
             debug_info,
             &raw mut tmp,
         );
-        if !(*intern).u.dir.sub_path.is_null() {
+        if php_zend_type_core::ptr_is_present((*intern).u.dir.sub_path.is_null()) {
             let mut __z_4: *mut zval = &raw mut tmp;
             let mut __s_4: *mut zend_string = (*intern).u.dir.sub_path;
             (*__z_4).value.str_0 = __s_4 as *mut zend_string;
@@ -4115,7 +4115,7 @@ unsafe extern "C" fn spl_filesystem_object_get_method_check(
     mut key: *const zval,
 ) -> *mut zend_function {
     let mut fsobj: *mut spl_filesystem_object = spl_filesystem_from_obj(*object);
-    if (*fsobj).u.dir.dirp.is_null() && (*fsobj).orig_path.is_null() {
+    if php_zend_type_core::ptr_is_absent((*fsobj).u.dir.dirp.is_null()) && php_zend_type_core::ptr_is_absent((*fsobj).orig_path.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The parent constructor was not called: the object is in an invalid state\0"
@@ -4169,7 +4169,7 @@ unsafe extern "C" fn spl_filesystem_object_construct(
         return;
     }
     intern = spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if !(*intern).path.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).path.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Directory object is already initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4231,7 +4231,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_rewind(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4261,7 +4261,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_key(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4331,7 +4331,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4350,7 +4350,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
             break;
         }
     }
-    if !(*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         zend_string_release((*intern).file_name as *mut zend_string);
         (*intern).file_name = ::core::ptr::null_mut::<zend_string>();
     }
@@ -4377,7 +4377,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_seek(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4441,7 +4441,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_valid(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4478,7 +4478,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPath(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if !path.is_null() {
+    if php_zend_type_core::ptr_is_present(path.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = path;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -4517,7 +4517,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
     {
         return;
     }
-    if (*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).file_name.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4525,7 +4525,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if !path.is_null() && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
         let mut path_len: size_t = (*path).len.wrapping_add(1 as size_t);
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -4547,7 +4547,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
     }
-    if !path.is_null() {
+    if php_zend_type_core::ptr_is_present(path.is_null()) {
         zend_string_release_ex(path as *mut zend_string, false_0 != 0);
     }
 }
@@ -4570,7 +4570,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getFilename(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4610,7 +4610,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
     {
         return;
     }
-    if (*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).file_name.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4618,7 +4618,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if !path.is_null() && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
         fname = (&raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char)
             .offset((*path).len as isize)
             .offset(1 as ::core::ffi::c_int as isize);
@@ -4629,7 +4629,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
         fname = &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char;
         flen = (*(*intern).file_name).len;
     }
-    if !path.is_null() {
+    if php_zend_type_core::ptr_is_present(path.is_null()) {
         zend_string_release_ex(path as *mut zend_string, false_0 != 0);
     }
     ret = php_basename(
@@ -4643,7 +4643,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
         '.' as i32,
         (*ret).len,
     ) as *const ::core::ffi::c_char;
-    if !p.is_null() {
+    if php_zend_type_core::ptr_is_present(p.is_null()) {
         idx = p.offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             as size_t;
         let mut __z: *mut zval = return_value;
@@ -4689,7 +4689,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getExtension(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4707,7 +4707,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getExtension(
         '.' as i32,
         (*fname).len,
     ) as *const ::core::ffi::c_char;
-    if !p.is_null() {
+    if php_zend_type_core::ptr_is_present(p.is_null()) {
         idx = p.offset_from(&raw mut (*fname).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         let mut __z: *mut zval = return_value;
@@ -4752,7 +4752,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
     {
         return;
     }
-    if (*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).file_name.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4760,7 +4760,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if !path.is_null() && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
         fname = (&raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char)
             .offset((*path).len as isize)
             .offset(1 as ::core::ffi::c_int as isize);
@@ -4771,7 +4771,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
         fname = &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char;
         flen = (*(*intern).file_name).len;
     }
-    if !path.is_null() {
+    if php_zend_type_core::ptr_is_present(path.is_null()) {
         zend_string_release_ex(path as *mut zend_string, false_0 != 0);
     }
     let mut __z: *mut zval = return_value;
@@ -4804,7 +4804,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getBasename(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4848,7 +4848,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathname(
         return;
     }
     path = spl_filesystem_object_get_pathname(intern);
-    if !path.is_null() {
+    if php_zend_type_core::ptr_is_present(path.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = path;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -4989,7 +4989,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_isDot(
     {
         return;
     }
-    if (*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5586,14 +5586,14 @@ pub unsafe extern "C" fn zim_SplFileInfo_getLinkTarget(
     {
         return;
     }
-    if (*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).file_name.is_null()) {
         if spl_filesystem_object_get_file_name(intern) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
             return;
         }
     }
-    if (*intern).file_name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).file_name.is_null()) {
         zend_value_error(
             b"Filename must not be empty\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -5677,7 +5677,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
     }
     if (*intern).type_0 as ::core::ffi::c_uint
         == SPL_FS_DIR as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*intern).file_name.is_null()
+        && php_zend_type_core::ptr_is_absent((*intern).file_name.is_null())
         && (*intern).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
     {
         if spl_filesystem_object_get_file_name(intern) as ::core::ffi::c_int
@@ -5686,16 +5686,16 @@ pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
             return;
         }
     }
-    if !(*intern).orig_path.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).orig_path.is_null()) {
         filename = &raw mut (*(*intern).orig_path).val as *mut ::core::ffi::c_char;
     } else {
-        filename = if !(*intern).file_name.is_null() {
+        filename = if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
             &raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char
         } else {
             ::core::ptr::null_mut::<::core::ffi::c_char>()
         };
     }
-    if !filename.is_null()
+    if php_zend_type_core::ptr_is_present(filename.is_null())
         && !tsrm_realpath(filename, &raw mut buff as *mut ::core::ffi::c_char).is_null()
     {
         let mut _s: *const ::core::ffi::c_char = &raw mut buff as *mut ::core::ffi::c_char;
@@ -5806,7 +5806,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathInfo(
     {
         return;
     }
-    if ce.is_null() {
+    if php_zend_type_core::ptr_is_absent(ce.is_null()) {
         ce = (*intern).info_class;
     } else if !instanceof_function(ce, spl_ce_SplFileInfo) {
         zend_argument_type_error(
@@ -5819,7 +5819,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathInfo(
         return;
     }
     path = spl_filesystem_object_get_pathname(intern);
-    if !path.is_null() && (*path).len != 0 {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 {
         let mut dpath: *mut zend_string = zend_string_init(
             &raw mut (*path).val as *mut ::core::ffi::c_char,
             (*path).len,
@@ -5916,7 +5916,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
         return;
     }
     (*intern).u.dir.index = 0 as ::core::ffi::c_int;
-    if !(*intern).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null()) {
         _php_stream_seek((*intern).u.dir.dirp, 0 as zend_off_t, SEEK_SET);
     }
     loop {
@@ -6161,10 +6161,10 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getChildren(
         return;
     }
     subdir = spl_filesystem_from_obj((*return_value).value.obj as *mut zend_object);
-    if !subdir.is_null() {
+    if php_zend_type_core::ptr_is_present(subdir.is_null()) {
         let mut name_len: size_t =
             strlen(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char);
-        if !(*intern).u.dir.sub_path.is_null() && (*(*intern).u.dir.sub_path).len != 0 {
+        if php_zend_type_core::ptr_is_present((*intern).u.dir.sub_path.is_null()) && (*(*intern).u.dir.sub_path).len != 0 {
             let mut sub_path: *mut zend_string = zend_string_alloc(
                 (*(*intern).u.dir.sub_path)
                     .len
@@ -6227,7 +6227,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPath(
     {
         return;
     }
-    if !(*intern).u.dir.sub_path.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).u.dir.sub_path.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*intern).u.dir.sub_path;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -6275,7 +6275,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPathname(
     {
         return;
     }
-    if !(*intern).u.dir.sub_path.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).u.dir.sub_path.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_strpprintf(
             0 as size_t,
@@ -6444,7 +6444,7 @@ unsafe extern "C" fn spl_filesystem_dir_it_move_forward(mut iter: *mut zend_obje
         spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
     (*object).u.dir.index += 1;
     spl_filesystem_dir_read(object);
-    if !(*object).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*object).file_name.is_null()) {
         zend_string_release((*object).file_name as *mut zend_string);
         (*object).file_name = ::core::ptr::null_mut::<zend_string>();
     }
@@ -6453,7 +6453,7 @@ unsafe extern "C" fn spl_filesystem_dir_it_rewind(mut iter: *mut zend_object_ite
     let mut object: *mut spl_filesystem_object =
         spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
     (*object).u.dir.index = 0 as ::core::ffi::c_int;
-    if !(*object).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_present((*object).u.dir.dirp.is_null()) {
         _php_stream_seek((*object).u.dir.dirp, 0 as zend_off_t, SEEK_SET);
     }
     spl_filesystem_dir_read(object);
@@ -6557,7 +6557,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_move_forward(mut iter: *mut zend_obj
             break;
         }
     }
-    if !(*object).file_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*object).file_name.is_null()) {
         zend_string_release((*object).file_name as *mut zend_string);
         (*object).file_name = ::core::ptr::null_mut::<zend_string>();
     }
@@ -6575,7 +6575,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_it
         0 as ::core::ffi::c_int
     } != 0;
     (*object).u.dir.index = 0 as ::core::ffi::c_int;
-    if !(*object).u.dir.dirp.is_null() {
+    if php_zend_type_core::ptr_is_present((*object).u.dir.dirp.is_null()) {
         _php_stream_seek((*object).u.dir.dirp, 0 as zend_off_t, SEEK_SET);
     }
     loop {
@@ -6699,7 +6699,7 @@ unsafe extern "C" fn spl_filesystem_file_read_ex(
             &raw mut line_len,
         );
     }
-    if buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         (*intern).u.file.current_line = zend_empty_string as *mut zend_string;
     } else {
         if !csv
@@ -6737,7 +6737,7 @@ unsafe extern "C" fn spl_filesystem_file_read(
     mut silent: bool,
     mut csv: bool,
 ) -> zend_result {
-    let mut line_add: zend_long = (if !(*intern).u.file.current_line.is_null() {
+    let mut line_add: zend_long = (if php_zend_type_core::ptr_is_present((*intern).u.file.current_line.is_null()) {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -6810,14 +6810,14 @@ unsafe extern "C" fn spl_filesystem_file_read_csv(
         buf_len,
         buf,
     );
-    if values.is_null() {
+    if php_zend_type_core::ptr_is_absent(values.is_null()) {
         values = php_bc_fgetcsv_empty_line();
     }
     let mut __arr: *mut zend_array = values as *mut zend_array;
     let mut __z: *mut zval = &raw mut (*intern).u.file.current_zval;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if !return_value.is_null() {
+    if php_zend_type_core::ptr_is_present(return_value.is_null()) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut (*intern).u.file.current_zval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -6883,7 +6883,7 @@ unsafe extern "C" fn spl_filesystem_file_read_line_ex(
             zval_ptr_dtor(&raw mut retval);
             return FAILURE;
         }
-        if !(*intern).u.file.current_line.is_null()
+        if php_zend_type_core::ptr_is_present((*intern).u.file.current_line.is_null())
             || !(zval_get_type(&raw mut (*intern).u.file.current_zval) as ::core::ffi::c_int
                 == IS_UNDEF)
         {
@@ -6921,7 +6921,7 @@ unsafe extern "C" fn spl_filesystem_file_rewind(
     mut this_ptr: *mut zval,
     mut intern: *mut spl_filesystem_object,
 ) {
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6978,7 +6978,7 @@ pub unsafe extern "C" fn zim_SplFileObject___construct(
     {
         return;
     }
-    if !(*intern).u.file.stream.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7047,7 +7047,7 @@ pub unsafe extern "C" fn zim_SplTempFileObject___construct(
     {
         return;
     }
-    if !(*intern).u.file.stream.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7132,7 +7132,7 @@ pub unsafe extern "C" fn zim_SplFileObject_eof(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7171,7 +7171,7 @@ pub unsafe extern "C" fn zim_SplFileObject_valid(
         0 as ::core::ffi::c_int
     } != 0
     {
-        (*return_value).u1.type_info = (if !(*intern).u.file.current_line.is_null()
+        (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*intern).u.file.current_line.is_null())
             || !(zval_get_type(&raw mut (*intern).u.file.current_zval) as ::core::ffi::c_int
                 == 0 as ::core::ffi::c_int)
         {
@@ -7181,7 +7181,7 @@ pub unsafe extern "C" fn zim_SplFileObject_valid(
         }) as uint32_t;
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7210,7 +7210,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgets(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7252,19 +7252,19 @@ pub unsafe extern "C" fn zim_SplFileObject_current(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if (*intern).u.file.current_line.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.current_line.is_null())
         && zval_get_type(&raw mut (*intern).u.file.current_zval) as ::core::ffi::c_int == IS_UNDEF
     {
         spl_filesystem_file_read_line(&raw mut (*execute_data).This, intern, true_0 != 0);
     }
-    if !(*intern).u.file.current_line.is_null()
+    if php_zend_type_core::ptr_is_present((*intern).u.file.current_line.is_null())
         && ((if (*intern).flags & 0x8 as zend_long != 0 {
             1 as ::core::ffi::c_int
         } else {
@@ -7341,7 +7341,7 @@ pub unsafe extern "C" fn zim_SplFileObject_next(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7490,7 +7490,7 @@ unsafe extern "C" fn spl_csv_enclosure_param_handling(
     mut intern: *const spl_filesystem_object,
     mut arg_num: uint32_t,
 ) -> ::core::ffi::c_int {
-    if escape_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(escape_str.is_null()) {
         if (*intern).u.file.is_escape_default {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7498,7 +7498,7 @@ unsafe extern "C" fn spl_csv_enclosure_param_handling(
                 b"the $escape parameter must be provided, as its default value will change, either explicitly or via SplFileObject::setCsvControl()\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 return PHP_CSV_ESCAPE_ERROR;
@@ -7536,14 +7536,14 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if !delim.is_null() {
+    if php_zend_type_core::ptr_is_present(delim.is_null()) {
         if d_len != 1 as size_t {
             zend_argument_value_error(
                 1 as uint32_t,
@@ -7553,7 +7553,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
         }
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
-    if !enclo.is_null() {
+    if php_zend_type_core::ptr_is_present(enclo.is_null()) {
         if e_len != 1 as size_t {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -7614,14 +7614,14 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if !delim.is_null() {
+    if php_zend_type_core::ptr_is_present(delim.is_null()) {
         if d_len != 1 as size_t {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -7631,7 +7631,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
         }
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
-    if !enclo.is_null() {
+    if php_zend_type_core::ptr_is_present(enclo.is_null()) {
         if e_len != 1 as size_t {
             zend_argument_value_error(
                 3 as uint32_t,
@@ -7689,7 +7689,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
     {
         return;
     }
-    if !delim.is_null() {
+    if php_zend_type_core::ptr_is_present(delim.is_null()) {
         if d_len != 1 as size_t {
             zend_argument_value_error(
                 1 as uint32_t,
@@ -7699,7 +7699,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
         }
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
-    if !enclo.is_null() {
+    if php_zend_type_core::ptr_is_present(enclo.is_null()) {
         if e_len != 1 as size_t {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -7714,7 +7714,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
     if escape_char == PHP_CSV_ESCAPE_ERROR {
         return;
     }
-    if !escape_str.is_null() {
+    if php_zend_type_core::ptr_is_present(escape_str.is_null()) {
         (*intern).u.file.is_escape_default = false_0 != 0;
     }
     (*intern).u.file.delimiter = delimiter;
@@ -7789,7 +7789,7 @@ pub unsafe extern "C" fn zim_SplFileObject_flock(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7823,7 +7823,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fflush(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7857,7 +7857,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftell(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7894,7 +7894,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fseek(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7929,7 +7929,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetc(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7974,7 +7974,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fpassthru(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8006,7 +8006,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fscanf(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8144,7 +8144,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
         }
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8195,7 +8195,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fread(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8210,7 +8210,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fread(
         return;
     }
     str = php_stream_read_to_str((*intern).u.file.stream, length as size_t);
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -8243,7 +8243,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fstat(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8269,7 +8269,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftruncate(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8329,7 +8329,7 @@ pub unsafe extern "C" fn zim_SplFileObject_seek(
     {
         return;
     }
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8384,14 +8384,14 @@ pub unsafe extern "C" fn zim_SplFileObject___toString(
     }
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).u.file.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Object not initialized\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if (*intern).u.file.current_line.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).u.file.current_line.is_null()) {
         let mut result: zend_result =
             spl_filesystem_file_read_line(&raw mut (*execute_data).This, intern, false_0 != 0);
         if (result as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int

@@ -2001,7 +2001,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2400,7 +2400,7 @@ unsafe extern "C" fn pdo_dblib_stmt_describe(
     }
     col = (*stmt).columns.offset(colno as isize) as *mut pdo_column_data;
     fname = dbcolname((*H).link, colno + 1 as ::core::ffi::c_int);
-    if !fname.is_null() && *fname as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(fname.is_null()) && *fname as ::core::ffi::c_int != 0 {
         (*col).name = zend_string_init(
             fname,
             strlen(fname),
@@ -2610,7 +2610,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
     coltype = dbcoltype((*H).link, colno + 1 as ::core::ffi::c_int);
     data = dbdata((*H).link, colno + 1 as ::core::ffi::c_int) as LPBYTE;
     data_len = dbdatlen((*H).link, colno + 1 as ::core::ffi::c_int);
-    if data_len != 0 as DBINT || !data.is_null() {
+    if data_len != 0 as DBINT || php_zend_type_core::ptr_is_present(data.is_null()) {
         if pdo_dblib_stmt_should_stringify_col(stmt, coltype) != 0
             && dbwillconvert(coltype, SYBCHAR as ::core::ffi::c_int)
                 as ::core::ffi::c_int != 0
@@ -2805,7 +2805,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_column_meta(
         (*H).link,
         (colno + 1 as zend_long) as ::core::ffi::c_int,
     );
-    if dbtypeinfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dbtypeinfo.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     coltype = dbcoltype((*H).link, (colno + 1 as zend_long) as ::core::ffi::c_int);

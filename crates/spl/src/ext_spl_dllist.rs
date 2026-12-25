@@ -1301,7 +1301,7 @@ unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) ->
     if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_lazy_object_get_properties(object);
     }
-    if (*object).properties.is_null() {
+    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
     return (*object).properties;
@@ -1680,7 +1680,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1750,7 +1750,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1765,7 +1765,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -1815,7 +1815,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1829,7 +1829,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1995,7 +1995,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 10845361173867451526;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2046,14 +2046,14 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -2064,7 +2064,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);
@@ -2217,7 +2217,7 @@ unsafe extern "C" fn spl_ptr_llist_count(mut llist: *mut spl_ptr_llist) -> zend_
 unsafe extern "C" fn spl_ptr_llist_destroy(mut llist: *mut spl_ptr_llist) {
     let mut current: *mut spl_ptr_llist_element = (*llist).head;
     let mut next: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
-    while !current.is_null() {
+    while php_zend_type_core::ptr_is_present(current.is_null()) {
         next = (*current).next as *mut spl_ptr_llist_element;
         zval_ptr_dtor(&raw mut (*current).data);
         (*current).data.u2.extra = (*current).data.u2.extra.wrapping_sub(1);
@@ -2240,7 +2240,7 @@ unsafe extern "C" fn spl_ptr_llist_offset(
     } else {
         current = (*llist).head;
     }
-    while !current.is_null() && (pos as zend_long) < offset {
+    while php_zend_type_core::ptr_is_present(current.is_null()) && (pos as zend_long) < offset {
         pos += 1;
         if backward != 0 {
             current = (*current).prev as *mut spl_ptr_llist_element;
@@ -2333,7 +2333,7 @@ unsafe extern "C" fn spl_ptr_llist_unshift(mut llist: *mut spl_ptr_llist, mut da
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*elem).data.u2.extra = 1 as uint32_t;
-    if !(*llist).head.is_null() {
+    if php_zend_type_core::ptr_is_present((*llist).head.is_null()) {
         (*(*llist).head).prev = elem as *mut _spl_ptr_llist_element;
     } else {
         (*llist).tail = elem;
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn spl_ptr_llist_push(mut llist: *mut spl_ptr_llist, mut data:
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*elem).data.u2.extra = 1 as uint32_t;
-    if !(*llist).tail.is_null() {
+    if php_zend_type_core::ptr_is_present((*llist).tail.is_null()) {
         (*(*llist).tail).next = elem as *mut _spl_ptr_llist_element;
     } else {
         (*llist).head = elem;
@@ -2434,11 +2434,11 @@ unsafe extern "C" fn spl_ptr_llist_push(mut llist: *mut spl_ptr_llist, mut data:
 }
 unsafe extern "C" fn spl_ptr_llist_pop(mut llist: *mut spl_ptr_llist, mut ret: *mut zval) {
     let mut tail: *mut spl_ptr_llist_element = (*llist).tail;
-    if tail.is_null() {
+    if php_zend_type_core::ptr_is_absent(tail.is_null()) {
         (*ret).u1.type_info = IS_UNDEF as uint32_t;
         return;
     }
-    if !(*tail).prev.is_null() {
+    if php_zend_type_core::ptr_is_present((*tail).prev.is_null()) {
         (*(*tail).prev).next = ::core::ptr::null_mut::<_spl_ptr_llist_element>();
     } else {
         (*llist).head = ::core::ptr::null_mut::<spl_ptr_llist_element>();
@@ -2460,7 +2460,7 @@ unsafe extern "C" fn spl_ptr_llist_pop(mut llist: *mut spl_ptr_llist, mut ret: *
 }
 unsafe extern "C" fn spl_ptr_llist_last(mut llist: *mut spl_ptr_llist) -> *mut zval {
     let mut tail: *mut spl_ptr_llist_element = (*llist).tail;
-    if tail.is_null() {
+    if php_zend_type_core::ptr_is_absent(tail.is_null()) {
         return ::core::ptr::null_mut::<zval>();
     } else {
         return &raw mut (*tail).data;
@@ -2468,7 +2468,7 @@ unsafe extern "C" fn spl_ptr_llist_last(mut llist: *mut spl_ptr_llist) -> *mut z
 }
 unsafe extern "C" fn spl_ptr_llist_first(mut llist: *mut spl_ptr_llist) -> *mut zval {
     let mut head: *mut spl_ptr_llist_element = (*llist).head;
-    if head.is_null() {
+    if php_zend_type_core::ptr_is_absent(head.is_null()) {
         return ::core::ptr::null_mut::<zval>();
     } else {
         return &raw mut (*head).data;
@@ -2476,11 +2476,11 @@ unsafe extern "C" fn spl_ptr_llist_first(mut llist: *mut spl_ptr_llist) -> *mut 
 }
 unsafe extern "C" fn spl_ptr_llist_shift(mut llist: *mut spl_ptr_llist, mut ret: *mut zval) {
     let mut head: *mut spl_ptr_llist_element = (*llist).head;
-    if head.is_null() {
+    if php_zend_type_core::ptr_is_absent(head.is_null()) {
         (*ret).u1.type_info = IS_UNDEF as uint32_t;
         return;
     }
-    if !(*head).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*head).next.is_null()) {
         (*(*head).next).prev = ::core::ptr::null_mut::<_spl_ptr_llist_element>();
     } else {
         (*llist).tail = ::core::ptr::null_mut::<spl_ptr_llist_element>();
@@ -2503,7 +2503,7 @@ unsafe extern "C" fn spl_ptr_llist_shift(mut llist: *mut spl_ptr_llist, mut ret:
 unsafe extern "C" fn spl_ptr_llist_copy(mut from: *mut spl_ptr_llist, mut to: *mut spl_ptr_llist) {
     let mut current: *mut spl_ptr_llist_element = (*from).head;
     let mut next: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
-    while !current.is_null() {
+    while php_zend_type_core::ptr_is_present(current.is_null()) {
         next = (*current).next as *mut spl_ptr_llist_element;
         spl_ptr_llist_push(to, &raw mut (*current).data);
         current = next;
@@ -2517,14 +2517,14 @@ unsafe extern "C" fn spl_dllist_object_free_storage(mut object: *mut zend_object
         u2: C2RustUnnamed { next: 0 },
     };
     zend_object_std_dtor(&raw mut (*intern).std);
-    if !(*intern).llist.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).llist.is_null()) {
         while (*(*intern).llist).count > 0 as ::core::ffi::c_int {
             spl_ptr_llist_pop((*intern).llist, &raw mut tmp);
             zval_ptr_dtor(&raw mut tmp);
         }
         spl_ptr_llist_destroy((*intern).llist);
     }
-    if !(*intern).traverse_pointer.is_null() && {
+    if php_zend_type_core::ptr_is_present((*intern).traverse_pointer.is_null()) && {
         (*(*intern).traverse_pointer).data.u2.extra =
             (*(*intern).traverse_pointer).data.u2.extra.wrapping_sub(1);
         (*(*intern).traverse_pointer).data.u2.extra == 0
@@ -2548,21 +2548,21 @@ unsafe extern "C" fn spl_dllist_object_new_ex(
     object_properties_init(&raw mut (*intern).std, class_type);
     (*intern).flags = 0 as ::core::ffi::c_int;
     (*intern).traverse_position = 0 as ::core::ffi::c_int;
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         let mut other: *mut spl_dllist_object = spl_dllist_from_obj(orig);
         (*intern).ce_get_iterator = (*other).ce_get_iterator;
         if clone_orig != 0 {
             (*intern).llist = spl_ptr_llist_init();
             spl_ptr_llist_copy((*other).llist, (*intern).llist);
             (*intern).traverse_pointer = (*(*intern).llist).head;
-            if !(*intern).traverse_pointer.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).traverse_pointer.is_null()) {
                 (*(*intern).traverse_pointer).data.u2.extra =
                     (*(*intern).traverse_pointer).data.u2.extra.wrapping_add(1);
             }
         } else {
             (*intern).llist = (*other).llist;
             (*intern).traverse_pointer = (*(*intern).llist).head;
-            if !(*intern).traverse_pointer.is_null() {
+            if php_zend_type_core::ptr_is_present((*intern).traverse_pointer.is_null()) {
                 (*(*intern).traverse_pointer).data.u2.extra =
                     (*(*intern).traverse_pointer).data.u2.extra.wrapping_add(1);
             }
@@ -2571,12 +2571,12 @@ unsafe extern "C" fn spl_dllist_object_new_ex(
     } else {
         (*intern).llist = spl_ptr_llist_init();
         (*intern).traverse_pointer = (*(*intern).llist).head;
-        if !(*intern).traverse_pointer.is_null() {
+        if php_zend_type_core::ptr_is_present((*intern).traverse_pointer.is_null()) {
             (*(*intern).traverse_pointer).data.u2.extra =
                 (*(*intern).traverse_pointer).data.u2.extra.wrapping_add(1);
         }
     }
-    while !parent.is_null() {
+    while php_zend_type_core::ptr_is_present(parent.is_null()) {
         if parent == spl_ce_SplStack {
             (*intern).flags |= SPL_DLLIST_IT_FIX | SPL_DLLIST_IT_LIFO;
         } else if parent == spl_ce_SplQueue {
@@ -2658,7 +2658,7 @@ unsafe extern "C" fn spl_dllist_object_count_elements(
     mut count: *mut zend_long,
 ) -> zend_result {
     let mut intern: *mut spl_dllist_object = spl_dllist_from_obj(object);
-    if !(*intern).fptr_count.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).fptr_count.is_null()) {
         let mut rv: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2738,7 +2738,7 @@ unsafe extern "C" fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object)
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut index: zend_ulong = 0 as zend_ulong;
-    while !current.is_null() {
+    while php_zend_type_core::ptr_is_present(current.is_null()) {
         let mut next: *mut spl_ptr_llist_element = (*current).next as *mut spl_ptr_llist_element;
         add_index_zval(&raw mut dllist_array, index, &raw mut (*current).data);
         if (*current).data.u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
@@ -2764,7 +2764,7 @@ unsafe extern "C" fn spl_dllist_object_get_gc(
     let mut intern: *mut spl_dllist_object = spl_dllist_from_obj(obj);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     let mut current: *mut spl_ptr_llist_element = (*(*intern).llist).head;
-    while !current.is_null() {
+    while php_zend_type_core::ptr_is_present(current.is_null()) {
         zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*current).data);
         current = (*current).next as *mut spl_ptr_llist_element;
     }
@@ -2888,7 +2888,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_top(
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
     value = spl_ptr_llist_last((*intern).llist);
-    if value.is_null() || zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) || zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
         zend_throw_exception(
             spl_ce_RuntimeException,
             b"Can't peek at an empty datastructure\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2938,7 +2938,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_bottom(
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
     value = spl_ptr_llist_first((*intern).llist);
-    if value.is_null() || zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) || zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
         zend_throw_exception(
             spl_ce_RuntimeException,
             b"Can't peek at an empty datastructure\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3130,7 +3130,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetGet(
         return;
     }
     element = spl_ptr_llist_offset((*intern).llist, index, (*intern).flags & SPL_DLLIST_IT_LIFO);
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         zend_argument_error(
             spl_ce_OutOfRangeException,
             1 as uint32_t,
@@ -3195,7 +3195,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetSet(
         }
         element =
             spl_ptr_llist_offset((*intern).llist, index, (*intern).flags & SPL_DLLIST_IT_LIFO);
-        if !element.is_null() {
+        if php_zend_type_core::ptr_is_present(element.is_null()) {
             let mut garbage: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3257,11 +3257,11 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetUnset(
         return;
     }
     element = spl_ptr_llist_offset((*intern).llist, index, (*intern).flags & SPL_DLLIST_IT_LIFO);
-    if !element.is_null() {
-        if !(*element).prev.is_null() {
+    if php_zend_type_core::ptr_is_present(element.is_null()) {
+        if php_zend_type_core::ptr_is_present((*element).prev.is_null()) {
             (*(*element).prev).next = (*element).next;
         }
-        if !(*element).next.is_null() {
+        if php_zend_type_core::ptr_is_present((*element).next.is_null()) {
             (*(*element).next).prev = (*element).prev;
         }
         if element == (*llist).head {
@@ -3297,7 +3297,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetUnset(
 }
 unsafe extern "C" fn spl_dllist_it_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
-    if !(*iterator).traverse_pointer.is_null() && {
+    if php_zend_type_core::ptr_is_present((*iterator).traverse_pointer.is_null()) && {
         (*(*iterator).traverse_pointer).data.u2.extra = (*(*iterator).traverse_pointer)
             .data
             .u2
@@ -3315,7 +3315,7 @@ unsafe extern "C" fn spl_dllist_it_helper_rewind(
     mut llist: *mut spl_ptr_llist,
     mut flags: ::core::ffi::c_int,
 ) {
-    if !(*traverse_pointer_ptr).is_null() && {
+    if php_zend_type_core::ptr_is_present((*traverse_pointer_ptr).is_null()) && {
         (**traverse_pointer_ptr).data.u2.extra =
             (**traverse_pointer_ptr).data.u2.extra.wrapping_sub(1);
         (**traverse_pointer_ptr).data.u2.extra == 0
@@ -3329,7 +3329,7 @@ unsafe extern "C" fn spl_dllist_it_helper_rewind(
         *traverse_position_ptr = 0 as ::core::ffi::c_int;
         *traverse_pointer_ptr = (*llist).head;
     }
-    if !(*traverse_pointer_ptr).is_null() {
+    if php_zend_type_core::ptr_is_present((*traverse_pointer_ptr).is_null()) {
         (**traverse_pointer_ptr).data.u2.extra =
             (**traverse_pointer_ptr).data.u2.extra.wrapping_add(1);
     }
@@ -3340,7 +3340,7 @@ unsafe extern "C" fn spl_dllist_it_helper_move_forward(
     mut llist: *mut spl_ptr_llist,
     mut flags: ::core::ffi::c_int,
 ) {
-    if !(*traverse_pointer_ptr).is_null() {
+    if php_zend_type_core::ptr_is_present((*traverse_pointer_ptr).is_null()) {
         let mut old: *mut spl_ptr_llist_element = *traverse_pointer_ptr;
         if flags & SPL_DLLIST_IT_LIFO != 0 {
             *traverse_pointer_ptr = (*old).prev as *mut spl_ptr_llist_element;
@@ -3372,7 +3372,7 @@ unsafe extern "C" fn spl_dllist_it_helper_move_forward(
         if (*old).data.u2.extra == 0 {
             _efree(old as *mut ::core::ffi::c_void);
         }
-        if !(*traverse_pointer_ptr).is_null() {
+        if php_zend_type_core::ptr_is_present((*traverse_pointer_ptr).is_null()) {
             (**traverse_pointer_ptr).data.u2.extra =
                 (**traverse_pointer_ptr).data.u2.extra.wrapping_add(1);
         }
@@ -3393,7 +3393,7 @@ unsafe extern "C" fn spl_dllist_it_rewind(mut iter: *mut zend_object_iterator) {
 unsafe extern "C" fn spl_dllist_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
     let mut element: *mut spl_ptr_llist_element = (*iterator).traverse_pointer;
-    return (if !element.is_null() {
+    return (if php_zend_type_core::ptr_is_present(element.is_null()) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -3404,7 +3404,7 @@ unsafe extern "C" fn spl_dllist_it_get_current_data(
 ) -> *mut zval {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
     let mut element: *mut spl_ptr_llist_element = (*iterator).traverse_pointer;
-    if element.is_null()
+    if php_zend_type_core::ptr_is_absent(element.is_null())
         || zval_get_type(&raw mut (*element).data) as ::core::ffi::c_int == IS_UNDEF
     {
         return ::core::ptr::null_mut::<zval>();
@@ -3525,7 +3525,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_valid(
     {
         return;
     }
-    (*return_value).u1.type_info = (if !(*intern).traverse_pointer.is_null() {
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*intern).traverse_pointer.is_null()) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -3577,7 +3577,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_current(
     {
         return;
     }
-    if element.is_null()
+    if php_zend_type_core::ptr_is_absent(element.is_null())
         || zval_get_type(&raw mut (*element).data) as ::core::ffi::c_int == IS_UNDEF
     {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -3642,14 +3642,14 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_serialize(
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     php_var_serialize(&raw mut buf, &raw mut flags, &raw mut var_hash);
-    while !current.is_null() {
+    while php_zend_type_core::ptr_is_present(current.is_null()) {
         smart_str_appendc(&raw mut buf, ':' as i32 as ::core::ffi::c_char);
         next = (*current).next as *mut spl_ptr_llist_element;
-        if !next.is_null() {
+        if php_zend_type_core::ptr_is_present(next.is_null()) {
             (*next).data.u2.extra = (*next).data.u2.extra.wrapping_add(1);
         }
         php_var_serialize(&raw mut buf, &raw mut (*current).data, &raw mut var_hash);
-        if !next.is_null() && {
+        if php_zend_type_core::ptr_is_present(next.is_null()) && {
             (*next).data.u2.extra = (*next).data.u2.extra.wrapping_sub(1);
             (*next).data.u2.extra == 0
         } {
@@ -3812,7 +3812,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___serialize(
     let mut __z_1: *mut zval = &raw mut tmp;
     (*__z_1).value.arr = __arr_0 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-    while !current.is_null() {
+    while php_zend_type_core::ptr_is_present(current.is_null()) {
         zend_hash_next_index_insert(tmp.value.arr as *mut HashTable, &raw mut (*current).data);
         let mut _pz: *mut zval = &raw mut (*current).data;
         if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
@@ -3854,9 +3854,9 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___unserialize(
     flags_zv = zend_hash_index_find(data, 0 as zend_ulong) as *mut zval;
     storage_zv = zend_hash_index_find(data, 1 as zend_ulong) as *mut zval;
     members_zv = zend_hash_index_find(data, 2 as zend_ulong) as *mut zval;
-    if flags_zv.is_null()
-        || storage_zv.is_null()
-        || members_zv.is_null()
+    if php_zend_type_core::ptr_is_absent(flags_zv.is_null())
+        || php_zend_type_core::ptr_is_absent(storage_zv.is_null())
+        || php_zend_type_core::ptr_is_absent(members_zv.is_null())
         || zval_get_type(flags_zv) as ::core::ffi::c_int != IS_LONG
         || zval_get_type(storage_zv) as ::core::ffi::c_int != IS_ARRAY
         || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY
@@ -4012,7 +4012,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_add(
         (*elem).data.u2.extra = 1 as uint32_t;
         (*elem).next = element as *mut _spl_ptr_llist_element;
         (*elem).prev = (*element).prev;
-        if (*elem).prev.is_null() {
+        if php_zend_type_core::ptr_is_absent((*elem).prev.is_null()) {
             (*(*intern).llist).head = elem;
         } else {
             (*(*element).prev).next = elem as *mut _spl_ptr_llist_element;
@@ -4161,7 +4161,7 @@ unsafe extern "C" fn spl_dllist_get_iterator(
     (*iterator).traverse_position = (*dllist_object).traverse_position;
     (*iterator).traverse_pointer = (*dllist_object).traverse_pointer;
     (*iterator).flags = (*dllist_object).flags & SPL_DLLIST_IT_MASK;
-    if !(*iterator).traverse_pointer.is_null() {
+    if php_zend_type_core::ptr_is_present((*iterator).traverse_pointer.is_null()) {
         (*(*iterator).traverse_pointer).data.u2.extra = (*(*iterator).traverse_pointer)
             .data
             .u2

@@ -1734,7 +1734,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2145,7 +2145,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2235,7 +2235,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2250,7 +2250,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2598,7 +2598,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2612,7 +2612,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2625,7 +2625,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_get_current_data_ex(ht, pos);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2872,7 +2872,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 11391045513539193376;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2923,7 +2923,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -2935,14 +2935,14 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -2953,7 +2953,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);
@@ -3159,7 +3159,7 @@ unsafe extern "C" fn spl_object_storage_get_hash(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> zend_result {
-    if !(*intern).fptr_get_hash.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut param: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3212,14 +3212,14 @@ unsafe extern "C" fn spl_object_storage_free_hash(
     mut intern: *mut spl_SplObjectStorage,
     mut key: *mut zend_hash_key,
 ) {
-    if !(*key).key.is_null() {
+    if php_zend_type_core::ptr_is_present((*key).key.is_null()) {
         zend_string_release_ex((*key).key, 0 as ::core::ffi::c_int != 0);
     }
 }
 unsafe extern "C" fn spl_object_storage_dtor(mut element: *mut zval) {
     let mut el: *mut spl_SplObjectStorageElement =
         (*element).value.ptr as *mut spl_SplObjectStorageElement;
-    if !el.is_null() {
+    if php_zend_type_core::ptr_is_present(el.is_null()) {
         zend_object_release((*el).obj);
         zval_ptr_dtor(&raw mut (*el).inf);
         _efree(el as *mut ::core::ffi::c_void);
@@ -3229,7 +3229,7 @@ unsafe extern "C" fn spl_object_storage_get(
     mut intern: *mut spl_SplObjectStorage,
     mut key: *mut zend_hash_key,
 ) -> *mut spl_SplObjectStorageElement {
-    if !(*key).key.is_null() {
+    if php_zend_type_core::ptr_is_present((*key).key.is_null()) {
         return zend_hash_find_ptr(&raw mut (*intern).storage, (*key).key)
             as *mut spl_SplObjectStorageElement;
     } else {
@@ -3314,7 +3314,7 @@ unsafe extern "C" fn spl_object_storage_create_element(
     }) as *mut spl_SplObjectStorageElement;
     (*pelement).obj = obj;
     zend_gc_addref(&raw mut (*obj).gc);
-    if !inf.is_null() {
+    if php_zend_type_core::ptr_is_present(inf.is_null()) {
         let mut _z1: *mut zval = &raw mut (*pelement).inf;
         let mut _z2: *const zval = inf;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -3352,7 +3352,7 @@ unsafe extern "C" fn spl_object_storage_attach_handle(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if !inf.is_null() {
+        if php_zend_type_core::ptr_is_present(inf.is_null()) {
             let mut _z1_0: *mut zval = &raw mut (*pelement).inf;
             let mut _z2_0: *const zval = inf;
             let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -3402,7 +3402,7 @@ unsafe extern "C" fn spl_object_storage_attach(
         return ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     }
     pelement = spl_object_storage_get(intern, &raw mut key);
-    if !pelement.is_null() {
+    if php_zend_type_core::ptr_is_present(pelement.is_null()) {
         let mut zv_inf: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3414,7 +3414,7 @@ unsafe extern "C" fn spl_object_storage_attach(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if !inf.is_null() {
+        if php_zend_type_core::ptr_is_present(inf.is_null()) {
             let mut _z1_0: *mut zval = &raw mut (*pelement).inf;
             let mut _z2_0: *const zval = inf;
             let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -3433,7 +3433,7 @@ unsafe extern "C" fn spl_object_storage_attach(
     }
     element.obj = obj;
     zend_gc_addref(&raw mut (*obj).gc);
-    if !inf.is_null() {
+    if php_zend_type_core::ptr_is_present(inf.is_null()) {
         let mut _z1_1: *mut zval = &raw mut element.inf;
         let mut _z2_1: *const zval = inf;
         let mut _gc_1: *mut zend_refcounted = (*_z2_1).value.counted;
@@ -3446,7 +3446,7 @@ unsafe extern "C" fn spl_object_storage_attach(
     } else {
         element.inf.u1.type_info = IS_NULL as uint32_t;
     }
-    if !key.key.is_null() {
+    if php_zend_type_core::ptr_is_present(key.key.is_null()) {
         pelement = zend_hash_update_mem(
             &raw mut (*intern).storage,
             key.key,
@@ -3481,7 +3481,7 @@ unsafe extern "C" fn spl_object_storage_detach(
     {
         return ret;
     }
-    if !key.key.is_null() {
+    if php_zend_type_core::ptr_is_present(key.key.is_null()) {
         ret = zend_hash_del(&raw mut (*intern).storage, key.key);
     } else {
         ret = zend_hash_index_del(&raw mut (*intern).storage, key.h);
@@ -3563,7 +3563,7 @@ unsafe extern "C" fn spl_object_storage_new_ex(
         Some(spl_object_storage_dtor as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    while !parent.is_null() {
+    while php_zend_type_core::ptr_is_present(parent.is_null()) {
         if parent == spl_ce_SplObjectStorage {
             if class_type != spl_ce_SplObjectStorage {
                 let mut get_hash: *mut zend_function = zend_hash_str_find_ptr(
@@ -3575,28 +3575,28 @@ unsafe extern "C" fn spl_object_storage_new_ex(
                 if (*get_hash).common.scope != spl_ce_SplObjectStorage {
                     (*intern).fptr_get_hash = get_hash;
                 }
-                if !(*intern).fptr_get_hash.is_null()
-                    || !(*class_type).arrayaccess_funcs_ptr.is_null()
+                if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null())
+                    || php_zend_type_core::ptr_is_present((*class_type).arrayaccess_funcs_ptr.is_null())
                         && !(*(*class_type).arrayaccess_funcs_ptr)
                             .zf_offsetget
                             .is_null()
-                    || !(*class_type).arrayaccess_funcs_ptr.is_null()
+                    || php_zend_type_core::ptr_is_present((*class_type).arrayaccess_funcs_ptr.is_null())
                         && !(*(*class_type).arrayaccess_funcs_ptr)
                             .zf_offsetexists
                             .is_null()
                 {
                     (*intern).flags |= SOS_OVERRIDDEN_READ_DIMENSION as zend_long;
                 }
-                if !(*intern).fptr_get_hash.is_null()
-                    || !(*class_type).arrayaccess_funcs_ptr.is_null()
+                if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null())
+                    || php_zend_type_core::ptr_is_present((*class_type).arrayaccess_funcs_ptr.is_null())
                         && !(*(*class_type).arrayaccess_funcs_ptr)
                             .zf_offsetset
                             .is_null()
                 {
                     (*intern).flags |= SOS_OVERRIDDEN_WRITE_DIMENSION as zend_long;
                 }
-                if !(*intern).fptr_get_hash.is_null()
-                    || !(*class_type).arrayaccess_funcs_ptr.is_null()
+                if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null())
+                    || php_zend_type_core::ptr_is_present((*class_type).arrayaccess_funcs_ptr.is_null())
                         && !(*(*class_type).arrayaccess_funcs_ptr)
                             .zf_offsetunset
                             .is_null()
@@ -3609,7 +3609,7 @@ unsafe extern "C" fn spl_object_storage_new_ex(
             parent = (*parent).c2rust_unnamed.parent as *mut zend_class_entry;
         }
     }
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         let mut other: *mut spl_SplObjectStorage = spl_object_storage_from_obj(orig);
         spl_object_storage_addall(intern, other);
     }
@@ -3832,7 +3832,7 @@ unsafe extern "C" fn spl_object_storage_contains(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> bool {
-    if (*intern).fptr_get_hash.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).fptr_get_hash.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return !zend_hash_index_find(&raw mut (*intern).storage, (*obj).handle as zend_ulong)
             .is_null();
     }
@@ -3953,7 +3953,7 @@ unsafe extern "C" fn spl_object_storage_has_dimension(
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
-    if (offset.is_null()
+    if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
         || (*intern).flags & 1 as zend_long != 0) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3965,7 +3965,7 @@ unsafe extern "C" fn spl_object_storage_has_dimension(
         &raw mut (*intern).storage,
         (*(*offset).value.obj).handle as zend_ulong,
     ) as *mut spl_SplObjectStorageElement;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if check_empty != 0 {
@@ -3980,7 +3980,7 @@ unsafe extern "C" fn spl_object_storage_read_dimension(
     mut rv: *mut zval,
 ) -> *mut zval {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
-    if (offset.is_null()
+    if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
         || (*intern).flags & 1 as zend_long != 0) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3993,7 +3993,7 @@ unsafe extern "C" fn spl_object_storage_read_dimension(
         &raw mut (*intern).storage,
         (*(*offset).value.obj).handle as zend_ulong,
     ) as *mut spl_SplObjectStorageElement;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         if type_0 == BP_VAR_IS {
             return &raw mut executor_globals.uninitialized_zval;
         }
@@ -4033,7 +4033,7 @@ unsafe extern "C" fn spl_object_storage_write_dimension(
     mut inf: *mut zval,
 ) {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
-    if (offset.is_null()
+    if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
         || (*intern).flags & 2 as zend_long != 0) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4050,7 +4050,7 @@ unsafe extern "C" fn spl_multiple_iterator_write_dimension(
     mut inf: *mut zval,
 ) {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
-    if (offset.is_null()
+    if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
         || (*intern).flags & 2 as zend_long != 0) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4325,7 +4325,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_offsetGet(
     }
     element = spl_object_storage_get(intern, &raw mut key);
     spl_object_storage_free_hash(intern, &raw mut key);
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
             0 as zend_long,
@@ -4408,7 +4408,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAll(
             &raw mut (*other).storage,
             &raw mut (*other).storage.nInternalPointer,
         ) as *mut spl_SplObjectStorageElement;
-        if element.is_null() {
+        if php_zend_type_core::ptr_is_absent(element.is_null()) {
             break;
         }
         if spl_object_storage_detach(intern, (*element).obj) as ::core::ffi::c_int
@@ -4691,7 +4691,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_current(
     }
     element = zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
         as *mut spl_SplObjectStorageElement;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         zend_throw_exception(
             spl_ce_RuntimeException,
             b"Called current() on invalid iterator\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4728,7 +4728,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getInfo(
     }
     element = zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
         as *mut spl_SplObjectStorageElement;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -4763,7 +4763,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_setInfo(
     }
     element = zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
         as *mut spl_SplObjectStorageElement;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -4931,7 +4931,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
         };
         element = zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut pos)
             as *mut spl_SplObjectStorageElement;
-        if element.is_null() {
+        if php_zend_type_core::ptr_is_absent(element.is_null()) {
             smart_str_free(&raw mut buf);
             php_var_serialize_destroy(var_hash);
             (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -5109,7 +5109,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_unserialize(
                     } else {
                         pelement = spl_object_storage_get(intern, &raw mut key);
                         spl_object_storage_free_hash(intern, &raw mut key);
-                        if !pelement.is_null() {
+                        if php_zend_type_core::ptr_is_present(pelement.is_null()) {
                             let mut obj: zval = _zval_struct {
                                 value: _zend_value { lval: 0 },
                                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5305,8 +5305,8 @@ pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
     }
     storage_zv = zend_hash_index_find(data, 0 as zend_ulong) as *mut zval;
     members_zv = zend_hash_index_find(data, 1 as zend_ulong) as *mut zval;
-    if storage_zv.is_null()
-        || members_zv.is_null()
+    if php_zend_type_core::ptr_is_absent(storage_zv.is_null())
+        || php_zend_type_core::ptr_is_absent(members_zv.is_null())
         || zval_get_type(storage_zv) as ::core::ffi::c_int != IS_ARRAY
         || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY
     {
@@ -5344,7 +5344,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
             != 0)
         {
             val = _z;
-            if !key.is_null() {
+            if php_zend_type_core::ptr_is_present(key.is_null()) {
                 if zval_get_type(key) as ::core::ffi::c_int != IS_OBJECT {
                     zend_throw_exception(
                         spl_ce_UnexpectedValueException,
@@ -5521,7 +5521,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !zend_ce_iterator.is_null() {
+                    if php_zend_type_core::ptr_is_present(zend_ce_iterator.is_null()) {
                         _error =
                             &raw mut (*(*zend_ce_iterator).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5589,7 +5589,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
     if !info_is_null {
         let mut element: *mut spl_SplObjectStorageElement =
             ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
-        if !info_str.is_null() {
+        if php_zend_type_core::ptr_is_present(info_str.is_null()) {
             let mut __z_1: *mut zval = &raw mut zinfo;
             let mut __s: *mut zend_string = info_str;
             (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -5610,7 +5610,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
                 &raw mut (*intern).storage,
                 &raw mut (*intern).pos,
             ) as *mut spl_SplObjectStorageElement;
-            if element.is_null() {
+            if php_zend_type_core::ptr_is_absent(element.is_null()) {
                 break;
             }
             if fast_is_identical_function(&raw mut zinfo, &raw mut (*element).inf) {
@@ -5727,7 +5727,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_rewind(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(!element.is_null() && executor_globals.exception.is_null()) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
@@ -5767,7 +5767,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_next(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(!element.is_null() && executor_globals.exception.is_null()) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
@@ -5823,7 +5823,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_valid(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(!element.is_null() && executor_globals.exception.is_null()) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
@@ -5895,7 +5895,7 @@ unsafe extern "C" fn spl_multiple_iterator_get_all(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(!element.is_null() && executor_globals.exception.is_null()) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;

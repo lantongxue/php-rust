@@ -4141,7 +4141,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4207,7 +4207,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4309,7 +4309,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -4324,7 +4324,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4407,9 +4407,9 @@ unsafe extern "C" fn pdo_attr_lval(
     mut defval: zend_long,
 ) -> zend_long {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null() && {
+    if php_zend_type_core::ptr_is_present(options.is_null()) && {
         v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong) as *mut zval;
-        !v.is_null()
+        php_zend_type_core::ptr_is_present(v.is_null())
     } {
         return zval_get_long(v);
     }
@@ -4422,13 +4422,13 @@ unsafe extern "C" fn pdo_attr_strval(
     mut defval: *mut zend_string,
 ) -> *mut zend_string {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null() && {
+    if php_zend_type_core::ptr_is_present(options.is_null()) && {
         v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong) as *mut zval;
-        !v.is_null()
+        php_zend_type_core::ptr_is_present(v.is_null())
     } {
         return zval_try_get_string(v as *mut zval);
     }
-    return if !defval.is_null() {
+    return if php_zend_type_core::ptr_is_present(defval.is_null()) {
         zend_string_copy(defval as *mut zend_string) as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
@@ -4470,7 +4470,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
         file,
         line,
     );
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         S = (*stmt).driver_data as *mut pdo_mysql_stmt;
         pdo_err = &raw mut (*stmt).error_code;
         einfo = &raw mut (*S).einfo;
@@ -4478,7 +4478,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
         pdo_err = &raw mut (*dbh).error_code;
         einfo = &raw mut (*H).einfo;
     }
-    if !S.is_null() && !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(S.is_null()) && php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         (*einfo).errcode = (*(*(*S).stmt).m)
             .get_error_no
             .expect("non-null function pointer")((*S).stmt);
@@ -4489,7 +4489,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
     }
     (*einfo).file = file;
     (*einfo).line = line;
-    if !(*einfo).errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*einfo).errmsg as *mut ::core::ffi::c_void);
         } else {
@@ -4539,7 +4539,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                         as *const u8 as *const ::core::ffi::c_char,
                 )
             };
-        } else if !S.is_null() && !(*S).stmt.is_null() {
+        } else if php_zend_type_core::ptr_is_present(S.is_null()) && php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
             (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                 __zend_strdup((*(*(*S).stmt).m)
                     .get_error_str
@@ -4575,7 +4575,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if !S.is_null() && !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(S.is_null()) && php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         strcpy(
             &raw mut *pdo_err as *mut ::core::ffi::c_char,
             (*(*(*S).stmt).m)
@@ -4590,7 +4590,7 @@ pub unsafe extern "C" fn _pdo_mysql_error(
                 .expect("non-null function pointer")((*(*H).server).data),
         );
     }
-    if (*dbh).methods.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) {
         PDO_DBG_INF(
             b"Throwing exception\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
@@ -4615,7 +4615,7 @@ unsafe extern "C" fn pdo_mysql_fetch_error_func(
         dbh,
         stmt,
     );
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
         einfo = &raw mut (*S).einfo;
     } else {
@@ -4636,8 +4636,8 @@ unsafe extern "C" fn mysql_handle_closer(mut dbh: *mut pdo_dbh_t) {
         b"dbh=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         dbh,
     );
-    if !H.is_null() {
-        if !(*H).server.is_null() {
+    if php_zend_type_core::ptr_is_present(H.is_null()) {
+        if php_zend_type_core::ptr_is_present((*H).server.is_null()) {
             (*(*(*H).server).m)
                 .close
                 .expect("non-null function pointer")(
@@ -4645,7 +4645,7 @@ unsafe extern "C" fn mysql_handle_closer(mut dbh: *mut pdo_dbh_t) {
             );
             (*H).server = ::core::ptr::null_mut::<MYSQLND>();
         }
-        if !(*H).einfo.errmsg.is_null() {
+        if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) {
             if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                 free((*H).einfo.errmsg as *mut ::core::ffi::c_void);
             } else {
@@ -4713,7 +4713,7 @@ unsafe extern "C" fn mysql_handle_preparer(
             (*S).stmt = (*(*(*(*H).server).data).m)
                 .stmt_init
                 .expect("non-null function pointer")((*(*H).server).data);
-            if (*S).stmt.is_null() {
+            if php_zend_type_core::ptr_is_absent((*S).stmt.is_null()) {
                 _pdo_mysql_error(
                     dbh,
                     ::core::ptr::null_mut::<pdo_stmt_t>(),
@@ -4721,7 +4721,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                         as *const ::core::ffi::c_char,
                     207 as ::core::ffi::c_int,
                 );
-                if !nsql.is_null() {
+                if php_zend_type_core::ptr_is_present(nsql.is_null()) {
                     zend_string_release(nsql as *mut zend_string);
                 }
                 return 0 as ::core::ffi::c_int != 0;
@@ -4735,7 +4735,7 @@ unsafe extern "C" fn mysql_handle_preparer(
             ) as u64
                 != 0
             {
-                if !nsql.is_null() {
+                if php_zend_type_core::ptr_is_present(nsql.is_null()) {
                     zend_string_release(nsql as *mut zend_string);
                 }
                 if (*(*(*(*H).server).data).m)
@@ -4759,7 +4759,7 @@ unsafe extern "C" fn mysql_handle_preparer(
                     return 0 as ::core::ffi::c_int != 0;
                 }
             } else {
-                if !nsql.is_null() {
+                if php_zend_type_core::ptr_is_present(nsql.is_null()) {
                     zend_string_release(nsql as *mut zend_string);
                 }
                 (*S).num_params = (*(*(*S).stmt).m)
@@ -4863,7 +4863,7 @@ unsafe extern "C" fn mysql_handle_doer(
                     .expect("non-null function pointer")(
                     (*(*H).server).data
                 );
-                if !result.is_null() {
+                if php_zend_type_core::ptr_is_present(result.is_null()) {
                     (*result).m.free_result.expect("non-null function pointer")(
                         result,
                         0 as ::core::ffi::c_int != 0,
@@ -5339,7 +5339,7 @@ unsafe extern "C" fn pdo_mysql_get_attribute(
             let mut local_infile_directory: *const ::core::ffi::c_char =
                 ::core::ptr::null::<::core::ffi::c_char>();
             local_infile_directory = (*(*(*(*H).server).data).options).local_infile_directory;
-            if !local_infile_directory.is_null() {
+            if php_zend_type_core::ptr_is_present(local_infile_directory.is_null()) {
                 let mut _s_2: *const ::core::ffi::c_char = local_infile_directory;
                 let mut __z_4: *mut zval = return_value;
                 let mut __s_3: *mut zend_string =
@@ -5391,7 +5391,7 @@ unsafe extern "C" fn pdo_mysql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
         dbh,
     );
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
-    if !(*H).server.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).server.is_null()) {
         (*(*(*(*H).server).data).m)
             .end_psession
             .expect("non-null function pointer")((*(*H).server).data);
@@ -5525,7 +5525,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
         (0 as ::core::ffi::c_ulong | CLIENT_MULTI_RESULTS) as ::core::ffi::c_int;
     let mut dbname_len: size_t = 0 as size_t;
     let mut password_len: size_t = 0 as size_t;
-    if driver_options.is_null() {
+    if php_zend_type_core::ptr_is_absent(driver_options.is_null()) {
         connect_opts =
             (connect_opts as ::core::ffi::c_ulong | CLIENT_MULTI_STATEMENTS) as ::core::ffi::c_int;
     } else if pdo_attr_lval(
@@ -5572,7 +5572,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
         (*dbh).is_persistent(),
         ::core::ptr::null_mut::<st_mysqlnd_object_factory_methods>(),
     );
-    if (*H).server.is_null() {
+    if php_zend_type_core::ptr_is_absent((*H).server.is_null()) {
         _pdo_mysql_error(
             dbh,
             ::core::ptr::null_mut::<pdo_stmt_t>(),
@@ -5602,7 +5602,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
             (*H).emulate_prepare()
         } as ::core::ffi::c_uint;
         (*H).set_buffered(rhs);
-        if !driver_options.is_null() {
+        if php_zend_type_core::ptr_is_present(driver_options.is_null()) {
             let mut connect_timeout: zend_long = pdo_attr_lval(
                 driver_options,
                 PDO_ATTR_TIMEOUT as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -5682,7 +5682,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                         as ::core::ffi::c_uint,
                     ::core::ptr::null_mut::<zend_string>(),
                 );
-                if !local_infile_directory.is_null()
+                if php_zend_type_core::ptr_is_present(local_infile_directory.is_null())
                     && php_check_open_basedir(
                         &raw mut (*local_infile_directory).val as *mut ::core::ffi::c_char,
                     ) == 0
@@ -5723,7 +5723,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                 as ::core::ffi::c_uint,
                             ::core::ptr::null_mut::<zend_string>(),
                         );
-                        if !init_cmd.is_null() {
+                        if php_zend_type_core::ptr_is_present(init_cmd.is_null()) {
                             if (*(*(*(*H).server).data).m)
                                 .set_client_option
                                 .expect("non-null function pointer")(
@@ -5823,72 +5823,72 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                                 as ::core::ffi::c_uint,
                                             ::core::ptr::null_mut::<zend_string>(),
                                         );
-                                        if !ssl_key.is_null()
-                                            || !ssl_cert.is_null()
-                                            || !ssl_ca.is_null()
-                                            || !ssl_capath.is_null()
-                                            || !ssl_cipher.is_null()
+                                        if php_zend_type_core::ptr_is_present(ssl_key.is_null())
+                                            || php_zend_type_core::ptr_is_present(ssl_cert.is_null())
+                                            || php_zend_type_core::ptr_is_present(ssl_ca.is_null())
+                                            || php_zend_type_core::ptr_is_present(ssl_capath.is_null())
+                                            || php_zend_type_core::ptr_is_present(ssl_cipher.is_null())
                                         {
                                             (*(*(*(*H).server).data).m)
                                                 .ssl_set
                                                 .expect("non-null function pointer")(
                                                 (*(*H).server).data,
-                                                if !ssl_key.is_null() {
+                                                if php_zend_type_core::ptr_is_present(ssl_key.is_null()) {
                                                     &raw mut (*ssl_key).val
                                                         as *mut ::core::ffi::c_char
                                                 } else {
                                                     ::core::ptr::null_mut::<::core::ffi::c_char>()
                                                 },
-                                                if !ssl_cert.is_null() {
+                                                if php_zend_type_core::ptr_is_present(ssl_cert.is_null()) {
                                                     &raw mut (*ssl_cert).val
                                                         as *mut ::core::ffi::c_char
                                                 } else {
                                                     ::core::ptr::null_mut::<::core::ffi::c_char>()
                                                 },
-                                                if !ssl_ca.is_null() {
+                                                if php_zend_type_core::ptr_is_present(ssl_ca.is_null()) {
                                                     &raw mut (*ssl_ca).val
                                                         as *mut ::core::ffi::c_char
                                                 } else {
                                                     ::core::ptr::null_mut::<::core::ffi::c_char>()
                                                 },
-                                                if !ssl_capath.is_null() {
+                                                if php_zend_type_core::ptr_is_present(ssl_capath.is_null()) {
                                                     &raw mut (*ssl_capath).val
                                                         as *mut ::core::ffi::c_char
                                                 } else {
                                                     ::core::ptr::null_mut::<::core::ffi::c_char>()
                                                 },
-                                                if !ssl_cipher.is_null() {
+                                                if php_zend_type_core::ptr_is_present(ssl_cipher.is_null()) {
                                                     &raw mut (*ssl_cipher).val
                                                         as *mut ::core::ffi::c_char
                                                 } else {
                                                     ::core::ptr::null_mut::<::core::ffi::c_char>()
                                                 },
                                             );
-                                            if !ssl_key.is_null() {
+                                            if php_zend_type_core::ptr_is_present(ssl_key.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_key as *mut zend_string,
                                                     0 as ::core::ffi::c_int != 0,
                                                 );
                                             }
-                                            if !ssl_cert.is_null() {
+                                            if php_zend_type_core::ptr_is_present(ssl_cert.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_cert as *mut zend_string,
                                                     0 as ::core::ffi::c_int != 0,
                                                 );
                                             }
-                                            if !ssl_ca.is_null() {
+                                            if php_zend_type_core::ptr_is_present(ssl_ca.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_ca as *mut zend_string,
                                                     0 as ::core::ffi::c_int != 0,
                                                 );
                                             }
-                                            if !ssl_capath.is_null() {
+                                            if php_zend_type_core::ptr_is_present(ssl_capath.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_capath as *mut zend_string,
                                                     0 as ::core::ffi::c_int != 0,
                                                 );
                                             }
-                                            if !ssl_cipher.is_null() {
+                                            if php_zend_type_core::ptr_is_present(ssl_cipher.is_null()) {
                                                 zend_string_release_ex(
                                                     ssl_cipher as *mut zend_string,
                                                     0 as ::core::ffi::c_int != 0,
@@ -5901,7 +5901,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                                 as ::core::ffi::c_uint,
                                             ::core::ptr::null_mut::<zend_string>(),
                                         );
-                                        if !public_key.is_null() {
+                                        if php_zend_type_core::ptr_is_present(public_key.is_null()) {
                                             if (*(*(*(*H).server).data).m)
                                                 .set_client_option
                                                 .expect("non-null function pointer")(
@@ -6047,7 +6047,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                         {
                             unix_socket = vars[4 as ::core::ffi::c_int as usize].optval;
                         }
-                        if (*dbh).username.is_null()
+                        if php_zend_type_core::ptr_is_absent((*dbh).username.is_null())
                             && !vars[5 as ::core::ffi::c_int as usize].optval.is_null()
                         {
                             (*dbh).username = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
@@ -6056,7 +6056,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                 _estrdup(vars[5 as ::core::ffi::c_int as usize].optval)
                             };
                         }
-                        if (*dbh).password.is_null()
+                        if php_zend_type_core::ptr_is_absent((*dbh).password.is_null())
                             && !vars[6 as ::core::ffi::c_int as usize].optval.is_null()
                         {
                             (*dbh).password = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
@@ -6065,10 +6065,10 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                                 _estrdup(vars[6 as ::core::ffi::c_int as usize].optval)
                             };
                         }
-                        if !dbname.is_null() {
+                        if php_zend_type_core::ptr_is_present(dbname.is_null()) {
                             dbname_len = strlen(dbname);
                         }
-                        if !(*dbh).password.is_null() {
+                        if php_zend_type_core::ptr_is_present((*dbh).password.is_null()) {
                             password_len = strlen((*dbh).password);
                         }
                         if mysqlnd_connection_connect(

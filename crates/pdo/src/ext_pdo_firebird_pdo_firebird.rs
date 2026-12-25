@@ -1788,7 +1788,7 @@ unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         let mut message_str: *mut zend_string = zend_string_init_interned
             .expect("non-null function pointer")(message, strlen(message), true_0 != 0)
             as *mut zend_string;

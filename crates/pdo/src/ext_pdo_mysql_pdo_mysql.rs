@@ -3929,7 +3929,7 @@ unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         let mut message_str: *mut zend_string = zend_string_init_interned
             .expect("non-null function pointer")(
             message, strlen(message), true_0 != 0
@@ -4007,7 +4007,7 @@ pub unsafe extern "C" fn zim_Pdo_Mysql_getWarningCount(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,

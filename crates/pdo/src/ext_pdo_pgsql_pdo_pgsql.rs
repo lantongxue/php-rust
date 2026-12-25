@@ -2117,10 +2117,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         >();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2468,7 +2468,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2610,7 +2610,7 @@ unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         let mut message_str: *mut zend_string = zend_string_init_interned
             .expect("non-null function pointer")(message, strlen(message), true_0 != 0)
             as *mut zend_string;
@@ -2724,7 +2724,7 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_escapeIdentifier(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2739,13 +2739,13 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_escapeIdentifier(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
     }
     H = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    if (*H).server.is_null() {
+    if php_zend_type_core::ptr_is_absent((*H).server.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"PostgreSQL connection has already been closed\0" as *const u8
@@ -2758,7 +2758,7 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_escapeIdentifier(
         &raw mut (*from).val as *mut ::core::ffi::c_char,
         (*from).len,
     );
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         _pdo_pgsql_error(
             dbh,
             ::core::ptr::null_mut::<pdo_stmt_t>(),
@@ -2873,7 +2873,7 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_setNoticeCallback(
     let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2885,7 +2885,7 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_setNoticeCallback(
     } else {
         H = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
         pdo_pgsql_cleanup_notice_callback(H);
-        if !fcc.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present(fcc.function_handler.is_null()) {
             (*H).notice_callback = (if 0 != 0 {
                 if ::core::mem::size_of::<zend_fcall_info_cache>() as usize <= 8 as usize
                 {

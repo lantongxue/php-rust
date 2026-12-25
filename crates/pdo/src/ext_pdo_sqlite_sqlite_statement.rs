@@ -2599,7 +2599,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2665,7 +2665,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2710,7 +2710,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2765,7 +2765,7 @@ pub const SQLITE_NULL: ::core::ffi::c_int = 5;
 pub const SQLITE_TEXT: ::core::ffi::c_int = 3;
 unsafe extern "C" fn pdo_sqlite_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_sqlite_stmt = (*stmt).driver_data as *mut pdo_sqlite_stmt;
-    if !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         sqlite3_finalize((*S).stmt);
         (*S).stmt = ::core::ptr::null_mut::<sqlite3_stmt>();
     }
@@ -2947,7 +2947,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_param_hook(
                                 php_file_le_stream(),
                                 php_file_le_pstream(),
                             ) as *mut php_stream;
-                            if !stm.is_null() {
+                            if php_zend_type_core::ptr_is_present(stm.is_null()) {
                                 let mut mem: *mut zend_string = _php_stream_copy_to_mem(
                                     stm,
                                     -(1 as ::core::ffi::c_int) as size_t,
@@ -2955,7 +2955,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_param_hook(
                                 );
                                 zval_ptr_dtor(parameter as *mut zval);
                                 let mut __z: *mut zval = parameter;
-                                let mut __s: *mut zend_string = if !mem.is_null() {
+                                let mut __s: *mut zend_string = if php_zend_type_core::ptr_is_present(mem.is_null()) {
                                     mem
                                 } else {
                                     zend_empty_string as *mut zend_string
@@ -3092,7 +3092,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_fetch(
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_sqlite_stmt = (*stmt).driver_data as *mut pdo_sqlite_stmt;
     let mut i: ::core::ffi::c_int = 0;
-    if (*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).stmt.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if (*S).stepping() != 0 {
@@ -3162,7 +3162,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_get_col(
     mut type_0: *mut pdo_param_type,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_sqlite_stmt = (*stmt).driver_data as *mut pdo_sqlite_stmt;
-    if (*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).stmt.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if colno >= sqlite3_data_count((*S).stmt) {
@@ -3237,7 +3237,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_col_meta(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (*S).stmt.is_null() || (*stmt).executed() == 0 {
+    if php_zend_type_core::ptr_is_absent((*S).stmt.is_null()) || (*stmt).executed() == 0 {
         return FAILURE as ::core::ffi::c_int;
     }
     if colno >= sqlite3_column_count((*S).stmt) as zend_long {
@@ -3349,7 +3349,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_col_meta(
         _ => {}
     }
     str = sqlite3_column_decltype((*S).stmt, colno as ::core::ffi::c_int);
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         add_assoc_string(
             return_value,
             b"sqlite:decl_type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3357,7 +3357,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_col_meta(
         );
     }
     str = sqlite3_column_table_name((*S).stmt, colno as ::core::ffi::c_int);
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         add_assoc_string(
             return_value,
             b"table\0" as *const u8 as *const ::core::ffi::c_char,

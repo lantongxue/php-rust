@@ -1861,7 +1861,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1935,7 +1935,7 @@ unsafe extern "C" fn zend_hash_str_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1949,7 +1949,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2562,13 +2562,13 @@ pub unsafe extern "C" fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"PDO drivers\0" as *const u8 as *const ::core::ffi::c_char,
-        if !drivers.is_null() {
+        if php_zend_type_core::ptr_is_present(drivers.is_null()) {
             drivers.offset(2 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    if !drivers.is_null() {
+    if php_zend_type_core::ptr_is_present(drivers.is_null()) {
         _efree(drivers as *mut ::core::ffi::c_void);
     } else {
         _efree(ldrivers as *mut ::core::ffi::c_void);

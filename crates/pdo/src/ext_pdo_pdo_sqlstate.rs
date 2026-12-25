@@ -905,7 +905,7 @@ unsafe extern "C" fn zend_hash_str_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -919,7 +919,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2103,7 +2103,7 @@ pub unsafe extern "C" fn pdo_sqlstate_state_to_description(
         state,
         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t,
     ) as *const pdo_sqlstate_info;
-    if !info.is_null() {
+    if php_zend_type_core::ptr_is_present(info.is_null()) {
         return (*info).desc;
     }
     return ::core::ptr::null::<::core::ffi::c_char>();

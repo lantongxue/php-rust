@@ -3724,8 +3724,8 @@ unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut a
 #[inline]
 unsafe extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
 unsafe extern "C" fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
-    if !(*S).result.is_null() {
-        if !(*S).current_row.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).result.is_null()) {
+        if php_zend_type_core::ptr_is_present((*S).current_row.is_null()) {
             let mut column_count: ::core::ffi::c_uint =
                 (*(*S).result)
                     .m
@@ -3757,7 +3757,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
         (*S).stmt,
     );
     pdo_mysql_free_result(S);
-    if !(*S).einfo.errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).einfo.errmsg.is_null()) {
         if (*(*stmt).dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*S).einfo.errmsg as *mut ::core::ffi::c_void);
         } else {
@@ -3765,7 +3765,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
         };
         (*S).einfo.errmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         (*(*(*S).stmt).m).dtor.expect("non-null function pointer")(
             (*S).stmt,
             0 as ::core::ffi::c_int != 0,
@@ -3789,7 +3789,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
             res = (*(*(*(*(*S).H).server).data).m)
                 .store_result
                 .expect("non-null function pointer")((*(*(*S).H).server).data);
-            if !res.is_null() {
+            if php_zend_type_core::ptr_is_present(res.is_null()) {
                 (*res).m.free_result.expect("non-null function pointer")(
                     res,
                     0 as ::core::ffi::c_int != 0,
@@ -3833,7 +3833,7 @@ unsafe extern "C" fn pdo_mysql_fill_stmt_from_result(
                 .store_result
                 .expect("non-null function pointer")((*(*H).server).data);
         }
-        if (*S).result.is_null() {
+        if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
             _pdo_mysql_error(
                 (*stmt).dbh,
                 stmt,
@@ -3883,7 +3883,7 @@ unsafe extern "C" fn pdo_mysql_stmt_after_execute_prepared(mut stmt: *mut pdo_st
     (*S).result = (*(*(*S).stmt).m)
         .get_result_metadata
         .expect("non-null function pointer")((*S).stmt);
-    if !(*S).result.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).result.is_null()) {
         (*S).fields = (*(*S).result)
             .m
             .fetch_fields
@@ -3956,8 +3956,8 @@ unsafe extern "C" fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core
     );
     pdo_mysql_free_result(S);
     (*S).set_done(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-    if !(*S).stmt.is_null() {
-        let mut num_bound_params: uint32_t = if !(*stmt).bound_params.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
+        let mut num_bound_params: uint32_t = if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
             zend_hash_num_elements((*stmt).bound_params)
         } else {
             0 as uint32_t
@@ -4007,7 +4007,7 @@ unsafe extern "C" fn pdo_mysql_stmt_next_rowset(mut stmt: *mut pdo_stmt_t) -> ::
         (*S).stmt,
     );
     pdo_mysql_free_result(S);
-    if !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         (*(*(*S).stmt).m)
             .free_result
             .expect("non-null function pointer")((*S).stmt);
@@ -4074,7 +4074,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
         b"event = %s\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         pdo_param_event_names[event_type as usize],
     );
-    if !(*S).stmt.is_null() && (*param).is_param != 0 {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) && (*param).is_param != 0 {
         match event_type as ::core::ffi::c_uint {
             0 => {
                 if (*param).paramno < 0 as zend_long
@@ -4132,7 +4132,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
                                 php_file_le_stream(),
                                 php_file_le_pstream(),
                             ) as *mut php_stream;
-                            if !stm.is_null() {
+                            if php_zend_type_core::ptr_is_present(stm.is_null()) {
                                 let mut mem: *mut zend_string = _php_stream_copy_to_mem(
                                     stm,
                                     -(1 as ::core::ffi::c_int) as size_t,
@@ -4140,7 +4140,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
                                 );
                                 zval_ptr_dtor(parameter as *mut zval);
                                 let mut __z: *mut zval = parameter;
-                                let mut __s: *mut zend_string = if !mem.is_null() {
+                                let mut __s: *mut zend_string = if php_zend_type_core::ptr_is_present(mem.is_null()) {
                                     mem
                                 } else {
                                     zend_empty_string as *mut zend_string
@@ -4238,7 +4238,7 @@ unsafe extern "C" fn pdo_mysql_stmt_fetch(
     mut offset: zend_long,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
-    if (*S).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     let mut fetched_anything: bool = false;
@@ -4250,7 +4250,7 @@ unsafe extern "C" fn pdo_mysql_stmt_fetch(
         b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (*S).stmt,
     );
-    if !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         if FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
             == (*(*(*S).stmt).m).fetch.expect("non-null function pointer")(
                 (*S).stmt,
@@ -4293,7 +4293,7 @@ unsafe extern "C" fn pdo_mysql_stmt_fetch(
     if !fetched_anything {
         return 0 as ::core::ffi::c_int;
     }
-    if (*S).current_row.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).current_row.is_null()) {
         (*S).current_row = _ecalloc(
             (*stmt).column_count as size_t,
             ::core::mem::size_of::<zval>() as size_t,
@@ -4327,7 +4327,7 @@ unsafe extern "C" fn pdo_mysql_stmt_describe(
         b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (*S).stmt,
     );
-    if (*S).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if colno as int32_t >= (*stmt).column_count {
@@ -4376,13 +4376,13 @@ unsafe extern "C" fn pdo_mysql_stmt_get_col(
         b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (*S).stmt,
     );
-    if (*S).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if colno as int32_t >= (*stmt).column_count {
         return 0 as ::core::ffi::c_int;
     }
-    if !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval =
             &raw mut (*(*(*(*S).stmt).data).result_bind.offset(colno as isize)).zv;
@@ -4544,7 +4544,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
         b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (*S).stmt,
     );
-    if (*S).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     if colno >= (*stmt).column_count as zend_long {
@@ -4575,7 +4575,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     F = (*S).fields.offset(colno as isize);
-    if !(*F).def.is_null() {
+    if php_zend_type_core::ptr_is_present((*F).def.is_null()) {
         add_assoc_string(
             return_value,
             b"mysql:def\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4613,7 +4613,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
         );
     }
     str = type_to_name_native((*F).type_0 as ::core::ffi::c_int);
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         add_assoc_string(
             return_value,
             b"native_type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4642,7 +4642,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
     add_assoc_string(
         return_value,
         b"table\0" as *const u8 as *const ::core::ffi::c_char,
-        (if !(*F).table.is_null() {
+        (if php_zend_type_core::ptr_is_present((*F).table.is_null()) {
             (*F).table
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -4662,7 +4662,7 @@ unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> 
     );
     (*S).set_done(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     pdo_mysql_free_result(S);
-    if !(*S).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         (*(*(*S).stmt).m)
             .free_result
             .expect("non-null function pointer")((*S).stmt);
@@ -4690,7 +4690,7 @@ unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> 
         res = (*(*(*(*(*S).H).server).data).m)
             .store_result
             .expect("non-null function pointer")((*(*(*S).H).server).data);
-        if !res.is_null() {
+        if php_zend_type_core::ptr_is_present(res.is_null()) {
             (*res).m.free_result.expect("non-null function pointer")(
                 res,
                 0 as ::core::ffi::c_int != 0,

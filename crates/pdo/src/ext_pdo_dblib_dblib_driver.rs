@@ -2049,7 +2049,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2105,11 +2105,11 @@ unsafe extern "C" fn pdo_attr_lval(
     mut defval: zend_long,
 ) -> zend_long {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong)
                 as *mut zval;
-            !v.is_null()
+            php_zend_type_core::ptr_is_present(v.is_null())
         }
     {
         return zval_get_long(v);
@@ -2161,19 +2161,19 @@ unsafe extern "C" fn dblib_fetch_error(
     let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         S = (*stmt).driver_data as *mut pdo_dblib_stmt;
         einfo = &raw mut (*S).err;
     }
-    if !(*einfo).lastmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).lastmsg.is_null()) {
         msg = (*einfo).lastmsg;
-    } else if !dblib_globals.err.lastmsg.is_null() {
+    } else if php_zend_type_core::ptr_is_present(dblib_globals.err.lastmsg.is_null()) {
         msg = dblib_globals.err.lastmsg;
         dblib_globals.err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     } else {
         msg = (*einfo).dberrstr;
     }
-    if msg.is_null() && (*einfo).dberr == 0 as ::core::ffi::c_int
+    if php_zend_type_core::ptr_is_absent(msg.is_null()) && (*einfo).dberr == 0 as ::core::ffi::c_int
         && (*einfo).oserr == 0 as ::core::ffi::c_int
         && (*einfo).severity == 0 as ::core::ffi::c_int
     {
@@ -2186,7 +2186,7 @@ unsafe extern "C" fn dblib_fetch_error(
         msg,
         (*einfo).dberr,
         (*einfo).severity,
-        if !stmt.is_null() {
+        if php_zend_type_core::ptr_is_present(stmt.is_null()) {
             &raw mut (*(*stmt).active_query_string).val as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_char
         } else {
@@ -2198,20 +2198,20 @@ unsafe extern "C" fn dblib_fetch_error(
     _efree(message as *mut ::core::ffi::c_void);
     add_next_index_long(info, (*einfo).oserr as zend_long);
     add_next_index_long(info, (*einfo).severity as zend_long);
-    if !(*einfo).oserrstr.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).oserrstr.is_null()) {
         add_next_index_string(info, (*einfo).oserrstr);
     }
 }
 unsafe extern "C" fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
-    if !H.is_null() {
-        if !(*H).link.is_null() {
+    if php_zend_type_core::ptr_is_present(H.is_null()) {
+        if php_zend_type_core::ptr_is_present((*H).link.is_null()) {
             dbsetuserdata((*H).link, &raw mut (*H).err as *mut BYTE);
             dbclose((*H).link);
             (*H).link = ::core::ptr::null_mut::<DBPROCESS>();
         }
         pdo_dblib_err_dtor(&raw mut (*H).err);
-        if !(*H).login.is_null() {
+        if php_zend_type_core::ptr_is_present((*H).login.is_null()) {
             dbloginfree((*H).login);
             (*H).login = ::core::ptr::null_mut::<LOGINREC>();
         }
@@ -2225,7 +2225,7 @@ unsafe extern "C" fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
 }
 unsafe extern "C" fn dblib_handle_request_shutdown(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
-    if !H.is_null() && (*dbh).refcount <= 2 as uint32_t {
+    if php_zend_type_core::ptr_is_present(H.is_null()) && (*dbh).refcount <= 2 as uint32_t {
         pdo_dblib_err_dtor(&raw mut (*H).err);
     }
 }
@@ -2935,8 +2935,8 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
     (*H).set_stringify_uniqueidentifier(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     (*H).set_skip_empty_rowsets(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     (*H).set_datetime_convert(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-    if !(*H).login.is_null() {
-        if !driver_options.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).login.is_null()) {
+        if php_zend_type_core::ptr_is_present(driver_options.is_null()) {
             let mut connect_timeout: ::core::ffi::c_int = pdo_attr_lval(
                 driver_options,
                 PDO_DBLIB_ATTR_CONNECTION_TIMEOUT as ::core::ffi::c_int
@@ -3118,7 +3118,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
         match current_block {
             9147909877082658458 => {}
             _ => {
-                if (*dbh).username.is_null()
+                if php_zend_type_core::ptr_is_absent((*dbh).username.is_null())
                     && !vars[6 as ::core::ffi::c_int as usize].optval.is_null()
                 {
                     (*dbh).username = if (*dbh).is_persistent() as ::core::ffi::c_int
@@ -3129,7 +3129,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
                         _estrdup(vars[6 as ::core::ffi::c_int as usize].optval)
                     };
                 }
-                if !(*dbh).username.is_null() {
+                if php_zend_type_core::ptr_is_present((*dbh).username.is_null()) {
                     if FAIL == dbsetlname((*H).login, (*dbh).username, DBSETUSER) {
                         current_block = 9147909877082658458;
                     } else {
@@ -3141,7 +3141,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
                 match current_block {
                     9147909877082658458 => {}
                     _ => {
-                        if (*dbh).password.is_null()
+                        if php_zend_type_core::ptr_is_absent((*dbh).password.is_null())
                             && !vars[7 as ::core::ffi::c_int as usize].optval.is_null()
                         {
                             (*dbh).password = if (*dbh).is_persistent()
@@ -3152,7 +3152,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
                                 _estrdup(vars[7 as ::core::ffi::c_int as usize].optval)
                             };
                         }
-                        if !(*dbh).password.is_null() {
+                        if php_zend_type_core::ptr_is_present((*dbh).password.is_null()) {
                             if FAIL == dbsetlname((*H).login, (*dbh).password, DBSETPWD)
                             {
                                 current_block = 9147909877082658458;
@@ -3202,7 +3202,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
                                             vars[2 as ::core::ffi::c_int as usize].optval,
                                             0 as ::core::ffi::c_int,
                                         );
-                                        if !(*H).link.is_null() {
+                                        if php_zend_type_core::ptr_is_present((*H).link.is_null()) {
                                             dbsetopt(
                                                 (*H).link,
                                                 17 as ::core::ffi::c_int,

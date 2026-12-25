@@ -1705,7 +1705,7 @@ unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         let mut message_str: *mut zend_string = zend_string_init_interned
             .expect("non-null function pointer")(message, strlen(message), true_0 != 0)
             as *mut zend_string;
@@ -1828,9 +1828,9 @@ pub unsafe extern "C" fn pdo_dblib_error_handler(
     let mut einfo: *mut pdo_dblib_err = ::core::ptr::null_mut::<pdo_dblib_err>();
     let mut state: *mut ::core::ffi::c_char = b"HY000\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-    if !dbproc.is_null() {
+    if php_zend_type_core::ptr_is_present(dbproc.is_null()) {
         einfo = dbgetuserdata(dbproc) as *mut pdo_dblib_err;
-        if einfo.is_null() {
+        if php_zend_type_core::ptr_is_absent(einfo.is_null()) {
             einfo = &raw mut dblib_globals.err;
         }
     } else {
@@ -1839,18 +1839,18 @@ pub unsafe extern "C" fn pdo_dblib_error_handler(
     (*einfo).severity = severity;
     (*einfo).oserr = oserr;
     (*einfo).dberr = dberr;
-    if !(*einfo).oserrstr.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).oserrstr.is_null()) {
         _efree((*einfo).oserrstr as *mut ::core::ffi::c_void);
     }
-    if !(*einfo).dberrstr.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).dberrstr.is_null()) {
         _efree((*einfo).dberrstr as *mut ::core::ffi::c_void);
     }
-    if !oserrstr.is_null() {
+    if php_zend_type_core::ptr_is_present(oserrstr.is_null()) {
         (*einfo).oserrstr = _estrdup(oserrstr);
     } else {
         (*einfo).oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !dberrstr.is_null() {
+    if php_zend_type_core::ptr_is_present(dberrstr.is_null()) {
         (*einfo).dberrstr = _estrdup(dberrstr);
     } else {
         (*einfo).dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1887,10 +1887,10 @@ pub unsafe extern "C" fn pdo_dblib_msg_handler(
     let mut einfo: *mut pdo_dblib_err = ::core::ptr::null_mut::<pdo_dblib_err>();
     if severity != 0 {
         einfo = dbgetuserdata(dbproc) as *mut pdo_dblib_err;
-        if einfo.is_null() {
+        if php_zend_type_core::ptr_is_absent(einfo.is_null()) {
             einfo = &raw mut dblib_globals.err;
         }
-        if !(*einfo).lastmsg.is_null() {
+        if php_zend_type_core::ptr_is_present((*einfo).lastmsg.is_null()) {
             _efree((*einfo).lastmsg as *mut ::core::ffi::c_void);
         }
         (*einfo).lastmsg = _estrdup(msgtext);
@@ -1899,18 +1899,18 @@ pub unsafe extern "C" fn pdo_dblib_msg_handler(
 }
 #[no_mangle]
 pub unsafe extern "C" fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
-    if err.is_null() {
+    if php_zend_type_core::ptr_is_absent(err.is_null()) {
         return;
     }
-    if !(*err).dberrstr.is_null() {
+    if php_zend_type_core::ptr_is_present((*err).dberrstr.is_null()) {
         _efree((*err).dberrstr as *mut ::core::ffi::c_void);
         (*err).dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*err).lastmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*err).lastmsg.is_null()) {
         _efree((*err).lastmsg as *mut ::core::ffi::c_void);
         (*err).lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*err).oserrstr.is_null() {
+    if php_zend_type_core::ptr_is_present((*err).oserrstr.is_null()) {
         _efree((*err).oserrstr as *mut ::core::ffi::c_void);
         (*err).oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -1931,15 +1931,15 @@ pub unsafe extern "C" fn zm_deactivate_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !dblib_globals.err.oserrstr.is_null() {
+    if php_zend_type_core::ptr_is_present(dblib_globals.err.oserrstr.is_null()) {
         _efree(dblib_globals.err.oserrstr as *mut ::core::ffi::c_void);
         dblib_globals.err.oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !dblib_globals.err.dberrstr.is_null() {
+    if php_zend_type_core::ptr_is_present(dblib_globals.err.dberrstr.is_null()) {
         _efree(dblib_globals.err.dberrstr as *mut ::core::ffi::c_void);
         dblib_globals.err.dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !dblib_globals.err.lastmsg.is_null() {
+    if php_zend_type_core::ptr_is_present(dblib_globals.err.lastmsg.is_null()) {
         _efree(dblib_globals.err.lastmsg as *mut ::core::ffi::c_void);
         dblib_globals.err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }

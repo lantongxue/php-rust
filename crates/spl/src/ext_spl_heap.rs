@@ -1500,7 +1500,7 @@ unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) ->
     if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_lazy_object_get_properties(object);
     }
-    if (*object).properties.is_null() {
+    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
     return (*object).properties;
@@ -1586,7 +1586,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -1658,7 +1658,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1672,7 +1672,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1969,7 +1969,7 @@ unsafe extern "C" fn spl_ptr_heap_cmp_cb_helper(
         a,
         b,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return FAILURE;
     }
     *result = zval_get_long(&raw mut zresult);
@@ -2051,13 +2051,13 @@ unsafe extern "C" fn spl_ptr_heap_zval_max_cmp(
 ) -> ::core::ffi::c_int {
     let mut a: *mut zval = x as *mut zval;
     let mut b: *mut zval = y as *mut zval;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if !object.is_null() {
+    if php_zend_type_core::ptr_is_present(object.is_null()) {
         let mut heap_object: *mut spl_heap_object =
             spl_heap_from_obj((*object).value.obj as *mut zend_object);
-        if !(*heap_object).fptr_cmp.is_null() {
+        if php_zend_type_core::ptr_is_present((*heap_object).fptr_cmp.is_null()) {
             let mut lval: zend_long = 0 as zend_long;
             if spl_ptr_heap_cmp_cb_helper(object, heap_object, a, b, &raw mut lval)
                 as ::core::ffi::c_int
@@ -2085,13 +2085,13 @@ unsafe extern "C" fn spl_ptr_heap_zval_min_cmp(
 ) -> ::core::ffi::c_int {
     let mut a: *mut zval = x as *mut zval;
     let mut b: *mut zval = y as *mut zval;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if !object.is_null() {
+    if php_zend_type_core::ptr_is_present(object.is_null()) {
         let mut heap_object: *mut spl_heap_object =
             spl_heap_from_obj((*object).value.obj as *mut zend_object);
-        if !(*heap_object).fptr_cmp.is_null() {
+        if php_zend_type_core::ptr_is_present((*heap_object).fptr_cmp.is_null()) {
             let mut lval: zend_long = 0 as zend_long;
             if spl_ptr_heap_cmp_cb_helper(object, heap_object, a, b, &raw mut lval)
                 as ::core::ffi::c_int
@@ -2121,13 +2121,13 @@ unsafe extern "C" fn spl_ptr_pqueue_elem_cmp(
     let mut b: *mut spl_pqueue_elem = y as *mut spl_pqueue_elem;
     let mut a_priority_p: *mut zval = &raw mut (*a).priority;
     let mut b_priority_p: *mut zval = &raw mut (*b).priority;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if !object.is_null() {
+    if php_zend_type_core::ptr_is_present(object.is_null()) {
         let mut heap_object: *mut spl_heap_object =
             spl_heap_from_obj((*object).value.obj as *mut zend_object);
-        if !(*heap_object).fptr_cmp.is_null() {
+        if php_zend_type_core::ptr_is_present((*heap_object).fptr_cmp.is_null()) {
             let mut lval: zend_long = 0 as zend_long;
             if spl_ptr_heap_cmp_cb_helper(
                 object,
@@ -2309,7 +2309,7 @@ unsafe extern "C" fn spl_ptr_heap_insert(
     }
     (*heap).count = (*heap).count.wrapping_add(1);
     (*heap).flags &= !SPL_HEAP_WRITE_LOCKED;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         (*heap).flags |= SPL_HEAP_CORRUPTED;
     }
     spl_heap_elem_copy(heap, spl_heap_elem(heap, pos), elem);
@@ -2334,7 +2334,7 @@ unsafe extern "C" fn spl_ptr_heap_delete_top(
         return FAILURE;
     }
     (*heap).flags |= SPL_HEAP_WRITE_LOCKED;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         spl_heap_elem_copy(heap, elem, spl_heap_elem(heap, 0 as size_t));
     } else {
         (*heap).dtor.expect("non-null function pointer")(spl_heap_elem(heap, 0 as size_t));
@@ -2373,7 +2373,7 @@ unsafe extern "C" fn spl_ptr_heap_delete_top(
         parent_idx = child_idx;
     }
     (*heap).flags &= !SPL_HEAP_WRITE_LOCKED;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         (*heap).flags |= SPL_HEAP_CORRUPTED;
     }
     let mut to: *mut ::core::ffi::c_void = spl_heap_elem(heap, parent_idx);
@@ -2473,7 +2473,7 @@ unsafe extern "C" fn spl_ptr_heap_clone(mut from: *mut spl_ptr_heap) -> *mut spl
     return heap;
 }
 unsafe extern "C" fn spl_ptr_heap_destroy(mut heap: *mut spl_ptr_heap) {
-    if heap.is_null() {
+    if php_zend_type_core::ptr_is_absent(heap.is_null()) {
         return;
     }
     (*heap).flags |= SPL_HEAP_WRITE_LOCKED;
@@ -2506,7 +2506,7 @@ unsafe extern "C" fn spl_heap_object_new_ex(
         as *mut spl_heap_object;
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
-    if !orig.is_null() {
+    if php_zend_type_core::ptr_is_present(orig.is_null()) {
         let mut other: *mut spl_heap_object = spl_heap_from_obj(orig);
         (*intern).std.handlers = (*other).std.handlers;
         if clone_orig != 0 {
@@ -2519,7 +2519,7 @@ unsafe extern "C" fn spl_heap_object_new_ex(
         (*intern).fptr_count = (*other).fptr_count;
         return &raw mut (*intern).std;
     }
-    while !parent.is_null() {
+    while php_zend_type_core::ptr_is_present(parent.is_null()) {
         if parent == spl_ce_SplPriorityQueue {
             (*intern).heap = spl_ptr_heap_init(
                 Some(
@@ -2625,7 +2625,7 @@ unsafe extern "C" fn spl_heap_object_count_elements(
     mut count: *mut zend_long,
 ) -> zend_result {
     let mut intern: *mut spl_heap_object = spl_heap_from_obj(object);
-    if !(*intern).fptr_count.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).fptr_count.is_null()) {
         let mut rv: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3075,7 +3075,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
     if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
         zend_gc_addref(&raw mut (*_gc_0).gc);
     }
-    if (*intern).fptr_cmp.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).fptr_cmp.is_null()) {
         let mut type_0: ::core::ffi::c_int =
             zval_get_type(&raw mut elem.priority) as ::core::ffi::c_int;
         let mut new_cmp: spl_ptr_heap_cmp_func = if type_0 == IS_LONG {
@@ -3209,7 +3209,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_top(
         return;
     }
     elem = spl_ptr_heap_top((*intern).heap) as *mut spl_pqueue_elem;
-    if elem.is_null() {
+    if php_zend_type_core::ptr_is_absent(elem.is_null()) {
         zend_throw_exception(
             spl_ce_RuntimeException,
             b"Can't peek at an empty heap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3373,7 +3373,7 @@ pub unsafe extern "C" fn zim_SplHeap_top(
         return;
     }
     value = spl_ptr_heap_top((*intern).heap) as *mut zval;
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zend_throw_exception(
             spl_ce_RuntimeException,
             b"Can't peek at an empty heap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3879,7 +3879,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
         b"flags\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"flags\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if flags_val.is_null() || zval_get_type(flags_val) as ::core::ffi::c_int != IS_LONG {
+    if php_zend_type_core::ptr_is_absent(flags_val.is_null()) || zval_get_type(flags_val) as ::core::ffi::c_int != IS_LONG {
         return FAILURE;
     }
     let mut flags_value: zend_long = (*flags_val).value.lval;
@@ -3897,7 +3897,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
         b"heap_elements\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"heap_elements\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if heap_elements.is_null() {
+    if php_zend_type_core::ptr_is_absent(heap_elements.is_null()) {
         return FAILURE;
     }
     if zval_get_type(heap_elements) as ::core::ffi::c_int != IS_ARRAY {
@@ -3935,7 +3935,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
                     b"priority\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"priority\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as *mut zval;
-                if data_val.is_null() || priority_val.is_null() {
+                if php_zend_type_core::ptr_is_absent(data_val.is_null()) || php_zend_type_core::ptr_is_absent(priority_val.is_null()) {
                     return FAILURE;
                 }
                 let mut elem: spl_pqueue_elem = _spl_pqueue_elem {
@@ -3973,7 +3973,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
                     &raw mut elem as *mut ::core::ffi::c_void,
                     this_ptr as *mut ::core::ffi::c_void,
                 );
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return FAILURE;
                 }
             } else {
@@ -3986,7 +3986,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
                     val as *mut ::core::ffi::c_void,
                     this_ptr as *mut ::core::ffi::c_void,
                 );
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return FAILURE;
                 }
             }
@@ -4147,7 +4147,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
         return;
     }
     let mut props: *mut zval = zend_hash_index_find(data, 0 as zend_ulong) as *mut zval;
-    if props.is_null() || zval_get_type(props) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(props.is_null()) || zval_get_type(props) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -4158,7 +4158,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
         return;
     }
     object_properties_load(&raw mut (*intern).std, (*props).value.arr as *mut HashTable);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -4169,7 +4169,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
         return;
     }
     let mut state: *mut zval = zend_hash_index_find(data, 1 as zend_ulong) as *mut zval;
-    if state.is_null() || zval_get_type(state) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) || zval_get_type(state) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -4196,7 +4196,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
         );
         return;
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (spl_heap_consistency_validations(intern, 0 as ::core::ffi::c_int != 0)
@@ -4304,7 +4304,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
         return;
     }
     let mut props: *mut zval = zend_hash_index_find(data, 0 as zend_ulong) as *mut zval;
-    if props.is_null() || zval_get_type(props) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(props.is_null()) || zval_get_type(props) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -4315,7 +4315,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
         return;
     }
     object_properties_load(&raw mut (*intern).std, (*props).value.arr as *mut HashTable);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -4326,7 +4326,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
         return;
     }
     let mut state: *mut zval = zend_hash_index_find(data, 1 as zend_ulong) as *mut zval;
-    if state.is_null() || zval_get_type(state) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) || zval_get_type(state) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

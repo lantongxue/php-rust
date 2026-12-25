@@ -2647,7 +2647,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2712,7 +2712,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2758,7 +2758,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2997,7 +2997,7 @@ unsafe extern "C" fn php_firebird_free_sqlda(mut sqlda: *const XSQLDA) {
     while i < (*sqlda).sqld as ::core::ffi::c_int {
         let mut var: *const XSQLVAR = (&raw const (*sqlda).sqlvar as *const XSQLVAR)
             .offset(i as isize) as *const XSQLVAR;
-        if !(*var).sqlind.is_null() {
+        if php_zend_type_core::ptr_is_present((*var).sqlind.is_null()) {
             _efree((*var).sqlind as *mut ::core::ffi::c_void);
         }
         i += 1;
@@ -3102,7 +3102,7 @@ unsafe extern "C" fn pdo_firebird_stmt_dtor(
     } else {
         _efree((*S).named_params as *mut ::core::ffi::c_void);
     }
-    if !(*S).in_sqlda.is_null() {
+    if php_zend_type_core::ptr_is_present((*S).in_sqlda.is_null()) {
         php_firebird_free_sqlda((*S).in_sqlda);
         _efree((*S).in_sqlda as *mut ::core::ffi::c_void);
     }
@@ -3137,7 +3137,7 @@ unsafe extern "C" fn pdo_firebird_stmt_execute(
                 let mut var: *mut XSQLVAR = (&raw mut (*S).out_sqlda.sqlvar
                     as *mut XSQLVAR)
                     .offset(i as isize) as *mut XSQLVAR;
-                if !(*var).sqlind.is_null() {
+                if php_zend_type_core::ptr_is_present((*var).sqlind.is_null()) {
                     _efree((*var).sqlind as *mut ::core::ffi::c_void);
                 }
                 (*var).sqlind = _ecalloc(
@@ -4081,7 +4081,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
     {
         return 1 as ::core::ffi::c_int;
     }
-    if sqlda.is_null() || (*param).paramno >= (*sqlda).sqld as zend_long {
+    if php_zend_type_core::ptr_is_absent(sqlda.is_null()) || (*param).paramno >= (*sqlda).sqld as zend_long {
         let mut msg: *const ::core::ffi::c_char = b"Invalid parameter index\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_firebird_set_error(
@@ -4100,7 +4100,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
         let mut index: *mut zval = ::core::ptr::null_mut::<zval>();
         index = zend_hash_find((*S).named_params, (*param).name as *mut zend_string)
             as *mut zval;
-        if !index.is_null() {
+        if php_zend_type_core::ptr_is_present(index.is_null()) {
             (*param).paramno = (*index).value.lval;
         } else {
             let mut i: ::core::ffi::c_int = 0;
@@ -4157,7 +4157,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
     match event_type as ::core::ffi::c_uint {
         0 => {
             if (*param).is_param != 0 {
-                if !(*var).sqlind.is_null() {
+                if php_zend_type_core::ptr_is_present((*var).sqlind.is_null()) {
                     _efree((*var).sqlind as *mut ::core::ffi::c_void);
                 }
                 (*var).sqlind = (if 0 != 0 {
@@ -4494,7 +4494,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                         php_file_le_stream(),
                         php_file_le_pstream(),
                     ) as *mut php_stream;
-                    if !stm.is_null() {
+                    if php_zend_type_core::ptr_is_present(stm.is_null()) {
                         let mut mem: *mut zend_string = _php_stream_copy_to_mem(
                             stm,
                             -(1 as ::core::ffi::c_int) as size_t,
@@ -4502,7 +4502,7 @@ unsafe extern "C" fn pdo_firebird_stmt_param_hook(
                         );
                         zval_ptr_dtor(parameter as *mut zval);
                         let mut __z: *mut zval = parameter;
-                        let mut __s: *mut zend_string = if !mem.is_null() {
+                        let mut __s: *mut zend_string = if php_zend_type_core::ptr_is_present(mem.is_null()) {
                             mem
                         } else {
                             zend_empty_string as *mut zend_string
@@ -4834,7 +4834,7 @@ unsafe extern "C" fn pdo_firebird_stmt_set_attribute(
     match attr {
         9 => {
             let mut str_val: *mut zend_string = zval_try_get_string(val as *mut zval);
-            if str_val.is_null() {
+            if php_zend_type_core::ptr_is_absent(str_val.is_null()) {
                 return 0 as ::core::ffi::c_int;
             }
             if (*str_val).len

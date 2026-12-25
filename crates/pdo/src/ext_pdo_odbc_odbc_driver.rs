@@ -2097,7 +2097,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2210,7 +2210,7 @@ unsafe extern "C" fn zend_memnistr(
     >();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
         let mut upper_search_length: size_t = (if needle_len == 1 as size_t
-            && !p_lower.is_null()
+            && php_zend_type_core::ptr_is_present(p_lower.is_null())
         {
             p_lower.offset_from(haystack) as ::core::ffi::c_long
         } else {
@@ -2222,8 +2222,8 @@ unsafe extern "C" fn zend_memnistr(
             upper_search_length,
         ) as *const ::core::ffi::c_char;
     }
-    let mut p: *const ::core::ffi::c_char = if p_upper.is_null()
-        || !p_lower.is_null() && p_lower < p_upper
+    let mut p: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_absent(p_upper.is_null())
+        || php_zend_type_core::ptr_is_present(p_lower.is_null()) && p_lower < p_upper
     {
         p_lower
     } else {
@@ -2239,7 +2239,7 @@ unsafe extern "C" fn zend_memnistr(
         .offset(needle_len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar
         as usize] as ::core::ffi::c_char;
     end = end.offset(-(needle_len as isize));
-    while !p.is_null() && p <= end {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && p <= end {
         if needle_end_lower as ::core::ffi::c_int
             == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                 as ::core::ffi::c_int
@@ -2271,7 +2271,7 @@ unsafe extern "C" fn zend_memnistr(
                 end.offset_from(p_upper) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
         }
-        p = if p_upper.is_null() || !p_lower.is_null() && p_lower < p_upper {
+        p = if php_zend_type_core::ptr_is_absent(p_upper.is_null()) || php_zend_type_core::ptr_is_present(p_lower.is_null()) && p_lower < p_upper {
             p_lower
         } else {
             p_upper
@@ -2287,11 +2287,11 @@ unsafe extern "C" fn pdo_attr_lval(
     mut defval: zend_long,
 ) -> zend_long {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong)
                 as *mut zval;
-            !v.is_null()
+            php_zend_type_core::ptr_is_present(v.is_null())
         }
     {
         return zval_get_long(v);
@@ -2340,7 +2340,7 @@ unsafe extern "C" fn pdo_odbc_fetch_error_func(
     let mut einfo: *mut pdo_odbc_errinfo = &raw mut (*H).einfo;
     let mut S: *mut pdo_odbc_stmt = ::core::ptr::null_mut::<pdo_odbc_stmt>();
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         S = (*stmt).driver_data as *mut pdo_odbc_stmt;
         einfo = &raw mut (*S).einfo;
     }
@@ -2382,18 +2382,18 @@ pub unsafe extern "C" fn pdo_odbc_error(
     let mut einfo: *mut pdo_odbc_errinfo = &raw mut (*H).einfo;
     let mut S: *mut pdo_odbc_stmt = ::core::ptr::null_mut::<pdo_odbc_stmt>();
     let mut pdo_err: *mut pdo_error_type = &raw mut (*dbh).error_code;
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         S = (*stmt).driver_data as *mut pdo_odbc_stmt;
         einfo = &raw mut (*S).einfo;
         pdo_err = &raw mut (*stmt).error_code;
     }
-    if statement.is_null() && !S.is_null() {
+    if php_zend_type_core::ptr_is_absent(statement.is_null()) && php_zend_type_core::ptr_is_present(S.is_null()) {
         statement = (*S).stmt;
     }
-    if !statement.is_null() {
+    if php_zend_type_core::ptr_is_present(statement.is_null()) {
         htype = SQL_HANDLE_STMT as SQLSMALLINT;
         eh = statement as SQLHANDLE;
-    } else if !(*H).dbc.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*H).dbc.is_null()) {
         htype = SQL_HANDLE_DBC as SQLSMALLINT;
         eh = (*H).dbc as SQLHANDLE;
     } else {
@@ -2431,7 +2431,7 @@ pub unsafe extern "C" fn pdo_odbc_error(
         &raw mut *pdo_err as *mut ::core::ffi::c_char,
         &raw mut (*einfo).last_state as *mut ::core::ffi::c_char,
     );
-    if (*dbh).methods.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) {
         zend_throw_exception_ex(
             php_pdo_get_exception(),
             (*einfo).last_error as zend_long,
@@ -2465,7 +2465,7 @@ pub unsafe extern "C" fn pdo_odbc_error(
 }
 unsafe extern "C" fn odbc_handle_closer(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_odbc_db_handle = (*dbh).driver_data as *mut pdo_odbc_db_handle;
-    if !(*H).dbc.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).dbc.is_null()) {
         SQLEndTran(
             SQL_HANDLE_DBC as SQLSMALLINT,
             (*H).dbc as SQLHANDLE,
@@ -2525,7 +2525,7 @@ unsafe extern "C" fn odbc_handle_preparer(
         || rc as ::core::ffi::c_int == SQL_ERROR
     {
         _efree(S as *mut ::core::ffi::c_void);
-        if !nsql.is_null() {
+        if php_zend_type_core::ptr_is_present(nsql.is_null()) {
             zend_string_release(nsql as *mut zend_string);
         }
         pdo_odbc_error(
@@ -2569,7 +2569,7 @@ unsafe extern "C" fn odbc_handle_preparer(
                 190 as ::core::ffi::c_int,
             );
             SQLFreeHandle(SQL_HANDLE_STMT as SQLSMALLINT, (*S).stmt as SQLHANDLE);
-            if !nsql.is_null() {
+            if php_zend_type_core::ptr_is_present(nsql.is_null()) {
                 zend_string_release(nsql as *mut zend_string);
             }
             return false_0 != 0;
@@ -2580,7 +2580,7 @@ unsafe extern "C" fn odbc_handle_preparer(
         &raw mut (*sql).val as *mut ::core::ffi::c_char as *mut SQLCHAR,
         SQL_NTS as SQLINTEGER,
     ) as RETCODE;
-    if !nsql.is_null() {
+    if php_zend_type_core::ptr_is_present(nsql.is_null()) {
         zend_string_release(nsql as *mut zend_string);
     }
     (*stmt).methods = &raw const odbc_stmt_methods;
@@ -2782,7 +2782,7 @@ unsafe extern "C" fn odbc_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
             return false_0 != 0;
         }
     }
-    if (*dbh).auto_commit() as ::core::ffi::c_int != 0 && !(*H).dbc.is_null() {
+    if (*dbh).auto_commit() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*H).dbc.is_null()) {
         rc = SQLSetConnectAttr(
             (*H).dbc as SQLHDBC,
             SQL_ATTR_AUTOCOMMIT as SQLINTEGER,
@@ -3194,7 +3194,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                     let mut dsnbuf: [SQLCHAR; 1024] = [0; 1024];
                                     let mut dsnbuflen: SQLSMALLINT = 0;
                                     use_direct = 1 as ::core::ffi::c_int;
-                                    let mut use_uid_arg: bool = !(*dbh).username.is_null()
+                                    let mut use_uid_arg: bool = php_zend_type_core::ptr_is_present((*dbh).username.is_null())
                                         && zend_memnistr(
                                                 (*dbh).data_source,
                                                 b"uid=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3204,7 +3204,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                                 (*dbh).data_source.offset((*dbh).data_source_len as isize),
                                             )
                                             .is_null();
-                                    let mut use_pwd_arg: bool = !(*dbh).password.is_null()
+                                    let mut use_pwd_arg: bool = php_zend_type_core::ptr_is_present((*dbh).password.is_null())
                                         && zend_memnistr(
                                                 (*dbh).data_source,
                                                 b"pwd=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3702,12 +3702,12 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                         };
                                         (*dbh).data_source = dsn;
                                         (*dbh).data_source_len = strlen(dsn);
-                                        if !uid.is_null()
+                                        if php_zend_type_core::ptr_is_present(uid.is_null())
                                             && should_quote_uid as ::core::ffi::c_int != 0
                                         {
                                             _efree(uid as *mut ::core::ffi::c_void);
                                         }
-                                        if !pwd.is_null()
+                                        if php_zend_type_core::ptr_is_present(pwd.is_null())
                                             && should_quote_pwd as ::core::ffi::c_int != 0
                                         {
                                             _efree(pwd as *mut ::core::ffi::c_void);
@@ -3731,13 +3731,13 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                         (*H).dbc as SQLHDBC,
                                         (*dbh).data_source as *mut SQLCHAR,
                                         SQL_NTS as SQLSMALLINT,
-                                        (if !(*dbh).username.is_null() {
+                                        (if php_zend_type_core::ptr_is_present((*dbh).username.is_null()) {
                                             (*dbh).username as *const ::core::ffi::c_char
                                         } else {
                                             b"\0" as *const u8 as *const ::core::ffi::c_char
                                         }) as *mut SQLCHAR,
                                         SQL_NTS as SQLSMALLINT,
-                                        (if !(*dbh).password.is_null() {
+                                        (if php_zend_type_core::ptr_is_present((*dbh).password.is_null()) {
                                             (*dbh).password as *const ::core::ffi::c_char
                                         } else {
                                             b"\0" as *const u8 as *const ::core::ffi::c_char

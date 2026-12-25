@@ -2871,10 +2871,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         >();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2892,11 +2892,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -2906,10 +2906,10 @@ unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
     }
 }
@@ -3062,7 +3062,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3430,7 +3430,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3507,7 +3507,7 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL_0 };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
@@ -3599,11 +3599,11 @@ unsafe extern "C" fn pdo_attr_lval(
     mut defval: zend_long,
 ) -> zend_long {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong)
                 as *mut zval;
-            !v.is_null()
+            php_zend_type_core::ptr_is_present(v.is_null())
         }
     {
         return zval_get_long(v);
@@ -3798,7 +3798,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
 unsafe extern "C" fn _pdo_pgsql_escape_credentials(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut zend_string {
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         return php_addcslashes_str(
             str,
             strlen(str),
@@ -3819,7 +3819,7 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    let mut pdo_err: *mut pdo_error_type = if !stmt.is_null() {
+    let mut pdo_err: *mut pdo_error_type = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         &raw mut (*stmt).error_code
     } else {
         &raw mut (*dbh).error_code
@@ -3829,7 +3829,7 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
     (*einfo).errcode = errcode as ::core::ffi::c_uint;
     (*einfo).file = file;
     (*einfo).line = line;
-    if !(*einfo).errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*einfo).errmsg as *mut ::core::ffi::c_void);
         } else {
@@ -3837,7 +3837,7 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
         };
         (*einfo).errmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if sqlstate.is_null()
+    if php_zend_type_core::ptr_is_absent(sqlstate.is_null())
         || strlen(sqlstate) >= ::core::mem::size_of::<pdo_error_type>() as usize
     {
         strcpy(
@@ -3847,19 +3847,19 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
     } else {
         strcpy(&raw mut *pdo_err as *mut ::core::ffi::c_char, sqlstate);
     }
-    if !msg.is_null() {
+    if php_zend_type_core::ptr_is_present(msg.is_null()) {
         (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             __zend_strdup(msg)
         } else {
             _estrdup(msg)
         };
-    } else if !errmsg.is_null() {
+    } else if php_zend_type_core::ptr_is_present(errmsg.is_null()) {
         (*einfo).errmsg = _pdo_pgsql_trim_message(
             errmsg,
             (*dbh).is_persistent() as ::core::ffi::c_int,
         );
     }
-    if (*dbh).methods.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) {
         pdo_throw_exception((*einfo).errcode, (*einfo).errmsg, pdo_err);
     }
     return errcode;
@@ -3889,7 +3889,7 @@ unsafe extern "C" fn _pdo_pgsql_notice(
     let mut dbh: *mut pdo_dbh_t = context as *mut pdo_dbh_t;
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut fc: *mut zend_fcall_info_cache = (*H).notice_callback;
-    if !fc.is_null() && !(*dbh).is_closed()
+    if php_zend_type_core::ptr_is_present(fc.is_null()) && !(*dbh).is_closed()
         && !((*H).in_stmt_dtor() as ::core::ffi::c_int != 0
             && pdo_pgsql_gc_active() as ::core::ffi::c_int != 0)
     {
@@ -3929,7 +3929,7 @@ unsafe extern "C" fn pdo_pgsql_fetch_error_func(
     } else {
         add_next_index_null(info);
     }
-    if !(*einfo).errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
         add_next_index_string(info, (*einfo).errmsg);
     }
 }
@@ -3937,7 +3937,7 @@ unsafe extern "C" fn pdo_pgsql_fetch_error_func(
 pub unsafe extern "C" fn pdo_pgsql_cleanup_notice_callback(
     mut H: *mut pdo_pgsql_db_handle,
 ) {
-    if !(*H).notice_callback.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).notice_callback.is_null()) {
         zend_fcc_dtor((*H).notice_callback);
         _efree((*H).notice_callback as *mut ::core::ffi::c_void);
         (*H).notice_callback = ::core::ptr::null_mut::<zend_fcall_info_cache>();
@@ -4078,7 +4078,7 @@ pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"r+b\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if !stm.is_null() {
+    if php_zend_type_core::ptr_is_present(stm.is_null()) {
         zend_gc_addref(&raw mut (*dbh).gc);
         zend_hash_index_add_ptr(
             (*H).lob_streams,
@@ -4094,7 +4094,7 @@ pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
 pub unsafe extern "C" fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
     let mut res: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    if !(*H).lob_streams.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).lob_streams.is_null()) {
         let mut __ht: *const HashTable = (*H).lob_streams;
         let mut _idx: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -4125,8 +4125,8 @@ pub unsafe extern "C" fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
 }
 unsafe extern "C" fn pgsql_handle_closer(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    if !H.is_null() {
-        if !(*H).lob_streams.is_null() {
+    if php_zend_type_core::ptr_is_present(H.is_null()) {
+        if php_zend_type_core::ptr_is_present((*H).lob_streams.is_null()) {
             pdo_pgsql_close_lob_streams(dbh);
             zend_hash_destroy((*H).lob_streams);
             if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
@@ -4137,11 +4137,11 @@ unsafe extern "C" fn pgsql_handle_closer(mut dbh: *mut pdo_dbh_t) {
             (*H).lob_streams = ::core::ptr::null_mut::<HashTable>();
         }
         pdo_pgsql_cleanup_notice_callback(H);
-        if !(*H).server.is_null() {
+        if php_zend_type_core::ptr_is_present((*H).server.is_null()) {
             PQfinish((*H).server);
             (*H).server = ::core::ptr::null_mut::<PGconn>();
         }
-        if !(*H).einfo.errmsg.is_null() {
+        if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) {
             if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                 free((*H).einfo.errmsg as *mut ::core::ffi::c_void);
             } else {
@@ -4183,13 +4183,13 @@ unsafe extern "C" fn pgsql_handle_preparer(
         PDO_ATTR_CURSOR as ::core::ffi::c_int as ::core::ffi::c_uint,
         PDO_CURSOR_FWDONLY as ::core::ffi::c_int as zend_long,
     ) == PDO_CURSOR_SCROLL as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int;
-    (*S).is_unbuffered = if !driver_options.is_null()
+    (*S).is_unbuffered = if php_zend_type_core::ptr_is_present(driver_options.is_null())
         && {
             val = zend_hash_index_find(
                 (*driver_options).value.arr,
                 PDO_ATTR_PREFETCH as ::core::ffi::c_int as zend_ulong,
             ) as *mut zval;
-            !val.is_null()
+            php_zend_type_core::ptr_is_present(val.is_null())
         } && pdo_get_long_param(&raw mut lval, val) as ::core::ffi::c_int != 0
     {
         (lval == 0) as ::core::ffi::c_int
@@ -4198,7 +4198,7 @@ unsafe extern "C" fn pgsql_handle_preparer(
     } != 0;
     if scrollable != 0 {
         (*S).is_unbuffered = false_0 != 0;
-        if !(*S).cursor_name.is_null() {
+        if php_zend_type_core::ptr_is_present((*S).cursor_name.is_null()) {
             _efree((*S).cursor_name as *mut ::core::ffi::c_void);
         }
         (*H).stmt_counter = (*H).stmt_counter.wrapping_add(1);
@@ -4209,7 +4209,7 @@ unsafe extern "C" fn pgsql_handle_preparer(
             (*H).stmt_counter,
         );
         emulate = 1 as ::core::ffi::c_int;
-    } else if !driver_options.is_null() {
+    } else if php_zend_type_core::ptr_is_present(driver_options.is_null()) {
         if pdo_attr_lval(
             driver_options,
             PDO_ATTR_EMULATE_PREPARES as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -4276,7 +4276,7 @@ unsafe extern "C" fn pgsql_handle_doer(
     let mut qs: ExecStatusType = PGRES_EMPTY_QUERY;
     let mut in_trans: bool = pgsql_handle_in_transaction(dbh);
     res = PQexec((*H).server, &raw const (*sql).val as *const ::core::ffi::c_char);
-    if res.is_null() {
+    if php_zend_type_core::ptr_is_absent(res.is_null()) {
         _pdo_pgsql_error(
             dbh,
             ::core::ptr::null_mut::<pdo_stmt_t>(),
@@ -4347,7 +4347,7 @@ unsafe extern "C" fn pgsql_handle_quoter(
                 (*unquoted).len,
                 &raw mut tmp_len,
             );
-            if escaped.is_null() {
+            if php_zend_type_core::ptr_is_absent(escaped.is_null()) {
                 return ::core::ptr::null_mut::<zend_string>();
             }
             quotedlen = tmp_len.wrapping_add(1 as size_t);
@@ -4469,7 +4469,7 @@ unsafe extern "C" fn pdo_pgsql_last_insert_id(
     let mut id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut status: ExecStatusType = PGRES_EMPTY_QUERY;
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         res = PQexec(
             (*H).server,
             b"SELECT LASTVAL()\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4492,7 +4492,7 @@ unsafe extern "C" fn pdo_pgsql_last_insert_id(
         );
     }
     status = PQresultStatus(res);
-    if !res.is_null()
+    if php_zend_type_core::ptr_is_present(res.is_null())
         && status as ::core::ffi::c_uint
             == PGRES_TUPLES_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4513,7 +4513,7 @@ unsafe extern "C" fn pdo_pgsql_last_insert_id(
             452 as ::core::ffi::c_int,
         );
     }
-    if !res.is_null() {
+    if php_zend_type_core::ptr_is_present(res.is_null()) {
         PQclear(res);
     }
     return id;
@@ -5086,7 +5086,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5101,12 +5101,12 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
     }
-    if !pg_fields.is_null() {
+    if php_zend_type_core::ptr_is_present(pg_fields.is_null()) {
         zend_spprintf(
             &raw mut query,
             0 as size_t,
@@ -5147,7 +5147,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
     H = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     loop {
         pgsql_result = PQgetResult((*H).server);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
@@ -5155,14 +5155,14 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
     pgsql_result = PQexec((*H).server, query);
     _efree(query as *mut ::core::ffi::c_void);
     query = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus((*H).server) as ExecStatusType;
     }
     if status as ::core::ffi::c_uint
         == PGRES_COPY_IN as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !pgsql_result.is_null()
+        && php_zend_type_core::ptr_is_present(pgsql_result.is_null())
     {
         let mut command_failed: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5189,7 +5189,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                 {
                     tmp = _z;
                     if !_pdo_pgsql_send_copy_data(H, tmp) {
-                        if !executor_globals.exception.is_null() {
+                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                             return;
                         }
                         _pdo_pgsql_error(
@@ -5227,7 +5227,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                 pg_rows as *mut zval,
                 0 as ::core::ffi::c_int,
             ) as *mut zend_object_iterator;
-            if iter.is_null() || !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_absent(iter.is_null()) || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 return;
             }
             if (*(*iter).funcs).rewind.is_some() {
@@ -5236,7 +5236,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator);
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return;
                 }
             }
@@ -5244,7 +5244,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                 .valid
                 .expect("non-null function pointer")(iter as *mut zend_object_iterator)
                 as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
-                && executor_globals.exception.is_null()
+                && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
             {
                 tmp = (*(*iter).funcs)
                     .get_current_data
@@ -5253,7 +5253,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                     )(iter as *mut zend_object_iterator) as *mut zval;
                 if !_pdo_pgsql_send_copy_data(H, tmp) {
                     zend_iterator_dtor(iter as *mut zend_object_iterator);
-                    if !executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         return;
                     }
                     _pdo_pgsql_error(
@@ -5309,7 +5309,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
         }
         loop {
             pgsql_result = PQgetResult((*H).server);
-            if pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                 break;
             }
             if PGRES_COMMAND_OK as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -5423,7 +5423,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5438,7 +5438,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
@@ -5450,7 +5450,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         ::core::ptr::null_mut::<*mut zend_string>(),
         file_globals.default_context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         _pdo_pgsql_error(
             dbh,
             ::core::ptr::null_mut::<pdo_stmt_t>(),
@@ -5471,7 +5471,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !pg_fields.is_null() {
+    if php_zend_type_core::ptr_is_present(pg_fields.is_null()) {
         zend_spprintf(
             &raw mut query,
             0 as size_t,
@@ -5512,21 +5512,21 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
     H = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     loop {
         pgsql_result = PQgetResult((*H).server);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
     }
     pgsql_result = PQexec((*H).server, query);
     _efree(query as *mut ::core::ffi::c_void);
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus((*H).server) as ExecStatusType;
     }
     if status as ::core::ffi::c_uint
         == PGRES_COPY_IN as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !pgsql_result.is_null()
+        && php_zend_type_core::ptr_is_present(pgsql_result.is_null())
     {
         let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
@@ -5541,7 +5541,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
                 0 as size_t,
                 &raw mut line_len,
             );
-            if buf.is_null() {
+            if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                 break;
             }
             if PQputCopyData((*H).server, buf, line_len as ::core::ffi::c_int)
@@ -5597,7 +5597,7 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         }
         loop {
             pgsql_result = PQgetResult((*H).server);
-            if pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                 break;
             }
             if PGRES_COMMAND_OK as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -5712,7 +5712,7 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5727,7 +5727,7 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
@@ -5740,7 +5740,7 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
         ::core::ptr::null_mut::<*mut zend_string>(),
         file_globals.default_context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         _pdo_pgsql_error(
             dbh,
             ::core::ptr::null_mut::<pdo_stmt_t>(),
@@ -5764,12 +5764,12 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
     }
     loop {
         pgsql_result = PQgetResult((*H).server);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
     }
-    if !pg_fields.is_null() {
+    if php_zend_type_core::ptr_is_present(pg_fields.is_null()) {
         zend_spprintf(
             &raw mut query,
             0 as size_t,
@@ -5809,14 +5809,14 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
     }
     pgsql_result = PQexec((*H).server, query);
     _efree(query as *mut ::core::ffi::c_void);
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus((*H).server) as ExecStatusType;
     }
     if status as ::core::ffi::c_uint
         == PGRES_COPY_OUT as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !pgsql_result.is_null()
+        && php_zend_type_core::ptr_is_present(pgsql_result.is_null())
     {
         PQclear(pgsql_result);
         loop {
@@ -5886,7 +5886,7 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
         loop {
             pgsql_result = PQgetResult((*H).server);
-            if pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                 break;
             }
             PQclear(pgsql_result);
@@ -5968,7 +5968,7 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5983,7 +5983,7 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
@@ -5991,12 +5991,12 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
     H = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     loop {
         pgsql_result = PQgetResult((*H).server);
-        if pgsql_result.is_null() {
+        if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
             break;
         }
         PQclear(pgsql_result);
     }
-    if !pg_fields.is_null() {
+    if php_zend_type_core::ptr_is_present(pg_fields.is_null()) {
         zend_spprintf(
             &raw mut query,
             0 as size_t,
@@ -6036,14 +6036,14 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
     }
     pgsql_result = PQexec((*H).server, query);
     _efree(query as *mut ::core::ffi::c_void);
-    if !pgsql_result.is_null() {
+    if php_zend_type_core::ptr_is_present(pgsql_result.is_null()) {
         status = PQresultStatus(pgsql_result);
     } else {
         status = PQstatus((*H).server) as ExecStatusType;
     }
     if status as ::core::ffi::c_uint
         == PGRES_COPY_OUT as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !pgsql_result.is_null()
+        && php_zend_type_core::ptr_is_present(pgsql_result.is_null())
     {
         PQclear(pgsql_result);
         let mut __arr: *mut zend_array = if 0 != 0 {
@@ -6097,7 +6097,7 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
         }
         loop {
             pgsql_result = PQgetResult((*H).server);
-            if pgsql_result.is_null() {
+            if php_zend_type_core::ptr_is_absent(pgsql_result.is_null()) {
                 break;
             }
             PQclear(pgsql_result);
@@ -6147,7 +6147,7 @@ pub unsafe extern "C" fn pgsqlLOBCreate_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6162,7 +6162,7 @@ pub unsafe extern "C" fn pgsqlLOBCreate_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
@@ -6256,7 +6256,7 @@ pub unsafe extern "C" fn pgsqlLOBOpen_internal(
         mode = INV_READ | INV_WRITE;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6271,7 +6271,7 @@ pub unsafe extern "C" fn pgsqlLOBOpen_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
@@ -6284,7 +6284,7 @@ pub unsafe extern "C" fn pgsqlLOBOpen_internal(
             lfd,
             oid,
         );
-        if !stream.is_null() {
+        if php_zend_type_core::ptr_is_present(stream.is_null()) {
             let mut __z: *mut zval = return_value;
             (*__z).value.res = (*stream).res;
             (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
@@ -6352,7 +6352,7 @@ pub unsafe extern "C" fn pgsqlLOBUnlink_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6367,7 +6367,7 @@ pub unsafe extern "C" fn pgsqlLOBUnlink_internal(
         PDO_ERR_NONE.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     );
-    if !(*dbh).query_stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         (*dbh).query_stmt = ::core::ptr::null_mut::<pdo_stmt_t>();
         zend_object_release((*dbh).query_stmt_obj);
         (*dbh).query_stmt_obj = ::core::ptr::null_mut::<zend_object>();
@@ -6425,7 +6425,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6487,7 +6487,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
         return;
     }
     pgsql_notify = PQnotifies((*H).server);
-    if ms_timeout != 0 && pgsql_notify.is_null() {
+    if ms_timeout != 0 && php_zend_type_core::ptr_is_absent(pgsql_notify.is_null()) {
         php_pollfd_for_ms(
             PQsocket((*H).server) as php_socket_t,
             PHP_POLLREADABLE,
@@ -6516,7 +6516,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
         }
         pgsql_notify = PQnotifies((*H).server);
     }
-    if pgsql_notify.is_null() {
+    if php_zend_type_core::ptr_is_absent(pgsql_notify.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6541,7 +6541,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
             1 as zend_ulong,
             (*pgsql_notify).be_pid as zend_long,
         );
-        if !(*pgsql_notify).extra.is_null()
+        if php_zend_type_core::ptr_is_present((*pgsql_notify).extra.is_null())
             && *(*pgsql_notify).extra.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int != 0
         {
@@ -6561,7 +6561,7 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
             b"pid\0" as *const u8 as *const ::core::ffi::c_char,
             (*pgsql_notify).be_pid as zend_long,
         );
-        if !(*pgsql_notify).extra.is_null()
+        if php_zend_type_core::ptr_is_present((*pgsql_notify).extra.is_null())
             && *(*pgsql_notify).extra.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int != 0
         {
@@ -6595,7 +6595,7 @@ pub unsafe extern "C" fn pgsqlGetPid_internal(
         return;
     }
     dbh = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6637,21 +6637,21 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlSetNoticeCallback(
     let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if (*dbh).driver.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is uninitialized\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*(*(*execute_data).This.value.obj).ce).name).val
                 as *mut ::core::ffi::c_char,
         );
-        if !fcc.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present(fcc.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut fcc);
         }
         return;
     } else {
         H = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
         pdo_pgsql_cleanup_notice_callback(H);
-        if !fcc.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present(fcc.function_handler.is_null()) {
             (*H).notice_callback = (if 0 != 0 {
                 if ::core::mem::size_of::<zend_fcall_info_cache>() as usize <= 8 as usize
                 {
@@ -6802,10 +6802,10 @@ unsafe extern "C" fn pdo_pgsql_get_driver_methods(
 }
 unsafe extern "C" fn pdo_pgsql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    if !H.is_null() {
+    if php_zend_type_core::ptr_is_present(H.is_null()) {
         (*H).set_in_stmt_dtor(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     }
-    if !H.is_null() && (*dbh).refcount <= 2 as uint32_t {
+    if php_zend_type_core::ptr_is_present(H.is_null()) && (*dbh).refcount <= 2 as uint32_t {
         pdo_pgsql_cleanup_notice_callback(H);
     }
 }
@@ -6846,7 +6846,7 @@ unsafe extern "C" fn pdo_pgsql_get_gc(
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    if !(*dbh).is_persistent() && !H.is_null() && !(*H).notice_callback.is_null() {
+    if !(*dbh).is_persistent() && php_zend_type_core::ptr_is_present(H.is_null()) && php_zend_type_core::ptr_is_present((*H).notice_callback.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, (*H).notice_callback);
     }
 }
@@ -6971,12 +6971,12 @@ unsafe extern "C" fn pdo_pgsql_handle_factory(
             ';' as i32,
             e.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             break;
         }
         *p = ' ' as i32 as ::core::ffi::c_char;
     }
-    if !driver_options.is_null() {
+    if php_zend_type_core::ptr_is_present(driver_options.is_null()) {
         connect_timeout = pdo_attr_lval(
             driver_options,
             PDO_ATTR_TIMEOUT as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -7009,14 +7009,14 @@ unsafe extern "C" fn pdo_pgsql_handle_factory(
         b" connect_timeout=%ld\0" as *const u8 as *const ::core::ffi::c_char,
         connect_timeout,
     );
-    if !tmp_user.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp_user.is_null()) {
         smart_str_append_printf(
             &raw mut conn_str,
             b" user='%s'\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*tmp_user).val as *mut ::core::ffi::c_char,
         );
     }
-    if !tmp_pass.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp_pass.is_null()) {
         smart_str_append_printf(
             &raw mut conn_str,
             b" password='%s'\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7098,13 +7098,13 @@ unsafe extern "C" fn pdo_pgsql_handle_factory(
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
     _zend_hash_init((*H).lob_streams, 0 as uint32_t, None, 1 as ::core::ffi::c_int != 0);
-    if !tmp_user.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp_user.is_null()) {
         zend_string_release_ex(
             tmp_user as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !tmp_pass.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp_pass.is_null()) {
         zend_string_release_ex(
             tmp_pass as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
@@ -7164,7 +7164,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 4388319513061198584;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -7204,7 +7204,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -7216,7 +7216,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }

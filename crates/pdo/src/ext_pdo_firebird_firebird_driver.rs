@@ -2376,7 +2376,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2467,11 +2467,11 @@ unsafe extern "C" fn pdo_attr_lval(
     mut defval: zend_long,
 ) -> zend_long {
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             v = zend_hash_index_find((*options).value.arr, option_name as zend_ulong)
                 as *mut zval;
-            !v.is_null()
+            php_zend_type_core::ptr_is_present(v.is_null())
         }
     {
         return zval_get_long(v);
@@ -2925,7 +2925,7 @@ unsafe extern "C" fn php_firebird_preprocess(
                         l as size_t,
                     );
                     pname[l as usize] = '\0' as i32 as ::core::ffi::c_char;
-                    if !named_params.is_null() {
+                    if php_zend_type_core::ptr_is_present(named_params.is_null()) {
                         let mut tmp: zval = _zval_struct {
                             value: _zend_value { lval: 0 },
                             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3036,7 +3036,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
     msg_len: size_t,
 ) {
     let mut current_block: u64;
-    let error_code: *mut pdo_error_type = if !stmt.is_null() {
+    let error_code: *mut pdo_error_type = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         &raw mut (*stmt).error_code
     } else {
         &raw mut (*dbh).error_code
@@ -3045,7 +3045,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
         as *mut pdo_firebird_db_handle;
     let mut einfo: *mut pdo_firebird_error_info = &raw mut (*H).einfo;
     let mut sqlcode: ::core::ffi::c_int = -(999 as ::core::ffi::c_int);
-    if !(*einfo).errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*einfo).errmsg as *mut ::core::ffi::c_void);
         } else {
@@ -3110,7 +3110,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
             current_block = 15089075282327824602;
         }
     } else {
-        if !msg.is_null() && msg_len != 0 {
+        if php_zend_type_core::ptr_is_present(msg.is_null()) && msg_len != 0 {
             (*einfo).errmsg_length = msg_len;
             (*einfo).errmsg = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                 zend_strndup(msg, (*einfo).errmsg_length)
@@ -3122,7 +3122,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
     }
     match current_block {
         15089075282327824602 => {
-            if !state.is_null() && state_len != 0
+            if php_zend_type_core::ptr_is_present(state.is_null()) && state_len != 0
                 && state_len < ::core::mem::size_of::<pdo_error_type>() as usize
             {
                 memcpy(
@@ -3144,7 +3144,7 @@ pub unsafe extern "C" fn php_firebird_set_error(
         _ => {}
     }
     (*einfo).sqlcode = sqlcode;
-    if (*dbh).methods.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) {
         pdo_throw_exception(0 as ::core::ffi::c_uint, (*einfo).errmsg, error_code);
     }
 }
@@ -3174,28 +3174,28 @@ unsafe extern "C" fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
             0 as size_t,
         );
     }
-    if !(*H).date_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).date_format.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*H).date_format as *mut ::core::ffi::c_void);
         } else {
             _efree((*H).date_format as *mut ::core::ffi::c_void);
         };
     }
-    if !(*H).time_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).time_format.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*H).time_format as *mut ::core::ffi::c_void);
         } else {
             _efree((*H).time_format as *mut ::core::ffi::c_void);
         };
     }
-    if !(*H).timestamp_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).timestamp_format.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*H).timestamp_format as *mut ::core::ffi::c_void);
         } else {
             _efree((*H).timestamp_format as *mut ::core::ffi::c_void);
         };
     }
-    if !(*H).einfo.errmsg.is_null() {
+    if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) {
         if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
             free((*H).einfo.errmsg as *mut ::core::ffi::c_void);
         } else {
@@ -3515,8 +3515,8 @@ unsafe extern "C" fn firebird_handle_preparer(
     } else {
         _efree(np as *mut ::core::ffi::c_void);
     }
-    if !S.is_null() {
-        if !(*S).in_sqlda.is_null() {
+    if php_zend_type_core::ptr_is_present(S.is_null()) {
+        if php_zend_type_core::ptr_is_present((*S).in_sqlda.is_null()) {
             _efree((*S).in_sqlda as *mut ::core::ffi::c_void);
         }
         _efree(S as *mut ::core::ffi::c_void);
@@ -4151,10 +4151,10 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
         }
         1000 => {
             let mut str: *mut zend_string = zval_try_get_string(val as *mut zval);
-            if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 return false_0 != 0;
             }
-            if !(*H).date_format.is_null() {
+            if php_zend_type_core::ptr_is_present((*H).date_format.is_null()) {
                 if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                     free((*H).date_format as *mut ::core::ffi::c_void);
                 } else {
@@ -4175,10 +4175,10 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
         }
         1001 => {
             let mut str_0: *mut zend_string = zval_try_get_string(val as *mut zval);
-            if str_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(str_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 return false_0 != 0;
             }
-            if !(*H).time_format.is_null() {
+            if php_zend_type_core::ptr_is_present((*H).time_format.is_null()) {
                 if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                     free((*H).time_format as *mut ::core::ffi::c_void);
                 } else {
@@ -4205,10 +4205,10 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
         }
         1002 => {
             let mut str_1: *mut zend_string = zval_try_get_string(val as *mut zval);
-            if str_1.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(str_1.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 return false_0 != 0;
             }
-            if !(*H).timestamp_format.is_null() {
+            if php_zend_type_core::ptr_is_present((*H).timestamp_format.is_null()) {
                 if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
                     free((*H).timestamp_format as *mut ::core::ffi::c_void);
                 } else {
@@ -4306,7 +4306,7 @@ unsafe extern "C" fn php_firebird_info_cb(
     mut arg: *mut ::core::ffi::c_void,
     mut s: *const ::core::ffi::c_char,
 ) {
-    if !arg.is_null() {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) {
         if *(arg as *mut ::core::ffi::c_char) != 0 {
             strlcat(
                 arg as *mut ::core::ffi::c_char,
@@ -4405,7 +4405,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             return 1 as ::core::ffi::c_int;
         }
         1000 => {
-            let mut _s_1: *const ::core::ffi::c_char = if !(*H).date_format.is_null() {
+            let mut _s_1: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present((*H).date_format.is_null()) {
                 (*H).date_format as *const ::core::ffi::c_char
             } else {
                 b"%Y-%m-%d\0" as *const u8 as *const ::core::ffi::c_char
@@ -4421,7 +4421,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             return 1 as ::core::ffi::c_int;
         }
         1001 => {
-            let mut _s_2: *const ::core::ffi::c_char = if !(*H).time_format.is_null() {
+            let mut _s_2: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present((*H).time_format.is_null()) {
                 (*H).time_format as *const ::core::ffi::c_char
             } else {
                 b"%H:%M:%S\0" as *const u8 as *const ::core::ffi::c_char
@@ -4496,7 +4496,7 @@ unsafe extern "C" fn pdo_firebird_fetch_error_func(
     if (*H).einfo.sqlcode != IS_NULL {
         add_next_index_long(info, (*H).einfo.sqlcode as zend_long);
     }
-    if !(*H).einfo.errmsg.is_null() && (*H).einfo.errmsg_length != 0 {
+    if php_zend_type_core::ptr_is_present((*H).einfo.errmsg.is_null()) && (*H).einfo.errmsg_length != 0 {
         add_next_index_stringl(info, (*H).einfo.errmsg, (*H).einfo.errmsg_length);
     }
 }
@@ -4631,7 +4631,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
         &raw mut vars as *mut pdo_data_src_parser,
         6 as ::core::ffi::c_int,
     );
-    if (*dbh).username.is_null()
+    if php_zend_type_core::ptr_is_absent((*dbh).username.is_null())
         && !vars[4 as ::core::ffi::c_int as usize].optval.is_null()
     {
         (*dbh).username = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
@@ -4640,7 +4640,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
             _estrdup(vars[4 as ::core::ffi::c_int as usize].optval)
         };
     }
-    if (*dbh).password.is_null()
+    if php_zend_type_core::ptr_is_absent((*dbh).password.is_null())
         && !vars[5 as ::core::ffi::c_int as usize].optval.is_null()
     {
         (*dbh).password = if (*dbh).is_persistent() as ::core::ffi::c_int != 0 {
@@ -4957,7 +4957,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
         .wrapping_sub(1 as size_t);
     let mut dpb_value_len: size_t = 0;
     let mut dpb_len: ::core::ffi::c_int = 0;
-    if executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
         dpb = (&raw mut dpb_buffer as *mut ::core::ffi::c_char)
             .offset(1 as ::core::ffi::c_int as isize);
         i = 0 as ::core::ffi::c_int;
@@ -4989,7 +4989,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
             }
             i += 1;
         }
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             (*H)
                 .set_sql_dialect(
                     PDO_FB_DIALECT as ::core::ffi::c_uint as ::core::ffi::c_uint,
@@ -5028,7 +5028,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
         }
         i += 1;
     }
-    if (*dbh).methods.is_null() && executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
         let mut errmsg: [::core::ffi::c_char; 512] = [0; 512];
         let mut s: *const ISC_STATUS = &raw mut (*H).isc_status as *mut ISC_STATUS;
         fb_interpret(

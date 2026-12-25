@@ -945,7 +945,7 @@ pub unsafe extern "C" fn spl_add_class_name(
     {
         let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
         tmp = zend_hash_find((*list).value.arr, (*pce).name as *mut zend_string) as *mut zval;
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             let mut t: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1021,7 +1021,7 @@ pub unsafe extern "C" fn spl_add_classes(
     spl_add_class_name(list, pce, allow, ce_flags);
     if sub {
         spl_add_interfaces(list, pce, allow, ce_flags);
-        while !(*pce).c2rust_unnamed.parent.is_null() {
+        while php_zend_type_core::ptr_is_present((*pce).c2rust_unnamed.parent.is_null()) {
             pce = (*pce).c2rust_unnamed.parent as *mut zend_class_entry;
             spl_add_classes(pce, list, sub, allow, ce_flags);
         }
