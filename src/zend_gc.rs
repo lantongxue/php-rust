@@ -1382,7 +1382,7 @@ pub const GC_STACK_SEGMENT_SIZE: usize = ((4096 as ::core::ffi::c_int - ZEND_MM_
     .wrapping_sub(2 as usize);
 #[inline(never)]
 unsafe extern "C" fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
-    if (*stack).next.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*stack).next.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut segment: *mut gc_stack = (if 0 != 0 {
             if ::core::mem::size_of::<gc_stack>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -1497,7 +1497,7 @@ unsafe extern "C" fn gc_stack_pop(
 }
 unsafe extern "C" fn gc_stack_free(mut stack: *mut gc_stack) {
     let mut p: *mut gc_stack = (*stack).next;
-    while !p.is_null() {
+    while crate::zend_type_core::ptr_is_present(p.is_null()) {
         stack = (*p).next;
         _efree(p as *mut ::core::ffi::c_void);
         p = stack;
@@ -1568,7 +1568,7 @@ unsafe extern "C" fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
     gc_globals.num_roots = gc_globals.num_roots.wrapping_sub(1);
 }
 unsafe extern "C" fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
-    if !(*gc_globals_0).buf.is_null() {
+    if crate::zend_type_core::ptr_is_present((*gc_globals_0).buf.is_null()) {
         free((*gc_globals_0).buf as *mut ::core::ffi::c_void);
         (*gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
     }
@@ -1605,7 +1605,7 @@ pub unsafe extern "C" fn gc_globals_dtor() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn gc_reset() {
-    if !gc_globals.buf.is_null() {
+    if crate::zend_type_core::ptr_is_present(gc_globals.buf.is_null()) {
         gc_globals.gc_active = 0 as ::core::ffi::c_int != 0;
         gc_globals.gc_protected = 0 as ::core::ffi::c_int != 0;
         gc_globals.gc_full = 0 as ::core::ffi::c_int != 0;
@@ -1628,7 +1628,7 @@ pub unsafe extern "C" fn gc_reset() {
 pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
     let mut old_enabled: bool = gc_globals.gc_enabled;
     gc_globals.gc_enabled = enable;
-    if enable as ::core::ffi::c_int != 0 && !old_enabled && gc_globals.buf.is_null() {
+    if enable as ::core::ffi::c_int != 0 && !old_enabled && crate::zend_type_core::ptr_is_absent(gc_globals.buf.is_null()) {
         gc_globals.buf = (if 1 as ::core::ffi::c_int != 0 {
             __zend_malloc(
                 (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(
@@ -2157,7 +2157,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                     );
                     n = len as uint32_t;
                     zv = table;
-                    if !ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         zend_gc_addref(&raw mut (*ht).gc);
                         if !((*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0 as uint32_t) << GC_INFO_SHIFT)
@@ -2291,7 +2291,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
             match current_block {
                 6552733771315600448 => {
                     ref_0 = gc_stack_pop(&raw mut _stack, &raw mut _top);
-                    if !ref_0.is_null() {
+                    if crate::zend_type_core::ptr_is_present(ref_0.is_null()) {
                         break;
                     } else {
                         break '_tail_call;
@@ -2457,7 +2457,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     );
                     n = len as uint32_t;
                     zv = table;
-                    if !ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         zend_gc_delref(&raw mut (*ht).gc);
                         if !((*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0x200000 as uint32_t) << GC_INFO_SHIFT)
@@ -2588,7 +2588,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
             match current_block {
                 682285036536613779 => {
                     ref_0 = gc_stack_pop(&raw mut _stack, &raw mut _top);
-                    if !ref_0.is_null() {
+                    if crate::zend_type_core::ptr_is_present(ref_0.is_null()) {
                         break;
                     } else {
                         break 's_20;
@@ -2734,7 +2734,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                     (*ref_0).gc.u.type_info = ((*ref_0).gc.u.type_info as ::core::ffi::c_uint
                         & !(GC_COLOR << GC_INFO_SHIFT))
                         as uint32_t;
-                    if (*_stack).next.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_absent((*_stack).next.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         gc_stack_next(_stack);
                     }
                     (*(*_stack).next).prev = ::core::ptr::null_mut::<gc_stack>();
@@ -2788,7 +2788,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                         );
                         n = len as uint32_t;
                         zv = table;
-                        if !ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                             if (*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x200000 as uint32_t) << GC_INFO_SHIFT
                             {
@@ -2994,7 +2994,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
             }
         }
         ref_0 = gc_stack_pop(&raw mut _stack, &raw mut _top);
-        if ref_0.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ref_0.is_null()) {
             break;
         }
     }
@@ -3191,7 +3191,7 @@ unsafe extern "C" fn gc_collect_white(
                     );
                     n = len as uint32_t;
                     zv = table;
-                    if !ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         zend_gc_addref(&raw mut (*ht).gc);
                         if (*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0x100000 as uint32_t) << GC_INFO_SHIFT
@@ -3331,7 +3331,7 @@ unsafe extern "C" fn gc_collect_white(
             match current_block {
                 4336400920984000997 => {
                     ref_0 = gc_stack_pop(&raw mut _stack, &raw mut _top);
-                    if !ref_0.is_null() {
+                    if crate::zend_type_core::ptr_is_present(ref_0.is_null()) {
                         break;
                     } else {
                         break '_tail_call;
@@ -3449,7 +3449,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
     let mut _stack: *mut gc_stack = stack;
     let mut _top: size_t = 0 as size_t;
     '_tail_call: loop {
-        if !root.is_null() {
+        if crate::zend_type_core::ptr_is_present(root.is_null()) {
             root = ::core::ptr::null_mut::<gc_root_buffer>();
             count += 1;
             current_block = 15904375183555213903;
@@ -3518,7 +3518,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                         );
                         n = len as uint32_t;
                         zv = table;
-                        if !ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                             while n != 0 as uint32_t {
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                                     != 0 as ::core::ffi::c_int
@@ -3654,7 +3654,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
             _ => {}
         }
         ref_0 = gc_stack_pop(&raw mut _stack, &raw mut _top);
-        if ref_0.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ref_0.is_null()) {
             break;
         }
     }
@@ -3687,7 +3687,7 @@ unsafe extern "C" fn gc_call_destructors(
                 as *mut zend_refcounted;
             (*current).ref_0 = p;
             if zval_gc_flags((*p).gc.u.type_info) & IS_OBJ_DESTRUCTOR_CALLED as uint32_t == 0 {
-                if !fiber.is_null() {
+                if crate::zend_type_core::ptr_is_present(fiber.is_null()) {
                     gc_globals.dtor_idx = idx;
                 }
                 let mut obj: *mut zend_object = p as *mut zend_object;
@@ -3698,7 +3698,7 @@ unsafe extern "C" fn gc_call_destructors(
                     .dtor_obj
                     .expect("non-null function pointer")(obj);
                 zend_gc_delref(&raw mut (*obj).gc);
-                if (!fiber.is_null() && gc_globals.dtor_fiber != fiber) as ::core::ffi::c_int
+                if (crate::zend_type_core::ptr_is_present(fiber.is_null()) && gc_globals.dtor_fiber != fiber) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -3737,8 +3737,8 @@ unsafe extern "C" fn gc_create_destructor_fiber() -> *mut zend_fiber {
     return fiber;
 }
 unsafe extern "C" fn remember_prev_exception(mut prev_exception: *mut *mut zend_object) {
-    if !executor_globals.exception.is_null() {
-        if !(*prev_exception).is_null() {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*prev_exception).is_null()) {
             zend_exception_set_previous(executor_globals.exception, *prev_exception);
         }
         *prev_exception = executor_globals.exception;
@@ -3754,7 +3754,7 @@ unsafe extern "C" fn gc_call_destructors_in_fiber(mut end: uint32_t) {
     let mut opline_before_exception: *const zend_op = executor_globals.opline_before_exception;
     remember_prev_exception(&raw mut exception);
     let mut old_exception: *mut zend_object = exception;
-    if fiber.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(fiber.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         fiber = gc_create_destructor_fiber();
     } else {
         zend_fiber_resume(
@@ -3774,10 +3774,10 @@ unsafe extern "C" fn gc_call_destructors_in_fiber(mut end: uint32_t) {
     }
     executor_globals.exception = exception;
     executor_globals.opline_before_exception = opline_before_exception;
-    if !exception.is_null()
-        && old_exception.is_null()
-        && !executor_globals.current_execute_data.is_null()
-        && !(*executor_globals.current_execute_data).func.is_null()
+    if crate::zend_type_core::ptr_is_present(exception.is_null())
+        && crate::zend_type_core::ptr_is_absent(old_exception.is_null())
+        && crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+        && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
         && (*(*executor_globals.current_execute_data).func)
             .common
             .type_0 as ::core::ffi::c_int
@@ -3885,7 +3885,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                         idx = idx.wrapping_add(1);
                     }
                     let mut dtor_start_time: zend_hrtime_t = zend_hrtime();
-                    if executor_globals.active_fiber.is_null() as ::core::ffi::c_int
+                    if crate::zend_type_core::ptr_is_absent(executor_globals.active_fiber.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -4057,9 +4057,9 @@ unsafe extern "C" fn zend_get_gc_buffer_release() {
 unsafe extern "C" fn zend_gc_check_root_tmpvars() {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
-    while !ex.is_null() {
+    while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         let mut func: *mut zend_function = (*ex).func;
-        if !(func.is_null() || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
+        if !(crate::zend_type_core::ptr_is_absent(func.is_null()) || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
             // Round 506: when a GC destructor threw, the frame's
             // opline is ZEND_HANDLE_EXCEPTION and the live ranges
             // must be evaluated at opline_before_exception
@@ -4070,7 +4070,7 @@ unsafe extern "C" fn zend_gc_check_root_tmpvars() {
             let mut opline: *const zend_op = (*ex).opline;
             if (*opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION {
                 opline = executor_globals.opline_before_exception;
-                if opline.is_null() {
+                if crate::zend_type_core::ptr_is_absent(opline.is_null()) {
                     ex = (*ex).prev_execute_data;
                     continue;
                 }
@@ -4107,9 +4107,9 @@ unsafe extern "C" fn zend_gc_check_root_tmpvars() {
 unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
-    while !ex.is_null() {
+    while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         let mut func: *mut zend_function = (*ex).func;
-        if !(func.is_null() || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
+        if !(crate::zend_type_core::ptr_is_absent(func.is_null()) || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
             // Round 506: when a GC destructor threw, the frame's
             // opline is ZEND_HANDLE_EXCEPTION and the live ranges
             // must be evaluated at opline_before_exception
@@ -4120,7 +4120,7 @@ unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
             let mut opline: *const zend_op = (*ex).opline;
             if (*opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION {
                 opline = executor_globals.opline_before_exception;
-                if opline.is_null() {
+                if crate::zend_type_core::ptr_is_absent(opline.is_null()) {
                     ex = (*ex).prev_execute_data;
                     continue;
                 }

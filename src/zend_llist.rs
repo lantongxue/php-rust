@@ -334,7 +334,7 @@ pub unsafe extern "C" fn zend_llist_add_element(
     }) as *mut zend_llist_element;
     (*tmp).prev = (*l).tail as *mut _zend_llist_element;
     (*tmp).next = ::core::ptr::null_mut::<_zend_llist_element>();
-    if !(*l).tail.is_null() {
+    if crate::zend_type_core::ptr_is_present((*l).tail.is_null()) {
         (*(*l).tail).next = tmp as *mut _zend_llist_element;
     } else {
         (*l).head = tmp;
@@ -565,7 +565,7 @@ pub unsafe extern "C" fn zend_llist_prepend_element(
     }) as *mut zend_llist_element;
     (*tmp).next = (*l).head as *mut _zend_llist_element;
     (*tmp).prev = ::core::ptr::null_mut::<_zend_llist_element>();
-    if !(*l).head.is_null() {
+    if crate::zend_type_core::ptr_is_present((*l).head.is_null()) {
         (*(*l).head).prev = tmp as *mut _zend_llist_element;
     } else {
         (*l).tail = tmp;
@@ -590,18 +590,18 @@ pub unsafe extern "C" fn zend_llist_del_element(
     >,
 ) {
     let mut current: *mut zend_llist_element = (*l).head;
-    while !current.is_null() {
+    while crate::zend_type_core::ptr_is_present(current.is_null()) {
         if compare.expect("non-null function pointer")(
             &raw mut (*current).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
             element,
         ) != 0
         {
-            if !(*current).prev.is_null() {
+            if crate::zend_type_core::ptr_is_present((*current).prev.is_null()) {
                 (*(*current).prev).next = (*current).next;
             } else {
                 (*l).head = (*current).next as *mut zend_llist_element;
             }
-            if !(*current).next.is_null() {
+            if crate::zend_type_core::ptr_is_present((*current).next.is_null()) {
                 (*(*current).next).prev = (*current).prev;
             } else {
                 (*l).tail = (*current).prev as *mut zend_llist_element;
@@ -628,7 +628,7 @@ pub unsafe extern "C" fn zend_llist_del_element(
 pub unsafe extern "C" fn zend_llist_destroy(mut l: *mut zend_llist) {
     let mut current: *mut zend_llist_element = (*l).head;
     let mut next: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
-    while !current.is_null() {
+    while crate::zend_type_core::ptr_is_present(current.is_null()) {
         next = (*current).next as *mut zend_llist_element;
         if (*l).dtor.is_some() {
             (*l).dtor.expect("non-null function pointer")(
@@ -653,10 +653,10 @@ pub unsafe extern "C" fn zend_llist_clean(mut l: *mut zend_llist) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_llist_remove_tail(mut l: *mut zend_llist) {
     let mut old_tail: *mut zend_llist_element = (*l).tail;
-    if old_tail.is_null() {
+    if crate::zend_type_core::ptr_is_absent(old_tail.is_null()) {
         return;
     }
-    if !(*old_tail).prev.is_null() {
+    if crate::zend_type_core::ptr_is_present((*old_tail).prev.is_null()) {
         (*(*old_tail).prev).next = ::core::ptr::null_mut::<_zend_llist_element>();
     } else {
         (*l).head = ::core::ptr::null_mut::<zend_llist_element>();
@@ -679,7 +679,7 @@ pub unsafe extern "C" fn zend_llist_copy(mut dst: *mut zend_llist, mut src: *mut
     let mut ptr: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     zend_llist_init(dst, (*src).size, (*src).dtor, (*src).persistent);
     ptr = (*src).head;
-    while !ptr.is_null() {
+    while crate::zend_type_core::ptr_is_present(ptr.is_null()) {
         zend_llist_add_element(
             dst,
             &raw mut (*ptr).data as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -695,18 +695,18 @@ pub unsafe extern "C" fn zend_llist_apply_with_del(
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut next: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     element = (*l).head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         next = (*element).next as *mut zend_llist_element;
         if func.expect("non-null function pointer")(
             &raw mut (*element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         ) != 0
         {
-            if !(*element).prev.is_null() {
+            if crate::zend_type_core::ptr_is_present((*element).prev.is_null()) {
                 (*(*element).prev).next = (*element).next;
             } else {
                 (*l).head = (*element).next as *mut zend_llist_element;
             }
-            if !(*element).next.is_null() {
+            if crate::zend_type_core::ptr_is_present((*element).next.is_null()) {
                 (*(*element).next).prev = (*element).prev;
             } else {
                 (*l).tail = (*element).prev as *mut zend_llist_element;
@@ -731,7 +731,7 @@ pub unsafe extern "C" fn zend_llist_apply_with_del(
 pub unsafe extern "C" fn zend_llist_apply(mut l: *mut zend_llist, mut func: llist_apply_func_t) {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     element = (*l).head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         func.expect("non-null function pointer")(
             &raw mut (*element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
@@ -964,7 +964,7 @@ pub unsafe extern "C" fn zend_llist_sort(
     }) as *mut *mut zend_llist_element;
     ptr = elements.offset(0 as ::core::ffi::c_int as isize) as *mut *mut zend_llist_element;
     element = (*l).head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let fresh0 = ptr;
         ptr = ptr.offset(1);
         *fresh0 = element;
@@ -1016,7 +1016,7 @@ pub unsafe extern "C" fn zend_llist_apply_with_argument(
 ) {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     element = (*l).head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         func.expect("non-null function pointer")(
             &raw mut (*element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
             arg,
@@ -1034,7 +1034,7 @@ pub unsafe extern "C" fn zend_llist_apply_with_arguments(
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut args_0: ::core::ffi::VaList<'_>;
     element = (*l).head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         args_0 = args.clone();
         func.expect("non-null function pointer")(
             &raw mut (*element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -1053,13 +1053,13 @@ pub unsafe extern "C" fn zend_llist_get_first_ex(
     mut l: *mut zend_llist,
     mut pos: *mut zend_llist_position,
 ) -> *mut ::core::ffi::c_void {
-    let mut current: *mut zend_llist_position = if !pos.is_null() {
+    let mut current: *mut zend_llist_position = if crate::zend_type_core::ptr_is_present(pos.is_null()) {
         pos
     } else {
         &raw mut (*l).traverse_ptr
     };
     *current = (*l).head as zend_llist_position;
-    if !(*current).is_null() {
+    if crate::zend_type_core::ptr_is_present((*current).is_null()) {
         return &raw mut (**current).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void;
     } else {
         return NULL;
@@ -1070,13 +1070,13 @@ pub unsafe extern "C" fn zend_llist_get_last_ex(
     mut l: *mut zend_llist,
     mut pos: *mut zend_llist_position,
 ) -> *mut ::core::ffi::c_void {
-    let mut current: *mut zend_llist_position = if !pos.is_null() {
+    let mut current: *mut zend_llist_position = if crate::zend_type_core::ptr_is_present(pos.is_null()) {
         pos
     } else {
         &raw mut (*l).traverse_ptr
     };
     *current = (*l).tail as zend_llist_position;
-    if !(*current).is_null() {
+    if crate::zend_type_core::ptr_is_present((*current).is_null()) {
         return &raw mut (**current).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void;
     } else {
         return NULL;
@@ -1087,14 +1087,14 @@ pub unsafe extern "C" fn zend_llist_get_next_ex(
     mut l: *mut zend_llist,
     mut pos: *mut zend_llist_position,
 ) -> *mut ::core::ffi::c_void {
-    let mut current: *mut zend_llist_position = if !pos.is_null() {
+    let mut current: *mut zend_llist_position = if crate::zend_type_core::ptr_is_present(pos.is_null()) {
         pos
     } else {
         &raw mut (*l).traverse_ptr
     };
-    if !(*current).is_null() {
+    if crate::zend_type_core::ptr_is_present((*current).is_null()) {
         *current = (**current).next as zend_llist_position;
-        if !(*current).is_null() {
+        if crate::zend_type_core::ptr_is_present((*current).is_null()) {
             return &raw mut (**current).data as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void;
         }
@@ -1106,14 +1106,14 @@ pub unsafe extern "C" fn zend_llist_get_prev_ex(
     mut l: *mut zend_llist,
     mut pos: *mut zend_llist_position,
 ) -> *mut ::core::ffi::c_void {
-    let mut current: *mut zend_llist_position = if !pos.is_null() {
+    let mut current: *mut zend_llist_position = if crate::zend_type_core::ptr_is_present(pos.is_null()) {
         pos
     } else {
         &raw mut (*l).traverse_ptr
     };
-    if !(*current).is_null() {
+    if crate::zend_type_core::ptr_is_present((*current).is_null()) {
         *current = (**current).prev as zend_llist_position;
-        if !(*current).is_null() {
+        if crate::zend_type_core::ptr_is_present((*current).is_null()) {
             return &raw mut (**current).data as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void;
         }

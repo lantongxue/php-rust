@@ -1523,7 +1523,7 @@ unsafe extern "C" fn zend_parse_arg_object(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (crate::zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2029,7 +2029,7 @@ pub unsafe extern "C" fn zend_fiber_init_context(
     mut stack_size: size_t,
 ) -> zend_result {
     (*context).stack = zend_fiber_stack_allocate(stack_size);
-    if (*context).stack.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*context).stack.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return FAILURE;
     }
     let mut stack: *mut ::core::ffi::c_void = ((*(*context).stack).pointer as uintptr_t)
@@ -2115,7 +2115,7 @@ unsafe extern "C" fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
     if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
         zval_addref_p(_pz as *mut zval);
     }
-    if !(*fiber).fci.object.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
         zend_gc_addref(&raw mut (*(*fiber).fci.object).gc);
     }
 }
@@ -2124,7 +2124,7 @@ unsafe extern "C" fn zend_fiber_get_gc_callable(
     mut buf: *mut zend_get_gc_buffer,
 ) {
     zend_get_gc_buffer_add_zval(buf, &raw mut (*fiber).fci.function_name);
-    if !(*fiber).fci.object.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
         zend_get_gc_buffer_add_obj(buf, (*fiber).fci.object as *mut zend_object);
     }
 }
@@ -2132,7 +2132,7 @@ unsafe extern "C" fn zend_fiber_release_callable(mut fiber: *mut zend_fiber) {
     zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
     (*fiber).fci.function_name.u1.type_info = IS_UNDEF as uint32_t;
     (*fiber).fci_cache = empty_fcall_info_cache;
-    if !(*fiber).fci.object.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
         let mut object: *mut zend_object = (*fiber).fci.object;
         (*fiber).fci.object = ::core::ptr::null_mut::<zend_object>();
         zend_object_release(object);
@@ -2196,7 +2196,7 @@ unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) 
         (*fiber).fci.retval = &raw mut (*fiber).result as *mut zval;
         zend_call_function(&raw mut (*fiber).fci, &raw mut (*fiber).fci_cache);
         zend_fiber_release_callable(fiber);
-        if !executor_globals.exception.is_null() {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             if (*fiber).flags as ::core::ffi::c_int
                 & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int
                 == 0
@@ -2240,7 +2240,7 @@ unsafe extern "C" fn zend_fiber_delegate_transfer_result(
         zend_throw_exception_internal((*transfer).value.value.obj as *mut zend_object);
         return;
     }
-    if !return_value.is_null() {
+    if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut (*transfer).value;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -2271,7 +2271,7 @@ unsafe extern "C" fn zend_fiber_switch_to(
             0 as ::core::ffi::c_int
         }) as uint8_t,
     };
-    if !value.is_null() {
+    if crate::zend_type_core::ptr_is_present(value.is_null()) {
         let mut _z1: *mut zval = &raw mut transfer.value;
         let mut _z2: *const zval = value;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -2306,7 +2306,7 @@ unsafe extern "C" fn zend_fiber_resume_internal(
     mut exception: bool,
 ) -> zend_fiber_transfer {
     let mut previous: *mut zend_fiber = executor_globals.active_fiber;
-    if !previous.is_null() {
+    if crate::zend_type_core::ptr_is_present(previous.is_null()) {
         (*previous).execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
     }
     (*fiber).caller = executor_globals.current_fiber_context;
@@ -2504,9 +2504,9 @@ unsafe extern "C" fn zend_fiber_object_destroy(mut object: *mut zend_object) {
         != 0
     {
         executor_globals.exception = transfer.value.value.obj as *mut zend_object;
-        if exception.is_null()
-            && !executor_globals.current_execute_data.is_null()
-            && !(*executor_globals.current_execute_data).func.is_null()
+        if crate::zend_type_core::ptr_is_absent(exception.is_null())
+            && crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
             && (*(*executor_globals.current_execute_data).func)
                 .common
                 .type_0 as ::core::ffi::c_int
@@ -2515,7 +2515,7 @@ unsafe extern "C" fn zend_fiber_object_destroy(mut object: *mut zend_object) {
             zend_rethrow_exception(executor_globals.current_execute_data as *mut zend_execute_data);
         }
         zend_exception_set_previous(executor_globals.exception, exception);
-        if executor_globals.current_execute_data.is_null() {
+        if crate::zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
             zend_exception_error(executor_globals.exception, E_ERROR);
         }
     } else {
@@ -2540,7 +2540,7 @@ unsafe extern "C" fn zend_fiber_object_gc(
     zend_get_gc_buffer_add_zval(buf, &raw mut (*fiber).result);
     if (*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || !(*fiber).caller.is_null()
+        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null())
     {
         zend_get_gc_buffer_use(buf, table as *mut *mut zval, num);
         return ::core::ptr::null_mut::<HashTable>();
@@ -2548,7 +2548,7 @@ unsafe extern "C" fn zend_fiber_object_gc(
     let mut lastSymTable: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut ex: *mut zend_execute_data = (*fiber).execute_data;
     let mut current_block_23: u64;
-    while !ex.is_null() {
+    while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         let mut symTable: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         if (*ex).This.u1.type_info & ZEND_CALL_GENERATOR as uint32_t != 0 {
             let mut generator: *mut zend_generator = (*ex).return_value as *mut zend_generator;
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn zend_fiber_object_gc(
         } else {
             symTable = zend_unfinished_execution_gc_ex(
                 ex as *mut zend_execute_data,
-                if !(*ex).func.is_null()
+                if crate::zend_type_core::ptr_is_present((*ex).func.is_null())
                     && (*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                 {
                     (*ex).call
@@ -2578,8 +2578,8 @@ unsafe extern "C" fn zend_fiber_object_gc(
         }
         match current_block_23 {
             5399440093318478209 => {
-                if !symTable.is_null() {
-                    if !lastSymTable.is_null() {
+                if crate::zend_type_core::ptr_is_present(symTable.is_null()) {
+                    if crate::zend_type_core::ptr_is_present(lastSymTable.is_null()) {
                         let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
                         let mut __ht: *const HashTable = lastSymTable;
                         let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -2700,7 +2700,7 @@ pub unsafe extern "C" fn zim_Fiber___construct(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if _error.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -2884,7 +2884,7 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
         return;
     }
     let mut fiber: *mut zend_fiber = executor_globals.active_fiber;
-    if fiber.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(fiber.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
             b"Cannot suspend outside of a fiber\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2985,7 +2985,7 @@ pub unsafe extern "C" fn zim_Fiber_resume(
     fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || !(*fiber).caller.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
+        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         zend_throw_error(
@@ -3054,7 +3054,7 @@ pub unsafe extern "C" fn zim_Fiber_throw(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !zend_ce_throwable.is_null() {
+                    if crate::zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
                         _error =
                             &raw mut (*(*zend_ce_throwable).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -3091,7 +3091,7 @@ pub unsafe extern "C" fn zim_Fiber_throw(
     fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || !(*fiber).caller.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
+        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         zend_throw_error(
@@ -3145,7 +3145,7 @@ pub unsafe extern "C" fn zim_Fiber_isSuspended(
     fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     (*return_value).u1.type_info = (if (*fiber).context.status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        && (*fiber).caller.is_null()
+        && crate::zend_type_core::ptr_is_absent((*fiber).caller.is_null())
     {
         IS_TRUE
     } else {
@@ -3168,7 +3168,7 @@ pub unsafe extern "C" fn zim_Fiber_isRunning(
     fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     (*return_value).u1.type_info = (if (*fiber).context.status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_RUNNING as ::core::ffi::c_int as ::core::ffi::c_uint
-        || !(*fiber).caller.is_null()
+        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null())
     {
         IS_TRUE
     } else {
@@ -3272,7 +3272,7 @@ pub unsafe extern "C" fn zim_Fiber_getCurrent(
         return;
     }
     let mut fiber: *mut zend_fiber = executor_globals.active_fiber;
-    if fiber.is_null() {
+    if crate::zend_type_core::ptr_is_absent(fiber.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }

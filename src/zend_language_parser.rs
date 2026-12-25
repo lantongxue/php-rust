@@ -17202,7 +17202,7 @@ unsafe extern "C" fn zend_yytnamerr(
 ) -> size_t {
     let mut toktype: *const ::core::ffi::c_char = yystr;
     let mut toktype_len: size_t = strlen(toktype);
-    if !yyres.is_null()
+    if crate::zend_type_core::ptr_is_present(yyres.is_null())
         && (compiler_globals.parse_error as ::core::ffi::c_int) < 2 as ::core::ffi::c_int
     {
         compiler_globals.parse_error = 2 as uint8_t;
@@ -17227,7 +17227,7 @@ unsafe extern "C" fn zend_yytnamerr(
                 b"\"end of file\"\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
         {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 stpcpy(
                     yyres,
                     b"end of file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17241,7 +17241,7 @@ unsafe extern "C" fn zend_yytnamerr(
             b"\"'\\\\'\"\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
         {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 stpcpy(
                     yyres,
                     b"token \"\\\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17255,7 +17255,7 @@ unsafe extern "C" fn zend_yytnamerr(
             b"\"amp\"\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
         {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 stpcpy(
                     yyres,
                     b"token \"&\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17269,7 +17269,7 @@ unsafe extern "C" fn zend_yytnamerr(
             b"'\"'\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
         {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 stpcpy(
                     yyres,
                     b"double-quote mark\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17283,7 +17283,7 @@ unsafe extern "C" fn zend_yytnamerr(
             toktype_len = toktype_len.wrapping_sub(2 as size_t);
         }
         if toktype_len > 0 as size_t && *toktype as ::core::ffi::c_int == '\'' as i32 {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 snprintf(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 120]>() as size_t,
@@ -17305,7 +17305,7 @@ unsafe extern "C" fn zend_yytnamerr(
                 b"\"invalid character\"\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
         {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 snprintf(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 120]>() as size_t,
@@ -17322,7 +17322,7 @@ unsafe extern "C" fn zend_yytnamerr(
             '\n' as i32,
             tokcontent_len,
         ) as *const ::core::ffi::c_uchar;
-        if !tokcontent_end.is_null() {
+        if crate::zend_type_core::ptr_is_present(tokcontent_end.is_null()) {
             tokcontent_len =
                 tokcontent_end.offset_from(tokcontent) as ::core::ffi::c_long as size_t;
         }
@@ -17364,7 +17364,7 @@ unsafe extern "C" fn zend_yytnamerr(
                 .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize)
         {
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 snprintf(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 120]>() as size_t,
@@ -17381,7 +17381,7 @@ unsafe extern "C" fn zend_yytnamerr(
                 .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t);
         }
-        if !yyres.is_null() {
+        if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
             snprintf(
                 &raw mut buffer as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 120]>() as size_t,
@@ -17403,7 +17403,7 @@ unsafe extern "C" fn zend_yytnamerr(
         b"\"'\\\\'\"\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        if !yyres.is_null() {
+        if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
             stpcpy(
                 yyres,
                 b"\"\\\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17417,7 +17417,7 @@ unsafe extern "C" fn zend_yytnamerr(
         b"\"amp\"\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        if !yyres.is_null() {
+        if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
             stpcpy(
                 yyres,
                 b"token \"&\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17430,7 +17430,7 @@ unsafe extern "C" fn zend_yytnamerr(
         toktype = toktype.offset(1);
         toktype_len = toktype_len.wrapping_sub(2 as size_t);
     }
-    if !yyres.is_null() {
+    if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
         let mut yyn: size_t = 0 as size_t;
         while yyn < toktype_len {
             if *toktype.offset(yyn as isize) as ::core::ffi::c_int == '\'' as i32 {
@@ -31276,7 +31276,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
                 && yyx != YYSYMBOL_YYerror as ::core::ffi::c_int
                 && !(yytable[(yyx + yyn) as usize] as ::core::ffi::c_int == YYTABLE_NINF)
             {
-                if yyarg.is_null() {
+                if crate::zend_type_core::ptr_is_absent(yyarg.is_null()) {
                     yycount += 1;
                 } else if yycount == yyargn {
                     return 0 as ::core::ffi::c_int;
@@ -31289,7 +31289,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
             yyx += 1;
         }
     }
-    if !yyarg.is_null() && yycount == 0 as ::core::ffi::c_int && (0 as ::core::ffi::c_int) < yyargn
+    if crate::zend_type_core::ptr_is_present(yyarg.is_null()) && yycount == 0 as ::core::ffi::c_int && (0 as ::core::ffi::c_int) < yyargn
     {
         *yyarg.offset(0 as ::core::ffi::c_int as isize) = YYSYMBOL_YYEMPTY;
     }
@@ -31303,13 +31303,13 @@ unsafe extern "C" fn yy_syntax_error_arguments(
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*yyctx).yytoken as ::core::ffi::c_int != YYSYMBOL_YYEMPTY as ::core::ffi::c_int {
         let mut yyn: ::core::ffi::c_int = 0;
-        if !yyarg.is_null() {
+        if crate::zend_type_core::ptr_is_present(yyarg.is_null()) {
             *yyarg.offset(yycount as isize) = (*yyctx).yytoken;
         }
         yycount += 1;
         yyn = yypcontext_expected_tokens(
             yyctx,
-            if !yyarg.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyarg.is_null()) {
                 yyarg.offset(1 as ::core::ffi::c_int as isize)
             } else {
                 yyarg
@@ -31441,7 +31441,7 @@ unsafe extern "C" fn yydestruct(
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut ZENDSTYPE,
 ) {
-    if yymsg.is_null() {
+    if crate::zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
     match yykind as ::core::ffi::c_int {
@@ -31839,7 +31839,7 @@ unsafe extern "C" fn yydestruct(
             zend_ast_destroy((*yyvaluep).ast);
         }
         335 => {
-            if !(*yyvaluep).str_0.is_null() {
+            if crate::zend_type_core::ptr_is_present((*yyvaluep).str_0.is_null()) {
                 zend_string_release_ex(
                     (*yyvaluep).str_0 as *mut zend_string,
                     0 as ::core::ffi::c_int != 0,
@@ -32011,7 +32011,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                     + (::core::mem::size_of::<yyalloc>() as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long)) as size_t,
             ) as *mut yyalloc;
-            if yyptr.is_null() {
+            if crate::zend_type_core::ptr_is_absent(yyptr.is_null()) {
                 current_block = 16422651609110174422;
                 break;
             }
@@ -32158,7 +32158,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 free(yymsg as *mut ::core::ffi::c_void);
                             }
                             yymsg = malloc(yymsg_alloc as size_t) as *mut ::core::ffi::c_char;
-                            if !yymsg.is_null() {
+                            if crate::zend_type_core::ptr_is_present(yymsg.is_null()) {
                                 yysyntax_error_status = yysyntax_error(
                                     &raw mut yymsg_alloc,
                                     &raw mut yymsg,
@@ -32392,7 +32392,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                                 (*yyvsp.offset(-(1 as ::core::ffi::c_int) as isize)).ast,
                                 ::core::ptr::null_mut::<zend_ast>(),
                             );
-                            if !compiler_globals.doc_comment.is_null() {
+                            if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
                                 zend_string_release_ex(
                                     compiler_globals.doc_comment as *mut zend_string,
                                     0 as ::core::ffi::c_int != 0,
@@ -32403,7 +32403,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         117 => {
-                            if !compiler_globals.doc_comment.is_null() {
+                            if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
                                 zend_string_release_ex(
                                     compiler_globals.doc_comment as *mut zend_string,
                                     0 as ::core::ffi::c_int != 0,
@@ -32422,7 +32422,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         119 => {
-                            if !compiler_globals.doc_comment.is_null() {
+                            if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
                                 zend_string_release_ex(
                                     compiler_globals.doc_comment as *mut zend_string,
                                     0 as ::core::ffi::c_int != 0,
