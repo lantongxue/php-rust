@@ -24335,3 +24335,42 @@ eval test vs C oracle, user 2026-12-25),
 then event. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 615: Xdebug debugger chunk 1. com.c (857),
+debugger.c (1279), handlers.c (85), ip_info.c
+(290) = 2511 C lines c2rust into crates/xdebug
+(4 modules, 11012 Rust lines), three parallel
+parts, export audit vs gcc .o nm exact (12+29+5+3
+= 49, no drops, no hand restores). All 21
+deferred stubs replaced by real bodies (4 zif
+functions incl. xdebug_break/connect_to_client/
+is_debugger_active/notify, 17 lifecycle/hooks).
+Remaining handler_dbgp.c (3296 lines) not yet
+translated: xdebug_handler_dbgp table (10 slots)
+in deferred.rs is loud abort functions, never
+claimed working. gdb DBGp breakpoint/step/
+variable/eval acceptance (user 2026-12-25) NOT
+done this round, runs with handler_dbgp chunk
+next round, recorded honestly. e2e round615:
+debug mode, no client, active-no connect-ok
+notify-no break-no, byte-identical stdout/exit
+vs C oracle on VPS (stderr connect-failure
+notice both sides). VPS validation: r615 first
+build failed (fn pointer cast to usize in const
+static, 10 errors, recorded), fixed to fn
+pointer array; r615b build 102s, local tests
+1241/1245 (A 813/817 incl round615, B 339/339,
+small 89/89; 4 fails cli-server wording,
+enchant provider order, reflection, R65
+head-size flake first run kept), phpt merge
+22765/22804 oracle 20879/375/1511 rust
+20875/379 rust-only 9 (fixed 7 + pcntl_exec_2
++ proc_open_array flake; arginfo presence out
+vs r614c), oracle-only 5, both-fail 370.
+Xdebug 895: oracle 780/111/4, rust 541/111/243,
+diff 239 all debugger (was diff 261).
+VPS disk 8.3G free. Next: handler_dbgp.c + gdb
+DBGp breakpoint/step/variable/eval vs C oracle,
+then event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.

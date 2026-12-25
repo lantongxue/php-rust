@@ -1,236 +1,27 @@
-//! Deferred submodule symbols (round 610, develop landed 611,
-//! coverage landed 612, tracing landed 613,
-//! profiler+gcstats landed 614): debugger is not yet
-//! translated. Policy, recorded honestly in NOTES:
-//! - PHP functions (zif_xdebug_*): loud abort stubs. Calling
-//!   one fails the test visibly; never faked.
-//! - Lifecycle (minit/rinit/.../init_globals) and per-call
-//!   hooks (monitor/error/throw/execute_ex/...): no-op stubs,
-//!   because the default develop mode reaches them on every
-//!   request/function call and aborting would break all of
-//!   PHP, not just Xdebug. The features behind them are
-//!   absent and their .phpt failures are classified as
-//!   unimplemented-submodule debt, not claimed working.
-//! Each stub is replaced by the real translation when its
-//! submodule chunk lands.
+//! Deferred submodule symbols (round 615): every Xdebug
+//! submodule except debugger/handler_dbgp.c (3,296 lines)
+//! has landed; all 21 former lifecycle/PHP-function stubs
+//! were replaced by real bodies in rounds 611-615.
+//! Remaining: the xdebug_handler_dbgp remote-handler table
+//! (10 function-pointer slots, handler_dbgp.c:62). Each
+//! slot points at a loud abort function: a DBGp session
+//! cannot start until handler_dbgp lands next round, and
+//! calling one fails visibly, never faked. The gdb DBGp
+//! breakpoint/step/variable/eval acceptance (user
+//! 2026-12-25) runs with that chunk.
 
-use ::core::ffi::{c_char, c_int, c_void};
+use ::core::ffi::c_int;
 
-
-
-
-
-
-
-
-
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_break(_execute_data: *mut c_void, return_value: *mut c_void) {
-    // Pull-forward of debugger.c:1225-1227 mode guard (round 611):
-    // RETURN_FALSE_IF_MODE_IS_NOT(XDEBUG_MODE_STEP_DEBUG=1<<2).
-    // In step-debug mode the real body is still untranslated: loud abort.
-    extern "C" { static xdebug_global_mode: c_int; }
-    if xdebug_global_mode & (1 << 2) == 0 {
-        // RETURN_FALSE: zval u1.type_info = IS_FALSE (2), value zeroed.
-        let rv = return_value as *mut u64;
-        *rv = 0;
-        *rv.add(1) = 2;
-        return;
-    }
-    eprintln!("php-rust xdebug: xdebug_break not yet translated (debugger submodule)");
+unsafe extern "C" fn xdebug_dbgp_not_yet_translated() -> c_int {
+    eprintln!(
+        "php-rust xdebug: DBGp handler not yet translated \
+         (handler_dbgp.c, round 615)"
+    );
     ::std::process::abort()
 }
 
-
-
-
-
-
+/// Layout matches struct _xdebug_remote_handler
+/// (handlers.h:140): 10 function pointers.
 #[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_connect_to_client(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_connect_to_client not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_is_debugger_active(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_is_debugger_active not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
-
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_notify(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_notify not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_init_debugger_globals(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_minit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_minfo(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_rinit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_post_deactivate(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_statement_call(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_zend_startup(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_zend_shutdown(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debug_init_if_requested_at_startup(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_set_program_name(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_register_eval(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_restart_if_pid_changed(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_throw_exception_hook(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_handle_breakpoints(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_compile_file(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_bailout_if_no_exec_requested(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void) -> c_int { 0 }
-
-extern "C" {
-    static mut xdebug_old_error_cb: Option<
-        unsafe extern "C" fn(c_int, *mut c_void, u32, *mut c_void),
-    >;
-}
-
-
-/// debugger/debugger.c xdebug_debugger_error_cb is
-/// unimplemented; no-op is correct here because base.c's
-/// xdebug_error_cb still calls develop/old cb afterwards
-/// (round 610).
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_error_cb(
-    _error_filename: *mut c_void,
-    _error_lineno: c_int,
-    _type_0: c_int,
-    _error_type_str: *mut c_char,
-    _buffer: *mut c_char,
-) {
-}
-
+pub static mut xdebug_handler_dbgp: [Option<unsafe extern "C" fn() -> c_int>; 10] =
+    [Some(xdebug_dbgp_not_yet_translated); 10];

@@ -10,47 +10,48 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 614 轮）
+## 当前状态（2026-12-26，第 615 轮）
 
-- 第 614 轮完成：**Xdebug profiler
-  + gcstats 子模块落地**。profiler.c
-  （566 行）、gc_stats.c（356 行）共
-  922 行 C c2rust 进 crates/xdebug
-  （两模块 6,821 行 Rust），25 个
-  deferred 占位换真身。harness 修
-  gc_collect_cycles 指针覆盖：gcstats
-  wrapper 不再被基础指针盖掉，报告
-  行恢复。profiler/gcstats/tracing
-  组 .phpt 差异全归零（tracing 余项
-  bug01944 闭合）。debugger 未翻译、
-  函数响亮 abort 不假装可用。
+- 第 615 轮完成：**Xdebug debugger
+  chunk 1 落地**。com.c（857 行）、
+  debugger.c（1,279 行）、handlers.c
+  （85 行）、ip_info.c（290 行）共
+  2,511 行 C c2rust 进 crates/xdebug
+  （四模块 11,012 行 Rust），21 个
+  deferred 占位全部换真身。剩余
+  handler_dbgp.c（3,296 行）未翻译：
+  DBGp 处理表为响亮 abort 槽位，
+  不假装可用，gdb 配合 DBGp 断点/
+  单步/变量/eval 实测待该块落地轮
+  （用户 2026-12-25 要求，明记未做）。
   Xdebug 895 .phpt：oracle 780 过 /
-  111 跳 / 4 失败，Rust 519 / 111 /
-  265，差异 261 全为 debugger。
-  PECL 不计台账。
+  111 跳 / 4 失败，Rust 541 / 111 /
+  243，差异 239 全为 debugger
+  （上轮 261）。PECL 不计台账。
 - **对比口径**：php-src .phpt 与本地
   测试 Rust 侧 XDEBUG_MODE=off；
   Xdebug 套件单独真跑。
 - **构建验证在香港 VPS**：本地测试
-  1,241/1,244（A 813/816、B 339/339、
-  小目标 89/89；3 失败与上轮同名单：
-  cli-server 坏地址文案、enchant
-  provider 顺序两环境差异、reflection
-  既有）。VPS 盘剩约 11G/39G。
+  1,241/1,245（A 813/817 含新 e2e
+  round615 通过、B 339/339、小目标
+  89/89；4 失败为 cli-server 文案、
+  enchant provider 顺序两环境差异、
+  reflection 既有、R65 head-size
+  已知抖动）。VPS 盘剩约 8.3G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
   20,879 过 / 375 失败 / 1,511 跳过，
-  Rust 版 20,874 / 380，Rust 独有
-  失败 **10** = 固定名单 7 + arginfo
-  （xdebug 在场）+ pcntl_exec_2 +
-  proc_open_array 已知抖动，与上轮
-  进出全空；oracle 独有 5，
+  Rust 版 20,875 / 379，Rust 独有
+  失败 **9** = 固定名单 7 +
+  pcntl_exec_2 + proc_open_array
+  已知抖动（arginfo 在场差异出
+  名单）；oracle 独有 5，
   双边同失败 370。
-- 下一步：debugger（6,343 行，轮内
-  加 gdb 配合实测 DBGp 断点/单步/
-  变量/eval，与 C oracle 对比），
-  再 event。php-test 更新已取消。
+- 下一步：handler_dbgp.c + gdb 配合
+  实测 DBGp 断点/单步/变量/eval，
+  与 C oracle 对比，再 event。
+  php-test 更新已取消。
 
 ## 已落地
 

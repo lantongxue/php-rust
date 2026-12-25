@@ -64,3 +64,7 @@ pub mod ext_xdebug_tracing_trace_computerized;
 pub mod ext_xdebug_tracing_trace_flamegraph;
 pub mod ext_xdebug_profiler_profiler;
 pub mod ext_xdebug_gcstats_gc_stats;
+pub mod ext_xdebug_debugger_com;
+pub mod ext_xdebug_debugger_debugger;
+pub mod ext_xdebug_debugger_handlers;
+pub mod ext_xdebug_debugger_ip_info;
