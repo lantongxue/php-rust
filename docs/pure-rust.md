@@ -2993,3 +2993,51 @@ ptr/零/cast-literal 接线可开（加 zend-type-core 依赖）；
 或 zend 类型层 safe 化设计（单独成轮、先设计后试点）；
 或复杂 receiver cast 形式（expr as TYPE == 0）。
 standard offset 下一片 3000。
+
+## 第 63 轮（2026-12-25 18:32–21:35 CST）
+先双亲合并 R605+R606（c63cdda，冲突 zend_execute 6 处：
+主线新增 ENTER_CHECK_BIT，内核 vm_set_enter_bit 更新为
+ptr|3 并改测试向量、observer c_bool 内核保留；合并验证
+构建 273 秒、同步拒绝 2 次、冒烟逐字节、offset3000
+双边一致）。JIT 已真启用，opcache 加 zend-type-core
+依赖（Cargo.toml+lock 同步）后 ptr/零/符号/cast 判定
+5 批整批接线 forbid 内核共 4,161 处（accelerator 组
+437、file-cache/persist 529、jit ra/helpers/emit 953、
+zend_jit_ir 1,752、jit 小文件 490）；b3 宏体
+$ret_level 被正则吞 $ 致构建失败 4 处，修为
+value_is_nonzero($ret_level) 并给正则加 $ 排除、本地
+check 后 finish-batch 重验。复杂 receiver cast 形式
+（expr as TYPE == 0）简单子集实测很小（src 14 处，
+多数为 & CONST flag 判定与字面量 bool 转换，正确排除）；
+随即新开 flag-mask 族：zend-type-core 新增泛型内核
+flags_are_clear/flags_any_set（单测 237→238，shim
+re-export 已补），expr & MASK ==/!= 0 接线 6 批约
+3,200 处（zend+standard 约 800、dom/mbstring 299、
+redis 组 704、reflection 组 676、xml 组 273、
+session 组 599）。
+约 20:41 检查点双亲合并 R607–R609 Xdebug chunk 1–3
+（6de04f8，冲突 Cargo.toml/Cargo.lock 取并集、xdebug
+入 workspace members，crate 总数 86→87；合并验证构建
+267 秒、offset3320 首跑 Rust 独有 1 为 crypt_blowfish
+已知名单、如实记录不替换），零落后、领先 691。
+验证：各批 standard offset3040–3520 步进 40 双边一致
+（合并 offset3000/3320），Rust 独有失败 0（除上）；
+冒烟逐字节一致；php -m Rust 74 行（含段标题，71 模块）
+差仅 oracle 缺 apcu/imagick/redis。构建 63–273 秒；
+等锁 b2 1489、b4 1533、b7 1553、b9 109、b12 1345
+秒，其余多 0，未并发；sccache 不开，VPS 剩 16G、
+target 7.8G（留意清理阈值）。
+插曲：b7 应用后服务重启丢锁，树完好、重拿 HELD
+finish-batch 未重复应用；首拿锁 flock 测试竞态假
+FREE、复测 HELD。
+度量（grep -a 出现次数）：unsafe 103,169→104,706、
+extern "C" 100,138→101,680、*mut 541,195→550,551
+（上升为合并 R605–R609 JIT 验收/Xdebug 带入，改造
+本身持平）；forbid crate 11 个，crate 总数 87。
+尚未真正纯 Rust，不假装已纯。
+下一步：约 22:41 CST 检查点合并 R610+（双亲、全 sha、
+xdebug 新文件已在 crates/xdebug）；flag-mask 剩余组
+（phpdbg/pdo/imagick、lexbor/uri、ext 小 crate、
+opcache、xdebug 加依赖后接线）或 zend 类型层 safe 化
+设计（单独成轮、先设计后试点）。standard offset
+下一片 3560。
