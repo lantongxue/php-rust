@@ -3084,3 +3084,50 @@ sha、xdebug 新文件迁入 crates/xdebug 并接线）；
 flag-mask 复杂 receiver 剩余约 2,397 处，或 zend
 类型层 safe 化设计（单独成轮、先设计后试点）。
 standard offset 下一片 3920（近尾，回绕）。
+
+## 第 65 轮（2026-12-26 00:04–02:29 CST）
+8 批 + 合并 + 台账，一批一验证一推送，只推
+refactor/pure-rust。flag-mask 复杂 receiver 扩形态
+（尾随 0 as TYPE、嵌套解引用、索引、cast receiver、
+offset 调用、多行 receiver/mask、0 as ::core::ffi
+前缀类型）：zend 604（de77f36）、standard 255
+（87e5110）、redis/spl 约 308（3640ef9）、opcache
+255（4fdfc4f）、reflection/soap/xdebug/session/main
+等约 313（e2b492c）、ext 小 crate 约 770（ddad996）、
+zend/lexbor-html/fileinfo 323（3a7df0a）、phpdbg/
+mysqlnd/mbstring 等 328（88a5681）。原始 flag 形态
+2,363→352 处（余为更复杂多行/双 mask 等）。
+00:41 检查点主线仍 R609 未合并；R610 于 01:47
+双亲合并 d53b614（冲突仅 src/harness.rs 并集保留
+xdebug use 与 cfg(unix)；新 xdebug 文件迁入
+crates/xdebug 并接线 ptr/zero/cast/plain 141 +
+flag 30；README 纯状态 R610）。合并验证构建 101
+秒、等锁 1,406 秒、冒烟逐字节一致、standard
+offset200 40/40、php -m Rust 76 行（新增 xdebug/
+Xdebug，差仅 oracle 缺 apcu/imagick/redis/xdebug）。
+收尾时主线已推 R611，落后 1、领先 711，下个检查点
+约 03:47 合并 R611+。
+验证：zend-type-core 单测 238；各批 oracle 冒烟
+stdout/stderr 逐字节一致；standard offset3920（24）
+后回绕 0–280 步进 40 双边一致（Rust 独有失败 0）；
+构建 62–243 秒；等锁 b2 440、b3 335、b4 354、
+b6 988、合并 1,406、b7 1,417、b8 342 秒，其余 0，
+未并发；sccache 不开，VPS 剩 12G、target 8.1G
+（留意清理阈值）。
+插曲：b3 验证中服务重启丢锁+loop 被杀，树完好
+（redis/spl 已应用未推送），重拿验证 HELD 后
+finish-batch 重验，未重复应用；首拿锁竞态假
+FREE、复测 HELD。正则教训：TYPE 须允许 :: 前缀，
+否则 0 as ::core::ffi::c_int 整族漏接；多行 join
+须覆盖 mask/op 分行与 .field 续行。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 104,465→105,299、extern "C" 101,455→
+102,286、*mut 548,449→552,907（上升为合并 R610
+Xdebug 带入，改造本身持平）；forbid crate 11 个
+（grep lib.rs 12 含 calendar 文档提及），crate
+总数 87。尚未真正纯 Rust，不假装已纯。
+下一步：约 03:47 CST 检查点合并 R611+（双亲、全
+sha、xdebug 新文件迁入 crates/xdebug 并接线）；
+flag 剩余约 352 处更复杂形态，或 zend 类型层
+safe 化设计（单独成轮、先设计后试点）。
+standard offset 下一片 320。
