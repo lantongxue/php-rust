@@ -5177,7 +5177,7 @@ pub unsafe extern "C" fn dba_open_db4(
         &raw mut (*(*info).path).val as *mut ::core::ffi::c_char,
         &raw mut check_stat,
     );
-    if s == 0 && check_stat.st_size == 0 {
+    if php_zend_type_core::value_is_zero(s) && php_zend_type_core::value_is_zero(check_stat.st_size) {
         (*info).mode = DBA_CREAT;
     }
     type_0 = (if (*info).mode as ::core::ffi::c_uint
@@ -5190,7 +5190,7 @@ pub unsafe extern "C" fn dba_open_db4(
             == DBA_CREAT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         DB_BTREE as ::core::ffi::c_int
-    } else if s != 0 {
+    } else if php_zend_type_core::value_is_nonzero(s) {
         DB_BTREE as ::core::ffi::c_int
     } else {
         DB_UNKNOWN as ::core::ffi::c_int

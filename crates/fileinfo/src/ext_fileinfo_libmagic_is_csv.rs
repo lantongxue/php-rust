@@ -204,11 +204,11 @@ unsafe extern "C" fn eatquote(
         uc = uc.offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh1;
         if c as ::core::ffi::c_int != '"' as i32 {
-            if quote != 0 {
+            if php_zend_type_core::value_is_nonzero(quote) {
                 uc = uc.offset(-1);
                 return uc;
             }
-        } else if quote != 0 {
+        } else if php_zend_type_core::value_is_nonzero(quote) {
             quote = 0 as ::core::ffi::c_int;
         } else {
             quote = 1 as ::core::ffi::c_int;
@@ -263,7 +263,7 @@ pub unsafe extern "C" fn file_is_csv(
     let mut uc: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
     let mut ue: *const ::core::ffi::c_uchar = uc.offset((*b).flen as isize);
     let mut mime: ::core::ffi::c_int = (*ms).flags & MAGIC_MIME;
-    if looks_text == 0 {
+    if php_zend_type_core::value_is_zero(looks_text) {
         return 0 as ::core::ffi::c_int;
     }
     if (*ms).flags & (MAGIC_APPLE | MAGIC_EXTENSION) != 0 as ::core::ffi::c_int {
@@ -275,7 +275,7 @@ pub unsafe extern "C" fn file_is_csv(
     if mime == MAGIC_MIME_ENCODING {
         return 1 as ::core::ffi::c_int;
     }
-    if mime != 0 {
+    if php_zend_type_core::value_is_nonzero(mime) {
         if file_printf(ms, b"text/csv\0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {

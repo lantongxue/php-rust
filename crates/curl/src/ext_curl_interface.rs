@@ -5320,7 +5320,7 @@ pub unsafe extern "C" fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
         b"Age\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut str as *mut ::core::ffi::c_char,
     );
-    if (*d).features != 0 {
+    if php_zend_type_core::value_is_nonzero((*d).features) {
         let mut i: ::core::ffi::c_uint = 0;
         static mut feats: [feat; 30] = [
             feat {
@@ -5511,7 +5511,7 @@ pub unsafe extern "C" fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
             (*d).libz_version,
         );
     }
-    if (*d).iconv_ver_num != 0 {
+    if php_zend_type_core::value_is_nonzero((*d).iconv_ver_num) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"IconV Version\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9009,7 +9009,7 @@ unsafe extern "C" fn _php_curl_setopt(
                 &raw mut tmp_str_3,
             );
             let mut ret_2: zend_result = SUCCESS;
-            if (*str_3).len != 0
+            if php_zend_type_core::value_is_nonzero((*str_3).len)
                 && php_check_open_basedir(
                     &raw mut (*str_3).val as *mut ::core::ffi::c_char,
                 ) != 0
@@ -10673,7 +10673,7 @@ pub unsafe extern "C" fn zif_curl_error(
         return;
     }
     ch = curl_from_obj((*zid).value.obj as *mut zend_object);
-    if (*ch).err.no != 0 {
+    if php_zend_type_core::value_is_nonzero((*ch).err.no) {
         (*ch).err.str_0[CURL_ERROR_SIZE as usize] = 0 as ::core::ffi::c_char;
         if strlen(&raw mut (*ch).err.str_0 as *mut ::core::ffi::c_char) > 0 as size_t {
             let mut _s: *const ::core::ffi::c_char = &raw mut (*ch).err.str_0

@@ -1988,7 +1988,7 @@ unsafe extern "C" fn _php_mcast_join_leave(
     return setsockopt(
         (*sock).bsd_socket as ::core::ffi::c_int,
         level,
-        if join != 0 { MCAST_JOIN_GROUP } else { MCAST_LEAVE_GROUP },
+        if php_zend_type_core::value_is_nonzero(join) { MCAST_JOIN_GROUP } else { MCAST_LEAVE_GROUP },
         &raw mut greq as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         ::core::mem::size_of::<group_req>() as socklen_t,
     );

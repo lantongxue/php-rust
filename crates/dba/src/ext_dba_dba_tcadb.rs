@@ -2432,7 +2432,7 @@ pub unsafe extern "C" fn dba_update_tcadb(
         &raw mut (*val).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*val).len as ::core::ffi::c_int,
     ) as ::core::ffi::c_int;
-    if result != 0 {
+    if php_zend_type_core::value_is_nonzero(result) {
         return SUCCESS;
     }
     php_error_docref(

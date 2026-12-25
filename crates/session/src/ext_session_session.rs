@@ -4725,7 +4725,7 @@ unsafe extern "C" fn bin_to_readable(
     loop {
         let fresh4 = outlen;
         outlen = outlen.wrapping_sub(1);
-        if !(fresh4 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh4)) {
             break;
         }
         if have < nbits as ::core::ffi::c_int {
@@ -5032,7 +5032,7 @@ unsafe extern "C" fn php_session_initialize() -> zend_result {
 }
 unsafe extern "C" fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
     let mut ret: zend_result = FAILURE;
-    if write != 0 {
+    if php_zend_type_core::value_is_nonzero(write) {
         if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
             == IS_REFERENCE
             && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
@@ -6326,7 +6326,7 @@ pub unsafe extern "C" fn ps_srlzr_decode_php_serialize(
         &raw mut ps_globals.http_session_vars,
     );
     zend_string_release_ex(var_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    return (if result as ::core::ffi::c_int != 0 || vallen == 0 {
+    return (if result as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_zero(vallen) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -7243,7 +7243,7 @@ unsafe extern "C" fn php_session_cache_limiter() -> ::core::ffi::c_int {
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if sapi_globals.headers_sent != 0 {
+    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
         php_session_abort();
         php_session_headers_already_sent_error(
             E_WARNING,
@@ -7303,7 +7303,7 @@ unsafe extern "C" fn php_session_send_cookie() -> zend_result {
     };
     let mut date_fmt: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut e_id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if sapi_globals.headers_sent != 0 {
+    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session cookie cannot be sent after headers have already been sent\0"
@@ -7357,11 +7357,11 @@ unsafe extern "C" fn php_session_send_cookie() -> zend_result {
             smart_str_append_long(&raw mut ncookie, ps_globals.cookie_lifetime);
         }
     }
-    if (*ps_globals.cookie_path).len != 0 {
+    if php_zend_type_core::value_is_nonzero((*ps_globals.cookie_path).len) {
         smart_str_appends(&raw mut ncookie, COOKIE_PATH.as_ptr());
         smart_str_append(&raw mut ncookie, ps_globals.cookie_path);
     }
-    if (*ps_globals.cookie_domain).len != 0 {
+    if php_zend_type_core::value_is_nonzero((*ps_globals.cookie_domain).len) {
         smart_str_appends(&raw mut ncookie, COOKIE_DOMAIN.as_ptr());
         smart_str_append(&raw mut ncookie, ps_globals.cookie_domain);
     }
@@ -7374,7 +7374,7 @@ unsafe extern "C" fn php_session_send_cookie() -> zend_result {
     if ps_globals.cookie_httponly {
         smart_str_appends(&raw mut ncookie, COOKIE_HTTPONLY.as_ptr());
     }
-    if (*ps_globals.cookie_samesite).len != 0 {
+    if php_zend_type_core::value_is_nonzero((*ps_globals.cookie_samesite).len) {
         smart_str_appends(&raw mut ncookie, COOKIE_SAMESITE.as_ptr());
         smart_str_append(&raw mut ncookie, ps_globals.cookie_samesite);
     }
@@ -8232,7 +8232,7 @@ pub unsafe extern "C" fn zif_session_set_cookie_params(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if sapi_globals.headers_sent != 0 {
+    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session cookie parameters cannot be changed after headers have already been sent\0"
@@ -8953,7 +8953,7 @@ unsafe extern "C" fn can_session_handler_be_changed() -> bool {
         );
         return false_0 != 0;
     }
-    if sapi_globals.headers_sent != 0 {
+    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session save handler cannot be changed after headers have already been sent\0"
@@ -9908,7 +9908,7 @@ pub unsafe extern "C" fn zif_session_regenerate_id(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if sapi_globals.headers_sent != 0 {
+    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session ID cannot be regenerated after headers have already been sent\0"
@@ -10064,7 +10064,7 @@ pub unsafe extern "C" fn zif_session_regenerate_id(
             loop {
                 let fresh2 = limit;
                 limit = limit - 1;
-                if !(fresh2 != 0
+                if !(php_zend_type_core::value_is_nonzero(fresh2)
                     && (*ps_globals.mod_0)
                         .s_validate_sid
                         .expect(
@@ -10161,7 +10161,7 @@ pub unsafe extern "C" fn zif_session_create_id(
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present(prefix.is_null()) && (*prefix).len != 0 {
+    if php_zend_type_core::ptr_is_present(prefix.is_null()) && php_zend_type_core::value_is_nonzero((*prefix).len) {
         if (*prefix).len > PS_MAX_SID_LENGTH as size_t {
             zend_argument_value_error(
                 1 as uint32_t,
@@ -10194,7 +10194,7 @@ pub unsafe extern "C" fn zif_session_create_id(
         loop {
             let fresh3 = limit;
             limit = limit - 1;
-            if !(fresh3 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh3)) {
                 break;
             }
             new_id = (*ps_globals.mod_0)
@@ -11496,7 +11496,7 @@ unsafe extern "C" fn php_session_rfc1867_callback(
                     value_len = (*data_0).length;
                 }
                 if php_zend_type_core::ptr_is_present((*data_0).name.is_null()) && php_zend_type_core::ptr_is_present((*data_0).value.is_null())
-                    && value_len != 0
+                    && php_zend_type_core::value_is_nonzero(value_len)
                 {
                     let mut name_len: size_t = strlen((*data_0).name);
                     if !ps_globals.use_only_cookies

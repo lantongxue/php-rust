@@ -2465,7 +2465,7 @@ pub unsafe extern "C" fn file_default(
             && file_printf(
                 ms,
                 b"application/%s\0" as *const u8 as *const ::core::ffi::c_char,
-                (if nb != 0 {
+                (if php_zend_type_core::value_is_nonzero(nb) {
                     b"octet-stream\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"x-empty\0" as *const u8 as *const ::core::ffi::c_char
@@ -2587,7 +2587,7 @@ pub unsafe extern "C" fn file_buffer(
                     m,
                 );
             }
-            if m != 0 {
+            if php_zend_type_core::value_is_nonzero(m) {
                 if checkdone(ms, &raw mut rv) != 0 {
                     current_block = 1741198370269048870;
                 } else {
@@ -2612,7 +2612,7 @@ pub unsafe extern "C" fn file_buffer(
                             m,
                         );
                     }
-                    if m != 0 {
+                    if php_zend_type_core::value_is_nonzero(m) {
                         if checkdone(ms, &raw mut rv) != 0 {
                             current_block = 1741198370269048870;
                         } else {
@@ -2637,7 +2637,7 @@ pub unsafe extern "C" fn file_buffer(
                                     m,
                                 );
                             }
-                            if m != 0 {
+                            if php_zend_type_core::value_is_nonzero(m) {
                                 if checkdone(ms, &raw mut rv) != 0 {
                                     current_block = 1741198370269048870;
                                 } else {
@@ -2664,7 +2664,7 @@ pub unsafe extern "C" fn file_buffer(
                                             m,
                                         );
                                     }
-                                    if m != 0 {
+                                    if php_zend_type_core::value_is_nonzero(m) {
                                         if checkdone(ms, &raw mut rv) != 0 {
                                             current_block = 1741198370269048870;
                                         } else {
@@ -2691,7 +2691,7 @@ pub unsafe extern "C" fn file_buffer(
                                                     m,
                                                 );
                                             }
-                                            if m != 0 {
+                                            if php_zend_type_core::value_is_nonzero(m) {
                                                 if checkdone(ms, &raw mut rv) != 0 {
                                                     current_block = 1741198370269048870;
                                                 } else {
@@ -2742,7 +2742,7 @@ pub unsafe extern "C" fn file_buffer(
                                                     match current_block {
                                                         1741198370269048870 => {}
                                                         _ => {
-                                                            if m != 0 {
+                                                            if php_zend_type_core::value_is_nonzero(m) {
                                                                 if checkdone(ms, &raw mut rv) != 0 {
                                                                     current_block = 1741198370269048870;
                                                                 } else {
@@ -2771,7 +2771,7 @@ pub unsafe extern "C" fn file_buffer(
                                                                     m,
                                                                 );
                                                             }
-                                                            if m != 0 {
+                                                            if php_zend_type_core::value_is_nonzero(m) {
                                                                 current_block = 1741198370269048870;
                                                             } else {
                                                                 current_block = 9318044637163074614;
@@ -2830,7 +2830,7 @@ pub unsafe extern "C" fn file_buffer(
     }
     _efree(rbuf as *mut ::core::ffi::c_void);
     buffer_fini(&raw mut b);
-    if rv != 0 {
+    if php_zend_type_core::value_is_nonzero(rv) {
         return rv;
     }
     return m;
@@ -2840,7 +2840,7 @@ pub unsafe extern "C" fn file_reset(
     mut ms: *mut magic_set,
     mut checkloaded: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if checkloaded != 0 && (*ms).mlist[0 as ::core::ffi::c_int as usize].is_null() {
+    if php_zend_type_core::value_is_nonzero(checkloaded) && (*ms).mlist[0 as ::core::ffi::c_int as usize].is_null() {
         file_error(
             ms,
             0 as ::core::ffi::c_int,

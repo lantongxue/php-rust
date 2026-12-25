@@ -488,7 +488,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
         || (*m).type_0 as ::core::ffi::c_int == FILE_USE
         || (*m).type_0 as ::core::ffi::c_int == FILE_OCTAL
     {
-        if (*m)._u._s._flags != 0 {
+        if php_zend_type_core::value_is_nonzero((*m)._u._s._flags) {
             fputc('/' as i32, stderr);
             if (*m)._u._s._flags & STRING_COMPACT_WHITESPACE as uint32_t != 0 {
                 fputc(CHAR_COMPACT_WHITESPACE, stderr);
@@ -530,7 +530,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
                 fputc(CHAR_PSTRING_LENGTH_INCLUDES_ITSELF, stderr);
             }
         }
-        if (*m)._u._s._count != 0 {
+        if php_zend_type_core::value_is_nonzero((*m)._u._s._count) {
             fprintf(
                 stderr,
                 b"/%u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -550,7 +550,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
         } else {
             fputc('?' as i32, stderr);
         }
-        if (*m)._u._mask != 0 {
+        if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
             fprintf(
                 stderr,
                 b"%.8llx\0" as *const u8 as *const ::core::ffi::c_char,

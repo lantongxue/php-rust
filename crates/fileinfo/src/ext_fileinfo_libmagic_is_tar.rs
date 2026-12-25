@@ -285,7 +285,7 @@ pub unsafe extern "C" fn file_is_tar(
     if file_printf(
         ms,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-        (if mime != 0 {
+        (if php_zend_type_core::value_is_nonzero(mime) {
             b"application/x-tar\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             &raw const *(&raw const tartype as *const [::core::ffi::c_char; 32])

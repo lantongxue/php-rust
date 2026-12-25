@@ -1798,7 +1798,7 @@ unsafe extern "C" fn cdf_namecmp(
     loop {
         let fresh1 = l;
         l = l.wrapping_sub(1);
-        if !(fresh1 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh1)) {
             break;
         }
         if *d as ::core::ffi::c_int
@@ -3210,7 +3210,7 @@ pub unsafe extern "C" fn cdf_print_elapsed_time(
     hours = (ts % 24 as cdf_timestamp_t) as ::core::ffi::c_int;
     ts /= 24 as cdf_timestamp_t;
     days = ts as ::core::ffi::c_int;
-    if days != 0 {
+    if php_zend_type_core::value_is_nonzero(days) {
         len
             += ap_php_snprintf(
                 buf.offset(len as isize),
@@ -3222,7 +3222,7 @@ pub unsafe extern "C" fn cdf_print_elapsed_time(
             return len;
         }
     }
-    if days != 0 || hours != 0 {
+    if php_zend_type_core::value_is_nonzero(days) || php_zend_type_core::value_is_nonzero(hours) {
         len
             += ap_php_snprintf(
                 buf.offset(len as isize),

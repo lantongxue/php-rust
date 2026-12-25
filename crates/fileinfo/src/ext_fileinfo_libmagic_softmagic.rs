@@ -2171,9 +2171,9 @@ unsafe extern "C" fn match_0(
                 || (*m).type_0 as ::core::ffi::c_int == FILE_NAME
                 || (*m).type_0 as ::core::ffi::c_int == FILE_USE
                 || (*m).type_0 as ::core::ffi::c_int == FILE_OCTAL)
-                && (text != 0
+                && (php_zend_type_core::value_is_nonzero(text)
                     && (*m)._u._s._flags & FLT as uint32_t == STRING_BINTEST as uint32_t
-                    || text == 0
+                    || php_zend_type_core::value_is_zero(text)
                         && (*m)._u._s._flags & FLT as uint32_t
                             == STRING_TEXTTEST as uint32_t)
                 || (*m).flag as ::core::ffi::c_int & mode != mode
@@ -2233,7 +2233,7 @@ unsafe extern "C" fn match_0(
                             }
                         }
                     }
-                    if flush != 0 {
+                    if php_zend_type_core::value_is_nonzero(flush) {
                         current_block = 16565465828239813723;
                     } else {
                         e = handle_annotation(ms, m, *firstline);
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn match_0(
                         }
                         if *(&raw mut (*m).desc as *mut ::core::ffi::c_char) != 0 {
                             *found_match = 1 as ::core::ffi::c_int;
-                            if print != 0 {
+                            if php_zend_type_core::value_is_nonzero(print) {
                                 *returnval = 1 as ::core::ffi::c_int;
                                 *need_separator = 1 as ::core::ffi::c_int;
                                 *printed_something = 1 as ::core::ffi::c_int;
@@ -2369,7 +2369,7 @@ unsafe extern "C" fn match_0(
                                         }
                                     }
                                     let mut current_block_97: u64;
-                                    match if flush != 0 {
+                                    match if php_zend_type_core::value_is_nonzero(flush) {
                                         1 as ::core::ffi::c_int
                                     } else {
                                         magiccheck(ms, m)
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn match_0(
                                                     if *(&raw mut (*m).desc as *mut ::core::ffi::c_char) != 0 {
                                                         *found_match = 1 as ::core::ffi::c_int;
                                                     }
-                                                    if print != 0
+                                                    if php_zend_type_core::value_is_nonzero(print)
                                                         && *(&raw mut (*m).desc as *mut ::core::ffi::c_char)
                                                             as ::core::ffi::c_int != 0
                                                     {
@@ -3336,7 +3336,7 @@ unsafe extern "C" fn cvt_8(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
-    if (*m)._u._mask != 0 {
+    if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
                 (*p).b = ((*p).b as ::core::ffi::c_int
@@ -3392,7 +3392,7 @@ unsafe extern "C" fn cvt_16(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
-    if (*m)._u._mask != 0 {
+    if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
                 (*p).h = ((*p).h as ::core::ffi::c_int
@@ -3448,7 +3448,7 @@ unsafe extern "C" fn cvt_32(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
-    if (*m)._u._mask != 0 {
+    if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
                 (*p).l &= (*m)._u._mask as uint32_t;
@@ -3492,7 +3492,7 @@ unsafe extern "C" fn cvt_64(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
-    if (*m)._u._mask != 0 {
+    if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
                 (*p).q &= (*m)._u._mask;
@@ -3536,7 +3536,7 @@ unsafe extern "C" fn cvt_float(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
-    if (*m)._u._mask != 0 {
+    if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPADD => {
                 (*p).f += (*m)._u._mask as ::core::ffi::c_float;
@@ -3564,7 +3564,7 @@ unsafe extern "C" fn cvt_double(
     mut p: *mut VALUETYPE,
     mut m: *const magic,
 ) -> ::core::ffi::c_int {
-    if (*m)._u._mask != 0 {
+    if php_zend_type_core::value_is_nonzero((*m)._u._mask) {
         match (*m).mask_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPADD => {
                 (*p).d += (*m)._u._mask as ::core::ffi::c_double;
@@ -3653,7 +3653,7 @@ unsafe extern "C" fn mconvert(
             loop {
                 let fresh14 = len;
                 len = len.wrapping_sub(1);
-                if !(fresh14 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh14)) {
                     break;
                 }
                 let fresh15 = ptr2;
@@ -3945,7 +3945,7 @@ unsafe extern "C" fn mcopy(
                 end = last;
                 lines = linecnt;
                 b = buf;
-                while lines != 0 && b < end
+                while php_zend_type_core::value_is_nonzero(lines) && b < end
                     && {
                         c = b;
                         b = memchr(
@@ -3982,7 +3982,7 @@ unsafe extern "C" fn mcopy(
                     lines = lines.wrapping_sub(1);
                     b = b.offset(1);
                 }
-                if lines != 0 {
+                if php_zend_type_core::value_is_nonzero(lines) {
                     last = end;
                 }
                 (*ms).search.s = buf;
@@ -4104,7 +4104,7 @@ unsafe extern "C" fn do_ops(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if off != 0 {
+    if php_zend_type_core::value_is_nonzero(off) {
         match (*m).in_op as ::core::ffi::c_int & FILE_OPS_MASK {
             FILE_OPAND => {
                 offset = lhs & off;
@@ -4483,7 +4483,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         *hb.offset(0 as ::core::ffi::c_int as isize) as int8_t
                             as intmax_t
                     } else {
@@ -4502,7 +4502,7 @@ unsafe extern "C" fn mget(
                         hb as *const ::core::ffi::c_void,
                         ::core::mem::size_of::<uint16_t>() as size_t,
                     );
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         hs as int16_t as intmax_t
                     } else {
                         hs as intmax_t
@@ -4515,7 +4515,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(0 as ::core::ffi::c_int as isize) as uint16_t
                             as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
                             | *hb.offset(1 as ::core::ffi::c_int as isize) as uint16_t
@@ -4534,7 +4534,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(1 as ::core::ffi::c_int as isize) as uint16_t
                             as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
                             | *hb.offset(0 as ::core::ffi::c_int as isize) as uint16_t
@@ -4558,7 +4558,7 @@ unsafe extern "C" fn mget(
                         hb as *const ::core::ffi::c_void,
                         ::core::mem::size_of::<uint32_t>() as size_t,
                     );
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         hl as int32_t as intmax_t
                     } else {
                         hl as intmax_t
@@ -4571,7 +4571,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(0 as ::core::ffi::c_int as isize) as uint32_t)
                             << 24 as ::core::ffi::c_int
                             | (*hb.offset(1 as ::core::ffi::c_int as isize) as uint32_t)
@@ -4598,7 +4598,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(3 as ::core::ffi::c_int as isize) as uint32_t)
                             << 24 as ::core::ffi::c_int
                             | (*hb.offset(2 as ::core::ffi::c_int as isize) as uint32_t)
@@ -4625,7 +4625,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(1 as ::core::ffi::c_int as isize) as uint32_t)
                             << 24 as ::core::ffi::c_int
                             | (*hb.offset(0 as ::core::ffi::c_int as isize) as uint32_t)
@@ -4652,7 +4652,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(0 as ::core::ffi::c_int as isize) as uint64_t)
                             << 56 as ::core::ffi::c_int
                             | (*hb.offset(1 as ::core::ffi::c_int as isize) as uint64_t)
@@ -4695,7 +4695,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         ((*hb.offset(7 as ::core::ffi::c_int as isize) as uint64_t)
                             << 56 as ::core::ffi::c_int
                             | (*hb.offset(6 as ::core::ffi::c_int as isize) as uint64_t)
@@ -4737,7 +4737,7 @@ unsafe extern "C" fn mget(
                     {
                         return 0 as ::core::ffi::c_int;
                     }
-                    off = if sgn != 0 {
+                    off = if php_zend_type_core::value_is_nonzero(sgn) {
                         strtoull(
                             &raw mut (*p).s as *mut ::core::ffi::c_char,
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
@@ -4782,7 +4782,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (*p).b as int8_t as intmax_t
                     } else {
                         (*p).b as intmax_t
@@ -4803,7 +4803,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (((*p).hs[0 as ::core::ffi::c_int as usize] as uint16_t
                             as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
                             | (*p).hs[1 as ::core::ffi::c_int as usize] as uint16_t
@@ -4830,7 +4830,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (((*p).hs[1 as ::core::ffi::c_int as usize] as uint16_t
                             as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
                             | (*p).hs[0 as ::core::ffi::c_int as usize] as uint16_t
@@ -4857,7 +4857,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (*p).h as int16_t as intmax_t
                     } else {
                         (*p).h as intmax_t
@@ -4888,7 +4888,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         lhs as int32_t as intmax_t
                     } else {
                         lhs as uint32_t as intmax_t
@@ -4919,7 +4919,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         lhs as int32_t as intmax_t
                     } else {
                         lhs as uint32_t as intmax_t
@@ -4940,7 +4940,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (((*p).hl[1 as ::core::ffi::c_int as usize] as uint32_t)
                             << 24 as ::core::ffi::c_int
                             | ((*p).hl[0 as ::core::ffi::c_int as usize] as uint32_t)
@@ -4975,7 +4975,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (*p).l as int32_t as intmax_t
                     } else {
                         (*p).l as intmax_t
@@ -4996,7 +4996,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (((*p).hq[7 as ::core::ffi::c_int as usize] as uint64_t)
                             << 56 as ::core::ffi::c_int
                             | ((*p).hq[6 as ::core::ffi::c_int as usize] as uint64_t)
@@ -5047,7 +5047,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         (((*p).hq[0 as ::core::ffi::c_int as usize] as uint64_t)
                             << 56 as ::core::ffi::c_int
                             | ((*p).hq[1 as ::core::ffi::c_int as usize] as uint64_t)
@@ -5098,7 +5098,7 @@ unsafe extern "C" fn mget(
                     ms,
                     m,
                     &raw mut offset,
-                    if sgn != 0 {
+                    if php_zend_type_core::value_is_nonzero(sgn) {
                         strtoull(
                             &raw mut (*p).s as *mut ::core::ffi::c_char,
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
@@ -5349,7 +5349,7 @@ unsafe extern "C" fn mget(
             rbuf = &raw mut (*m).value.s as *mut ::core::ffi::c_char;
             if *rbuf as ::core::ffi::c_int == '^' as i32 {
                 rbuf = rbuf.offset(1);
-                flip = (flip == 0) as ::core::ffi::c_int;
+                flip = (php_zend_type_core::value_is_zero(flip)) as ::core::ffi::c_int;
             }
             if file_magicfind(ms, rbuf, &raw mut ml) == -(1 as ::core::ffi::c_int) {
                 file_error(
@@ -5403,7 +5403,7 @@ unsafe extern "C" fn mget(
             }
             (*ms).offset = offset;
             (*ms).eoffset = eoffset;
-            return (rv != 0 || *found_match != 0) as ::core::ffi::c_int;
+            return (php_zend_type_core::value_is_nonzero(rv) || *found_match != 0) as ::core::ffi::c_int;
         }
         FILE_NAME => {
             if (*ms).flags & MAGIC_NODESC != 0 {
@@ -5440,7 +5440,7 @@ unsafe extern "C" fn file_strncmp(
     let mut ws: uint32_t = flags
         & (STRING_COMPACT_WHITESPACE | STRING_COMPACT_OPTIONAL_WHITESPACE) as uint32_t;
     let mut eb: *const ::core::ffi::c_uchar = b
-        .offset((if ws != 0 { maxlen } else { len }) as isize);
+        .offset((if php_zend_type_core::value_is_nonzero(ws) { maxlen } else { len }) as isize);
     let mut v: uint64_t = 0;
     v = 0 as uint64_t;
     len = len.wrapping_add(1);
@@ -6227,7 +6227,7 @@ unsafe extern "C" fn print_sep(
     mut ms: *mut magic_set,
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if firstline != 0 {
+    if php_zend_type_core::value_is_nonzero(firstline) {
         return 0 as ::core::ffi::c_int;
     }
     return file_separator(ms);

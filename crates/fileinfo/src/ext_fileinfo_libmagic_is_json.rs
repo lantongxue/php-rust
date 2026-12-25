@@ -418,7 +418,7 @@ unsafe extern "C" fn json_parse_number(
             uc = uc.offset(1);
         }
         if !(uc == ue) {
-            if got != 0
+            if php_zend_type_core::value_is_nonzero(got)
                 && (*uc as ::core::ffi::c_int == 'e' as i32
                     || *uc as ::core::ffi::c_int == 'E' as i32)
             {
@@ -441,7 +441,7 @@ unsafe extern "C" fn json_parse_number(
             }
         }
     }
-    got == 0;
+    php_zend_type_core::value_is_zero(got);
     *ucp = uc;
     return got;
 }
@@ -461,7 +461,7 @@ unsafe extern "C" fn json_parse_const(
     while uc < ue
         && {
             len = len.wrapping_sub(1);
-            len != 0
+            php_zend_type_core::value_is_nonzero(len)
         }
     {
         let fresh2 = uc;
@@ -554,7 +554,7 @@ unsafe extern "C" fn json_parse(
                 t = JSON_NUMBER;
             }
         }
-        if rv != 0 {
+        if php_zend_type_core::value_is_nonzero(rv) {
             let ref mut fresh1 = *st.offset(t as isize);
             *fresh1 = (*fresh1).wrapping_add(1);
         }
@@ -562,7 +562,7 @@ unsafe extern "C" fn json_parse(
     }
     *ucp = uc;
     if lvl == 0 as size_t {
-        if rv == 0 {
+        if php_zend_type_core::value_is_zero(rv) {
             return 0 as ::core::ffi::c_int;
         }
         if uc == ue {
@@ -615,7 +615,7 @@ pub unsafe extern "C" fn file_is_json(
     if mime == MAGIC_MIME_ENCODING {
         return 1 as ::core::ffi::c_int;
     }
-    if mime != 0 {
+    if php_zend_type_core::value_is_nonzero(mime) {
         if file_printf(
             ms,
             b"application/%s\0" as *const u8 as *const ::core::ffi::c_char,

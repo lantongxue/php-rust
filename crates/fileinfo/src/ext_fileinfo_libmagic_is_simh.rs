@@ -305,7 +305,7 @@ pub unsafe extern "C" fn file_is_simh(
     if mime == MAGIC_MIME_ENCODING {
         return 1 as ::core::ffi::c_int;
     }
-    if mime != 0 {
+    if php_zend_type_core::value_is_nonzero(mime) {
         if file_printf(
             ms,
             b"application/SIMH-tape-data\0" as *const u8 as *const ::core::ffi::c_char,

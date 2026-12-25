@@ -3167,7 +3167,7 @@ pub unsafe extern "C" fn zif_finfo_file(
         return;
     }
     let mut old_options: ::core::ffi::c_int = magic_getflags(magic as magic_t);
-    if options != 0 {
+    if php_zend_type_core::value_is_nonzero(options) {
         magic_setflags(magic as magic_t, options as ::core::ffi::c_int);
     }
     let mut ret_val: *const ::core::ffi::c_char = php_fileinfo_from_path(
@@ -3175,7 +3175,7 @@ pub unsafe extern "C" fn zif_finfo_file(
         path,
         context,
     );
-    if options != 0 {
+    if php_zend_type_core::value_is_nonzero(options) {
         magic_setflags(magic as magic_t, old_options);
     }
     if php_zend_type_core::ptr_is_absent(ret_val.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -3251,7 +3251,7 @@ pub unsafe extern "C" fn zif_finfo_buffer(
     ))
         .magic;
     let mut old_options: ::core::ffi::c_int = magic_getflags(magic as magic_t);
-    if options != 0 {
+    if php_zend_type_core::value_is_nonzero(options) {
         magic_setflags(magic as magic_t, options as ::core::ffi::c_int);
     }
     let mut ret_val: *const ::core::ffi::c_char = magic_buffer(
@@ -3259,7 +3259,7 @@ pub unsafe extern "C" fn zif_finfo_buffer(
         &raw mut (*buffer).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*buffer).len,
     );
-    if options != 0 {
+    if php_zend_type_core::value_is_nonzero(options) {
         magic_setflags(magic as magic_t, old_options);
     }
     if php_zend_type_core::ptr_is_absent(ret_val.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {

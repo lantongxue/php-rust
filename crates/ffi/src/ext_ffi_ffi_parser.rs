@@ -13391,7 +13391,7 @@ unsafe extern "C" fn parse_cast_expression(
         do_cast = 1 as ::core::ffi::c_int;
     }
     sym = parse_unary_expression(sym, val);
-    if do_cast != 0 {
+    if php_zend_type_core::value_is_nonzero(do_cast) {
         zend_ffi_expr_cast(val, &raw mut dcl);
     }
     return sym;

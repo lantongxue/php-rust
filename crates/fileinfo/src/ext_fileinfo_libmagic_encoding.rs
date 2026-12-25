@@ -1173,9 +1173,9 @@ pub unsafe extern "C" fn file_looks_utf8(
         }
         i = i.wrapping_add(1);
     }
-    return if ctrl != 0 {
+    return if php_zend_type_core::value_is_nonzero(ctrl) {
         0 as ::core::ffi::c_int
-    } else if gotone != 0 {
+    } else if php_zend_type_core::value_is_nonzero(gotone) {
         2 as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1264,7 +1264,7 @@ unsafe extern "C" fn looks_ucs16(
     i = 2 as size_t;
     while i.wrapping_add(1 as size_t) < nbytes {
         let mut uc: uint32_t = 0;
-        if bigend != 0 {
+        if php_zend_type_core::value_is_nonzero(bigend) {
             uc = (*bf.offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t
                 | (*bf.offset(i as isize) as file_unichar_t) << 8 as ::core::ffi::c_int)
                 as uint32_t;
@@ -1282,7 +1282,7 @@ unsafe extern "C" fn looks_ucs16(
                 }
             }
         }
-        if hi != 0 {
+        if php_zend_type_core::value_is_nonzero(hi) {
             if !(uc >= 0xdc00 as uint32_t && uc <= 0xdfff as uint32_t) {
                 return 0 as ::core::ffi::c_int;
             }
@@ -1348,7 +1348,7 @@ unsafe extern "C" fn looks_ucs32(
     *ulen = 0 as size_t;
     i = 4 as size_t;
     while i.wrapping_add(3 as size_t) < nbytes {
-        if bigend != 0 {
+        if php_zend_type_core::value_is_nonzero(bigend) {
             let fresh4 = *ulen;
             *ulen = (*ulen).wrapping_add(1);
             *ubf.offset(fresh4 as isize) = *bf

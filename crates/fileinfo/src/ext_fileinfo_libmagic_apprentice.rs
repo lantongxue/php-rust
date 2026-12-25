@@ -2069,7 +2069,7 @@ unsafe extern "C" fn get_type(
 ) -> ::core::ffi::c_int {
     let mut p: *const type_tbl_s = ::core::ptr::null::<type_tbl_s>();
     p = tbl;
-    while (*p).len != 0 {
+    while php_zend_type_core::value_is_nonzero((*p).len) {
         if strncmp(l, &raw const (*p).name as *const ::core::ffi::c_char, (*p).len)
             == 0 as ::core::ffi::c_int
         {
@@ -2176,12 +2176,12 @@ unsafe extern "C" fn get_standard_integer_type(
 unsafe extern "C" fn init_file_tables() {
     static mut done: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut p: *const type_tbl_s = ::core::ptr::null::<type_tbl_s>();
-    if done != 0 {
+    if php_zend_type_core::value_is_nonzero(done) {
         return;
     }
     done += 1;
     p = &raw const type_tbl as *const type_tbl_s;
-    while (*p).len != 0 {
+    while php_zend_type_core::value_is_nonzero((*p).len) {
         file_names[(*p).type_0 as usize] = &raw const (*p).name
             as *const ::core::ffi::c_char;
         file_formats[(*p).type_0 as usize] = (*p).format;
@@ -3868,7 +3868,7 @@ unsafe extern "C" fn apprentice_load(
     }
     match current_block {
         17184638872671510253 => {
-            if !(errs != 0) {
+            if !(php_zend_type_core::value_is_nonzero(errs)) {
                 j = 0 as uint32_t;
                 while j < MAGIC_SETS as uint32_t {
                     i = 0 as uint32_t;
@@ -3927,7 +3927,7 @@ unsafe extern "C" fn apprentice_load(
         magic_entry_free(mset[j as usize].me, mset[j as usize].count);
         j = j.wrapping_add(1);
     }
-    if errs != 0 {
+    if php_zend_type_core::value_is_nonzero(errs) {
         apprentice_unmap(map);
         return ::core::ptr::null_mut::<magic_map>();
     }
@@ -4162,7 +4162,7 @@ unsafe extern "C" fn get_cond(
     };
     let mut p: *const cond_tbl_s = ::core::ptr::null::<cond_tbl_s>();
     p = &raw const cond_tbl as *const cond_tbl_s as *const cond_tbl_s;
-    while (*p).len != 0 {
+    while php_zend_type_core::value_is_nonzero((*p).len) {
         if strncmp(l, &raw const (*p).name as *const ::core::ffi::c_char, (*p).len)
             == 0 as ::core::ffi::c_int
             && *(*__ctype_b_loc())
@@ -4314,7 +4314,7 @@ unsafe extern "C" fn parse_string_modifier(
         }
         match *l as ::core::ffi::c_int {
             48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
-                if have_range != 0 && (*ms).flags & MAGIC_CHECK != 0 {
+                if php_zend_type_core::value_is_nonzero(have_range) && (*ms).flags & MAGIC_CHECK != 0 {
                     file_magwarn(
                         ms,
                         b"multiple ranges\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5257,7 +5257,7 @@ unsafe extern "C" fn parse_extra(
         .offset(off as isize);
     if *buf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '\0' as i32
     {
-        len_0 = if nt != 0 { strlen(buf) } else { len_0 };
+        len_0 = if php_zend_type_core::value_is_nonzero(nt) { strlen(buf) } else { len_0 };
         file_magwarn(
             ms,
             b"Current entry already has a %s type `%.*s', new type `%s'\0" as *const u8
@@ -5301,7 +5301,7 @@ unsafe extern "C" fn parse_extra(
         *buf.offset(fresh35 as isize) = *fresh34;
     }
     if i == len_0 && *l as ::core::ffi::c_int != 0 {
-        if nt != 0 {
+        if php_zend_type_core::value_is_nonzero(nt) {
             *buf.offset(len_0.wrapping_sub(1 as size_t) as isize) = '\0' as i32
                 as ::core::ffi::c_char;
         }
@@ -5332,7 +5332,7 @@ unsafe extern "C" fn parse_extra(
                 *l as ::core::ffi::c_int,
             );
         }
-        if nt != 0 {
+        if php_zend_type_core::value_is_nonzero(nt) {
             *buf.offset(i as isize) = '\0' as i32 as ::core::ffi::c_char;
         }
     }
@@ -5607,7 +5607,7 @@ unsafe extern "C" fn check_format_type(
                 if cnt > 5 as size_t || len_0 > 1024 as size_t {
                     current_block = 1310229955249637277;
                 } else {
-                    if quad != 0 {
+                    if php_zend_type_core::value_is_nonzero(quad) {
                         let fresh11 = ptr;
                         ptr = ptr.offset(1);
                         if *fresh11 as ::core::ffi::c_int != 'l' as i32 {
@@ -5918,7 +5918,7 @@ unsafe extern "C" fn getvalue(
                         );
                     }
                 }
-                if x != 0 && y != 0 {
+                if php_zend_type_core::value_is_nonzero(x) && php_zend_type_core::value_is_nonzero(y) {
                     file_magwarn(
                         ms,
                         b"Overflow for numeric type `%s' value %#lx\0" as *const u8
@@ -6000,7 +6000,7 @@ unsafe extern "C" fn getstr(
             c = *fresh18 as ::core::ffi::c_int;
             match c {
                 0 => {
-                    if warn != 0 {
+                    if php_zend_type_core::value_is_nonzero(warn) {
                         file_magwarn(
                             ms,
                             b"incomplete escape\0" as *const u8
@@ -6013,7 +6013,7 @@ unsafe extern "C" fn getstr(
                 }
                 46 => {
                     if (*m).type_0 as ::core::ffi::c_int == FILE_REGEX
-                        && bracket_nesting == 0 as size_t && warn != 0
+                        && bracket_nesting == 0 as size_t && php_zend_type_core::value_is_nonzero(warn)
                     {
                         file_magwarn(
                             ms,
@@ -6124,7 +6124,7 @@ unsafe extern "C" fn getstr(
             }
             match current_block {
                 8192987693655279822 => {
-                    if warn != 0 {
+                    if php_zend_type_core::value_is_nonzero(warn) {
                         file_magwarn(
                             ms,
                             b"escaped tab found, use \\\\t instead\0" as *const u8
@@ -6138,7 +6138,7 @@ unsafe extern "C" fn getstr(
             }
             match current_block {
                 10570526515280057283 => {
-                    if warn != 0 {
+                    if php_zend_type_core::value_is_nonzero(warn) {
                         if *(*__ctype_b_loc())
                             .offset(
                                 c as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
@@ -6588,7 +6588,7 @@ unsafe extern "C" fn apprentice_map(
             match current_block {
                 15634194180160433553 => {}
                 _ => {
-                    if needsbyteswap != 0 {
+                    if php_zend_type_core::value_is_nonzero(needsbyteswap) {
                         version = swap4(*ptr.offset(1 as ::core::ffi::c_int as isize));
                     } else {
                         version = *ptr.offset(1 as ::core::ffi::c_int as isize);
@@ -6605,7 +6605,7 @@ unsafe extern "C" fn apprentice_map(
                             version,
                         );
                     } else {
-                        if needsbyteswap != 0 && php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
+                        if php_zend_type_core::value_is_nonzero(needsbyteswap) && php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
                             (*map).p = if 0 != 0 {
                                 if ::core::mem::size_of::<
                                     [[::core::ffi::c_uchar; 1024]; 10113],
@@ -6826,7 +6826,7 @@ unsafe extern "C" fn apprentice_map(
                                 nentries = 0 as uint32_t;
                                 i = 0 as size_t;
                                 while i < MAGIC_SETS as size_t {
-                                    if needsbyteswap != 0 {
+                                    if php_zend_type_core::value_is_nonzero(needsbyteswap) {
                                         (*map).nmagic[i as usize] = swap4(
                                             *ptr.offset(i.wrapping_add(2 as size_t) as isize),
                                         );
@@ -6855,7 +6855,7 @@ unsafe extern "C" fn apprentice_map(
                                         nentries.wrapping_add(1 as uint32_t),
                                     );
                                 } else {
-                                    if needsbyteswap != 0 {
+                                    if php_zend_type_core::value_is_nonzero(needsbyteswap) {
                                         i = 0 as size_t;
                                         while i < MAGIC_SETS as size_t {
                                             byteswap(
@@ -7022,7 +7022,7 @@ unsafe extern "C" fn mkdbname(
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if strip != 0 {
+    if php_zend_type_core::value_is_nonzero(strip) {
         p = strrchr(fn_0, '/' as i32);
         if php_zend_type_core::ptr_is_present(p.is_null()) {
             p = p.offset(1);

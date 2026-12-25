@@ -331,7 +331,7 @@ unsafe extern "C" fn getlength(
     if (*p).wrapping_add(digits as size_t) >= l {
         return DER_BAD;
     }
-    if is_onebyte_result != 0 {
+    if php_zend_type_core::value_is_nonzero(is_onebyte_result) {
         return digits as uint32_t;
     }
     len = 0 as size_t;
@@ -430,7 +430,7 @@ pub unsafe extern "C" fn der_offs(
 ) -> ::core::ffi::c_int {
     let mut b: *const uint8_t = (*ms).search.s as uintptr_t as *const uint8_t;
     let mut offs: size_t = 0 as size_t;
-    let mut len: size_t = if (*ms).search.s_len != 0 {
+    let mut len: size_t = if php_zend_type_core::value_is_nonzero((*ms).search.s_len) {
         (*ms).search.s_len
     } else {
         nbytes

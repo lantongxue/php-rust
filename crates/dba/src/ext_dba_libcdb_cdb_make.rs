@@ -1672,7 +1672,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         loop {
             let fresh0 = i;
             i = i - 1;
-            if !(fresh0 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh0)) {
                 break;
             }
             (*c).count[(255 as uint32 & (*x).hp[i as usize].h) as usize] = (*c)
@@ -1722,7 +1722,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         loop {
             let fresh1 = i;
             i = i - 1;
-            if !(fresh1 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh1)) {
                 break;
             }
             (*c).start[(255 as uint32 & (*x).hp[i as usize].h) as usize] = (*c)

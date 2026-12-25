@@ -1634,7 +1634,7 @@ unsafe extern "C" fn init_ancillary_registry() {
     );
 }
 unsafe extern "C" fn destroy_ancillary_registry() {
-    if ancillary_registry.initialized != 0 {
+    if php_zend_type_core::value_is_nonzero(ancillary_registry.initialized) {
         zend_hash_destroy(&raw mut ancillary_registry.ht);
         ancillary_registry.initialized = 0 as ::core::ffi::c_int;
     }
@@ -1651,7 +1651,7 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
     let mut entry: *mut ancillary_reg_entry = ::core::ptr::null_mut::<
         ancillary_reg_entry,
     >();
-    if ancillary_registry.initialized == 0 {
+    if php_zend_type_core::value_is_zero(ancillary_registry.initialized) {
         init_ancillary_registry();
     }
     entry = zend_hash_str_find_ptr(
@@ -1728,7 +1728,7 @@ pub unsafe extern "C" fn zif_socket_sendmsg(
         &raw mut allocations,
         &raw mut err,
     ) as *mut msghdr;
-    if err.has_error != 0 {
+    if php_zend_type_core::value_is_nonzero(err.has_error) {
         err_msg_dispose(&raw mut err);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -1823,7 +1823,7 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
         &raw mut allocations,
         &raw mut err,
     ) as *mut msghdr;
-    if err.has_error != 0 {
+    if php_zend_type_core::value_is_nonzero(err.has_error) {
         err_msg_dispose(&raw mut err);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -1870,7 +1870,7 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
         );
         msghdr = ::core::ptr::null_mut::<msghdr>();
         zval_ptr_dtor(zmsg as *mut zval);
-        if err.has_error == 0 {
+        if php_zend_type_core::value_is_zero(err.has_error) {
             let mut _z1: *mut zval = zmsg;
             let mut _z2: *const zval = zres;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -2044,7 +2044,7 @@ pub unsafe extern "C" fn php_do_setsockopt_ipv6_rfc3542(
                 &raw mut allocations,
                 &raw mut err,
             );
-            if err.has_error != 0 {
+            if php_zend_type_core::value_is_nonzero(err.has_error) {
                 err_msg_dispose(&raw mut err);
                 return FAILURE as ::core::ffi::c_int;
             }
@@ -2152,7 +2152,7 @@ pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
             &raw mut err,
             &raw mut tmp,
         );
-        if err.has_error != 0 {
+        if php_zend_type_core::value_is_nonzero(err.has_error) {
             err_msg_dispose(&raw mut err);
             res = -(1 as ::core::ffi::c_int);
         } else {

@@ -2184,7 +2184,7 @@ unsafe extern "C" fn file_or_stream(
             }
         }
         _efree(buf as *mut ::core::ffi::c_void);
-        if no_in_stream != 0 && php_zend_type_core::ptr_is_present(stream.is_null()) {
+        if php_zend_type_core::value_is_nonzero(no_in_stream) && php_zend_type_core::ptr_is_present(stream.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
         }
     }

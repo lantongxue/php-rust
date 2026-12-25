@@ -2074,7 +2074,7 @@ pub unsafe extern "C" fn dba_open_cdb(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<dba_cdb>() as size_t,
     );
-    if make != 0 {
+    if php_zend_type_core::value_is_nonzero(make) {
         cdb_make_start(&raw mut (*cdb).m, file);
     } else {
         cdb_init(&raw mut (*cdb).c, file);
@@ -2087,7 +2087,7 @@ pub unsafe extern "C" fn dba_open_cdb(
 #[no_mangle]
 pub unsafe extern "C" fn dba_close_cdb(mut info: *mut dba_info) {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
-    if (*cdb).make != 0 {
+    if php_zend_type_core::value_is_nonzero((*cdb).make) {
         cdb_make_finish(&raw mut (*cdb).m);
     } else {
         cdb_free(&raw mut (*cdb).c);
@@ -2107,7 +2107,7 @@ pub unsafe extern "C" fn dba_fetch_cdb(
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
     let mut fetched_val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut len: ::core::ffi::c_uint = 0;
-    if (*cdb).make != 0 {
+    if php_zend_type_core::value_is_nonzero((*cdb).make) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     if cdb_find(
@@ -2119,7 +2119,7 @@ pub unsafe extern "C" fn dba_fetch_cdb(
         loop {
             let fresh0 = skip;
             skip = skip - 1;
-            if !(fresh0 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh0)) {
                 break;
             }
             if cdb_findnext(
@@ -2156,10 +2156,10 @@ pub unsafe extern "C" fn dba_update_cdb(
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
-    if (*cdb).make == 0 {
+    if php_zend_type_core::value_is_zero((*cdb).make) {
         return FAILURE;
     }
-    if mode == 0 {
+    if php_zend_type_core::value_is_zero(mode) {
         return FAILURE;
     }
     if cdb_make_add(
@@ -2180,7 +2180,7 @@ pub unsafe extern "C" fn dba_exists_cdb(
     mut key: *mut zend_string,
 ) -> zend_result {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
-    if (*cdb).make != 0 {
+    if php_zend_type_core::value_is_nonzero((*cdb).make) {
         return FAILURE;
     }
     if cdb_find(
@@ -2216,7 +2216,7 @@ pub unsafe extern "C" fn dba_firstkey_cdb(mut info: *mut dba_info) -> *mut zend_
     let mut dlen: uint32 = 0;
     let mut buf: [::core::ffi::c_char; 8] = [0; 8];
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (*cdb).make != 0 {
+    if php_zend_type_core::value_is_nonzero((*cdb).make) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     (*cdb).eod = -(1 as ::core::ffi::c_int) as uint32;
@@ -2285,7 +2285,7 @@ pub unsafe extern "C" fn dba_nextkey_cdb(mut info: *mut dba_info) -> *mut zend_s
     let mut dlen: uint32 = 0;
     let mut buf: [::core::ffi::c_char; 8] = [0; 8];
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (*cdb).make != 0 {
+    if php_zend_type_core::value_is_nonzero((*cdb).make) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     if (*cdb).pos >= (*cdb).eod {

@@ -2024,13 +2024,13 @@ pub unsafe extern "C" fn dba_open_lmdb(
         flags |= MDB_RDONLY;
     }
     rc = mdb_env_create(&raw mut env);
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         *error = mdb_strerror(rc);
         return FAILURE;
     }
     if map_size > 0 as zend_long {
         rc = mdb_env_set_mapsize(env, map_size as size_t);
-        if rc != 0 {
+        if php_zend_type_core::value_is_nonzero(rc) {
             *error = mdb_strerror(rc);
             return FAILURE;
         }
@@ -2041,7 +2041,7 @@ pub unsafe extern "C" fn dba_open_lmdb(
         flags as ::core::ffi::c_uint,
         mode as mdb_mode_t,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         mdb_env_close(env);
         *error = mdb_strerror(rc);
         return FAILURE;
@@ -2052,7 +2052,7 @@ pub unsafe extern "C" fn dba_open_lmdb(
         MDB_RDONLY as ::core::ffi::c_uint,
         &raw mut txn,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         mdb_env_close(env);
         *error = mdb_strerror(rc);
         return FAILURE;
@@ -2146,7 +2146,7 @@ pub unsafe extern "C" fn dba_open_lmdb(
         0 as ::core::ffi::c_uint,
         &raw mut (*((*info).dbf as *mut php_lmdb_info)).dbi,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         mdb_env_close(env);
         if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
             free((*info).dbf);
@@ -2202,7 +2202,7 @@ pub unsafe extern "C" fn dba_fetch_lmdb(
             &raw mut (*((*info).dbf as *mut php_lmdb_info)).txn,
         );
     }
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2220,7 +2220,7 @@ pub unsafe extern "C" fn dba_fetch_lmdb(
         &raw mut k,
         &raw mut v,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         if MDB_NOTFOUND != rc {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2268,7 +2268,7 @@ pub unsafe extern "C" fn dba_update_lmdb(
         0 as ::core::ffi::c_uint,
         &raw mut (*((*info).dbf as *mut php_lmdb_info)).txn,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2294,7 +2294,7 @@ pub unsafe extern "C" fn dba_update_lmdb(
             0 as ::core::ffi::c_int
         }) as ::core::ffi::c_uint,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         if MDB_KEYEXIST != rc {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn dba_update_lmdb(
         return FAILURE;
     }
     rc = mdb_txn_commit((*((*info).dbf as *mut php_lmdb_info)).txn);
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn dba_exists_lmdb(
             &raw mut (*((*info).dbf as *mut php_lmdb_info)).txn,
         );
     }
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2361,7 +2361,7 @@ pub unsafe extern "C" fn dba_exists_lmdb(
         &raw mut k,
         &raw mut v,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         if MDB_NOTFOUND != rc {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2396,7 +2396,7 @@ pub unsafe extern "C" fn dba_delete_lmdb(
         0 as ::core::ffi::c_uint,
         &raw mut (*((*info).dbf as *mut php_lmdb_info)).txn,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2414,9 +2414,9 @@ pub unsafe extern "C" fn dba_delete_lmdb(
         &raw mut k,
         ::core::ptr::null_mut::<MDB_val>(),
     );
-    if rc == 0 {
+    if php_zend_type_core::value_is_zero(rc) {
         rc = mdb_txn_commit((*((*info).dbf as *mut php_lmdb_info)).txn);
-        if rc != 0 {
+        if php_zend_type_core::value_is_nonzero(rc) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2455,7 +2455,7 @@ pub unsafe extern "C" fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend
         MDB_RDONLY as ::core::ffi::c_uint,
         &raw mut (*((*info).dbf as *mut php_lmdb_info)).txn,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2469,7 +2469,7 @@ pub unsafe extern "C" fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend
         (*((*info).dbf as *mut php_lmdb_info)).dbi,
         &raw mut (*((*info).dbf as *mut php_lmdb_info)).cur,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2485,7 +2485,7 @@ pub unsafe extern "C" fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend
         &raw mut v,
         MDB_FIRST,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
         mdb_cursor_close((*((*info).dbf as *mut php_lmdb_info)).cur);
         let ref mut fresh2 = (*((*info).dbf as *mut php_lmdb_info)).cur;
@@ -2523,7 +2523,7 @@ pub unsafe extern "C" fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_
     };
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     rc = mdb_txn_renew((*((*info).dbf as *mut php_lmdb_info)).txn);
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2538,7 +2538,7 @@ pub unsafe extern "C" fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_
         &raw mut v,
         MDB_NEXT,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
         mdb_cursor_close((*((*info).dbf as *mut php_lmdb_info)).cur);
         let ref mut fresh3 = (*((*info).dbf as *mut php_lmdb_info)).cur;
@@ -2574,7 +2574,7 @@ pub unsafe extern "C" fn dba_sync_lmdb(mut info: *mut dba_info) -> zend_result {
         (*((*info).dbf as *mut php_lmdb_info)).env,
         1 as ::core::ffi::c_int,
     );
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,

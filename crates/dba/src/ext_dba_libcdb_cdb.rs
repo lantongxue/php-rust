@@ -1436,7 +1436,7 @@ pub unsafe extern "C" fn cdb_hash(
     loop {
         let fresh0 = len;
         len = len.wrapping_sub(1);
-        if !(fresh0 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
         let fresh1 = b;
@@ -1499,7 +1499,7 @@ pub unsafe extern "C" fn cdb_findnext(
     let mut buf: [::core::ffi::c_char; 8] = [0; 8];
     let mut pos: uint32 = 0;
     let mut u: uint32 = 0;
-    if (*c).loop_0 == 0 {
+    if php_zend_type_core::value_is_zero((*c).loop_0) {
         u = cdb_hash(key, len);
         if cdb_read(
             c,
@@ -1515,7 +1515,7 @@ pub unsafe extern "C" fn cdb_findnext(
                 .offset(4 as ::core::ffi::c_int as isize),
             &raw mut (*c).hslots,
         );
-        if (*c).hslots == 0 {
+        if php_zend_type_core::value_is_zero((*c).hslots) {
             return 0 as ::core::ffi::c_int;
         }
         uint32_unpack(&raw mut buf as *mut ::core::ffi::c_char, &raw mut (*c).hpos);
@@ -1540,7 +1540,7 @@ pub unsafe extern "C" fn cdb_findnext(
                 .offset(4 as ::core::ffi::c_int as isize),
             &raw mut pos,
         );
-        if pos == 0 {
+        if php_zend_type_core::value_is_zero(pos) {
             return 0 as ::core::ffi::c_int;
         }
         (*c).loop_0 = (*c).loop_0.wrapping_add(1 as uint32);

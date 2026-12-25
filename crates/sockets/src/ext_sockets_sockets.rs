@@ -3649,7 +3649,7 @@ unsafe extern "C" fn php_accept_connect(
     mut la_len: *mut socklen_t,
 ) -> bool {
     let mut flags: ::core::ffi::c_int = SOCK_CLOEXEC as ::core::ffi::c_int;
-    if (*in_sock).blocking == 0 {
+    if php_zend_type_core::value_is_zero((*in_sock).blocking) {
         flags |= SOCK_NONBLOCK as ::core::ffi::c_int;
     }
     (*out_sock).bsd_socket = accept4(
@@ -3707,7 +3707,7 @@ unsafe extern "C" fn php_read(
             n = n.wrapping_add(1);
         } else if m == 0 as ::core::ffi::c_int {
             no_read += 1;
-            if nonblock != 0 && no_read >= 2 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonzero(nonblock) && no_read >= 2 as ::core::ffi::c_int {
                 return n as ::core::ffi::c_int;
             }
             if no_read > 200 as ::core::ffi::c_int {
@@ -4354,7 +4354,7 @@ pub unsafe extern "C" fn zif_socket_select(
             max_set_count = retval;
         }
     }
-    if max_set_count == 0 {
+    if php_zend_type_core::value_is_zero(max_set_count) {
         zend_value_error(
             b"socket_select(): At least one array argument must be passed\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5646,7 +5646,7 @@ pub unsafe extern "C" fn zif_socket_read(
         zend_string_efree(tmpbuf as *mut zend_string);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
-    } else if retval == 0 {
+    } else if php_zend_type_core::value_is_zero(retval) {
         zend_string_efree(tmpbuf as *mut zend_string);
         let mut __z_2: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
@@ -10263,7 +10263,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                     }
                     7395669587066523538 => {
                         let mut cbpf_val: zend_long = zval_get_long(arg4);
-                        if cbpf_val == 0 {
+                        if php_zend_type_core::value_is_zero(cbpf_val) {
                             ov = 1 as ::core::ffi::c_int;
                             optlen = ::core::mem::size_of::<::core::ffi::c_int>()
                                 as ::core::ffi::c_int;
@@ -10537,7 +10537,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                     }
                     7395669587066523538 => {
                         let mut cbpf_val: zend_long = zval_get_long(arg4);
-                        if cbpf_val == 0 {
+                        if php_zend_type_core::value_is_zero(cbpf_val) {
                             ov = 1 as ::core::ffi::c_int;
                             optlen = ::core::mem::size_of::<::core::ffi::c_int>()
                                 as ::core::ffi::c_int;
@@ -10811,7 +10811,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                     }
                     7395669587066523538 => {
                         let mut cbpf_val: zend_long = zval_get_long(arg4);
-                        if cbpf_val == 0 {
+                        if php_zend_type_core::value_is_zero(cbpf_val) {
                             ov = 1 as ::core::ffi::c_int;
                             optlen = ::core::mem::size_of::<::core::ffi::c_int>()
                                 as ::core::ffi::c_int;
@@ -11085,7 +11085,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                     }
                     7395669587066523538 => {
                         let mut cbpf_val: zend_long = zval_get_long(arg4);
-                        if cbpf_val == 0 {
+                        if php_zend_type_core::value_is_zero(cbpf_val) {
                             ov = 1 as ::core::ffi::c_int;
                             optlen = ::core::mem::size_of::<::core::ffi::c_int>()
                                 as ::core::ffi::c_int;
@@ -11359,7 +11359,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                     }
                     7395669587066523538 => {
                         let mut cbpf_val: zend_long = zval_get_long(arg4);
-                        if cbpf_val == 0 {
+                        if php_zend_type_core::value_is_zero(cbpf_val) {
                             ov = 1 as ::core::ffi::c_int;
                             optlen = ::core::mem::size_of::<::core::ffi::c_int>()
                                 as ::core::ffi::c_int;
@@ -12674,7 +12674,7 @@ pub unsafe extern "C" fn zif_socket_export_stream(
     }
     stream_data = (*stream).abstract_0 as *mut php_netstream_data_t;
     (*stream_data).socket = (*socket_0).bsd_socket as php_socket_t;
-    (*stream_data).is_blocked = (*socket_0).blocking != 0;
+    (*stream_data).is_blocked = php_zend_type_core::value_is_nonzero((*socket_0).blocking);
     (*stream_data).timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
     (*stream_data).timeout.tv_usec = 0 as __suseconds_t;
     let mut __z_0: *mut zval = &raw mut (*socket_0).zstream;

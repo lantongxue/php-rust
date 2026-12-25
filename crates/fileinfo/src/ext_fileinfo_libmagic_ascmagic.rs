@@ -553,18 +553,18 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                     i = 0 as size_t;
                     while i < ulen {
                         if *ubuf.offset(i as isize) == '\n' as i32 as file_unichar_t {
-                            if seen_cr != 0 {
+                            if php_zend_type_core::value_is_nonzero(seen_cr) {
                                 n_crlf = n_crlf.wrapping_add(1);
                             } else {
                                 n_lf = n_lf.wrapping_add(1);
                             }
                             last_line_end = i;
-                        } else if seen_cr != 0 {
+                        } else if php_zend_type_core::value_is_nonzero(seen_cr) {
                             n_cr = n_cr.wrapping_add(1);
                         }
                         seen_cr = (*ubuf.offset(i as isize)
                             == '\r' as i32 as file_unichar_t) as ::core::ffi::c_int;
-                        if seen_cr != 0 {
+                        if php_zend_type_core::value_is_nonzero(seen_cr) {
                             last_line_end = i;
                         }
                         if *ubuf.offset(i as isize) == 0x85 as file_unichar_t {
@@ -594,13 +594,13 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                         rv = 0 as ::core::ffi::c_int;
                     } else {
                         len = file_printedlen(ms);
-                        if mime != 0 {
+                        if php_zend_type_core::value_is_nonzero(mime) {
                             if mime & MAGIC_MIME_TYPE != 0 as ::core::ffi::c_int {
-                                if len != 0 {
+                                if php_zend_type_core::value_is_nonzero(len) {
                                     if (*ms).flags & MAGIC_CONTINUE == 0 as ::core::ffi::c_int {
                                         rv = 1 as ::core::ffi::c_int;
                                         current_block = 898516265783063357;
-                                    } else if need_separator != 0
+                                    } else if php_zend_type_core::value_is_nonzero(need_separator)
                                         && file_separator(ms) == -(1 as ::core::ffi::c_int)
                                     {
                                         current_block = 898516265783063357;
@@ -628,7 +628,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                 current_block = 4488496028633655612;
                             }
                         } else {
-                            if len != 0 {
+                            if php_zend_type_core::value_is_nonzero(len) {
                                 match file_replace(
                                     ms,
                                     b" text$\0" as *const u8 as *const ::core::ffi::c_char,
@@ -732,7 +732,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                 {
                                                     current_block = 898516265783063357;
                                                 } else {
-                                                    if executable != 0 {
+                                                    if php_zend_type_core::value_is_nonzero(executable) {
                                                         if file_printf(
                                                             ms,
                                                             b" executable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -748,7 +748,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                     match current_block {
                                                         898516265783063357 => {}
                                                         _ => {
-                                                            if has_long_lines != 0 {
+                                                            if php_zend_type_core::value_is_nonzero(has_long_lines) {
                                                                 if file_printf(
                                                                     ms,
                                                                     b", with very long lines (%zu)\0" as *const u8
@@ -791,14 +791,14 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                                     current_block = 2616667235040759262;
                                                                                 }
                                                                             } else {
-                                                                                if n_crlf != 0 {
+                                                                                if php_zend_type_core::value_is_nonzero(n_crlf) {
                                                                                     if file_printf(
                                                                                         ms,
                                                                                         b" CRLF\0" as *const u8 as *const ::core::ffi::c_char,
                                                                                     ) == -(1 as ::core::ffi::c_int)
                                                                                     {
                                                                                         current_block = 898516265783063357;
-                                                                                    } else if n_cr != 0 || n_lf != 0 || n_nel != 0 {
+                                                                                    } else if php_zend_type_core::value_is_nonzero(n_cr) || php_zend_type_core::value_is_nonzero(n_lf) || php_zend_type_core::value_is_nonzero(n_nel) {
                                                                                         if file_printf(
                                                                                             ms,
                                                                                             b",\0" as *const u8 as *const ::core::ffi::c_char,
@@ -817,14 +817,14 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                                 match current_block {
                                                                                     898516265783063357 => {}
                                                                                     _ => {
-                                                                                        if n_cr != 0 {
+                                                                                        if php_zend_type_core::value_is_nonzero(n_cr) {
                                                                                             if file_printf(
                                                                                                 ms,
                                                                                                 b" CR\0" as *const u8 as *const ::core::ffi::c_char,
                                                                                             ) == -(1 as ::core::ffi::c_int)
                                                                                             {
                                                                                                 current_block = 898516265783063357;
-                                                                                            } else if n_lf != 0 || n_nel != 0 {
+                                                                                            } else if php_zend_type_core::value_is_nonzero(n_lf) || php_zend_type_core::value_is_nonzero(n_nel) {
                                                                                                 if file_printf(
                                                                                                     ms,
                                                                                                     b",\0" as *const u8 as *const ::core::ffi::c_char,
@@ -843,14 +843,14 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                                         match current_block {
                                                                                             898516265783063357 => {}
                                                                                             _ => {
-                                                                                                if n_lf != 0 {
+                                                                                                if php_zend_type_core::value_is_nonzero(n_lf) {
                                                                                                     if file_printf(
                                                                                                         ms,
                                                                                                         b" LF\0" as *const u8 as *const ::core::ffi::c_char,
                                                                                                     ) == -(1 as ::core::ffi::c_int)
                                                                                                     {
                                                                                                         current_block = 898516265783063357;
-                                                                                                    } else if n_nel != 0 {
+                                                                                                    } else if php_zend_type_core::value_is_nonzero(n_nel) {
                                                                                                         if file_printf(
                                                                                                             ms,
                                                                                                             b",\0" as *const u8 as *const ::core::ffi::c_char,
@@ -869,7 +869,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                                                 match current_block {
                                                                                                     898516265783063357 => {}
                                                                                                     _ => {
-                                                                                                        if n_nel != 0 {
+                                                                                                        if php_zend_type_core::value_is_nonzero(n_nel) {
                                                                                                             if file_printf(
                                                                                                                 ms,
                                                                                                                 b" NEL\0" as *const u8 as *const ::core::ffi::c_char,
@@ -911,7 +911,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                     match current_block {
                                                                         898516265783063357 => {}
                                                                         _ => {
-                                                                            if has_escapes != 0 {
+                                                                            if php_zend_type_core::value_is_nonzero(has_escapes) {
                                                                                 if file_printf(
                                                                                     ms,
                                                                                     b", with escape sequences\0" as *const u8
@@ -928,7 +928,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
                                                                             match current_block {
                                                                                 898516265783063357 => {}
                                                                                 _ => {
-                                                                                    if has_backspace != 0 {
+                                                                                    if php_zend_type_core::value_is_nonzero(has_backspace) {
                                                                                         if file_printf(
                                                                                             ms,
                                                                                             b", with overstriking\0" as *const u8

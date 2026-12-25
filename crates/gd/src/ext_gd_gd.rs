@@ -5123,7 +5123,7 @@ pub unsafe extern "C" fn zif_imageistruecolor(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    (*return_value).u1.type_info = (if (*im).trueColor != 0 {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -9739,7 +9739,7 @@ unsafe extern "C" fn _php_image_output(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(imgind) as gdImagePtr;
-    if file_len != 0 {
+    if php_zend_type_core::value_is_nonzero(file_len) {
         if php_zend_type_core::ptr_is_absent(file.is_null()) || php_check_open_basedir(file) != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -10033,17 +10033,17 @@ pub unsafe extern "C" fn zif_imagexbm(
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
         while i < (*im).colorsTotal {
-            if (if (*im).trueColor != 0 {
+            if (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                 (i & 0xff0000 as ::core::ffi::c_int) >> 16 as ::core::ffi::c_int
             } else {
                 (*im).red[i as usize]
             }) == 0
-                && (if (*im).trueColor != 0 {
+                && (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                     (i & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int
                 } else {
                     (*im).green[i as usize]
                 }) == 0
-                && (if (*im).trueColor != 0 {
+                && (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                     i & 0xff as ::core::ffi::c_int
                 } else {
                     (*im).blue[i as usize]
@@ -10376,17 +10376,17 @@ pub unsafe extern "C" fn zif_imagewbmp(
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
         while i < (*im).colorsTotal {
-            if (if (*im).trueColor != 0 {
+            if (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                 (i & 0xff0000 as ::core::ffi::c_int) >> 16 as ::core::ffi::c_int
             } else {
                 (*im).red[i as usize]
             }) == 0
-                && (if (*im).trueColor != 0 {
+                && (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                     (i & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int
                 } else {
                     (*im).green[i as usize]
                 }) == 0
-                && (if (*im).trueColor != 0 {
+                && (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                     i & 0xff as ::core::ffi::c_int
                 } else {
                     (*im).blue[i as usize]
@@ -11199,7 +11199,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if (*im).trueColor != 0 {
+    if php_zend_type_core::value_is_nonzero((*im).trueColor) {
         if php_zend_type_core::ptr_is_present((*im).tpixels.is_null())
             && gdImageBoundsSafe(im, x as ::core::ffi::c_int, y as ::core::ffi::c_int)
                 != 0
@@ -11823,7 +11823,7 @@ pub unsafe extern "C" fn zif_imagecolordeallocate(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if (*im).trueColor != 0 {
+    if php_zend_type_core::value_is_nonzero((*im).trueColor) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
@@ -12740,8 +12740,8 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
     col = index as ::core::ffi::c_int;
-    if col >= 0 as ::core::ffi::c_int && (*im).trueColor != 0
-        || (*im).trueColor == 0 && col >= 0 as ::core::ffi::c_int
+    if col >= 0 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero((*im).trueColor)
+        || php_zend_type_core::value_is_zero((*im).trueColor) && col >= 0 as ::core::ffi::c_int
             && col < (*im).colorsTotal
     {
         let mut __arr_1: *mut zend_array = if 0 != 0 {
@@ -12759,7 +12759,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
         add_assoc_long(
             return_value,
             b"red\0" as *const u8 as *const ::core::ffi::c_char,
-            (if (*im).trueColor != 0 {
+            (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                 (col & 0xff0000 as ::core::ffi::c_int) >> 16 as ::core::ffi::c_int
             } else {
                 (*im).red[col as usize]
@@ -12768,7 +12768,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
         add_assoc_long(
             return_value,
             b"green\0" as *const u8 as *const ::core::ffi::c_char,
-            (if (*im).trueColor != 0 {
+            (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                 (col & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int
             } else {
                 (*im).green[col as usize]
@@ -12777,7 +12777,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
         add_assoc_long(
             return_value,
             b"blue\0" as *const u8 as *const ::core::ffi::c_char,
-            (if (*im).trueColor != 0 {
+            (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                 col & 0xff as ::core::ffi::c_int
             } else {
                 (*im).blue[col as usize]
@@ -12786,7 +12786,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
         add_assoc_long(
             return_value,
             b"alpha\0" as *const u8 as *const ::core::ffi::c_char,
-            (if (*im).trueColor != 0 {
+            (if php_zend_type_core::value_is_nonzero((*im).trueColor) {
                 (col & 0x7f000000 as ::core::ffi::c_int) >> 24 as ::core::ffi::c_int
             } else {
                 (*im).alpha[col as usize]
@@ -12988,7 +12988,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
     }
     gamma = input / output;
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if (*im).trueColor != 0 {
+    if php_zend_type_core::value_is_nonzero((*im).trueColor) {
         let mut y: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while y < (*im).sy {
             let mut x: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -13517,7 +13517,7 @@ pub unsafe extern "C" fn zif_imageline(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if (*im).AA != 0 {
+    if php_zend_type_core::value_is_nonzero((*im).AA) {
         gdImageSetAntiAliased(im, col as ::core::ffi::c_int);
         col = gdAntiAliased as zend_long;
     }
@@ -15784,7 +15784,7 @@ pub unsafe extern "C" fn zif_imageinterlace(
     if !INT_IS_NULL {
         gdImageInterlace(im, INT as ::core::ffi::c_int);
     }
-    (*return_value).u1.type_info = (if (*im).interlace != 0 {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*im).interlace) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -16061,7 +16061,7 @@ unsafe extern "C" fn php_imagepolygon(
         }
         i += 1;
     }
-    if (*im).AA != 0 {
+    if php_zend_type_core::value_is_nonzero((*im).AA) {
         gdImageSetAntiAliased(im, col);
         col = gdAntiAliased;
     }
@@ -16200,7 +16200,7 @@ unsafe extern "C" fn php_imagefontsize(
     }
     font = php_find_gd_font(font_obj, font_int);
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = (if arg != 0 { (*font).h } else { (*font).w }) as zend_long;
+    (*__z_0).value.lval = (if php_zend_type_core::value_is_nonzero(arg) { (*font).h } else { (*font).w }) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -21125,7 +21125,7 @@ pub unsafe extern "C" fn zif_imageantialias(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if (*im).trueColor != 0 {
+    if php_zend_type_core::value_is_nonzero((*im).trueColor) {
         (*im).AA = alias as ::core::ffi::c_int;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -21560,7 +21560,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
         }
         5 => {
             if color < 0 as zend_long
-                || (*im).trueColor == 0 && color >= (*im).colorsTotal as zend_long
+                || php_zend_type_core::value_is_zero((*im).trueColor) && color >= (*im).colorsTotal as zend_long
             {
                 zend_argument_value_error(
                     4 as uint32_t,
@@ -21812,7 +21812,7 @@ pub unsafe extern "C" fn zif_imagescale(
         let mut src_y: ::core::ffi::c_long = 0;
         src_x = (*im).sx as ::core::ffi::c_long;
         src_y = (*im).sy as ::core::ffi::c_long;
-        if src_x != 0 && tmp_h < 0 as zend_long {
+        if php_zend_type_core::value_is_nonzero(src_x) && tmp_h < 0 as zend_long {
             if tmp_w > ZEND_LONG_MAX as zend_long / src_y as zend_long {
                 zend_argument_value_error(
                     2 as uint32_t,
@@ -21824,7 +21824,7 @@ pub unsafe extern "C" fn zif_imagescale(
             }
             tmp_h = tmp_w * src_y as zend_long / src_x as zend_long;
         }
-        if src_y != 0 && tmp_w < 0 as zend_long {
+        if php_zend_type_core::value_is_nonzero(src_y) && tmp_w < 0 as zend_long {
             if tmp_h > ZEND_LONG_MAX as zend_long / src_x as zend_long {
                 zend_argument_value_error(
                     3 as uint32_t,
@@ -23085,7 +23085,7 @@ unsafe extern "C" fn _php_image_output_ctxfree(mut ctx: *mut gdIOCtx) {
     _efree(ctx as *mut ::core::ffi::c_void);
 }
 unsafe extern "C" fn _php_image_stream_flush(mut stream_ctx: *mut php_gd_stream_ctx) {
-    if (*stream_ctx).buf_len != 0 {
+    if php_zend_type_core::value_is_nonzero((*stream_ctx).buf_len) {
         _php_stream_write(
             (*stream_ctx).ctx.data as *mut php_stream,
             &raw mut (*stream_ctx).buf as *mut ::core::ffi::c_uchar
@@ -23165,7 +23165,7 @@ unsafe extern "C" fn create_stream_context(
                 ::core::ffi::c_int,
             ) -> ::core::ffi::c_int,
         >;
-    if close_stream != 0 {
+    if php_zend_type_core::value_is_nonzero(close_stream) {
         (*ctx).gd_free = Some(
             _php_image_stream_ctxfreeandclose as unsafe extern "C" fn(*mut gdIOCtx) -> (),
         ) as Option<unsafe extern "C" fn(gdIOCtxPtr) -> ()>;

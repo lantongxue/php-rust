@@ -2050,7 +2050,7 @@ unsafe extern "C" fn php_zip_ops_close(
 ) -> ::core::ffi::c_int {
     let mut self_0: *mut php_zip_stream_data_t = (*stream).abstract_0
         as *mut php_zip_stream_data_t;
-    if close_handle != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
         if php_zend_type_core::ptr_is_present((*self_0).zf.is_null()) {
             zip_fclose((*self_0).zf as *mut zip_file_t);
             (*self_0).zf = ::core::ptr::null_mut::<zip_file>();

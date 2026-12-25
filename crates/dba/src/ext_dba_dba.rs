@@ -4186,7 +4186,7 @@ unsafe extern "C" fn OnUpdateDefaultHandler(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut hptr: *const dba_handler = ::core::ptr::null::<dba_handler>();
-    if (*new_value).len == 0 {
+    if php_zend_type_core::value_is_zero((*new_value).len) {
         dba_globals.default_hptr = ::core::ptr::null::<dba_handler>();
         return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     }
@@ -4946,7 +4946,7 @@ unsafe extern "C" fn php_dba_open(
             } else {
                 0 as ::core::ffi::c_int
             };
-            if lock_mode != 0 {
+            if php_zend_type_core::value_is_nonzero(lock_mode) {
                 if is_db_lock {
                     file_mode = b"r+b\0" as *const u8 as *const ::core::ffi::c_char;
                     lock_file_mode = b"a+b\0" as *const u8 as *const ::core::ffi::c_char;
@@ -4990,7 +4990,7 @@ unsafe extern "C" fn php_dba_open(
             zend_string_release_ex(resource_key as *mut zend_string, false_0 != 0);
             return;
         }
-        if lock_mode == 0 {
+        if php_zend_type_core::value_is_zero(lock_mode) {
             if (*hptr).flags & DBA_LOCK_ALL == 0 as ::core::ffi::c_int {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5085,7 +5085,7 @@ unsafe extern "C" fn php_dba_open(
             }
         }
     }
-    if php_zend_type_core::ptr_is_absent(error.is_null()) && lock_mode != 0 {
+    if php_zend_type_core::ptr_is_absent(error.is_null()) && php_zend_type_core::value_is_nonzero(lock_mode) {
         if is_db_lock {
             lock_name = &raw mut (*path).val as *mut ::core::ffi::c_char;
         } else {
@@ -5106,7 +5106,7 @@ unsafe extern "C" fn php_dba_open(
                     ::core::ptr::null_mut::<*mut zend_string>(),
                     ::core::ptr::null_mut::<php_stream_context>(),
                 );
-                if !(*(*connection_0).info).lock.fp.is_null() && persistent_flag == 0 {
+                if !(*(*connection_0).info).lock.fp.is_null() && php_zend_type_core::value_is_zero(persistent_flag) {
                     php_dba_fixup_regular_list((*(*connection_0).info).lock.fp);
                 }
             }
@@ -5127,7 +5127,7 @@ unsafe extern "C" fn php_dba_open(
                 ::core::ptr::null_mut::<php_stream_context>(),
             );
             if !(*(*connection_0).info).lock.fp.is_null() {
-                if persistent_flag == 0 {
+                if php_zend_type_core::value_is_zero(persistent_flag) {
                     php_dba_fixup_regular_list((*(*connection_0).info).lock.fp);
                 }
                 if is_db_lock {
@@ -5209,7 +5209,7 @@ unsafe extern "C" fn php_dba_open(
                         ::core::ptr::null_mut::<*mut zend_string>(),
                         ::core::ptr::null_mut::<php_stream_context>(),
                     );
-                    if !(*(*connection_0).info).fp.is_null() && persistent_flag == 0 {
+                    if !(*(*connection_0).info).fp.is_null() && php_zend_type_core::value_is_zero(persistent_flag) {
                         php_dba_fixup_regular_list((*(*connection_0).info).fp);
                     }
                 }

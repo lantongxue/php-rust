@@ -239,7 +239,7 @@ pub unsafe extern "C" fn file_fsmagic(
         return 0 as ::core::ffi::c_int;
     }
     ret = stat(fn_0, sb as *mut stat);
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         if (*ms).flags & MAGIC_ERROR != 0 {
             file_error(
                 ms,
@@ -261,14 +261,14 @@ pub unsafe extern "C" fn file_fsmagic(
         return 0 as ::core::ffi::c_int;
     }
     ret = 1 as ::core::ffi::c_int;
-    if mime == 0 && silent == 0 {
+    if php_zend_type_core::value_is_zero(mime) && php_zend_type_core::value_is_zero(silent) {
         if (*sb).st_mode & S_ISUID as __mode_t != 0 {
             let fresh0 = did;
             did = did + 1;
             if file_printf(
                 ms,
                 b"%ssetuid\0" as *const u8 as *const ::core::ffi::c_char,
-                (if fresh0 != 0 {
+                (if php_zend_type_core::value_is_nonzero(fresh0) {
                     b", \0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -284,7 +284,7 @@ pub unsafe extern "C" fn file_fsmagic(
             if file_printf(
                 ms,
                 b"%ssetgid\0" as *const u8 as *const ::core::ffi::c_char,
-                (if fresh1 != 0 {
+                (if php_zend_type_core::value_is_nonzero(fresh1) {
                     b", \0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn file_fsmagic(
             if file_printf(
                 ms,
                 b"%ssticky\0" as *const u8 as *const ::core::ffi::c_char,
-                (if fresh2 != 0 {
+                (if php_zend_type_core::value_is_nonzero(fresh2) {
                     b", \0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -316,7 +316,7 @@ pub unsafe extern "C" fn file_fsmagic(
             if (*ms).flags & MAGIC_DEVICES != 0 as ::core::ffi::c_int {
                 ret = 0 as ::core::ffi::c_int;
             } else {
-                if mime != 0 {
+                if php_zend_type_core::value_is_nonzero(mime) {
                     if handle_mime(
                         ms,
                         mime,
@@ -332,7 +332,7 @@ pub unsafe extern "C" fn file_fsmagic(
                         ms,
                         b"%scharacter special\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        (if fresh3 != 0 {
+                        (if php_zend_type_core::value_is_nonzero(fresh3) {
                             b", \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -347,7 +347,7 @@ pub unsafe extern "C" fn file_fsmagic(
         }
         4096 => {
             if !((*ms).flags & MAGIC_DEVICES != 0 as ::core::ffi::c_int) {
-                if mime != 0 {
+                if php_zend_type_core::value_is_nonzero(mime) {
                     if handle_mime(
                         ms,
                         mime,
@@ -356,14 +356,14 @@ pub unsafe extern "C" fn file_fsmagic(
                     {
                         return -(1 as ::core::ffi::c_int);
                     }
-                } else if !(silent != 0) {
+                } else if !(php_zend_type_core::value_is_nonzero(silent)) {
                     let fresh4 = did;
                     did = did + 1;
                     if file_printf(
                         ms,
                         b"%sfifo (named pipe)\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        (if fresh4 != 0 {
+                        (if php_zend_type_core::value_is_nonzero(fresh4) {
                             b", \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -389,7 +389,7 @@ pub unsafe extern "C" fn file_fsmagic(
             return 1 as ::core::ffi::c_int;
         }
         49152 => {
-            if mime != 0 {
+            if php_zend_type_core::value_is_nonzero(mime) {
                 if handle_mime(
                     ms,
                     mime,
@@ -398,13 +398,13 @@ pub unsafe extern "C" fn file_fsmagic(
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
-            } else if !(silent != 0) {
+            } else if !(php_zend_type_core::value_is_nonzero(silent)) {
                 let fresh5 = did;
                 did = did + 1;
                 if file_printf(
                     ms,
                     b"%ssocket\0" as *const u8 as *const ::core::ffi::c_char,
-                    (if fresh5 != 0 {
+                    (if php_zend_type_core::value_is_nonzero(fresh5) {
                         b", \0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -419,7 +419,7 @@ pub unsafe extern "C" fn file_fsmagic(
             if (*ms).flags & MAGIC_DEVICES == 0 as ::core::ffi::c_int
                 && (*sb).st_size == 0 as __off_t
             {
-                if mime != 0 {
+                if php_zend_type_core::value_is_nonzero(mime) {
                     if handle_mime(
                         ms,
                         mime,
@@ -428,13 +428,13 @@ pub unsafe extern "C" fn file_fsmagic(
                     {
                         return -(1 as ::core::ffi::c_int);
                     }
-                } else if !(silent != 0) {
+                } else if !(php_zend_type_core::value_is_nonzero(silent)) {
                     let fresh6 = did;
                     did = did + 1;
                     if file_printf(
                         ms,
                         b"%sempty\0" as *const u8 as *const ::core::ffi::c_char,
-                        (if fresh6 != 0 {
+                        (if php_zend_type_core::value_is_nonzero(fresh6) {
                             b", \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -458,14 +458,14 @@ pub unsafe extern "C" fn file_fsmagic(
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if silent == 0 && mime == 0 && did != 0 && ret == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero(silent) && php_zend_type_core::value_is_zero(mime) && php_zend_type_core::value_is_nonzero(did) && ret == 0 as ::core::ffi::c_int {
         if file_printf(ms, b" \0" as *const u8 as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if ret == 1 as ::core::ffi::c_int && silent != 0 {
+    if ret == 1 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(silent) {
         return 0 as ::core::ffi::c_int;
     }
     return ret;

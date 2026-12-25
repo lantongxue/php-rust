@@ -647,7 +647,7 @@ unsafe extern "C" fn cdf_app_to_mime(
         found = (strstr(vbuf_lower, pattern_lower) != NULL as *mut ::core::ffi::c_char)
             as ::core::ffi::c_int;
         _efree(pattern_lower as *mut ::core::ffi::c_void);
-        if found != 0 {
+        if php_zend_type_core::value_is_nonzero(found) {
             rv = (*nv.offset(i as isize)).mime;
             break;
         } else {
@@ -777,7 +777,7 @@ unsafe extern "C" fn cdf_file_property_info(
                         && {
                             let fresh0 = len;
                             len = len - 1;
-                            fresh0 != 0
+                            php_zend_type_core::value_is_nonzero(fresh0)
                         }
                     {
                         if *s as ::core::ffi::c_int == '\0' as i32 {
