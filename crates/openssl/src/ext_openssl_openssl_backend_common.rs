@@ -2820,7 +2820,7 @@ pub unsafe extern "C" fn php_openssl_add_assoc_name_entry(
         ne = X509_NAME_get_entry(name, i);
         obj = X509_NAME_ENTRY_get_object(ne);
         nid = OBJ_obj2nid(obj);
-        if shortname != 0 {
+        if php_zend_type_core::value_is_nonzero(shortname) {
             sname = OBJ_nid2sn(nid) as *mut ::core::ffi::c_char;
         } else {
             sname = OBJ_nid2ln(nid) as *mut ::core::ffi::c_char;
@@ -2957,7 +2957,7 @@ pub unsafe extern "C" fn php_openssl_asn1_time_to_time_t(
         return -(1 as ::core::ffi::c_int) as time_t;
     }
     timestr_len = ASN1_STRING_length(timestr) as size_t;
-    timestr_data = if timestr_len != 0 {
+    timestr_data = if php_zend_type_core::value_is_nonzero(timestr_len) {
         ASN1_STRING_get0_data(timestr) as *const ::core::ffi::c_char
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -3419,7 +3419,7 @@ pub unsafe extern "C" fn php_openssl_parse_config(
             (*req).priv_key_encrypt = 1 as ::core::ffi::c_int;
         }
     }
-    if (*req).priv_key_encrypt != 0 && php_zend_type_core::ptr_is_present(optional_args.is_null())
+    if php_zend_type_core::value_is_nonzero((*req).priv_key_encrypt) && php_zend_type_core::ptr_is_present(optional_args.is_null())
         && {
             item = zend_hash_str_find(
                 (*optional_args).value.arr,
@@ -3598,7 +3598,7 @@ pub unsafe extern "C" fn php_openssl_write_rand_file(
     mut seeded: ::core::ffi::c_int,
 ) -> zend_result {
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
-    if egdsocket != 0 || seeded == 0 {
+    if php_zend_type_core::value_is_nonzero(egdsocket) || php_zend_type_core::value_is_zero(seeded) {
         return FAILURE;
     }
     if php_zend_type_core::ptr_is_absent(file.is_null()) {
@@ -5024,7 +5024,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
         );
         key = (*obj).pkey;
         let mut is_priv: bool = (*obj).is_private;
-        if public_key == 0 && !is_priv {
+        if php_zend_type_core::value_is_zero(public_key) && !is_priv {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5036,7 +5036,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
             }
             return ::core::ptr::null_mut::<EVP_PKEY>();
         }
-        if public_key != 0 && is_priv as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(public_key) && is_priv as ::core::ffi::c_int != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5096,7 +5096,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
             }
             is_file = true_0 != 0;
         }
-        if public_key != 0 {
+        if php_zend_type_core::value_is_nonzero(public_key) {
             php_openssl_errors_set_mark();
             cert = php_openssl_x509_from_str(
                 val_str,
@@ -5182,7 +5182,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
     }
     if php_zend_type_core::ptr_is_absent(key.is_null()) {
         php_openssl_store_errors();
-        if public_key != 0 && php_zend_type_core::ptr_is_present(cert.is_null()) {
+        if php_zend_type_core::value_is_nonzero(public_key) && php_zend_type_core::ptr_is_present(cert.is_null()) {
             key = X509_get_pubkey(cert);
             if php_zend_type_core::ptr_is_absent(key.is_null()) {
                 php_openssl_store_errors();
@@ -5706,7 +5706,7 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
     let mut max_iv_len: size_t = 0;
     *free_password = 0 as ::core::ffi::c_int != 0;
     max_iv_len = EVP_CIPHER_get_iv_length(cipher_type) as size_t;
-    if enc != 0 && *piv_len == 0 as size_t && max_iv_len > 0 as size_t
+    if php_zend_type_core::value_is_nonzero(enc) && *piv_len == 0 as size_t && max_iv_len > 0 as size_t
         && !(*mode).is_aead
     {
         php_error_docref(
@@ -5734,7 +5734,7 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
         return FAILURE;
     }
     if (*mode).set_tag_length_always as ::core::ffi::c_int != 0
-        || enc != 0 && (*mode).set_tag_length_when_encrypting as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(enc) && (*mode).set_tag_length_when_encrypting as ::core::ffi::c_int != 0
     {
         if EVP_CIPHER_CTX_ctrl(cipher_ctx, (*mode).aead_set_tag_flag, tag_len, NULL_0)
             <= 0 as ::core::ffi::c_int
@@ -5748,7 +5748,7 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
             return FAILURE;
         }
     }
-    if enc == 0 && php_zend_type_core::ptr_is_present(tag.is_null()) && tag_len > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero(enc) && php_zend_type_core::ptr_is_present(tag.is_null()) && tag_len > 0 as ::core::ffi::c_int {
         if !(*mode).is_aead {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

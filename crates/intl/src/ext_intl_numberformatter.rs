@@ -296,7 +296,7 @@ unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
             return FAILURE;
         }
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     if libc_strlen(uloc_getISO3Language(locale)) == 0 {

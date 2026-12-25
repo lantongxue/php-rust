@@ -539,9 +539,9 @@ pub unsafe fn tz_canonical_id(id: &str) -> (Option<String>, bool, UErrorCode) {
         &raw mut status,
     );
     if status > 0 {
-        return (None, is_system != 0, status);
+        return (None, php_zend_type_core::value_is_nonzero(is_system), status);
     }
-    (Some(utf16_to_string(&out)), is_system != 0, status)
+    (Some(utf16_to_string(&out)), php_zend_type_core::value_is_nonzero(is_system), status)
 }
 
 /// Open a calendar for a zone ID (already normalized or raw).
@@ -1117,7 +1117,7 @@ pub unsafe fn datetime_decompose(
     // conversion (abbreviation zones like CEST must not fail).
     let zone_id = if !want_tz {
         String::new()
-    } else if is_localtime == 0 {
+    } else if php_zend_type_core::value_is_zero(is_localtime) {
         "GMT".to_string()
     } else {
         let zone_type = *(time_ptr.add(232) as *const u32) as i32;

@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                     &raw mut point_g_buf,
                                     bctx,
                                 );
-                                if point_g_buf_len == 0 {
+                                if php_zend_type_core::value_is_zero(point_g_buf_len) {
                                     current_block = 14720080586974304022;
                                 } else if OSSL_PARAM_BLD_push_octet_string(
                                     bld,
@@ -3305,7 +3305,7 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
                                     &raw mut point_q_buf,
                                     bctx,
                                 );
-                                if point_q_buf_len == 0
+                                if php_zend_type_core::value_is_zero(point_q_buf_len)
                                     || OSSL_PARAM_BLD_push_octet_string(
                                         bld,
                                         OSSL_PKEY_PARAM_PUB_KEY.as_ptr(),

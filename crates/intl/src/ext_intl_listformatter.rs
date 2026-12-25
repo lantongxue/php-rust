@@ -104,7 +104,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
         );
         return;
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     if locale_len > 156 {
@@ -128,11 +128,11 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
         _efree(msg as *mut ::core::ffi::c_void);
         return;
     }
-    if type_ != 0 && type_ != 1 && type_ != 2 {
+    if php_zend_type_core::value_is_nonzero(type_) && type_ != 1 && type_ != 2 {
         zend_argument_value_error(2, b"must be one of IntlListFormatter::TYPE_AND, IntlListFormatter::TYPE_OR, or IntlListFormatter::TYPE_UNITS\0".as_ptr() as *const ::core::ffi::c_char);
         return;
     }
-    if width != 0 && width != 1 && width != 2 {
+    if php_zend_type_core::value_is_nonzero(width) && width != 1 && width != 2 {
         zend_argument_value_error(3, b"must be one of IntlListFormatter::WIDTH_WIDE, IntlListFormatter::WIDTH_SHORT, or IntlListFormatter::WIDTH_NARROW\0".as_ptr() as *const ::core::ffi::c_char);
         return;
     }
@@ -178,7 +178,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
         return;
     }
     let count = zend_hash_num_elements(ht);
-    if count == 0 {
+    if php_zend_type_core::value_is_zero(count) {
         retval_empty_string(return_value);
         return;
     }

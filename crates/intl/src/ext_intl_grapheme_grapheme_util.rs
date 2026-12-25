@@ -234,7 +234,7 @@ pub unsafe extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) ->
     // every caller (zend_string / estrndup buffers), and for the
     // last byte *day == '\0' != '\n', so no over-read effect.
     let mut p = day;
-    while len != 0 {
+    while php_zend_type_core::value_is_nonzero(len) {
         len -= 1;
         let cur = *p;
         p = p.add(1);
@@ -303,7 +303,7 @@ pub unsafe extern "C" fn grapheme_get_haystack_offset(
     bi: *mut UBreakIterator,
     mut offset: i32,
 ) -> i32 {
-    if offset == 0 {
+    if php_zend_type_core::value_is_zero(offset) {
         return 0;
     }
     let iter_incr;
@@ -315,7 +315,7 @@ pub unsafe extern "C" fn grapheme_get_haystack_offset(
         iter_incr = -1;
     }
     let mut pos = 0;
-    while pos != UBRK_DONE && offset != 0 {
+    while pos != UBRK_DONE && php_zend_type_core::value_is_nonzero(offset) {
         pos = if previous {
             ubrk_previous(bi)
         } else {
@@ -325,7 +325,7 @@ pub unsafe extern "C" fn grapheme_get_haystack_offset(
             offset += iter_incr;
         }
     }
-    if offset != 0 {
+    if php_zend_type_core::value_is_nonzero(offset) {
         return -1;
     }
     pos
@@ -420,7 +420,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     if php_zend_type_core::ptr_is_present(puchar_pos.is_null()) {
         *puchar_pos = -1;
     }
-    if haystack_len == 0 && needle_len > 0 {
+    if php_zend_type_core::value_is_zero(haystack_len) && needle_len > 0 {
         return -1;
     }
 
@@ -490,7 +490,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     ubrk_setText(bi, uhaystack, uhaystack_len, &raw mut status);
     check_status!(b"Failed to set up iterator\0");
 
-    if uneedle_len == 0 {
+    if php_zend_type_core::value_is_zero(uneedle_len) {
         offset_pos = grapheme_get_haystack_offset(bi, offset);
         if offset_pos == -1 {
             zend_argument_value_error(
@@ -501,7 +501,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
             ret_pos = -1;
             return finish(ret_pos, uhaystack, uneedle, bi, src, coll);
         }
-        if last != 0 && offset >= 0 {
+        if php_zend_type_core::value_is_nonzero(last) && offset >= 0 {
             ret_pos = grapheme_count_graphemes(bi, uhaystack, uhaystack_len);
         } else {
             ret_pos = grapheme_count_graphemes(bi, uhaystack, offset_pos);
@@ -517,7 +517,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     ucol_setAttribute(coll, UCOL_NUMERIC_COLLATION, UCOL_OFF, &raw mut status);
     check_status!(b"Error creating search object\0");
 
-    if f_ignore_case != 0 {
+    if php_zend_type_core::value_is_nonzero(f_ignore_case) {
         ucol_setAttribute(coll, UCOL_STRENGTH, UCOL_SECONDARY, &raw mut status);
         check_status!(b"Error setting collation strength\0");
     }
@@ -533,7 +533,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     );
     check_status!(b"Error creating search object\0");
 
-    if offset != 0 {
+    if php_zend_type_core::value_is_nonzero(offset) {
         offset_pos = grapheme_get_haystack_offset(bi, offset);
         if offset_pos == -1 {
             zend_argument_value_error(
@@ -545,12 +545,12 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
             return finish(ret_pos, uhaystack, uneedle, bi, src, coll);
         }
         status = U_ZERO_ERROR;
-        usearch_setOffset(src, if last != 0 { 0 } else { offset_pos }, &raw mut status);
+        usearch_setOffset(src, if php_zend_type_core::value_is_nonzero(last) { 0 } else { offset_pos }, &raw mut status);
         check_status!(b"Invalid search offset\0");
     }
 
     let char_pos: i32;
-    if last != 0 {
+    if php_zend_type_core::value_is_nonzero(last) {
         if offset >= 0 {
             let mut cp = usearch_last(src, &raw mut status);
             if cp < offset_pos {

@@ -247,7 +247,7 @@ pub unsafe extern "C" fn zif_grapheme_strpos(
         (haystack_len as i32 + offset) as usize
     };
     if offset >= 0
-        && locale_len == 0
+        && php_zend_type_core::value_is_zero(locale_len)
         && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0
     {
         let found = php_memnstr(
@@ -319,7 +319,7 @@ pub unsafe extern "C" fn zif_grapheme_stripos(
     }
     let offset = loffset as i32;
     let is_ascii =
-        locale_len == 0 && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0;
+        php_zend_type_core::value_is_zero(locale_len) && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0;
     if is_ascii {
         let noffset = if offset >= 0 {
             offset
@@ -406,7 +406,7 @@ pub unsafe extern "C" fn zif_grapheme_strrpos(
     }
     let offset = loffset as i32;
     let is_ascii =
-        locale_len == 0 && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0;
+        php_zend_type_core::value_is_zero(locale_len) && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0;
     if is_ascii {
         let ret_pos =
             grapheme_strrpos_ascii(haystack, haystack_len, needle, needle_len, offset);
@@ -473,7 +473,7 @@ pub unsafe extern "C" fn zif_grapheme_strripos(
     }
     let offset = loffset as i32;
     let is_ascii =
-        locale_len == 0 && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0;
+        php_zend_type_core::value_is_zero(locale_len) && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0;
     if is_ascii {
         let needle_dup = _estrndup(needle, needle_len);
         zend_str_tolower(needle_dup, needle_len);
@@ -610,7 +610,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
         (-1, false)
     };
     let mut sub_str_start_pos = 0;
-    while start != 0 {
+    while php_zend_type_core::value_is_nonzero(start) {
         sub_str_start_pos = if previous {
             ubrk_previous(bi)
         } else {
@@ -621,7 +621,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
         }
         start += iter_val;
     }
-    if start != 0 {
+    if php_zend_type_core::value_is_nonzero(start) {
         if start > 0 {
             if php_zend_type_core::ptr_is_present(ustr.is_null()) {
                 _efree(ustr as *mut ::core::ffi::c_void);
@@ -657,7 +657,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
         retval_str(return_value, u8_sub_str);
         return;
     }
-    if length == 0 {
+    if php_zend_type_core::value_is_zero(length) {
         if php_zend_type_core::ptr_is_present(ustr.is_null()) {
             _efree(ustr as *mut ::core::ffi::c_void);
         }
@@ -672,7 +672,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
         (-1, false)
     };
     let mut sub_str_end_pos = 0;
-    while length != 0 {
+    while php_zend_type_core::value_is_nonzero(length) {
         sub_str_end_pos = if previous {
             ubrk_previous(bi)
         } else {
@@ -746,8 +746,8 @@ unsafe fn strstr_common_handler(
     {
         return;
     }
-    if f_ignore_case == 0
-        && locale_len == 0
+    if php_zend_type_core::value_is_zero(f_ignore_case)
+        && php_zend_type_core::value_is_zero(locale_len)
         && grapheme_ascii_check(haystack as *const u8, haystack_len) >= 0
         && grapheme_ascii_check(needle as *const u8, needle_len) >= 0
     {
@@ -897,7 +897,7 @@ unsafe fn grapheme_extract_count_iter(
     _str_len: i32,
 ) -> i32 {
     let mut ret_pos = 0;
-    while size != 0 {
+    while php_zend_type_core::value_is_nonzero(size) {
         let next_pos = ubrk_next(bi);
         if UBRK_DONE == next_pos {
             break;
@@ -975,7 +975,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
         );
         return;
     }
-    if size == 0 {
+    if php_zend_type_core::value_is_zero(size) {
         retval_empty_string(return_value);
         return;
     }
@@ -1130,7 +1130,7 @@ pub unsafe extern "C" fn zif_grapheme_str_split(
             i += 1;
         }
     }
-    if i != 0 && end_len != 0 {
+    if php_zend_type_core::value_is_nonzero(i) && php_zend_type_core::value_is_nonzero(end_len) {
         add_next_index_stringl(return_value, end, end_len as usize);
     }
     utext_close(ut);
@@ -1270,7 +1270,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         );
         return;
     }
-    if strlen_1 == 0 {
+    if php_zend_type_core::value_is_zero(strlen_1) {
         retval_long(return_value, strlen_2 as i64 * cost_ins);
         cleanup(
             ::core::ptr::null_mut(),
@@ -1279,7 +1279,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         );
         return;
     }
-    if strlen_2 == 0 {
+    if php_zend_type_core::value_is_zero(strlen_2) {
         retval_long(return_value, strlen_1 as i64 * cost_del);
         cleanup(
             ::core::ptr::null_mut(),

@@ -73,7 +73,7 @@ unsafe fn default_callback(
     error: *mut zval,
 ) {
     // UCNV_UNASSIGNED 0, UCNV_ILLEGAL 1, UCNV_IRREGULAR 2
-    if reason != 0 && reason != 1 && reason != 2 {
+    if php_zend_type_core::value_is_nonzero(reason) && reason != 1 && reason != 2 {
         return;
     }
     let objval = conv_fetch(zobj);

@@ -447,7 +447,7 @@ unsafe fn bi_next_n(bio: *mut breakiter_layout, n: i32) -> i32 {
         }
         BreakKind::CodePoint => {
             let res = utext_moveIndex32((*state).utext, n);
-            if res != 0 {
+            if php_zend_type_core::value_is_nonzero(res) {
                 (*state).last_cp = utext_current32((*state).utext);
                 utext_getNativeIndex((*state).utext) as i32
             } else {
@@ -938,7 +938,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getLocale(
     {
         return;
     }
-    if locale_type != 0 && locale_type != 1 {
+    if php_zend_type_core::value_is_nonzero(locale_type) && locale_type != 1 {
         intl_error_set(
             ::core::ptr::null_mut(),
             U_ILLEGAL_ARGUMENT_ERROR,
@@ -994,7 +994,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getPartsIterator(
     {
         return;
     }
-    if key_type != 0 && key_type != 1 && key_type != 2 {
+    if php_zend_type_core::value_is_nonzero(key_type) && key_type != 1 && key_type != 2 {
         zend_argument_value_error(
             1,
             b"must be one of IntlPartsIterator::KEY_SEQUENTIAL, IntlPartsIterator::KEY_LEFT, or IntlPartsIterator::KEY_RIGHT\0"
@@ -1408,7 +1408,7 @@ unsafe extern "C" fn bi_get_iterator(
     object: *mut zval,
     by_ref: i32,
 ) -> *mut ::core::ffi::c_void {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
             b"Iteration by reference is not supported\0".as_ptr()
@@ -1465,7 +1465,7 @@ unsafe extern "C" fn parts_get_current_key(
     key: *mut zval,
 ) {
     let zoi_bit = iter as *mut parts_iter_layout;
-    if (*zoi_bit).key_type == 2 && (*iter).index == 0 {
+    if (*zoi_bit).key_type == 2 && php_zend_type_core::value_is_zero((*iter).index) {
         retval_long(key, (*zoi_bit).index_right as i64);
     } else {
         retval_long(key, (*iter).index as i64);

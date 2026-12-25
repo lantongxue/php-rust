@@ -5207,7 +5207,7 @@ pub unsafe extern "C" fn php_openssl_store_errors() {
         php_openssl_errors,
     >();
     let mut error_code: ::core::ffi::c_int = ERR_get_error() as ::core::ffi::c_int;
-    if error_code == 0 {
+    if php_zend_type_core::value_is_zero(error_code) {
         return;
     }
     if php_zend_type_core::ptr_is_absent(openssl_globals.errors.is_null()) {
@@ -5230,7 +5230,7 @@ pub unsafe extern "C" fn php_openssl_store_errors() {
         }
         (*errors).buffer[(*errors).top as usize] = error_code;
         error_code = ERR_get_error() as ::core::ffi::c_int;
-        if !(error_code != 0) {
+        if !(php_zend_type_core::value_is_nonzero(error_code)) {
             break;
         }
     };
@@ -7709,9 +7709,9 @@ pub unsafe extern "C" fn zif_openssl_x509_parse(
                         purp = X509_PURPOSE_get0(i);
                         id = X509_PURPOSE_get_id(purp);
                         purpset = X509_check_purpose(cert, id, 0 as ::core::ffi::c_int);
-                        add_index_bool(&raw mut subsub, 0 as zend_ulong, purpset != 0);
+                        add_index_bool(&raw mut subsub, 0 as zend_ulong, php_zend_type_core::value_is_nonzero(purpset));
                         purpset = X509_check_purpose(cert, id, 1 as ::core::ffi::c_int);
-                        add_index_bool(&raw mut subsub, 1 as zend_ulong, purpset != 0);
+                        add_index_bool(&raw mut subsub, 1 as zend_ulong, php_zend_type_core::value_is_nonzero(purpset));
                         pname = if useshortnames as ::core::ffi::c_int != 0 {
                             X509_PURPOSE_get0_sname(purp)
                         } else {
@@ -8095,7 +8095,7 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
                         (*__z_4).value.lval = ret as zend_long;
                         (*__z_4).u1.type_info = IS_LONG as uint32_t;
                     } else {
-                        (*return_value).u1.type_info = (if ret != 0 {
+                        (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ret) {
                             IS_TRUE
                         } else {
                             IS_FALSE
@@ -9231,7 +9231,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_read(
                 BIO_free(bio_out);
             }
             cert_num = OPENSSL_sk_num(ossl_check_const_X509_sk_type(ca));
-            if php_zend_type_core::ptr_is_present(ca.is_null()) && cert_num != 0 {
+            if php_zend_type_core::ptr_is_present(ca.is_null()) && php_zend_type_core::value_is_nonzero(cert_num) {
                 let mut __arr: *mut zend_array = if 0 != 0 {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
@@ -10218,7 +10218,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                                 as ::core::ffi::c_int,
                                         );
                                         BIO_free(in_0);
-                                        if success == 0 {
+                                        if php_zend_type_core::value_is_zero(success) {
                                             php_openssl_store_errors();
                                             php_error_docref(
                                                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -10283,7 +10283,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                             php_openssl_store_errors();
                                         } else {
                                             i = X509_set_pubkey(new_cert, key);
-                                            if i == 0 {
+                                            if php_zend_type_core::value_is_zero(i) {
                                                 php_openssl_store_errors();
                                             } else {
                                                 if php_zend_type_core::ptr_is_present(req.extensions_section.is_null()) {
@@ -10502,7 +10502,7 @@ pub unsafe extern "C" fn zif_openssl_csr_new(
                                     as *const ::core::ffi::c_char,
                             );
                         }
-                        if we_made_the_key != 0 {
+                        if php_zend_type_core::value_is_nonzero(we_made_the_key) {
                             let mut zkey_object: zval = _zval_struct {
                                 value: _zend_value { lval: 0 },
                                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -11151,7 +11151,7 @@ pub unsafe extern "C" fn zif_openssl_pkey_export_to_file(
         if php_zend_type_core::ptr_is_absent(bio_out.is_null()) {
             php_openssl_store_errors();
         } else {
-            if php_zend_type_core::ptr_is_present(passphrase.is_null()) && req.priv_key_encrypt != 0 {
+            if php_zend_type_core::ptr_is_present(passphrase.is_null()) && php_zend_type_core::value_is_nonzero(req.priv_key_encrypt) {
                 if php_zend_type_core::ptr_is_present(req.priv_key_encrypt_cipher.is_null()) {
                     cipher = req.priv_key_encrypt_cipher;
                 } else {
@@ -11169,7 +11169,7 @@ pub unsafe extern "C" fn zif_openssl_pkey_export_to_file(
                 None,
                 NULL_0,
             );
-            if pem_write != 0 {
+            if php_zend_type_core::value_is_nonzero(pem_write) {
                 (*return_value).u1.type_info = IS_TRUE as uint32_t;
             } else {
                 php_openssl_store_errors();
@@ -11264,7 +11264,7 @@ pub unsafe extern "C" fn zif_openssl_pkey_export(
         if php_zend_type_core::ptr_is_absent(bio_out.is_null()) {
             php_openssl_store_errors();
         } else {
-            if php_zend_type_core::ptr_is_present(passphrase.is_null()) && req.priv_key_encrypt != 0 {
+            if php_zend_type_core::ptr_is_present(passphrase.is_null()) && php_zend_type_core::value_is_nonzero(req.priv_key_encrypt) {
                 if php_zend_type_core::ptr_is_present(req.priv_key_encrypt_cipher.is_null()) {
                     cipher = req.priv_key_encrypt_cipher;
                 } else {
@@ -11282,7 +11282,7 @@ pub unsafe extern "C" fn zif_openssl_pkey_export(
                 None,
                 NULL_0,
             );
-            if pem_write != 0 {
+            if php_zend_type_core::value_is_nonzero(pem_write) {
                 let mut bio_mem_ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
@@ -11720,7 +11720,7 @@ pub unsafe extern "C" fn zif_openssl_pbkdf2(
         );
         return;
     }
-    if method_len != 0 {
+    if php_zend_type_core::value_is_nonzero(method_len) {
         digest = php_openssl_get_evp_md_by_name(method);
     } else {
         digest = php_openssl_get_evp_md_by_name(
@@ -14127,7 +14127,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                                 }
                                             }
                                             0 => {
-                                                if need_final != 0 {
+                                                if php_zend_type_core::value_is_nonzero(need_final) {
                                                     if CMS_final(
                                                         cms,
                                                         infile,
@@ -14156,7 +14156,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                                 }
                                             }
                                             2 => {
-                                                if need_final != 0 {
+                                                if php_zend_type_core::value_is_nonzero(need_final) {
                                                     if CMS_final(
                                                         cms,
                                                         infile,
@@ -14973,7 +14973,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                                 }
                                             }
                                             0 => {
-                                                if need_final != 0 {
+                                                if php_zend_type_core::value_is_nonzero(need_final) {
                                                     if CMS_final(
                                                         cms,
                                                         infile,
@@ -15002,7 +15002,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                                 }
                                             }
                                             2 => {
-                                                if need_final != 0 {
+                                                if php_zend_type_core::value_is_nonzero(need_final) {
                                                     if CMS_final(
                                                         cms,
                                                         infile,
@@ -15952,7 +15952,7 @@ pub unsafe extern "C" fn zif_openssl_error_string(
         + 1 as ::core::ffi::c_int) % PHP_OPENSSL_ERR_BUFFER_SIZE;
     val = (*openssl_globals.errors).buffer[(*openssl_globals.errors).bottom as usize]
         as ::core::ffi::c_ulong;
-    if val != 0 {
+    if php_zend_type_core::value_is_nonzero(val) {
         ERR_error_string_n(val, &raw mut buf as *mut ::core::ffi::c_char, 256 as size_t);
         let mut _s: *const ::core::ffi::c_char = &raw mut buf
             as *mut ::core::ffi::c_char;
@@ -16718,7 +16718,7 @@ pub unsafe extern "C" fn zif_openssl_seal(
     } else {
         0 as uint32_t
     }) as ::core::ffi::c_int;
-    if nkeys == 0 {
+    if php_zend_type_core::value_is_zero(nkeys) {
         zend_argument_must_not_be_empty_error(4 as uint32_t);
         return;
     }
@@ -18039,7 +18039,7 @@ pub unsafe extern "C" fn zif_openssl_decrypt(
     {
         return;
     }
-    if method_len == 0 {
+    if php_zend_type_core::value_is_zero(method_len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }

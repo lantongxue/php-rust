@@ -133,7 +133,7 @@ unsafe fn php_intl_idn_to_46(
             idna_info,
             b"isTransitionalDifferent\0".as_ptr() as *const ::core::ffi::c_char,
             23,
-            info.is_transitional_different != 0,
+            php_zend_type_core::value_is_nonzero(info.is_transitional_different),
         );
         add_assoc_long_ex(
             idna_info,
@@ -142,7 +142,7 @@ unsafe fn php_intl_idn_to_46(
             info.errors as i64,
         );
     }
-    if info.errors == 0 {
+    if php_zend_type_core::value_is_zero(info.errors) {
         retval_str(return_value, buffer);
     } else {
         zend_string_release_ex(buffer, false);

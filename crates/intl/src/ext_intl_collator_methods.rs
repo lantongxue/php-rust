@@ -148,7 +148,7 @@ unsafe fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut
         );
         return FAILURE;
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     (*co).handle = ucol_open(locale, err_code_ptr(co)) as *mut ::core::ffi::c_void;
@@ -604,12 +604,12 @@ unsafe fn collator_u_strtol(
         c = *s;
         s = s.add(1);
     }
-    if (base == 0 || base == 16) && c == 0x30 && (*s == 0x78 || *s == 0x58) {
+    if (php_zend_type_core::value_is_zero(base) || base == 16) && c == 0x30 && (*s == 0x78 || *s == 0x58) {
         c = *s.add(1);
         s = s.add(2);
         base = 16;
     }
-    if base == 0 {
+    if php_zend_type_core::value_is_zero(base) {
         base = if c == 0x30 { 8 } else { 10 };
     }
     let mut cutoff: u64 = if neg {
@@ -650,7 +650,7 @@ unsafe fn collator_u_strtol(
         acc = acc.wrapping_neg();
     }
     if php_zend_type_core::ptr_is_present(endptr.is_null()) {
-        *endptr = if any != 0 { s.sub(1) } else { nptr };
+        *endptr = if php_zend_type_core::value_is_nonzero(any) { s.sub(1) } else { nptr };
     }
     acc as i64
 }
@@ -671,7 +671,7 @@ pub unsafe extern "C" fn collator_is_numeric(
     dval: *mut f64,
     allow_errors: bool,
 ) -> u8 {
-    if length == 0 {
+    if php_zend_type_core::value_is_zero(length) {
         return 0;
     }
     let mut erange = false;
@@ -908,7 +908,7 @@ pub unsafe extern "C" fn collator_convert_string_to_number_if_possible(
         &raw mut dval,
         false,
     );
-    if is_numeric != 0 {
+    if php_zend_type_core::value_is_nonzero(is_numeric) {
         if is_numeric == IS_LONG as u8 {
             *rv = zval_long(lval);
         }
@@ -1444,7 +1444,7 @@ pub unsafe extern "C" fn zif_collator_get_sort_key(
         ::core::ptr::null_mut(),
         0,
     );
-    if key_len == 0 {
+    if php_zend_type_core::value_is_zero(key_len) {
         _efree(ustr as *mut ::core::ffi::c_void);
         retval_bool(return_value, false);
         return;
@@ -1458,7 +1458,7 @@ pub unsafe extern "C" fn zif_collator_get_sort_key(
         key_len,
     );
     _efree(ustr as *mut ::core::ffi::c_void);
-    if key_len == 0 {
+    if php_zend_type_core::value_is_zero(key_len) {
         zend_string_efree(key_str);
         retval_bool(return_value, false);
         return;

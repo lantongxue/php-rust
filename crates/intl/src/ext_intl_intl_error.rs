@@ -1889,7 +1889,7 @@ pub unsafe extern "C" fn intl_error_set_custom_msg(
             as *mut zend_string;
     }
     if php_zend_type_core::ptr_is_absent(err.is_null()) {
-        if intl_globals.error_level != 0 {
+        if php_zend_type_core::value_is_nonzero(intl_globals.error_level) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 intl_globals.error_level as ::core::ffi::c_int,
@@ -2048,7 +2048,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
         any = 1 as ::core::ffi::c_int;
     }
     if (*pe).offset >= 0 as int32_t {
-        if any != 0 {
+        if php_zend_type_core::value_is_nonzero(any) {
             smart_str_appends(
                 &raw mut ret,
                 b", \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2069,7 +2069,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
     if (*pe).preContext[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
         != 0 as ::core::ffi::c_int
     {
-        if any != 0 {
+        if php_zend_type_core::value_is_nonzero(any) {
             smart_str_appends(
                 &raw mut ret,
                 b", \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2106,7 +2106,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
     if (*pe).postContext[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
         != 0 as ::core::ffi::c_int
     {
-        if any != 0 {
+        if php_zend_type_core::value_is_nonzero(any) {
             smart_str_appends(
                 &raw mut ret,
                 b", \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2140,7 +2140,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
         );
         any = 1 as ::core::ffi::c_int;
     }
-    if any == 0 {
+    if php_zend_type_core::value_is_zero(any) {
         smart_str_free(&raw mut ret);
         smart_str_appends(
             &raw mut ret,

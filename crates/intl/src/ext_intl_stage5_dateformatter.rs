@@ -254,7 +254,7 @@ unsafe fn process_calendar_arg(
             true,
         )
     } else if php_zend_type_core::ptr_is_absent(calendar_obj.is_null()) {
-        if calendar_long != 0 && calendar_long != 1 {
+        if php_zend_type_core::value_is_nonzero(calendar_long) && calendar_long != 1 {
             intl_errors_set(
                 err,
                 U_ILLEGAL_ARGUMENT_ERROR,
@@ -387,7 +387,7 @@ unsafe fn datefmt_ctor(
         return false;
     }
     let orig_locale_len = locale_len;
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale_str = intl_locale_get_default() as *mut ::core::ffi::c_char;
         locale_len = libc_strlen(locale_str);
     }
@@ -473,7 +473,7 @@ unsafe fn datefmt_ctor(
             return false;
         }
     }
-    if calendar_owned && !calendar_is_null && calendar_long != 0 && calendar_long != 1 {
+    if calendar_owned && !calendar_is_null && php_zend_type_core::value_is_nonzero(calendar_long) && calendar_long != 1 {
         intl_errors_set(
             &raw mut (*dfo).err,
             U_ILLEGAL_ARGUMENT_ERROR,
@@ -1296,14 +1296,14 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             hash_foreach_key_val(ht, |_, _, z| {
                 let z = zval_deref(z);
                 if (*z).u1 & 0xff != IS_LONG || !valid_format_style((*z).value.lval) {
-                    bad = Some(if idx == 0 {
+                    bad = Some(if php_zend_type_core::value_is_zero(idx) {
                         &b"bad format; the date format (first element of the array) is not valid\0"[..]
                     } else {
                         &b"bad format; the time format (second element of the array) is not valid\0"[..]
                     });
                     return false;
                 }
-                if idx == 0 {
+                if php_zend_type_core::value_is_zero(idx) {
                     date_style = (*z).value.lval;
                 } else {
                     time_style = (*z).value.lval;

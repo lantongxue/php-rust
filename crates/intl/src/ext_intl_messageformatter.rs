@@ -369,7 +369,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
             return FAILURE;
         }
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     let umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(mfo));
@@ -640,7 +640,7 @@ fn find_matching_brace(p: &[u8], start: usize, limit: usize) -> Option<usize> {
             }
             b'}' => {
                 depth -= 1;
-                if depth == 0 {
+                if php_zend_type_core::value_is_zero(depth) {
                     return Some(i);
                 }
                 i += 1;
@@ -1471,7 +1471,7 @@ fn rewrite_choice_style(
 /// Freeze the PHP default timezone on first format (upstream
 /// msgformat_set_timezone with tz_set caching).
 unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bool {
-    if (*mfo).tz_set != 0 {
+    if php_zend_type_core::value_is_nonzero((*mfo).tz_set) {
         return true;
     }
     let tzinfo = get_timezone_info();
@@ -1814,7 +1814,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
         msgformat_data_free(mfo);
         return;
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(mfo));
@@ -2249,7 +2249,7 @@ unsafe fn msgfmt_do_parse(
     let locale_ptr = umsg_getLocale((*mfo).umsgf);
     let locale: Vec<u8> =
         std::slice::from_raw_parts(locale_ptr as *const u8, libc_strlen(locale_ptr)).to_vec();
-    let tz = if (*mfo).tz_set != 0 { msg_frozen_tz(mfo) } else { None };
+    let tz = if php_zend_type_core::value_is_nonzero((*mfo).tz_set) { msg_frozen_tz(mfo) } else { None };
     let source_bytes = std::slice::from_raw_parts(source as *const u8, source_len).to_vec();
     let ctx = ParseCtx { pattern: &pattern, source: &source_bytes, locale, tz };
     let segs = message_segments(&pattern, (0, pattern.len()));
@@ -2355,7 +2355,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
         msgformat_data_free(mfo);
         return;
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, ::core::ptr::null_mut(), msg_err_code_ptr(mfo));

@@ -3802,7 +3802,7 @@ unsafe extern "C" fn php_openssl_matches_wildcard_name(
         return 0 as ::core::ffi::c_int != 0;
     }
     prefix_len = wildcard.offset_from(certname) as ::core::ffi::c_long as size_t;
-    if prefix_len != 0
+    if php_zend_type_core::value_is_nonzero(prefix_len)
         && strncasecmp(subjectname, certname, prefix_len) != 0 as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -3906,7 +3906,7 @@ unsafe extern "C" fn php_openssl_matches_san_list(
                 } else {
                     len = strlen(cert_name as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int;
-                    if len != 0
+                    if php_zend_type_core::value_is_nonzero(len)
                         && strcmp(
                             cert_name.offset((len - 1 as ::core::ffi::c_int) as isize)
                                 as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_char,
@@ -4240,8 +4240,8 @@ unsafe extern "C" fn php_openssl_apply_peer_verification_policy(
             php_zend_type_core::ptr_is_present(val.is_null())
         }) as ::core::ffi::c_int;
     peer_fingerprint = val;
-    if (must_verify_peer != 0 || must_verify_peer_name != 0
-        || must_verify_fingerprint != 0) && php_zend_type_core::ptr_is_absent(peer.is_null())
+    if (php_zend_type_core::value_is_nonzero(must_verify_peer) || php_zend_type_core::value_is_nonzero(must_verify_peer_name)
+        || php_zend_type_core::value_is_nonzero(must_verify_fingerprint)) && php_zend_type_core::ptr_is_absent(peer.is_null())
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4251,7 +4251,7 @@ unsafe extern "C" fn php_openssl_apply_peer_verification_policy(
         );
         return FAILURE;
     }
-    if must_verify_peer != 0 {
+    if php_zend_type_core::value_is_nonzero(must_verify_peer) {
         err = SSL_get_verify_result(ssl) as ::core::ffi::c_int;
         let mut current_block_11: u64;
         match err {
@@ -4303,7 +4303,7 @@ unsafe extern "C" fn php_openssl_apply_peer_verification_policy(
             }
         }
     }
-    if must_verify_fingerprint != 0 {
+    if php_zend_type_core::value_is_nonzero(must_verify_fingerprint) {
         if zval_get_type(peer_fingerprint) as ::core::ffi::c_int == IS_STRING
             || zval_get_type(peer_fingerprint) as ::core::ffi::c_int == IS_ARRAY
         {
@@ -4326,7 +4326,7 @@ unsafe extern "C" fn php_openssl_apply_peer_verification_policy(
             return FAILURE;
         }
     }
-    if must_verify_peer_name != 0 {
+    if php_zend_type_core::value_is_nonzero(must_verify_peer_name) {
         if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) { (*(*stream).ctx).ptr } else { NULL_0 })
             as *mut php_stream_context)
             .is_null()
@@ -4348,7 +4348,7 @@ unsafe extern "C" fn php_openssl_apply_peer_verification_policy(
                     as *mut ::core::ffi::c_char;
             }
         }
-        if php_zend_type_core::ptr_is_absent(peer_name.is_null()) && (*sslsock).is_client != 0 {
+        if php_zend_type_core::ptr_is_absent(peer_name.is_null()) && php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
             peer_name = (*sslsock).url_name;
         }
         if php_zend_type_core::ptr_is_present(peer_name.is_null()) {
@@ -4592,7 +4592,7 @@ unsafe extern "C" fn php_openssl_enable_peer_verification(
         } else {
             ::core::ptr::null_mut::<::core::ffi::c_char>()
         };
-    } else if (*sslsock).is_client == 0 {
+    } else if php_zend_type_core::value_is_zero((*sslsock).is_client) {
         let mut cert_names: *mut stack_st_X509_NAME = SSL_load_client_CA_file(cafile);
         if php_zend_type_core::ptr_is_present(cert_names.is_null()) {
             SSL_CTX_set_client_CA_list(ctx, cert_names);
@@ -4628,7 +4628,7 @@ unsafe extern "C" fn php_openssl_enable_peer_verification(
                 return FAILURE;
             }
         }
-    } else if (*sslsock).is_client != 0 && SSL_CTX_set_default_verify_paths(ctx) == 0 {
+    } else if php_zend_type_core::value_is_nonzero((*sslsock).is_client) && SSL_CTX_set_default_verify_paths(ctx) == 0 {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4847,10 +4847,10 @@ unsafe extern "C" fn php_openssl_get_proto_version_flags(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ver: ::core::ffi::c_int = 0;
-    if min == 0 {
+    if php_zend_type_core::value_is_zero(min) {
         min = php_openssl_get_min_proto_version_flag(flags);
     }
-    if max == 0 {
+    if php_zend_type_core::value_is_zero(max) {
         max = php_openssl_get_max_proto_version_flag(flags);
     }
     ver = PHP_OPENSSL_MIN_PROTO_VERSION;
@@ -5278,7 +5278,7 @@ unsafe extern "C" fn php_openssl_server_sni_callback(
     stream = SSL_get_ex_data(ssl_handle, php_openssl_get_ssl_stream_data_index())
         as *mut php_stream;
     sslsock = (*stream).abstract_0 as *mut php_openssl_netstream_data_t;
-    if !((*sslsock).sni_cert_count != 0 && php_zend_type_core::ptr_is_present((*sslsock).sni_certs.is_null())) {
+    if !(php_zend_type_core::value_is_nonzero((*sslsock).sni_cert_count) && php_zend_type_core::ptr_is_present((*sslsock).sni_certs.is_null())) {
         return SSL_TLSEXT_ERR_NOACK;
     }
     i = 0 as ::core::ffi::c_uint;
@@ -5857,7 +5857,7 @@ unsafe extern "C" fn php_openssl_setup_crypto(
         & STREAM_CRYPTO_IS_CLIENT as ::core::ffi::c_uint) as ::core::ffi::c_int;
     method_flags = ((*cparam).inputs.method as ::core::ffi::c_uint
         & !STREAM_CRYPTO_IS_CLIENT as ::core::ffi::c_uint) as ::core::ffi::c_int;
-    method = if (*sslsock).is_client != 0 {
+    method = if php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
         TLS_client_method()
     } else {
         TLS_server_method()
@@ -6081,7 +6081,7 @@ unsafe extern "C" fn php_openssl_setup_crypto(
             (*sslsock).ctx = ::core::ptr::null_mut::<SSL_CTX>();
             return FAILURE;
         }
-        if (*sslsock).is_client != 0 {
+        if php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
             if SSL_CTX_set_alpn_protos(
                 (*sslsock).ctx,
                 alpn,
@@ -6187,13 +6187,13 @@ unsafe extern "C" fn php_openssl_setup_crypto(
             1 as ::core::ffi::c_int != 0,
         );
     }
-    if (*sslsock).is_client == 0
+    if php_zend_type_core::value_is_zero((*sslsock).is_client)
         && php_openssl_enable_server_sni(stream, sslsock, verify_peer)
             as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return FAILURE;
     }
-    if (*sslsock).is_client == 0 {
+    if php_zend_type_core::value_is_zero((*sslsock).is_client) {
         php_openssl_init_server_reneg_limit(stream, sslsock);
     }
     SSL_ctrl((*sslsock).ssl_handle, SSL_CTRL_MODE, 0x10 as ::core::ffi::c_long, NULL_0);
@@ -6327,11 +6327,11 @@ unsafe extern "C" fn php_openssl_set_blocking(
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut block: ::core::ffi::c_int,
 ) -> zend_result {
-    let mut result: zend_result = php_set_sock_blocking((*sslsock).s.socket, block != 0);
+    let mut result: zend_result = php_set_sock_blocking((*sslsock).s.socket, php_zend_type_core::value_is_nonzero(block));
     if (SUCCESS as ::core::ffi::c_int == result as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        (*sslsock).s.is_blocked = block != 0;
+        (*sslsock).s.is_blocked = php_zend_type_core::value_is_nonzero(block);
     }
     return result;
 }
@@ -6344,16 +6344,16 @@ unsafe extern "C" fn php_openssl_enable_crypto(
     let mut retry: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut cert_captured: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut peer_cert: *mut X509 = ::core::ptr::null_mut::<X509>();
-    if (*cparam).inputs.activate != 0 && (*sslsock).ssl_active == 0 {
+    if php_zend_type_core::value_is_nonzero((*cparam).inputs.activate) && php_zend_type_core::value_is_zero((*sslsock).ssl_active) {
         let mut start_time: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut timeout: *mut timeval = ::core::ptr::null_mut::<timeval>();
         let mut blocked: bool = (*sslsock).s.is_blocked;
         let mut has_timeout: bool = false_0 != 0;
-        if (*sslsock).is_client != 0 {
+        if php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
             php_openssl_enable_client_sni(stream, sslsock);
         }
         if (*sslsock).state_set() == 0 {
-            if (*sslsock).is_client != 0 {
+            if php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
                 SSL_set_connect_state((*sslsock).ssl_handle);
             } else {
                 SSL_set_accept_state((*sslsock).ssl_handle);
@@ -6372,14 +6372,14 @@ unsafe extern "C" fn php_openssl_enable_crypto(
                 NULL_0,
             );
         }
-        timeout = if (*sslsock).is_client != 0 {
+        timeout = if php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
             &raw mut (*sslsock).connect_timeout
         } else {
             &raw mut (*sslsock).s.timeout
         };
         has_timeout = !(*sslsock).s.is_blocked
             && ((*timeout).tv_sec > 0 as __time_t
-                || (*timeout).tv_sec == 0 as __time_t && (*timeout).tv_usec != 0);
+                || (*timeout).tv_sec == 0 as __time_t && php_zend_type_core::value_is_nonzero((*timeout).tv_usec));
         if has_timeout {
             gettimeofday(&raw mut start_time, NULL_0);
         }
@@ -6387,7 +6387,7 @@ unsafe extern "C" fn php_openssl_enable_crypto(
             let mut cur_time: timeval = timeval { tv_sec: 0, tv_usec: 0 };
             let mut elapsed_time: timeval = timeval { tv_sec: 0, tv_usec: 0 };
             ERR_clear_error();
-            if (*sslsock).is_client != 0 {
+            if php_zend_type_core::value_is_nonzero((*sslsock).is_client) {
                 n = SSL_connect((*sslsock).ssl_handle);
             } else {
                 n = SSL_accept((*sslsock).ssl_handle);
@@ -6410,7 +6410,7 @@ unsafe extern "C" fn php_openssl_enable_crypto(
             }
             if n <= 0 as ::core::ffi::c_int {
                 retry = php_openssl_handle_ssl_error(stream, n, blocked);
-                if retry != 0 {
+                if php_zend_type_core::value_is_nonzero(retry) {
                     let mut err: ::core::ffi::c_int = SSL_get_error(
                         (*sslsock).ssl_handle,
                         n,
@@ -6436,7 +6436,7 @@ unsafe extern "C" fn php_openssl_enable_crypto(
             } else {
                 retry = 0 as ::core::ffi::c_int;
             }
-            if !(retry != 0) {
+            if !(php_zend_type_core::value_is_nonzero(retry)) {
                 break;
             }
         }
@@ -6492,11 +6492,11 @@ unsafe extern "C" fn php_openssl_enable_crypto(
                 );
             }
         }
-        if n != 0 && php_zend_type_core::ptr_is_present(peer_cert.is_null()) && cert_captured == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero(n) && php_zend_type_core::ptr_is_present(peer_cert.is_null()) && cert_captured == 0 as ::core::ffi::c_int {
             X509_free(peer_cert);
         }
         return n;
-    } else if (*cparam).inputs.activate == 0 && (*sslsock).ssl_active != 0 {
+    } else if php_zend_type_core::value_is_zero((*cparam).inputs.activate) && php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
         SSL_shutdown((*sslsock).ssl_handle);
         (*sslsock).ssl_active = 0 as ::core::ffi::c_int;
     }
@@ -6529,7 +6529,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
 ) -> ssize_t {
     let mut sslsock: *mut php_openssl_netstream_data_t = (*stream).abstract_0
         as *mut php_openssl_netstream_data_t;
-    if (*sslsock).ssl_active != 0 {
+    if php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
         let mut supplemental: bool = (*stream).has_buffered_data() != 0;
         let mut retry: ::core::ffi::c_int = !supplemental as ::core::ffi::c_int;
         let mut start_time: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -6548,7 +6548,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
         }
         if !(*sslsock).s.is_blocked && php_zend_type_core::ptr_is_present(timeout.is_null())
             && ((*timeout).tv_sec > 0 as __time_t
-                || (*timeout).tv_sec == 0 as __time_t && (*timeout).tv_usec != 0)
+                || (*timeout).tv_sec == 0 as __time_t && php_zend_type_core::value_is_nonzero((*timeout).tv_usec))
         {
             has_timeout = true_0 != 0;
             gettimeofday(&raw mut start_time, NULL_0);
@@ -6571,7 +6571,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
                 }
             }
             ERR_clear_error();
-            if read != 0 {
+            if php_zend_type_core::value_is_nonzero(read) {
                 nr_bytes = SSL_read(
                     (*sslsock).ssl_handle,
                     buf as *mut ::core::ffi::c_void,
@@ -6607,7 +6607,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
                     0 as ::core::ffi::c_int != 0,
                 );
                 if *__errno_location() == EAGAIN && err == SSL_ERROR_WANT_READ
-                    && read != 0
+                    && php_zend_type_core::value_is_nonzero(read)
                 {
                     retry = 1 as ::core::ffi::c_int;
                 }
@@ -6616,7 +6616,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
                 {
                     retry = 1 as ::core::ffi::c_int;
                 }
-                if read != 0 {
+                if php_zend_type_core::value_is_nonzero(read) {
                     (*stream)
                         .set_eof(
                             (retry == 0 as ::core::ffi::c_int
@@ -6630,8 +6630,8 @@ unsafe extern "C" fn php_openssl_sockop_io(
                 {
                     break;
                 }
-                if retry != 0 {
-                    if read != 0 {
+                if php_zend_type_core::value_is_nonzero(retry) {
+                    if php_zend_type_core::value_is_nonzero(read) {
                         php_pollfd_for(
                             (*sslsock).s.socket,
                             if err == SSL_ERROR_WANT_WRITE {
@@ -6670,7 +6670,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
                     break;
                 }
                 if began_blocked {
-                    if read != 0 {
+                    if php_zend_type_core::value_is_nonzero(read) {
                         php_pollfd_for(
                             (*sslsock).s.socket,
                             if err_0 == SSL_ERROR_WANT_WRITE {
@@ -6701,7 +6701,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
                     }
                 }
             }
-            if !(retry != 0) {
+            if !(php_zend_type_core::value_is_nonzero(retry)) {
                 break;
             }
         }
@@ -6796,7 +6796,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
         }) as ssize_t;
     } else {
         let mut nr_bytes_0: size_t = 0 as size_t;
-        if read != 0 {
+        if php_zend_type_core::value_is_nonzero(read) {
             nr_bytes_0 = php_stream_socket_ops
                 .read
                 .expect("non-null function pointer")(stream, buf, count) as size_t;
@@ -6840,8 +6840,8 @@ unsafe extern "C" fn php_openssl_sockop_close(
     let mut sslsock: *mut php_openssl_netstream_data_t = (*stream).abstract_0
         as *mut php_openssl_netstream_data_t;
     let mut i: ::core::ffi::c_uint = 0;
-    if close_handle != 0 {
-        if (*sslsock).ssl_active != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
+        if php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
             SSL_shutdown((*sslsock).ssl_handle);
             (*sslsock).ssl_active = 0 as ::core::ffi::c_int;
         }
@@ -7134,7 +7134,7 @@ unsafe extern "C" fn php_openssl_tcp_sockop_accept(
                 zend_gc_addref(&raw mut (*(*stream).ctx).gc);
             }
         }
-        if php_zend_type_core::ptr_is_present((*xparam).outputs.client.is_null()) && (*sock).enable_on_connect != 0 {
+        if php_zend_type_core::ptr_is_present((*xparam).outputs.client.is_null()) && php_zend_type_core::value_is_nonzero((*sock).enable_on_connect) {
             (*sock).method = ::core::mem::transmute::<
                 ::core::ffi::c_uint,
                 php_stream_xport_crypt_method_t,
@@ -7201,7 +7201,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
         as *mut php_stream_xport_param;
     match option {
         PHP_STREAM_OPTION_META_DATA_API => {
-            if (*sslsock).ssl_active != 0 {
+            if php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
                 let mut tmp: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7328,7 +7328,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
             }
             if (*sslsock).s.socket == -(1 as ::core::ffi::c_int) {
                 alive = 0 as ::core::ffi::c_int;
-            } else if (*sslsock).ssl_active == 0 && value == 0 as ::core::ffi::c_int
+            } else if php_zend_type_core::value_is_zero((*sslsock).ssl_active) && value == 0 as ::core::ffi::c_int
                 && (*stream).flags & PHP_STREAM_FLAG_NO_IO as uint32_t == 0
                 && (MSG_DONTWAIT as ::core::ffi::c_int != 0 as ::core::ffi::c_int
                     || !(*sslsock).s.is_blocked)
@@ -7338,7 +7338,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                     &raw mut tv,
                 ) > 0 as ::core::ffi::c_int
             {
-                if (*sslsock).ssl_active != 0 {
+                if php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
                     let mut retry: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
                     let mut start_time: timeval = timeval { tv_sec: 0, tv_usec: 0 };
                     let mut timeout: *mut timeval = ::core::ptr::null_mut::<timeval>();
@@ -7353,7 +7353,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                     if !(*sslsock).s.is_blocked && php_zend_type_core::ptr_is_present(timeout.is_null())
                         && ((*timeout).tv_sec > 0 as __time_t
                             || (*timeout).tv_sec == 0 as __time_t
-                                && (*timeout).tv_usec != 0)
+                                && php_zend_type_core::value_is_nonzero((*timeout).tv_usec))
                     {
                         has_timeout = true_0 != 0;
                         gettimeofday(&raw mut start_time, NULL_0);
@@ -7407,7 +7407,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                             if !began_blocked || !has_timeout {
                                 alive = retry;
                                 break;
-                            } else if retry != 0 {
+                            } else if php_zend_type_core::value_is_nonzero(retry) {
                                 left_time = php_openssl_subtract_timeval(
                                     *timeout,
                                     elapsed_time,
@@ -7430,7 +7430,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                             retry = 0 as ::core::ffi::c_int;
                             alive = 1 as ::core::ffi::c_int;
                         }
-                        if !(retry != 0) {
+                        if !(php_zend_type_core::value_is_nonzero(retry)) {
                             break;
                         }
                     }
@@ -7458,7 +7458,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                     }
                 }
             }
-            return if alive != 0 {
+            return if php_zend_type_core::value_is_nonzero(alive) {
                 PHP_STREAM_OPTION_RETURN_OK
             } else {
                 PHP_STREAM_OPTION_RETURN_ERR
@@ -7493,7 +7493,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                         .expect(
                             "non-null function pointer",
                         )(stream, option, value, ptrparam);
-                    if (*sslsock).enable_on_connect != 0
+                    if php_zend_type_core::value_is_nonzero((*sslsock).enable_on_connect)
                         && ((*xparam).outputs.returncode == 0 as ::core::ffi::c_int
                             || (*xparam).op as ::core::ffi::c_uint
                                 == STREAM_XPORT_OP_CONNECT_ASYNC as ::core::ffi::c_int
@@ -7548,7 +7548,7 @@ unsafe extern "C" fn php_openssl_sockop_cast(
         as *mut php_openssl_netstream_data_t;
     match castas {
         PHP_STREAM_AS_STDIO => {
-            if (*sslsock).ssl_active != 0 {
+            if php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
                 return FAILURE as ::core::ffi::c_int;
             }
             if php_zend_type_core::ptr_is_present(ret.is_null()) {
@@ -7566,7 +7566,7 @@ unsafe extern "C" fn php_openssl_sockop_cast(
         PHP_STREAM_AS_FD_FOR_SELECT => {
             if php_zend_type_core::ptr_is_present(ret.is_null()) {
                 let mut pending: size_t = 0;
-                if (*stream).writepos == (*stream).readpos && (*sslsock).ssl_active != 0
+                if (*stream).writepos == (*stream).readpos && php_zend_type_core::value_is_nonzero((*sslsock).ssl_active)
                     && {
                         pending = SSL_pending((*sslsock).ssl_handle) as size_t;
                         pending > 0 as size_t
@@ -7586,7 +7586,7 @@ unsafe extern "C" fn php_openssl_sockop_cast(
             return SUCCESS as ::core::ffi::c_int;
         }
         PHP_STREAM_AS_FD | PHP_STREAM_AS_SOCKETD => {
-            if (*sslsock).ssl_active != 0 {
+            if php_zend_type_core::value_is_nonzero((*sslsock).ssl_active) {
                 return FAILURE as ::core::ffi::c_int;
             }
             if php_zend_type_core::ptr_is_present(ret.is_null()) {
@@ -7723,14 +7723,14 @@ unsafe extern "C" fn php_openssl_get_url_name(
         let mut host: *const ::core::ffi::c_char = &raw mut (*host_zv.value.str_0).val
             as *mut ::core::ffi::c_char;
         let mut len: size_t = (*host_zv.value.str_0).len;
-        while len != 0
+        while php_zend_type_core::value_is_nonzero(len)
             && *host.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                 == '.' as i32
         {
             len = len.wrapping_sub(1);
         }
-        if len != 0 {
-            url_name = if is_persistent != 0 {
+        if php_zend_type_core::value_is_nonzero(len) {
+            url_name = if php_zend_type_core::value_is_nonzero(is_persistent) {
                 zend_strndup(host, len)
             } else {
                 _estrndup(host, len)

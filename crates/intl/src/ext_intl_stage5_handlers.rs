@@ -524,7 +524,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
     {
         return;
     }
-    if zone_type != 0 && zone_type != 1 && zone_type != 2 {
+    if php_zend_type_core::value_is_nonzero(zone_type) && zone_type != 1 && zone_type != 2 {
         zend_argument_value_error(
             1,
             b"must be one of IntlTimeZone::TYPE_ANY, IntlTimeZone::TYPE_CANONICAL, or IntlTimeZone::TYPE_CANONICAL_LOCATION\0"
@@ -1053,7 +1053,7 @@ pub unsafe fn tz_display_name(
                 let sign = if off < 0 { '-' } else { '+' };
                 let a = off.abs() / 1000;
                 format!("{}{:02}{:02}", sign, a / 3600, (a % 3600) / 60)
-            } else if off == 0 {
+            } else if php_zend_type_core::value_is_zero(off) {
                 "GMT".to_string()
             } else {
                 let sign = if off < 0 { '-' } else { '+' };
@@ -1505,7 +1505,7 @@ unsafe extern "C" fn intliterator_get_iterator(
     object: *mut zval,
     by_ref: i32,
 ) -> *mut ::core::ffi::c_void {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
             b"Iteration by reference is not supported\0".as_ptr() as *const ::core::ffi::c_char,

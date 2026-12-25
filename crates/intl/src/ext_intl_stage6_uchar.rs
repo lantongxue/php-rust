@@ -849,7 +849,7 @@ pub unsafe extern "C" fn zim_IntlChar_getFC_NFKC_Closure(
         0,
         &raw mut error,
     );
-    if closure_len == 0 {
+    if php_zend_type_core::value_is_zero(closure_len) {
         retval_empty_string(return_value);
         return;
     }

@@ -339,7 +339,7 @@ pub unsafe fn libc_strcmp(
         if x != y {
             return x as i32 - y as i32;
         }
-        if x == 0 {
+        if php_zend_type_core::value_is_zero(x) {
             return 0;
         }
         i += 1;
@@ -356,7 +356,7 @@ pub unsafe fn libc_strcasecmp(
         if x != y {
             return x as i32 - y as i32;
         }
-        if x == 0 {
+        if php_zend_type_core::value_is_zero(x) {
             return 0;
         }
         i += 1;
@@ -372,7 +372,7 @@ pub unsafe fn libc_strncmp(
         if x != y {
             return x as i32 - y as i32;
         }
-        if x == 0 {
+        if php_zend_type_core::value_is_zero(x) {
             return 0;
         }
     }
@@ -385,7 +385,7 @@ pub unsafe fn php_memnstr(
     needle_len: usize,
     end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if needle_len == 0 {
+    if php_zend_type_core::value_is_zero(needle_len) {
         return haystack;
     }
     let hlen = end.offset_from(haystack) as usize;

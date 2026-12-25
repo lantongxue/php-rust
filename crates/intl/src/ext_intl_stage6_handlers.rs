@@ -300,7 +300,7 @@ unsafe fn rb_array_fetch(
     let is_numeric = php_zend_type_core::ptr_is_absent(offset_str.is_null());
     if php_zend_type_core::ptr_is_present(offset_str.is_null()) {
         if zstr_len(offset_str) == 0 {
-            if offset_arg_num != 0 {
+            if php_zend_type_core::value_is_nonzero(offset_arg_num) {
                 zend_argument_must_not_be_empty_error(offset_arg_num);
             } else {
                 zend_value_error(
@@ -313,7 +313,7 @@ unsafe fn rb_array_fetch(
         (*rb).child = ures_getByKey((*rb).me, key, (*rb).child, &raw mut (*rb).err.code);
     } else {
         if offset_int < i32::MIN as i64 || offset_int > i32::MAX as i64 {
-            if offset_arg_num != 0 {
+            if php_zend_type_core::value_is_nonzero(offset_arg_num) {
                 zend_argument_value_error(
                     offset_arg_num,
                     b"index must be between %d and %d\0".as_ptr()
@@ -576,7 +576,7 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
         );
         return;
     }
-    if bundlename_len == 0 {
+    if php_zend_type_core::value_is_zero(bundlename_len) {
         bundlename = ::core::ptr::null_mut();
     }
     let icuenum = ures_openAvailableLocales(bundlename, &raw mut icuerror);
@@ -764,7 +764,7 @@ unsafe extern "C" fn rb_get_iterator(
     object: *mut zval,
     byref: i32,
 ) -> *mut ::core::ffi::c_void {
-    if byref != 0 {
+    if php_zend_type_core::value_is_nonzero(byref) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"An iterator cannot be used with foreach by reference\0".as_ptr()
@@ -907,7 +907,7 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
     if !check_locale_len(locale_len) {
         return false;
     }
-    if locale_len == 0 {
+    if php_zend_type_core::value_is_zero(locale_len) {
         locale_str = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     if locale_is_bogus(bytes_of(locale_str, libc_strlen(locale_str)).as_slice()) {
@@ -1269,7 +1269,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
     if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         try_assign_ref_long(error_code, ret as i64);
     }
-    retval_bool(return_value, ret != 0);
+    retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
 }
 
 #[no_mangle]
@@ -1316,7 +1316,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
     if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         try_assign_ref_long(error_code, ret as i64);
     }
-    retval_bool(return_value, ret != 0);
+    retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
 }
 
 #[no_mangle]
@@ -1477,7 +1477,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
     let set = uset_openEmpty();
     // USET_IGNORE_SPACE=1, CASE_INSENSITIVE=2, ADD_CASE_MAPPINGS=4,
     // SIMPLE_CASE_INSENSITIVE=6 (ICU 73+)
-    if pattern_option != 0
+    if php_zend_type_core::value_is_nonzero(pattern_option)
         && pattern_option != 1
         && pattern_option != (1 | 6)
         && pattern_option != (1 | 2)

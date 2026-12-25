@@ -1318,7 +1318,7 @@ pub unsafe extern "C" fn zif_intlcal_get_locale(
     {
         return;
     }
-    if locale_type != 1 && locale_type != 0 {
+    if locale_type != 1 && php_zend_type_core::value_is_nonzero(locale_type) {
         // ULOC_ACTUAL_LOCALE=1, ULOC_VALID_LOCALE=0
         zend_argument_value_error(
             arg_pos(execute_data, 2),
@@ -1433,7 +1433,7 @@ pub unsafe extern "C" fn zif_intlcal_in_daylight_time(
     if check_status(co, b"Error calling ICU method\0", return_value) {
         return;
     }
-    retval_bool(return_value, ret != 0);
+    retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
 }
 
 #[no_mangle]
@@ -1548,13 +1548,13 @@ pub unsafe extern "C" fn zif_intlcal_is_weekend(
         if check_status(co, b"Error calling ICU method\0", return_value) {
             return;
         }
-        retval_bool(return_value, ret != 0);
+        retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
     } else {
         let ret = ucal_isWeekend(cal_handle(co), date, &raw mut (*co).err.code);
         if check_status(co, b"Error calling ICU method\0", return_value) {
             return;
         }
-        retval_bool(return_value, ret != 0);
+        retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
     }
 }
 
@@ -1737,7 +1737,7 @@ pub unsafe extern "C" fn zif_intlcal_set_repeated_wall_time_option(
     {
         return;
     }
-    if option != 1 && option != 0 {
+    if option != 1 && php_zend_type_core::value_is_nonzero(option) {
         zend_argument_value_error(
             arg_pos(execute_data, 2),
             b"must be either IntlCalendar::WALLTIME_FIRST or IntlCalendar::WALLTIME_LAST\0"
@@ -1771,7 +1771,7 @@ pub unsafe extern "C" fn zif_intlcal_set_skipped_wall_time_option(
     {
         return;
     }
-    if option != 1 && option != 0 && option != 2 {
+    if option != 1 && php_zend_type_core::value_is_nonzero(option) && option != 2 {
         zend_argument_value_error(
             arg_pos(execute_data, 2),
             b"must be one of IntlCalendar::WALLTIME_FIRST, IntlCalendar::WALLTIME_LAST, or IntlCalendar::WALLTIME_NEXT_VALID\0"
@@ -1903,7 +1903,7 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
         return;
     }
     let is_localtime = *(time_ptr.add(228) as *const u32);
-    let zone_id = if is_localtime == 0 {
+    let zone_id = if php_zend_type_core::value_is_zero(is_localtime) {
         Some("GMT".to_string())
     } else {
         let zone_type = *(time_ptr.add(232) as *const u32) as i32;
