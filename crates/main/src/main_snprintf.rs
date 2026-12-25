@@ -1185,7 +1185,7 @@ pub unsafe extern "C" fn ap_php_conv_10(
         magnitude = num as uint64_t;
         *is_negative = false_0 != 0;
     } else {
-        *is_negative = num < 0 as int64_t;
+        *is_negative = php_zend_type_core::value_is_negative(num);
         if *is_negative {
             let mut t: int64_t = num + 1 as int64_t;
             magnitude = (-t as uint64_t).wrapping_add(1 as uint64_t);
@@ -2129,7 +2129,7 @@ unsafe extern "C" fn format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && ui_num != 0 as uint64_t {
+                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2176,7 +2176,7 @@ unsafe extern "C" fn format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && ui_num != 0 as uint64_t {
+                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2223,7 +2223,7 @@ unsafe extern "C" fn format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && ui_num != 0 as uint64_t {
+                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2270,7 +2270,7 @@ unsafe extern "C" fn format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && ui_num != 0 as uint64_t {
+                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2317,7 +2317,7 @@ unsafe extern "C" fn format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && ui_num != 0 as uint64_t {
+                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2364,7 +2364,7 @@ unsafe extern "C" fn format_converter(
                                 s_len = s_len.wrapping_add(1);
                             }
                         }
-                        if alternate_form as ::core::ffi::c_int != 0 && ui_num != 0 as uint64_t {
+                        if alternate_form as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = *fmt;
                             s = s.offset(-1);
@@ -2733,7 +2733,7 @@ unsafe extern "C" fn format_converter(
                                 as *mut ::core::ffi::c_char,
                             &raw mut s_len,
                         );
-                        if ui_num != 0 as uint64_t {
+                        if php_zend_type_core::value_is_nonzero(ui_num) {
                             s = s.offset(-1);
                             *s = 'x' as i32 as ::core::ffi::c_char;
                             s = s.offset(-1);
@@ -3014,7 +3014,7 @@ unsafe extern "C" fn format_converter(
                         }
                     }
                     i = s_len;
-                    while i != 0 as size_t {
+                    while php_zend_type_core::value_is_nonzero(i) {
                         if sp < bep {
                             let fresh9 = sp;
                             sp = sp.offset(1);
@@ -3064,7 +3064,7 @@ unsafe extern "C" fn strx_printv(
         nextb: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
     let mut cc: size_t = 0;
-    if len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(len) {
         od.buf_end = !(0 as ::core::ffi::c_int) as *mut ::core::ffi::c_char;
         od.nextb = !(0 as ::core::ffi::c_int) as *mut ::core::ffi::c_char;
     } else {
@@ -3072,7 +3072,7 @@ unsafe extern "C" fn strx_printv(
         od.nextb = buf;
     }
     cc = format_converter(&raw mut od, format, ap.as_va_list());
-    if len != 0 as size_t && od.nextb <= od.buf_end {
+    if php_zend_type_core::value_is_nonzero(len) && od.nextb <= od.buf_end {
         *od.nextb = '\0' as i32 as ::core::ffi::c_char;
     }
     return cc;

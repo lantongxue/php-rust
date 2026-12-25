@@ -395,12 +395,12 @@ unsafe extern "C" fn read_32bit_header(
     *tzf = (*tzf).offset(::core::mem::size_of::<[uint32_t; 6]>() as usize as isize);
 }
 unsafe extern "C" fn detect_slim_file(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_int {
-    if (*tz)._bit32.ttisgmtcnt == 0 as uint32_t
-        && (*tz)._bit32.ttisstdcnt == 0 as uint32_t
-        && (*tz)._bit32.leapcnt == 0 as uint32_t
-        && (*tz)._bit32.timecnt == 0 as uint32_t
-        && (*tz)._bit32.typecnt == 1 as uint32_t
-        && (*tz)._bit32.charcnt == 1 as uint32_t
+    if php_zend_type_core::value_is_zero((*tz)._bit32.ttisgmtcnt)
+        && php_zend_type_core::value_is_zero((*tz)._bit32.ttisstdcnt)
+        && php_zend_type_core::value_is_zero((*tz)._bit32.leapcnt)
+        && php_zend_type_core::value_is_zero((*tz)._bit32.timecnt)
+        && php_zend_type_core::value_is_one((*tz)._bit32.typecnt)
+        && php_zend_type_core::value_is_one((*tz)._bit32.charcnt)
     {
         return 1 as ::core::ffi::c_int;
     }
@@ -664,7 +664,7 @@ unsafe extern "C" fn read_64bit_transitions(
         while (i as uint64_t) < (*tz).bit64.timecnt {
             *buffer.offset(i as isize) =
                 timelib_conv_int64_unsigned(*buffer.offset(i as isize) as uint64_t) as int64_t;
-            if i > 0 as uint32_t
+            if php_zend_type_core::value_is_positive(i)
                 && !(*buffer.offset(i as isize)
                     > *buffer.offset(i.wrapping_sub(1 as uint32_t) as isize))
             {
@@ -4159,7 +4159,7 @@ pub unsafe extern "C" fn timelib_fetch_timezone_offset(
                 ::core::ptr::null_mut::<timelib_sll>(),
             );
         }
-        if (*tz).bit64.typecnt == 1 as uint64_t {
+        if php_zend_type_core::value_is_one((*tz).bit64.typecnt) {
             *transition_time = INT64_MIN as timelib_sll;
             return (*tz).type_0.offset(0 as ::core::ffi::c_int as isize) as *mut ttinfo;
         }

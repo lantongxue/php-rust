@@ -2933,7 +2933,7 @@ unsafe extern "C" fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::f
     } else {
         sapi_globals.post_max_size
     };
-    if post_max_size > 0 as zend_long && sapi_globals.read_post_bytes > post_max_size {
+    if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.read_post_bytes > post_max_size {
         return 0 as ::core::ffi::c_int;
     }
     bytes_to_read = (*self_0).bufsize - (*self_0).bytes_in_buffer;
@@ -3485,7 +3485,7 @@ unsafe extern "C" fn multipart_buffer_read(
     } else {
         bytes.wrapping_sub(1 as size_t)
     };
-    if len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(len) {
         memcpy(
             buf as *mut ::core::ffi::c_void,
             (*self_0).buf_begin as *const ::core::ffi::c_void,
@@ -3493,7 +3493,7 @@ unsafe extern "C" fn multipart_buffer_read(
         );
         *buf.offset(len as isize) = 0 as ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_present(bound.is_null())
-            && len > 0 as size_t
+            && php_zend_type_core::value_is_positive(len)
             && *buf.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                 == '\r' as i32
         {
@@ -3691,7 +3691,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                 ) -> *mut ::core::ffi::c_char,
         ) as php_rfc1867_basename_t;
     }
-    if post_max_size > 0 as zend_long && sapi_globals.request_info.content_length > post_max_size {
+    if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.request_info.content_length > post_max_size {
         if throw_exceptions {
             zend_throw_exception_ex(
                 zend_ce_request_parse_body_exception,
@@ -3713,7 +3713,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         }
         return;
     }
-    if body_parts_cnt < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(body_parts_cnt) {
         body_parts_cnt = max_input_vars + upload_cnt;
     }
     let mut body_parts_limit: ::core::ffi::c_int = body_parts_cnt as ::core::ffi::c_int;
@@ -3942,7 +3942,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
     loop {
         match current_block {
             3918111823007403713 => {
-                if post_max_size > 0 as zend_long && sapi_globals.read_post_bytes > post_max_size {
+                if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.read_post_bytes > post_max_size {
                     sapi_module.sapi_error.expect("non-null function pointer")(
                         E_WARNING,
                         b"Actual POST length does not match Content-Length, and exceeds %ld bytes\0"
@@ -3995,7 +3995,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                 let mut end: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                 body_parts_cnt -= 1;
-                if body_parts_cnt < 0 as zend_long {
+                if php_zend_type_core::value_is_negative(body_parts_cnt) {
                     if throw_exceptions {
                         zend_throw_exception_ex(
                             zend_ce_request_parse_body_exception,
@@ -4360,9 +4360,9 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                     } else {
                         if !core_globals.file_uploads {
                             skip_upload = 1 as ::core::ffi::c_int;
-                        } else if upload_cnt <= 0 as zend_long {
+                        } else if php_zend_type_core::value_is_nonpositive(upload_cnt) {
                             skip_upload = 1 as ::core::ffi::c_int;
-                            if upload_cnt == 0 as zend_long {
+                            if php_zend_type_core::value_is_zero(upload_cnt) {
                                 upload_cnt -= 1;
                                 if throw_exceptions {
                                     zend_throw_exception_ex(
@@ -4618,7 +4618,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         cancel_upload = PHP_UPLOAD_ERROR_E;
                                     }
                                 }
-                                while php_zend_type_core::value_is_zero(cancel_upload) && blen > 0 as size_t {
+                                while php_zend_type_core::value_is_zero(cancel_upload) && php_zend_type_core::value_is_positive(blen) {
                                     if php_rfc1867_callback.is_some() {
                                         let mut event_file_data: multipart_event_file_data =
                                             _multipart_event_file_data {
@@ -4658,7 +4658,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             continue;
                                         }
                                     }
-                                    if upload_max_filesize > 0 as zend_long
+                                    if php_zend_type_core::value_is_positive(upload_max_filesize)
                                         && (total_bytes as size_t).wrapping_add(blen) as zend_long
                                             > upload_max_filesize
                                     {
@@ -4668,7 +4668,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             > max_file_size
                                     {
                                         cancel_upload = PHP_UPLOAD_ERROR_B;
-                                    } else if blen > 0 as size_t {
+                                    } else if php_zend_type_core::value_is_positive(blen) {
                                         wlen = write(
                                             fd,
                                             &raw mut buff as *mut ::core::ffi::c_char

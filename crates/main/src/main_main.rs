@@ -4737,7 +4737,7 @@ unsafe extern "C" fn OnUpdateErrorLog(
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
         )
-        && (*new_value).len > 0 as size_t
+        && php_zend_type_core::value_is_positive((*new_value).len)
     {
         if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
             && php_check_open_basedir(&raw mut (*new_value).val as *mut ::core::ffi::c_char) != 0
@@ -4748,7 +4748,7 @@ unsafe extern "C" fn OnUpdateErrorLog(
     let mut p: *mut *mut ::core::ffi::c_char = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize)
         as *mut *mut ::core::ffi::c_char;
-    *p = if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len > 0 as size_t {
+    *p = if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_positive((*new_value).len) {
         &raw mut (*new_value).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -4765,7 +4765,7 @@ unsafe extern "C" fn OnUpdateMailLog(
 ) -> ::core::ffi::c_int {
     if (stage == PHP_INI_STAGE_RUNTIME || stage == PHP_INI_STAGE_HTACCESS)
         && php_zend_type_core::ptr_is_present(new_value.is_null())
-        && (*new_value).len > 0 as size_t
+        && php_zend_type_core::value_is_positive((*new_value).len)
     {
         if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
             && php_check_open_basedir(&raw mut (*new_value).val as *mut ::core::ffi::c_char) != 0
@@ -4776,7 +4776,7 @@ unsafe extern "C" fn OnUpdateMailLog(
     let mut p: *mut *mut ::core::ffi::c_char = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize)
         as *mut *mut ::core::ffi::c_char;
-    *p = if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len > 0 as size_t {
+    *p = if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_positive((*new_value).len) {
         &raw mut (*new_value).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -4792,7 +4792,7 @@ unsafe extern "C" fn OnUpdateMailCrLfMode(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(new_value.is_null()) {
-        if (*new_value).len > 0 as size_t
+        if php_zend_type_core::value_is_positive((*new_value).len)
             && !zend_string_equals_cstr(
                 new_value,
                 b"crlf\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4949,7 +4949,7 @@ pub unsafe extern "C" fn php_log_err_with_severity(
             return;
         }
         error_log_mode = 0o644 as ::core::ffi::c_int;
-        if core_globals.error_log_mode > 0 as zend_long
+        if php_zend_type_core::value_is_positive(core_globals.error_log_mode)
             && core_globals.error_log_mode <= 0o777 as zend_long
         {
             error_log_mode = core_globals.error_log_mode as ::core::ffi::c_int;
@@ -5016,7 +5016,7 @@ unsafe extern "C" fn escape_html(
         1 as ::core::ffi::c_int != 0,
         1 as ::core::ffi::c_int != 0,
     );
-    if php_zend_type_core::ptr_is_absent(result.is_null()) || (*result).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) || php_zend_type_core::value_is_zero((*result).len) {
         result = php_escape_html_entities_ex(
             buffer as *const ::core::ffi::c_uchar,
             buffer_len,
@@ -7178,7 +7178,7 @@ pub unsafe extern "C" fn php_handle_auth_data(
         0 as size_t
     };
     if php_zend_type_core::ptr_is_present(auth.is_null())
-        && auth_len > 0 as size_t
+        && php_zend_type_core::value_is_positive(auth_len)
         && zend_binary_strncasecmp(
             auth,
             auth_len,
@@ -7228,7 +7228,7 @@ pub unsafe extern "C" fn php_handle_auth_data(
     }
     if ret == -(1 as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(auth.is_null())
-        && auth_len > 0 as size_t
+        && php_zend_type_core::value_is_positive(auth_len)
         && zend_binary_strncasecmp(
             auth,
             auth_len,

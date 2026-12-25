@@ -4160,7 +4160,7 @@ pub unsafe extern "C" fn php_openssl_setup_verify(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -4315,7 +4315,7 @@ pub unsafe extern "C" fn php_openssl_array_to_X509_sk(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             loop {
-                if !(_count > 0 as uint32_t) {
+                if !(php_zend_type_core::value_is_positive(_count)) {
                     current_block = 8780555277781410820;
                     break;
                 }
@@ -4525,7 +4525,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -4578,7 +4578,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
                             let mut _count_0: uint32_t = (*__ht_0)
                                 .nNumUsed
                                 .wrapping_sub(_idx_0);
-                            while _count_0 > 0 as uint32_t {
+                            while php_zend_type_core::value_is_positive(_count_0) {
                                 let mut _z_0: *mut zval = __z_0;
                                 if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
                                     != 0 as uint32_t
@@ -4746,7 +4746,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
                 as *mut ::core::ffi::c_char)
                 .offset((_idx_1 as size_t).wrapping_mul(_size_1) as isize) as *mut zval;
             let mut _count_1: uint32_t = (*__ht_1).nNumUsed.wrapping_sub(_idx_1);
-            while _count_1 > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count_1) {
                 let mut _z_1: *mut zval = __z_1;
                 if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z_1 = __z_1.offset(1);
@@ -5213,7 +5213,7 @@ pub unsafe extern "C" fn php_openssl_pkey_derive(
     }
     if EVP_PKEY_derive_init(ctx) <= 0 as ::core::ffi::c_int
         || EVP_PKEY_derive_set_peer(ctx, peer_key) <= 0 as ::core::ffi::c_int
-        || key_size == 0 as size_t
+        || php_zend_type_core::value_is_zero(key_size)
             && EVP_PKEY_derive(
                 ctx,
                 ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -5706,7 +5706,7 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
     let mut max_iv_len: size_t = 0;
     *free_password = 0 as ::core::ffi::c_int != 0;
     max_iv_len = EVP_CIPHER_get_iv_length(cipher_type) as size_t;
-    if php_zend_type_core::value_is_nonzero(enc) && *piv_len == 0 as size_t && max_iv_len > 0 as size_t
+    if php_zend_type_core::value_is_nonzero(enc) && *piv_len == 0 as size_t && php_zend_type_core::value_is_positive(max_iv_len)
         && !(*mode).is_aead
     {
         php_error_docref(
@@ -6444,7 +6444,7 @@ pub unsafe extern "C" fn php_openssl_random_pseudo_bytes(
     mut buffer_length: zend_long,
 ) -> *mut zend_string {
     let mut buffer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if buffer_length <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(buffer_length) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,

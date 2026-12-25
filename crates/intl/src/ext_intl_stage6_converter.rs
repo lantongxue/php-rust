@@ -73,7 +73,7 @@ unsafe fn default_callback(
     error: *mut zval,
 ) {
     // UCNV_UNASSIGNED 0, UCNV_ILLEGAL 1, UCNV_IRREGULAR 2
-    if php_zend_type_core::value_is_nonzero(reason) && reason != 1 && reason != 2 {
+    if php_zend_type_core::value_is_nonzero(reason) && php_zend_type_core::value_is_not_one(reason) && reason != 2 {
         return;
     }
     let objval = conv_fetch(zobj);
@@ -103,7 +103,7 @@ unsafe fn default_callback(
         &raw mut chars_len,
         &raw mut uerror,
     );
-    if uerror > 0 {
+    if php_zend_type_core::value_is_positive(uerror) {
         throw_ufailure(objval, uerror);
         chars[0] = 0x1A;
         chars[1] = 0;
@@ -228,7 +228,7 @@ unsafe fn append_to_unicode_target(
         IS_NULL => {}
         IS_LONG => {
             let lval = (*val).value.lval;
-            if lval < 0 || lval > 0x10FFFF {
+            if php_zend_type_core::value_is_negative(lval) || lval > 0x10FFFF {
                 let msg = format!("Invalid codepoint U+{:04x}", lval);
                 throw_failure(objval, U_ILLEGAL_ARGUMENT_ERROR, msg.as_bytes());
                 return;
@@ -502,7 +502,7 @@ unsafe fn set_callbacks(objval: *mut converter_layout, cnv: *mut UConverter) -> 
         ::core::ptr::null_mut(),
         &raw mut error,
     );
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(objval, error);
         ret = false;
     }
@@ -515,7 +515,7 @@ unsafe fn set_callbacks(objval: *mut converter_layout, cnv: *mut UConverter) -> 
         ::core::ptr::null_mut(),
         &raw mut error,
     );
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(objval, error);
         ret = false;
     }
@@ -529,7 +529,7 @@ unsafe fn set_encoding(
     enc: *const ::core::ffi::c_char,
 ) -> bool {
     let mut error: UErrorCode = U_ZERO_ERROR;
-    if php_zend_type_core::ptr_is_present(objval.is_null()) && (*objval).convert_depth > 0 {
+    if php_zend_type_core::ptr_is_present(objval.is_null()) && php_zend_type_core::value_is_positive((*objval).convert_depth) {
         throw_failure(
             objval,
             U_INVALID_STATE_ERROR,
@@ -541,7 +541,7 @@ unsafe fn set_encoding(
     if error == U_AMBIGUOUS_ALIAS_WARNING {
         let mut getname_error: UErrorCode = U_ZERO_ERROR;
         let actual = ucnv_getName(cnv, &raw mut getname_error);
-        let actual = if getname_error > 0 || php_zend_type_core::ptr_is_absent(actual.is_null()) {
+        let actual = if php_zend_type_core::value_is_positive(getname_error) || php_zend_type_core::ptr_is_absent(actual.is_null()) {
             b"(unknown)".to_vec()
         } else {
             bytes_of(actual, libc_strlen(actual))
@@ -554,7 +554,7 @@ unsafe fn set_encoding(
             error,
             c.as_ptr() as *const ::core::ffi::c_char,
         );
-    } else if error > 0 {
+    } else if php_zend_type_core::value_is_positive(error) {
         if php_zend_type_core::ptr_is_present(objval.is_null()) {
             throw_ufailure(objval, error);
         } else {
@@ -648,7 +648,7 @@ unsafe fn do_get_encoding(
         return;
     }
     let name = ucnv_getName(cnv, &raw mut (*objval).error.code);
-    if (*objval).error.code > 0 {
+    if php_zend_type_core::value_is_positive((*objval).error.code) {
         throw_ufailure(objval, (*objval).error.code);
         retval_bool(return_value, false);
         return;
@@ -690,7 +690,7 @@ unsafe fn do_get_type(
         return;
     }
     let t = ucnv_getType(cnv);
-    if (*objval).error.code > 0 {
+    if php_zend_type_core::value_is_positive((*objval).error.code) {
         throw_ufailure(objval, (*objval).error.code);
         retval_bool(return_value, false);
         return;
@@ -734,7 +734,7 @@ pub unsafe extern "C" fn zim_UConverter___construct(
     {
         return;
     }
-    if (*objval).convert_depth > 0 {
+    if php_zend_type_core::value_is_positive((*objval).convert_depth) {
         throw_failure(
             objval,
             U_INVALID_STATE_ERROR,
@@ -771,7 +771,7 @@ pub unsafe extern "C" fn zim_UConverter_setSubstChars(
     if php_zend_type_core::ptr_is_present((*objval).src.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         ucnv_setSubstChars((*objval).src, chars, chars_len as i8, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(objval, error);
             ret = false;
         }
@@ -786,7 +786,7 @@ pub unsafe extern "C" fn zim_UConverter_setSubstChars(
     if php_zend_type_core::ptr_is_present((*objval).dest.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         ucnv_setSubstChars((*objval).dest, chars, chars_len as i8, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(objval, error);
             ret = false;
         }
@@ -828,7 +828,7 @@ pub unsafe extern "C" fn zim_UConverter_getSubstChars(
         &raw mut chars_len,
         &raw mut error,
     );
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(objval, error);
         retval_bool(return_value, false);
         return;
@@ -865,7 +865,7 @@ unsafe fn do_convert(
         src_len,
         &raw mut error,
     );
-    if error > 0 && error != U_BUFFER_OVERFLOW_ERROR {
+    if php_zend_type_core::value_is_positive(error) && error != U_BUFFER_OVERFLOW_ERROR {
         throw_ufailure(objval, error);
         return ::core::ptr::null_mut();
     }
@@ -875,7 +875,7 @@ unsafe fn do_convert(
     }
     error = U_ZERO_ERROR;
     temp_len = ucnv_toUChars(src_cnv, temp, temp_len, src, src_len, &raw mut error);
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(objval, error);
         _efree(temp as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut();
@@ -889,7 +889,7 @@ unsafe fn do_convert(
         temp_len,
         &raw mut error,
     );
-    if error > 0 && error != U_BUFFER_OVERFLOW_ERROR {
+    if php_zend_type_core::value_is_positive(error) && error != U_BUFFER_OVERFLOW_ERROR {
         throw_ufailure(objval, error);
         _efree(temp as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut();
@@ -910,7 +910,7 @@ unsafe fn do_convert(
     );
     zstr_set_len(ret, written as usize);
     _efree(temp as *mut ::core::ffi::c_void);
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(objval, error);
         zend_string_efree(ret);
         return ::core::ptr::null_mut();
@@ -1027,7 +1027,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
         let mut error: UErrorCode = U_ZERO_ERROR;
         if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements((*options).value.arr) != 0 {
             let ht = (*options).value.arr;
-            if error <= 0 {
+            if php_zend_type_core::value_is_nonpositive(error) {
                 let tmp = zend_hash_str_find_deref(
                     ht,
                     b"from_subst\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1043,7 +1043,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
                     );
                 }
             }
-            if error <= 0 {
+            if php_zend_type_core::value_is_nonpositive(error) {
                 let tmp = zend_hash_str_find_deref(
                     ht,
                     b"to_subst\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1060,7 +1060,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
                 }
             }
         }
-        if error <= 0 {
+        if php_zend_type_core::value_is_nonpositive(error) {
             let ret = do_convert(
                 dest_cnv,
                 src_cnv,
@@ -1072,7 +1072,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
                 retval_str(return_value, ret);
             }
         }
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(::core::ptr::null_mut(), error);
             retval_bool(return_value, false);
         }
@@ -1166,7 +1166,7 @@ pub unsafe extern "C" fn zim_UConverter_getAliases(
     }
     intl_error_reset(::core::ptr::null_mut());
     let count = ucnv_countAliases(name, &raw mut error);
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(::core::ptr::null_mut(), error);
         retval_bool(return_value, false);
         return;
@@ -1176,7 +1176,7 @@ pub unsafe extern "C" fn zim_UConverter_getAliases(
     for i in 0..count {
         error = U_ZERO_ERROR;
         let alias = ucnv_getAlias(name, i, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(::core::ptr::null_mut(), error);
             zend_array_destroy((*return_value).value.arr);
             retval_null(return_value);
@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn zim_UConverter_getStandards(
     for i in 0..count {
         let mut error: UErrorCode = U_ZERO_ERROR;
         let name = ucnv_getStandard(i, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(::core::ptr::null_mut(), error);
             zend_array_destroy((*return_value).value.arr);
             retval_null(return_value);
@@ -1279,11 +1279,11 @@ unsafe extern "C" fn conv_clone_obj(
     let objval = conv_from_zo(retval);
     let mut error: UErrorCode = U_ZERO_ERROR;
     (*objval).src = ucnv_clone((*old).src, &raw mut error);
-    if error <= 0 {
+    if php_zend_type_core::value_is_nonpositive(error) {
         error = U_ZERO_ERROR;
         (*objval).dest = ucnv_clone((*old).dest, &raw mut error);
     }
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Failed to clone UConverter\0".as_ptr() as *const ::core::ffi::c_char,

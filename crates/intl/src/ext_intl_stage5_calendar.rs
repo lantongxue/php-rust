@@ -220,7 +220,7 @@ unsafe extern "C" fn calendar_get_debug_info(
     {
         let mut uec: UErrorCode = U_ZERO_ERROR;
         let locale = ucal_getLocaleByType(cal, 0, &raw mut uec); // ULOC_VALID_LOCALE
-        if uec <= 0 && php_zend_type_core::ptr_is_present(locale.is_null()) {
+        if php_zend_type_core::value_is_nonpositive(uec) && php_zend_type_core::ptr_is_present(locale.is_null()) {
             retval_stringl(&raw mut zv, locale, libc_strlen(locale));
         } else {
             extern "C" {
@@ -272,7 +272,7 @@ unsafe extern "C" fn calendar_get_debug_info(
         for (field, name) in FIELDS {
             let mut uec: UErrorCode = U_ZERO_ERROR;
             let res = ucal_get(cal, *field, &raw mut uec);
-            if uec <= 0 {
+            if php_zend_type_core::value_is_nonpositive(uec) {
                 add_assoc_long_ex(
                     &raw mut zfields,
                     name.as_ptr() as *const ::core::ffi::c_char,
@@ -389,7 +389,7 @@ unsafe fn invalid_field(
     field: i64,
     zpp_pos: u32,
 ) -> bool {
-    if field < 0 || field >= 24 {
+    if php_zend_type_core::value_is_negative(field) || field >= 24 {
         zend_argument_value_error(
             arg_pos(execute_data, zpp_pos),
             b"must be a valid field\0".as_ptr() as *const ::core::ffi::c_char,
@@ -581,7 +581,7 @@ unsafe fn field_limit_method(
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    let result = if limit_type < 0 {
+    let result = if php_zend_type_core::value_is_negative(limit_type) {
         ucal_get(cal_handle(co), field as i32, &raw mut (*co).err.code)
     } else {
         ucal_getLimit(
@@ -877,7 +877,7 @@ unsafe fn before_after(
     let mut st2: UErrorCode = U_ZERO_ERROR;
     let t1 = ucal_getMillis(cal_handle(co), &raw mut st1);
     let t2 = ucal_getMillis(cal_handle(when_co), &raw mut st2);
-    (*co).err.code = if st1 > 0 { st1 } else { st2 };
+    (*co).err.code = if php_zend_type_core::value_is_positive(st1) { st1 } else { st2 };
     if check_status(co, b"Error calling ICU method\0", return_value) {
         return;
     }
@@ -1318,7 +1318,7 @@ pub unsafe extern "C" fn zif_intlcal_get_locale(
     {
         return;
     }
-    if locale_type != 1 && php_zend_type_core::value_is_nonzero(locale_type) {
+    if php_zend_type_core::value_is_not_one(locale_type) && php_zend_type_core::value_is_nonzero(locale_type) {
         // ULOC_ACTUAL_LOCALE=1, ULOC_VALID_LOCALE=0
         zend_argument_value_error(
             arg_pos(execute_data, 2),
@@ -1737,7 +1737,7 @@ pub unsafe extern "C" fn zif_intlcal_set_repeated_wall_time_option(
     {
         return;
     }
-    if option != 1 && php_zend_type_core::value_is_nonzero(option) {
+    if php_zend_type_core::value_is_not_one(option) && php_zend_type_core::value_is_nonzero(option) {
         zend_argument_value_error(
             arg_pos(execute_data, 2),
             b"must be either IntlCalendar::WALLTIME_FIRST or IntlCalendar::WALLTIME_LAST\0"
@@ -1771,7 +1771,7 @@ pub unsafe extern "C" fn zif_intlcal_set_skipped_wall_time_option(
     {
         return;
     }
-    if option != 1 && php_zend_type_core::value_is_nonzero(option) && option != 2 {
+    if php_zend_type_core::value_is_not_one(option) && php_zend_type_core::value_is_nonzero(option) && option != 2 {
         zend_argument_value_error(
             arg_pos(execute_data, 2),
             b"must be one of IntlCalendar::WALLTIME_FIRST, IntlCalendar::WALLTIME_LAST, or IntlCalendar::WALLTIME_NEXT_VALID\0"
@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
         return;
     }
     ucal_setMillis(cal, zv_timestamp.value.lval as f64 * 1000.0, &raw mut status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         ucal_close(cal);
         intl_error_set(
             ::core::ptr::null_mut(),
@@ -2317,7 +2317,7 @@ unsafe fn greg_constructor_body(
         return;
     }
     let mut variant = nargs;
-    while variant > 0 && args[variant - 1].u1 & 0xff == IS_NULL {
+    while php_zend_type_core::value_is_positive(variant) && args[variant - 1].u1 & 0xff == IS_NULL {
         variant -= 1;
     }
     if variant == 4 {
@@ -2405,7 +2405,7 @@ unsafe fn greg_constructor_body(
         }
         let mut status: UErrorCode = U_ZERO_ERROR;
         let cal = open_calendar(&zone_id, locale, 1, &raw mut status);
-        if php_zend_type_core::ptr_is_absent(cal.is_null()) || status > 0 {
+        if php_zend_type_core::ptr_is_absent(cal.is_null()) || php_zend_type_core::value_is_positive(status) {
             if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 ucal_close(cal);
             }

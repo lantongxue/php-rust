@@ -3145,13 +3145,13 @@ pub unsafe extern "C" fn php_resolve_path(
         let mut exec_fname: *const ::core::ffi::c_char =
             &raw mut (*exec_filename).val as *mut ::core::ffi::c_char;
         let mut exec_fname_length: size_t = (*exec_filename).len;
-        while exec_fname_length > 0 as size_t {
+        while php_zend_type_core::value_is_positive(exec_fname_length) {
             exec_fname_length = exec_fname_length.wrapping_sub(1);
             if *exec_fname.offset(exec_fname_length as isize) as ::core::ffi::c_int == '/' as i32 {
                 break;
             }
         }
-        if exec_fname_length > 0 as size_t
+        if php_zend_type_core::value_is_positive(exec_fname_length)
             && filename_length < (MAXPATHLEN - 2 as ::core::ffi::c_int) as size_t
             && exec_fname_length
                 .wrapping_add(1 as size_t)
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn php_fopen_with_path(
         if php_zend_type_core::ptr_is_present(exec_fname.is_null())
             && *exec_fname.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '[' as i32
-            || exec_fname_length <= 0 as size_t
+            || php_zend_type_core::value_is_nonpositive(exec_fname_length)
         {
             pathbuf = _estrdup(path);
         } else {

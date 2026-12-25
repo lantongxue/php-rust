@@ -3811,7 +3811,7 @@ unsafe extern "C" fn php_output_handler_init(
     (*handler).name = zend_string_copy(name as *mut zend_string) as *mut zend_string;
     (*handler).size = chunk_size;
     (*handler).flags = flags;
-    (*handler).buffer.size = if chunk_size > 0 as size_t {
+    (*handler).buffer.size = if php_zend_type_core::value_is_positive(chunk_size) {
         chunk_size.wrapping_add((0x1000 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(0x1000 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t
     } else {
@@ -3896,7 +3896,7 @@ unsafe extern "C" fn php_output_handler_append(
     if php_zend_type_core::value_is_nonzero((*buf).used) {
         output_globals.flags |= PHP_OUTPUT_WRITTEN;
         if (*handler).buffer.size.wrapping_sub((*handler).buffer.used) <= (*buf).used {
-            let mut grow_int: size_t = if (*handler).size > 0 as size_t {
+            let mut grow_int: size_t = if php_zend_type_core::value_is_positive((*handler).size) {
                 (*handler).size.wrapping_add(
                     (0x1000 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t,
                 ) & !(0x1000 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t
@@ -4516,7 +4516,7 @@ pub unsafe extern "C" fn zif_ob_start(
     {
         return;
     }
-    if chunk_size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(chunk_size) {
         chunk_size = 0 as zend_long;
     }
     if php_output_start_user(
@@ -4541,7 +4541,7 @@ pub unsafe extern "C" fn zif_ob_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4581,7 +4581,7 @@ pub unsafe extern "C" fn zif_ob_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4621,7 +4621,7 @@ pub unsafe extern "C" fn zif_ob_end_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4655,7 +4655,7 @@ pub unsafe extern "C" fn zif_ob_end_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4689,7 +4689,7 @@ pub unsafe extern "C" fn zif_ob_get_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4727,7 +4727,7 @@ pub unsafe extern "C" fn zif_ob_get_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4769,7 +4769,7 @@ pub unsafe extern "C" fn zif_ob_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4792,7 +4792,7 @@ pub unsafe extern "C" fn zif_ob_get_level(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4813,7 +4813,7 @@ pub unsafe extern "C" fn zif_ob_get_length(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4835,7 +4835,7 @@ pub unsafe extern "C" fn zif_ob_list_handlers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4956,7 +4956,7 @@ pub unsafe extern "C" fn zif_output_reset_rewrite_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

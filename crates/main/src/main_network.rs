@@ -2743,7 +2743,7 @@ pub unsafe extern "C" fn php_network_parse_network_address_with_port(
             10 as ::core::ffi::c_int,
         ) as zend_long;
     }
-    if port < 0 as zend_long || port > 65535 as zend_long {
+    if php_zend_type_core::value_is_negative(port) || port > 65535 as zend_long {
         return FAILURE;
     }
     tmp = _estrndup(
@@ -3226,7 +3226,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                             &raw mut val as *const ::core::ffi::c_void,
                             ::core::mem::size_of::<::core::ffi::c_int>() as socklen_t,
                         );
-                        if local_address_len == 0 as size_t {
+                        if php_zend_type_core::value_is_zero(local_address_len) {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_WARNING,
@@ -3638,7 +3638,7 @@ pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
 unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(timeouttv.is_null())
-        && (*timeouttv).tv_sec >= 0 as __time_t
+        && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
         && (*timeouttv).tv_sec
             <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int) as __time_t
     {

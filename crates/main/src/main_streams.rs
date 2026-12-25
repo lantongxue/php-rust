@@ -3123,13 +3123,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -3253,7 +3253,7 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_streams() -> zend_result {
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -3302,7 +3302,7 @@ pub unsafe extern "C" fn php_stream_from_persistent_id(
                     ),
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
@@ -4123,13 +4123,13 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
             justread = (*(*stream).ops).read.expect("non-null function pointer")(
                 stream, chunk_buf, chunk_size,
             );
-            if justread < 0 as ssize_t && (*stream).writepos == (*stream).readpos {
+            if php_zend_type_core::value_is_negative(justread) && (*stream).writepos == (*stream).readpos {
                 _efree(chunk_buf as *mut ::core::ffi::c_void);
                 retval = FAILURE;
                 current_block = 9976617178358388994;
                 break;
             } else {
-                if justread > 0 as ssize_t {
+                if php_zend_type_core::value_is_positive(justread) {
                     bucket = php_stream_bucket_new(
                         stream,
                         chunk_buf,
@@ -4289,7 +4289,7 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
                     }
                     _ => {}
                 }
-                if justread <= 0 as ssize_t {
+                if php_zend_type_core::value_is_nonpositive(justread) {
                     current_block = 13707613154239713890;
                     break;
                 }
@@ -4350,7 +4350,7 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
                     .readbuflen
                     .wrapping_sub((*stream).writepos as size_t),
             );
-            if justread_0 < 0 as ssize_t {
+            if php_zend_type_core::value_is_negative(justread_0) {
                 retval = FAILURE;
             } else {
                 (*stream).writepos = ((*stream).writepos as ::core::ffi::c_long
@@ -4429,7 +4429,7 @@ pub unsafe extern "C" fn _php_stream_read(
 ) -> ssize_t {
     let mut toread: ssize_t = 0 as ssize_t;
     let mut didread: ssize_t = 0 as ssize_t;
-    while size > 0 as size_t {
+    while php_zend_type_core::value_is_positive(size) {
         if (*stream).writepos > (*stream).readpos {
             toread = ((*stream).writepos - (*stream).readpos) as ssize_t;
             if toread as size_t > size {
@@ -4447,16 +4447,16 @@ pub unsafe extern "C" fn _php_stream_read(
             didread += toread;
             (*stream).set_has_buffered_data(1 as uint16_t as uint16_t);
         }
-        if size == 0 as size_t {
+        if php_zend_type_core::value_is_zero(size) {
             break;
         }
         if php_zend_type_core::ptr_is_absent((*stream).readfilters.head.is_null())
             && ((*stream).flags & PHP_STREAM_FLAG_NO_BUFFER as uint32_t != 0
-                || (*stream).chunk_size == 1 as size_t)
+                || php_zend_type_core::value_is_one((*stream).chunk_size))
         {
             toread = (*(*stream).ops).read.expect("non-null function pointer")(stream, buf, size);
-            if toread < 0 as ssize_t {
-                if didread == 0 as ssize_t {
+            if php_zend_type_core::value_is_negative(toread) {
+                if php_zend_type_core::value_is_zero(didread) {
                     return toread;
                 }
                 break;
@@ -4464,7 +4464,7 @@ pub unsafe extern "C" fn _php_stream_read(
         } else if _php_stream_fill_read_buffer(stream, size) as ::core::ffi::c_int
             != SUCCESS as ::core::ffi::c_int
         {
-            if didread == 0 as ssize_t {
+            if php_zend_type_core::value_is_zero(didread) {
                 return -(1 as ::core::ffi::c_int) as ssize_t;
             }
             break;
@@ -4473,7 +4473,7 @@ pub unsafe extern "C" fn _php_stream_read(
             if toread as size_t > size {
                 toread = size as ssize_t;
             }
-            if toread > 0 as ssize_t {
+            if php_zend_type_core::value_is_positive(toread) {
                 memcpy(
                     buf as *mut ::core::ffi::c_void,
                     (*stream).readbuf.offset((*stream).readpos as isize)
@@ -4485,7 +4485,7 @@ pub unsafe extern "C" fn _php_stream_read(
                     as zend_off_t;
             }
         }
-        if !(toread > 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_positive(toread)) {
             break;
         }
         didread += toread;
@@ -4499,7 +4499,7 @@ pub unsafe extern "C" fn _php_stream_read(
             break;
         }
     }
-    if didread > 0 as ssize_t {
+    if php_zend_type_core::value_is_positive(didread) {
         (*stream).position = ((*stream).position as ::core::ffi::c_long
             + didread as ::core::ffi::c_long) as zend_off_t;
         (*stream).set_has_buffered_data(0 as uint16_t as uint16_t);
@@ -4518,7 +4518,7 @@ pub unsafe extern "C" fn php_stream_read_to_str(
     }
     let mut read: ssize_t =
         _php_stream_read(stream, &raw mut (*str).val as *mut ::core::ffi::c_char, len);
-    if read < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(read) {
         zend_string_efree(str as *mut zend_string);
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4585,7 +4585,7 @@ pub unsafe extern "C" fn _php_stream_puts(
     let mut newline: [::core::ffi::c_char; 2] =
         ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"\n\0");
     len = strlen(buf);
-    if len > 0 as size_t
+    if php_zend_type_core::value_is_positive(len)
         && _php_stream_write(stream, buf, len) > 0 as ssize_t
         && _php_stream_write(
             stream,
@@ -4678,12 +4678,12 @@ pub unsafe extern "C" fn _php_stream_get_line(
     let mut bufstart: *mut ::core::ffi::c_char = buf;
     if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         grow_mode = 1 as ::core::ffi::c_int;
-    } else if maxlen == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(maxlen) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     loop {
         avail = ((*stream).writepos - (*stream).readpos) as size_t;
-        if avail > 0 as size_t {
+        if php_zend_type_core::value_is_positive(avail) {
             let mut cpysz: size_t = 0 as size_t;
             let mut readptr: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4761,7 +4761,7 @@ pub unsafe extern "C" fn _php_stream_get_line(
             }
         }
     }
-    if total_copied == 0 as size_t {
+    if php_zend_type_core::value_is_zero(total_copied) {
         php_zend_type_core::value_is_nonzero(grow_mode);
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -4787,7 +4787,7 @@ unsafe extern "C" fn _php_stream_search_delim(
     if seek_len <= skiplen {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if delim_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(delim_len) {
         return memchr(
             (*stream)
                 .readbuf
@@ -4822,8 +4822,8 @@ pub unsafe extern "C" fn php_stream_get_record(
     let mut found_delim: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut buffered_len: size_t = 0;
     let mut tent_ret_len: size_t = 0;
-    let mut has_delim: bool = delim_len > 0 as size_t;
-    if maxlen == 0 as size_t {
+    let mut has_delim: bool = php_zend_type_core::value_is_positive(delim_len);
+    if php_zend_type_core::value_is_zero(maxlen) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     if has_delim {
@@ -4846,7 +4846,7 @@ pub unsafe extern "C" fn php_stream_get_record(
             return ::core::ptr::null_mut::<zend_string>();
         }
         just_read = (((*stream).writepos - (*stream).readpos) as size_t).wrapping_sub(buffered_len);
-        if just_read == 0 as size_t {
+        if php_zend_type_core::value_is_zero(just_read) {
             break;
         }
         if has_delim {
@@ -4935,7 +4935,7 @@ unsafe extern "C" fn _php_stream_write_buffer(
         chunk_size = (*stream).chunk_size;
     }
     loop {
-        if !(count > 0 as size_t) {
+        if !(php_zend_type_core::value_is_positive(count)) {
             current_block = 7976072742316086414;
             break;
         }
@@ -4948,8 +4948,8 @@ unsafe extern "C" fn _php_stream_write_buffer(
                 count
             },
         );
-        if justwrote <= 0 as ssize_t {
-            if didwrite == 0 as ssize_t {
+        if php_zend_type_core::value_is_nonpositive(justwrote) {
+            if php_zend_type_core::value_is_zero(didwrite) {
                 retval = justwrote;
                 current_block = 15151856323490057526;
                 break;
@@ -5149,7 +5149,7 @@ pub unsafe extern "C" fn _php_stream_write(
     mut count: size_t,
 ) -> ssize_t {
     let mut bytes: ssize_t = 0;
-    if count == 0 as size_t {
+    if php_zend_type_core::value_is_zero(count) {
         return 0 as ssize_t;
     }
     if (*(*stream).ops).write.is_none() {
@@ -5209,7 +5209,7 @@ pub unsafe extern "C" fn _php_stream_seek(
     if (*stream).flags & PHP_STREAM_FLAG_NO_BUFFER as uint32_t == 0 as uint32_t {
         match whence {
             SEEK_CUR => {
-                if offset > 0 as zend_off_t && offset <= (*stream).writepos - (*stream).readpos {
+                if php_zend_type_core::value_is_positive(offset) && offset <= (*stream).writepos - (*stream).readpos {
                     (*stream).readpos += offset;
                     (*stream).position += offset;
                     (*stream).set_eof(0 as uint16_t as uint16_t);
@@ -5252,13 +5252,13 @@ pub unsafe extern "C" fn _php_stream_seek(
                  * (ZEND_FALLTHROUGH), which rejects a resolved negative
                  * offset. Rust `match` does not fall through, so the
                  * check is repeated here (GH-21700, R214). */
-                if offset < 0 as zend_off_t {
+                if php_zend_type_core::value_is_negative(offset) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 whence = SEEK_SET;
             }
             SEEK_SET => {
-                if offset < 0 as zend_off_t {
+                if php_zend_type_core::value_is_negative(offset) {
                     return -(1 as ::core::ffi::c_int);
                 }
             }
@@ -5282,10 +5282,10 @@ pub unsafe extern "C" fn _php_stream_seek(
             return ret;
         }
     }
-    if whence == SEEK_CUR && offset >= 0 as zend_off_t {
+    if whence == SEEK_CUR && php_zend_type_core::value_is_nonnegative(offset) {
         let mut tmp: [::core::ffi::c_char; 1024] = [0; 1024];
         let mut didread: ssize_t = 0;
-        while offset > 0 as zend_off_t {
+        while php_zend_type_core::value_is_positive(offset) {
             didread = _php_stream_read(
                 stream,
                 &raw mut tmp as *mut ::core::ffi::c_char,
@@ -5297,7 +5297,7 @@ pub unsafe extern "C" fn _php_stream_seek(
                     ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t
                 }),
             );
-            if didread <= 0 as ssize_t {
+            if php_zend_type_core::value_is_nonpositive(didread) {
                 return -(1 as ::core::ffi::c_int);
             }
             offset = (offset as ::core::ffi::c_long - didread as ::core::ffi::c_long) as zend_off_t;
@@ -5422,7 +5422,7 @@ pub unsafe extern "C" fn _php_stream_passthru(mut stream: *mut php_stream) -> ss
                 if (0 as ssize_t) < b {
                     bcount = bcount.wrapping_add(b as size_t);
                 }
-                if !(b > 0 as ssize_t && mapped > bcount) {
+                if !(php_zend_type_core::value_is_positive(b) && mapped > bcount) {
                     break;
                 }
             }
@@ -5436,7 +5436,7 @@ pub unsafe extern "C" fn _php_stream_passthru(mut stream: *mut php_stream) -> ss
             &raw mut buf as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 8192]>() as size_t,
         );
-        if !(b > 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_positive(b)) {
             break;
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
@@ -5449,7 +5449,7 @@ pub unsafe extern "C" fn _php_stream_passthru(mut stream: *mut php_stream) -> ss
         php_output_write(&raw mut buf as *mut ::core::ffi::c_char, b as size_t);
         bcount = bcount.wrapping_add(b as size_t);
     }
-    if b < 0 as ssize_t && bcount == 0 as size_t {
+    if php_zend_type_core::value_is_negative(b) && php_zend_type_core::value_is_zero(bcount) {
         return b;
     }
     return bcount as ssize_t;
@@ -5493,13 +5493,13 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
         },
     };
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if maxlen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(maxlen) {
         return zend_empty_string as *mut zend_string;
     }
     if maxlen == PHP_STREAM_COPY_ALL {
         maxlen = 0 as size_t;
     }
-    if maxlen > 0 as size_t && maxlen < (4 as ::core::ffi::c_int * CHUNK_SIZE) as size_t {
+    if php_zend_type_core::value_is_positive(maxlen) && maxlen < (4 as ::core::ffi::c_int * CHUNK_SIZE) as size_t {
         result = zend_string_falloc(maxlen, persistent, true_0 != 0) as *mut zend_string;
         if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return ::core::ptr::null_mut::<zend_string>();
@@ -5507,7 +5507,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
         ptr = &raw mut (*result).val as *mut ::core::ffi::c_char;
         while len < maxlen && !_php_stream_eof(src) {
             ret = _php_stream_read(src, ptr, maxlen.wrapping_sub(len));
-            if ret <= 0 as ssize_t {
+            if php_zend_type_core::value_is_nonpositive(ret) {
                 break;
             }
             len = len.wrapping_add(ret as size_t);
@@ -5528,14 +5528,14 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
         return result;
     }
     if _php_stream_stat(src, &raw mut ssbuf) == 0 as ::core::ffi::c_int
-        && ssbuf.sb.st_size > 0 as __off_t
+        && php_zend_type_core::value_is_positive(ssbuf.sb.st_size)
     {
         buflen = ((if ssbuf.sb.st_size as zend_off_t - (*src).position > 0 as zend_off_t {
             ssbuf.sb.st_size as zend_off_t - (*src).position
         } else {
             0 as zend_off_t
         }) + CHUNK_SIZE as zend_off_t) as size_t;
-        if maxlen > 0 as size_t && buflen > maxlen {
+        if php_zend_type_core::value_is_positive(maxlen) && buflen > maxlen {
             buflen = maxlen;
         }
     } else {
@@ -5549,7 +5549,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
     let min_room: ::core::ffi::c_int = CHUNK_SIZE / 4 as ::core::ffi::c_int;
     loop {
         ret = _php_stream_read(src, ptr, buflen.wrapping_sub(len));
-        if !(ret > 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_positive(ret)) {
             break;
         }
         len = len.wrapping_add(ret as size_t);
@@ -5557,7 +5557,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
             if maxlen == len {
                 break;
             }
-            if maxlen > 0 as size_t && buflen.wrapping_add(CHUNK_SIZE as size_t) > maxlen {
+            if php_zend_type_core::value_is_positive(maxlen) && buflen.wrapping_add(CHUNK_SIZE as size_t) > maxlen {
                 buflen = maxlen;
             } else {
                 buflen = buflen.wrapping_add(CHUNK_SIZE as size_t);
@@ -5600,7 +5600,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
     if php_zend_type_core::ptr_is_absent(len.is_null()) {
         len = &raw mut dummy;
     }
-    if maxlen == 0 as size_t {
+    if php_zend_type_core::value_is_zero(maxlen) {
         *len = 0 as size_t;
         return SUCCESS;
     }
@@ -5644,7 +5644,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
                 cfr_max,
                 0 as ::core::ffi::c_uint,
             );
-            if result > 0 as ssize_t {
+            if php_zend_type_core::value_is_positive(result) {
                 let mut nbytes: size_t = result as size_t;
                 haveread = haveread.wrapping_add(nbytes);
                 (*src).position =
@@ -5657,10 +5657,10 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
                     *len = haveread;
                     return SUCCESS;
                 }
-            } else if result == 0 as ssize_t {
+            } else if php_zend_type_core::value_is_zero(result) {
                 *len = haveread;
                 return SUCCESS;
-            } else if result < 0 as ssize_t {
+            } else if php_zend_type_core::value_is_negative(result) {
                 match *__errno_location() {
                     EINVAL | EXDEV | ENOSYS | EIO => {}
                     _ => {
@@ -5692,7 +5692,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
             let mut chunk_size: size_t = 0;
             let mut must_read: size_t = 0;
             let mut mapped: size_t = 0;
-            if maxlen == 0 as size_t {
+            if php_zend_type_core::value_is_zero(maxlen) {
                 chunk_size = PHP_STREAM_MMAP_MAX as size_t;
                 must_read = chunk_size;
             } else {
@@ -5719,7 +5719,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
                     break;
                 } else {
                     didwrite = _php_stream_write(dest, p, mapped);
-                    if didwrite < 0 as ssize_t {
+                    if php_zend_type_core::value_is_negative(didwrite) {
                         *len = haveread;
                         _php_stream_mmap_unmap(src);
                         return FAILURE;
@@ -5727,15 +5727,15 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
                     _php_stream_mmap_unmap(src);
                     haveread = haveread.wrapping_add(didwrite as size_t);
                     *len = haveread;
-                    if mapped == 0 as size_t || mapped != didwrite as size_t {
+                    if php_zend_type_core::value_is_zero(mapped) || mapped != didwrite as size_t {
                         return FAILURE;
                     }
                     if mapped < chunk_size {
                         return SUCCESS;
                     }
-                    if maxlen != 0 as size_t {
+                    if php_zend_type_core::value_is_nonzero(maxlen) {
                         must_read = must_read.wrapping_sub(mapped);
-                        if must_read == 0 as size_t {
+                        if php_zend_type_core::value_is_zero(must_read) {
                             return SUCCESS;
                         }
                     }
@@ -5754,9 +5754,9 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
             readchunk = maxlen.wrapping_sub(haveread);
         }
         didread = _php_stream_read(src, &raw mut buf as *mut ::core::ffi::c_char, readchunk);
-        if didread <= 0 as ssize_t {
+        if php_zend_type_core::value_is_nonpositive(didread) {
             *len = haveread;
-            return (if didread < 0 as ssize_t {
+            return (if php_zend_type_core::value_is_negative(didread) {
                 FAILURE as ::core::ffi::c_int
             } else {
                 SUCCESS as ::core::ffi::c_int
@@ -5767,7 +5767,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
         haveread = haveread.wrapping_add(didread as size_t);
         while php_zend_type_core::value_is_nonzero(towrite) {
             let mut didwrite_0: ssize_t = _php_stream_write(dest, writeptr, towrite);
-            if didwrite_0 <= 0 as ssize_t {
+            if php_zend_type_core::value_is_nonpositive(didwrite_0) {
                 *len = haveread.wrapping_sub((didread as size_t).wrapping_sub(towrite));
                 return FAILURE;
             }
@@ -5790,8 +5790,8 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream(
     let mut len: size_t = 0;
     let mut ret: zend_result = _php_stream_copy_to_stream_ex(src, dest, maxlen, &raw mut len);
     if ret as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
-        && len == 0 as size_t
-        && maxlen != 0 as size_t
+        && php_zend_type_core::value_is_zero(len)
+        && php_zend_type_core::value_is_nonzero(maxlen)
     {
         return 1 as size_t;
     }
@@ -6638,7 +6638,7 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_ex(
         && (*(*stream).ops).seek.is_some()
         && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
         && !strchr(mode, 'a' as i32).is_null()
-        && (*stream).position == 0 as zend_off_t
+        && php_zend_type_core::value_is_zero((*stream).position)
     {
         let mut newpos: zend_off_t = 0 as zend_off_t;
         if 0 as ::core::ffi::c_int

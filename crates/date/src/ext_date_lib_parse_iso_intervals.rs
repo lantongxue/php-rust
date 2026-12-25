@@ -2190,7 +2190,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
     (*in_0.errors).warning_messages = ::core::ptr::null_mut::<timelib_error_message>();
     (*in_0.errors).error_count = 0 as ::core::ffi::c_int;
     (*in_0.errors).error_messages = ::core::ptr::null_mut::<timelib_error_message>();
-    if len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(len) {
         while *(*__ctype_b_loc()).offset(*s as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
             & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int

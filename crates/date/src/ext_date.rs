@@ -3765,7 +3765,7 @@ pub const PHP_DATE_INIT_CTOR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_DATE_INIT_FORMAT: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn php_date_llabs(mut i: int64_t) -> uint64_t {
-    return if i >= 0 as int64_t {
+    return if php_zend_type_core::value_is_nonnegative(i) {
         i as uint64_t
     } else {
         (i as uint64_t).wrapping_neg()
@@ -4527,7 +4527,7 @@ unsafe extern "C" fn update_property(
     mut key: *mut zend_string,
     mut prop_val: *mut zval,
 ) {
-    if (*key).len > 0 as size_t
+    if php_zend_type_core::value_is_positive((*key).len)
         && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32
@@ -4635,7 +4635,7 @@ unsafe extern "C" fn php_date_full_day_name(
     mut d: timelib_sll,
 ) -> *const ::core::ffi::c_char {
     let mut day_of_week: timelib_sll = timelib_day_of_week(y, m, d);
-    if day_of_week < 0 as timelib_sll {
+    if php_zend_type_core::value_is_negative(day_of_week) {
         return b"Unknown\0" as *const u8 as *const ::core::ffi::c_char;
     }
     return day_full_names[day_of_week as usize];
@@ -4646,7 +4646,7 @@ unsafe extern "C" fn php_date_short_day_name(
     mut d: timelib_sll,
 ) -> *const ::core::ffi::c_char {
     let mut day_of_week: timelib_sll = timelib_day_of_week(y, m, d);
-    if day_of_week < 0 as timelib_sll {
+    if php_zend_type_core::value_is_negative(day_of_week) {
         return b"Unknown\0" as *const u8 as *const ::core::ffi::c_char;
     }
     return day_short_names[day_of_week as usize];
@@ -4757,7 +4757,7 @@ unsafe extern "C" fn date_format(
                 (*offset).abbr,
                 9 as size_t,
                 b"GMT%c%02d%02d\0" as *const u8 as *const ::core::ffi::c_char,
-                if (*offset).offset < 0 as int32_t {
+                if php_zend_type_core::value_is_negative((*offset).offset) {
                     '-' as i32
                 } else {
                     '+' as i32
@@ -4963,7 +4963,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%s%04lu\0" as *const u8 as *const ::core::ffi::c_char,
-                    if (*t).y < 0 as timelib_sll {
+                    if php_zend_type_core::value_is_negative((*t).y) {
                         b"-\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -4977,7 +4977,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%s%04lu\0" as *const u8 as *const ::core::ffi::c_char,
-                    if (*t).y < 0 as timelib_sll {
+                    if php_zend_type_core::value_is_negative((*t).y) {
                         b"-\0" as *const u8 as *const ::core::ffi::c_char
                     } else if (*t).y >= 10000 as timelib_sll {
                         b"+\0" as *const u8 as *const ::core::ffi::c_char
@@ -4993,7 +4993,7 @@ unsafe extern "C" fn date_format(
                     &raw mut buffer as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%s%04lu\0" as *const u8 as *const ::core::ffi::c_char,
-                    if (*t).y < 0 as timelib_sll {
+                    if php_zend_type_core::value_is_negative((*t).y) {
                         b"-\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"+\0" as *const u8 as *const ::core::ffi::c_char
@@ -5220,7 +5220,7 @@ unsafe extern "C" fn date_format(
                                     &raw mut buffer as *mut ::core::ffi::c_char,
                                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                                     b"%c%02d:%02d\0" as *const u8 as *const ::core::ffi::c_char,
-                                    if (*offset).offset < 0 as int32_t {
+                                    if php_zend_type_core::value_is_negative((*offset).offset) {
                                         '-' as i32
                                     } else {
                                         '+' as i32
@@ -5237,7 +5237,7 @@ unsafe extern "C" fn date_format(
                                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                                     b"%c%02d:%02d:%02d\0" as *const u8
                                         as *const ::core::ffi::c_char,
-                                    if (*offset).offset < 0 as int32_t {
+                                    if php_zend_type_core::value_is_negative((*offset).offset) {
                                         '-' as i32
                                     } else {
                                         '+' as i32
@@ -5282,7 +5282,7 @@ unsafe extern "C" fn date_format(
                     (*t).i as ::core::ffi::c_int,
                     (*t).s as ::core::ffi::c_int,
                     if localtime as ::core::ffi::c_int != 0 {
-                        if (*offset).offset < 0 as int32_t {
+                        if php_zend_type_core::value_is_negative((*offset).offset) {
                             '-' as i32
                         } else {
                             '+' as i32
@@ -5320,7 +5320,7 @@ unsafe extern "C" fn date_format(
                     (*t).i as ::core::ffi::c_int,
                     (*t).s as ::core::ffi::c_int,
                     if localtime as ::core::ffi::c_int != 0 {
-                        if (*offset).offset < 0 as int32_t {
+                        if php_zend_type_core::value_is_negative((*offset).offset) {
                             '-' as i32
                         } else {
                             '+' as i32
@@ -5383,7 +5383,7 @@ unsafe extern "C" fn date_format(
                     ::core::mem::size_of::<[::core::ffi::c_char; 97]>() as size_t,
                     b"%c%02d%s%02d\0" as *const u8 as *const ::core::ffi::c_char,
                     if localtime as ::core::ffi::c_int != 0 {
-                        if (*offset).offset < 0 as int32_t {
+                        if php_zend_type_core::value_is_negative((*offset).offset) {
                             '-' as i32
                         } else {
                             '+' as i32
@@ -5699,7 +5699,7 @@ pub unsafe extern "C" fn php_idate(
                 (*offset).abbr,
                 9 as size_t,
                 b"GMT%c%02d%02d\0" as *const u8 as *const ::core::ffi::c_char,
-                if (*offset).offset < 0 as int32_t {
+                if php_zend_type_core::value_is_negative((*offset).offset) {
                     '-' as i32
                 } else {
                     '+' as i32
@@ -5929,7 +5929,7 @@ pub unsafe extern "C" fn zif_idate(
         }
         return;
     }
-    if (*format).len != 1 as size_t {
+    if php_zend_type_core::value_is_not_one((*format).len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6126,7 +6126,7 @@ pub unsafe extern "C" fn zif_strtotime(
         }
         return;
     }
-    if (*times).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*times).len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6510,7 +6510,7 @@ pub unsafe extern "C" fn php_mktime(
         (*now).d = day as timelib_sll;
     }
     if !yea_is_null {
-        if yea >= 0 as zend_long && yea < 70 as zend_long {
+        if php_zend_type_core::value_is_nonnegative(yea) && yea < 70 as zend_long {
             yea += 2000 as zend_long;
         } else if yea >= 70 as zend_long && yea <= 100 as zend_long {
             yea += 1900 as zend_long;
@@ -6838,7 +6838,7 @@ pub unsafe extern "C" fn php_strftime(
         }
         return;
     }
-    if (*format).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*format).len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6884,7 +6884,7 @@ pub unsafe extern "C" fn php_strftime(
             &raw mut (*format).val as *mut ::core::ffi::c_char,
             &raw mut ta,
         );
-        if !(real_len == buf_len || real_len == 0 as size_t) {
+        if !(real_len == buf_len || php_zend_type_core::value_is_zero(real_len)) {
             break;
         }
         buf_len = buf_len.wrapping_mul(2 as size_t);
@@ -6936,7 +6936,7 @@ pub unsafe extern "C" fn zif_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8018,7 +8018,7 @@ unsafe extern "C" fn date_create_tz_offset_str(mut offset: timelib_sll) -> *mut 
     return zend_strpprintf(
         0 as size_t,
         format,
-        if offset < 0 as timelib_sll {
+        if php_zend_type_core::value_is_negative(offset) {
             '-' as i32
         } else {
             '+' as i32
@@ -8643,7 +8643,7 @@ unsafe extern "C" fn add_common_properties(mut myht: *mut HashTable, mut zobj: *
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -8740,7 +8740,7 @@ pub unsafe extern "C" fn php_date_initialize(
         timelib_time_dtor((*dateobj).time);
     }
     if php_zend_type_core::ptr_is_present(format.is_null()) {
-        if time_str_len == 0 as size_t {
+        if php_zend_type_core::value_is_zero(time_str_len) {
             time_str = b"\0" as *const u8 as *const ::core::ffi::c_char;
         }
         (*dateobj).time = timelib_parse_from_format(
@@ -8763,7 +8763,7 @@ pub unsafe extern "C" fn php_date_initialize(
             ),
         );
     } else {
-        if time_str_len == 0 as size_t {
+        if php_zend_type_core::value_is_zero(time_str_len) {
             time_str = b"now\0" as *const u8 as *const ::core::ffi::c_char;
             time_str_len = (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize) as size_t;
@@ -10761,7 +10761,7 @@ pub unsafe extern "C" fn zim_DateTime___serialize(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10797,7 +10797,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___serialize(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10872,7 +10872,7 @@ unsafe extern "C" fn restore_custom_datetime_properties(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -11079,7 +11079,7 @@ unsafe extern "C" fn php_do_date_time_wakeup(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11200,7 +11200,7 @@ pub unsafe extern "C" fn zif_date_get_last_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11870,12 +11870,12 @@ unsafe extern "C" fn php_date_modify(
         (*(*dateobj).time).us = (*tmp_time).us;
     }
     if (*tmp_time).y == 1970 as timelib_sll
-        && (*tmp_time).m == 1 as timelib_sll
-        && (*tmp_time).d == 1 as timelib_sll
-        && (*tmp_time).h == 0 as timelib_sll
-        && (*tmp_time).i == 0 as timelib_sll
-        && (*tmp_time).s == 0 as timelib_sll
-        && (*tmp_time).us == 0 as timelib_sll
+        && php_zend_type_core::value_is_one((*tmp_time).m)
+        && php_zend_type_core::value_is_one((*tmp_time).d)
+        && php_zend_type_core::value_is_zero((*tmp_time).h)
+        && php_zend_type_core::value_is_zero((*tmp_time).i)
+        && php_zend_type_core::value_is_zero((*tmp_time).s)
+        && php_zend_type_core::value_is_zero((*tmp_time).us)
         && php_zend_type_core::value_is_nonzero((*tmp_time).have_zone)
         && (*tmp_time).zone_type == TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint
         && (*tmp_time).z == 0 as ::core::ffi::c_int
@@ -13651,7 +13651,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
         }
         return;
     }
-    if (us < 0 as zend_long || us > 999999 as zend_long) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_negative(us) || us > 999999 as zend_long) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13748,7 +13748,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
         }
         return;
     }
-    if (us < 0 as zend_long || us > 999999 as zend_long) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_negative(us) || us > 999999 as zend_long) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13825,7 +13825,7 @@ pub unsafe extern "C" fn zim_DateTime_getMicrosecond(
 ) {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -14315,7 +14315,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___wakeup(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -14343,7 +14343,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___serialize(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -14411,7 +14411,7 @@ unsafe extern "C" fn restore_custom_datetimezone_properties(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -14902,7 +14902,7 @@ pub unsafe extern "C" fn zif_timezone_transitions_get(
         if (*(*tzobj).tzi.tz).bit64.timecnt > 0 as uint64_t {
             loop {
                 if *(*(*tzobj).tzi.tz).trans.offset(begin as isize) > timestamp_begin {
-                    if begin > 0 as uint64_t {
+                    if php_zend_type_core::value_is_positive(begin) {
                         let mut __arr_1: *mut zend_array = if 0 != 0 {
                             if 5 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                 _zend_new_array_0() as *mut zend_array
@@ -16190,7 +16190,7 @@ pub unsafe extern "C" fn zim_DateInterval___serialize(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intervalobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16321,7 +16321,7 @@ unsafe extern "C" fn restore_custom_dateinterval_properties(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -16438,7 +16438,7 @@ pub unsafe extern "C" fn zim_DateInterval___wakeup(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17429,7 +17429,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getStartDate(
 ) {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17461,7 +17461,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getEndDate(
 ) {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17490,7 +17490,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getDateInterval(
 ) {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut diobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17515,7 +17515,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getRecurrences(
     mut return_value: *mut zval,
 ) {
     let mut dpobj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17541,7 +17541,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17834,7 +17834,7 @@ pub unsafe extern "C" fn zif_timezone_version_get(
     mut return_value: *mut zval,
 ) {
     let mut tzdb: *const timelib_tzdb = ::core::ptr::null::<timelib_tzdb>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17871,7 +17871,7 @@ pub unsafe extern "C" fn zif_timezone_abbreviations_list(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -18071,7 +18071,7 @@ pub unsafe extern "C" fn zif_date_default_timezone_get(
     mut return_value: *mut zval,
 ) {
     let mut default_tz: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19128,7 +19128,7 @@ unsafe extern "C" fn php_date_period_initialize_from_hash(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(ht_entry.is_null())
         && zval_get_type(ht_entry) as ::core::ffi::c_int == IS_LONG
-        && (*ht_entry).value.lval >= 0 as zend_long
+        && php_zend_type_core::value_is_nonnegative((*ht_entry).value.lval)
         && (*ht_entry).value.lval <= INT_MAX as zend_long
     {
         (*period_obj).recurrences = (*ht_entry).value.lval as ::core::ffi::c_int;
@@ -19254,7 +19254,7 @@ pub unsafe extern "C" fn zim_DatePeriod___serialize(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut period_obj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19357,7 +19357,7 @@ unsafe extern "C" fn restore_custom_dateperiod_properties(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -19481,7 +19481,7 @@ pub unsafe extern "C" fn zim_DatePeriod___wakeup(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut period_obj: *mut php_period_obj = ::core::ptr::null_mut::<php_period_obj>();
     let mut myht: *const HashTable = ::core::ptr::null::<HashTable>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

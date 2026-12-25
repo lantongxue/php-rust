@@ -634,7 +634,7 @@ unsafe fn collator_u_strtol(
         if c >= base as u16 {
             break;
         }
-        if any < 0 || acc > cutoff || (acc == cutoff && c > cutlim) {
+        if php_zend_type_core::value_is_negative(any) || acc > cutoff || (acc == cutoff && c > cutlim) {
             any = -1;
         } else {
             any = 1;
@@ -643,7 +643,7 @@ unsafe fn collator_u_strtol(
         c = *s;
         s = s.add(1);
     }
-    if any < 0 {
+    if php_zend_type_core::value_is_negative(any) {
         acc = if neg { i64::MIN as u64 } else { i64::MAX as u64 };
         *erange = true;
     } else if neg {
@@ -832,7 +832,7 @@ pub unsafe extern "C" fn collator_convert_zstr_utf8_to_utf16(
 ) -> *mut zend_string {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let mut zstr = intl_convert_utf8_to_utf16_zstr(zstr_val(utf8_str), zstr_len(utf8_str), &raw mut status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         zend_error(
             E_WARNING,
             b"Error casting object to string in collator_convert_zstr_utf8_to_utf16()\0"
@@ -874,7 +874,7 @@ pub unsafe extern "C" fn collator_convert_object_to_string(
         zstr_len((*zstr).value.str_0),
         &raw mut status,
     );
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         zend_error(
             E_WARNING,
             b"Error casting object to string in collator_convert_object_to_string()\0"
@@ -1112,9 +1112,9 @@ unsafe extern "C" fn collator_compare_func(f: *mut zval, s: *mut zval) -> i32 {
         }
     }
     convert_to_long(&raw mut result);
-    if result.value.lval < 0 {
+    if php_zend_type_core::value_is_negative(result.value.lval) {
         -1
-    } else if result.value.lval > 0 {
+    } else if php_zend_type_core::value_is_positive(result.value.lval) {
         1
     } else {
         0

@@ -1620,7 +1620,7 @@ pub unsafe extern "C" fn _php_stream_cast(
                         PHP_STREAM_FCLOSE_FOPENCOOKIE as uint16_t as uint16_t,
                     );
                     pos = _php_stream_tell(stream);
-                    if pos > 0 as zend_off_t {
+                    if php_zend_type_core::value_is_positive(pos) {
                         fseek(*ret as *mut FILE, pos as ::core::ffi::c_long, SEEK_SET);
                     }
                 } else {

@@ -9260,7 +9260,7 @@ pub unsafe extern "C" fn timelib_strtotime(
     (*in_0.errors).error_count = 0 as ::core::ffi::c_int;
     (*in_0.errors).error_messages = ::core::ptr::null_mut::<timelib_error_message>();
     let mut current_block_12: u64;
-    if len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(len) {
         current_block_12 = 820271813250567934;
     } else {
         current_block_12 = 17965632435239708295;

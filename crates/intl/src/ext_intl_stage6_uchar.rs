@@ -43,7 +43,7 @@ unsafe fn convert_cp(
             return None;
         }
     }
-    if int_codepoint < 0 || int_codepoint > 0x10FFFF {
+    if php_zend_type_core::value_is_negative(int_codepoint) || int_codepoint > 0x10FFFF {
         intl_error_set_code(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR);
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
@@ -182,7 +182,7 @@ unsafe fn check_status_global(
     return_value: *mut zval,
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), error);
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             msg.map(|m| m.as_ptr() as *const ::core::ffi::c_char)
@@ -200,7 +200,7 @@ unsafe fn check_status_or_null(
     return_value: *mut zval,
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), error);
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             msg.map(|m| m.as_ptr() as *const ::core::ffi::c_char)
@@ -564,7 +564,7 @@ pub unsafe extern "C" fn zim_IntlChar_charName(
         &raw mut error,
     );
     let _ = written;
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         zend_string_efree(buffer);
         check_status_or_null(error, Some(b"Failure getting character name\0"), return_value);
         return;
@@ -756,7 +756,7 @@ pub unsafe extern "C" fn zim_IntlChar_digit(
         return;
     };
     let ret = u_digit(cp, radix as i8);
-    if ret < 0 {
+    if php_zend_type_core::value_is_negative(ret) {
         intl_error_set_code(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR);
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
@@ -856,7 +856,7 @@ pub unsafe extern "C" fn zim_IntlChar_getFC_NFKC_Closure(
     let closure = _safe_emalloc(2, (closure_len + 1) as usize, 0) as *mut u16;
     error = U_ZERO_ERROR;
     closure_len = u_getFC_NFKC_Closure(cp, closure, closure_len, &raw mut error);
-    if error > 0 {
+    if php_zend_type_core::value_is_positive(error) {
         _efree(closure as *mut ::core::ffi::c_void);
         check_status_global(error, Some(b"Failed getting closure\0"), return_value);
         return;

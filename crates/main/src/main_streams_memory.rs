@@ -2226,7 +2226,7 @@ unsafe extern "C" fn php_stream_memory_seek(
     let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
     match whence {
         SEEK_CUR => {
-            if offset < 0 as zend_off_t {
+            if php_zend_type_core::value_is_negative(offset) {
                 if (*ms).fpos < -offset as size_t {
                     (*ms).fpos = 0 as size_t;
                     *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn php_stream_memory_seek(
             }
         }
         SEEK_SET => {
-            if offset < 0 as zend_off_t {
+            if php_zend_type_core::value_is_negative(offset) {
                 (*ms).fpos = 0 as size_t;
                 *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
                 return -(1 as ::core::ffi::c_int);
@@ -2260,7 +2260,7 @@ unsafe extern "C" fn php_stream_memory_seek(
             }
         }
         SEEK_END => {
-            if offset > 0 as zend_off_t {
+            if php_zend_type_core::value_is_positive(offset) {
                 (*ms).fpos = (*(*ms).data).len.wrapping_add(offset as size_t);
                 *newoffs = (*ms).fpos as zend_off_t;
                 (*stream).set_eof(0 as uint16_t as uint16_t);

@@ -2369,7 +2369,7 @@ unsafe extern "C" fn php_sockop_write(
                 0 as ::core::ffi::c_int
             },
         );
-        if !(didwrite <= 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_nonpositive(didwrite)) {
             current_block = 11307063007268554308;
             break;
         }
@@ -2425,7 +2425,7 @@ unsafe extern "C" fn php_sockop_write(
         }
         _ => {}
     }
-    if didwrite > 0 as ssize_t {
+    if php_zend_type_core::value_is_positive(didwrite) {
         if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
             (*(*stream).ctx).ptr
         } else {
@@ -2560,8 +2560,8 @@ unsafe extern "C" fn php_sockop_read(
     if (*sock).is_blocked {
         let mut has_buffered_data: bool = (*stream).has_buffered_data() != 0;
         let mut dont_wait: bool = has_buffered_data as ::core::ffi::c_int != 0
-            || (*sock).timeout.tv_sec == 0 as __time_t
-                && (*sock).timeout.tv_usec == 0 as __suseconds_t;
+            || php_zend_type_core::value_is_zero((*sock).timeout.tv_sec)
+                && php_zend_type_core::value_is_zero((*sock).timeout.tv_usec);
         if dont_wait as ::core::ffi::c_int != 0
             || (*sock).timeout.tv_sec != -(1 as ::core::ffi::c_int) as __time_t
         {
@@ -2585,16 +2585,16 @@ unsafe extern "C" fn php_sockop_read(
         recv_flags,
     );
     let mut err: ::core::ffi::c_int = *__errno_location();
-    if nr_bytes < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(nr_bytes) {
         if err == EAGAIN {
             nr_bytes = 0 as ssize_t;
         } else {
             (*stream).set_eof(1 as uint16_t as uint16_t);
         }
-    } else if nr_bytes == 0 as ssize_t {
+    } else if php_zend_type_core::value_is_zero(nr_bytes) {
         (*stream).set_eof(1 as uint16_t as uint16_t);
     }
-    if nr_bytes > 0 as ssize_t {
+    if php_zend_type_core::value_is_positive(nr_bytes) {
         if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
             (*(*stream).ctx).ptr
         } else {
@@ -3255,7 +3255,7 @@ unsafe extern "C" fn parse_unix_address(
         ::core::mem::size_of::<sockaddr_un>() as size_t,
     );
     (*unix_addr).sun_family = AF_UNIX as sa_family_t;
-    let mut is_abstract_ns: bool = (*xparam).inputs.namelen > 0 as size_t
+    let mut is_abstract_ns: bool = php_zend_type_core::value_is_positive((*xparam).inputs.namelen)
         && *(*xparam)
             .inputs
             .name
@@ -3294,7 +3294,7 @@ unsafe extern "C" fn parse_port(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         10 as ::core::ffi::c_int,
     ) as zend_long;
-    if port < 0 as zend_long || port > 65535 as zend_long {
+    if php_zend_type_core::value_is_negative(port) || port > 65535 as zend_long {
         return false_0 != 0;
     }
     *portno = port as ::core::ffi::c_int;
@@ -4110,7 +4110,7 @@ pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
 unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(timeouttv.is_null())
-        && (*timeouttv).tv_sec >= 0 as __time_t
+        && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
         && (*timeouttv).tv_sec
             <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int) as __time_t
     {

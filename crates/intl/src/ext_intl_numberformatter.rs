@@ -239,7 +239,7 @@ unsafe extern "C" fn numberformatter_object_clone(
     if php_zend_type_core::ptr_is_present((*nfo).handle.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         (*new_nfo).handle = unum_clone(unum_of(nfo), &raw mut error) as *mut ::core::ffi::c_void;
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             zend_throw_error(
                 ::core::ptr::null_mut(),
                 b"Failed to clone NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char,
@@ -290,7 +290,7 @@ unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
         );
         return FAILURE;
     }
-    if php_zend_type_core::ptr_is_present(pattern.is_null()) && pattern_len > 0 {
+    if php_zend_type_core::ptr_is_present(pattern.is_null()) && php_zend_type_core::value_is_positive(pattern_len) {
         intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, err_code_ptr(nfo));
         if ctor_check_status(nfo, b"error converting pattern to UTF-16\0") {
             return FAILURE;
@@ -915,7 +915,7 @@ pub unsafe extern "C" fn zif_numfmt_get_symbol(
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut symbol) == FAILURE {
         return;
     }
-    if symbol >= UNUM_FORMAT_SYMBOL_COUNT || symbol < 0 {
+    if symbol >= UNUM_FORMAT_SYMBOL_COUNT || php_zend_type_core::value_is_negative(symbol) {
         intl_error_set(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR, b"invalid symbol value\0".as_ptr() as *const ::core::ffi::c_char);
         retval_bool(return_value, false);
         return;
@@ -942,7 +942,7 @@ pub unsafe extern "C" fn zif_numfmt_set_symbol(
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ols\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut symbol, &raw mut value, &raw mut value_len) == FAILURE {
         return;
     }
-    if symbol >= UNUM_FORMAT_SYMBOL_COUNT || symbol < 0 {
+    if symbol >= UNUM_FORMAT_SYMBOL_COUNT || php_zend_type_core::value_is_negative(symbol) {
         intl_error_set(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR, b"invalid symbol value\0".as_ptr() as *const ::core::ffi::c_char);
         retval_bool(return_value, false);
         return;

@@ -3251,13 +3251,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -4528,7 +4528,7 @@ unsafe extern "C" fn _class_string(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if total_count > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(total_count) {
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
         let mut __ht: *const HashTable = zend_class_constants_table(ce);
@@ -4856,7 +4856,7 @@ unsafe extern "C" fn _class_string(
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht_5).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 let mut _z_5: *mut zval = __z;
                 if (*__ht_5).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -5246,7 +5246,7 @@ unsafe extern "C" fn format_default_value(mut str: *mut smart_str, mut value: *m
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
                 if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -6645,7 +6645,7 @@ unsafe extern "C" fn _function_check_flag(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -6871,7 +6871,7 @@ unsafe extern "C" fn get_type_kind(mut type_0: zend_type) -> reflection_type_kin
         {
             return NAMED_TYPE;
         }
-        if type_mask_without_null != 0 as uint32_t {
+        if php_zend_type_core::value_is_nonzero(type_mask_without_null) {
             return UNION_TYPE;
         }
         return NAMED_TYPE;
@@ -7419,7 +7419,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7464,7 +7464,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7503,7 +7503,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_isClosure(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7541,7 +7541,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureThis(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut closure_this: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7581,7 +7581,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureScopeClass(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut closure_func: *const zend_function = ::core::ptr::null::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7615,7 +7615,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureCalledClass(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7672,7 +7672,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut closure_func: *const zend_function = ::core::ptr::null::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7764,7 +7764,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_getClosure(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7810,7 +7810,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_isInternal(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7846,7 +7846,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_isUserDefined(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7882,7 +7882,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_isAnonymous(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7919,7 +7919,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_isDisabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7935,7 +7935,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getFileName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7978,7 +7978,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStartLine(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8015,7 +8015,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getEndLine(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8052,7 +8052,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getDocComment(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8159,7 +8159,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStaticVariables(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8280,7 +8280,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_invoke(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             params = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             num_args = _num_varargs;
         } else {
@@ -8449,7 +8449,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_returnsReference(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8488,7 +8488,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNumberOfParameters(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut num_args: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8525,7 +8525,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNumberOfRequiredParam
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8561,7 +8561,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getParameters(
     let mut i: uint32_t = 0;
     let mut num_args: uint32_t = 0;
     let mut arg_info: *mut _zend_arg_info = ::core::ptr::null_mut::<_zend_arg_info>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8642,7 +8642,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getExtension(
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut internal: *mut zend_internal_function =
         ::core::ptr::null_mut::<zend_internal_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8685,7 +8685,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getExtensionName(
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut internal: *mut zend_internal_function =
         ::core::ptr::null_mut::<zend_internal_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8824,7 +8824,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getExecutingLine(
             .value
             .obj as *mut zend_generator;
     let mut ex: *mut zend_execute_data = (*generator).execute_data;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8855,7 +8855,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getExecutingFile(
             .value
             .obj as *mut zend_generator;
     let mut ex: *mut zend_execute_data = (*generator).execute_data;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8892,7 +8892,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getFunction(
             .value
             .obj as *mut zend_generator;
     let mut func: *mut zend_function = (*generator).func;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8933,7 +8933,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getThis(
             .value
             .obj as *mut zend_generator;
     let mut ex: *mut zend_execute_data = (*generator).execute_data;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8973,7 +8973,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getExecutingGenerator(
             .obj as *mut zend_generator;
     let mut ex: *mut zend_execute_data = (*generator).execute_data;
     let mut current: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9007,7 +9007,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_isClosed(
             .value
             .obj as *mut zend_generator;
     let mut ex: *mut zend_execute_data = (*generator).execute_data;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9027,7 +9027,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9074,7 +9074,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9125,7 +9125,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDeclaringFunction(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9177,7 +9177,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDeclaringClass(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9211,7 +9211,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getClass(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9309,7 +9309,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_hasType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9347,7 +9347,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9387,7 +9387,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isArray(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut type_mask: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9432,7 +9432,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isCallable(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut type_mask: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9471,7 +9471,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_allowsNull(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9510,7 +9510,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isPassedByReference(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9549,7 +9549,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_canBePassedByValue(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9625,7 +9625,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getPosition(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9658,7 +9658,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isOptional(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9693,7 +9693,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isDefaultValueAvailable(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9746,7 +9746,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDefaultValue(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9790,7 +9790,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isDefaultValueConstant(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9853,7 +9853,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDefaultValueConstantName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9950,7 +9950,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isVariadic(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -9989,7 +9989,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isPromoted(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10028,7 +10028,7 @@ pub unsafe extern "C" fn zim_ReflectionType_allowsNull(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10087,7 +10087,7 @@ pub unsafe extern "C" fn zim_ReflectionType___toString(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10126,7 +10126,7 @@ pub unsafe extern "C" fn zim_ReflectionNamedType_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10177,7 +10177,7 @@ pub unsafe extern "C" fn zim_ReflectionNamedType_isBuiltin(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10253,7 +10253,7 @@ pub unsafe extern "C" fn zim_ReflectionUnionType_getTypes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     let mut type_mask: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10355,7 +10355,7 @@ pub unsafe extern "C" fn zim_ReflectionIntersectionType_getTypes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     let mut list_type: *const zend_type = ::core::ptr::null::<zend_type>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10424,7 +10424,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10563,7 +10563,7 @@ unsafe extern "C" fn reflection_method_invoke(
                         _error_code = ZPP_ERROR_WRONG_ARG;
                     } else {
                         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-                        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+                        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0
                         {
@@ -10758,7 +10758,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_inNamespace(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10805,7 +10805,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNamespaceName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10866,7 +10866,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getShortName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10930,7 +10930,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_hasReturnType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -10977,7 +10977,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getReturnType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11029,7 +11029,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_hasTentativeReturnType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11076,7 +11076,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getTentativeReturnType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11128,7 +11128,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_isConstructor(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11168,7 +11168,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_isDestructor(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11214,7 +11214,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getModifiers(
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut keep_flags: uint32_t =
         (ZEND_ACC_PPP_MASK | ZEND_ACC_STATIC | ZEND_ACC_ABSTRACT | ZEND_ACC_FINAL) as uint32_t;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11247,7 +11247,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getDeclaringClass(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11278,7 +11278,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_hasPrototype(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11313,7 +11313,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getPrototype(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11551,7 +11551,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11609,7 +11609,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11653,7 +11653,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11688,7 +11688,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_hasType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11726,7 +11726,7 @@ unsafe extern "C" fn _class_constant_check_flag(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11790,7 +11790,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getModifiers(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut keep_flags: uint32_t = (ZEND_ACC_FINAL | ZEND_ACC_PPP_MASK) as uint32_t;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11823,7 +11823,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getValue(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11888,7 +11888,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getDeclaringClass(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -11919,7 +11919,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getDocComment(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12029,7 +12029,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_isDeprecated(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12377,7 +12377,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticProperties(
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12765,7 +12765,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getDefaultProperties(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12819,7 +12819,7 @@ pub unsafe extern "C" fn zim_ReflectionClass___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12864,7 +12864,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12903,7 +12903,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isInternal(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12939,7 +12939,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUserDefined(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12975,7 +12975,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isAnonymous(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13013,7 +13013,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getFileName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13056,7 +13056,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStartLine(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13093,7 +13093,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getEndLine(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13130,7 +13130,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getDocComment(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -13209,7 +13209,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstructor(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -14384,7 +14384,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperties(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z_0;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_0 = __z_0.offset(1);
@@ -14802,7 +14802,7 @@ unsafe extern "C" fn _class_check_flag(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -14837,7 +14837,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isInstantiable(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -14895,7 +14895,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isCloneable(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -15018,7 +15018,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getModifiers(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut keep_flags: uint32_t =
         (ZEND_ACC_FINAL | ZEND_ACC_EXPLICIT_ABSTRACT_CLASS | ZEND_ACC_READONLY_CLASS) as uint32_t;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -15162,7 +15162,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstance(
                     as isize,
             );
             let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-            if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 params = _real_arg.offset(1 as ::core::ffi::c_int as isize);
                 num_args = _num_varargs as ::core::ffi::c_int;
             } else {
@@ -15234,7 +15234,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceWithoutConstructor(
         return;
     }
     ce = (*intern).ptr as *mut zend_class_entry;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16241,7 +16241,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getInterfaces(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16310,7 +16310,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getInterfaceNames(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut i: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16369,7 +16369,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraits(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut i: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16439,7 +16439,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraitNames(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut i: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16496,7 +16496,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraitAliases(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16601,7 +16601,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getParentClass(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16907,7 +16907,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isIterable(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16963,7 +16963,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getExtension(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -16998,7 +16998,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getExtensionName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17042,7 +17042,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_inNamespace(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17083,7 +17083,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getNamespaceName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17135,7 +17135,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getShortName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17486,7 +17486,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17531,7 +17531,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17570,7 +17570,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getMangledName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17621,7 +17621,7 @@ unsafe extern "C" fn _property_check_flag(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17719,7 +17719,7 @@ unsafe extern "C" fn _property_check_dynamic(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -17788,7 +17788,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getModifiers(
         | ZEND_ACC_ABSTRACT
         | ZEND_ACC_VIRTUAL
         | ZEND_ACC_FINAL) as uint32_t;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19338,7 +19338,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDeclaringClass(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19374,7 +19374,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDocComment(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19475,7 +19475,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19516,7 +19516,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getSettableType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19624,7 +19624,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19665,7 +19665,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasDefaultValue(
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19710,7 +19710,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDefaultValue(
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19793,7 +19793,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHooks(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -19829,7 +19829,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHooks(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20313,7 +20313,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20357,7 +20357,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20393,7 +20393,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getVersion(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20441,7 +20441,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getFunctions(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20520,7 +20520,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getConstants(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut constant: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20650,7 +20650,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getINIEntries(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20761,7 +20761,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getClasses(
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20829,7 +20829,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getClassNames(
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -20896,7 +20896,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getDependencies(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut dep: *const zend_module_dep = ::core::ptr::null::<zend_module_dep>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21019,7 +21019,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_info(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21050,7 +21050,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_isPersistent(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21086,7 +21086,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_isTemporary(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21163,7 +21163,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21207,7 +21207,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21243,7 +21243,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getVersion(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21288,7 +21288,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getAuthor(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21333,7 +21333,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getURL(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21378,7 +21378,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getCopyright(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21590,7 +21590,7 @@ pub unsafe extern "C" fn zim_ReflectionReference_getId(
         count: [0; 2],
         buffer: [0; 64],
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21671,7 +21671,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute___toString(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21778,7 +21778,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21817,7 +21817,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_getTarget(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21850,7 +21850,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_isRepeated(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21893,7 +21893,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_getArguments(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut i: uint32_t = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -21960,7 +21960,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_newInstance(
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     let mut marker: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22220,7 +22220,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getCases(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut constant: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22297,7 +22297,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_isBacked(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22319,7 +22319,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_isBacked(
         return;
     }
     ce = (*intern).ptr as *mut zend_class_entry;
-    (*return_value).u1.type_info = (if (*ce).enum_backing_type != 0 as uint32_t {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*ce).enum_backing_type) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -22332,7 +22332,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getBackingType(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22436,7 +22436,7 @@ pub unsafe extern "C" fn zim_ReflectionEnumUnitCase_getEnum(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22505,7 +22505,7 @@ pub unsafe extern "C" fn zim_ReflectionEnumBackedCase_getBackingValue(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22653,7 +22653,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getFiber(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22787,7 +22787,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getExecutingLine(
             .obj as *mut zend_fiber;
     let mut prev_execute_data: *mut zend_execute_data =
         ::core::ptr::null_mut::<zend_execute_data>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22843,7 +22843,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getExecutingFile(
             .obj as *mut zend_fiber;
     let mut prev_execute_data: *mut zend_execute_data =
         ::core::ptr::null_mut::<zend_execute_data>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22904,7 +22904,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getCallable(
             .obj
             .value
             .obj as *mut zend_fiber;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23097,7 +23097,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23136,7 +23136,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getNamespaceName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23191,7 +23191,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getShortName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23253,7 +23253,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getValue(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23292,7 +23292,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_isDeprecated(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23331,7 +23331,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getFileName(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23374,7 +23374,7 @@ unsafe extern "C" fn reflection_constant_find_ext(
 ) {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -23509,7 +23509,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant___toString(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -41428,7 +41428,7 @@ unsafe extern "C" fn instantiate_reflection_method(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if is_constructor {
-        if (*execute_data).This.u2.num_args == 1 as uint32_t {
+        if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
             zend_error(
                 E_DEPRECATED,
                 b"Calling ReflectionMethod::__construct() with 1 argument is deprecated, use ReflectionMethod::createFromMethodName() instead\0"
@@ -42225,7 +42225,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
             );
             failed = true;
         }
-    } else if position < 0 as zend_long {
+    } else if php_zend_type_core::value_is_negative(position) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,

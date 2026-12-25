@@ -2574,8 +2574,8 @@ unsafe extern "C" fn php_ini_parser_cb(
             } else {
                 is_special_section = false_0 != 0;
             }
-            if php_zend_type_core::ptr_is_present(key.is_null()) && key_len > 0 as size_t {
-                while key_len > 0 as size_t
+            if php_zend_type_core::ptr_is_present(key.is_null()) && php_zend_type_core::value_is_positive(key_len) {
+                while php_zend_type_core::value_is_positive(key_len)
                     && (*key.offset(key_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
                         == '/' as i32
@@ -3157,7 +3157,7 @@ pub unsafe extern "C" fn php_init_config() {
             }
             lenpath = strlen(debpath);
             let mut ndir: ::core::ffi::c_int = 0;
-            if lenpath > 0 as size_t && {
+            if php_zend_type_core::value_is_positive(lenpath) && {
                 ndir = scandir(
                     debpath,
                     &raw mut namelist,

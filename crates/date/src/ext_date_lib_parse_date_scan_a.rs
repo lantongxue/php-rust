@@ -8879,7 +8879,7 @@ unsafe extern "C" fn timelib_set_relative(
                 _ => {}
             }
             (*(*s).time).relative.d
-                += (if amount > 0 as timelib_sll {
+                += (if php_zend_type_core::value_is_positive(amount) {
                     amount - 1 as timelib_sll
                 } else {
                     amount
@@ -9464,7 +9464,7 @@ pub unsafe extern "C" fn timelib_parse_zone(
             retval = timelib_parse_tz_cor(ptr, tz_not_found);
         }
     }
-    while paren_count > 0 as size_t && **ptr as ::core::ffi::c_int == ')' as i32 {
+    while php_zend_type_core::value_is_positive(paren_count) && **ptr as ::core::ffi::c_int == ')' as i32 {
         *ptr = (*ptr).offset(1);
         paren_count = paren_count.wrapping_sub(1);
     }

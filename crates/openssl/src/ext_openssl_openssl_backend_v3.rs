@@ -3999,7 +3999,7 @@ static mut php_openssl_digest_names: [*const ::core::ffi::c_char; 11] = [
 pub unsafe extern "C" fn php_openssl_get_evp_md_from_algo(
     mut algo: zend_long,
 ) -> *const EVP_MD {
-    if algo < 0 as zend_long
+    if php_zend_type_core::value_is_negative(algo)
         || algo
             >= (::core::mem::size_of::<[*const ::core::ffi::c_char; 11]>() as usize)
                 .wrapping_div(
@@ -4045,7 +4045,7 @@ pub unsafe extern "C" fn php_openssl_get_evp_cipher_by_name(
 pub unsafe extern "C" fn php_openssl_get_evp_cipher_from_algo(
     mut algo: zend_long,
 ) -> *const EVP_CIPHER {
-    if algo < 0 as zend_long
+    if php_zend_type_core::value_is_negative(algo)
         || algo
             >= (::core::mem::size_of::<[*const ::core::ffi::c_char; 8]>() as usize)
                 .wrapping_div(

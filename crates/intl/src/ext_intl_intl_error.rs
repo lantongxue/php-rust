@@ -2039,7 +2039,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
         &raw mut ret,
         b"parse error \0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (*pe).line > 0 as int32_t {
+    if php_zend_type_core::value_is_positive((*pe).line) {
         smart_str_appends(
             &raw mut ret,
             b"on line \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2047,7 +2047,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
         smart_str_append_long(&raw mut ret, (*pe).line as zend_long);
         any = 1 as ::core::ffi::c_int;
     }
-    if (*pe).offset >= 0 as int32_t {
+    if php_zend_type_core::value_is_nonnegative((*pe).offset) {
         if php_zend_type_core::value_is_nonzero(any) {
             smart_str_appends(
                 &raw mut ret,

@@ -2743,7 +2743,7 @@ pub unsafe extern "C" fn canonicalize_locale_string(
         &raw mut status,
     );
     if status as ::core::ffi::c_int > U_ZERO_ERROR as ::core::ffi::c_int
-        || canonicalized_len <= 0 as int32_t
+        || php_zend_type_core::value_is_nonpositive(canonicalized_len)
     {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }

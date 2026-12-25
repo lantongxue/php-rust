@@ -3257,7 +3257,7 @@ pub const SOCK_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
 unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(timeouttv.is_null()) && (*timeouttv).tv_sec >= 0 as __time_t
+    if php_zend_type_core::ptr_is_present(timeouttv.is_null()) && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
         && (*timeouttv).tv_sec
             <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int)
                 as __time_t
@@ -3407,7 +3407,7 @@ unsafe extern "C" fn php_openssl_is_http_stream_talking_to_iis(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -3721,7 +3721,7 @@ unsafe extern "C" fn php_openssl_x509_fingerprint_match(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -4985,7 +4985,7 @@ unsafe extern "C" fn php_openssl_init_server_reneg_limit(
     {
         limit = zval_get_long(val);
     }
-    if limit < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(limit) {
         return;
     }
     if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) { (*(*stream).ctx).ptr } else { NULL_0 })
@@ -5431,7 +5431,7 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -6036,7 +6036,7 @@ unsafe extern "C" fn php_openssl_setup_crypto(
         }
     {
         let mut lval: zend_long = zval_get_long(val);
-        if lval < 0 as zend_long || lval > 5 as zend_long {
+        if php_zend_type_core::value_is_negative(lval) || lval > 5 as zend_long {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -6378,8 +6378,8 @@ unsafe extern "C" fn php_openssl_enable_crypto(
             &raw mut (*sslsock).s.timeout
         };
         has_timeout = !(*sslsock).s.is_blocked
-            && ((*timeout).tv_sec > 0 as __time_t
-                || (*timeout).tv_sec == 0 as __time_t && php_zend_type_core::value_is_nonzero((*timeout).tv_usec));
+            && (php_zend_type_core::value_is_positive((*timeout).tv_sec)
+                || php_zend_type_core::value_is_zero((*timeout).tv_sec) && php_zend_type_core::value_is_nonzero((*timeout).tv_usec));
         if has_timeout {
             gettimeofday(&raw mut start_time, NULL_0);
         }
@@ -6547,8 +6547,8 @@ unsafe extern "C" fn php_openssl_sockop_io(
             php_openssl_set_blocking(sslsock, 0 as ::core::ffi::c_int);
         }
         if !(*sslsock).s.is_blocked && php_zend_type_core::ptr_is_present(timeout.is_null())
-            && ((*timeout).tv_sec > 0 as __time_t
-                || (*timeout).tv_sec == 0 as __time_t && php_zend_type_core::value_is_nonzero((*timeout).tv_usec))
+            && (php_zend_type_core::value_is_positive((*timeout).tv_sec)
+                || php_zend_type_core::value_is_zero((*timeout).tv_sec) && php_zend_type_core::value_is_nonzero((*timeout).tv_usec))
         {
             has_timeout = true_0 != 0;
             gettimeofday(&raw mut start_time, NULL_0);
@@ -7351,8 +7351,8 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
                         php_openssl_set_blocking(sslsock, 0 as ::core::ffi::c_int);
                     }
                     if !(*sslsock).s.is_blocked && php_zend_type_core::ptr_is_present(timeout.is_null())
-                        && ((*timeout).tv_sec > 0 as __time_t
-                            || (*timeout).tv_sec == 0 as __time_t
+                        && (php_zend_type_core::value_is_positive((*timeout).tv_sec)
+                            || php_zend_type_core::value_is_zero((*timeout).tv_sec)
                                 && php_zend_type_core::value_is_nonzero((*timeout).tv_usec))
                     {
                         has_timeout = true_0 != 0;
@@ -7569,7 +7569,7 @@ unsafe extern "C" fn php_openssl_sockop_cast(
                 if (*stream).writepos == (*stream).readpos && php_zend_type_core::value_is_nonzero((*sslsock).ssl_active)
                     && {
                         pending = SSL_pending((*sslsock).ssl_handle) as size_t;
-                        pending > 0 as size_t
+                        php_zend_type_core::value_is_positive(pending)
                     }
                 {
                     _php_stream_fill_read_buffer(

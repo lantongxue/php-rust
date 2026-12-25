@@ -896,10 +896,10 @@ pub unsafe extern "C" fn intl_convert_utf16_offset_to_utf8(
 ) -> int32_t {
     let mut utf8_position: int32_t = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
-    if position < 0 as int32_t || position > str_len {
+    if php_zend_type_core::value_is_negative(position) || position > str_len {
         return position;
     }
-    if position > 0 as int32_t && position < str_len
+    if php_zend_type_core::value_is_positive(position) && position < str_len
         && *str.offset((position - 1 as int32_t) as isize) as ::core::ffi::c_uint
             & 0xfffffc00 as ::core::ffi::c_uint == 0xd800 as ::core::ffi::c_uint
         && *str.offset(position as isize) as ::core::ffi::c_uint

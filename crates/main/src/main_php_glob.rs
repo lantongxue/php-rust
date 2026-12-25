@@ -1165,10 +1165,10 @@ unsafe extern "C" fn globextend(
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ) as *mut *mut ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_present(pathv.is_null()) {
-            if php_zend_type_core::ptr_is_absent((*pglob).gl_pathv.is_null()) && (*pglob).gl_offs > 0 as size_t {
+            if php_zend_type_core::ptr_is_absent((*pglob).gl_pathv.is_null()) && php_zend_type_core::value_is_positive((*pglob).gl_offs) {
                 pathv = pathv.offset((*pglob).gl_offs as isize);
                 i = (*pglob).gl_offs;
-                while i > 0 as size_t {
+                while php_zend_type_core::value_is_positive(i) {
                     pathv = pathv.offset(-1);
                     *pathv = ::core::ptr::null_mut::<::core::ffi::c_char>();
                     i = i.wrapping_sub(1);
@@ -1184,10 +1184,10 @@ unsafe extern "C" fn globextend(
                 if php_zend_type_core::ptr_is_absent(statv.is_null()) {
                     current_block = 380327443590927477;
                 } else {
-                    if php_zend_type_core::ptr_is_absent((*pglob).gl_statv.is_null()) && (*pglob).gl_offs > 0 as size_t {
+                    if php_zend_type_core::ptr_is_absent((*pglob).gl_statv.is_null()) && php_zend_type_core::value_is_positive((*pglob).gl_offs) {
                         statv = statv.offset((*pglob).gl_offs as isize);
                         i = (*pglob).gl_offs;
-                        while i > 0 as size_t {
+                        while php_zend_type_core::value_is_positive(i) {
                             statv = statv.offset(-1);
                             *statv = ::core::ptr::null_mut::<zend_stat_t>();
                             i = i.wrapping_sub(1);

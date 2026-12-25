@@ -426,7 +426,7 @@ pub unsafe fn utf8_to_utf16(s: &[u8]) -> Option<Vec<u16>> {
         s.len(),
         &raw mut status,
     );
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         if php_zend_type_core::ptr_is_present(ustr.is_null()) {
             _efree(ustr as *mut ::core::ffi::c_void);
         }
@@ -478,7 +478,7 @@ pub unsafe fn icu_utf16_call<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
             cap = n + 1;
             continue;
         }
-        if n < 0 {
+        if php_zend_type_core::value_is_negative(n) {
             return Vec::new();
         }
         buf.truncate(n.min(cap) as usize);
@@ -538,7 +538,7 @@ pub unsafe fn tz_canonical_id(id: &str) -> (Option<String>, bool, UErrorCode) {
         },
         &raw mut status,
     );
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         return (None, php_zend_type_core::value_is_nonzero(is_system), status);
     }
     (Some(utf16_to_string(&out)), php_zend_type_core::value_is_nonzero(is_system), status)
@@ -627,7 +627,7 @@ pub unsafe fn enum_to_vec(en: *mut UEnumeration) -> Vec<String> {
         let mut len: i32 = 0;
         let mut status: UErrorCode = U_ZERO_ERROR;
         let p = uenum_next(en, &raw mut len, &raw mut status);
-        if php_zend_type_core::ptr_is_absent(p.is_null()) || status > 0 {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) || php_zend_type_core::value_is_positive(status) {
             break;
         }
         let bytes = ::core::slice::from_raw_parts(p as *const u8, len as usize);
@@ -645,7 +645,7 @@ pub unsafe fn tz_equivalent_ids(id: &str) -> Vec<String> {
     let Some(canon) = canon else {
         return Vec::new();
     };
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         return Vec::new();
     }
     let mut st: UErrorCode = U_ZERO_ERROR;
@@ -664,7 +664,7 @@ pub unsafe fn tz_equivalent_ids(id: &str) -> Vec<String> {
 /// "001" for system IDs with no country; None for non-system.
 pub unsafe fn tz_region(id: &str) -> Option<String> {
     let (canon, is_system, status) = tz_canonical_id(id);
-    if canon.is_none() || status > 0 || !is_system {
+    if canon.is_none() || php_zend_type_core::value_is_positive(status) || !is_system {
         return None;
     }
     use std::sync::OnceLock;
@@ -825,7 +825,7 @@ pub unsafe fn convert_datetimezone_id(
             }
             let hours = offset_mins / 60;
             let mut minutes = offset_mins - hours * 60;
-            minutes *= if minutes > 0 { 1 } else { -1 };
+            minutes *= if php_zend_type_core::value_is_positive(minutes) { 1 } else { -1 };
             return Some(format!("GMT{:+03}:{:02}", hours, minutes));
         }
         2 => {
@@ -1140,7 +1140,7 @@ pub unsafe fn datetime_decompose(
 
 /// intl_zval_to_millis (common_date.cpp). NaN + err set on error.
 pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
-    if php_zend_type_core::ptr_is_present(err.is_null()) && (*err).code > 0 {
+    if php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_positive((*err).code) {
         return f64::NAN;
     }
     let z = zval_deref(z);
@@ -1204,7 +1204,7 @@ pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
                 } else {
                     let mut status: UErrorCode = U_ZERO_ERROR;
                     let rv = ucal_getMillis((*co).handle as *mut UCalendar, &raw mut status);
-                    if status > 0 {
+                    if php_zend_type_core::value_is_positive(status) {
                         intl_errors_set(
                             err,
                             status,
@@ -1239,7 +1239,7 @@ pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
 /// (RETURN_FALSE set).
 pub unsafe fn check_status_plain(status: UErrorCode, msg: &[u8], rv: *mut zval) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             msg.as_ptr() as *const ::core::ffi::c_char,

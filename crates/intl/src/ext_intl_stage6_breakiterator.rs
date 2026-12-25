@@ -224,7 +224,7 @@ unsafe fn binary_rules(state: *mut BreakState) -> Option<Vec<u8>> {
         0,
         &raw mut status,
     );
-    if len <= 0 {
+    if php_zend_type_core::value_is_nonpositive(len) {
         return None;
     }
     let mut buf = vec![0u8; len as usize];
@@ -235,7 +235,7 @@ unsafe fn binary_rules(state: *mut BreakState) -> Option<Vec<u8>> {
         len,
         &raw mut status,
     );
-    if status > 0 || len2 != len {
+    if php_zend_type_core::value_is_positive(status) || len2 != len {
         return None;
     }
     Some(buf)
@@ -428,14 +428,14 @@ unsafe fn bi_next_n(bio: *mut breakiter_layout, n: i32) -> i32 {
             // BreakIterator::next(int32_t) default implementation
             // in ICU: loop next()/previous().
             let mut result = bi_current(bio);
-            if n > 0 {
+            if php_zend_type_core::value_is_positive(n) {
                 for _ in 0..n {
                     result = ubrk_next((*state).ubrk);
                     if result == DONE {
                         break;
                     }
                 }
-            } else if n < 0 {
+            } else if php_zend_type_core::value_is_negative(n) {
                 for _ in 0..(-n) {
                     result = ubrk_previous((*state).ubrk);
                     if result == DONE {
@@ -611,7 +611,7 @@ unsafe fn bi_factory(
         &raw mut status,
     );
     intl_error_set_code(::core::ptr::null_mut(), status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             b"error creating BreakIterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -774,7 +774,7 @@ unsafe fn bi_check_status(
     return_value: *mut zval,
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), (*bio).err.code);
-    if (*bio).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*bio).err.code) {
         intl_errors_set_custom_msg(bio_err(bio), msg.as_ptr() as *const ::core::ffi::c_char);
         retval_bool(return_value, false);
         return true;
@@ -938,7 +938,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getLocale(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonzero(locale_type) && locale_type != 1 {
+    if php_zend_type_core::value_is_nonzero(locale_type) && php_zend_type_core::value_is_not_one(locale_type) {
         intl_error_set(
             ::core::ptr::null_mut(),
             U_ILLEGAL_ARGUMENT_ERROR,
@@ -994,7 +994,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getPartsIterator(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonzero(key_type) && key_type != 1 && key_type != 2 {
+    if php_zend_type_core::value_is_nonzero(key_type) && php_zend_type_core::value_is_not_one(key_type) && key_type != 2 {
         zend_argument_value_error(
             1,
             b"must be one of IntlPartsIterator::KEY_SEQUENTIAL, IntlPartsIterator::KEY_LEFT, or IntlPartsIterator::KEY_RIGHT\0"
@@ -1118,7 +1118,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator___construct(
             &raw mut status,
         );
         intl_error_set_code(::core::ptr::null_mut(), status);
-        if status > 0 {
+        if php_zend_type_core::value_is_positive(status) {
             let mut parse_error_str = intl_parse_error_to_string(&raw mut parse_error);
             let msg = if php_zend_type_core::ptr_is_absent(parse_error_str.s.is_null()) {
                 b"\0".as_ptr() as *const ::core::ffi::c_char
@@ -1150,7 +1150,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator___construct(
             0,
             &raw mut status,
         );
-        if status > 0 {
+        if php_zend_type_core::value_is_positive(status) {
             zend_throw_exception(
                 IntlException_ce_ptr,
                 b"IntlRuleBasedBreakIterator::__construct(): unable to create instance from compiled rules\0"
@@ -1275,7 +1275,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatusVec(
         num_rules,
         &raw mut (*bio).err.code,
     );
-    if (*bio).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*bio).err.code) {
         intl_errors_set(
             bio_err(bio),
             (*bio).err.code,
@@ -1483,7 +1483,7 @@ unsafe extern "C" fn parts_move_forward(iter: *mut zend_object_iterator_layout) 
     if next == DONE {
         return;
     }
-    if (*zoi_bit).key_type == 1 {
+    if php_zend_type_core::value_is_one((*zoi_bit).key_type) {
         (*iter).index = cur as u64;
     } else if (*zoi_bit).key_type == 2 {
         (*iter).index = next as u64;

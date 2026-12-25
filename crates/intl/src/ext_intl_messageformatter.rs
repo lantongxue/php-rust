@@ -320,7 +320,7 @@ unsafe extern "C" fn messageformatter_object_clone(
     if php_zend_type_core::ptr_is_present((*mfo).umsgf.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         (*new_mfo).umsgf = umsg_clone((*mfo).umsgf, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             zend_throw_error(
                 ::core::ptr::null_mut(),
                 b"Failed to clone MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char,
@@ -363,7 +363,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
     }
     let mfo = msg_fetch(return_value);
     intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
-    if php_zend_type_core::ptr_is_present(pattern.is_null()) && pattern_len > 0 {
+    if php_zend_type_core::ptr_is_present(pattern.is_null()) && php_zend_type_core::value_is_positive(pattern_len) {
         intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
         if ctor_check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0") {
             return FAILURE;
@@ -514,7 +514,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     // equivalent is umsg_clone + umsg_applyPattern on the clone.
     let mut clone_status: UErrorCode = U_ZERO_ERROR;
     let new_mf = umsg_clone((*mfo).umsgf, &raw mut clone_status);
-    if php_zend_type_core::ptr_is_absent(new_mf.is_null()) || clone_status > 0 {
+    if php_zend_type_core::ptr_is_absent(new_mf.is_null()) || php_zend_type_core::value_is_positive(clone_status) {
         *msg_err_code_ptr(mfo) = U_MEMORY_ALLOCATION_ERROR;
     } else {
         umsg_applyPattern(new_mf, spattern, spattern_len, &raw mut spattern_error, msg_err_code_ptr(mfo));
@@ -999,7 +999,7 @@ unsafe fn intl_zval_to_millis(
                 }
                 let mut status: UErrorCode = U_ZERO_ERROR;
                 let rv = crate::ext_intl_stage5_common::ucal_getMillis(handle, &raw mut status);
-                if status > 0 {
+                if php_zend_type_core::value_is_positive(status) {
                     intl_errors_set(err, status, b"call to internal Calendar::getTime() has failed\0".as_ptr() as *const ::core::ffi::c_char);
                     *err_code = status;
                 }
@@ -1114,7 +1114,7 @@ unsafe fn convert_arg(
             if php_zend_type_core::ptr_is_present(ustr.is_null()) {
                 _efree(ustr as *mut ::core::ffi::c_void);
             }
-            if status > 0 {
+            if php_zend_type_core::value_is_positive(status) {
                 let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
                 let mut value_c = bytes.clone();
                 value_c.push(0);
@@ -1167,7 +1167,7 @@ unsafe fn convert_arg(
         Some(ArgType::Date) => {
             let mut status: UErrorCode = U_ZERO_ERROR;
             let millis = intl_zval_to_millis(elem, msg_err_ptr(mfo), &raw mut status);
-            if status > 0 {
+            if php_zend_type_core::value_is_positive(status) {
                 // Upstream wraps: the inner error message is
                 // replaced by this one (a second throw while
                 // use_exceptions is on).
@@ -1260,7 +1260,7 @@ unsafe fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
     let mut status: UErrorCode = U_ZERO_ERROR;
     // UNUM_DECIMAL = 1, UNUM_MAX_FRACTION_DIGITS = 6.
     let fmt = unum_open2(1, ::core::ptr::null(), 0, locale_c.as_ptr() as *const ::core::ffi::c_char, ::core::ptr::null_mut(), &raw mut status);
-    if php_zend_type_core::ptr_is_absent(fmt.is_null()) || status > 0 {
+    if php_zend_type_core::ptr_is_absent(fmt.is_null()) || php_zend_type_core::value_is_positive(status) {
         if php_zend_type_core::ptr_is_present(fmt.is_null()) {
             unum_close2(fmt);
         }
@@ -1270,7 +1270,7 @@ unsafe fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
     let mut buf = [0u16; 64];
     status = U_ZERO_ERROR;
     let len = unum_formatInt642(fmt, value, buf.as_mut_ptr(), 64, ::core::ptr::null_mut(), &raw mut status);
-    let result = if status <= 0 && len >= 0 {
+    let result = if php_zend_type_core::value_is_nonpositive(status) && php_zend_type_core::value_is_nonnegative(len) {
         let mut code: UErrorCode = U_ZERO_ERROR;
         let s = intl_convert_utf16_to_utf8(buf.as_ptr(), len, &raw mut code);
         if php_zend_type_core::ptr_is_absent(s.is_null()) {
@@ -1448,7 +1448,7 @@ fn rewrite_choice_style(
 ) {
     let parts = choice_parts(p, style);
     for (idx, (limit, msg)) in parts.iter().enumerate() {
-        if idx > 0 {
+        if php_zend_type_core::value_is_positive(idx) {
             out.push(b'|');
         }
         // Reconstruct "limit#"/"limit<"/"limit<=" prefix verbatim
@@ -1502,7 +1502,7 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
         let mut status: UErrorCode = U_ZERO_ERROR;
         intl_convert_utf8_to_utf16(&raw mut uname, &raw mut uname_len, name.as_ptr() as *const ::core::ffi::c_char, name.len(), &raw mut status);
         let mut known = true;
-        if status <= 0 && php_zend_type_core::ptr_is_present(uname.is_null()) {
+        if php_zend_type_core::value_is_nonpositive(status) && php_zend_type_core::ptr_is_present(uname.is_null()) {
             let mut st: UErrorCode = U_ZERO_ERROR;
             let cal = ucal_open(uname, uname_len, b"en\0".as_ptr() as *const ::core::ffi::c_char, 0, &raw mut st);
             if php_zend_type_core::ptr_is_present(cal.is_null()) {
@@ -1510,7 +1510,7 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
                 let mut st2: UErrorCode = U_ZERO_ERROR;
                 let id_len = ucal_getTimeZoneID(cal, id_buf.as_mut_ptr(), 64, &raw mut st2);
                 let unknown: Vec<u16> = "Etc/Unknown".encode_utf16().collect();
-                if st2 <= 0 && id_len as usize == unknown.len() && id_buf[..unknown.len()] == unknown[..] && name != b"Etc/Unknown" {
+                if php_zend_type_core::value_is_nonpositive(st2) && id_len as usize == unknown.len() && id_buf[..unknown.len()] == unknown[..] && name != b"Etc/Unknown" {
                     known = false;
                 }
                 ucal_close(cal);
@@ -1591,7 +1591,7 @@ unsafe fn msgfmt_do_format(
                 if php_zend_type_core::ptr_is_present(ustr.is_null()) {
                     _efree(ustr as *mut ::core::ffi::c_void);
                 }
-                if status > 0 {
+                if php_zend_type_core::value_is_positive(status) {
                     let mut key_c = bytes.clone();
                     key_c.push(0);
                     set_err_msg(mfo, status, b"Invalid UTF-8 data in argument key: '%s'\0", key_c.as_ptr() as *const ::core::ffi::c_char);
@@ -1684,10 +1684,10 @@ unsafe fn msgfmt_do_format(
             let mut utz_len: i32 = 0;
             let mut st2: UErrorCode = U_ZERO_ERROR;
             intl_convert_utf8_to_utf16(&raw mut utz, &raw mut utz_len, tz.as_ptr() as *const ::core::ffi::c_char, tz.len(), &raw mut st2);
-            if st2 <= 0 && php_zend_type_core::ptr_is_present(utz.is_null()) {
+            if php_zend_type_core::value_is_nonpositive(st2) && php_zend_type_core::ptr_is_present(utz.is_null()) {
                 let mut st3: UErrorCode = U_ZERO_ERROR;
                 ucal_setDefaultTimeZone(utz, &raw mut st3);
-                tz_swapped = st3 <= 0;
+                tz_swapped = php_zend_type_core::value_is_nonpositive(st3);
             }
             if php_zend_type_core::ptr_is_present(utz.is_null()) {
                 _efree(utz as *mut ::core::ffi::c_void);
@@ -1695,7 +1695,7 @@ unsafe fn msgfmt_do_format(
         }
     }
     let mut fmt_status: UErrorCode = U_ZERO_ERROR;
-    let tmp_fmt = if status <= 0 {
+    let tmp_fmt = if php_zend_type_core::value_is_nonpositive(status) {
         umsg_open(upattern, upattern_len, locale_c.as_ptr() as *const ::core::ffi::c_char, ::core::ptr::null_mut(), &raw mut fmt_status)
     } else {
         fmt_status = status;
@@ -1707,7 +1707,7 @@ unsafe fn msgfmt_do_format(
     let mut result: *mut u16 = ::core::ptr::null_mut();
     let mut result_len: i32 = 0;
     let mut format_status: UErrorCode = U_ZERO_ERROR;
-    if php_zend_type_core::ptr_is_present(tmp_fmt.is_null()) && fmt_status <= 0 {
+    if php_zend_type_core::ptr_is_present(tmp_fmt.is_null()) && php_zend_type_core::value_is_nonpositive(fmt_status) {
         let mut va = FabricatedVaList::new(&varargs);
         result_len = umsg_vformat(tmp_fmt, ::core::ptr::null_mut(), 0, va.as_mut_ptr(), &raw mut format_status);
         if format_status == U_BUFFER_OVERFLOW_ERROR {
@@ -1721,14 +1721,14 @@ unsafe fn msgfmt_do_format(
         if php_zend_type_core::ptr_is_present(tmp_fmt.is_null()) {
             umsg_close(tmp_fmt);
         }
-        format_status = if fmt_status > 0 { fmt_status } else { U_INVALID_FORMAT_ERROR };
+        format_status = if php_zend_type_core::value_is_positive(fmt_status) { fmt_status } else { U_INVALID_FORMAT_ERROR };
     }
     if tz_swapped {
         // Restore the previous ICU default timezone.
         let mut restore = saved_tz;
         if saved_tz_len >= 128 {
             restore[127] = 0;
-        } else if saved_tz_len >= 0 {
+        } else if php_zend_type_core::value_is_nonnegative(saved_tz_len) {
             restore[saved_tz_len as usize] = 0;
         }
         let mut st: UErrorCode = U_ZERO_ERROR;
@@ -1737,7 +1737,7 @@ unsafe fn msgfmt_do_format(
     for ustr in ustrings {
         _efree(ustr as *mut ::core::ffi::c_void);
     }
-    if format_status > 0 {
+    if php_zend_type_core::value_is_positive(format_status) {
         if php_zend_type_core::ptr_is_present(result.is_null()) {
             _efree(result as *mut ::core::ffi::c_void);
         }
@@ -1807,7 +1807,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
     };
     let mfo = &raw mut mfo_storage;
     msgformat_data_init(mfo);
-    if pattern_len > 0 {
+    if php_zend_type_core::value_is_positive(pattern_len) {
         intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
     }
     if check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0", return_value) {
@@ -1985,7 +1985,7 @@ unsafe fn parse_subformat(
     let mut urest_len: i32 = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
     intl_convert_utf8_to_utf16(&raw mut urest, &raw mut urest_len, rest.as_ptr() as *const ::core::ffi::c_char, rest.len(), &raw mut status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         if php_zend_type_core::ptr_is_present(urest.is_null()) {
             _efree(urest as *mut ::core::ffi::c_void);
         }
@@ -2038,18 +2038,18 @@ unsafe fn parse_subformat(
             if php_zend_type_core::ptr_is_present(upat.is_null()) {
                 _efree(upat as *mut ::core::ffi::c_void);
             }
-            if php_zend_type_core::ptr_is_present(fmt.is_null()) && st <= 0 {
+            if php_zend_type_core::ptr_is_present(fmt.is_null()) && php_zend_type_core::value_is_nonpositive(st) {
                 let mut parse_pos: i32 = 0;
                 let mut st2: UErrorCode = U_ZERO_ERROR;
                 if int_only {
                     let v = unum_parseInt643(fmt, urest, urest_len, &raw mut parse_pos, &raw mut st2);
-                    if st2 <= 0 && parse_pos > 0 {
+                    if php_zend_type_core::value_is_nonpositive(st2) && php_zend_type_core::value_is_positive(parse_pos) {
                         let adv = intl_convert_utf16_offset_to_utf8(urest, urest_len, parse_pos);
                         result = Some((ParsedValue::Long(v), pos + adv as usize));
                     }
                 } else {
                     let v = unum_parseDouble3(fmt, urest, urest_len, &raw mut parse_pos, &raw mut st2);
-                    if st2 <= 0 && parse_pos > 0 {
+                    if php_zend_type_core::value_is_nonpositive(st2) && php_zend_type_core::value_is_positive(parse_pos) {
                         let adv = intl_convert_utf16_offset_to_utf8(urest, urest_len, parse_pos);
                         let value = if v == v.trunc() && v >= i64::MIN as f64 && v < 9223372036854775808f64 {
                             ParsedValue::Long(v as i64)
@@ -2104,11 +2104,11 @@ unsafe fn parse_subformat(
             if php_zend_type_core::ptr_is_present(utz.is_null()) {
                 _efree(utz as *mut ::core::ffi::c_void);
             }
-            if php_zend_type_core::ptr_is_present(fmt.is_null()) && st <= 0 {
+            if php_zend_type_core::ptr_is_present(fmt.is_null()) && php_zend_type_core::value_is_nonpositive(st) {
                 let mut parse_pos: i32 = 0;
                 let mut st2: UErrorCode = U_ZERO_ERROR;
                 let millis = udat_parse(fmt, urest, urest_len, &raw mut parse_pos, &raw mut st2);
-                if st2 <= 0 && parse_pos > 0 {
+                if php_zend_type_core::value_is_nonpositive(st2) && php_zend_type_core::value_is_positive(parse_pos) {
                     let adv = intl_convert_utf16_offset_to_utf8(urest, urest_len, parse_pos);
                     result = Some((ParsedValue::Double(millis / 1000.0), pos + adv as usize));
                 }
@@ -2156,7 +2156,7 @@ unsafe fn match_segments(
                 None | Some(b"select") => {
                     // String argument: shortest consumption that
                     // lets the rest match (first next literal).
-                    if segs.len() == 1 {
+                    if php_zend_type_core::value_is_one(segs.len()) {
                         let text = ctx.source[pos..].to_vec();
                         if text.is_empty() {
                             return false;
@@ -2269,7 +2269,7 @@ unsafe fn msgfmt_do_parse(
         check_status(msg_as_intl(mfo), b"Parsing failed\0", return_value);
         return;
     }
-    let count = if max_index < 0 { 0 } else { (max_index + 1) as u32 };
+    let count = if php_zend_type_core::value_is_negative(max_index) { 0 } else { (max_index + 1) as u32 };
     array_init_size(return_value, count);
     zend_hash_real_init_packed((*return_value).value.arr);
     for i in 0..count as u64 {
@@ -2348,7 +2348,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
     };
     let mfo = &raw mut mfo_storage;
     msgformat_data_init(mfo);
-    if pattern_len > 0 {
+    if php_zend_type_core::value_is_positive(pattern_len) {
         intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
     }
     if check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0", return_value) {

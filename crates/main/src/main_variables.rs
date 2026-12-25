@@ -2624,7 +2624,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
         return zend_one_char_string[*str as zend_uchar as usize];
@@ -3146,7 +3146,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
         p = p.offset(1);
     }
     var_len = p.offset_from(var) as ::core::ffi::c_long as size_t;
-    if var_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(var_len) {
         zval_ptr_dtor_nogc(val as *mut zval);
         if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             _efree(var_orig as *mut ::core::ffi::c_void);
@@ -11760,7 +11760,7 @@ pub unsafe extern "C" fn php_std_post_handler(
             ];
             let mut len: ssize_t =
                 _php_stream_read(s, &raw mut buf as *mut ::core::ffi::c_char, 8192 as size_t);
-            if len > 0 as ssize_t {
+            if php_zend_type_core::value_is_positive(len) {
                 smart_str_appendl(
                     &raw mut post_data.str_0,
                     &raw mut buf as *mut ::core::ffi::c_char,
@@ -12313,7 +12313,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);

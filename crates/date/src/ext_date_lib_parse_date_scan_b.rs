@@ -1683,7 +1683,7 @@ unsafe extern "C" fn timelib_set_relative(
                 _ => {}
             }
             (*(*s).time).relative.d
-                += (if amount > 0 as timelib_sll {
+                += (if php_zend_type_core::value_is_positive(amount) {
                     amount - 1 as timelib_sll
                 } else {
                     amount
@@ -58180,7 +58180,7 @@ pub unsafe extern "C" fn timelib_scan_b(
                 i_1 = timelib_get_relative_text(&raw mut ptr, &raw mut behavior_1);
                 timelib_eat_spaces(&raw mut ptr);
                 let mut current_block_19397: u64;
-                if i_1 > 0 as timelib_sll {
+                if php_zend_type_core::value_is_positive(i_1) {
                     current_block_19397 = 8199459825226980305;
                 } else {
                     current_block_19397 = 13874893680265526694;

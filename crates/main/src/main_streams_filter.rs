@@ -2703,11 +2703,11 @@ pub unsafe extern "C" fn _php_stream_filter_flush(
         flushed_size = flushed_size.wrapping_add((*bucket).buflen);
         bucket = (*bucket).next;
     }
-    if flushed_size == 0 as size_t {
+    if php_zend_type_core::value_is_zero(flushed_size) {
         return SUCCESS;
     }
     if chain == &raw mut (*stream).readfilters {
-        if (*stream).readpos > 0 as zend_off_t {
+        if php_zend_type_core::value_is_positive((*stream).readpos) {
             memmove(
                 (*stream).readbuf as *mut ::core::ffi::c_void,
                 (*stream).readbuf.offset((*stream).readpos as isize) as *const ::core::ffi::c_void,
@@ -2762,7 +2762,7 @@ pub unsafe extern "C" fn _php_stream_filter_flush(
                 (*bucket).buf,
                 (*bucket).buflen,
             );
-            if count > 0 as ssize_t {
+            if php_zend_type_core::value_is_positive(count) {
                 (*stream).position = ((*stream).position as ::core::ffi::c_long
                     + count as ::core::ffi::c_long)
                     as zend_off_t;

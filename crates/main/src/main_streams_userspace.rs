@@ -3304,7 +3304,7 @@ unsafe extern "C" fn php_userstreamop_write(
         convert_to_long(&raw mut retval);
         didwrite = retval.value.lval as ssize_t;
     }
-    if didwrite > 0 as ssize_t && didwrite as size_t > count {
+    if php_zend_type_core::value_is_positive(didwrite) && didwrite as size_t > count {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3375,7 +3375,7 @@ unsafe extern "C" fn php_userstreamop_read(
                 zval_ptr_dtor(&raw mut retval);
             } else {
                 didread = (*retval.value.str_0).len;
-                if didread > 0 as size_t {
+                if php_zend_type_core::value_is_positive(didread) {
                     if didread > count {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3957,7 +3957,7 @@ unsafe extern "C" fn user_stream_set_truncation(
         };
     }
     let mut new_size: ptrdiff_t = *(ptrparam as *mut ptrdiff_t);
-    if (new_size < 0 as ptrdiff_t
+    if (php_zend_type_core::value_is_negative(new_size)
         || new_size > 9223372036854775807 as ::core::ffi::c_long as ptrdiff_t)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0

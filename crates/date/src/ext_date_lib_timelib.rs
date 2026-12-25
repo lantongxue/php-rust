@@ -859,12 +859,12 @@ pub unsafe extern "C" fn timelib_dump_date(
         b"TS: %lld | %s%04lld-%02lld-%02lld %02lld:%02lld:%02lld\0" as *const u8
             as *const ::core::ffi::c_char,
         (*d).sse,
-        if (*d).y < 0 as timelib_sll {
+        if php_zend_type_core::value_is_negative((*d).y) {
             b"-\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if (*d).y < 0 as timelib_sll {
+        if php_zend_type_core::value_is_negative((*d).y) {
             (*d).y * -(1 as ::core::ffi::c_int) as timelib_sll
         } else {
             (*d).y
@@ -875,7 +875,7 @@ pub unsafe extern "C" fn timelib_dump_date(
         (*d).i,
         (*d).s,
     );
-    if (*d).us > 0 as timelib_sll {
+    if php_zend_type_core::value_is_positive((*d).us) {
         printf(
             b" 0.%06lld\0" as *const u8 as *const ::core::ffi::c_char,
             (*d).us,

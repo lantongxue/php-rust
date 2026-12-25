@@ -154,7 +154,7 @@ unsafe extern "C" fn transliterator_clone_obj(
     if php_zend_type_core::ptr_is_present((*to_orig).handle.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         let utrans = utrans_clone((*to_orig).handle as *const UTransliterator, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             if php_zend_type_core::ptr_is_present(utrans.is_null()) {
                 transliterator_object_destroy(to_new);
             }
@@ -463,7 +463,7 @@ pub unsafe extern "C" fn zif_transliterator_list_ids(
     let en = utrans_openIDs(&raw mut status);
     // INTL_CHECK_STATUS(status, ...)
     intl_error_set_code(::core::ptr::null_mut(), status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             b"Failed to obtain registered transliterators\0".as_ptr()
@@ -487,7 +487,7 @@ pub unsafe extern "C" fn zif_transliterator_list_ids(
     }
     uenum_close(en);
     intl_error_set_code(::core::ptr::null_mut(), status);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         zend_array_destroy((*return_value).value.arr);
         retval_bool(return_value, false);
         intl_error_set_custom_msg(
@@ -660,7 +660,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
         zval_ptr_dtor(&raw mut tmp_object);
         return;
     }
-    if start < 0 {
+    if php_zend_type_core::value_is_negative(start) {
         zend_argument_value_error(
             if is_method { 2 } else { 3 },
             b"must be greater than or equal to 0\0".as_ptr() as *const ::core::ffi::c_char,

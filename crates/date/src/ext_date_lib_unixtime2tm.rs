@@ -216,7 +216,7 @@ pub unsafe extern "C" fn timelib_date_from_epoch_days(
     let mut day_of_year: timelib_ull = 0;
     let mut month_portion: timelib_ull = 0;
     days = epoch_days + HINNANT_EPOCH_SHIFT as timelib_sll;
-    era = (if days >= 0 as timelib_sll {
+    era = (if php_zend_type_core::value_is_nonnegative(days) {
         days
     } else {
         days - DAYS_PER_ERA as timelib_sll + 1 as timelib_sll
@@ -267,7 +267,7 @@ pub unsafe extern "C" fn timelib_unixtime2date(
     let mut t: timelib_sll = 0;
     epoch_days = ts / SECS_PER_DAY as timelib_sll;
     t = ts % SECS_PER_DAY as timelib_sll;
-    epoch_days += (if t < 0 as timelib_sll {
+    epoch_days += (if php_zend_type_core::value_is_negative(t) {
         -(1 as ::core::ffi::c_int)
     } else {
         0 as ::core::ffi::c_int
@@ -283,7 +283,7 @@ pub unsafe extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts:
     timelib_unixtime2date(ts, &raw mut (*tm).y, &raw mut (*tm).m, &raw mut (*tm).d);
     remainder = ts % SECS_PER_DAY as timelib_sll;
     remainder +=
-        ((remainder < 0 as timelib_sll) as ::core::ffi::c_int * SECS_PER_DAY) as timelib_sll;
+        ((php_zend_type_core::value_is_negative(remainder)) as ::core::ffi::c_int * SECS_PER_DAY) as timelib_sll;
     hours = remainder / 3600 as timelib_sll;
     minutes = (remainder - hours * 3600 as timelib_sll) / 60 as timelib_sll;
     seconds = remainder % 60 as timelib_sll;

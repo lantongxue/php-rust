@@ -376,10 +376,10 @@ unsafe extern "C" fn do_adjust_for_weekday(mut time: *mut timelib_time) {
     let mut difference: timelib_sll = 0;
     current_dow = timelib_day_of_week((*time).y, (*time).m, (*time).d);
     if (*time).relative.weekday_behavior == 2 as ::core::ffi::c_int {
-        if current_dow == 0 as timelib_sll && (*time).relative.weekday != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_zero(current_dow) && (*time).relative.weekday != 0 as ::core::ffi::c_int {
             (*time).relative.weekday -= 7 as ::core::ffi::c_int;
         }
-        if (*time).relative.weekday == 0 as ::core::ffi::c_int && current_dow != 0 as timelib_sll {
+        if (*time).relative.weekday == 0 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(current_dow) {
             (*time).relative.weekday = 7 as ::core::ffi::c_int;
         }
         (*time).d -= current_dow;
@@ -387,8 +387,8 @@ unsafe extern "C" fn do_adjust_for_weekday(mut time: *mut timelib_time) {
         return;
     }
     difference = (*time).relative.weekday as timelib_sll - current_dow;
-    if (*time).relative.d < 0 as timelib_sll && difference < 0 as timelib_sll
-        || (*time).relative.d >= 0 as timelib_sll
+    if php_zend_type_core::value_is_negative((*time).relative.d) && php_zend_type_core::value_is_negative(difference)
+        || php_zend_type_core::value_is_nonnegative((*time).relative.d)
             && difference <= -(*time).relative.weekday_behavior as timelib_sll
     {
         difference += 7 as timelib_sll;
@@ -502,7 +502,7 @@ pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
         &raw mut (*time).m,
         &raw mut (*time).y,
     );
-    if (*time).y == 1970 as timelib_sll && (*time).m == 1 as timelib_sll {
+    if (*time).y == 1970 as timelib_sll && php_zend_type_core::value_is_one((*time).m) {
         timelib_date_from_epoch_days(
             (*time).d - 1 as timelib_sll,
             &raw mut (*time).y,
@@ -554,9 +554,9 @@ unsafe extern "C" fn do_adjust_special_weekday(mut time: *mut timelib_time) {
     dow = timelib_day_of_week((*time).y, (*time).m, (*time).d);
     (*time).d += count / 5 as timelib_sll * 7 as timelib_sll;
     rem = count % 5 as timelib_sll;
-    if count > 0 as timelib_sll {
-        if rem == 0 as timelib_sll {
-            if dow == 0 as timelib_sll {
+    if php_zend_type_core::value_is_positive(count) {
+        if php_zend_type_core::value_is_zero(rem) {
+            if php_zend_type_core::value_is_zero(dow) {
                 (*time).d -= 2 as timelib_sll;
             } else if dow == 6 as timelib_sll {
                 (*time).d -= 1 as timelib_sll;
@@ -566,13 +566,13 @@ unsafe extern "C" fn do_adjust_special_weekday(mut time: *mut timelib_time) {
         } else if dow + rem > 5 as timelib_sll {
             (*time).d += 2 as timelib_sll;
         }
-    } else if rem == 0 as timelib_sll {
+    } else if php_zend_type_core::value_is_zero(rem) {
         if dow == 6 as timelib_sll {
             (*time).d += 2 as timelib_sll;
-        } else if dow == 0 as timelib_sll {
+        } else if php_zend_type_core::value_is_zero(dow) {
             (*time).d += 1 as timelib_sll;
         }
-    } else if dow == 0 as timelib_sll {
+    } else if php_zend_type_core::value_is_zero(dow) {
         (*time).d -= 1 as timelib_sll;
     } else if dow + rem < 1 as timelib_sll {
         (*time).d -= 2 as timelib_sll;
@@ -669,7 +669,7 @@ unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut
     actual_offset = after_offset;
     actual_transition_time = after_transition_time;
     if current_offset == after_offset && php_zend_type_core::value_is_nonzero((*tz).have_zone) {
-        if current_offset >= 0 as int32_t && php_zend_type_core::value_is_nonzero((*tz).dst) && php_zend_type_core::value_is_zero(current_is_dst) {
+        if php_zend_type_core::value_is_nonnegative(current_offset) && php_zend_type_core::value_is_nonzero((*tz).dst) && php_zend_type_core::value_is_zero(current_is_dst) {
             let mut earlier_offset: int32_t = 0;
             let mut earlier_transition_time: timelib_sll = 0;
             timelib_get_time_zone_offset_info(
@@ -685,7 +685,7 @@ unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut
                 actual_offset = earlier_offset;
                 actual_transition_time = earlier_transition_time;
             }
-        } else if current_offset <= 0 as int32_t && php_zend_type_core::value_is_nonzero(current_is_dst) && php_zend_type_core::value_is_zero((*tz).dst) {
+        } else if php_zend_type_core::value_is_nonpositive(current_offset) && php_zend_type_core::value_is_nonzero(current_is_dst) && php_zend_type_core::value_is_zero((*tz).dst) {
             let mut later_offset: int32_t = 0;
             let mut later_transition_time: timelib_sll = 0;
             timelib_get_time_zone_offset_info(
@@ -725,7 +725,7 @@ pub unsafe extern "C" fn timelib_epoch_days_from_time(mut time: *mut timelib_tim
     let mut day_of_year: timelib_sll = 0;
     let mut day_of_era: timelib_sll = 0;
     y -= ((*time).m <= 2 as timelib_sll) as ::core::ffi::c_int as timelib_sll;
-    era = (if y >= 0 as timelib_sll {
+    era = (if php_zend_type_core::value_is_nonnegative(y) {
         y
     } else {
         y - 399 as timelib_sll

@@ -32,7 +32,7 @@ static mut m_table_leap: [::core::ffi::c_int; 13] = [
 unsafe extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
     let mut tmp: timelib_sll = 0;
     tmp = x % y;
-    if tmp < 0 as timelib_sll {
+    if php_zend_type_core::value_is_negative(tmp) {
         tmp += y;
     }
     return tmp;
@@ -62,7 +62,7 @@ unsafe extern "C" fn timelib_day_of_week_ex(
     }) as timelib_sll;
     dow = positive_mod(c1 + y1 + m1 + y1 / 4 as timelib_sll + d, 7 as timelib_sll);
     if php_zend_type_core::value_is_nonzero(iso) {
-        if dow == 0 as timelib_sll {
+        if php_zend_type_core::value_is_zero(dow) {
             dow = 7 as timelib_sll;
         }
     }
@@ -286,7 +286,7 @@ pub unsafe extern "C" fn timelib_date_from_isodate(
     is_leap_year = *y % 4 as timelib_sll == 0 as timelib_sll
         && (*y % 100 as timelib_sll != 0 as timelib_sll
             || *y % 400 as timelib_sll == 0 as timelib_sll);
-    while daynr <= 0 as timelib_sll {
+    while php_zend_type_core::value_is_nonpositive(daynr) {
         *y -= 1 as timelib_sll;
         is_leap_year = *y % 4 as timelib_sll == 0 as timelib_sll
             && (*y % 100 as timelib_sll != 0 as timelib_sll
@@ -332,11 +332,11 @@ pub unsafe extern "C" fn timelib_valid_time(
     mut i: timelib_sll,
     mut s: timelib_sll,
 ) -> ::core::ffi::c_int {
-    if h < 0 as timelib_sll
+    if php_zend_type_core::value_is_negative(h)
         || h > 23 as timelib_sll
-        || i < 0 as timelib_sll
+        || php_zend_type_core::value_is_negative(i)
         || i > 59 as timelib_sll
-        || s < 0 as timelib_sll
+        || php_zend_type_core::value_is_negative(s)
         || s > 59 as timelib_sll
     {
         return 0 as ::core::ffi::c_int;

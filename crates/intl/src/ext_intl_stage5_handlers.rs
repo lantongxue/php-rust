@@ -202,7 +202,7 @@ unsafe extern "C" fn timezone_get_debug_info(
         &raw mut zv,
     );
     let (raw, dst, status) = tz_get_offset(&id, ucal_getNow(), false);
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         return debug_info;
     }
     retval_long(&raw mut zv, raw as i64);
@@ -524,7 +524,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonzero(zone_type) && zone_type != 1 && zone_type != 2 {
+    if php_zend_type_core::value_is_nonzero(zone_type) && php_zend_type_core::value_is_not_one(zone_type) && zone_type != 2 {
         zend_argument_value_error(
             1,
             b"must be one of IntlTimeZone::TYPE_ANY, IntlTimeZone::TYPE_CANONICAL, or IntlTimeZone::TYPE_CANONICAL_LOCATION\0"
@@ -710,7 +710,7 @@ pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
         return;
     }
     let ids = tz_equivalent_ids(&String::from_utf8_lossy(&bytes));
-    let result = if index >= 0 && (index as usize) < ids.len() {
+    let result = if php_zend_type_core::value_is_nonnegative(index) && (index as usize) < ids.len() {
         ids[index as usize].clone()
     } else {
         String::new()
@@ -1050,13 +1050,13 @@ pub unsafe fn tz_display_name(
             }
             if style == 5 {
                 // SHORT_GMT: -0500
-                let sign = if off < 0 { '-' } else { '+' };
+                let sign = if php_zend_type_core::value_is_negative(off) { '-' } else { '+' };
                 let a = off.abs() / 1000;
                 format!("{}{:02}{:02}", sign, a / 3600, (a % 3600) / 60)
             } else if php_zend_type_core::value_is_zero(off) {
                 "GMT".to_string()
             } else {
-                let sign = if off < 0 { '-' } else { '+' };
+                let sign = if php_zend_type_core::value_is_negative(off) { '-' } else { '+' };
                 let a = off.abs() / 1000;
                 if a % 60 == 0 {
                     format!("GMT{}{:02}:{:02}", sign, a / 3600, (a % 3600) / 60)
@@ -1076,7 +1076,7 @@ pub unsafe fn tz_display_name(
 }
 
 pub fn format_gmt_id(offset_ms: i32) -> String {
-    let sign = if offset_ms < 0 { '-' } else { '+' };
+    let sign = if php_zend_type_core::value_is_negative(offset_ms) { '-' } else { '+' };
     let a = offset_ms.abs() / 1000;
     if a % 60 == 0 {
         format!("GMT{}{:02}:{:02}", sign, a / 3600, (a % 3600) / 60)

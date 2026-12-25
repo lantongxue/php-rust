@@ -536,7 +536,7 @@ pub unsafe extern "C" fn timelib_add_wall(
         if php_zend_type_core::value_is_nonzero((*t).relative.y) || php_zend_type_core::value_is_nonzero((*t).relative.m) || php_zend_type_core::value_is_nonzero((*t).relative.d) {
             timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
         }
-        if (*interval).us == 0 as timelib_sll {
+        if php_zend_type_core::value_is_zero((*interval).us) {
             (*t).sse += bias as timelib_sll
                 * timelib_hms_to_seconds((*interval).h, (*interval).i, (*interval).s);
             timelib_update_from_sse(t);
@@ -601,7 +601,7 @@ pub unsafe extern "C" fn timelib_sub_wall(
         if php_zend_type_core::value_is_nonzero((*t).relative.y) || php_zend_type_core::value_is_nonzero((*t).relative.m) || php_zend_type_core::value_is_nonzero((*t).relative.d) {
             timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
         }
-        if (*interval).us == 0 as timelib_sll {
+        if php_zend_type_core::value_is_zero((*interval).us) {
             (*t).sse -= bias as timelib_sll
                 * timelib_hms_to_seconds((*interval).h, (*interval).i, (*interval).s);
             timelib_update_from_sse(t);

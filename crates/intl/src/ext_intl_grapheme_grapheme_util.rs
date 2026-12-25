@@ -205,17 +205,17 @@ pub unsafe extern "C" fn grapheme_substr_ascii(
     if str_len > i32::MAX as usize {
         return;
     }
-    if f < 0 {
+    if php_zend_type_core::value_is_negative(f) {
         f = str_len2 + f;
-        if f < 0 {
+        if php_zend_type_core::value_is_negative(f) {
             f = 0;
         }
     } else if f > str_len2 {
         f = str_len2;
     }
-    if l < 0 {
+    if php_zend_type_core::value_is_negative(l) {
         l = (str_len2 - f) + l;
-        if l < 0 {
+        if php_zend_type_core::value_is_negative(l) {
             l = 0;
         }
     } else if l > str_len2 - f {
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn grapheme_get_haystack_offset(
         return 0;
     }
     let iter_incr;
-    let previous = offset < 0;
+    let previous = php_zend_type_core::value_is_negative(offset);
     if previous {
         ubrk_last(bi);
         iter_incr = 1;
@@ -341,7 +341,7 @@ pub unsafe extern "C" fn grapheme_strrpos_ascii(
     offset: i32,
 ) -> i64 {
     let (p, mut e): (isize, isize);
-    if offset >= 0 {
+    if php_zend_type_core::value_is_nonnegative(offset) {
         p = offset as isize;
         e = haystack_len as isize - needle_len as isize;
     } else {
@@ -352,10 +352,10 @@ pub unsafe extern "C" fn grapheme_strrpos_ascii(
             e = haystack_len as isize + offset as isize;
         }
     }
-    if needle_len == 1 {
+    if php_zend_type_core::value_is_one(needle_len) {
         while e >= p {
             if *haystack.offset(e) == *needle {
-                return (e - p + if offset > 0 { offset as isize } else { 0 }) as i64;
+                return (e - p + if php_zend_type_core::value_is_positive(offset) { offset as isize } else { 0 }) as i64;
             }
             e -= 1;
         }
@@ -365,7 +365,7 @@ pub unsafe extern "C" fn grapheme_strrpos_ascii(
         if ::core::slice::from_raw_parts(haystack.offset(e) as *const u8, needle_len)
             == ::core::slice::from_raw_parts(needle as *const u8, needle_len)
         {
-            return (e - p + if offset > 0 { offset as isize } else { 0 }) as i64;
+            return (e - p + if php_zend_type_core::value_is_positive(offset) { offset as isize } else { 0 }) as i64;
         }
         e -= 1;
     }
@@ -420,7 +420,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     if php_zend_type_core::ptr_is_present(puchar_pos.is_null()) {
         *puchar_pos = -1;
     }
-    if php_zend_type_core::value_is_zero(haystack_len) && needle_len > 0 {
+    if php_zend_type_core::value_is_zero(haystack_len) && php_zend_type_core::value_is_positive(needle_len) {
         return -1;
     }
 
@@ -501,7 +501,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
             ret_pos = -1;
             return finish(ret_pos, uhaystack, uneedle, bi, src, coll);
         }
-        if php_zend_type_core::value_is_nonzero(last) && offset >= 0 {
+        if php_zend_type_core::value_is_nonzero(last) && php_zend_type_core::value_is_nonnegative(offset) {
             ret_pos = grapheme_count_graphemes(bi, uhaystack, uhaystack_len);
         } else {
             ret_pos = grapheme_count_graphemes(bi, uhaystack, offset_pos);
@@ -551,7 +551,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
 
     let char_pos: i32;
     if php_zend_type_core::value_is_nonzero(last) {
-        if offset >= 0 {
+        if php_zend_type_core::value_is_nonnegative(offset) {
             let mut cp = usearch_last(src, &raw mut status);
             if cp < offset_pos {
                 cp = USEARCH_DONE;

@@ -166,7 +166,7 @@ unsafe fn rb_check_status(
     return_value: *mut zval,
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), (*rb).err.code);
-    if (*rb).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*rb).err.code) {
         intl_errors_set_custom_msg(rb_err(rb), msg.as_ptr() as *const ::core::ffi::c_char);
         retval_bool(return_value, false);
         return true;
@@ -227,7 +227,7 @@ unsafe fn rb_ctor(
     }
     // INTL_CTOR_CHECK_STATUS(rb, "Cannot load libICU resource bundle")
     intl_error_set_code(::core::ptr::null_mut(), (*rb).err.code);
-    if (*rb).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*rb).err.code) {
         intl_errors_set_custom_msg(
             rb_err(rb),
             b"Cannot load libICU resource bundle\0".as_ptr() as *const ::core::ffi::c_char,
@@ -336,7 +336,7 @@ unsafe fn rb_array_fetch(
             ures_getByIndex((*rb).me, index, (*rb).child, &raw mut (*rb).err.code);
     }
     intl_error_set_code(::core::ptr::null_mut(), (*rb).err.code);
-    if (*rb).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*rb).err.code) {
         let mut pbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
         if is_numeric {
             spprintf(
@@ -582,7 +582,7 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
     let icuenum = ures_openAvailableLocales(bundlename, &raw mut icuerror);
     // INTL_CHECK_STATUS(icuerror, "Cannot fetch locales list")
     intl_error_set_code(::core::ptr::null_mut(), icuerror);
-    if icuerror > 0 {
+    if php_zend_type_core::value_is_positive(icuerror) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             b"Cannot fetch locales list\0".as_ptr() as *const ::core::ffi::c_char,
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
     }
     uenum_reset(icuenum, &raw mut icuerror);
     intl_error_set_code(::core::ptr::null_mut(), icuerror);
-    if icuerror > 0 {
+    if php_zend_type_core::value_is_positive(icuerror) {
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             b"Cannot iterate locales list\0".as_ptr() as *const ::core::ffi::c_char,
@@ -678,7 +678,7 @@ unsafe fn rb_iterator_read(iterator: *mut rb_iterator_layout) {
         (*rb).child,
         &raw mut icuerror,
     );
-    if icuerror <= 0 {
+    if php_zend_type_core::value_is_nonpositive(icuerror) {
         if (*iterator).is_table {
             (*iterator).currentkey = _estrdup(ures_getKey((*rb).child));
         }
@@ -1134,7 +1134,7 @@ unsafe extern "C" fn spoof_clone_obj(
     if php_zend_type_core::ptr_is_present((*orig).uspoof.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         (*new).uspoof = uspoof_clone((*orig).uspoof, &raw mut error);
-        if error > 0 {
+        if php_zend_type_core::value_is_positive(error) {
             spoof_free_obj(new_obj);
             zend_throw_error(
                 ::core::ptr::null_mut(),
@@ -1198,7 +1198,7 @@ pub unsafe extern "C" fn zim_Spoofchecker___construct(
         return;
     }
     (*co).uspoof = uspoof_open(&raw mut (*co).err.code);
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         zend_throw_exception(
             IntlException_ce_ptr,
             b"Spoofchecker::__construct(): unable to open ICU Spoof Checker\0".as_ptr()
@@ -1249,7 +1249,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
         (*co).uspoofres,
         &raw mut (*co).err.code,
     );
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
         let errmask =
             uspoof_getCheckResultChecks((*co).uspoofres, &raw mut (*co).err.code);
@@ -1308,7 +1308,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
             &raw mut (*co).err.code,
         );
     }
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
         retval_bool(return_value, true);
         return;
@@ -1339,7 +1339,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedLocales(
         return;
     }
     uspoof_setAllowedLocales((*co).uspoof, zstr_val(locales), &raw mut (*co).err.code);
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
     }
 }
@@ -1364,7 +1364,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setChecks(
         return;
     }
     uspoof_setChecks((*co).uspoof, checks as i32, &raw mut (*co).err.code);
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
     }
 }
@@ -1461,7 +1461,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
         pattern_len,
         &raw mut (*co).err.code,
     );
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         zend_argument_value_error(
             1,
             b"string conversion to unicode encoding failed (%d) %s\0".as_ptr()
@@ -1478,7 +1478,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
     // USET_IGNORE_SPACE=1, CASE_INSENSITIVE=2, ADD_CASE_MAPPINGS=4,
     // SIMPLE_CASE_INSENSITIVE=6 (ICU 73+)
     if php_zend_type_core::value_is_nonzero(pattern_option)
-        && pattern_option != 1
+        && php_zend_type_core::value_is_not_one(pattern_option)
         && pattern_option != (1 | 6)
         && pattern_option != (1 | 2)
         && pattern_option != (1 | 4)
@@ -1499,7 +1499,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
         pattern_option as u32,
         &raw mut (*co).err.code,
     );
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         zend_argument_value_error(
             1,
             b"must be a valid regular expression character set pattern (%d) %s\0".as_ptr()
@@ -1515,7 +1515,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
     uspoof_setAllowedChars((*co).uspoof, set, &raw mut (*co).err.code);
     uset_close(set);
     _efree(upattern as *mut ::core::ffi::c_void);
-    if (*co).err.code > 0 {
+    if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
     }
 }

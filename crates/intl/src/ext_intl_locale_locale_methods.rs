@@ -204,7 +204,7 @@ unsafe fn find_offset(list: &[&[u8]], key: *const ::core::ffi::c_char) -> i16 {
 // getPreferredTag
 unsafe fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char {
     let gr_offset = find_offset(LOC_GRANDFATHERED, gf_tag);
-    if gr_offset < 0 {
+    if php_zend_type_core::value_is_negative(gr_offset) {
         return ::core::ptr::null_mut();
     }
     if let Some(pref) = LOC_PREFERRED_GRANDFATHERED[gr_offset as usize] {
@@ -218,7 +218,7 @@ unsafe fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::
 unsafe fn get_strrtoken_pos(str_: *const ::core::ffi::c_char, saved_pos: i64) -> i64 {
     let mut result: i64 = -1;
     let mut i = saved_pos - 1;
-    while i >= 0 {
+    while php_zend_type_core::value_is_nonnegative(i) {
         let c = *str_.add(i as usize) as u8;
         if is_id_separator(c) || c == b'@' {
             if i >= 2 && is_id_separator(*str_.add((i - 2) as usize) as u8) {
@@ -241,10 +241,10 @@ unsafe fn get_singleton_pos(str_: *const ::core::ffi::c_char) -> i64 {
     let mut result: i64 = -1;
     if php_zend_type_core::ptr_is_present(str_.is_null()) {
         let len = libc_strlen(str_);
-        if len > 0 {
+        if php_zend_type_core::value_is_positive(len) {
             for i in 0..len {
                 if is_id_separator(*str_.add(i) as u8) {
-                    if i == 1 {
+                    if php_zend_type_core::value_is_one(i) {
                         result = 0;
                         break;
                     } else if i + 2 < len && is_id_separator(*str_.add(i + 2) as u8) {
@@ -328,14 +328,14 @@ unsafe fn get_icu_value_internal(
     }
     if libc_strcmp(cstr(tag_name), cstr(LOC_CANONICALIZE_TAG)) != 0 {
         let gr_offset = find_offset(LOC_GRANDFATHERED, loc_name);
-        if gr_offset >= 0 {
+        if php_zend_type_core::value_is_nonnegative(gr_offset) {
             if libc_strcmp(cstr(tag_name), cstr(LOC_LANG_TAG)) == 0 {
                 return zend_string_init(loc_name, libc_strlen(loc_name), false);
             } else {
                 return ::core::ptr::null_mut();
             }
         }
-        if from_parse_locale == 1 {
+        if php_zend_type_core::value_is_one(from_parse_locale) {
             if libc_strcmp(cstr(tag_name), cstr(LOC_LANG_TAG)) == 0 {
                 let s0 = *loc_name as u8;
                 if libc_strlen(loc_name) > 1
@@ -348,7 +348,7 @@ unsafe fn get_icu_value_internal(
             let singleton_pos = get_singleton_pos(loc_name);
             if php_zend_type_core::value_is_zero(singleton_pos) {
                 return ::core::ptr::null_mut();
-            } else if singleton_pos > 0 {
+            } else if php_zend_type_core::value_is_positive(singleton_pos) {
                 mod_loc_name = _estrndup(loc_name, (singleton_pos - 1) as usize);
             }
         }
@@ -546,7 +546,7 @@ unsafe fn get_icu_disp_value_src_php(
     }
     if libc_strcmp(cstr(tag_name), cstr(DISP_NAME)) != 0 {
         let gr_offset = find_offset(LOC_GRANDFATHERED, loc_name);
-        if gr_offset >= 0 {
+        if php_zend_type_core::value_is_nonnegative(gr_offset) {
             if libc_strcmp(cstr(tag_name), cstr(LOC_LANG_TAG)) == 0 {
                 mod_loc_name = get_preferred_tag(loc_name);
             } else {
@@ -962,7 +962,7 @@ pub unsafe extern "C" fn zif_locale_compose(
 unsafe fn get_private_subtags(loc_name: *const ::core::ffi::c_char) -> *mut zend_string {
     if php_zend_type_core::ptr_is_present(loc_name.is_null()) {
         let mut len = libc_strlen(loc_name);
-        if len > 0 {
+        if php_zend_type_core::value_is_positive(len) {
             let mut mod_loc_name = loc_name;
             loop {
                 let singleton_pos = get_singleton_pos(mod_loc_name);
@@ -1040,12 +1040,12 @@ unsafe fn add_array_entry(
     if libc_strcmp(cstr(key_name), cstr(LOC_PRIVATE_TAG)) == 0
         || libc_strcmp(cstr(key_name), cstr(LOC_VARIANT_TAG)) == 0
     {
-        if result > 0 && php_zend_type_core::ptr_is_present(key_value.is_null()) {
+        if php_zend_type_core::value_is_positive(result) && php_zend_type_core::ptr_is_present(key_value.is_null()) {
             let tokens = strtok_tokens(zstr_val(key_value));
             if !tokens.is_empty() {
                 let mut cnt = 0;
                 for (idx, token) in tokens.iter().enumerate() {
-                    if idx > 0 && libc_strlen(*token) <= 1 {
+                    if php_zend_type_core::value_is_positive(idx) && libc_strlen(*token) <= 1 {
                         break;
                     }
                     let cur_key = format!(
@@ -1068,7 +1068,7 @@ unsafe fn add_array_entry(
             zend_string_release_ex(key_value, false);
         }
     } else {
-        if result == 1 {
+        if php_zend_type_core::value_is_one(result) {
             add_assoc_str(hash_arr, cstr(key_name), key_value);
             cur_result = 1;
         } else if php_zend_type_core::ptr_is_present(key_value.is_null()) {
@@ -1147,10 +1147,10 @@ pub unsafe extern "C" fn zif_locale_get_all_variants(
         // Grandfathered Tag. No variants.
     } else {
         let variant = get_icu_value_internal(loc_name, LOC_VARIANT_TAG, &mut result, 0);
-        if result > 0 && php_zend_type_core::ptr_is_present(variant.is_null()) {
+        if php_zend_type_core::value_is_positive(result) && php_zend_type_core::ptr_is_present(variant.is_null()) {
             let tokens = strtok_tokens(zstr_val(variant));
             for (idx, token) in tokens.iter().enumerate() {
-                if idx > 0 && libc_strlen(*token) <= 1 {
+                if php_zend_type_core::value_is_positive(idx) && libc_strlen(*token) <= 1 {
                     break;
                 }
                 add_next_index_stringl(return_value, *token, libc_strlen(*token));
@@ -1225,7 +1225,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
     if bool_canonical {
         let can_loc_range =
             get_icu_value_internal(loc_range, LOC_CANONICALIZE_TAG, &mut result, 0);
-        if result <= 0 {
+        if php_zend_type_core::value_is_nonpositive(result) {
             intl_error_set(
                 ::core::ptr::null_mut(),
                 U_ZERO_ERROR,
@@ -1237,7 +1237,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
         }
         let can_lang_tag =
             get_icu_value_internal(lang_tag, LOC_CANONICALIZE_TAG, &mut result, 0);
-        if result <= 0 {
+        if php_zend_type_core::value_is_nonpositive(result) {
             zend_string_release_ex(can_loc_range, false);
             intl_error_set(
                 ::core::ptr::null_mut(),
@@ -1393,7 +1393,7 @@ unsafe fn lookup_loc_range(
         for entry in cur_arr.iter_mut() {
             let lang_tag =
                 get_icu_value_internal(entry.0, LOC_CANONICALIZE_TAG, &mut result, 0);
-            if result != 1 || php_zend_type_core::ptr_is_absent(lang_tag.is_null()) || *zstr_val(lang_tag) == 0 {
+            if php_zend_type_core::value_is_not_one(result) || php_zend_type_core::ptr_is_absent(lang_tag.is_null()) || *zstr_val(lang_tag) == 0 {
                 if php_zend_type_core::ptr_is_present(lang_tag.is_null()) {
                     zend_string_release_ex(lang_tag, false);
                 }
@@ -1429,7 +1429,7 @@ unsafe fn lookup_loc_range(
     if canonicalize {
         can_loc_range =
             get_icu_value_internal(loc_range, LOC_CANONICALIZE_TAG, &mut result, 0);
-        if result != 1 || php_zend_type_core::ptr_is_absent(can_loc_range.is_null()) || *zstr_val(can_loc_range) == 0 {
+        if php_zend_type_core::value_is_not_one(result) || php_zend_type_core::ptr_is_absent(can_loc_range.is_null()) || *zstr_val(can_loc_range) == 0 {
             intl_error_set(
                 ::core::ptr::null_mut(),
                 U_ILLEGAL_ARGUMENT_ERROR,
@@ -1462,7 +1462,7 @@ unsafe fn lookup_loc_range(
         return ::core::ptr::null_mut();
     }
     let mut saved_pos = libc_strlen(cur_loc_range) as i64;
-    while saved_pos > 0 {
+    while php_zend_type_core::value_is_positive(saved_pos) {
         for entry in &cur_arr {
             if libc_strlen(entry.0) == saved_pos as usize
                 && libc_strncmp(cur_loc_range, entry.0, saved_pos as usize) == 0
@@ -1635,7 +1635,7 @@ pub unsafe extern "C" fn zif_locale_accept_from_http(
         return;
     }
     // ULOC_ACCEPT_FAILED = 0
-    if len < 0 || php_zend_type_core::value_is_zero(out_result) {
+    if php_zend_type_core::value_is_negative(len) || php_zend_type_core::value_is_zero(out_result) {
         retval_bool(return_value, false);
         return;
     }
@@ -1703,7 +1703,7 @@ pub unsafe extern "C" fn zif_locale_add_likely_subtags(
         retval_bool(return_value, false);
         return;
     }
-    if maximized_locale_len < 0 {
+    if php_zend_type_core::value_is_negative(maximized_locale_len) {
         retval_bool(return_value, false);
         return;
     }
@@ -1751,7 +1751,7 @@ pub unsafe extern "C" fn zif_locale_minimize_subtags(
         retval_bool(return_value, false);
         return;
     }
-    if minimized_locale_len < 0 {
+    if php_zend_type_core::value_is_negative(minimized_locale_len) {
         retval_bool(return_value, false);
         return;
     }

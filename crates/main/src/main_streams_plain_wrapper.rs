@@ -2756,7 +2756,7 @@ unsafe extern "C" fn php_stdiop_write(
     let mut bytes_written: ssize_t = 0;
     if (*data).fd >= 0 as ::core::ffi::c_int {
         bytes_written = write((*data).fd, buf as *const ::core::ffi::c_void, count);
-        if bytes_written < 0 as ssize_t {
+        if php_zend_type_core::value_is_negative(bytes_written) {
             if *__errno_location() == EAGAIN {
                 return 0 as ssize_t;
             }
@@ -2809,7 +2809,7 @@ unsafe extern "C" fn php_stdiop_read(
         if ret as size_t == -(1 as ::core::ffi::c_int) as size_t && *__errno_location() == EINTR {
             ret = read((*data).fd, buf as *mut ::core::ffi::c_void, count);
         }
-        if ret < 0 as ssize_t {
+        if php_zend_type_core::value_is_negative(ret) {
             if *__errno_location() == EAGAIN {
                 ret = 0 as ssize_t;
             } else if !(*__errno_location() == EINTR) {
@@ -2833,7 +2833,7 @@ unsafe extern "C" fn php_stdiop_read(
                     (*stream).set_eof(1 as uint16_t as uint16_t);
                 }
             }
-        } else if ret == 0 as ssize_t {
+        } else if php_zend_type_core::value_is_zero(ret) {
             (*stream).set_eof(1 as uint16_t as uint16_t);
         }
     } else {
@@ -3165,7 +3165,7 @@ unsafe extern "C" fn php_stdiop_set_option(
                     if (*range).offset > (*data).sb.st_size as size_t {
                         (*range).offset = (*data).sb.st_size as size_t;
                     }
-                    if (*range).length == 0 as size_t
+                    if php_zend_type_core::value_is_zero((*range).length)
                         || (*range).length
                             > ((*data).sb.st_size as size_t).wrapping_sub((*range).offset)
                     {
@@ -3264,7 +3264,7 @@ unsafe extern "C" fn php_stdiop_set_option(
                 }
                 PHP_STREAM_TRUNCATE_SET_SIZE => {
                     let mut new_size: ptrdiff_t = *(ptrparam as *mut ptrdiff_t);
-                    if new_size < 0 as ptrdiff_t {
+                    if php_zend_type_core::value_is_negative(new_size) {
                         return PHP_STREAM_OPTION_RETURN_ERR;
                     }
                     return if ftruncate(fd, new_size as __off_t) == 0 as ::core::ffi::c_int {
@@ -3967,14 +3967,14 @@ unsafe extern "C" fn php_plain_files_mkdir(
         offset = (p.offset_from(&raw mut buf as *mut ::core::ffi::c_char) as ::core::ffi::c_long
             + 1 as ::core::ffi::c_long) as size_t;
     }
-    if !(php_zend_type_core::ptr_is_present(p.is_null()) && dir_len == 1 as size_t) {
+    if !(php_zend_type_core::ptr_is_present(p.is_null()) && php_zend_type_core::value_is_one(dir_len)) {
         loop {
             p = strrchr(
                 (&raw mut buf as *mut ::core::ffi::c_char).offset(offset as isize),
                 DEFAULT_SLASH,
             );
             if !(php_zend_type_core::ptr_is_present(p.is_null())
-                || offset != 1 as size_t && {
+                || php_zend_type_core::value_is_not_one(offset) && {
                     p = strrchr(&raw mut buf as *mut ::core::ffi::c_char, DEFAULT_SLASH);
                     php_zend_type_core::ptr_is_present(p.is_null())
                 })
@@ -4409,7 +4409,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
                 break;
             }
         }
-        if exec_fname_length <= 0 as size_t {
+        if php_zend_type_core::value_is_nonpositive(exec_fname_length) {
             pathbuf = _estrdup(path);
         } else {
             let mut path_length: size_t = strlen(path);

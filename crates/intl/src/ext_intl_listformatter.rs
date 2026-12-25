@@ -128,18 +128,18 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
         _efree(msg as *mut ::core::ffi::c_void);
         return;
     }
-    if php_zend_type_core::value_is_nonzero(type_) && type_ != 1 && type_ != 2 {
+    if php_zend_type_core::value_is_nonzero(type_) && php_zend_type_core::value_is_not_one(type_) && type_ != 2 {
         zend_argument_value_error(2, b"must be one of IntlListFormatter::TYPE_AND, IntlListFormatter::TYPE_OR, or IntlListFormatter::TYPE_UNITS\0".as_ptr() as *const ::core::ffi::c_char);
         return;
     }
-    if php_zend_type_core::value_is_nonzero(width) && width != 1 && width != 2 {
+    if php_zend_type_core::value_is_nonzero(width) && php_zend_type_core::value_is_not_one(width) && width != 2 {
         zend_argument_value_error(3, b"must be one of IntlListFormatter::WIDTH_WIDE, IntlListFormatter::WIDTH_SHORT, or IntlListFormatter::WIDTH_NARROW\0".as_ptr() as *const ::core::ffi::c_char);
         return;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
     (*obj).handle = ulistfmt_openForType(locale, type_ as i32, width as i32, &raw mut status)
         as *mut ::core::ffi::c_void;
-    if status > 0 {
+    if php_zend_type_core::value_is_positive(status) {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
@@ -208,7 +208,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
             &raw mut status,
         );
         zend_tmp_string_release(tmp_str);
-        if status > 0 {
+        if php_zend_type_core::value_is_positive(status) {
             for j in 0..i {
                 _efree(*items.add(j as usize) as *mut ::core::ffi::c_void);
             }
@@ -243,7 +243,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
         &raw mut status,
     );
     let mut result: *mut u16 = ::core::ptr::null_mut();
-    if status > 0 && status != U_BUFFER_OVERFLOW_ERROR {
+    if php_zend_type_core::value_is_positive(status) && status != U_BUFFER_OVERFLOW_ERROR {
         intl_errors_set(
             err_ptr(obj),
             status,
@@ -262,7 +262,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
             result_length,
             &raw mut status,
         );
-        if status > 0 {
+        if php_zend_type_core::value_is_positive(status) {
             _efree(result as *mut ::core::ffi::c_void);
             result = ::core::ptr::null_mut();
             intl_errors_set(
