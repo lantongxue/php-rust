@@ -24066,3 +24066,49 @@ Next: Xdebug remaining chunks, then
 event. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 609 (2026-12-25): Xdebug 3.5 chunk 3, lib/ complete.
+Landed src/lib last three TUs c2rust into crates/xdebug
+(now ~53,600 Rust lines): lib.c (916 C, 49 exports,
+nm-verified against C object), var.c (1,236 C, 15
+exports), var_export_xml.c (867 C, 4 exports); 3,019 C
+lines total, three parallel parts integrated. The six
+var.c loud abort stubs replaced by real bodies
+(xdebug_xmlize, xdebug_add_variable_attributes,
+xdebug_get_property_info/type, xdebug_objdebug_pp,
+xdebug_var_export_options_from_ini), closing the xml.c
+xdebug_xmlize reference from round 608. Two c2rust drops
+hand-restored faithfully (zend_ce_closure undeclared,
+same cause as round-608 handle_closure): static
+object_with_missing_closure_variables (var.c:69-94) and
+xdebug_var_export_xml_node (var_export_xml.c:518-817,
+461 lines, macros expanded per headers, PHP 8.5 version
+guards, two control-flow equivalent rewrites recorded
+in tmp/r609/partC/notes.md); compile-checked only.
+xdebug_global_mode is only referenced by lib.c, defined
+in xdebug.c:80, so the deferred zeroed storage for it
+and xdebug_globals stays until xdebug.c lands. New
+deferred loud abort stubs: xdebug_tracing_save/
+restore_trace_context (tracing/tracing.c). Module entry
+still NOT registered: 71 modules unchanged,
+extension_loaded('xdebug') false (round609 e2e, A 811,
+B 339 unchanged). Unrun: all xdebug behaviour (no
+registration yet); next base+xdebug.c entry and
+registration (php -m/--re/--ri vs oracle, function/
+constant/ini order, OPcache optimization_level
+interaction), then develop/coverage/tracing/profiler/
+gcstats/debugger; 895 .phpt enter comparison after
+registration (oracle baseline 780/111/4).
+VPS validate-main r609 first full run (local polling
+process killed by runtime restart mid-run, numbers read
+from VPS log; sync first refused while pure line was
+building, then ok): build 100s, local tests 1236/1239
+(A 808/811 incl. round609 e2e, B 339/339, small 89/89;
+3 failures same list as r608), phpt 19 chunks 1178s
+merge 22765/22804: oracle 20880/375/1510, rust
+20878/377, rust-only 7 first run (fixed list, in/out
+empty vs r608), oracle-only 5 (bug66338 in, bug21478
+out), both-fail 370. VPS disk 17G free of 39G.
+Next: Xdebug remaining chunks, then event. php-test
+refresh cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.

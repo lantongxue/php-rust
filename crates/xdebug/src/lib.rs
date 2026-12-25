@@ -1,4 +1,4 @@
-//! Round-607 Xdebug 3.5.4-dev translation, chunk 1+2: src/lib
+//! Round-607 Xdebug 3.5.4-dev translation, chunk 1+2+3: src/lib
 //! TUs (xdebug_strndup, trim, normalize_path, set,
 //! stripcslashes, crc32, headers, arg, system_utils,
 //! cmd_parser, llist, file, timing, str, hash; 2,171 C lines),
@@ -38,3 +38,6 @@ pub mod ext_xdebug_lib_log;
 pub mod ext_xdebug_lib_var_export_text;
 pub mod ext_xdebug_lib_var_export_line;
 pub mod ext_xdebug_lib_var_export_html;
+pub mod ext_xdebug_lib_lib;
+pub mod ext_xdebug_lib_var;
+pub mod ext_xdebug_lib_var_export_xml;
