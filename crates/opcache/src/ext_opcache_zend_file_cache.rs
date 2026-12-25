@@ -1679,20 +1679,68 @@ pub struct _zend_accel_hash_entry {
     pub hash_value: zend_ulong,
     pub key: *mut zend_string,
     pub next: *mut zend_accel_hash_entry,
-    pub data: *mut ::core::ffi::c_void,
-    pub indirect: bool,
+    /* Tagged pointer: bit 0 (ZEND_ACCEL_HASH_INDIRECT) selects an
+     * indirect entry; otherwise a script. Published/consumed with
+     * atomic release/acquire (zend_accelerator_hash.h, gh24319). */
+    pub data: uintptr_t,
 }
 pub type zend_accel_hash_entry = _zend_accel_hash_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_accel_hash {
-    pub hash_table: *mut *mut zend_accel_hash_entry,
+    /* Bucket heads are untagged entry addresses. */
+    pub hash_table: *mut uintptr_t,
     pub hash_entries: *mut zend_accel_hash_entry,
     pub num_entries: uint32_t,
     pub max_num_entries: uint32_t,
     pub num_direct_entries: uint32_t,
 }
 pub type zend_accel_hash = _zend_accel_hash;
+// zend_accelerator_hash.h (gh24319): entry.data is a tagged
+// uintptr_t; bit 0 set means indirect (points at another entry,
+// tag cleared), clear means a direct script pointer. Readers do
+// not take the writer lock, so the pointer and its kind are
+// published together with atomic release/acquire on the slot.
+// Slots are 8-byte aligned (hash_table from zend_shared_alloc;
+// entry is 32 bytes with data at offset 24), as AtomicUsize
+// requires. Static-inline helpers are copied per translation
+// unit, as upstream.
+pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
+#[inline(always)]
+unsafe extern "C" fn zend_atomic_load_acquire_uintptr(
+    mut ptr: *const uintptr_t,
+) -> uintptr_t {
+    return ::core::sync::atomic::AtomicUsize::from_ptr(ptr as *mut usize)
+        .load(::core::sync::atomic::Ordering::Acquire);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_load_data(
+    mut entry: *const zend_accel_hash_entry,
+) -> uintptr_t {
+    return zend_atomic_load_acquire_uintptr(&raw const (*entry).data);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_indirect_target(
+    mut data: uintptr_t,
+) -> *mut zend_accel_hash_entry {
+    debug_assert!(data & ZEND_ACCEL_HASH_INDIRECT != 0);
+    return (data & !ZEND_ACCEL_HASH_INDIRECT) as *mut zend_accel_hash_entry;
+}
+/* An entry returned by find_entry() can become indirect before
+ * the caller uses it. Resolve each atomically loaded value,
+ * including newly formed chains. */
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_entry_data(
+    mut entry: *const zend_accel_hash_entry,
+) -> *mut ::core::ffi::c_void {
+    loop {
+        let data: uintptr_t = zend_accel_hash_load_data(entry);
+        if data & ZEND_ACCEL_HASH_INDIRECT == 0 {
+            return data as *mut ::core::ffi::c_void;
+        }
+        entry = zend_accel_hash_indirect_target(data);
+    }
+}
 pub type accel_time_t = time_t;
 pub type _zend_accel_restart_reason = ::core::ffi::c_uint;
 pub const ACCEL_RESTART_USER: _zend_accel_restart_reason = 2;
@@ -8504,7 +8552,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
         zend_shared_alloc_lock();
         bucket = zend_accel_hash_find_entry(&raw mut (*accel_shared_globals).hash, full_path);
         if !bucket.is_null() {
-            script = (*bucket).data as *mut zend_persistent_script;
+            script = zend_accel_hash_entry_data(bucket) as *mut zend_persistent_script;
             if !(*script).corrupted {
                 zend_shared_alloc_unlock();
                 zend_arena_release(&raw mut compiler_globals.arena, checkpoint);

@@ -5690,7 +5690,8 @@ pub fn call_frame_needs_free_ex(call_info: u32) -> bool {
     call_info & ((1 << 27) | (1 << 18)) != 0
 }
 pub fn vm_set_enter_bit(ptr: usize) -> usize {
-    ptr | 1
+    // ZEND_VM_ENTER_BIT (1) | ZEND_VM_ENTER_CHECK_BIT (2), main R605
+    ptr | 3
 }
 pub fn result_type_is_used(result_type: i32,
     unused: i32) -> bool {
@@ -9196,8 +9197,8 @@ mod tests {
             result_type_is_used as ru};
         assert!(fe(1 << 27) && fe(1 << 18));
         assert!(!fe(1 << 16) && !fe(0));
-        assert_eq!(se(0x100), 0x101);
-        assert_eq!(se(0x101), 0x101);
+        assert_eq!(se(0x100), 0x103);
+        assert_eq!(se(0x103), 0x103);
         assert!(ru(2, 0) && !ru(0, 0));
     }
 

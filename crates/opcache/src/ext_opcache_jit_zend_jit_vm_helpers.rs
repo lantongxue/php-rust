@@ -1732,13 +1732,31 @@ type vmh_opcode_handler = unsafe extern "C" fn(
     "push r15",
     "push rcx",
     "push r8",
+    // Same red-zone frame as php_rust_vm_loop (see
+    // zend_execute.rs): rsp = JIT red zone base, handler
+    // entered by JMP so no return address sits in JIT
+    // spill slot 0; trampoline/halt exits jump to the
+    // continue address below. Saved rcx/r8 (out pointers)
+    // are at [rsp+96]/[rsp+88] above the 88-byte frame.
+    "sub rsp, 88",
     "mov r14, rsi",
     "mov r15, rdx",
-    "call rdi",
-    "pop r8",
-    "pop rcx",
+    "mov qword ptr [rsp + 48], r15",
+    "mov qword ptr [rsp + 56], r14",
+    "lea rax, [rip + php_rust_call_hybrid_continue]",
+    "mov qword ptr [rsp + 64], rax",
+    "mov rax, 0x5048525553544d47",
+    "mov qword ptr [rsp + 72], rax",
+    "jmp rdi",
+    ".globl php_rust_call_hybrid_continue",
+    "php_rust_call_hybrid_continue:",
+    "mov rcx, qword ptr [rsp + 96]",
+    "mov r8, qword ptr [rsp + 88]",
+    "add rsp, 88",
     "mov qword ptr [rcx], r14",
     "mov qword ptr [r8], r15",
+    "pop r8",
+    "pop rcx",
     "pop r15",
     "pop r14",
     "pop r13",

@@ -1036,14 +1036,17 @@ pub struct _zend_accel_hash_entry {
     pub hash_value: zend_ulong,
     pub key: *mut zend_string,
     pub next: *mut zend_accel_hash_entry,
-    pub data: *mut ::core::ffi::c_void,
-    pub indirect: bool,
+    /* Tagged pointer: bit 0 (ZEND_ACCEL_HASH_INDIRECT) selects an
+     * indirect entry; otherwise a script. Published/consumed with
+     * atomic release/acquire (zend_accelerator_hash.h, gh24319). */
+    pub data: uintptr_t,
 }
 pub type zend_accel_hash_entry = _zend_accel_hash_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_accel_hash {
-    pub hash_table: *mut *mut zend_accel_hash_entry,
+    /* Bucket heads are untagged entry addresses. */
+    pub hash_table: *mut uintptr_t,
     pub hash_entries: *mut zend_accel_hash_entry,
     pub num_entries: uint32_t,
     pub max_num_entries: uint32_t,

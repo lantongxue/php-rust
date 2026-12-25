@@ -23839,3 +23839,122 @@ Next: JIT acceptance close-out, then
 phpinfo+H11, Xdebug, event.
 php-test refresh cancelled, not refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 605 (2026-12-25): OPcache JIT genuine-enable
+acceptance close-out. Fixed every rust-only failure
+R604 exposed. (1) HYBRID bridge red-zone frame:
+php_rust_vm_loop/php_rust_call_hybrid_handler now
+jmp (never call) into handlers with rsp at the
+48-byte JIT red-zone base, orig_opline/
+orig_execute_data at +48/+56, continue address
++64 and magic +72; trampoline/halt exits jump to
+the continue address on magic frames and ret on
+call-entry (JIT ir_CALL handler). JIT spill slot 0
+no longer holds a return address (gh9011 tracing
+crash, gh21710, gh24337). Trampoline exit keeps
+rax for CALL-convention callers
+(ZEND_USER_OPCODE_DISPATCH, gh24081). (2) ENTER
+interrupt check restored: ZEND_VM_ENTER_CHECK_BIT
+(bit 2) on the 28 ZEND_VM_ENTER_EX return sites;
+trampoline checks EG(vm_interrupt) and calls
+zend_interrupt_helper before entering the frame,
+LEAVE does not check (GHSA-8mjj-2r7p-4hg2 OOM
+backtrace frame, bug54268 hard-limit 137,
+gh17727). (3) OPcache hash tagged-pointer port
+(zend_accelerator_hash.h/.c): entry.data uintptr_t
+bit0=indirect in all 7 struct views (entry 40->32),
+atomic acquire/release, alias chains resolved in
+find/update, self-reference guard, direct update
+writes chain tail, entry_data/direct_data at call
+sites (gh24319_001/002). (4) harness mirrors
+php_module_startup tail: disable_functions then
+zend_finalize_system_id before accel_post_startup
+(gh17733 file cache; early-disable warning
+suppressed, per-request disable warns once,
+disabling_die/exit). (5) Interned storage switch:
+permanent for the per-request MINIT region,
+request before re-arm (preload_restart_hot_
+counters second-request fatal). (6) Module-
+startup-only no longer runs the per-request
+re-arm, so the -S master takes no reader lock
+before workers fork (gh8739). Scanner A: 44 JIT
+stage e2e expectations updated from degraded
+ini_set warning to enabled string(7) "tracing"
+(oracle-measured), round605 e2e added (A 807,
+B 339 unchanged).
+VPS validate-main r605 first full run: local
+tests 1187 passed (48 scanner failures: 44 stale
+JIT-stage expectations, cli-server head-size
+flake, listen/enchant environment diffs,
+end_to_end_reflection), phpt merge 22765/22804
+oracle 20880/375/1511 rust 20869/385 rust-only
+10 = fixed list 7 + disabling_die/exit +
+gh24081 (all 8 R604 newly exposed out). After
+fixes, r605d full: build 6s incremental, local
+tests 1232/1235 (A 804/807, B 339/339, small
+89/89; failures cli-server bad-address wording,
+enchant provider order, end_to_end_reflection
+full-parallel only, single run passes), phpt
+19 chunks 1195s merge 22765/22804: oracle
+20880/375/1510, rust 20878/377, rust-only 7
+first run (fixed list, in empty, 8 newly
+exposed out vs r604b), oracle-only 5
+(bug66338 in), both-fail 370. Forced tracing
+opcache group 1075: both sides 966/79/30,
+rust-only 0. VPS disk 17G free of 39G (old
+validate dirs cleaned under lock, 9.3G -> 20G
+before the round). tls x86_64 232 lines still
+not translated (ZTS-only, recorded).
+Next: phpinfo Rust identifier + H11, then
+Xdebug, event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.
+
+Round 606 (2026-12-25): phpinfo Rust identifier +
+H11 exit-code fix (user-ordered first after JIT).
+(1) Display-only branding "(php-rust)" at the four
+phpinfo version sites: HTML title and h1
+(ext_standard_info.rs php_print_info_htmlhead /
+php_print_info), text-mode PHP Version row, and
+zm_info_php_core row (main_main.rs, also serves
+--ri core, branded likewise). Actual output:
+"phpinfo()\nPHP Version => 8.5.14-dev (php-rust)".
+PHP_VERSION, phpversion() and php -v unchanged
+(e2e-asserted). phpinfo .phpt expectations use %s
+for the version row (phpinfo.phpt, cli 019.phpt),
+so the branding is absorbed; no new .phpt diff,
+ledger unchanged. Scanner A phpinfo text
+expectation updated, round606 e2e added (A 808,
+B 339 unchanged).
+(2) H11: root cause was the harness keeping a
+printed fatal's 255 in `forced` and letting it
+override EG(exit_status) after request_tail, so a
+shutdown function exit(2) could not overwrite it.
+C sets EG(exit_status)=255 in php_error_cb and
+do_cli returns EG(exit_status) after
+php_request_shutdown. Fix: forced goes into
+EG(exit_status) before the tail; rc is
+EG(exit_status) after it. Oracle-measured before
+the fix: shutdown exit(2) after OOM / uncaught
+Error / uncaught Exception exits 2 on oracle,
+255 on rust; plain OOM 255 both. Acceptance:
+PHPUnit premature-end MemoryLimitExhaustedTest
+on VPS, oracle exit 2 and rust exit 2 (receipt
+identical modulo timing/memory bytes); round606
+e2e covers the three fatal shapes plus plain OOM.
+VPS validate-main r606 first full run (local
+polling process killed by runtime restart mid-run,
+numbers read from VPS log; sync first refused
+while pure line held the build lock, then ok):
+build 100s, local tests 1233/1236 (A 805/808 incl.
+round606 e2e, B 339/339, small 89/89; failures
+cli-server bad-address wording, enchant provider
+order, end_to_end_reflection full-parallel only —
+same list as r605d), phpt 19 chunks 1212s merge
+22765/22804: oracle 20880/375/1510, rust
+20878/377, rust-only 7 first run (fixed list,
+in/out empty vs r605d), oracle-only 5, both-fail
+370. VPS disk 19G free of 39G after cleanup.
+Next: Xdebug, then event. php-test refresh
+cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.

@@ -10,54 +10,41 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 604 轮）
+## 当前状态（2026-12-25，第 606 轮）
 
-- 第 604 轮完成：**OPcache JIT 真启用
-  验收第一轮**。接线入口
-  （zend_jit_check_support/op_array/
-  script/blacklist_function 真身，
-  check_support 真返回 SUCCESS），
-  protect/unprotect 生命周期接通；
-  tls x86_64 232 行仍未译（ZTS 路径，
-  非 ZTS 构建不引用，明记）。
-  VM 改 HYBRID 桥：r14=execute_data、
-  r15=opline，每 handler 一个
-  trampoline，JIT 代码真编译真跑。
-  冒烟与 C 版一致：tracing/function
-  输出 332833500 / 60000，tracing
-  jit 状态 enabled/on/kind5/opt4/
-  buffer_free 67104981 与 C 版逐项
-  一致；function buffer_free 差 96 字节。
+- 第 606 轮完成：**phpinfo Rust 标识
+  + H11 退出码修复**（用户定序 JIT 后
+  第一件）。`php --info` / phpinfo()
+  版本行显示
+  `PHP Version => 8.5.14-dev (php-rust)`
+  （HTML title/h1、文本行、core 段行
+  含 `--ri core` 一并标识）；只改显示
+  层，`PHP_VERSION` / `phpversion()` /
+  `php -v` 不变。H11：fatal 后 shutdown
+  函数 `exit(2)` 现在能覆盖 fatal 的
+  255（与 C 版一致），PHPUnit 内存耗尽
+  premature-end 用例双边退出码同为 2；
+  无 shutdown exit 的 OOM 仍为 255。
 - **构建验证在香港 VPS**：本地测试
-  首跑 1,186/1,234（scanner 阶段
-  e2e 的 jit 状态期望仍是降级时代
-  数字，48 个失败；期望更新后
-  round603 单测复跑通过，另 2 个
-  已知环境差异）。VPS 盘剩 9.3G/39G。
+  1,233/1,236（A 805/808 含新 e2e
+  round606、B 339/339、小目标
+  89/89；3 失败为 cli-server 坏地址
+  文案、enchant provider 顺序两个
+  环境差异 + end_to_end_reflection
+  全量并行下失败，与上一轮同名单）。
+  VPS 盘剩 19G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
-  20,880 过 / 374 失败 / 1,511 跳过，
-  Rust 版 20,869 / 385，Rust 独有
-  失败 **15** = 固定名单 7（6 mysqli
-  ghsa 抖动 + 1 cli-server 文案）
-  + 新暴露 8（opcache 测试此前因
-  runner 的 EXTENSIONS 判定整批
-  跳过，本轮修正后真跑：gh17733、
-  gh24319_002、jit gh17727/gh21710/
-  gh24337/preload_restart_hot_counters
-  共 6 个，另 Zend OOM 回溯
-  GHSA-8mjj、bug54268 共 2 个）。
-  oracle 独有 4，双边同失败 370。
-  强制 tracing 跑 opcache 全组
-  1,075 个：C 版 965/78/32，Rust 版
-  956/87，Rust 独有 9（多 gh8739、
-  jit gh9011 崩溃）。
-- 下一步：JIT 真启用验收收尾
-  （修上述新暴露失败）；其后 phpinfo
-  Rust 标识与 H11 退出码，再
-  Xdebug、event。php-test 更新已
-  按用户决定取消。
+  20,880 过 / 375 失败 / 1,510 跳过，
+  Rust 版 20,878 / 377，Rust 独有
+  失败 **7** = 固定名单（6 mysqli
+  ghsa 抖动 + 1 cli-server 文案），
+  稳态为 0，进出全空；oracle 独有 5，
+  双边同失败 370。phpinfo 相关 .phpt
+  预期为 `%s` 吸收标识，无新增差异。
+- 下一步：Xdebug，再 event。
+  php-test 更新已按用户决定取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -67,8 +54,9 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-25 已合并主线至 R603（`b10c185`），与主线零落后；
-unsafe 出现约 102,717 处（合并后实测，主线 JIT 新代码带入为主），
+2026-12-25 已合并主线至 R606（`8009af5`，JIT 真启用验收 +
+phpinfo Rust 标识 + H11），与主线零落后；
+unsafe 出现约 103,189 处（合并后实测，主线 JIT 新代码带入为主），
 forbid(unsafe_code) safe crate 11 个，crate 总数 86
 （扩展已逐个拆独立 crate，crates/ext 与 src/ 的 ext_*
 文件归零）。
