@@ -3184,3 +3184,58 @@ sha、xdebug tracing 新文件接线）；flag 剩余约 237
 处，或 cast 剩余复杂 receiver，或 zend 类型层
 safe 化设计（单独成轮、先设计后试点）。
 standard offset 下一片 680。
+
+## 第 67 轮（2026-12-26 05:15–07:54 CST）
+
+8 批 + 合并 + 台账，每批一验证一推送，只推
+refactor/pure-rust，远端回读确认。字面量 bool 转换族
+整批清理：`0/1 as TYPE ==/!= 0 (as TYPE)` 与裸
+`0/1 ==/!= 0` 直接简化为 `true`/`false`（c2rust 的
+C bool 转换噪声，结果恒为 bool 型，语义不变），
+合计约 51,024 处：src/opcache 3,501（`5bce225`）、
+standard 6,977（`353d315`）、redis 6,694
+（`3f9de10`）、imagick/dom/gd 7,204（`45c7eb7`）、
+spl/pgsql/date/pdo 5,740（`816e2b7`）、openssl/
+mysqli/mbstring/soap/reflection 4,925（`bb2fa9a`）、
+中型扩展批 9,053（`54b9d9d`）、剩余 crates 6,624
+（`4415f30`，ext/lexbor/lexbor-html/lexbor-unicode/
+uriparser 零处登记）。守卫：前置二元运算符操作数
+（`x & 0 as T != 0` 是 `(x&0)!=0`）、尾随运算符/
+cast 均跳过；剩余字面量形态 565 处为此类受守卫
+上下文。合并：约 06:35 CST 双亲合并主线 R613+R614
+（`652c21a`，push_merge 全 sha，零冲突；xdebug
+tracing/profiler/gcstats 新文件已在 crates/xdebug，
+bool 306 处同批清理，README 纯状态 R614）。合并
+验证构建 75 秒、等锁 72 秒、冒烟逐字节一致、
+standard offset800 40/40。收尾时主线已推 R616
+（Xdebug debugger+gdb 验收），落后 2、领先 731，
+下个检查点约 08:35 合并 R615+R616。
+验证：zend-type-core 单测 238；各批 oracle 冒烟
+stdout/stderr 逐字节一致；standard offset680–1000
+步进 40 双边一致（Rust 独有失败 0）；php -m Rust
+76 行（差仅 oracle 缺 apcu/imagick/redis/xdebug/
+Xdebug）；构建 7–217 秒；等锁 b1 约 1,610（两次
+验证合计）、b2 77、b3 1,488、合并 72、b5 1,498+
+38、b6 1,419 秒，其余 0，未并发；sccache 不开，
+VPS 剩 11G、target 8.1G（留意清理阈值）。
+插曲：b1、b6 验证中服务重启丢锁+loop 被杀，树完好
+（已应用未推送），重拿验证 HELD 后 finish-batch
+重验，未重复应用；b5 首验构建失败（pdo firebird
+多行 `!(expr)\n & 1 as c_int != 0` 被行内正则误简
+化为 `& true`，E0277），2 处恢复原形、守卫补
+「行首二元运算符」后重验通过，首跑失败如实记录。
+教训：行内替换须防多行表达式的行首运算符续行。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 106,175→106,972、extern "C" 103,169→
+103,963、*mut 558,486→562,925（上升为合并
+R613+R614 Xdebug tracing/profiler/gcstats 带入，
+改造本身持平——bool 简化不改 unsafe 计数）；
+forbid crate 11 个（grep lib.rs 12 含 calendar
+文档提及），crate 总数 87。尚未真正纯 Rust，
+不假装已纯。
+下一步：约 08:35 CST 检查点合并 R615+R616（双亲、
+全 sha、xdebug debugger 新文件 bool/判定接线）；
+双 cast bool 链 `expr as T1 as T2 ==/!= 0` 约
+11,061 处，或 flag 剩余约 237 处，或 zend 类型层
+safe 化设计（单独成轮、先设计后试点）。
+standard offset 下一片 1040。
