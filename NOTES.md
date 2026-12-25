@@ -24011,3 +24011,58 @@ then event. php-test refresh
 cancelled, not refreshed.
 Push scope: Rust src, Cargo, README,
 NOTES.
+
+Round 608 (2026-12-25): Xdebug 3.5 chunk 2.
+Landed src/lib second block, 10 TUs c2rust
+into crates/xdebug (now ~40,100 Rust
+lines): compat (395 C), xml (226),
+maps/maps (223) + maps_private (380) +
+maps/parser (912), usefulstuff (651),
+log (955), var_export_text (505),
+var_export_line (462), var_export_html
+(462); 5,171 C lines total, three
+parallel parts integrated. xdebug_fopen
+and xdebug_log_ex real bodies replace
+the round-607 loud abort stubs (variadic
+signature checked against stub and
+callers). One c2rust drop hand-restored:
+var_export_html handle_closure (zend_ce_
+closure undeclared), faithful, compile-
+checked only. New deferred loud abort
+stubs in deferred.rs: var.c six symbols
+(xdebug_xmlize, xdebug_add_variable_
+attributes, xdebug_get_property_info/
+type, xdebug_objdebug_pp, xdebug_var_
+export_options_from_ini), xdebug_global_
+mode zeroed storage (lib/lib.c),
+xdebug_get_profiler_filename,
+xdebug_get_trace_filename. Module entry
+still NOT registered: 71 modules
+unchanged, extension_loaded('xdebug')
+false (round608 e2e, A 810, B 339
+unchanged). Unrun: all xdebug behaviour
+(no registration yet); remaining lib
+lib.c 916 + var.c 1,236 + var_export_
+xml 867, then base+xdebug.c entry and
+registration (php -m/--re/--ri vs
+oracle, function/constant/ini order,
+OPcache optimization_level interaction),
+develop/coverage/tracing/profiler/
+gcstats/debugger; 895 .phpt enter
+comparison after registration (oracle
+baseline 780/111/4).
+VPS validate-main r608 first full run:
+build 96s, local tests 1235/1238
+(A 807/810 incl. round608 e2e,
+B 339/339, small 89/89; 3 failures
+same list as r607), phpt 19 chunks
+1182s merge 22765/22804: oracle
+20880/375/1510, rust 20878/377,
+rust-only 7 first run (fixed list,
+in/out empty vs r607b), oracle-only 5
+(bug21478 in, bug66338 out), both-fail
+370. VPS disk 15G free of 39G.
+Next: Xdebug remaining chunks, then
+event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.

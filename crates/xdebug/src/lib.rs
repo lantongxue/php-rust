@@ -1,5 +1,5 @@
-//! Round-607 Xdebug 3.5.4-dev translation, chunk 1: src/lib
-//! small TUs (xdebug_strndup, trim, normalize_path, set,
+//! Round-607 Xdebug 3.5.4-dev translation, chunk 1+2: src/lib
+//! TUs (xdebug_strndup, trim, normalize_path, set,
 //! stripcslashes, crc32, headers, arg, system_utils,
 //! cmd_parser, llist, file, timing, str, hash; 2,171 C lines),
 //! c2rust-translated against php 8.5 headers with the Linux
@@ -28,3 +28,13 @@ pub mod ext_xdebug_lib_file;
 pub mod ext_xdebug_lib_timing;
 pub mod ext_xdebug_lib_str;
 pub mod ext_xdebug_lib_hash;
+pub mod ext_xdebug_lib_compat;
+pub mod ext_xdebug_lib_xml;
+pub mod ext_xdebug_lib_maps;
+pub mod ext_xdebug_lib_maps_private;
+pub mod ext_xdebug_lib_maps_parser;
+pub mod ext_xdebug_lib_usefulstuff;
+pub mod ext_xdebug_lib_log;
+pub mod ext_xdebug_lib_var_export_text;
+pub mod ext_xdebug_lib_var_export_line;
+pub mod ext_xdebug_lib_var_export_html;

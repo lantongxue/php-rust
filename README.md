@@ -10,30 +10,26 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 607 轮）
+## 当前状态（2026-12-25，第 608 轮）
 
-- 第 607 轮完成：**Xdebug 3.5 翻译
-  chunk 1**。清点：src 28,958 行
-  C/H + xdebug.c 863 行，51 TU，
-  895 .phpt（debugger 304、develop
-  199、tracing 167、coverage 107、
-  base 51、profiler 42、gcstats 11、
-  library 10、filter 4）；41 函数、
-  77 ini、18 常量。VPS C oracle
-  已建（xdebug.so 2.1M，3.5.4-dev），
-  895 基线 780 过 / 111 跳 / 4 失败
-  （debugger ctrl-socket 环境失败）。
-  第一块落地：src/lib 15 个小 TU
-  （2,171 行 C）c2rust 进新
-  crates/xdebug（约 16,900 行 Rust），
-  模块入口尚未注册、71 模块不变，
-  xdebug_fopen/xdebug_log_ex 为响亮
-  abort stub、globals 零值存储，
-  均明记待后续块替换。PECL 不计
-  22,804 台账。
+- 第 608 轮完成：**Xdebug 3.5 翻译
+  chunk 2**。src/lib 第二块 10 TU
+  （compat、xml、maps 三件、
+  usefulstuff、log、var_export
+  text/line/html；5,171 行 C）c2rust
+  进 crates/xdebug（现约 40,100 行
+  Rust），xdebug_fopen/xdebug_log_ex
+  真身替换响亮 stub；新延后 stub：
+  var.c 六符号、xdebug_global_mode、
+  profiler/trace filename。模块入口
+  仍未注册、71 模块不变，Xdebug
+  行为未跑（base+xdebug.c 注册后
+  逐步纳入 895 .phpt 对比，oracle
+  基线 780 过 / 111 跳 / 4 失败）。
+  PECL 不计 22,804 台账。
 - **构建验证在香港 VPS**：构建
-  98 秒，本地测试 1,234/1,237
-  （A 806/809 含新 e2e round607、
+  96 秒，本地测试 1,235/1,238
+  （A 807/810 含新 e2e round608、
   B 339/339、小目标 89/89；3 失败
   与上一轮同名单）。VPS 盘剩
   15G/39G。
@@ -44,7 +40,10 @@
   Rust 版 20,878 / 377，Rust 独有
   失败 **7** = 固定名单，进出全空；
   oracle 独有 5，双边同失败 370。
-- 下一步：Xdebug 余块，再 event。
+- 下一步：Xdebug 余块（lib.c/var.c/
+  var_export_xml、base+xdebug.c 注册、
+  develop/coverage/tracing/profiler/
+  gcstats/debugger），再 event。
   php-test 更新已按用户决定取消。
 
 ## 已落地
