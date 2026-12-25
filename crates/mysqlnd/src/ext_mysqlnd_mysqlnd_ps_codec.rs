@@ -4123,7 +4123,7 @@ unsafe extern "C" fn ps_fetch_time(
     let mut p: *const zend_uchar = *row;
     DBG_ENTER(b"ps_fetch_time\0" as *const u8 as *const ::core::ffi::c_char);
     length = php_mysqlnd_net_field_length(row, pack_len as size_t);
-    if length != 0 {
+    if php_zend_type_core::value_is_nonzero(length) {
         if ps_fetch_is_packet_over_read_with_variable_length(
             pack_len,
             row,
@@ -4187,7 +4187,7 @@ unsafe extern "C" fn ps_fetch_time(
         };
         t.month = 0 as ::core::ffi::c_uint;
         t.year = t.month;
-        if t.day != 0 {
+        if php_zend_type_core::value_is_nonzero(t.day) {
             t.hour = t
                 .hour
                 .wrapping_add(t.day.wrapping_mul(24 as ::core::ffi::c_uint));
@@ -4275,7 +4275,7 @@ unsafe extern "C" fn ps_fetch_date(
     let mut p: *const zend_uchar = *row;
     DBG_ENTER(b"ps_fetch_date\0" as *const u8 as *const ::core::ffi::c_char);
     length = php_mysqlnd_net_field_length(row, pack_len as size_t);
-    if length != 0 {
+    if php_zend_type_core::value_is_nonzero(length) {
         if ps_fetch_is_packet_over_read_with_variable_length(
             pack_len,
             row,
@@ -4350,7 +4350,7 @@ unsafe extern "C" fn ps_fetch_datetime(
     let mut p: *const zend_uchar = *row;
     DBG_ENTER(b"ps_fetch_datetime\0" as *const u8 as *const ::core::ffi::c_char);
     length = php_mysqlnd_net_field_length(row, pack_len as size_t);
-    if length != 0 {
+    if php_zend_type_core::value_is_nonzero(length) {
         if ps_fetch_is_packet_over_read_with_variable_length(
             pack_len,
             row,
@@ -6205,7 +6205,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_store_params(
         {
             *(*p as *mut int8_t) = (*stmt).send_types_to_server as int8_t;
             *p = (*p).offset(1);
-            if (*stmt).send_types_to_server != 0 {
+            if php_zend_type_core::value_is_nonzero((*stmt).send_types_to_server) {
                 if FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
                     == mysqlnd_stmt_execute_check_n_enlarge_buffer(
                         buf,

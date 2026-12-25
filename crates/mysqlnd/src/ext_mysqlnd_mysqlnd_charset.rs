@@ -3631,12 +3631,12 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_quotes(
                 escapestr,
                 end,
             );
-            len != 0
+            php_zend_type_core::value_is_nonzero(len)
         } {
             loop {
                 let fresh0 = len;
                 len = len.wrapping_sub(1);
-                if !(fresh0 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh0)) {
                     break;
                 }
                 let fresh1 = escapestr;
@@ -3688,11 +3688,11 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_slashes(
                 escapestr,
                 end,
             );
-            if len != 0 {
+            if php_zend_type_core::value_is_nonzero(len) {
                 loop {
                     let fresh6 = len;
                     len = len.wrapping_sub(1);
-                    if !(fresh6 != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(fresh6)) {
                         break;
                     }
                     let fresh7 = escapestr;
@@ -3718,7 +3718,7 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_slashes(
         }
         match current_block_25 {
             12800627514080957624 => {
-                if esc == 0 {
+                if php_zend_type_core::value_is_zero(esc) {
                     match *escapestr as ::core::ffi::c_int {
                         0 => {
                             esc = '0' as i32 as ::core::ffi::c_char;
@@ -3738,7 +3738,7 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_slashes(
                         _ => {}
                     }
                 }
-                if esc != 0 {
+                if php_zend_type_core::value_is_nonzero(esc) {
                     let fresh9 = newstr;
                     newstr = newstr.offset(1);
                     *fresh9 = '\\' as i32 as ::core::ffi::c_char;

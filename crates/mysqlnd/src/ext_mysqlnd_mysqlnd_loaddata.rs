@@ -3578,7 +3578,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
     let mut local_infile_directory: *const ::core::ffi::c_char =
         (*(*conn).options).local_infile_directory;
     let mut is_local_infile_dir_set: bool = php_zend_type_core::ptr_is_present(local_infile_directory.is_null());
-    let mut prerequisities_ok: bool = TRUE != 0;
+    let mut prerequisities_ok: bool = php_zend_type_core::value_is_nonzero(TRUE);
     DBG_ENTER(b"mysqlnd_handle_local_infile\0" as *const u8 as *const ::core::ffi::c_char);
     if !is_local_infile_enabled && !is_local_infile_dir_set {
         if 2068 as ::core::ffi::c_int != 0 {
@@ -3598,7 +3598,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                 .reset
                 .expect("non-null function pointer")((*conn).error_info);
         };
-        prerequisities_ok = FALSE != 0;
+        prerequisities_ok = php_zend_type_core::value_is_nonzero(FALSE);
     }
     if is_local_infile_dir_set {
         let mut stream: *mut php_stream = _php_stream_opendir(
@@ -3624,7 +3624,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                     .reset
                     .expect("non-null function pointer")((*conn).error_info);
             };
-            prerequisities_ok = FALSE != 0;
+            prerequisities_ok = php_zend_type_core::value_is_nonzero(FALSE);
         }
     }
     if prerequisities_ok as ::core::ffi::c_int != 0
@@ -3649,7 +3649,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                     .reset
                     .expect("non-null function pointer")((*conn).error_info);
             };
-            prerequisities_ok = FALSE != 0;
+            prerequisities_ok = php_zend_type_core::value_is_nonzero(FALSE);
         }
     }
     if !prerequisities_ok {
@@ -3661,7 +3661,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
             (*conn).stats,
             (*conn).error_info,
         );
-        *is_warning = TRUE != 0;
+        *is_warning = php_zend_type_core::value_is_nonzero(TRUE);
     } else {
         infile = (*conn).infile;
         buf = mysqlnd_allocator
@@ -3669,7 +3669,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
             .expect("non-null function pointer")(
             1 as ::core::ffi::c_uint, buflen as size_t
         ) as *mut zend_uchar;
-        *is_warning = FALSE != 0;
+        *is_warning = php_zend_type_core::value_is_nonzero(FALSE);
         if infile.local_infile_init.expect("non-null function pointer")(
             &raw mut info,
             filename as *mut ::core::ffi::c_char,
@@ -3677,7 +3677,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
         {
             let mut tmp_buf: [::core::ffi::c_char; 513] = [0; 513];
             let mut tmp_error_no: ::core::ffi::c_int = 0;
-            *is_warning = TRUE != 0;
+            *is_warning = php_zend_type_core::value_is_nonzero(TRUE);
             tmp_error_no = infile
                 .local_infile_error
                 .expect("non-null function pointer")(
@@ -3685,7 +3685,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                 &raw mut tmp_buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as ::core::ffi::c_uint,
             );
-            if tmp_error_no != 0 {
+            if php_zend_type_core::value_is_nonzero(tmp_error_no) {
                 (*(*(*conn).error_info).m)
                     .set_client_error
                     .expect("non-null function pointer")(
@@ -3783,7 +3783,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                     } else if bufsize < 0 as ::core::ffi::c_int {
                         let mut tmp_buf_0: [::core::ffi::c_char; 513] = [0; 513];
                         let mut tmp_error_no_0: ::core::ffi::c_int = 0;
-                        *is_warning = TRUE != 0;
+                        *is_warning = php_zend_type_core::value_is_nonzero(TRUE);
                         DBG_ERR_FMT(
                             b"Bufsize < 0, warning,  %d %s %s\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -3799,7 +3799,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                             ::core::mem::size_of::<[::core::ffi::c_char; 513]>()
                                 as ::core::ffi::c_uint,
                         );
-                        if tmp_error_no_0 != 0 {
+                        if php_zend_type_core::value_is_nonzero(tmp_error_no_0) {
                             (*(*(*conn).error_info).m)
                                 .set_client_error
                                 .expect("non-null function pointer")(
@@ -3829,9 +3829,9 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
             .expect("non-null function pointer")(
             (*conn).payload_decoder_factory,
             PROT_OK_PACKET,
-            FALSE != 0,
+            php_zend_type_core::value_is_nonzero(FALSE),
             COM_QUERY,
-            FALSE != 0,
+            php_zend_type_core::value_is_nonzero(FALSE),
             (*conn).error_info,
             (*conn).upsert_status,
             &raw mut (*conn).last_message,

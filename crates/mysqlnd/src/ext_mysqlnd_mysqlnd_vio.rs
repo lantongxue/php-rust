@@ -4208,7 +4208,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
         b"count=%zu\0" as *const u8 as *const ::core::ffi::c_char,
         count,
     );
-    while to_read != 0 {
+    while php_zend_type_core::value_is_nonzero(to_read) {
         let mut ret: ssize_t = _php_stream_read(net_stream, p as *mut ::core::ffi::c_char, to_read);
         if ret <= 0 as ssize_t {
             DBG_ERR_FMT(
@@ -4789,7 +4789,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         .m
         .get_stream
         .expect("non-null function pointer")(net);
-    let mut any_flag: bool = FALSE != 0;
+    let mut any_flag: bool = php_zend_type_core::value_is_nonzero(FALSE);
     DBG_ENTER(b"mysqlnd_vio::enable_ssl\0" as *const u8 as *const ::core::ffi::c_char);
     if !(*(*net).data).options.ssl_key.is_null() {
         let mut key_zval: zval = _zval_struct {
@@ -4810,7 +4810,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
             &raw mut key_zval,
         );
         zval_ptr_dtor(&raw mut key_zval);
-        any_flag = TRUE != 0;
+        any_flag = php_zend_type_core::value_is_nonzero(TRUE);
     }
     if !(*(*net).data).options.ssl_cert.is_null() {
         let mut cert_zval: zval = _zval_struct {
@@ -4839,7 +4839,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
             );
         }
         zval_ptr_dtor(&raw mut cert_zval);
-        any_flag = TRUE != 0;
+        any_flag = php_zend_type_core::value_is_nonzero(TRUE);
     }
     if !(*(*net).data).options.ssl_ca.is_null() {
         let mut cafile_zval: zval = _zval_struct {
@@ -4860,7 +4860,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
             &raw mut cafile_zval,
         );
         zval_ptr_dtor(&raw mut cafile_zval);
-        any_flag = TRUE != 0;
+        any_flag = php_zend_type_core::value_is_nonzero(TRUE);
     }
     if !(*(*net).data).options.ssl_capath.is_null() {
         let mut capath_zval: zval = _zval_struct {
@@ -4881,7 +4881,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
             &raw mut capath_zval,
         );
         zval_ptr_dtor(&raw mut capath_zval);
-        any_flag = TRUE != 0;
+        any_flag = php_zend_type_core::value_is_nonzero(TRUE);
     }
     if !(*(*net).data).options.ssl_passphrase.is_null() {
         let mut passphrase_zval: zval = _zval_struct {
@@ -4902,7 +4902,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
             &raw mut passphrase_zval,
         );
         zval_ptr_dtor(&raw mut passphrase_zval);
-        any_flag = TRUE != 0;
+        any_flag = php_zend_type_core::value_is_nonzero(TRUE);
     }
     if !(*(*net).data).options.ssl_cipher.is_null() {
         let mut cipher_zval: zval = _zval_struct {
@@ -4923,7 +4923,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
             &raw mut cipher_zval,
         );
         zval_ptr_dtor(&raw mut cipher_zval);
-        any_flag = TRUE != 0;
+        any_flag = php_zend_type_core::value_is_nonzero(TRUE);
     }
     let mut verify_peer_zval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4994,7 +4994,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         );
         return FAIL;
     }
-    (*(*net).data).ssl = TRUE != 0;
+    (*(*net).data).ssl = php_zend_type_core::value_is_nonzero(TRUE);
     php_stream_context_set(net_stream, ::core::ptr::null_mut::<php_stream_context>());
     if (*(*net).data).options.timeout_read != 0 {
         let mut tv: timeval = timeval {

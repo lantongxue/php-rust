@@ -4506,7 +4506,7 @@ unsafe extern "C" fn result_lengths_read(
     }
     p = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MYSQLND_RES;
     field_count = (*p).m.num_fields.expect("non-null function pointer")(p) as uint32_t;
-    if php_zend_type_core::ptr_is_absent(p.is_null()) || field_count == 0 || {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) || php_zend_type_core::value_is_zero(field_count) || {
         ret = (*p).m.fetch_lengths.expect("non-null function pointer")(p);
         php_zend_type_core::ptr_is_absent(ret.is_null())
     } {

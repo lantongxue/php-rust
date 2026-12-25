@@ -3317,7 +3317,7 @@ pub unsafe extern "C" fn mysqlnd_run_authentication(
 ) -> enum_func_status {
     let mut current_block: u64;
     let mut ret: enum_func_status = FAIL;
-    let mut first_call: bool = TRUE != 0;
+    let mut first_call: bool = php_zend_type_core::value_is_nonzero(TRUE);
     let mut switch_to_auth_protocol: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut switch_to_auth_protocol_len: size_t = 0 as size_t;
@@ -3501,7 +3501,7 @@ pub unsafe extern "C" fn mysqlnd_run_authentication(
                         &raw mut switch_to_auth_protocol_data_len,
                     );
                 }
-                first_call = FALSE != 0;
+                first_call = php_zend_type_core::value_is_nonzero(FALSE);
                 free(scrambled_data as *mut ::core::ffi::c_void);
                 DBG_INF_FMT(
                     b"switch_to_auth_protocol=%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3642,8 +3642,8 @@ pub unsafe extern "C" fn mysqlnd_connect_run_authentication(
             charset_no,
             session_options,
             mysql_flags,
-            FALSE != 0,
-            FALSE != 0,
+            php_zend_type_core::value_is_nonzero(FALSE),
+            php_zend_type_core::value_is_nonzero(FALSE),
         );
     }
     return ret;
@@ -3803,7 +3803,7 @@ pub unsafe extern "C" fn mysqlnd_auth_handshake(
         } else {
             auth_packet.charset_no = server_charset_no as uint8_t;
         }
-        auth_packet.send_auth_data = TRUE != 0;
+        auth_packet.send_auth_data = php_zend_type_core::value_is_nonzero(TRUE);
         auth_packet.user = user;
         auth_packet.db = db;
         auth_packet.db_len = db_len;
@@ -3961,7 +3961,7 @@ pub unsafe extern "C" fn mysqlnd_auth_handshake(
                                     &raw mut auth_resp_packet.error as *mut ::core::ffi::c_char,
                                 );
                             }
-                            if auth_resp_packet.error_no != 0 {
+                            if php_zend_type_core::value_is_nonzero(auth_resp_packet.error_no) {
                                 (*(*(*conn).error_info).m)
                                     .set_client_error
                                     .expect("non-null function pointer")(
@@ -4157,7 +4157,7 @@ pub unsafe extern "C" fn mysqlnd_auth_change_user(
             .m
             .init_auth_packet
             .expect("non-null function pointer")(&raw mut auth_packet);
-        auth_packet.is_change_user_packet = TRUE != 0;
+        auth_packet.is_change_user_packet = php_zend_type_core::value_is_nonzero(TRUE);
         auth_packet.user = user;
         auth_packet.db = db;
         auth_packet.db_len = db_len;
@@ -4263,7 +4263,7 @@ pub unsafe extern "C" fn mysqlnd_auth_change_user(
                         conn,
                         &raw mut chg_user_resp as *mut ::core::ffi::c_void,
                     );
-                    if chg_user_resp.error_info.error_no != 0 {
+                    if php_zend_type_core::value_is_nonzero(chg_user_resp.error_info.error_no) {
                         (*(*(*conn).error_info).m)
                             .set_client_error
                             .expect("non-null function pointer")(
@@ -4561,7 +4561,7 @@ unsafe extern "C" fn mysqlnd_native_auth_get_auth_data(
         );
         return ::core::ptr::null_mut::<zend_uchar>();
     }
-    if php_zend_type_core::ptr_is_present(passwd.is_null()) && passwd_len != 0 {
+    if php_zend_type_core::ptr_is_present(passwd.is_null()) && php_zend_type_core::value_is_nonzero(passwd_len) {
         ret = malloc(SCRAMBLE_LENGTH as size_t) as *mut zend_uchar;
         *auth_data_len = SCRAMBLE_LENGTH as size_t;
         php_mysqlnd_scramble(ret, auth_plugin_data, passwd as *mut zend_uchar, passwd_len);

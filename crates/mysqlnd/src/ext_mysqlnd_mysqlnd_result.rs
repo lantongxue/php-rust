@@ -3944,10 +3944,10 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 b"Error reading result set's header\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-    } else if rset_header.error_info.error_no != 0 {
+    } else if php_zend_type_core::value_is_nonzero(rset_header.error_info.error_no) {
         (*(*conn).upsert_status).server_status = (*(*conn).upsert_status).server_status
             & !(8 as ::core::ffi::c_int) as ::core::ffi::c_uint;
-        if rset_header.error_info.error_no != 0 {
+        if php_zend_type_core::value_is_nonzero(rset_header.error_info.error_no) {
             (*(*(*conn).error_info).m)
                 .set_client_error
                 .expect("non-null function pointer")(
@@ -4135,7 +4135,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                             .m
                             .free_result
                             .expect("non-null function pointer")(
-                            (*stmt).result, TRUE != 0
+                            (*stmt).result, php_zend_type_core::value_is_nonzero(TRUE)
                         );
                         (*stmt).result =
                             (*(*conn).m).result_init.expect("non-null function pointer")(
@@ -4176,7 +4176,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                                 .free_result
                                 .expect("non-null function pointer")(
                                 (*conn).current_result,
-                                TRUE != 0,
+                                php_zend_type_core::value_is_nonzero(TRUE),
                             );
                             (*conn).current_result = ::core::ptr::null_mut::<MYSQLND_RES>();
                         }
@@ -4364,7 +4364,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
     let conn: *mut MYSQLND_CONN_DATA = (*result).conn;
     let mut checkpoint: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     DBG_ENTER(b"mysqlnd_result_unbuffered::fetch_row\0" as *const u8 as *const ::core::ffi::c_char);
-    *fetched_anything = FALSE != 0;
+    *fetched_anything = php_zend_type_core::value_is_nonzero(FALSE);
     if (*set).eof_reached {
         return PASS;
     }
@@ -4460,10 +4460,10 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
             }
         }
         (*set).row_count = (*set).row_count.wrapping_add(1);
-        *fetched_anything = TRUE != 0;
+        *fetched_anything = php_zend_type_core::value_is_nonzero(TRUE);
     } else if ret as ::core::ffi::c_uint == FAIL as ::core::ffi::c_int as ::core::ffi::c_uint {
-        if (*row_packet).error_info.error_no != 0 {
-            if (*row_packet).error_info.error_no != 0 {
+        if php_zend_type_core::value_is_nonzero((*row_packet).error_info.error_no) {
+            if php_zend_type_core::value_is_nonzero((*row_packet).error_info.error_no) {
                 (*(*(*conn).error_info).m)
                     .set_client_error
                     .expect("non-null function pointer")(
@@ -4478,7 +4478,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
                     .expect("non-null function pointer")((*conn).error_info);
             };
             if php_zend_type_core::ptr_is_present((*set).stmt.is_null()) {
-                if (*row_packet).error_info.error_no != 0 {
+                if php_zend_type_core::value_is_nonzero((*row_packet).error_info.error_no) {
                     (*(*(*(*set).stmt).error_info).m)
                         .set_client_error
                         .expect("non-null function pointer")(
@@ -4510,14 +4510,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
                 CONN_READY,
             );
         }
-        (*set).eof_reached = TRUE != 0;
+        (*set).eof_reached = php_zend_type_core::value_is_nonzero(TRUE);
     } else if (*row_packet).eof {
         DBG_INF_FMT(
             b"warnings=%u server_status=%u\0" as *const u8 as *const ::core::ffi::c_char,
             (*row_packet).warning_count as ::core::ffi::c_int,
             (*row_packet).server_status as ::core::ffi::c_int,
         );
-        (*set).eof_reached = TRUE != 0;
+        (*set).eof_reached = php_zend_type_core::value_is_nonzero(TRUE);
         (*(*(*conn).upsert_status).m)
             .reset
             .expect("non-null function pointer")((*conn).upsert_status);
@@ -4640,7 +4640,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_buffered_fetch_row_pub(
             let ref mut fresh12 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
             *fresh12 = (*fresh12).wrapping_add(1 as uint64_t);
         }
-        *fetched_anything = TRUE != 0;
+        *fetched_anything = php_zend_type_core::value_is_nonzero(TRUE);
     } else {
         if (*set).current_row == (*set).row_count {
             (*set).current_row = (*set).row_count.wrapping_add(1 as uint64_t);
@@ -4649,7 +4649,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_buffered_fetch_row_pub(
             b"EOF reached. current_row=%llu\0" as *const u8 as *const ::core::ffi::c_char,
             (*set).current_row as ::core::ffi::c_ulonglong,
         );
-        *fetched_anything = FALSE != 0;
+        *fetched_anything = php_zend_type_core::value_is_nonzero(FALSE);
     }
     DBG_INF_FMT(
         b"ret=PASS fetched=%u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4673,7 +4673,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_row_pub(
     if f.is_some() {
         return f.expect("non-null function pointer")(result, row_ptr, flags, fetched_anything);
     }
-    *fetched_anything = FALSE != 0;
+    *fetched_anything = php_zend_type_core::value_is_nonzero(FALSE);
     return PASS;
 }
 #[no_mangle]
@@ -4750,7 +4750,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                 current_block = 11459959175219260272;
                 break;
             }
-            if free_rows == 0 {
+            if php_zend_type_core::value_is_zero(free_rows) {
                 let mut new_row_buffers: *mut MYSQLND_ROW_BUFFER =
                     ::core::ptr::null_mut::<MYSQLND_ROW_BUFFER>();
                 if total_allocated_rows < 1024 as uint64_t {
@@ -4866,7 +4866,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                     (*(*conn).upsert_status).server_status = (*(*conn).upsert_status).server_status
                         & !(8 as ::core::ffi::c_int) as ::core::ffi::c_uint;
                 }
-                if free_rows != 0 {
+                if php_zend_type_core::value_is_nonzero(free_rows) {
                     if (*set)
                         .row_count
                         .wrapping_mul(::core::mem::size_of::<MYSQLND_ROW_BUFFER>() as uint64_t)
@@ -4924,7 +4924,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                         if ret as ::core::ffi::c_uint
                             == FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
                         {
-                            if row_packet.error_info.error_no != 0 {
+                            if php_zend_type_core::value_is_nonzero(row_packet.error_info.error_no) {
                                 (*(*set).error_info.m)
                                     .set_client_error
                                     .expect("non-null function pointer")(

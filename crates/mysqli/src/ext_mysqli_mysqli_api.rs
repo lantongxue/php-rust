@@ -4487,7 +4487,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_bind_param(
         );
         return;
     }
-    if types_len == 0 {
+    if php_zend_type_core::value_is_zero(types_len) {
         zend_argument_must_not_be_empty_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -5644,7 +5644,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if query_len != 0 && mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
+    if php_zend_type_core::value_is_nonzero(query_len) && mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0 {
         (*stmt).query = _estrdup(query);
     }
     if php_zend_type_core::ptr_is_present(input_params.is_null()) {
@@ -6603,7 +6603,7 @@ pub unsafe extern "C" fn zif_mysqli_get_client_info(
         {
             return;
         }
-        if (*execute_data).This.u2.num_args != 0 {
+        if php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
@@ -7706,7 +7706,7 @@ pub unsafe extern "C" fn zif_mysqli_options(
                 mysql_option as enum_mysqlnd_client_option,
                 &raw mut (*(*mysql_value).value.str_0).val as *mut ::core::ffi::c_char,
             ) as zend_long;
-            if ret != 0 {
+            if php_zend_type_core::value_is_nonzero(ret) {
                 if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
                     && (*(*(*(*mysql).mysql).data).m)
                         .get_error_no
@@ -7743,7 +7743,7 @@ pub unsafe extern "C" fn zif_mysqli_options(
                 mysql_option as enum_mysqlnd_client_option,
                 &raw mut l_value as *mut ::core::ffi::c_char,
             ) as zend_long;
-            if ret != 0 {
+            if php_zend_type_core::value_is_nonzero(ret) {
                 if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
                     && (*(*(*(*mysql).mysql).data).m)
                         .get_error_no
@@ -7775,7 +7775,7 @@ pub unsafe extern "C" fn zif_mysqli_options(
             ret = 1 as zend_long;
         }
     }
-    (*return_value).u1.type_info = (if ret == 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(ret) { IS_TRUE } else { IS_FALSE }) as uint32_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_ping(
@@ -7853,7 +7853,7 @@ pub unsafe extern "C" fn zif_mysqli_ping(
                 .expect("non-null function pointer")((*(*mysql).mysql).data),
         );
     }
-    (*return_value).u1.type_info = (if rc == 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(rc) { IS_TRUE } else { IS_FALSE }) as uint32_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_prepare(
@@ -7941,7 +7941,7 @@ pub unsafe extern "C" fn zif_mysqli_prepare(
         }
     }
     if php_zend_type_core::ptr_is_present((*stmt).stmt.is_null())
-        && query_len != 0
+        && php_zend_type_core::value_is_nonzero(query_len)
         && mysqli_globals.report_mode & MYSQLI_REPORT_INDEX as zend_long != 0
     {
         (*stmt).query = _estrdup(query);
@@ -8047,7 +8047,7 @@ pub unsafe extern "C" fn zif_mysqli_real_query(
         );
         return;
     }
-    if (*mysql).multi_query != 0 {
+    if php_zend_type_core::value_is_nonzero((*mysql).multi_query) {
         (*(*(*(*mysql).mysql).data).m)
             .set_server_option
             .expect("non-null function pointer")(
@@ -9353,7 +9353,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_set(
                 );
                 return;
             }
-            mode_b = mode_in != 0;
+            mode_b = php_zend_type_core::value_is_nonzero(mode_in);
             mode_p = &raw mut mode_b as *mut ::core::ffi::c_void;
         }
         1 => {
@@ -9479,7 +9479,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_get(
         attr as mysqlnd_stmt_attr,
         &raw mut value as *mut ::core::ffi::c_void,
     ) as ::core::ffi::c_int;
-    if rc != 0 {
+    if php_zend_type_core::value_is_nonzero(rc) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -9492,7 +9492,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_get(
         return;
     }
     if attr == STMT_ATTR_UPDATE_MAX_LENGTH as ::core::ffi::c_int as zend_long {
-        value = (value != 0) as ::core::ffi::c_ulong;
+        value = (php_zend_type_core::value_is_nonzero(value)) as ::core::ffi::c_ulong;
     }
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = value as zend_long;

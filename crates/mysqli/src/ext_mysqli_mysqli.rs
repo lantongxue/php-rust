@@ -6178,7 +6178,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash_aux(
             (*(*conn).m)
                 .get_error_no
                 .expect("non-null function pointer")(conn);
-        if error_no != 0 {
+        if php_zend_type_core::value_is_nonzero(error_no) {
             php_mysqli_report_error(
                 (*(*conn).m)
                     .get_sqlstate
@@ -6203,7 +6203,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
     let mut fetchtype: zend_long = 0;
     let mut ctor_params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if into_object != 0 {
+    if php_zend_type_core::value_is_nonzero(into_object) {
         if zend_parse_method_parameters(
             (*execute_data).This.u2.num_args,
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
@@ -6240,7 +6240,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
             return;
         }
         fetchtype = MYSQLI_ASSOC as zend_long;
-    } else if override_flags != 0 {
+    } else if php_zend_type_core::value_is_nonzero(override_flags) {
         if zend_parse_method_parameters(
             (*execute_data).This.u2.num_args,
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
@@ -6312,7 +6312,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
         return;
     }
     php_mysqli_fetch_into_hash_aux(return_value, result, fetchtype);
-    if into_object != 0 && zval_get_type(return_value) as ::core::ffi::c_int == IS_ARRAY {
+    if php_zend_type_core::value_is_nonzero(into_object) && zval_get_type(return_value) as ::core::ffi::c_int == IS_ARRAY {
         let mut dataset: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6328,7 +6328,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
         let mut prop_table: *mut HashTable =
             zend_symtable_to_proptable(dataset.value.arr as *mut HashTable);
         zval_ptr_dtor(&raw mut dataset);
-        if (*ce).default_properties_count == 0 && php_zend_type_core::ptr_is_absent((*ce).__set.is_null()) {
+        if php_zend_type_core::value_is_zero((*ce).default_properties_count) && php_zend_type_core::ptr_is_absent((*ce).__set.is_null()) {
             (*(*return_value).value.obj).properties = prop_table;
         } else {
             zend_merge_properties(return_value, prop_table);

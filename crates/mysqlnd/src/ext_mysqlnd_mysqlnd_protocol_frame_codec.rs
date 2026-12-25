@@ -3924,7 +3924,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_
         .wrapping_add(
             (comp_header[2 as ::core::ffi::c_int as usize] as uint32_t) << 16 as ::core::ffi::c_int,
         ) as size_t;
-    if decompressed_size != 0 {
+    if php_zend_type_core::value_is_nonzero(decompressed_size) {
         compressed_data = mysqlnd_allocator
             .m_emalloc
             .expect("non-null function pointer")(net_payload_size)
@@ -3996,8 +3996,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
     let input_len = compressed_data_len as uLong as usize;
     if output_len > isize::MAX as usize
         || input_len > isize::MAX as usize
-        || (output_len != 0 && php_zend_type_core::ptr_is_absent(uncompressed_data.is_null()))
-        || (input_len != 0 && php_zend_type_core::ptr_is_absent(compressed_data.is_null()))
+        || (php_zend_type_core::value_is_nonzero(output_len) && php_zend_type_core::ptr_is_absent(uncompressed_data.is_null()))
+        || (php_zend_type_core::value_is_nonzero(input_len) && php_zend_type_core::ptr_is_absent(compressed_data.is_null()))
     {
         return FAIL;
     }
@@ -4005,12 +4005,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
     // The frame reader owns distinct allocations for input and output. Only the input
     // has been initialized by the network read; don't make a mutable [u8] of output.
     let (input, output) = unsafe {
-        let input = if input_len == 0 {
+        let input = if php_zend_type_core::value_is_zero(input_len) {
             &[]
         } else {
             ::core::slice::from_raw_parts(compressed_data, input_len)
         };
-        let output = if output_len == 0 {
+        let output = if php_zend_type_core::value_is_zero(output_len) {
             &mut []
         } else {
             ::core::slice::from_raw_parts_mut(
@@ -4115,7 +4115,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_receive_pub(
                     as *const ::core::ffi::c_char,
                 to_read_from_buffer,
             );
-            if to_read_from_buffer != 0 {
+            if php_zend_type_core::value_is_nonzero(to_read_from_buffer) {
                 (*(*(*pfc).data).uncompressed_data)
                     .read
                     .expect("non-null function pointer")(
@@ -4144,7 +4144,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_receive_pub(
                 );
             }
         }
-        if to_read != 0 {
+        if php_zend_type_core::value_is_nonzero(to_read) {
             let mut net_header: [zend_uchar; 4] = [0; 4];
             let mut net_payload_size: size_t = 0;
             let mut packet_no: zend_uchar = 0;

@@ -52,7 +52,7 @@ pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
 unsafe extern "C" fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
-    return if (*buffer).len != 0 { FALSE } else { TRUE } != 0;
+    return if php_zend_type_core::value_is_nonzero((*buffer).len) { FALSE } else { TRUE } != 0;
 }
 unsafe extern "C" fn mysqlnd_read_buffer_read(
     mut buffer: *mut MYSQLND_READ_BUFFER,

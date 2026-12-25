@@ -3397,8 +3397,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
             }
             return FAIL;
         }
-        if field_packet.error_info.error_no != 0 {
-            if field_packet.error_info.error_no != 0 {
+        if php_zend_type_core::value_is_nonzero(field_packet.error_info.error_no) {
+            if php_zend_type_core::value_is_nonzero(field_packet.error_info.error_no) {
                 (*(*(*conn).error_info).m)
                     .set_client_error
                     .expect("non-null function pointer")(
@@ -3489,7 +3489,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RE
         loop {
             let fresh2 = i;
             i = i - 1;
-            if !(fresh2 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh2)) {
                 break;
             }
             let fresh3 = fields;

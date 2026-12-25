@@ -5134,7 +5134,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
                         p = p.offset((SCRAMBLE_LENGTH - SCRAMBLE_LENGTH_323) as isize);
                         p = p.offset(1);
                     } else {
-                        (*packet).pre41 = TRUE != 0;
+                        (*packet).pre41 = php_zend_type_core::value_is_nonzero(TRUE);
                     }
                     if (p.offset_from(buf) as ::core::ffi::c_long as size_t) < (*packet).header.size
                     {
@@ -5693,7 +5693,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
             );
             return 0 as size_t;
         }
-        if (*packet).auth_data_len != 0 {
+        if php_zend_type_core::value_is_nonzero((*packet).auth_data_len) {
             p = zend_mempcpy(
                 p as *mut ::core::ffi::c_void,
                 (*packet).auth_data as *const ::core::ffi::c_void,
@@ -5720,7 +5720,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
             *fresh22 = '\0' as i32 as zend_uchar;
         }
         if (*packet).is_change_user_packet {
-            if (*packet).charset_no != 0 {
+            if php_zend_type_core::value_is_nonzero((*packet).charset_no) {
                 let mut def_temp: uint32_t = (*packet).charset_no as uint32_t;
                 *p = def_temp as zend_uchar;
                 *p.offset(1 as ::core::ffi::c_int as isize) =
@@ -5860,7 +5860,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
         let silent: ::core::ffi::c_uint = (*packet).silent as ::core::ffi::c_uint;
         ret = (*(*conn).command)
             .change_user
-            .expect("non-null function pointer")(conn, payload, silent != 0);
+            .expect("non-null function pointer")(conn, payload, php_zend_type_core::value_is_nonzero(silent));
         return (if ret as ::core::ffi::c_uint == PASS as ::core::ffi::c_int as ::core::ffi::c_uint {
             p.offset_from(&raw mut buffer as *mut zend_uchar) as ::core::ffi::c_long
                 - 4 as ::core::ffi::c_long
@@ -5877,7 +5877,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
             stats,
             error_info,
         ) as size_t;
-        if sent == 0 {
+        if php_zend_type_core::value_is_zero(sent) {
             (*(*connection_state).m)
                 .set
                 .expect("non-null function pointer")(connection_state, CONN_QUIT_SENT);
@@ -5992,7 +5992,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
                             .header
                             .size
                             .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
-                        if (*packet).new_auth_protocol_data_len != 0 {
+                        if php_zend_type_core::value_is_nonzero((*packet).new_auth_protocol_data_len) {
                             (*packet).new_auth_protocol_data = mysqlnd_allocator
                                 .m_emalloc
                                 .expect("non-null function pointer")(
@@ -6104,7 +6104,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
                                             as ::core::ffi::c_long
                                             as size_t),
                                     );
-                                    net_len != 0
+                                    php_zend_type_core::value_is_nonzero(net_len)
                                 }
                             {
                                 if (*packet).header.size.wrapping_sub(p.offset_from(buf)
@@ -6217,7 +6217,7 @@ unsafe extern "C" fn php_mysqlnd_change_auth_response_write(
     DBG_ENTER(
         b"php_mysqlnd_change_auth_response_write\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (*packet).auth_data_len != 0 {
+    if php_zend_type_core::value_is_nonzero((*packet).auth_data_len) {
         p = zend_mempcpy(
             p as *mut ::core::ffi::c_void,
             (*packet).auth_data as *const ::core::ffi::c_void,
@@ -6238,7 +6238,7 @@ unsafe extern "C" fn php_mysqlnd_change_auth_response_write(
             .m_efree
             .expect("non-null function pointer")(buffer as *mut ::core::ffi::c_void);
     }
-    if sent == 0 {
+    if php_zend_type_core::value_is_zero(sent) {
         (*(*connection_state).m)
             .set
             .expect("non-null function pointer")(connection_state, CONN_QUIT_SENT);
@@ -6396,7 +6396,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
                                         as ::core::ffi::c_long
                                         as size_t),
                                 );
-                                net_len != 0
+                                php_zend_type_core::value_is_nonzero(net_len)
                             }
                         {
                             if (net_len == -(2 as ::core::ffi::c_int) as zend_ulong)
@@ -6637,7 +6637,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
         let ref mut fresh17 = *(&raw mut (*_p_s_0).values as *mut uint64_t).offset(_s_0 as isize);
         *fresh17 = (*fresh17).wrapping_add(1 as uint64_t);
     }
-    if php_zend_type_core::ptr_is_absent((*packet).argument.s.is_null()) || (*packet).argument.l == 0 {
+    if php_zend_type_core::ptr_is_absent((*packet).argument.s.is_null()) || php_zend_type_core::value_is_zero((*packet).argument.l) {
         let mut buffer: [zend_uchar; 5] = [0; 5];
         *((&raw mut buffer as *mut zend_uchar).offset(4 as ::core::ffi::c_int as isize)
             as *mut int8_t) = (*packet).command as int8_t;
@@ -6710,7 +6710,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
             }
         }
     }
-    if sent == 0 {
+    if php_zend_type_core::value_is_zero(sent) {
         (*(*connection_state).m)
             .set
             .expect("non-null function pointer")(connection_state, CONN_QUIT_SENT);
@@ -6909,7 +6909,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_read(
                                         as ::core::ffi::c_long
                                         as size_t),
                                 );
-                                if len != 0 && len != MYSQLND_INVALID_NET_FIELD_LENGTH {
+                                if php_zend_type_core::value_is_nonzero(len) && len != MYSQLND_INVALID_NET_FIELD_LENGTH {
                                     if (*packet).header.size.wrapping_sub(p.offset_from(buf)
                                         as ::core::ffi::c_long
                                         as size_t)
@@ -8232,7 +8232,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
                 &raw mut (*packet).error_info.sqlstate as *mut ::core::ffi::c_char,
             );
         } else if EODATA_MARKER == *p as ::core::ffi::c_int && data_size < 8 as size_t {
-            (*packet).eof = TRUE != 0;
+            (*packet).eof = php_zend_type_core::value_is_nonzero(TRUE);
             p = p.offset(1);
             if data_size >= 5 as size_t {
                 (*packet).warning_count =
@@ -8254,7 +8254,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
                 );
             }
         } else {
-            (*packet).eof = FALSE != 0;
+            (*packet).eof = php_zend_type_core::value_is_nonzero(FALSE);
             let mut _s: enum_mysqlnd_collected_stats =
                 (if (*packet).binary_protocol as ::core::ffi::c_int != 0 {
                     STAT_ROWS_FETCHED_FROM_SERVER_PS as ::core::ffi::c_int
@@ -8578,7 +8578,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
             && *buf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == EODATA_MARKER
             && (*packet).server_capabilities as ::core::ffi::c_int & CLIENT_SECURE_CONNECTION != 0
         {
-            (*packet).server_asked_323_auth = TRUE != 0;
+            (*packet).server_asked_323_auth = php_zend_type_core::value_is_nonzero(TRUE);
             return FAIL;
         }
         if ERROR_MARKER as uint32_t == (*packet).response_code {
@@ -8641,7 +8641,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
                         .header
                         .size
                         .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
-                    if (*packet).new_auth_protocol_data_len != 0 {
+                    if php_zend_type_core::value_is_nonzero((*packet).new_auth_protocol_data_len) {
                         (*packet).new_auth_protocol_data = mysqlnd_allocator
                             .m_emalloc
                             .expect("non-null function pointer")(
@@ -9208,7 +9208,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_read(
                             .header
                             .size
                             .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t);
-                        if (*packet).new_auth_protocol_data_len != 0 {
+                        if php_zend_type_core::value_is_nonzero((*packet).new_auth_protocol_data_len) {
                             (*packet).new_auth_protocol_data = mysqlnd_allocator
                                 .m_emalloc
                                 .expect("non-null function pointer")(
@@ -9818,7 +9818,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_pub(
         .init_command_packet
         .expect("non-null function pointer")(&raw mut cmd_packet);
     cmd_packet.command = command;
-    if php_zend_type_core::ptr_is_present(arg.is_null()) && arg_len != 0 {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) && php_zend_type_core::value_is_nonzero(arg_len) {
         cmd_packet.argument.s = arg as *mut ::core::ffi::c_char;
         cmd_packet.argument.l = arg_len;
     }
@@ -9946,7 +9946,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_handle_OK_pub(
     } else {
         DBG_INF_FMT(b"OK from server\0" as *const u8 as *const ::core::ffi::c_char);
         if 0xff as ::core::ffi::c_int == ok_response.field_count as ::core::ffi::c_int {
-            if ok_response.error_no != 0 {
+            if php_zend_type_core::value_is_nonzero(ok_response.error_no) {
                 (*(*error_info).m)
                     .set_client_error
                     .expect("non-null function pointer")(
@@ -10049,7 +10049,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_handle_EOF_pub(
             &raw mut response.sqlstate as *mut ::core::ffi::c_char,
             &raw mut response.error as *mut ::core::ffi::c_char,
         );
-        if response.error_no != 0 {
+        if php_zend_type_core::value_is_nonzero(response.error_no) {
             (*(*error_info).m)
                 .set_client_error
                 .expect("non-null function pointer")(

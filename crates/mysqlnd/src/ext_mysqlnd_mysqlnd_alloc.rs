@@ -2564,7 +2564,7 @@ unsafe extern "C" fn _mysqlnd_ecalloc(
     TRACE_ALLOC_ENTER(&raw const mysqlnd_ecalloc_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(
         b"before: %zu\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_memory_usage(FALSE != 0),
+        zend_memory_usage(php_zend_type_core::value_is_nonzero(FALSE)),
     );
     ret = _ecalloc(
         nmemb as size_t,
@@ -2581,7 +2581,7 @@ unsafe extern "C" fn _mysqlnd_ecalloc(
     );
     TRACE_ALLOC_INF_FMT(
         b"after : %zu\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_memory_usage(FALSE != 0),
+        zend_memory_usage(php_zend_type_core::value_is_nonzero(FALSE)),
     );
     TRACE_ALLOC_INF_FMT(
         b"size=%zu ptr=%p\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3937,7 +3937,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
     while *p as ::core::ffi::c_int != 0 && {
         let fresh2 = l;
         l = l.wrapping_sub(1);
-        fresh2 != 0
+        php_zend_type_core::value_is_nonzero(fresh2)
     } {
         let fresh3 = p;
         p = p.offset(1);

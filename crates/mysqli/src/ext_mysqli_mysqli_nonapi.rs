@@ -4135,7 +4135,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
             mysqlnd_get_client_version(),
         );
     }
-    if in_ctor as ::core::ffi::c_int != 0 && (*execute_data).This.u2.num_args == 0 {
+    if in_ctor as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
         if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -4273,10 +4273,10 @@ pub unsafe extern "C" fn mysqli_common_connect(
         flags = (flags as ::core::ffi::c_ulong | CLIENT_MULTI_RESULTS) as zend_long;
         flags = (flags as ::core::ffi::c_ulong & !CLIENT_MULTI_STATEMENTS) as zend_long;
     }
-    if socket_len == 0 || php_zend_type_core::ptr_is_absent(socket.is_null()) {
+    if php_zend_type_core::value_is_zero(socket_len) || php_zend_type_core::ptr_is_absent(socket.is_null()) {
         socket = mysqli_globals.default_socket;
     }
-    if port_is_null as ::core::ffi::c_int != 0 || port == 0 {
+    if port_is_null as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_zero(port) {
         port = mysqli_globals.default_port as zend_long;
     }
     if php_zend_type_core::ptr_is_absent(passwd.is_null()) {
@@ -4290,7 +4290,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
     if php_zend_type_core::ptr_is_absent(username.is_null()) {
         username = mysqli_globals.default_user;
     }
-    if php_zend_type_core::ptr_is_absent(hostname.is_null()) || hostname_len == 0 {
+    if php_zend_type_core::ptr_is_absent(hostname.is_null()) || php_zend_type_core::value_is_zero(hostname_len) {
         hostname = mysqli_globals.default_host;
     }
     if php_zend_type_core::ptr_is_present((*mysql).mysql.is_null())
@@ -4963,7 +4963,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_all(
         );
         return;
     }
-    if mode == 0 || mode & !MYSQLI_BOTH as zend_long != 0 {
+    if php_zend_type_core::value_is_zero(mode) || mode & !MYSQLI_BOTH as zend_long != 0 {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -5394,7 +5394,7 @@ pub unsafe extern "C" fn zif_mysqli_multi_query(
         );
         return;
     }
-    if (*mysql).multi_query == 0 {
+    if php_zend_type_core::value_is_zero((*mysql).multi_query) {
         (*(*(*(*mysql).mysql).data).m)
             .set_server_option
             .expect("non-null function pointer")(
@@ -5433,7 +5433,7 @@ pub unsafe extern "C" fn zif_mysqli_multi_query(
                     .expect("non-null function pointer")((*(*mysql).mysql).data),
             );
         }
-        if (*mysql).multi_query != 0 {
+        if php_zend_type_core::value_is_nonzero((*mysql).multi_query) {
             (*(*(*(*mysql).mysql).data).m)
                 .set_server_option
                 .expect("non-null function pointer")(
@@ -5479,7 +5479,7 @@ pub unsafe extern "C" fn zif_mysqli_query(
     {
         return;
     }
-    if query_len == 0 {
+    if php_zend_type_core::value_is_zero(query_len) {
         zend_argument_must_not_be_empty_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -5537,7 +5537,7 @@ pub unsafe extern "C" fn zif_mysqli_query(
         );
         return;
     }
-    if (*mysql).multi_query != 0 {
+    if php_zend_type_core::value_is_nonzero((*mysql).multi_query) {
         (*(*(*(*mysql).mysql).data).m)
             .set_server_option
             .expect("non-null function pointer")(
@@ -6697,7 +6697,7 @@ pub unsafe extern "C" fn zif_mysqli_begin_transaction(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_present(name.is_null()) && name_len == 0 {
+    if php_zend_type_core::ptr_is_present(name.is_null()) && php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 3 as ::core::ffi::c_int - 1 as ::core::ffi::c_int

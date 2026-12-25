@@ -3457,8 +3457,8 @@ pub static mut mysqlnd_globals: zend_mysqlnd_globals = _zend_mysqlnd_globals {
     collect_memory_statistics: false,
 };
 pub unsafe extern "C" fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
-    (*mysqlnd_globals_0).collect_statistics = TRUE != 0;
-    (*mysqlnd_globals_0).collect_memory_statistics = FALSE != 0;
+    (*mysqlnd_globals_0).collect_statistics = php_zend_type_core::value_is_nonzero(TRUE);
+    (*mysqlnd_globals_0).collect_memory_statistics = php_zend_type_core::value_is_nonzero(FALSE);
     (*mysqlnd_globals_0).debug = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*mysqlnd_globals_0).dbg = ::core::ptr::null_mut::<MYSQLND_DEBUG>();
     (*mysqlnd_globals_0).trace_alloc_settings = ::core::ptr::null_mut::<::core::ffi::c_char>();

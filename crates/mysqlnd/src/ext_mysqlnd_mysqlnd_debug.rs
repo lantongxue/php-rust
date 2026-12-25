@@ -1722,7 +1722,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
     let mut level_buffer: [::core::ffi::c_char; 7] = [0; 7];
     if php_zend_type_core::ptr_is_absent((*self_0).stream.is_null())
         && FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
-            == (*(*self_0).m).open.expect("non-null function pointer")(self_0, FALSE != 0)
+            == (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(FALSE))
                 as ::core::ffi::c_uint
     {
         return FAIL;
@@ -1865,7 +1865,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
     _efree(message_line as *mut ::core::ffi::c_void);
     if flags & MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint != 0 {
         (*(*self_0).m).close.expect("non-null function pointer")(self_0);
-        (*(*self_0).m).open.expect("non-null function pointer")(self_0, TRUE != 0);
+        (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(TRUE));
     }
     return ret;
 }
@@ -1893,7 +1893,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     let mut level_buffer: [::core::ffi::c_char; 7] = [0; 7];
     if php_zend_type_core::ptr_is_absent((*self_0).stream.is_null())
         && FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
-            == (*(*self_0).m).open.expect("non-null function pointer")(self_0, FALSE != 0)
+            == (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(FALSE))
                 as ::core::ffi::c_uint
     {
         return FAIL;
@@ -2039,7 +2039,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     _efree(message_line as *mut ::core::ffi::c_void);
     if flags & MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint != 0 {
         (*(*self_0).m).close.expect("non-null function pointer")(self_0);
-        (*(*self_0).m).open.expect("non-null function pointer")(self_0, TRUE != 0);
+        (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(TRUE));
     }
     return ret;
 }
@@ -2053,12 +2053,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     if (*self_0).flags & MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
         || php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null())
     {
-        return FALSE != 0;
+        return php_zend_type_core::value_is_nonzero(FALSE);
     }
     if zend_stack_count(&raw mut (*self_0).call_stack) as uint32_t
         >= (*self_0).nest_level_limit as uint32_t
     {
-        return FALSE != 0;
+        return php_zend_type_core::value_is_nonzero(FALSE);
     }
     if (*self_0).flags & MYSQLND_DEBUG_TRACE_MEMORY_CALLS as ::core::ffi::c_uint
         == 0 as ::core::ffi::c_uint
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
                         &raw mut some_time as *const ::core::ffi::c_void,
                     );
                 }
-                return FALSE != 0;
+                return php_zend_type_core::value_is_nonzero(FALSE);
             }
             p = p.offset(1);
         }
@@ -2102,7 +2102,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
                 strlen(func_name),
             ) as ::core::ffi::c_int
     {
-        return FALSE != 0;
+        return php_zend_type_core::value_is_nonzero(FALSE);
     }
     (*(*self_0).m).log_va.expect("non-null function pointer")(
         self_0,
@@ -2114,7 +2114,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
         b">%s\0" as *const u8 as *const ::core::ffi::c_char,
         func_name,
     );
-    return TRUE != 0;
+    return php_zend_type_core::value_is_nonzero(TRUE);
 }
 pub const PROFILE_UNDERPERFORM_THRESHOLD: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(

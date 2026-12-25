@@ -3581,14 +3581,14 @@ pub unsafe extern "C" fn mysqlnd_library_end() {
         mysqlnd_plugin_subsystem_end();
         mysqlnd_stats_end(mysqlnd_global_stats, 1 as ::core::ffi::c_int != 0);
         mysqlnd_global_stats = ::core::ptr::null_mut::<MYSQLND_STATS>();
-        mysqlnd_library_initted = FALSE != 0;
+        mysqlnd_library_initted = php_zend_type_core::value_is_nonzero(FALSE);
         mysqlnd_reverse_api_end();
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_library_init() {
     if mysqlnd_library_initted as ::core::ffi::c_int == FALSE {
-        mysqlnd_library_initted = TRUE != 0;
+        mysqlnd_library_initted = php_zend_type_core::value_is_nonzero(TRUE);
         mysqlnd_plugin_methods_xetters
             .connection
             .set
