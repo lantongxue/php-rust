@@ -13572,7 +13572,7 @@ unsafe extern "C" fn _zend_quick_get_constant(
                 zval_copy_ctor_func(_z1 as *mut zval);
             }
         }
-        if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_DEPRECATED as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_DEPRECATED as uint32_t) {
             if crate::zend_type_core::flags_are_clear((*c).value.u2.constant_flags, CONST_RECURSIVE as uint32_t) {
                 (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                 zend_deprecated_constant(c, (*c).name);
@@ -56082,7 +56082,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if (IS_TMP_VAR | IS_VAR) & IS_VAR != 0 {
+                    if crate::zend_type_core::flags_any_set((IS_TMP_VAR | IS_VAR), IS_VAR) {
                         if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -60094,7 +60094,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if (IS_TMP_VAR | IS_VAR) & IS_VAR != 0 {
+                    if crate::zend_type_core::flags_any_set((IS_TMP_VAR | IS_VAR), IS_VAR) {
                         if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -63769,7 +63769,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
                     != 0
                 {
                     obj = (*object).value.obj as *mut zend_object;
-                    if (IS_TMP_VAR | IS_VAR) & IS_VAR != 0 {
+                    if crate::zend_type_core::flags_any_set((IS_TMP_VAR | IS_VAR), IS_VAR) {
                         if (crate::zend_type_core::gc_delref_reaches_zero(zend_gc_delref(&raw mut (*ref_0).gc)))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -196884,7 +196884,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                 && (*op).op2_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0
                 && op1_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
                 && op2_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
-                && op1_info & op2_info & MAY_BE_ARRAY_OF_ARRAY as uint32_t == 0
+                && crate::zend_type_core::flags_are_clear(op1_info & op2_info, MAY_BE_ARRAY_OF_ARRAY as uint32_t)
             {
                 spec = (3117 as ::core::ffi::c_int | SPEC_RULE_OP2 | SPEC_RULE_COMMUTATIVE)
                     as uint32_t;
@@ -196940,7 +196940,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                 && (*op).op2_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0
                 && op1_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
                 && op2_info & (MAY_BE_UNDEF | MAY_BE_REF) as uint32_t == 0
-                && op1_info & op2_info & MAY_BE_ARRAY_OF_ARRAY as uint32_t == 0
+                && crate::zend_type_core::flags_are_clear(op1_info & op2_info, MAY_BE_ARRAY_OF_ARRAY as uint32_t)
             {
                 spec = (3122 as ::core::ffi::c_int | SPEC_RULE_OP2 | SPEC_RULE_COMMUTATIVE)
                     as uint32_t;

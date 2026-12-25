@@ -5847,12 +5847,12 @@ unsafe extern "C" fn array_is_const(mut array: *mut zend_array) -> bool {
     return array_is_const_ex(array, &raw mut max_checks);
 }
 unsafe extern "C" fn can_ct_eval_const(mut c: *mut zend_constant) -> bool {
-    if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_DEPRECATED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_DEPRECATED as uint32_t) {
         return crate::zend_type_core::c_bool_is_true(0);
     }
-    if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_PERSISTENT as uint32_t != 0
+    if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_PERSISTENT as uint32_t)
         && crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_NO_PERSISTENT_CONSTANT_SUBSTITUTION as uint32_t)
-        && !((*c).value.u2.constant_flags & 0xff as uint32_t & CONST_NO_FILE_CACHE as uint32_t != 0
+        && !(crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_NO_FILE_CACHE as uint32_t)
             && crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t))
     {
         return crate::zend_type_core::c_bool_is_true(1);

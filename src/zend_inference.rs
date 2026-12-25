@@ -16836,7 +16836,7 @@ unsafe extern "C" fn _zend_update_type_info(
                 13850650550719749621 => {
                     tmp |= MAY_BE_TRUE as uint32_t;
                     let mut current_block_4963: u64;
-                    if t1 & expected_type_mask & MAY_BE_RESOURCE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(t1 & expected_type_mask, MAY_BE_RESOURCE as uint32_t) {
                         current_block_4963 = 3599819685295562034;
                     } else {
                         current_block_4963 = 6103903410679204102;
@@ -45496,7 +45496,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             return 0 as ::core::ffi::c_int != 0;
         }
         10918221212690700354 => return 0 as ::core::ffi::c_int != 0,
-        6738765986889420642 => return t1 & t2 & MAY_BE_ARRAY_OF_ARRAY as uint32_t != 0,
+        6738765986889420642 => return crate::zend_type_core::flags_any_set(t1 & t2, MAY_BE_ARRAY_OF_ARRAY as uint32_t),
         10013443690695723708 => {
             return (*opline).op2_type as ::core::ffi::c_int == IS_CONST;
         }

@@ -4453,7 +4453,7 @@ pub unsafe fn zend_jit_init_ctx(jit: *mut zend_jit_ctx, mut flags: u32) {
 
     // IR_TARGET_X64
     (*jit).ctx.mflags |= default_mflags;
-    if jit_globals.opt_flags & allowed_opt_flags & ZEND_JIT_CPU_AVX != 0 {
+    if php_zend_type_core::flags_any_set(jit_globals.opt_flags & allowed_opt_flags, ZEND_JIT_CPU_AVX) {
         (*jit).ctx.mflags |= IR_X86_AVX;
     }
 
@@ -11060,7 +11060,7 @@ pub unsafe fn zend_jit_identical(
         op2_addr = zend_addr_ref_zval(op2);
     }
 
-    if op1_info & op2_info & MAY_BE_ANY == 0 {
+    if php_zend_type_core::flags_are_clear(op1_info & op2_info, MAY_BE_ANY) {
         always_false = true;
     } else if has_concrete_type(op1_info)
         && has_concrete_type(op2_info)

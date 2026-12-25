@@ -1006,7 +1006,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
         // (zend_constants.h:51-52); the u2 word is at
         // offset 12 in the constant's value zval.
         let constant_flags = (c as *mut u8).add(12) as *mut u32;
-        if *constant_flags & 0xff & CONST_DEPRECATED != 0 {
+        if php_zend_type_core::flags_any_set(*constant_flags & 0xff, CONST_DEPRECATED) {
             // CONST_IS_RECURSIVE(c): unmasked flags &
             // CONST_RECURSIVE.
             if php_zend_type_core::flags_are_clear(*constant_flags, CONST_RECURSIVE) {
