@@ -2065,7 +2065,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_max_cmp(
             {
                 return 0 as ::core::ffi::c_int;
             }
-            return if lval != 0 {
+            return if php_zend_type_core::value_is_nonzero(lval) {
                 if lval < 0 as zend_long {
                     -(1 as ::core::ffi::c_int)
                 } else {
@@ -2099,7 +2099,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_min_cmp(
             {
                 return 0 as ::core::ffi::c_int;
             }
-            return if lval != 0 {
+            return if php_zend_type_core::value_is_nonzero(lval) {
                 if lval < 0 as zend_long {
                     -(1 as ::core::ffi::c_int)
                 } else {
@@ -2140,7 +2140,7 @@ unsafe extern "C" fn spl_ptr_pqueue_elem_cmp(
             {
                 return 0 as ::core::ffi::c_int;
             }
-            return if lval != 0 {
+            return if php_zend_type_core::value_is_nonzero(lval) {
                 if lval < 0 as zend_long {
                     -(1 as ::core::ffi::c_int)
                 } else {
@@ -2509,7 +2509,7 @@ unsafe extern "C" fn spl_heap_object_new_ex(
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
         let mut other: *mut spl_heap_object = spl_heap_from_obj(orig);
         (*intern).std.handlers = (*other).std.handlers;
-        if clone_orig != 0 {
+        if php_zend_type_core::value_is_nonzero(clone_orig) {
             (*intern).heap = spl_ptr_heap_clone((*other).heap);
         } else {
             (*intern).heap = (*other).heap;
@@ -2582,7 +2582,7 @@ unsafe extern "C" fn spl_heap_object_new_ex(
             inherited = 1 as ::core::ffi::c_int;
         }
     }
-    if inherited != 0 {
+    if php_zend_type_core::value_is_nonzero(inherited) {
         (*intern).fptr_cmp = zend_hash_str_find_ptr(
             &raw mut (*class_type).function_table,
             b"compare\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3236,7 +3236,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_setExtractFlags(
         return;
     }
     value &= SPL_PQUEUE_EXTR_MASK as zend_long;
-    if value == 0 {
+    if php_zend_type_core::value_is_zero(value) {
         zend_throw_exception(
             spl_ce_RuntimeException,
             b"Must specify at least one extract flag\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3885,7 +3885,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
     let mut flags_value: zend_long = (*flags_val).value.lval;
     if is_pqueue {
         flags_value &= SPL_PQUEUE_EXTR_MASK as zend_long;
-        if flags_value == 0 {
+        if php_zend_type_core::value_is_zero(flags_value) {
             return FAILURE;
         }
     } else if flags_value != 0 as zend_long {
@@ -4410,7 +4410,7 @@ unsafe extern "C" fn spl_heap_get_iterator(
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -4503,7 +4503,7 @@ unsafe extern "C" fn spl_pqueue_get_iterator(
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8

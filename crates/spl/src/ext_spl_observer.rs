@@ -3968,7 +3968,7 @@ unsafe extern "C" fn spl_object_storage_has_dimension(
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if check_empty != 0 {
+    if php_zend_type_core::value_is_nonzero(check_empty) {
         return i_zend_is_true(&raw mut (*element).inf) as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
@@ -5843,12 +5843,12 @@ pub unsafe extern "C" fn zim_MultipleIterator_valid(
         }
         if expect != valid {
             (*return_value).u1.type_info =
-                (if expect == 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                (if php_zend_type_core::value_is_zero(expect) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             return;
         }
         zend_hash_move_forward_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     }
-    (*return_value).u1.type_info = (if expect != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(expect) { IS_TRUE } else { IS_FALSE }) as uint32_t;
 }
 unsafe extern "C" fn spl_multiple_iterator_get_all(
     mut intern: *mut spl_SplObjectStorage,
@@ -5926,7 +5926,7 @@ unsafe extern "C" fn spl_multiple_iterator_get_all(
         } else {
             valid = 0 as ::core::ffi::c_int;
         }
-        if valid != 0 {
+        if php_zend_type_core::value_is_nonzero(valid) {
             if SPL_MULTIPLE_ITERATOR_GET_ALL_CURRENT == get_type {
                 zend_call_known_instance_method_with_0_params(
                     (*(*(*it).ce).iterator_funcs_ptr).zf_current as *mut zend_function,

@@ -2546,7 +2546,7 @@ unsafe extern "C" fn spl_fixedarray_init_non_empty_struct(
 ) -> zend_result {
     (*array).size = 0 as zend_long;
     (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
-    if size != 0 {
+    if php_zend_type_core::value_is_nonzero(size) {
         (*array).elements = (if 1 as ::core::ffi::c_int != 0 {
             _safe_femalloc(
                 size as size_t,
@@ -3159,7 +3159,7 @@ unsafe extern "C" fn spl_fixedarray_object_has_dimension(
         return result as ::core::ffi::c_int;
     }
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(object);
-    return spl_fixedarray_object_has_dimension_helper(intern, offset, check_empty != 0)
+    return spl_fixedarray_object_has_dimension_helper(intern, offset, php_zend_type_core::value_is_nonzero(check_empty))
         as ::core::ffi::c_int;
 }
 unsafe extern "C" fn spl_fixedarray_object_count_elements(
@@ -3437,7 +3437,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
         {
             return;
         }
-        if size == 0 {
+        if php_zend_type_core::value_is_zero(size) {
             return;
         }
         let mut __arr: *mut zend_array = if 0 != 0 {
@@ -3533,7 +3533,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
             _count = _count.wrapping_sub(1);
         }
         if (*intern).array.size != size {
-            if (*intern).array.size != 0 {
+            if php_zend_type_core::value_is_nonzero((*intern).array.size) {
                 (*intern).array.elements = _erealloc(
                     (*intern).array.elements as *mut ::core::ffi::c_void,
                     (::core::mem::size_of::<zval>() as size_t)
@@ -4113,7 +4113,7 @@ unsafe extern "C" fn spl_fixedarray_get_iterator(
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
     let mut iterator: *mut spl_fixedarray_it = ::core::ptr::null_mut::<spl_fixedarray_it>();
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8

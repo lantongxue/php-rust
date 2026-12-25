@@ -939,7 +939,7 @@ pub unsafe extern "C" fn spl_add_class_name(
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
-    if allow == 0
+    if php_zend_type_core::value_is_zero(allow)
         || allow > 0 as ::core::ffi::c_int && (*pce).ce_flags & ce_flags as uint32_t != 0
         || allow < 0 as ::core::ffi::c_int && (*pce).ce_flags & ce_flags as uint32_t == 0
     {
@@ -975,7 +975,7 @@ pub unsafe extern "C" fn spl_add_interfaces(
     mut allow: ::core::ffi::c_int,
     mut ce_flags: ::core::ffi::c_int,
 ) {
-    if (*pce).num_interfaces != 0 {
+    if php_zend_type_core::value_is_nonzero((*pce).num_interfaces) {
         let mut num_interfaces: uint32_t = 0 as uint32_t;
         while num_interfaces < (*pce).num_interfaces {
             spl_add_class_name(

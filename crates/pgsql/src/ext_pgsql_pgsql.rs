@@ -4985,7 +4985,7 @@ unsafe extern "C" fn _rollback_transactions(mut el: *mut zval) -> ::core::ffi::c
         pgsql_globals.ignore_notices = 1 as ::core::ffi::c_int != 0;
         res = PQexec(link, b"ROLLBACK;\0" as *const u8 as *const ::core::ffi::c_char);
         PQclear(res);
-        pgsql_globals.ignore_notices = orig != 0;
+        pgsql_globals.ignore_notices = php_zend_type_core::value_is_nonzero(orig);
     }
     return ZEND_HASH_APPLY_KEEP;
 }
@@ -5073,7 +5073,7 @@ unsafe extern "C" fn PQsocketPoll(
     mut write: ::core::ffi::c_int,
     mut timeout: time_t,
 ) -> ::core::ffi::c_int {
-    if read == 0 && write == 0 {
+    if php_zend_type_core::value_is_zero(read) && php_zend_type_core::value_is_zero(write) {
         return 0 as ::core::ffi::c_int;
     }
     let mut fd: php_pollfd = pollfd {
@@ -5085,10 +5085,10 @@ unsafe extern "C" fn PQsocketPoll(
     fd.fd = socket;
     fd.events = POLLERR as ::core::ffi::c_short;
     fd.revents = 0 as ::core::ffi::c_short;
-    if read != 0 {
+    if php_zend_type_core::value_is_nonzero(read) {
         fd.events = (fd.events as ::core::ffi::c_int | POLLIN) as ::core::ffi::c_short;
     }
-    if write != 0 {
+    if php_zend_type_core::value_is_nonzero(write) {
         fd.events = (fd.events as ::core::ffi::c_int | POLLOUT) as ::core::ffi::c_short;
     }
     if timeout != ts as time_t {
@@ -5617,7 +5617,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
         connect_type & !PGSQL_CONNECT_FORCE_NEW as zend_long,
     );
     smart_str_0(&raw mut str);
-    if persistent != 0 && pgsql_globals.allow_persistent as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(persistent) && pgsql_globals.allow_persistent as ::core::ffi::c_int != 0 {
         let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
         le = zend_hash_find_ptr(
             &raw mut executor_globals.persistent_list,
@@ -10201,7 +10201,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
     >();
     let mut ctor_params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if into_object != 0 {
+    if php_zend_type_core::value_is_nonzero(into_object) {
         let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args: uint32_t = 1 as uint32_t;
         let mut _max_num_args: uint32_t = 4 as ::core::ffi::c_int as uint32_t;
@@ -10647,7 +10647,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
         }
         i += 1;
     }
-    if into_object != 0 {
+    if php_zend_type_core::value_is_nonzero(into_object) {
         let mut dataset: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -10666,7 +10666,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
             zval_ptr_dtor(&raw mut dataset);
             return;
         }
-        if (*ce).default_properties_count == 0 && php_zend_type_core::ptr_is_absent((*ce).__set.is_null()) {
+        if php_zend_type_core::value_is_zero((*ce).default_properties_count) && php_zend_type_core::ptr_is_absent((*ce).__set.is_null()) {
             (*(*return_value).value.obj).properties = dataset.value.arr
                 as *mut HashTable;
         } else {
@@ -14207,7 +14207,7 @@ pub unsafe extern "C" fn zif_pg_lo_truncate(
         return;
     }
     result = lo_truncate((*pgsql).conn, (*pgsql).lofd, size as size_t);
-    if result == 0 {
+    if php_zend_type_core::value_is_zero(result) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
@@ -16598,7 +16598,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
             (*from).len,
             &raw mut err,
         );
-        if err != 0 {
+        if php_zend_type_core::value_is_nonzero(err) {
             zend_argument_value_error(
                 (*execute_data).This.u2.num_args,
                 b"Escaping string failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17245,7 +17245,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
         }
     }
     pgsql = (*link).conn;
-    if escape_literal != 0 {
+    if php_zend_type_core::value_is_nonzero(escape_literal) {
         tmp = PQescapeLiteral(
             pgsql,
             &raw mut (*from).val as *mut ::core::ffi::c_char,
@@ -18020,7 +18020,7 @@ unsafe extern "C" fn php_pgsql_do_async(
                 ::core::mem::size_of::<[::core::ffi::c_char; 256]>()
                     as ::core::ffi::c_int,
             );
-            (*return_value).u1.type_info = (if rc != 0 { IS_TRUE } else { IS_FALSE })
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(rc) { IS_TRUE } else { IS_FALSE })
                 as uint32_t;
             if rc == 0 as ::core::ffi::c_int {
                 zend_error(
@@ -18233,7 +18233,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if is_non_blocking != 0 {
+    if php_zend_type_core::value_is_nonzero(is_non_blocking) {
         if PQsendQuery(pgsql, query) == 0 {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
@@ -18254,7 +18254,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
         }
         loop {
             ret = PQflush(pgsql);
-            if !(ret != 0) {
+            if !(php_zend_type_core::value_is_nonzero(ret)) {
                 break;
             }
             if ret == -(1 as ::core::ffi::c_int) {
@@ -18555,7 +18555,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
     ) != 0
     {
         _php_pgsql_free_params(params, num_params);
-    } else if is_non_blocking != 0 {
+    } else if php_zend_type_core::value_is_nonzero(is_non_blocking) {
         _php_pgsql_free_params(params, num_params);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -18582,12 +18582,12 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
             return;
         }
     }
-    if is_non_blocking != 0 {
+    if php_zend_type_core::value_is_nonzero(is_non_blocking) {
         ret = PQflush(pgsql);
     } else {
         loop {
             ret = PQflush(pgsql);
-            if !(ret != 0) {
+            if !(php_zend_type_core::value_is_nonzero(ret)) {
                 break;
             }
             if ret == -(1 as ::core::ffi::c_int) {
@@ -18829,7 +18829,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
         ::core::ptr::null::<Oid>(),
     ) == 0
     {
-        if is_non_blocking != 0 {
+        if php_zend_type_core::value_is_nonzero(is_non_blocking) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
@@ -18852,12 +18852,12 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
             }
         }
     }
-    if is_non_blocking != 0 {
+    if php_zend_type_core::value_is_nonzero(is_non_blocking) {
         ret = PQflush(pgsql);
     } else {
         loop {
             ret = PQflush(pgsql);
-            if !(ret != 0) {
+            if !(php_zend_type_core::value_is_nonzero(ret)) {
                 break;
             }
             if ret == -(1 as ::core::ffi::c_int) {
@@ -19159,7 +19159,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
     ) != 0
     {
         _php_pgsql_free_params(params, num_params);
-    } else if is_non_blocking != 0 {
+    } else if php_zend_type_core::value_is_nonzero(is_non_blocking) {
         _php_pgsql_free_params(params, num_params);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -19185,12 +19185,12 @@ pub unsafe extern "C" fn zif_pg_send_execute(
             return;
         }
     }
-    if is_non_blocking != 0 {
+    if php_zend_type_core::value_is_nonzero(is_non_blocking) {
         ret = PQflush(pgsql);
     } else {
         loop {
             ret = PQflush(pgsql);
-            if !(ret != 0) {
+            if !(php_zend_type_core::value_is_nonzero(ret)) {
                 break;
             }
             if ret == -(1 as ::core::ffi::c_int) {
@@ -20286,7 +20286,7 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
     len = strlen(tmp_name2);
     escaped = _safe_emalloc(len, 2 as size_t, 1 as size_t) as *mut ::core::ffi::c_char;
     new_len = PQescapeStringConn(pg_link, escaped, tmp_name2, len, &raw mut err);
-    if err != 0 {
+    if php_zend_type_core::value_is_nonzero(err) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -20299,7 +20299,7 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
         smart_str_free(&raw mut querystr);
         return FAILURE;
     }
-    if new_len != 0 {
+    if php_zend_type_core::value_is_nonzero(new_len) {
         smart_str_appendl(&raw mut querystr, escaped, new_len);
     }
     _efree(escaped as *mut ::core::ffi::c_void);
@@ -20310,7 +20310,7 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
     len = strlen(tmp_name);
     escaped = _safe_emalloc(len, 2 as size_t, 1 as size_t) as *mut ::core::ffi::c_char;
     new_len = PQescapeStringConn(pg_link, escaped, tmp_name, len, &raw mut err);
-    if err != 0 {
+    if php_zend_type_core::value_is_nonzero(err) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -20323,7 +20323,7 @@ pub unsafe extern "C" fn php_pgsql_meta_data(
         smart_str_free(&raw mut querystr);
         return FAILURE;
     }
-    if new_len != 0 {
+    if php_zend_type_core::value_is_nonzero(new_len) {
         smart_str_appendl(&raw mut querystr, escaped, new_len);
     }
     _efree(escaped as *mut ::core::ffi::c_void);
@@ -21187,14 +21187,14 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
             }
             new_val.u1.type_info = IS_NULL as uint32_t;
-            if err == 0 && php_zend_type_core::ptr_is_absent(field.is_null()) {
+            if php_zend_type_core::value_is_zero(err) && php_zend_type_core::ptr_is_absent(field.is_null()) {
                 zend_value_error(
                     b"Array of values must be an associative array with string keys\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err == 0
+            if php_zend_type_core::value_is_zero(err)
                 && {
                     def = zend_hash_find(meta.value.arr, field as *mut zend_string)
                         as *mut zval;
@@ -21210,7 +21210,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err == 0
+            if php_zend_type_core::value_is_zero(err)
                 && {
                     type_0 = zend_hash_str_find(
                         (*def).value.arr,
@@ -21229,7 +21229,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err == 0
+            if php_zend_type_core::value_is_zero(err)
                 && {
                     not_null = zend_hash_str_find(
                         (*def).value.arr,
@@ -21248,7 +21248,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err == 0
+            if php_zend_type_core::value_is_zero(err)
                 && {
                     has_default = zend_hash_str_find(
                         (*def).value.arr,
@@ -21267,7 +21267,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err == 0
+            if php_zend_type_core::value_is_zero(err)
                 && {
                     is_enum = zend_hash_str_find(
                         (*def).value.arr,
@@ -21286,7 +21286,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err == 0
+            if php_zend_type_core::value_is_zero(err)
                 && (zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY
                     || zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
                     || zval_get_type(val) as ::core::ffi::c_int == IS_RESOURCE)
@@ -21298,7 +21298,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 );
                 err = 1 as ::core::ffi::c_int;
             }
-            if err != 0 {
+            if php_zend_type_core::value_is_nonzero(err) {
                 break;
             }
             if zend_is_true(is_enum) {
@@ -21485,7 +21485,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             }
                         }
                         IS_LONG => {
-                            if (*val).value.lval != 0 {
+                            if php_zend_type_core::value_is_nonzero((*val).value.lval) {
                                 let mut __z_4: *mut zval = &raw mut new_val;
                                 let mut __s_2: *mut zend_string = zend_string_init(
                                     b"'t'\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21552,7 +21552,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -21582,7 +21582,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null|int|bool, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -21658,7 +21658,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -21688,7 +21688,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type int|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -21786,7 +21786,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -21816,7 +21816,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type %s|int|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -21880,7 +21880,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                                     (*(*val).value.str_0).len,
                                     &raw mut escape_err,
                                 );
-                                if escape_err != 0 {
+                                if php_zend_type_core::value_is_nonzero(escape_err) {
                                     err = 1 as ::core::ffi::c_int;
                                 } else {
                                     let mut __z_22: *mut zval = &raw mut new_val;
@@ -21947,7 +21947,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -21977,8 +21977,8 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
-                        if escape_err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
+                        if php_zend_type_core::value_is_nonzero(escape_err) {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_NOTICE,
@@ -22066,7 +22066,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22096,7 +22096,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type int|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22168,7 +22168,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22198,7 +22198,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         if err == 2 as ::core::ffi::c_int {
                             zend_value_error(
                                 b"%s(): Field \"%s\" must be a valid IPv4 or IPv6 address string, \"%s\" given\0"
@@ -22301,7 +22301,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22331,7 +22331,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22400,7 +22400,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22430,7 +22430,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22499,7 +22499,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22529,7 +22529,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22598,7 +22598,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22628,7 +22628,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22753,7 +22753,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22783,7 +22783,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22852,7 +22852,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err == 0
+                    if php_zend_type_core::value_is_zero(err)
                         && zval_get_type(&raw mut new_val) as ::core::ffi::c_int
                             == IS_STRING
                         && zend_string_equals_cstr(
@@ -22882,7 +22882,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                             err = 1 as ::core::ffi::c_int;
                         }
                     }
-                    if err != 0 {
+                    if php_zend_type_core::value_is_nonzero(err) {
                         zend_type_error(
                             b"%s(): Field \"%s\" must be of type string|null, %s given\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -22906,7 +22906,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
                     err = 1 as ::core::ffi::c_int;
                 }
             }
-            if err != 0 {
+            if php_zend_type_core::value_is_nonzero(err) {
                 zval_ptr_dtor(&raw mut new_val);
                 break;
             } else if !skip_field {
@@ -22945,7 +22945,7 @@ pub unsafe extern "C" fn php_pgsql_convert(
         _count = _count.wrapping_sub(1);
     }
     zval_ptr_dtor(&raw mut meta);
-    if err != 0 {
+    if php_zend_type_core::value_is_nonzero(err) {
         return FAILURE;
     }
     return SUCCESS;
@@ -23563,7 +23563,7 @@ pub unsafe extern "C" fn php_pgsql_insert(
                                                     (*(*val).value.str_0).len,
                                                     &raw mut error,
                                                 );
-                                                if error != 0 {
+                                                if php_zend_type_core::value_is_nonzero(error) {
                                                     php_error_docref(
                                                         ::core::ptr::null::<::core::ffi::c_char>(),
                                                         E_NOTICE,
@@ -23980,7 +23980,7 @@ pub unsafe extern "C" fn zif_pg_insert(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if return_sql != 0 {
+    if php_zend_type_core::value_is_nonzero(return_sql) {
         let mut __z_3: *mut zval = return_value;
         let mut __s: *mut zend_string = sql;
         (*__z_3).value.str_0 = __s as *mut zend_string;
@@ -24075,7 +24075,7 @@ unsafe extern "C" fn build_assignment_string(
             } else {
                 smart_str_append(querystr, fld);
             }
-            if where_cond != 0
+            if php_zend_type_core::value_is_nonzero(where_cond)
                 && (zval_get_type(val) as ::core::ffi::c_int == IS_TRUE
                     || zval_get_type(val) as ::core::ffi::c_int == IS_FALSE
                     || zval_get_type(val) as ::core::ffi::c_int == IS_STRING
@@ -24111,7 +24111,7 @@ unsafe extern "C" fn build_assignment_string(
                             (*(*val).value.str_0).len,
                             &raw mut error,
                         );
-                        if error != 0 {
+                        if php_zend_type_core::value_is_nonzero(error) {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_NOTICE,

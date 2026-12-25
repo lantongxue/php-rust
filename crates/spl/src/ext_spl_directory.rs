@@ -3691,7 +3691,7 @@ unsafe extern "C" fn spl_filesystem_info_set_filename(
     {
         path_len = path_len.wrapping_sub(1);
     }
-    if path_len != 0 {
+    if php_zend_type_core::value_is_nonzero(path_len) {
         path_len = path_len.wrapping_sub(1);
     }
     if php_zend_type_core::ptr_is_present((*intern).path.is_null()) {
@@ -3971,7 +3971,7 @@ unsafe extern "C" fn spl_filesystem_object_get_debug_info(
     );
     if php_zend_type_core::ptr_is_present((*intern).file_name.is_null()) {
         let mut path: *mut zend_string = spl_filesystem_object_get_path(intern);
-        if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+        if php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero((*path).len) && (*path).len < (*(*intern).file_name).len {
             let mut __z_1: *mut zval = &raw mut tmp;
             let mut __s_1: *mut zend_string = zend_string_init(
                 (&raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char)
@@ -4525,7 +4525,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero((*path).len) && (*path).len < (*(*intern).file_name).len {
         let mut path_len: size_t = (*path).len.wrapping_add(1 as size_t);
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -4618,7 +4618,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero((*path).len) && (*path).len < (*(*intern).file_name).len {
         fname = (&raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char)
             .offset((*path).len as isize)
             .offset(1 as ::core::ffi::c_int as isize);
@@ -4760,7 +4760,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
         return;
     }
     path = spl_filesystem_object_get_path(intern);
-    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 && (*path).len < (*(*intern).file_name).len {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero((*path).len) && (*path).len < (*(*intern).file_name).len {
         fname = (&raw mut (*(*intern).file_name).val as *mut ::core::ffi::c_char)
             .offset((*path).len as isize)
             .offset(1 as ::core::ffi::c_int as isize);
@@ -5819,7 +5819,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathInfo(
         return;
     }
     path = spl_filesystem_object_get_pathname(intern);
-    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero((*path).len) {
         let mut dpath: *mut zend_string = zend_string_init(
             &raw mut (*path).val as *mut ::core::ffi::c_char,
             (*path).len,
@@ -6387,7 +6387,7 @@ unsafe extern "C" fn spl_filesystem_dir_get_iterator(
         ::core::ptr::null_mut::<spl_filesystem_iterator>();
     let mut dir_object: *mut spl_filesystem_object =
         ::core::ptr::null_mut::<spl_filesystem_object>();
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -6631,7 +6631,7 @@ unsafe extern "C" fn spl_filesystem_tree_get_iterator(
         ::core::ptr::null_mut::<spl_filesystem_iterator>();
     let mut dir_object: *mut spl_filesystem_object =
         ::core::ptr::null_mut::<spl_filesystem_object>();
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -7016,7 +7016,7 @@ pub unsafe extern "C" fn zim_SplFileObject___construct(
     {
         path_len = path_len.wrapping_sub(1);
     }
-    if path_len != 0 {
+    if php_zend_type_core::value_is_nonzero(path_len) {
         path_len = path_len.wrapping_sub(1);
     }
     (*intern).path = zend_string_init(
@@ -7060,7 +7060,7 @@ pub unsafe extern "C" fn zim_SplTempFileObject___construct(
             strlen(b"php://memory\0" as *const u8 as *const ::core::ffi::c_char),
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-    } else if (*execute_data).This.u2.num_args != 0 {
+    } else if php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args) {
         file_name = zend_strpprintf(
             0 as size_t,
             b"php://temp/maxmemory:%ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8162,7 +8162,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
             str_len = 0 as size_t;
         }
     }
-    if str_len == 0 {
+    if php_zend_type_core::value_is_zero(str_len) {
         let mut __z_1: *mut zval = return_value;
         (*__z_1).value.lval = 0 as zend_long;
         (*__z_1).u1.type_info = IS_LONG as uint32_t;

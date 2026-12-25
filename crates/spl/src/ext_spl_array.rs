@@ -2800,7 +2800,7 @@ unsafe extern "C" fn spl_array_object_new_ex(
         (*intern).ar_flags &= !SPL_ARRAY_CLONE_MASK;
         (*intern).ar_flags |= (*other).ar_flags & SPL_ARRAY_CLONE_MASK;
         (*intern).ce_get_iterator = (*other).ce_get_iterator;
-        if clone_orig != 0 {
+        if php_zend_type_core::value_is_nonzero(clone_orig) {
             if (*other).ar_flags & SPL_ARRAY_IS_SELF != 0 {
                 (*intern).array.u1.type_info = IS_UNDEF as uint32_t;
             } else if instanceof_function(class_type, spl_ce_ArrayObject) {
@@ -2849,7 +2849,7 @@ unsafe extern "C" fn spl_array_object_new_ex(
         parent = (*parent).c2rust_unnamed.parent as *mut zend_class_entry;
         inherited = 1 as ::core::ffi::c_int;
     }
-    if inherited != 0 {
+    if php_zend_type_core::value_is_nonzero(inherited) {
         (*intern).fptr_offset_get = zend_hash_str_find_ptr(
             &raw mut (*class_type).function_table,
             b"offsetget\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3198,7 +3198,7 @@ unsafe extern "C" fn spl_array_read_dimension_ex(
 ) -> *mut zval {
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
     let mut ret: *mut zval = ::core::ptr::null_mut::<zval>();
-    if check_inherited != 0
+    if php_zend_type_core::value_is_nonzero(check_inherited)
         && (php_zend_type_core::ptr_is_present((*intern).fptr_offset_get.is_null())
             || type_0 == BP_VAR_IS && php_zend_type_core::ptr_is_present((*intern).fptr_offset_has.is_null()))
     {
@@ -3232,7 +3232,7 @@ unsafe extern "C" fn spl_array_read_dimension_ex(
         }
     }
     ret = spl_array_get_dimension_ptr(
-        check_inherited != 0,
+        php_zend_type_core::value_is_nonzero(check_inherited),
         intern,
         (*(*object).ce).name,
         offset,
@@ -3348,7 +3348,7 @@ unsafe extern "C" fn spl_array_write_dimension_ex(
         h: 0,
         release_key: false,
     };
-    if check_inherited != 0 && php_zend_type_core::ptr_is_present((*intern).fptr_offset_set.is_null()) {
+    if php_zend_type_core::value_is_nonzero(check_inherited) && php_zend_type_core::ptr_is_present((*intern).fptr_offset_set.is_null()) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3427,7 +3427,7 @@ unsafe extern "C" fn spl_array_unset_dimension_ex(
         h: 0,
         release_key: false,
     };
-    if check_inherited != 0 && php_zend_type_core::ptr_is_present((*intern).fptr_offset_del.is_null()) {
+    if php_zend_type_core::value_is_nonzero(check_inherited) && php_zend_type_core::ptr_is_present((*intern).fptr_offset_del.is_null()) {
         zend_call_method_with_1_params(
             object,
             (*object).ce as *mut zend_class_entry,
@@ -3524,7 +3524,7 @@ unsafe extern "C" fn spl_array_has_dimension_ex(
             return 0 as ::core::ffi::c_int != 0;
         }
         zval_ptr_dtor(&raw mut rv);
-        if check_empty == 0 {
+        if php_zend_type_core::value_is_zero(check_empty) {
             return 1 as ::core::ffi::c_int != 0;
         } else if php_zend_type_core::ptr_is_present((*intern).fptr_offset_get.is_null()) {
             value = spl_array_read_dimension_ex(
@@ -3561,7 +3561,7 @@ unsafe extern "C" fn spl_array_has_dimension_ex(
         if check_empty == 2 as ::core::ffi::c_int {
             return 1 as ::core::ffi::c_int != 0;
         }
-        if check_empty != 0
+        if php_zend_type_core::value_is_nonzero(check_empty)
             && check_inherited as ::core::ffi::c_int != 0
             && php_zend_type_core::ptr_is_present((*intern).fptr_offset_get.is_null())
         {
@@ -3576,7 +3576,7 @@ unsafe extern "C" fn spl_array_has_dimension_ex(
             value = tmp;
         }
     }
-    let mut result: bool = if check_empty != 0 {
+    let mut result: bool = if php_zend_type_core::value_is_nonzero(check_empty) {
         zend_is_true(value) as ::core::ffi::c_int
     } else {
         (zval_get_type(value) as ::core::ffi::c_int != IS_NULL) as ::core::ffi::c_int
@@ -4096,7 +4096,7 @@ unsafe extern "C" fn spl_array_skip_protected(
                         zval_get_type(data) as ::core::ffi::c_int == IS_UNDEF
                     })
                 {
-                    if (*string_key).len == 0
+                    if php_zend_type_core::value_is_zero((*string_key).len)
                         || *(&raw mut (*string_key).val as *mut ::core::ffi::c_char)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as ::core::ffi::c_int
@@ -5694,7 +5694,7 @@ unsafe extern "C" fn spl_array_get_iterator(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).it.funcs = &raw const spl_array_it_funcs;
-    (*iterator).by_ref = by_ref != 0;
+    (*iterator).by_ref = php_zend_type_core::value_is_nonzero(by_ref);
     return &raw mut (*iterator).it;
 }
 #[no_mangle]

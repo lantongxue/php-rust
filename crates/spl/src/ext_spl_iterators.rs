@@ -3646,7 +3646,7 @@ unsafe extern "C" fn spl_recursive_it_rewind_ex(
         return;
     }
     sub_iter = (*(*object).iterators.offset((*object).level as isize)).iterator;
-    while (*object).level != 0 {
+    while php_zend_type_core::value_is_nonzero((*object).level) {
         sub_iter = (*(*object).iterators.offset((*object).level as isize)).iterator;
         zend_iterator_dtor(sub_iter as *mut zend_object_iterator);
         let fresh4 = (*object).level;
@@ -3733,7 +3733,7 @@ unsafe extern "C" fn spl_recursive_it_get_iterator(
     mut zobject: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -4742,7 +4742,7 @@ unsafe extern "C" fn spl_RecursiveIteratorIterator_new_ex(
         ::core::mem::size_of::<spl_recursive_it_object>() as size_t,
         class_type,
     ) as *mut spl_recursive_it_object;
-    if init_prefix != 0 {
+    if php_zend_type_core::value_is_nonzero(init_prefix) {
         (*intern).prefix[0 as ::core::ffi::c_int as usize] = zend_empty_string as *mut zend_string;
         (*intern).prefix[1 as ::core::ffi::c_int as usize] = zend_string_init(
             b"| \0" as *const u8 as *const ::core::ffi::c_char,
@@ -5536,7 +5536,7 @@ unsafe extern "C" fn spl_dual_it_construct(
         }
     }
     (*intern).dit_type = dit_type;
-    if inc_refcount != 0 {
+    if php_zend_type_core::value_is_nonzero(inc_refcount) {
         zval_addref_p(zobject as *mut zval);
     }
     let mut __z_0: *mut zval = &raw mut (*intern).inner.zobject;
@@ -5702,7 +5702,7 @@ unsafe extern "C" fn spl_dual_it_fetch(
 ) -> zend_result {
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     spl_dual_it_free(intern);
-    if check_more == 0
+    if php_zend_type_core::value_is_zero(check_more)
         || spl_dual_it_valid(intern) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         data = (*(*(*intern).inner.iterator).funcs)
@@ -5753,7 +5753,7 @@ unsafe extern "C" fn spl_dual_it_next(
     mut intern: *mut spl_dual_it_object,
     mut do_free: ::core::ffi::c_int,
 ) {
-    if do_free != 0 {
+    if php_zend_type_core::value_is_nonzero(do_free) {
         spl_dual_it_free(intern);
     } else if php_zend_type_core::ptr_is_absent((*intern).inner.iterator.is_null()) {
         zend_throw_error(
