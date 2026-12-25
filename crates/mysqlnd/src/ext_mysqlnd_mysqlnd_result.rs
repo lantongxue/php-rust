@@ -3685,7 +3685,7 @@ unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -3991,7 +3991,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                     &raw mut (*conn).state,
                     (if ret as ::core::ffi::c_uint
                         == PASS as ::core::ffi::c_int as ::core::ffi::c_uint
-                        || is_warning as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+                        || php_zend_type_core::value_is_one(is_warning as ::core::ffi::c_int)
                     {
                         CONN_READY as ::core::ffi::c_int
                     } else {
@@ -4000,7 +4000,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 );
                 let mut _s: enum_mysqlnd_collected_stats = STAT_NON_RSET_QUERY;
                 let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s.is_null())
                     && _s as size_t != (*_p_s).count
                 {
@@ -4010,7 +4010,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 }
                 let mut _s_0: enum_mysqlnd_collected_stats = STAT_NON_RSET_QUERY;
                 let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
                     && _s_0 as size_t != (*_p_s_0).count
                 {
@@ -4052,7 +4052,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 ret = PASS;
                 let mut _s_1: enum_mysqlnd_collected_stats = STAT_NON_RSET_QUERY;
                 let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
                     && _s_1 as size_t != (*_p_s_1).count
                 {
@@ -4062,7 +4062,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 }
                 let mut _s_2: enum_mysqlnd_collected_stats = STAT_NON_RSET_QUERY;
                 let mut _p_s_2: *mut MYSQLND_STATS = (*conn).stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_2.is_null())
                     && _s_2 as size_t != (*_p_s_2).count
                 {
@@ -4082,7 +4082,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 );
                 let mut _s_3: enum_mysqlnd_collected_stats = STAT_RSET_QUERY;
                 let mut _p_s_3: *mut MYSQLND_STATS = mysqlnd_global_stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_3.is_null())
                     && _s_3 as size_t != (*_p_s_3).count
                 {
@@ -4092,7 +4092,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                 }
                 let mut _s_4: enum_mysqlnd_collected_stats = STAT_RSET_QUERY;
                 let mut _p_s_4: *mut MYSQLND_STATS = (*conn).stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_4.is_null())
                     && _s_4 as size_t != (*_p_s_4).count
                 {
@@ -4242,7 +4242,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                             }
                             let mut _s_5: enum_mysqlnd_collected_stats = statistic;
                             let mut _p_s_5: *mut MYSQLND_STATS = mysqlnd_global_stats;
-                            if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                            if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                                 && php_zend_type_core::ptr_is_present(_p_s_5.is_null())
                                 && _s_5 as size_t != (*_p_s_5).count
                             {
@@ -4252,7 +4252,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                             }
                             let mut _s_6: enum_mysqlnd_collected_stats = statistic;
                             let mut _p_s_6: *mut MYSQLND_STATS = (*conn).stats;
-                            if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                            if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                                 && php_zend_type_core::ptr_is_present(_p_s_6.is_null())
                                 && _s_6 as size_t != (*_p_s_6).count
                             {
@@ -4314,7 +4314,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_lengths_pub(
     result: *const MYSQLND_RES_UNBUFFERED,
 ) -> *const size_t {
     return if php_zend_type_core::ptr_is_present((*result).last_row_buffer.ptr.is_null())
-        || (*result).eof_reached as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero((*result).eof_reached as ::core::ffi::c_int)
     {
         (*result).lengths
     } else {
@@ -4399,7 +4399,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
             STAT_ROWS_FETCHED_FROM_CLIENT_NORMAL_UNBUF as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -4412,7 +4412,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
             STAT_ROWS_FETCHED_FROM_CLIENT_NORMAL_UNBUF as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
             && _s_0 as size_t != (*_p_s_0).count
         {
@@ -4623,7 +4623,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_buffered_fetch_row_pub(
             STAT_ROWS_FETCHED_FROM_CLIENT_NORMAL_BUF as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -4810,13 +4810,13 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
         match current_block {
             11459959175219260272 => {
                 let mut _s: enum_mysqlnd_collected_stats =
-                    (if binary_protocol as ::core::ffi::c_int != 0 {
+                    (if php_zend_type_core::value_is_nonzero(binary_protocol as ::core::ffi::c_int) {
                         STAT_ROWS_BUFFERED_FROM_CLIENT_PS as ::core::ffi::c_int
                     } else {
                         STAT_ROWS_BUFFERED_FROM_CLIENT_NORMAL as ::core::ffi::c_int
                     }) as enum_mysqlnd_collected_stats;
                 let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s.is_null())
                     && _s as size_t != (*_p_s).count
                 {
@@ -4826,13 +4826,13 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                     *fresh2 = (*fresh2).wrapping_add(v);
                 }
                 let mut _s_0: enum_mysqlnd_collected_stats =
-                    (if binary_protocol as ::core::ffi::c_int != 0 {
+                    (if php_zend_type_core::value_is_nonzero(binary_protocol as ::core::ffi::c_int) {
                         STAT_ROWS_BUFFERED_FROM_CLIENT_PS as ::core::ffi::c_int
                     } else {
                         STAT_ROWS_BUFFERED_FROM_CLIENT_NORMAL as ::core::ffi::c_int
                     }) as enum_mysqlnd_collected_stats;
                 let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
                     && _s_0 as size_t != (*_p_s_0).count
                 {
@@ -5053,7 +5053,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_skip_result_pub(result: *mut MYSQLND_RE
             STAT_FLUSHED_PS_SETS as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -5068,7 +5068,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_skip_result_pub(result: *mut MYSQLND_RE
             STAT_FLUSHED_PS_SETS as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
             && _s_0 as size_t != (*_p_s_0).count
         {
@@ -5094,7 +5094,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_skip_result_pub(result: *mut MYSQLND_RE
             })
                 as enum_mysqlnd_collected_stats;
             let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats;
-            if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                 && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
                 && _s_1 as size_t != (*_p_s_1).count
             {
@@ -5111,7 +5111,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_skip_result_pub(result: *mut MYSQLND_RE
             })
                 as enum_mysqlnd_collected_stats;
             let mut _p_s_2: *mut MYSQLND_STATS = (*conn).stats;
-            if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                 && php_zend_type_core::ptr_is_present(_p_s_2.is_null())
                 && _s_2 as size_t != (*_p_s_2).count
             {
@@ -5128,13 +5128,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_free_result_pub(
 ) -> enum_func_status {
     DBG_ENTER(b"mysqlnd_res::free_result\0" as *const u8 as *const ::core::ffi::c_char);
     let mut _s: enum_mysqlnd_collected_stats =
-        (if implicit as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+        (if php_zend_type_core::value_is_one(implicit as ::core::ffi::c_int) {
             STAT_FREE_RESULT_IMPLICIT as ::core::ffi::c_int
         } else {
             STAT_FREE_RESULT_EXPLICIT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
@@ -5142,7 +5142,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_free_result_pub(
         *fresh0 = (*fresh0).wrapping_add(1 as uint64_t);
     }
     let mut _s_0: enum_mysqlnd_collected_stats =
-        (if implicit as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+        (if php_zend_type_core::value_is_one(implicit as ::core::ffi::c_int) {
             STAT_FREE_RESULT_IMPLICIT as ::core::ffi::c_int
         } else {
             STAT_FREE_RESULT_EXPLICIT as ::core::ffi::c_int
@@ -5152,7 +5152,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_free_result_pub(
     } else {
         ::core::ptr::null_mut::<MYSQLND_STATS>()
     };
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
@@ -5197,7 +5197,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_buffered_data_seek_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_num_rows_pub(
     result: *const MYSQLND_RES_UNBUFFERED,
 ) -> uint64_t {
-    return if (*result).eof_reached as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero((*result).eof_reached as ::core::ffi::c_int) {
         (*result).row_count
     } else {
         0 as uint64_t
@@ -5342,14 +5342,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_into_pub(
         if flags & MYSQLND_FETCH_NUM as ::core::ffi::c_int as ::core::ffi::c_uint != 0 {
             if !zend_hash_index_add(row_ht, i as zend_ulong, data as *mut zval).is_null() {
                 let mut _pz: *mut zval = data;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
         }
         if flags & MYSQLND_FETCH_ASSOC as ::core::ffi::c_int as ::core::ffi::c_uint != 0 {
             let mut _pz_0: *mut zval = data;
-            if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                 zval_addref_p(_pz_0 as *mut zval);
             }
             if (*(*meta).fields.offset(i as isize)).is_numeric as ::core::ffi::c_int == FALSE {
@@ -5385,7 +5385,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_row_c_pub(
         &raw mut fetched_anything,
     ) as ::core::ffi::c_uint
         == PASS as ::core::ffi::c_int as ::core::ffi::c_uint
-        && fetched_anything as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(fetched_anything as ::core::ffi::c_int)
     {
         let mut field_count: ::core::ffi::c_uint = (*result).field_count;
         ret = mysqlnd_allocator

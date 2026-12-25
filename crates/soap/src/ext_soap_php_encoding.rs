@@ -2228,7 +2228,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
@@ -2334,7 +2334,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2343,7 +2343,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2666,7 +2666,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2905,7 +2905,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 num_idx = _idx;
@@ -2935,7 +2935,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 num_idx = (*_p).h;
@@ -2957,7 +2957,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -5532,7 +5532,7 @@ unsafe extern "C" fn find_encoder_by_type_name(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 enc = (*_z).value.ptr as encodePtr;
@@ -5713,7 +5713,7 @@ unsafe extern "C" fn soap_check_xml_ref(
 unsafe extern "C" fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
     if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
         let mut _pz: *mut zval = data;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
         zend_hash_index_update(
@@ -5895,7 +5895,7 @@ unsafe extern "C" fn master_to_xml_int(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     type_name = (*_p).key as *mut zend_string;
@@ -7617,7 +7617,7 @@ unsafe extern "C" fn set_zval_property(
         val,
     );
     let mut _pz: *mut zval = val;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_delref_p(_pz as *mut zval);
     }
 }
@@ -8081,7 +8081,7 @@ unsafe extern "C" fn model_to_zval_object(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     tmp = (*_z).value.ptr as sdlContentModelPtr;
@@ -8402,7 +8402,7 @@ unsafe extern "C" fn to_zval_object_ex(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     attr = (*_z).value.ptr as sdlAttributePtr;
@@ -8676,7 +8676,7 @@ unsafe extern "C" fn model_to_xml_object(
                 if ((*model).max_occurs == -(1 as ::core::ffi::c_int)
                     || (*model).max_occurs > 1 as ::core::ffi::c_int)
                     && zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY
-                    && zend_array_is_list((*data).value.arr) as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(zend_array_is_list((*data).value.arr) as ::core::ffi::c_int)
                 {
                     let mut ht: *mut HashTable = (*data).value.arr as *mut HashTable;
                     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -8705,7 +8705,7 @@ unsafe extern "C" fn model_to_xml_object(
                                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                             }
                             if zval_get_type(val) as ::core::ffi::c_int == IS_NULL
-                                && (*(*model).u.element).nillable as ::core::ffi::c_int != 0
+                                && php_zend_type_core::value_is_nonzero((*(*model).u.element).nillable as ::core::ffi::c_int)
                             {
                                 property = xmlNewDocNode(
                                     (*node).doc as xmlDocPtr,
@@ -8759,7 +8759,7 @@ unsafe extern "C" fn model_to_xml_object(
                     }
                 } else {
                     if zval_get_type(data) as ::core::ffi::c_int == IS_NULL
-                        && (*(*model).u.element).nillable as ::core::ffi::c_int != 0
+                        && php_zend_type_core::value_is_nonzero((*(*model).u.element).nillable as ::core::ffi::c_int)
                     {
                         property = xmlNewDocNode(
                             (*node).doc as xmlDocPtr,
@@ -8810,7 +8810,7 @@ unsafe extern "C" fn model_to_xml_object(
                 }
                 return 1 as ::core::ffi::c_int;
             } else if php_zend_type_core::value_is_nonzero(strict)
-                && (*(*model).u.element).nillable as ::core::ffi::c_int != 0
+                && php_zend_type_core::value_is_nonzero((*(*model).u.element).nillable as ::core::ffi::c_int)
                 && (*model).min_occurs > 0 as ::core::ffi::c_int
             {
                 property = xmlNewDocNode(
@@ -8867,7 +8867,7 @@ unsafe extern "C" fn model_to_xml_object(
                 if ((*model).max_occurs == -(1 as ::core::ffi::c_int)
                     || (*model).max_occurs > 1 as ::core::ffi::c_int)
                     && zval_get_type(data_0) as ::core::ffi::c_int == IS_ARRAY
-                    && zend_array_is_list((*data_0).value.arr) as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(zend_array_is_list((*data_0).value.arr) as ::core::ffi::c_int)
                 {
                     let mut ht_0: *mut HashTable = (*data_0).value.arr as *mut HashTable;
                     let mut val_0: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -9223,7 +9223,7 @@ unsafe extern "C" fn to_xml_object(
         if php_zend_type_core::ptr_is_present(prop.is_null()) {
             let mut array_el: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
             if zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY
-                && zend_array_is_list((*data).value.arr) as ::core::ffi::c_int != 0
+                && php_zend_type_core::value_is_nonzero(zend_array_is_list((*data).value.arr) as ::core::ffi::c_int)
                 && php_zend_type_core::ptr_is_absent((*sdlType).attributes.is_null()) && php_zend_type_core::ptr_is_present((*sdlType).model.is_null())
                 && {
                     array_el = model_array_element((*sdlType).model);
@@ -9259,7 +9259,7 @@ unsafe extern "C" fn to_xml_object(
                             val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                         }
                         if zval_get_type(val) as ::core::ffi::c_int == IS_NULL
-                            && (*array_el).nillable as ::core::ffi::c_int != 0
+                            && php_zend_type_core::value_is_nonzero((*array_el).nillable as ::core::ffi::c_int)
                         {
                             property = xmlNewDocNode(
                                 (*parent).doc as xmlDocPtr,
@@ -9752,7 +9752,7 @@ unsafe extern "C" fn add_xml_array_elements(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 zdata = _z;
@@ -11719,7 +11719,7 @@ unsafe extern "C" fn to_xml_map(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 int_val = __h;
@@ -12505,7 +12505,7 @@ unsafe extern "C" fn to_xml_list(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if (php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize)
@@ -12554,7 +12554,7 @@ unsafe extern "C" fn to_xml_list(
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 tmp = _z_0;
@@ -12841,7 +12841,7 @@ unsafe extern "C" fn to_xml_any(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 name = __key;
@@ -13421,7 +13421,7 @@ unsafe extern "C" fn get_array_type(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             tmp = _z;

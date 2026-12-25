@@ -1008,7 +1008,7 @@ pub unsafe extern "C" fn mysqlnd_stats_init(
         ::core::mem::size_of::<uint64_t>() as size_t,
         ::core::mem::size_of::<MYSQLND_STATS>() as size_t,
     );
-    *stats = (if persistent as ::core::ffi::c_int != 0 {
+    *stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(1 as size_t, size)
     } else {
         _ecalloc(1 as size_t, size)
@@ -1017,7 +1017,7 @@ pub unsafe extern "C" fn mysqlnd_stats_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
-    if persistent as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         free(stats as *mut ::core::ffi::c_void);
     } else {
         _efree(stats as *mut ::core::ffi::c_void);

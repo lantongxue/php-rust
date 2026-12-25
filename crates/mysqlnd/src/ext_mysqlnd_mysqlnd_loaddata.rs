@@ -3626,9 +3626,9 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
             prerequisities_ok = php_zend_type_core::value_is_nonzero(FALSE);
         }
     }
-    if prerequisities_ok as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(prerequisities_ok as ::core::ffi::c_int)
         && !is_local_infile_enabled
-        && is_local_infile_dir_set as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(is_local_infile_dir_set as ::core::ffi::c_int)
     {
         if php_check_specific_open_basedir(local_infile_directory, filename)
             == -(1 as ::core::ffi::c_int)

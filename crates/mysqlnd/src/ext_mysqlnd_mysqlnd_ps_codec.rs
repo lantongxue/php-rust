@@ -3391,7 +3391,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -3402,7 +3402,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -3436,7 +3436,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3610,7 +3610,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
         let mut uval: uint64_t = 0 as uint64_t;
         match byte_count {
             8 => {
-                uval = if is_bit as ::core::ffi::c_int != 0 {
+                uval = if php_zend_type_core::value_is_nonzero(is_bit as ::core::ffi::c_int) {
                     ((*(*row as *mut ::core::ffi::c_uchar).offset(7 as ::core::ffi::c_int as isize)
                         as uint32_t)
                         .wrapping_add(
@@ -3790,7 +3790,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
                     );
             }
             4 => {
-                uval = if is_bit as ::core::ffi::c_int != 0 {
+                uval = if php_zend_type_core::value_is_nonzero(is_bit as ::core::ffi::c_int) {
                     (*(*row as *mut ::core::ffi::c_uchar).offset(3 as ::core::ffi::c_int as isize)
                         as uint32_t)
                         .wrapping_add(
@@ -3828,7 +3828,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
                 };
             }
             3 => {
-                uval = if is_bit as ::core::ffi::c_int != 0 {
+                uval = if php_zend_type_core::value_is_nonzero(is_bit as ::core::ffi::c_int) {
                     (*(*row as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize)
                         as uint32_t)
                         .wrapping_add(
@@ -3856,7 +3856,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
                 };
             }
             2 => {
-                uval = if is_bit as ::core::ffi::c_int != 0 {
+                uval = if php_zend_type_core::value_is_nonzero(is_bit as ::core::ffi::c_int) {
                     (*(*row as *mut ::core::ffi::c_uchar).offset(1 as ::core::ffi::c_int as isize)
                         as uint16_t as ::core::ffi::c_int
                         + ((*(*row as *mut ::core::ffi::c_uchar)
@@ -4208,7 +4208,7 @@ unsafe extern "C" fn ps_fetch_time(
         let mut __s: *mut zend_string = zend_strpprintf(
             0 as size_t,
             b"%s%02u:%02u:%02u.%0*u\0" as *const u8 as *const ::core::ffi::c_char,
-            if t.neg as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(t.neg as ::core::ffi::c_int) {
                 b"-\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -4236,7 +4236,7 @@ unsafe extern "C" fn ps_fetch_time(
         let mut __s_0: *mut zend_string = zend_strpprintf(
             0 as size_t,
             b"%s%02u:%02u:%02u\0" as *const u8 as *const ::core::ffi::c_char,
-            if t.neg as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(t.neg as ::core::ffi::c_int) {
                 b"-\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char

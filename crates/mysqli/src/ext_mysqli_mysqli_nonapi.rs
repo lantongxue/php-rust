@@ -3651,7 +3651,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_ptr_stack_pop(
@@ -3667,7 +3667,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3676,7 +3676,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -4003,7 +4003,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4046,7 +4046,7 @@ unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persist
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -4075,7 +4075,7 @@ unsafe extern "C" fn php_mysqli_set_error(
     if php_zend_type_core::ptr_is_present(mysqli_globals.error_msg.is_null()) {
         _efree(mysqli_globals.error_msg as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present(mysql_err.is_null()) && *mysql_err as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(mysql_err.is_null()) && php_zend_type_core::value_is_nonzero(*mysql_err as ::core::ffi::c_int) {
         mysqli_globals.error_msg = _estrdup(mysql_err);
     } else {
         mysqli_globals.error_msg = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4135,7 +4135,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
             mysqlnd_get_client_version(),
         );
     }
-    if in_ctor as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
+    if php_zend_type_core::value_is_nonzero(in_ctor as ::core::ffi::c_int) && php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
         if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -4183,7 +4183,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
         {
             return;
         }
-        if (in_ctor as ::core::ffi::c_int != 0
+        if (php_zend_type_core::value_is_nonzero(in_ctor as ::core::ffi::c_int)
             && !(*php_mysqli_fetch_object((*object).value.obj as *mut zend_object))
                 .ptr
                 .is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -4515,7 +4515,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
                     mysqli_globals.num_links,
                 );
                 current_block = 15733362885772729678;
-            } else if persistent as ::core::ffi::c_int != 0
+            } else if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int)
                 && mysqli_globals.max_persistent != -(1 as ::core::ffi::c_int) as zend_long
                 && mysqli_globals.num_active_persistent + mysqli_globals.num_inactive_persistent
                     >= mysqli_globals.max_persistent
@@ -4680,7 +4680,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
                         (*mysql).hash_key = ::core::ptr::null_mut::<zend_string>();
                         (*mysql).persistent = false_0 != 0;
                     }
-                    if !is_real_connect && self_alloced as ::core::ffi::c_int != 0 {
+                    if !is_real_connect && php_zend_type_core::value_is_nonzero(self_alloced as ::core::ffi::c_int) {
                         _efree(mysql as *mut ::core::ffi::c_void);
                     }
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -4698,8 +4698,8 @@ pub unsafe extern "C" fn mysqli_common_connect(
         (*mysqli_resource).ptr = mysql as *mut ::core::ffi::c_void;
     }
     (*mysqli_resource).status = MYSQLI_STATUS_VALID;
-    if persistent as ::core::ffi::c_int != 0
-        && (new_connection as ::core::ffi::c_int != 0 || is_real_connect as ::core::ffi::c_int != 0)
+    if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int)
+        && (new_connection as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(is_real_connect as ::core::ffi::c_int))
     {
         mysqli_globals.num_active_persistent += 1;
     }
@@ -5712,7 +5712,7 @@ unsafe extern "C" fn mysqlnd_zval_array_to_mysqlnd_array(
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -5800,7 +5800,7 @@ unsafe extern "C" fn mysqlnd_zval_array_from_mysqlnd_array(
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -5883,7 +5883,7 @@ unsafe extern "C" fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {

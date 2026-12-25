@@ -1684,7 +1684,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_open_pub(
     }
     (*self_0).stream = _php_stream_open_wrapper_ex(
         (*self_0).file_name,
-        if reopen as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+        if php_zend_type_core::value_is_one(reopen as ::core::ffi::c_int)
             || (*self_0).flags & 64 as ::core::ffi::c_uint != 0
         {
             b"ab\0" as *const u8 as *const ::core::ffi::c_char
@@ -2279,7 +2279,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
                         ::core::mem::size_of::<st_mysqlnd_dbg_function_profile>() as size_t,
                     );
                 }
-                if zend_stack_count(&raw mut (*self_0).call_time_stack) as uint32_t != 0 {
+                if php_zend_type_core::value_is_nonzero(zend_stack_count(&raw mut (*self_0).call_time_stack) as uint32_t) {
                     let mut parent_non_own_time: uint64_t = 0 as uint64_t;
                     parent_non_own_time_ptr =
                         zend_stack_top(&raw mut (*self_0).call_time_stack) as *mut uint64_t;
@@ -2333,7 +2333,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {

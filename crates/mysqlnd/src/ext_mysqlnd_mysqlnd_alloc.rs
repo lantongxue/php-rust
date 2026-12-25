@@ -1641,7 +1641,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_emalloc_name as *const ::core::ffi::c_char);
     ret = if 0 != 0 {
-        if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1653,7 +1653,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 8 as size_t
         {
             _emalloc_8()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1665,7 +1665,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 16 as size_t
         {
             _emalloc_16()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1677,7 +1677,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 24 as size_t
         {
             _emalloc_24()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1689,7 +1689,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 32 as size_t
         {
             _emalloc_32()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1701,7 +1701,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 40 as size_t
         {
             _emalloc_40()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1713,7 +1713,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 48 as size_t
         {
             _emalloc_48()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1725,7 +1725,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 56 as size_t
         {
             _emalloc_56()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1737,7 +1737,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 64 as size_t
         {
             _emalloc_64()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1749,7 +1749,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 80 as size_t
         {
             _emalloc_80()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1761,7 +1761,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 96 as size_t
         {
             _emalloc_96()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1773,7 +1773,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 112 as size_t
         {
             _emalloc_112()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1785,7 +1785,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 128 as size_t
         {
             _emalloc_128()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1797,7 +1797,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 160 as size_t
         {
             _emalloc_160()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1809,7 +1809,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 192 as size_t
         {
             _emalloc_192()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1821,7 +1821,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 224 as size_t
         {
             _emalloc_224()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1833,7 +1833,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 256 as size_t
         {
             _emalloc_256()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1845,7 +1845,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 320 as size_t
         {
             _emalloc_320()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1857,7 +1857,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 384 as size_t
         {
             _emalloc_384()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1869,7 +1869,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 448 as size_t
         {
             _emalloc_448()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1881,7 +1881,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 512 as size_t
         {
             _emalloc_512()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1893,7 +1893,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 640 as size_t
         {
             _emalloc_640()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1905,7 +1905,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 768 as size_t
         {
             _emalloc_768()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1917,7 +1917,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 896 as size_t
         {
             _emalloc_896()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 1024 as size_t
         {
             _emalloc_1024()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1941,7 +1941,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 1280 as size_t
         {
             _emalloc_1280()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1953,7 +1953,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 1536 as size_t
         {
             _emalloc_1536()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1965,7 +1965,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 1792 as size_t
         {
             _emalloc_1792()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1977,7 +1977,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 2048 as size_t
         {
             _emalloc_2048()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -1989,7 +1989,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 2560 as size_t
         {
             _emalloc_2560()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2001,7 +2001,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         }) <= 3072 as size_t
         {
             _emalloc_3072()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
             size
         }) <= ZEND_MM_MAX_LARGE_SIZE
         {
-            _emalloc_large(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_large(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
                 size
             })
         } else {
-            _emalloc_huge(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_huge(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2035,7 +2035,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
             })
         }
     } else {
-        _emalloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        _emalloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2054,7 +2054,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
     if collect_memory_statistics {
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_EMALLOC_COUNT;
@@ -2071,7 +2071,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
             }
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (ret as *mut ::core::ffi::c_char).offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2090,8 +2090,8 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pemalloc_name as *const ::core::ffi::c_char);
-    ret = if persistent as ::core::ffi::c_int != 0 {
-        __zend_malloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+    ret = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+        __zend_malloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2102,7 +2102,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
             size
         })
     } else if 0 != 0 {
-        if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2114,7 +2114,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 8 as size_t
         {
             _emalloc_8()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2126,7 +2126,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 16 as size_t
         {
             _emalloc_16()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2138,7 +2138,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 24 as size_t
         {
             _emalloc_24()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 32 as size_t
         {
             _emalloc_32()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2162,7 +2162,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 40 as size_t
         {
             _emalloc_40()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2174,7 +2174,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 48 as size_t
         {
             _emalloc_48()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2186,7 +2186,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 56 as size_t
         {
             _emalloc_56()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2198,7 +2198,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 64 as size_t
         {
             _emalloc_64()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2210,7 +2210,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 80 as size_t
         {
             _emalloc_80()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2222,7 +2222,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 96 as size_t
         {
             _emalloc_96()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2234,7 +2234,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 112 as size_t
         {
             _emalloc_112()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2246,7 +2246,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 128 as size_t
         {
             _emalloc_128()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2258,7 +2258,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 160 as size_t
         {
             _emalloc_160()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2270,7 +2270,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 192 as size_t
         {
             _emalloc_192()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2282,7 +2282,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 224 as size_t
         {
             _emalloc_224()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2294,7 +2294,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 256 as size_t
         {
             _emalloc_256()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2306,7 +2306,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 320 as size_t
         {
             _emalloc_320()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2318,7 +2318,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 384 as size_t
         {
             _emalloc_384()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 448 as size_t
         {
             _emalloc_448()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2342,7 +2342,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 512 as size_t
         {
             _emalloc_512()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2354,7 +2354,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 640 as size_t
         {
             _emalloc_640()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2366,7 +2366,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 768 as size_t
         {
             _emalloc_768()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2378,7 +2378,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 896 as size_t
         {
             _emalloc_896()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 1024 as size_t
         {
             _emalloc_1024()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2402,7 +2402,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 1280 as size_t
         {
             _emalloc_1280()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2414,7 +2414,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 1536 as size_t
         {
             _emalloc_1536()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2426,7 +2426,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 1792 as size_t
         {
             _emalloc_1792()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2438,7 +2438,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 2048 as size_t
         {
             _emalloc_2048()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2450,7 +2450,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 2560 as size_t
         {
             _emalloc_2560()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2462,7 +2462,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         }) <= 3072 as size_t
         {
             _emalloc_3072()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2473,7 +2473,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
             size
         }) <= ZEND_MM_MAX_LARGE_SIZE
         {
-            _emalloc_large(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_large(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2484,7 +2484,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
                 size
             })
         } else {
-            _emalloc_huge(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_huge(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2496,7 +2496,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
             })
         }
     } else {
-        _emalloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        _emalloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2514,19 +2514,19 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         persistent as ::core::ffi::c_int,
     );
     if collect_memory_statistics {
-        let mut s1: mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut s1: mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_MALLOC_COUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_EMALLOC_COUNT as ::core::ffi::c_int
         }) as mysqlnd_collected_stats;
-        let mut s2: mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut s2: mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_MALLOC_AMOUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_EMALLOC_AMOUNT as ::core::ffi::c_int
         }) as mysqlnd_collected_stats;
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = s1 as enum_mysqlnd_collected_stats;
@@ -2543,7 +2543,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
             }
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (ret as *mut ::core::ffi::c_char).offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2568,7 +2568,7 @@ unsafe extern "C" fn _mysqlnd_ecalloc(
     );
     ret = _ecalloc(
         nmemb as size_t,
-        if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2591,7 +2591,7 @@ unsafe extern "C" fn _mysqlnd_ecalloc(
     if collect_memory_statistics {
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_ECALLOC_COUNT;
@@ -2608,7 +2608,7 @@ unsafe extern "C" fn _mysqlnd_ecalloc(
             }
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (ret as *mut ::core::ffi::c_char).offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2628,10 +2628,10 @@ unsafe extern "C" fn _mysqlnd_pecalloc(
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pecalloc_name as *const ::core::ffi::c_char);
-    ret = if persistent as ::core::ffi::c_int != 0 {
+    ret = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(
             nmemb as size_t,
-            if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2645,7 +2645,7 @@ unsafe extern "C" fn _mysqlnd_pecalloc(
     } else {
         _ecalloc(
             nmemb as size_t,
-            if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2663,19 +2663,19 @@ unsafe extern "C" fn _mysqlnd_pecalloc(
         ret,
     );
     if collect_memory_statistics {
-        let mut s1: mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut s1: mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_CALLOC_COUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_ECALLOC_COUNT as ::core::ffi::c_int
         }) as mysqlnd_collected_stats;
-        let mut s2: mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut s2: mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_CALLOC_AMOUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_ECALLOC_AMOUNT as ::core::ffi::c_int
         }) as mysqlnd_collected_stats;
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = s1 as enum_mysqlnd_collected_stats;
@@ -2692,7 +2692,7 @@ unsafe extern "C" fn _mysqlnd_pecalloc(
             }
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (ret as *mut ::core::ffi::c_char).offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2710,7 +2710,7 @@ unsafe extern "C" fn _mysqlnd_erealloc(
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
-    let mut old_size: size_t = if collect_memory_statistics as ::core::ffi::c_int != 0
+    let mut old_size: size_t = if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(ptr.is_null())
     {
         *((ptr as *mut ::core::ffi::c_char)
@@ -2726,7 +2726,7 @@ unsafe extern "C" fn _mysqlnd_erealloc(
         new_size,
     );
     ret = _erealloc(
-        if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptr.is_null()) {
+        if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptr.is_null()) {
             (ptr as *mut ::core::ffi::c_char).offset(
                 -(((::core::mem::size_of::<size_t>() as usize)
                     .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2737,7 +2737,7 @@ unsafe extern "C" fn _mysqlnd_erealloc(
         } else {
             ptr
         },
-        if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             new_size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2755,7 +2755,7 @@ unsafe extern "C" fn _mysqlnd_erealloc(
     if collect_memory_statistics {
         *(ret as *mut size_t) = new_size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = new_size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_EREALLOC_COUNT;
@@ -2772,7 +2772,7 @@ unsafe extern "C" fn _mysqlnd_erealloc(
             }
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (ret as *mut ::core::ffi::c_char).offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2791,7 +2791,7 @@ unsafe extern "C" fn _mysqlnd_perealloc(
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
-    let mut old_size: size_t = if collect_memory_statistics as ::core::ffi::c_int != 0
+    let mut old_size: size_t = if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(ptr.is_null())
     {
         *((ptr as *mut ::core::ffi::c_char)
@@ -2808,9 +2808,9 @@ unsafe extern "C" fn _mysqlnd_perealloc(
         new_size,
         persistent as ::core::ffi::c_int,
     );
-    ret = if persistent as ::core::ffi::c_int != 0 {
+    ret = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_realloc(
-            if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptr.is_null()) {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptr.is_null()) {
                 (ptr as *mut ::core::ffi::c_char).offset(
                     -(((::core::mem::size_of::<size_t>() as usize)
                         .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2821,7 +2821,7 @@ unsafe extern "C" fn _mysqlnd_perealloc(
             } else {
                 ptr
             },
-            if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 new_size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2834,7 +2834,7 @@ unsafe extern "C" fn _mysqlnd_perealloc(
         )
     } else {
         _erealloc(
-            if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptr.is_null()) {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptr.is_null()) {
                 (ptr as *mut ::core::ffi::c_char).offset(
                     -(((::core::mem::size_of::<size_t>() as usize)
                         .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn _mysqlnd_perealloc(
             } else {
                 ptr
             },
-            if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 new_size.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -2862,19 +2862,19 @@ unsafe extern "C" fn _mysqlnd_perealloc(
         ret as *mut ::core::ffi::c_char,
     );
     if collect_memory_statistics {
-        let mut s1: mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut s1: mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_REALLOC_COUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_EREALLOC_COUNT as ::core::ffi::c_int
         }) as mysqlnd_collected_stats;
-        let mut s2: mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut s2: mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_REALLOC_AMOUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_EREALLOC_AMOUNT as ::core::ffi::c_int
         }) as mysqlnd_collected_stats;
         *(ret as *mut size_t) = new_size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = new_size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = s1 as enum_mysqlnd_collected_stats;
@@ -2891,7 +2891,7 @@ unsafe extern "C" fn _mysqlnd_perealloc(
             }
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (ret as *mut ::core::ffi::c_char).offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2921,7 +2921,7 @@ unsafe extern "C" fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
             );
         }
         _efree(
-            if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptr.is_null()) {
+            if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptr.is_null()) {
                 (ptr as *mut ::core::ffi::c_char).offset(
                     -(((::core::mem::size_of::<size_t>() as usize)
                         .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2936,7 +2936,7 @@ unsafe extern "C" fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
     }
     if collect_memory_statistics {
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = free_amount as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_EFREE_COUNT;
@@ -2975,9 +2975,9 @@ unsafe extern "C" fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut pers
                 free_amount,
             );
         }
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(
-                if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptr.is_null()) {
+                if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptr.is_null()) {
                     (ptr as *mut ::core::ffi::c_char).offset(
                         -(((::core::mem::size_of::<size_t>() as usize)
                             .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2991,7 +2991,7 @@ unsafe extern "C" fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut pers
             );
         } else {
             _efree(
-                if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ptr.is_null()) {
+                if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ptr.is_null()) {
                     (ptr as *mut ::core::ffi::c_char).offset(
                         -(((::core::mem::size_of::<size_t>() as usize)
                             .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -3007,16 +3007,16 @@ unsafe extern "C" fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut pers
     }
     if collect_memory_statistics {
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = free_amount as uint64_t;
-            let mut _s1: enum_mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+            let mut _s1: enum_mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 STAT_MEM_FREE_COUNT as ::core::ffi::c_int
             } else {
                 STAT_MEM_EFREE_COUNT as ::core::ffi::c_int
             })
                 as enum_mysqlnd_collected_stats;
-            let mut _s2: enum_mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+            let mut _s2: enum_mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 STAT_MEM_FREE_AMOUNT as ::core::ffi::c_int
             } else {
                 STAT_MEM_EFREE_AMOUNT as ::core::ffi::c_int
@@ -3044,8 +3044,8 @@ unsafe extern "C" fn _mysqlnd_pememdup(
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pememdup_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(b"ptr=%p\0" as *const u8 as *const ::core::ffi::c_char, ptr);
-    ret = (if persistent as ::core::ffi::c_int != 0 {
-        __zend_malloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+    ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+        __zend_malloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3056,7 +3056,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
             length.wrapping_add(1 as size_t)
         })
     } else if 0 != 0 {
-        if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3068,7 +3068,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 8 as size_t
         {
             _emalloc_8()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3080,7 +3080,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 16 as size_t
         {
             _emalloc_16()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3092,7 +3092,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 24 as size_t
         {
             _emalloc_24()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3104,7 +3104,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 32 as size_t
         {
             _emalloc_32()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3116,7 +3116,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 40 as size_t
         {
             _emalloc_40()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3128,7 +3128,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 48 as size_t
         {
             _emalloc_48()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3140,7 +3140,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 56 as size_t
         {
             _emalloc_56()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3152,7 +3152,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 64 as size_t
         {
             _emalloc_64()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3164,7 +3164,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 80 as size_t
         {
             _emalloc_80()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 96 as size_t
         {
             _emalloc_96()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3188,7 +3188,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 112 as size_t
         {
             _emalloc_112()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3200,7 +3200,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 128 as size_t
         {
             _emalloc_128()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3212,7 +3212,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 160 as size_t
         {
             _emalloc_160()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3224,7 +3224,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 192 as size_t
         {
             _emalloc_192()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3236,7 +3236,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 224 as size_t
         {
             _emalloc_224()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 256 as size_t
         {
             _emalloc_256()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3260,7 +3260,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 320 as size_t
         {
             _emalloc_320()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3272,7 +3272,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 384 as size_t
         {
             _emalloc_384()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3284,7 +3284,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 448 as size_t
         {
             _emalloc_448()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3296,7 +3296,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 512 as size_t
         {
             _emalloc_512()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3308,7 +3308,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 640 as size_t
         {
             _emalloc_640()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3320,7 +3320,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 768 as size_t
         {
             _emalloc_768()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3332,7 +3332,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 896 as size_t
         {
             _emalloc_896()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3344,7 +3344,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 1024 as size_t
         {
             _emalloc_1024()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3356,7 +3356,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 1280 as size_t
         {
             _emalloc_1280()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3368,7 +3368,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 1536 as size_t
         {
             _emalloc_1536()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3380,7 +3380,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 1792 as size_t
         {
             _emalloc_1792()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3392,7 +3392,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 2048 as size_t
         {
             _emalloc_2048()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3404,7 +3404,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 2560 as size_t
         {
             _emalloc_2560()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3416,7 +3416,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         }) <= 3072 as size_t
         {
             _emalloc_3072()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3427,7 +3427,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
             length.wrapping_add(1 as size_t)
         }) <= ZEND_MM_MAX_LARGE_SIZE
         {
-            _emalloc_large(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_large(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 length.wrapping_add(1 as size_t).wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3438,7 +3438,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
                 length.wrapping_add(1 as size_t)
             })
         } else {
-            _emalloc_huge(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_huge(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 length.wrapping_add(1 as size_t).wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3450,7 +3450,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
             })
         }
     } else {
-        _emalloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        _emalloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3462,7 +3462,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         })
     }) as *mut ::core::ffi::c_char;
     let mut dest: *mut ::core::ffi::c_char =
-        if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+        if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
             ret.offset(EXTRA_SIZE as isize)
         } else {
             ret
@@ -3474,13 +3474,13 @@ unsafe extern "C" fn _mysqlnd_pememdup(
     );
     if collect_memory_statistics {
         *(ret as *mut size_t) = length;
-        let mut _s: enum_mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut _s: enum_mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_DUP_COUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_EDUP_COUNT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -3488,7 +3488,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
             *fresh6 = (*fresh6).wrapping_add(1 as uint64_t);
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         ret.offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -3509,8 +3509,8 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pestrndup_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(b"ptr=%p\0" as *const u8 as *const ::core::ffi::c_char, ptr);
-    ret = (if persistent as ::core::ffi::c_int != 0 {
-        __zend_malloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+    ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+        __zend_malloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3521,7 +3521,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
             length.wrapping_add(1 as size_t)
         })
     } else if 0 != 0 {
-        if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3533,7 +3533,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 8 as size_t
         {
             _emalloc_8()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3545,7 +3545,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 16 as size_t
         {
             _emalloc_16()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3557,7 +3557,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 24 as size_t
         {
             _emalloc_24()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3569,7 +3569,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 32 as size_t
         {
             _emalloc_32()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3581,7 +3581,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 40 as size_t
         {
             _emalloc_40()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3593,7 +3593,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 48 as size_t
         {
             _emalloc_48()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3605,7 +3605,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 56 as size_t
         {
             _emalloc_56()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3617,7 +3617,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 64 as size_t
         {
             _emalloc_64()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3629,7 +3629,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 80 as size_t
         {
             _emalloc_80()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3641,7 +3641,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 96 as size_t
         {
             _emalloc_96()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3653,7 +3653,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 112 as size_t
         {
             _emalloc_112()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3665,7 +3665,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 128 as size_t
         {
             _emalloc_128()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3677,7 +3677,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 160 as size_t
         {
             _emalloc_160()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3689,7 +3689,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 192 as size_t
         {
             _emalloc_192()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3701,7 +3701,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 224 as size_t
         {
             _emalloc_224()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 256 as size_t
         {
             _emalloc_256()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3725,7 +3725,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 320 as size_t
         {
             _emalloc_320()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3737,7 +3737,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 384 as size_t
         {
             _emalloc_384()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3749,7 +3749,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 448 as size_t
         {
             _emalloc_448()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3761,7 +3761,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 512 as size_t
         {
             _emalloc_512()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3773,7 +3773,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 640 as size_t
         {
             _emalloc_640()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3785,7 +3785,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 768 as size_t
         {
             _emalloc_768()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3797,7 +3797,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 896 as size_t
         {
             _emalloc_896()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 1024 as size_t
         {
             _emalloc_1024()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3821,7 +3821,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 1280 as size_t
         {
             _emalloc_1280()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3833,7 +3833,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 1536 as size_t
         {
             _emalloc_1536()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3845,7 +3845,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 1792 as size_t
         {
             _emalloc_1792()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3857,7 +3857,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 2048 as size_t
         {
             _emalloc_2048()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3869,7 +3869,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 2560 as size_t
         {
             _emalloc_2560()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3881,7 +3881,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         }) <= 3072 as size_t
         {
             _emalloc_3072()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3892,7 +3892,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
             length.wrapping_add(1 as size_t)
         }) <= ZEND_MM_MAX_LARGE_SIZE
         {
-            _emalloc_large(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_large(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 length.wrapping_add(1 as size_t).wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3903,7 +3903,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
                 length.wrapping_add(1 as size_t)
             })
         } else {
-            _emalloc_huge(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_huge(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 length.wrapping_add(1 as size_t).wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3915,7 +3915,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
             })
         }
     } else {
-        _emalloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        _emalloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -3929,12 +3929,12 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
     let mut l: size_t = length;
     let mut p: *mut ::core::ffi::c_char = ptr as *mut ::core::ffi::c_char;
     let mut dest: *mut ::core::ffi::c_char =
-        if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+        if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
             ret.offset(EXTRA_SIZE as isize)
         } else {
             ret
         };
-    while *p as ::core::ffi::c_int != 0 && {
+    while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int) && {
         let fresh2 = l;
         l = l.wrapping_sub(1);
         php_zend_type_core::value_is_nonzero(fresh2)
@@ -3948,13 +3948,13 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
     *dest = '\0' as i32 as ::core::ffi::c_char;
     if collect_memory_statistics {
         *(ret as *mut size_t) = length;
-        let mut _s: enum_mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut _s: enum_mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_STRNDUP_COUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_ESTRNDUP_COUNT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -3962,7 +3962,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
             *fresh5 = (*fresh5).wrapping_add(1 as uint64_t);
         }
     }
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         ret.offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -3995,8 +3995,8 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
             break;
         }
     }
-    ret = (if persistent as ::core::ffi::c_int != 0 {
-        __zend_malloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+    ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
+        __zend_malloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4007,7 +4007,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
             (*tmp_str.s).len
         })
     } else if 0 != 0 {
-        if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4019,7 +4019,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 8 as size_t
         {
             _emalloc_8()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4031,7 +4031,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 16 as size_t
         {
             _emalloc_16()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4043,7 +4043,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 24 as size_t
         {
             _emalloc_24()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4055,7 +4055,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 32 as size_t
         {
             _emalloc_32()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4067,7 +4067,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 40 as size_t
         {
             _emalloc_40()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4079,7 +4079,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 48 as size_t
         {
             _emalloc_48()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4091,7 +4091,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 56 as size_t
         {
             _emalloc_56()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4103,7 +4103,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 64 as size_t
         {
             _emalloc_64()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4115,7 +4115,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 80 as size_t
         {
             _emalloc_80()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4127,7 +4127,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 96 as size_t
         {
             _emalloc_96()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4139,7 +4139,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 112 as size_t
         {
             _emalloc_112()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4151,7 +4151,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 128 as size_t
         {
             _emalloc_128()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4163,7 +4163,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 160 as size_t
         {
             _emalloc_160()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4175,7 +4175,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 192 as size_t
         {
             _emalloc_192()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4187,7 +4187,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 224 as size_t
         {
             _emalloc_224()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4199,7 +4199,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 256 as size_t
         {
             _emalloc_256()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4211,7 +4211,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 320 as size_t
         {
             _emalloc_320()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4223,7 +4223,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 384 as size_t
         {
             _emalloc_384()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4235,7 +4235,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 448 as size_t
         {
             _emalloc_448()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4247,7 +4247,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 512 as size_t
         {
             _emalloc_512()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4259,7 +4259,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 640 as size_t
         {
             _emalloc_640()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4271,7 +4271,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 768 as size_t
         {
             _emalloc_768()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4283,7 +4283,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 896 as size_t
         {
             _emalloc_896()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4295,7 +4295,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 1024 as size_t
         {
             _emalloc_1024()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4307,7 +4307,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 1280 as size_t
         {
             _emalloc_1280()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4319,7 +4319,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 1536 as size_t
         {
             _emalloc_1536()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4331,7 +4331,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 1792 as size_t
         {
             _emalloc_1792()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4343,7 +4343,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 2048 as size_t
         {
             _emalloc_2048()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 2560 as size_t
         {
             _emalloc_2560()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4367,7 +4367,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }) <= 3072 as size_t
         {
             _emalloc_3072()
-        } else if (if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        } else if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4378,7 +4378,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
             (*tmp_str.s).len
         }) <= ZEND_MM_MAX_LARGE_SIZE
         {
-            _emalloc_large(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_large(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 (*tmp_str.s).len.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4389,7 +4389,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
                 (*tmp_str.s).len
             })
         } else {
-            _emalloc_huge(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+            _emalloc_huge(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
                 (*tmp_str.s).len.wrapping_add(
                     (::core::mem::size_of::<size_t>() as size_t)
                         .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4401,7 +4401,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
             })
         }
     } else {
-        _emalloc(if collect_memory_statistics as ::core::ffi::c_int != 0 {
+        _emalloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
                     .wrapping_add(8 as ::core::ffi::c_int as size_t)
@@ -4413,7 +4413,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         })
     }) as *mut ::core::ffi::c_char;
     memcpy(
-        (if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+        (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
             ret.offset(EXTRA_SIZE as isize)
         } else {
             ret
@@ -4421,15 +4421,15 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         &raw mut (*tmp_str.s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*tmp_str.s).len,
     );
-    if php_zend_type_core::ptr_is_present(ret.is_null()) && collect_memory_statistics as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) && php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
         *(ret as *mut size_t) = (*tmp_str.s).len;
-        let mut _s: enum_mysqlnd_collected_stats = (if persistent as ::core::ffi::c_int != 0 {
+        let mut _s: enum_mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             STAT_MEM_STRDUP_COUNT as ::core::ffi::c_int
         } else {
             STAT_MEM_ESTRDUP_COUNT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -4438,7 +4438,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         }
     }
     smart_str_free(&raw mut tmp_str);
-    return if collect_memory_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(ret.is_null()) {
+    return if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(ret.is_null()) {
         ret.offset(
             ((::core::mem::size_of::<size_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)

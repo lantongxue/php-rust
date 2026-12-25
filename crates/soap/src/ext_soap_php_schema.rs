@@ -12370,7 +12370,7 @@ unsafe extern "C" fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlType
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 tmp = (*_z).value.ptr as sdlTypePtr;
@@ -12443,7 +12443,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 attr = (*_z).value.ptr as sdlAttributePtr;
@@ -12470,7 +12470,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 type_0 = (*_z_0).value.ptr as sdlTypePtr;
@@ -12496,7 +12496,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 type_0 = (*_z_1).value.ptr as sdlTypePtr;
@@ -12522,7 +12522,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             {
                 _z_2 = (*_z_2).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 type_0 = (*_z_2).value.ptr as sdlTypePtr;
@@ -12545,7 +12545,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             );
         let mut _z_3: *mut zval = (*__ht_3).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((zval_get_type(_z_3) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 type_0 = (*_z_3).value.ptr as sdlTypePtr;

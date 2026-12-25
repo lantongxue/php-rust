@@ -3252,7 +3252,7 @@ pub unsafe extern "C" fn mysqlnd_minfo_print_hash(mut values: *mut zval) {
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -3302,7 +3302,7 @@ unsafe extern "C" fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) 
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -3380,7 +3380,7 @@ pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Collecting statistics\0" as *const u8 as *const ::core::ffi::c_char,
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) {
             b"Yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -3389,7 +3389,7 @@ pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Collecting memory statistics\0" as *const u8 as *const ::core::ffi::c_char,
-        if mysqlnd_globals.collect_memory_statistics as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_memory_statistics as ::core::ffi::c_int) {
             b"Yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"No\0" as *const u8 as *const ::core::ffi::c_char

@@ -2242,7 +2242,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2251,7 +2251,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2574,7 +2574,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2643,7 +2643,7 @@ unsafe extern "C" fn zend_string_starts_with_cstr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -3303,7 +3303,7 @@ unsafe extern "C" fn lock_acquire(
     let mut attempt: zend_long = 0 as zend_long;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut result: ::core::ffi::c_int = 0;
-    if (*lock_status).is_locked as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*lock_status).is_locked as ::core::ffi::c_int)
         || zend_ini_long(
             b"redis.session.locking_enabled\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn lock_acquire(
         }
     }
     redis_cmd_free(cmd);
-    return if (*lock_status).is_locked as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero((*lock_status).is_locked as ::core::ffi::c_int) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -3430,7 +3430,7 @@ unsafe extern "C" fn write_allowed(
     {
         return 1 as ::core::ffi::c_int;
     }
-    if (*lock_status).is_locked as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*lock_status).is_locked as ::core::ffi::c_int)
         && zend_ini_long(
             b"redis.session.lock_expire\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
@@ -3492,7 +3492,7 @@ unsafe extern "C" fn get_del_result(
                     .wrapping_sub(1 as size_t),
             ) as zend_bool;
         }
-        return (if nocmd as ::core::ffi::c_int != 0 {
+        return (if php_zend_type_core::value_is_nonzero(nocmd as ::core::ffi::c_int) {
             DEL_NO_CMD as ::core::ffi::c_int
         } else {
             DEL_FAILURE as ::core::ffi::c_int
@@ -3591,7 +3591,7 @@ unsafe extern "C" fn lock_release_lua(
         ::core::ffi::c_char,
     >();
     i = 0 as ::core::ffi::c_int;
-    while (*status).is_locked as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero((*status).is_locked as ::core::ffi::c_int)
         && (i as usize)
             < (::core::mem::size_of::<[evalCmd; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<evalCmd>() as usize)
@@ -4108,7 +4108,7 @@ pub unsafe extern "C" fn ps_close_redis(
 ) -> zend_result {
     let mut pool: *mut redis_pool = *mod_data as *mut redis_pool;
     if php_zend_type_core::ptr_is_present(pool.is_null()) {
-        if (*pool).lock_status.is_locked as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero((*pool).lock_status.is_locked as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*pool).lock_sock.is_null())
             && redis_sock_server_open((*pool).lock_sock) == SUCCESS as ::core::ffi::c_int
         {
@@ -4336,8 +4336,8 @@ pub unsafe extern "C" fn ps_update_timestamp_redis(
         && *rstr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '0' as i32;
     _efree(rstr as *mut ::core::ffi::c_void);
-    if missing as ::core::ffi::c_int != 0
-        && (*pool).session_key_missing as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(missing as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*pool).session_key_missing as ::core::ffi::c_int)
     {
         if zend_ini_long(
             b"redis.session.locking_enabled\0" as *const u8
@@ -5189,8 +5189,8 @@ pub unsafe extern "C" fn ps_update_timestamp_rediscluster(
         == TYPE_INT as ::core::ffi::c_int
         && (*reply).integer == 0 as ::core::ffi::c_longlong;
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
-    if missing as ::core::ffi::c_int != 0
-        && (*c).session_key_missing as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(missing as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*c).session_key_missing as ::core::ffi::c_int)
     {
         return ps_write_rediscluster(mod_data, key, val, maxlifetime);
     }

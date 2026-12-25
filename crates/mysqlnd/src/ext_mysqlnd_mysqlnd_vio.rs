@@ -3744,7 +3744,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3753,7 +3753,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -4080,7 +4080,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4224,7 +4224,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
     }
     let mut _s: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
@@ -4234,7 +4234,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
     }
     let mut _s_0: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED;
     let mut _p_s_0: *mut MYSQLND_STATS = stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
@@ -4332,7 +4332,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -4934,7 +4934,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
     if (*(*net).data).options.ssl_verify_peer as ::core::ffi::c_uint
         == MYSQLND_SSL_PEER_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*(*net).data).options.ssl_verify_peer = (if any_flag as ::core::ffi::c_int != 0 {
+        (*(*net).data).options.ssl_verify_peer = (if php_zend_type_core::value_is_nonzero(any_flag as ::core::ffi::c_int) {
             MYSQLND_SSL_PEER_VERIFY as ::core::ffi::c_int
         } else {
             MYSQLND_SSL_PEER_DONT_VERIFY as ::core::ffi::c_int
@@ -4951,7 +4951,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         b"VERIFY=%d\0" as *const u8 as *const ::core::ffi::c_char,
         verify as ::core::ffi::c_int,
     );
-    verify_peer_zval.u1.type_info = (if verify as ::core::ffi::c_int != 0 {
+    verify_peer_zval.u1.type_info = (if php_zend_type_core::value_is_nonzero(verify as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
