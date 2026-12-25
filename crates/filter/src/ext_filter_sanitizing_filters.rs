@@ -1723,7 +1723,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -1788,7 +1788,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -1806,7 +1806,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -1934,9 +1934,9 @@ unsafe extern "C" fn php_filter_strip(mut value: *mut zval, mut flags: zend_long
     );
     let c = crate::sanitize_core::strip_write(
         src,
-        flags & FILTER_FLAG_STRIP_LOW as zend_long != 0,
-        flags & FILTER_FLAG_STRIP_HIGH as zend_long != 0,
-        flags & FILTER_FLAG_STRIP_BACKTICK as zend_long != 0,
+        php_zend_type_core::flags_any_set(flags, FILTER_FLAG_STRIP_LOW as zend_long),
+        php_zend_type_core::flags_any_set(flags, FILTER_FLAG_STRIP_HIGH as zend_long),
+        php_zend_type_core::flags_any_set(flags, FILTER_FLAG_STRIP_BACKTICK as zend_long),
         out,
     );
     *(&raw mut (*buf).val as *mut ::core::ffi::c_char).offset(c as isize) = '\0' as i32
@@ -2273,21 +2273,21 @@ pub unsafe extern "C" fn php_filter_string(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     php_filter_strip(value, flags);
-    if flags & FILTER_FLAG_NO_ENCODE_QUOTES as zend_long == 0 {
+    if php_zend_type_core::flags_are_clear(flags, FILTER_FLAG_NO_ENCODE_QUOTES as zend_long) {
         enc['"' as i32 as usize] = 1 as ::core::ffi::c_uchar;
         enc['\'' as i32 as usize] = enc['"' as i32 as usize];
     }
-    if flags & FILTER_FLAG_ENCODE_AMP as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_AMP as zend_long) {
         enc['&' as i32 as usize] = 1 as ::core::ffi::c_uchar;
     }
-    if flags & FILTER_FLAG_ENCODE_LOW as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_LOW as zend_long) {
         memset(
             &raw mut enc as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
             1 as ::core::ffi::c_int,
             32 as size_t,
         );
     }
-    if flags & FILTER_FLAG_ENCODE_HIGH as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_HIGH as zend_long) {
         memset(
             (&raw mut enc as *mut ::core::ffi::c_uchar)
                 .offset(127 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
@@ -2309,7 +2309,7 @@ pub unsafe extern "C" fn php_filter_string(
     (*(*value).value.str_0).len = new_len;
     if php_zend_type_core::value_is_zero(new_len) {
         zval_ptr_dtor(value as *mut zval);
-        if flags & FILTER_FLAG_EMPTY_STRING_NULL as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_EMPTY_STRING_NULL as zend_long) {
             (*value).u1.type_info = IS_NULL as uint32_t;
         } else {
             let mut __z_0: *mut zval = value;
@@ -2614,7 +2614,7 @@ pub unsafe extern "C" fn php_filter_special_chars(
         1 as ::core::ffi::c_int,
         32 as size_t,
     );
-    if flags & FILTER_FLAG_ENCODE_HIGH as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_HIGH as zend_long) {
         memset(
             (&raw mut enc as *mut ::core::ffi::c_uchar)
                 .offset(127 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
@@ -2635,7 +2635,7 @@ pub unsafe extern "C" fn php_filter_full_special_chars(
 ) -> zend_result {
     let mut buf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut quotes: ::core::ffi::c_int = 0;
-    if flags & FILTER_FLAG_NO_ENCODE_QUOTES as zend_long == 0 {
+    if php_zend_type_core::flags_are_clear(flags, FILTER_FLAG_NO_ENCODE_QUOTES as zend_long) {
         quotes = ENT_QUOTES;
     } else {
         quotes = ENT_NOQUOTES;
@@ -2930,17 +2930,17 @@ pub unsafe extern "C" fn php_filter_unsafe_raw(
             0,
         ];
         php_filter_strip(value, flags);
-        if flags & FILTER_FLAG_ENCODE_AMP as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_AMP as zend_long) {
             enc['&' as i32 as usize] = 1 as ::core::ffi::c_uchar;
         }
-        if flags & FILTER_FLAG_ENCODE_LOW as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_LOW as zend_long) {
             memset(
                 &raw mut enc as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
                 1 as ::core::ffi::c_int,
                 32 as size_t,
             );
         }
-        if flags & FILTER_FLAG_ENCODE_HIGH as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ENCODE_HIGH as zend_long) {
             memset(
                 (&raw mut enc as *mut ::core::ffi::c_uchar)
                     .offset(127 as ::core::ffi::c_int as isize)
@@ -2951,7 +2951,7 @@ pub unsafe extern "C" fn php_filter_unsafe_raw(
             );
         }
         php_filter_encode_html(value, &raw mut enc as *mut ::core::ffi::c_uchar);
-    } else if flags & FILTER_FLAG_EMPTY_STRING_NULL as zend_long != 0
+    } else if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_EMPTY_STRING_NULL as zend_long)
         && (*(*value).value.str_0).len == 0 as size_t
     {
         zval_ptr_dtor(value as *mut zval);
@@ -3044,7 +3044,7 @@ pub unsafe extern "C" fn php_filter_number_float(
         1 as ::core::ffi::c_int,
         &raw const allowed_list as *const ::core::ffi::c_uchar,
     );
-    if flags & FILTER_FLAG_ALLOW_FRACTION as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ALLOW_FRACTION as zend_long) {
         filter_map_update(
             &raw mut map,
             2 as ::core::ffi::c_int,
@@ -3052,7 +3052,7 @@ pub unsafe extern "C" fn php_filter_number_float(
                 as *const ::core::ffi::c_uchar,
         );
     }
-    if flags & FILTER_FLAG_ALLOW_THOUSAND as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ALLOW_THOUSAND as zend_long) {
         filter_map_update(
             &raw mut map,
             3 as ::core::ffi::c_int,
@@ -3060,7 +3060,7 @@ pub unsafe extern "C" fn php_filter_number_float(
                 as *const ::core::ffi::c_uchar,
         );
     }
-    if flags & FILTER_FLAG_ALLOW_SCIENTIFIC as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_ALLOW_SCIENTIFIC as zend_long) {
         filter_map_update(
             &raw mut map,
             4 as ::core::ffi::c_int,

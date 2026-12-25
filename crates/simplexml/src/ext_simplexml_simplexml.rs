@@ -2600,14 +2600,14 @@ unsafe extern "C" fn zend_string_finit_fast(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2624,7 +2624,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2643,7 +2643,7 @@ unsafe extern "C" fn zend_hash_exists(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -2694,7 +2694,7 @@ unsafe extern "C" fn zend_object_properties_size(
     return (::core::mem::size_of::<zval>() as size_t)
         .wrapping_mul(
             ((*ce).default_properties_count
-                - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -4887,9 +4887,9 @@ unsafe extern "C" fn sxe_get_prop_hash(
                         let mut __z_1: *mut zval = &raw mut value;
                         let mut __s_0: *mut zend_string = str_0;
                         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
-                        (*__z_1).u1.type_info = (if zval_gc_flags(
+                        (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags(
                             (*__s_0).gc.u.type_info,
-                        ) & IS_STR_INTERNED as uint32_t != 0
+                        ), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {
@@ -4962,9 +4962,9 @@ unsafe extern "C" fn sxe_get_prop_hash(
                                     let mut __z_2: *mut zval = &raw mut value;
                                     let mut __s_1: *mut zend_string = str_1;
                                     (*__z_2).value.str_0 = __s_1 as *mut zend_string;
-                                    (*__z_2).u1.type_info = (if zval_gc_flags(
+                                    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags(
                                         (*__s_1).gc.u.type_info,
-                                    ) & IS_STR_INTERNED as uint32_t != 0
+                                    ), IS_STR_INTERNED as uint32_t)
                                     {
                                         IS_INTERNED_STRING_EX
                                     } else {

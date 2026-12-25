@@ -2398,7 +2398,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2904,7 +2904,7 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -3282,14 +3282,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -3304,7 +3304,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3652,7 +3652,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
 unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
     return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
         ((*ce).default_properties_count
-            - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -5535,7 +5535,7 @@ unsafe extern "C" fn php_sqlite3_stream_write(
 ) -> ssize_t {
     let mut sqlite3_stream: *mut php_stream_sqlite3_data =
         (*stream).abstract_0 as *mut php_stream_sqlite3_data;
-    if (*sqlite3_stream).flags & SQLITE_OPEN_READONLY != 0 {
+    if php_zend_type_core::flags_any_set((*sqlite3_stream).flags, SQLITE_OPEN_READONLY) {
         php_sqlite3_error(
             ::core::ptr::null_mut::<php_sqlite3_db_object>(),
             0 as ::core::ffi::c_int,
@@ -5800,7 +5800,7 @@ pub unsafe extern "C" fn zim_SQLite3_openBlob(
         );
         return;
     }
-    sqlite_flags = (if flags & SQLITE_OPEN_READWRITE as zend_long != 0 {
+    sqlite_flags = (if php_zend_type_core::flags_any_set(flags, SQLITE_OPEN_READWRITE as zend_long) {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -5974,7 +5974,7 @@ pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6026,7 +6026,7 @@ pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6529,7 +6529,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_setExplain(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6572,7 +6572,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_setExplain(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -6855,7 +6855,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6899,7 +6899,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7122,7 +7122,7 @@ unsafe extern "C" fn sqlite3stmt_bind(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7227,7 +7227,7 @@ unsafe extern "C" fn sqlite3stmt_bind(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7477,7 +7477,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnName(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7520,7 +7520,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnName(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7571,7 +7571,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnType(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7614,7 +7614,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnType(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7682,7 +7682,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7726,7 +7726,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7757,7 +7757,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
                 (*result_obj).column_count = sqlite3_column_count((*(*result_obj).stmt_obj).stmt);
             }
             n_cols = (*result_obj).column_count;
-            if mode & PHP_SQLITE3_ASSOC as zend_long != 0 && php_zend_type_core::ptr_is_absent((*result_obj).column_names.is_null()) {
+            if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_ASSOC as zend_long) && php_zend_type_core::ptr_is_absent((*result_obj).column_names.is_null()) {
                 sqlite3result_fill_column_names_cache(result_obj, n_cols);
             }
             let mut __arr_0: *mut zend_array = if 0 != 0 {
@@ -7832,7 +7832,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7876,7 +7876,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7890,7 +7890,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
         return;
     }
     nb_cols = sqlite3_column_count((*(*result_obj).stmt_obj).stmt);
-    if mode & PHP_SQLITE3_ASSOC as zend_long != 0 && php_zend_type_core::ptr_is_absent((*result_obj).column_names.is_null()) {
+    if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_ASSOC as zend_long) && php_zend_type_core::ptr_is_absent((*result_obj).column_names.is_null()) {
         sqlite3result_fill_column_names_cache(result_obj, nb_cols);
     }
     (*result_obj).column_count = nb_cols;
@@ -8548,11 +8548,11 @@ unsafe extern "C" fn php_sqlite3_fetch_one(
             i,
             &raw mut data,
         );
-        if mode & PHP_SQLITE3_NUM as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_NUM as zend_long) {
             add_index_zval(result, i as zend_ulong, &raw mut data);
         }
-        if mode & PHP_SQLITE3_ASSOC as zend_long != 0 {
-            if mode & PHP_SQLITE3_NUM as zend_long != 0 {
+        if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_ASSOC as zend_long) {
+            if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_NUM as zend_long) {
                 let mut _pz: *mut zval = &raw mut data;
                 if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
                     zval_addref_p(_pz as *mut zval);

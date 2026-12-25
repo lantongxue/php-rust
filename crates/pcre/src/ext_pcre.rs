@@ -1777,13 +1777,13 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_add(1);
     }
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2113,7 +2113,7 @@ unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -2610,7 +2610,7 @@ unsafe extern "C" fn zend_string_init_fast(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -2623,7 +2623,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2694,7 +2694,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2715,7 +2715,7 @@ unsafe extern "C" fn zend_string_fextend(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2786,14 +2786,14 @@ unsafe extern "C" fn zend_string_fextend(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s).len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2808,7 +2808,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2831,7 +2831,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -3876,7 +3876,7 @@ unsafe extern "C" fn calculate_unit_length(
     mut start: *const ::core::ffi::c_char,
 ) -> size_t {
     let mut unit_len: size_t = 0;
-    if (*pce).compile_options & PCRE2_UTF as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t) {
         let mut end: *const ::core::ffi::c_char = start;
         loop {
             end = end.offset(1);
@@ -4166,7 +4166,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         cctx,
     );
     if php_zend_type_core::ptr_is_present(re.is_null())
-        && coptions & PCRE2_NEVER_BACKSLASH_C as uint32_t == 0
+        && php_zend_type_core::flags_are_clear(coptions, PCRE2_NEVER_BACKSLASH_C as uint32_t)
         && php_pcre2_pattern_info(
             re,
             PCRE2_INFO_HASBACKSLASHC as uint32_t,
@@ -4178,7 +4178,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
             PCRE2_INFO_ALLOPTIONS as uint32_t,
             &raw mut all_options as *mut ::core::ffi::c_void,
         ) >= 0 as ::core::ffi::c_int
-        && all_options & PCRE2_UTF as uint32_t != 0
+        && php_zend_type_core::flags_any_set(all_options, PCRE2_UTF as uint32_t)
     {
         php_pcre2_code_free(re);
         if key != regex {
@@ -4315,7 +4315,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         pcre_handle_exec_error(PCRE2_ERROR_INTERNAL);
         return ::core::ptr::null_mut::<pcre_cache_entry>();
     }
-    if zval_gc_flags((*key).gc.u.type_info) & IS_STR_PERMANENT as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*key).gc.u.type_info), IS_STR_PERMANENT as uint32_t) {
         let mut str: *mut zend_string = zend_string_init(
             &raw mut (*key).val as *mut ::core::ffi::c_char,
             (*key).len,
@@ -4454,7 +4454,7 @@ unsafe extern "C" fn populate_match_value_str(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -4853,7 +4853,7 @@ unsafe extern "C" fn php_do_pcre_match(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5040,7 +5040,7 @@ unsafe extern "C" fn php_do_pcre_match(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5075,7 +5075,7 @@ unsafe extern "C" fn is_known_valid_utf8(
     mut subject_str: *mut zend_string,
     mut start_offset: size_t,
 ) -> bool {
-    if zval_gc_flags((*subject_str).gc.u.type_info) & IS_STR_VALID_UTF8 as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*subject_str).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if start_offset == (*subject_str).len {
@@ -5216,14 +5216,14 @@ pub unsafe extern "C" fn php_pcre_match_impl(
     }
     let offsets: *mut size_t = php_pcre2_get_ovector_pointer(match_data) as *mut size_t;
     orig_start_offset = start_offset2;
-    options = (if (*pce).compile_options & PCRE2_UTF as uint32_t != 0
+    options = (if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t)
         && !is_known_valid_utf8(subject_str, orig_start_offset)
     {
         0 as ::core::ffi::c_uint
     } else {
         PCRE2_NO_UTF_CHECK
     }) as uint32_t;
-    if (*pce).preg_options & PREG_JIT as uint32_t != 0 && php_zend_type_core::value_is_nonzero(options) {
+    if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) && php_zend_type_core::value_is_nonzero(options) {
         count = php_pcre2_jit_match(
             (*pce).re,
             subject as PCRE2_SPTR8,
@@ -5576,7 +5576,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                         current_block = 11844752514624976770;
                         break;
                     }
-                    if (*pce).preg_options & PREG_JIT as uint32_t != 0 {
+                    if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) {
                         if start_offset2 > subject_len {
                             pcre_handle_exec_error(PCRE2_ERROR_BADOFFSET);
                             current_block = 11844752514624976770;
@@ -5712,7 +5712,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
             if pcre_globals.error_code as ::core::ffi::c_uint
                 == PHP_PCRE_NO_ERROR as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                if (*pce).compile_options & PCRE2_UTF as uint32_t != 0
+                if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t)
                     && zval_gc_flags((*subject_str).gc.u.type_info) & IS_STR_INTERNED as uint32_t
                         == 0
                     && php_zend_type_core::value_is_zero(orig_start_offset)
@@ -6066,13 +6066,13 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
             return ::core::ptr::null_mut::<zend_string>();
         }
     }
-    options = (if (*pce).compile_options & PCRE2_UTF as uint32_t != 0 {
+    options = (if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t) {
         0 as ::core::ffi::c_uint
     } else {
         PCRE2_NO_UTF_CHECK
     }) as uint32_t;
     let offsets: *mut size_t = php_pcre2_get_ovector_pointer(match_data) as *mut size_t;
-    if (*pce).preg_options & PREG_JIT as uint32_t != 0 && php_zend_type_core::value_is_nonzero(options) {
+    if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) && php_zend_type_core::value_is_nonzero(options) {
         count = php_pcre2_jit_match(
             (*pce).re,
             subject as PCRE2_SPTR8,
@@ -6327,7 +6327,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
                     match current_block {
                         4221871259303009899 => {}
                         _ => {
-                            if (*pce).preg_options & PREG_JIT as uint32_t != 0 {
+                            if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) {
                                 count = php_pcre2_jit_match(
                                     (*pce).re,
                                     subject as PCRE2_SPTR8,
@@ -6463,13 +6463,13 @@ unsafe extern "C" fn php_pcre_replace_func_impl(
             return ::core::ptr::null_mut::<zend_string>();
         }
     }
-    options = (if (*pce).compile_options & PCRE2_UTF as uint32_t != 0 {
+    options = (if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t) {
         0 as ::core::ffi::c_uint
     } else {
         PCRE2_NO_UTF_CHECK
     }) as uint32_t;
     let offsets: *mut size_t = php_pcre2_get_ovector_pointer(match_data) as *mut size_t;
-    if (*pce).preg_options & PREG_JIT as uint32_t != 0 && php_zend_type_core::value_is_nonzero(options) {
+    if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) && php_zend_type_core::value_is_nonzero(options) {
         count = php_pcre2_jit_match(
             (*pce).re,
             &raw mut (*subject_str).val as *mut ::core::ffi::c_char as PCRE2_SPTR8,
@@ -6662,7 +6662,7 @@ unsafe extern "C" fn php_pcre_replace_func_impl(
                     match current_block {
                         2475737343679326698 => {}
                         _ => {
-                            if (*pce).preg_options & PREG_JIT as uint32_t != 0 {
+                            if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) {
                                 count = php_pcre2_jit_match(
                                     (*pce).re,
                                     &raw mut (*subject_str).val as *mut ::core::ffi::c_char
@@ -7028,7 +7028,7 @@ unsafe extern "C" fn php_preg_replace_func_impl(
             let mut __s: *mut zend_string = result;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -7185,7 +7185,7 @@ unsafe extern "C" fn _preg_replace_common(
                 let mut __s: *mut zend_string = result;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info =
-                    (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -7365,7 +7365,7 @@ unsafe extern "C" fn preg_replace_common(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -7557,7 +7557,7 @@ unsafe extern "C" fn preg_replace_common(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -7777,7 +7777,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -8023,7 +8023,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -8100,7 +8100,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -8290,7 +8290,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -8466,7 +8466,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
                 let mut __z_6: *mut zval = return_value;
                 (*__z_6).value.arr = __arr_4 as *mut zend_array;
                 (*__z_6).u1.type_info = IS_ARRAY_EX as uint32_t;
-                if zval_gc_flags((*subject_ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t != 0
+                if php_zend_type_core::flags_any_set(zval_gc_flags((*subject_ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                 {
                     (*return_value).u1.v.type_flags = 0 as uint8_t;
                 }
@@ -8476,7 +8476,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
                 let mut __s: *mut zend_string = subject_str;
                 (*__z_7).value.str_0 = __s as *mut zend_string;
                 (*__z_7).u1.type_info =
-                    (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -8519,7 +8519,7 @@ pub unsafe extern "C" fn zif_preg_split(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -8675,7 +8675,7 @@ pub unsafe extern "C" fn zif_preg_split(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -8762,13 +8762,13 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                     return;
                 }
             }
-            options = (if (*pce).compile_options & PCRE2_UTF as uint32_t != 0 {
+            options = (if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t) {
                 0 as ::core::ffi::c_uint
             } else {
                 PCRE2_NO_UTF_CHECK
             }) as uint32_t;
             offsets = php_pcre2_get_ovector_pointer(match_data) as *mut size_t;
-            if (*pce).preg_options & PREG_JIT as uint32_t != 0 && php_zend_type_core::value_is_nonzero(options) {
+            if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) && php_zend_type_core::value_is_nonzero(options) {
                 count = php_pcre2_jit_match(
                     (*pce).re,
                     subject as PCRE2_SPTR8,
@@ -8962,7 +8962,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                                 {
                                     break;
                                 }
-                                if (*pce).preg_options & PREG_JIT as uint32_t != 0 {
+                                if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) {
                                     count = php_pcre2_jit_match(
                                         (*pce).re,
                                         subject as PCRE2_SPTR8,
@@ -9023,7 +9023,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                 let mut __z_0: *mut zval = &raw mut tmp;
                 let mut __s: *mut zend_string = subject_str;
                 (*__z_0).value.str_0 = __s as *mut zend_string;
-                if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s).gc);
@@ -9067,7 +9067,7 @@ pub unsafe extern "C" fn zif_preg_quote(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9141,7 +9141,7 @@ pub unsafe extern "C" fn zif_preg_quote(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -9186,7 +9186,7 @@ pub unsafe extern "C" fn zif_preg_quote(
         let mut __z_2: *mut zval = return_value;
         let mut __s_0: *mut zend_string = str;
         (*__z_2).value.str_0 = __s_0 as *mut zend_string;
-        if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_0).gc);
@@ -9275,7 +9275,7 @@ pub unsafe extern "C" fn zif_preg_grep(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -9388,7 +9388,7 @@ pub unsafe extern "C" fn zif_preg_grep(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -9418,7 +9418,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
     let mut invert: bool = false;
     let mut old_mdata_used: bool = false;
     let mut match_data: *mut pcre2_match_data_8 = ::core::ptr::null_mut::<pcre2_match_data_8>();
-    invert = if flags & PREG_GREP_INVERT as zend_long != 0 {
+    invert = if php_zend_type_core::flags_any_set(flags, PREG_GREP_INVERT as zend_long) {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -9449,7 +9449,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
             return;
         }
     }
-    options = (if (*pce).compile_options & PCRE2_UTF as uint32_t != 0 {
+    options = (if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t) {
         0 as ::core::ffi::c_uint
     } else {
         PCRE2_NO_UTF_CHECK
@@ -9496,7 +9496,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
             let mut tmp_subject_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             let mut subject_str: *mut zend_string =
                 zval_get_tmp_string(entry as *mut zval, &raw mut tmp_subject_str);
-            if (*pce).preg_options & PREG_JIT as uint32_t != 0 && php_zend_type_core::value_is_nonzero(options) {
+            if php_zend_type_core::flags_any_set((*pce).preg_options, PREG_JIT as uint32_t) && php_zend_type_core::value_is_nonzero(options) {
                 count = php_pcre2_jit_match(
                     (*pce).re,
                     &raw mut (*subject_str).val as *mut ::core::ffi::c_char as PCRE2_SPTR8,
