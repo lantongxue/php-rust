@@ -2167,7 +2167,7 @@ unsafe extern "C" fn php_stream_memory_write(
             zend_string_separate((*ms).data as *mut zend_string, 0 as ::core::ffi::c_int != 0)
                 as *mut zend_string;
     }
-    if count != 0 {
+    if php_zend_type_core::value_is_nonzero(count) {
         memcpy(
             (&raw mut (*(*ms).data).val as *mut ::core::ffi::c_char).offset((*ms).fpos as isize)
                 as *mut ::core::ffi::c_void,
@@ -2193,7 +2193,7 @@ unsafe extern "C" fn php_stream_memory_read(
         if (*ms).fpos.wrapping_add(count) > (*(*ms).data).len {
             count = (*(*ms).data).len.wrapping_sub((*ms).fpos);
         }
-        if count != 0 {
+        if php_zend_type_core::value_is_nonzero(count) {
             memcpy(
                 buf as *mut ::core::ffi::c_void,
                 (&raw mut (*(*ms).data).val as *mut ::core::ffi::c_char).offset((*ms).fpos as isize)
@@ -2643,7 +2643,7 @@ unsafe extern "C" fn php_stream_temp_close(
             (*ts).innerstream,
             1 as ::core::ffi::c_int
                 | 2 as ::core::ffi::c_int
-                | (if close_handle != 0 {
+                | (if php_zend_type_core::value_is_nonzero(close_handle) {
                     0 as ::core::ffi::c_int
                 } else {
                     4 as ::core::ffi::c_int
@@ -2882,7 +2882,7 @@ pub unsafe extern "C" fn _php_stream_temp_open(
     let mut newoffs: zend_off_t = 0;
     stream = _php_stream_temp_create(mode, max_memory_usage);
     if php_zend_type_core::ptr_is_present(stream.is_null()) {
-        if length != 0 {
+        if php_zend_type_core::value_is_nonzero(length) {
             php_stream_temp_write(stream, buf, length);
             php_stream_temp_seek(stream, 0 as zend_off_t, SEEK_SET, &raw mut newoffs);
         }
@@ -3134,7 +3134,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
                 path = path.offset(plen as isize);
             }
         }
-        if mlen != 0 {
+        if php_zend_type_core::value_is_nonzero(mlen) {
             zval_ptr_dtor(&raw mut meta);
             php_stream_wrapper_log_error(
                 wrapper,
@@ -3160,11 +3160,11 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
     add_assoc_bool(
         &raw mut meta,
         b"base64\0" as *const u8 as *const ::core::ffi::c_char,
-        base64 != 0,
+        php_zend_type_core::value_is_nonzero(base64),
     );
     comma = comma.offset(1);
     dlen = dlen.wrapping_sub(1);
-    if base64 != 0 {
+    if php_zend_type_core::value_is_nonzero(base64) {
         base64_comma = php_base64_decode_ex(
             comma as *const ::core::ffi::c_uchar,
             dlen,

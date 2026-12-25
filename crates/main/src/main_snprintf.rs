@@ -1075,7 +1075,7 @@ unsafe extern "C" fn __cvt(
     if value == 0.0f64 {
         *decpt = 1 as ::core::ffi::c_int - fmode;
         *sign = 0 as ::core::ffi::c_int != 0;
-        s = malloc(if ndigit != 0 { siz } else { 2 as size_t }) as *mut ::core::ffi::c_char;
+        s = malloc(if php_zend_type_core::value_is_nonzero(ndigit) { siz } else { 2 as size_t }) as *mut ::core::ffi::c_char;
         rve = s;
         if php_zend_type_core::ptr_is_absent(rve.is_null()) {
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1084,7 +1084,7 @@ unsafe extern "C" fn __cvt(
         rve = rve.offset(1);
         *fresh34 = '0' as i32 as ::core::ffi::c_char;
         *rve = '\0' as i32 as ::core::ffi::c_char;
-        if ndigit == 0 {
+        if php_zend_type_core::value_is_zero(ndigit) {
             return s;
         }
     } else {
@@ -1106,7 +1106,7 @@ unsafe extern "C" fn __cvt(
                 b"NAN\0" as *const u8 as *const ::core::ffi::c_char
             });
         }
-        if pad != 0 && fmode != 0 {
+        if php_zend_type_core::value_is_nonzero(pad) && php_zend_type_core::value_is_nonzero(fmode) {
             siz = siz.wrapping_add(*decpt as size_t);
         }
         s = malloc(siz.wrapping_add(1 as size_t)) as *mut ::core::ffi::c_char;
@@ -1118,11 +1118,11 @@ unsafe extern "C" fn __cvt(
         rve = s.offset(rve.offset_from(p) as ::core::ffi::c_long as isize);
         zend_freedtoa(p);
     }
-    if pad != 0 {
+    if php_zend_type_core::value_is_nonzero(pad) {
         siz = siz.wrapping_sub(rve.offset_from(s) as ::core::ffi::c_long as size_t);
         loop {
             siz = siz.wrapping_sub(1);
-            if !(siz != 0) {
+            if !(php_zend_type_core::value_is_nonzero(siz)) {
                 break;
             }
             let fresh35 = rve;
@@ -1200,7 +1200,7 @@ pub unsafe extern "C" fn ap_php_conv_10(
             .wrapping_sub(new_magnitude.wrapping_mul(10 as uint64_t))
             .wrapping_add('0' as i32 as uint64_t) as ::core::ffi::c_char;
         magnitude = new_magnitude;
-        if !(magnitude != 0) {
+        if !(php_zend_type_core::value_is_nonzero(magnitude)) {
             break;
         }
     }
@@ -1362,7 +1362,7 @@ pub unsafe extern "C" fn php_conv_fp(
             loop {
                 let fresh29 = t_len;
                 t_len = t_len.wrapping_sub(1);
-                if !(fresh29 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh29)) {
                     break;
                 }
                 let fresh30 = p;
@@ -1410,7 +1410,7 @@ pub unsafe extern "C" fn ap_php_conv_p2(
         p = p.offset(-1);
         *p = *digits.offset((num & mask as uint64_t) as isize);
         num >>= nbits;
-        if !(num != 0) {
+        if !(php_zend_type_core::value_is_nonzero(num)) {
             break;
         }
     }

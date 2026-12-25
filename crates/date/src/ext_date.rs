@@ -4312,7 +4312,7 @@ pub unsafe extern "C" fn zm_info_date(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Timezone Database\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_date_global_timezone_db_enabled != 0 {
+        if php_zend_type_core::value_is_nonzero(php_date_global_timezone_db_enabled) {
             b"external\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"internal\0" as *const u8 as *const ::core::ffi::c_char
@@ -4669,7 +4669,7 @@ unsafe extern "C" fn date_format(
     let mut isoyear: timelib_sll = 0;
     let mut rfc_colon: bool = false;
     let mut weekYearSet: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if format_len == 0 {
+    if php_zend_type_core::value_is_zero(format_len) {
         return zend_empty_string as *mut zend_string;
     }
     if localtime {
@@ -4852,7 +4852,7 @@ unsafe extern "C" fn date_format(
                 current_block_98 = 10863493864285401582;
             }
             87 => {
-                if weekYearSet == 0 {
+                if php_zend_type_core::value_is_zero(weekYearSet) {
                     timelib_isoweek_from_date(
                         (*t).y,
                         (*t).m,
@@ -4871,7 +4871,7 @@ unsafe extern "C" fn date_format(
                 current_block_98 = 10863493864285401582;
             }
             111 => {
-                if weekYearSet == 0 {
+                if php_zend_type_core::value_is_zero(weekYearSet) {
                     timelib_isoweek_from_date(
                         (*t).y,
                         (*t).m,
@@ -5996,7 +5996,7 @@ pub unsafe extern "C" fn php_parse_date(
                 ) -> *mut timelib_tzinfo,
         ),
     );
-    if (*error).error_count != 0 {
+    if php_zend_type_core::value_is_nonzero((*error).error_count) {
         timelib_time_dtor(parsed_time);
         timelib_error_container_dtor(error);
         return -(1 as ::core::ffi::c_int) as zend_long;
@@ -6005,7 +6005,7 @@ pub unsafe extern "C" fn php_parse_date(
     timelib_update_ts(parsed_time, ::core::ptr::null_mut::<timelib_tzinfo>());
     retval = timelib_date_to_int(parsed_time, &raw mut error2) as zend_long;
     timelib_time_dtor(parsed_time);
-    if error2 != 0 {
+    if php_zend_type_core::value_is_nonzero(error2) {
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
     return retval;
@@ -6165,7 +6165,7 @@ pub unsafe extern "C" fn zif_strtotime(
     );
     parse_error = (*error).error_count;
     timelib_error_container_dtor(error);
-    if parse_error != 0 {
+    if php_zend_type_core::value_is_nonzero(parse_error) {
         timelib_time_dtor(now);
         timelib_time_dtor(t);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -6176,7 +6176,7 @@ pub unsafe extern "C" fn zif_strtotime(
     ts = timelib_date_to_int(t, &raw mut epoch_does_not_fit_in_zend_long) as zend_long;
     timelib_time_dtor(now);
     timelib_time_dtor(t);
-    if epoch_does_not_fit_in_zend_long != 0 {
+    if php_zend_type_core::value_is_nonzero(epoch_does_not_fit_in_zend_long) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6523,7 +6523,7 @@ pub unsafe extern "C" fn php_mktime(
         timelib_update_ts(now, tzi);
     }
     ts = timelib_date_to_int(now, &raw mut epoch_does_not_fit_in_zend_long) as zend_long;
-    if epoch_does_not_fit_in_zend_long != 0 {
+    if php_zend_type_core::value_is_nonzero(epoch_does_not_fit_in_zend_long) {
         timelib_time_dtor(now);
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6894,7 +6894,7 @@ pub unsafe extern "C" fn php_strftime(
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
         max_reallocs -= 1;
-        if max_reallocs == 0 {
+        if php_zend_type_core::value_is_zero(max_reallocs) {
             break;
         }
     }
@@ -6902,7 +6902,7 @@ pub unsafe extern "C" fn php_strftime(
     if !gmt {
         timelib_time_offset_dtor(offset);
     }
-    if real_len != 0 && real_len != buf_len {
+    if php_zend_type_core::value_is_nonzero(real_len) && real_len != buf_len {
         buf = zend_string_truncate(
             buf as *mut zend_string,
             real_len,
@@ -7491,7 +7491,7 @@ unsafe extern "C" fn date_object_period_get_iterator(
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
     let mut iterator: *mut date_period_it = ::core::ptr::null_mut::<date_period_it>();
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
@@ -8117,7 +8117,7 @@ unsafe extern "C" fn date_object_get_properties_for(
             if !(*(*object).ce).__debugInfo.is_null() {
                 let mut is_temp: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                 let mut ht: *mut HashTable = zend_std_get_debug_info(object, &raw mut is_temp);
-                if php_zend_type_core::ptr_is_present(ht.is_null()) && is_temp == 0 {
+                if php_zend_type_core::ptr_is_present(ht.is_null()) && php_zend_type_core::value_is_zero(is_temp) {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                 }
                 return ht;
@@ -8296,7 +8296,7 @@ unsafe extern "C" fn date_object_get_properties_for_timezone(
             if !(*(*object).ce).__debugInfo.is_null() {
                 let mut is_temp: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                 let mut ht: *mut HashTable = zend_std_get_debug_info(object, &raw mut is_temp);
-                if php_zend_type_core::ptr_is_present(ht.is_null()) && is_temp == 0 {
+                if php_zend_type_core::ptr_is_present(ht.is_null()) && php_zend_type_core::value_is_zero(is_temp) {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                 }
                 return ht;
@@ -8788,7 +8788,7 @@ pub unsafe extern "C" fn php_date_initialize(
         );
     }
     update_errors_warnings(&raw mut err);
-    if flags & PHP_DATE_INIT_CTOR != 0 && php_zend_type_core::ptr_is_present(err.is_null()) && (*err).error_count != 0 {
+    if flags & PHP_DATE_INIT_CTOR != 0 && php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_nonzero((*err).error_count) {
         zend_throw_exception_ex(
             date_ce_date_malformed_string_exception,
             0 as zend_long,
@@ -8818,7 +8818,7 @@ pub unsafe extern "C" fn php_date_initialize(
             .message,
         );
     }
-    if php_zend_type_core::ptr_is_present(err.is_null()) && (*err).error_count != 0 {
+    if php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_nonzero((*err).error_count) {
         timelib_time_dtor((*dateobj).time);
         (*dateobj).time = ::core::ptr::null_mut::<timelib_time>();
         return 0 as ::core::ffi::c_int != 0;
@@ -11345,9 +11345,9 @@ unsafe extern "C" fn php_date_do_return_parsed_time(
     add_assoc_bool(
         return_value,
         b"is_localtime\0" as *const u8 as *const ::core::ffi::c_char,
-        (*parsed_time).is_localtime != 0,
+        php_zend_type_core::value_is_nonzero((*parsed_time).is_localtime),
     );
-    if (*parsed_time).is_localtime != 0 {
+    if php_zend_type_core::value_is_nonzero((*parsed_time).is_localtime) {
         if (*parsed_time).zone_type == TIMELIB_UNSET as ::core::ffi::c_uint {
             add_assoc_bool(
                 return_value,
@@ -11379,7 +11379,7 @@ unsafe extern "C" fn php_date_do_return_parsed_time(
                 add_assoc_bool(
                     return_value,
                     b"is_dst\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*parsed_time).dst != 0,
+                    php_zend_type_core::value_is_nonzero((*parsed_time).dst),
                 );
             }
             3 => {
@@ -11415,7 +11415,7 @@ unsafe extern "C" fn php_date_do_return_parsed_time(
                 add_assoc_bool(
                     return_value,
                     b"is_dst\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*parsed_time).dst != 0,
+                    php_zend_type_core::value_is_nonzero((*parsed_time).dst),
                 );
                 add_assoc_string(
                     return_value,
@@ -11426,7 +11426,7 @@ unsafe extern "C" fn php_date_do_return_parsed_time(
             _ => {}
         }
     }
-    if (*parsed_time).have_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*parsed_time).have_relative) {
         let mut __arr_0: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -11469,14 +11469,14 @@ unsafe extern "C" fn php_date_do_return_parsed_time(
             b"second\0" as *const u8 as *const ::core::ffi::c_char,
             (*parsed_time).relative.s as zend_long,
         );
-        if (*parsed_time).relative.have_weekday_relative != 0 {
+        if php_zend_type_core::value_is_nonzero((*parsed_time).relative.have_weekday_relative) {
             add_assoc_long(
                 &raw mut element,
                 b"weekday\0" as *const u8 as *const ::core::ffi::c_char,
                 (*parsed_time).relative.weekday as zend_long,
             );
         }
-        if (*parsed_time).relative.have_special_relative != 0
+        if php_zend_type_core::value_is_nonzero((*parsed_time).relative.have_special_relative)
             && (*parsed_time).relative.special.type_0
                 == TIMELIB_SPECIAL_WEEKDAY as ::core::ffi::c_uint
         {
@@ -11486,7 +11486,7 @@ unsafe extern "C" fn php_date_do_return_parsed_time(
                 (*parsed_time).relative.special.amount as zend_long,
             );
         }
-        if (*parsed_time).relative.first_last_day_of != 0 {
+        if php_zend_type_core::value_is_nonzero((*parsed_time).relative.first_last_day_of) {
             add_assoc_bool(
                 &raw mut element,
                 if (*parsed_time).relative.first_last_day_of == TIMELIB_SPECIAL_FIRST_DAY_OF_MONTH {
@@ -11804,7 +11804,7 @@ unsafe extern "C" fn php_date_modify(
         ),
     );
     update_errors_warnings(&raw mut err);
-    if php_zend_type_core::ptr_is_present(err.is_null()) && (*err).error_count != 0 {
+    if php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_nonzero((*err).error_count) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -11876,7 +11876,7 @@ unsafe extern "C" fn php_date_modify(
         && (*tmp_time).i == 0 as timelib_sll
         && (*tmp_time).s == 0 as timelib_sll
         && (*tmp_time).us == 0 as timelib_sll
-        && (*tmp_time).have_zone != 0
+        && php_zend_type_core::value_is_nonzero((*tmp_time).have_zone)
         && (*tmp_time).zone_type == TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint
         && (*tmp_time).z == 0 as ::core::ffi::c_int
         && (*tmp_time).dst == 0 as ::core::ffi::c_int
@@ -13807,7 +13807,7 @@ pub unsafe extern "C" fn zif_date_timestamp_get(
     }
     timestamp =
         timelib_date_to_int((*dateobj).time, &raw mut epoch_does_not_fit_in_zend_long) as zend_long;
-    if epoch_does_not_fit_in_zend_long != 0 {
+    if php_zend_type_core::value_is_nonzero(epoch_does_not_fit_in_zend_long) {
         zend_throw_error(
             date_ce_date_range_error as *mut zend_class_entry,
             b"Epoch doesn't fit in a PHP integer\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13978,7 +13978,7 @@ unsafe extern "C" fn timezone_initialize(
         return false_0 != 0;
     }
     dummy_t.dst = dst;
-    if not_found == 0 && *tz as ::core::ffi::c_int != '\0' as i32 {
+    if php_zend_type_core::value_is_zero(not_found) && *tz as ::core::ffi::c_int != '\0' as i32 {
         if php_zend_type_core::ptr_is_present(warning_message.is_null()) {
             zend_spprintf(
                 warning_message,
@@ -13990,7 +13990,7 @@ unsafe extern "C" fn timezone_initialize(
         _efree(dummy_t.tz_abbr as *mut ::core::ffi::c_void);
         return false_0 != 0;
     }
-    if not_found != 0 {
+    if php_zend_type_core::value_is_nonzero(not_found) {
         if php_zend_type_core::ptr_is_present(warning_message.is_null()) {
             zend_spprintf(
                 warning_message,
@@ -15077,7 +15077,7 @@ pub unsafe extern "C" fn zif_timezone_transitions_get(
                 add_assoc_bool(
                     &raw mut element,
                     b"isdst\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*tto).is_dst != 0,
+                    php_zend_type_core::value_is_nonzero((*tto).is_dst),
                 );
                 add_assoc_string(
                     &raw mut element,
@@ -16584,7 +16584,7 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
             .message,
         );
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
-    } else if (*time_0).have_date != 0 || (*time_0).have_time != 0 || (*time_0).have_zone != 0 {
+    } else if php_zend_type_core::value_is_nonzero((*time_0).have_date) || php_zend_type_core::value_is_nonzero((*time_0).have_time) || php_zend_type_core::value_is_nonzero((*time_0).have_zone) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -16716,7 +16716,7 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
                 .offset(0 as ::core::ffi::c_int as isize))
             .message,
         );
-    } else if (*time_0).have_date != 0 || (*time_0).have_time != 0 || (*time_0).have_zone != 0 {
+    } else if php_zend_type_core::value_is_nonzero((*time_0).have_date) || php_zend_type_core::value_is_nonzero((*time_0).have_time) || php_zend_type_core::value_is_nonzero((*time_0).have_zone) {
         zend_throw_error(
             date_ce_date_malformed_interval_string_exception as *mut zend_class_entry,
             b"String '%s' contains non-relative elements\0" as *const u8
@@ -16742,12 +16742,12 @@ unsafe extern "C" fn date_interval_format(
     let mut length: ::core::ffi::c_int = 0;
     let mut have_format_spec: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut buffer: [::core::ffi::c_char; 33] = [0; 33];
-    if format_len == 0 {
+    if php_zend_type_core::value_is_zero(format_len) {
         return zend_empty_string as *mut zend_string;
     }
     i = 0 as size_t;
     while i < format_len {
-        if have_format_spec != 0 {
+        if php_zend_type_core::value_is_nonzero(have_format_spec) {
             match *format.offset(i as isize) as ::core::ffi::c_int {
                 89 => {
                     length = ap_php_slprintf(
@@ -16882,7 +16882,7 @@ unsafe extern "C" fn date_interval_format(
                         &raw mut buffer as *mut ::core::ffi::c_char,
                         ::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t,
                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                        if (*t).invert != 0 {
+                        if php_zend_type_core::value_is_nonzero((*t).invert) {
                             b"-\0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -16894,7 +16894,7 @@ unsafe extern "C" fn date_interval_format(
                         &raw mut buffer as *mut ::core::ffi::c_char,
                         ::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t,
                         b"%c\0" as *const u8 as *const ::core::ffi::c_char,
-                        if (*t).invert != 0 {
+                        if php_zend_type_core::value_is_nonzero((*t).invert) {
                             '-' as i32
                         } else {
                             '+' as i32
@@ -17910,7 +17910,7 @@ pub unsafe extern "C" fn zif_timezone_abbreviations_list(
             b"dst\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            (*entry).type_0 != 0,
+            php_zend_type_core::value_is_nonzero((*entry).type_0),
         );
         add_assoc_long_ex(
             &raw mut element,
@@ -19672,7 +19672,7 @@ unsafe extern "C" fn date_period_get_properties_for(
         if !(*(*object).ce).__debugInfo.is_null() {
             let mut is_temp: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             let mut ht: *mut HashTable = zend_std_get_debug_info(object, &raw mut is_temp);
-            if php_zend_type_core::ptr_is_present(ht.is_null()) && is_temp == 0 {
+            if php_zend_type_core::ptr_is_present(ht.is_null()) && php_zend_type_core::value_is_zero(is_temp) {
                 zend_gc_try_addref(&raw mut (*ht).gc);
             }
             return ht;

@@ -2216,14 +2216,14 @@ pub unsafe extern "C" fn php_network_getaddresses(
             close(s);
         }
     }
-    hints.ai_family = if ipv6_borked != 0 { AF_INET } else { AF_UNSPEC };
+    hints.ai_family = if php_zend_type_core::value_is_nonzero(ipv6_borked) { AF_INET } else { AF_UNSPEC };
     n = getaddrinfo(
         host,
         ::core::ptr::null::<::core::ffi::c_char>(),
         &raw mut hints,
         &raw mut res,
     );
-    if n != 0 {
+    if php_zend_type_core::value_is_nonzero(n) {
         let mut gai_error: *const ::core::ffi::c_char = gai_strerror(n);
         if php_zend_type_core::ptr_is_present(error_string.is_null()) {
             if php_zend_type_core::ptr_is_present((*error_string).is_null()) {
@@ -2465,7 +2465,7 @@ pub unsafe extern "C" fn php_network_connect_socket(
             }
             return -(1 as ::core::ffi::c_int);
         }
-        if asynchronous != 0 && error == EINPROGRESS {
+        if php_zend_type_core::value_is_nonzero(asynchronous) && error == EINPROGRESS {
             return 0 as ::core::ffi::c_int;
         }
     }
@@ -2542,13 +2542,13 @@ pub unsafe extern "C" fn php_network_connect_socket(
             }
         }
     }
-    if asynchronous == 0 {
+    if php_zend_type_core::value_is_zero(asynchronous) {
         fcntl(sockfd as ::core::ffi::c_int, F_SETFL, orig_flags);
     }
     if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         *error_code = error;
     }
-    if error != 0 {
+    if php_zend_type_core::value_is_nonzero(error) {
         ret = -(1 as ::core::ffi::c_int);
         if php_zend_type_core::ptr_is_present(error_string.is_null()) {
             *error_string = php_socket_error_str(error as ::core::ffi::c_long);
@@ -3077,7 +3077,7 @@ pub unsafe extern "C" fn php_network_accept_incoming(
                 addr,
                 addrlen,
             );
-            if tcp_nodelay != 0 {
+            if php_zend_type_core::value_is_nonzero(tcp_nodelay) {
                 setsockopt(
                     clisock as ::core::ffi::c_int,
                     IPPROTO_TCP as ::core::ffi::c_int,
@@ -3146,7 +3146,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
     }
     sal = psal;
     loop {
-        if !(fatal == 0 && php_zend_type_core::ptr_is_present((*sal).is_null())) {
+        if !(php_zend_type_core::value_is_zero(fatal) && php_zend_type_core::ptr_is_present((*sal).is_null())) {
             current_block = 1623252117315916725;
             break;
         }
@@ -3591,7 +3591,7 @@ unsafe extern "C" fn gethostname_re(
             &raw mut hp,
             &raw mut herr,
         );
-        if !(res != 0 && *__errno_location() == ERANGE) {
+        if !(php_zend_type_core::value_is_nonzero(res) && *__errno_location() == ERANGE) {
             break;
         }
         *hstbuflen = (*hstbuflen).wrapping_mul(2 as size_t);

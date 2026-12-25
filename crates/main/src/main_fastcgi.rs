@@ -2426,7 +2426,7 @@ pub unsafe extern "C" fn fcgi_log_default(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
-    if is_initialized == 0 {
+    if php_zend_type_core::value_is_zero(is_initialized) {
         let mut sa: sa_t = _sa_t {
             sa: sockaddr {
                 sa_family: 0,
@@ -2470,11 +2470,11 @@ pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
-    if is_initialized == 0 { return fcgi_init() } else { return is_fastcgi };
+    if php_zend_type_core::value_is_zero(is_initialized) { return fcgi_init() } else { return is_fastcgi };
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_shutdown() {
-    if is_initialized != 0 {
+    if php_zend_type_core::value_is_nonzero(is_initialized) {
         zend_hash_destroy(&raw mut fcgi_mgmt_vars);
     }
     is_fastcgi = 0 as ::core::ffi::c_int;
@@ -2536,7 +2536,7 @@ pub unsafe extern "C" fn fcgi_listen(
             tcp = 1 as ::core::ffi::c_int;
         }
     }
-    if tcp != 0 {
+    if php_zend_type_core::value_is_nonzero(tcp) {
         memset(
             &raw mut sa.sa_inet as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -2654,7 +2654,7 @@ pub unsafe extern "C" fn fcgi_listen(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if tcp == 0 {
+    if php_zend_type_core::value_is_zero(tcp) {
         chmod(path, 0o777 as __mode_t);
     } else {
         let mut ip: *mut ::core::ffi::c_char = getenv(
@@ -2721,7 +2721,7 @@ pub unsafe extern "C" fn fcgi_listen(
             }
             (*allowed_clients.offset(n as isize)).sa.sa_family = 0 as sa_family_t;
             free(ip as *mut ::core::ffi::c_void);
-            if n == 0 {
+            if php_zend_type_core::value_is_zero(n) {
                 fcgi_log_extern::fcgi_log(
                     FCGI_ERROR as ::core::ffi::c_int,
                     b"There are no allowed addresses\0" as *const u8
@@ -2730,7 +2730,7 @@ pub unsafe extern "C" fn fcgi_listen(
             }
         }
     }
-    if is_initialized == 0 {
+    if php_zend_type_core::value_is_zero(is_initialized) {
         fcgi_init();
     }
     is_fastcgi = 1 as ::core::ffi::c_int;
@@ -2803,7 +2803,7 @@ pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_ch
         }
         (*allowed_clients.offset(n as isize)).sa.sa_family = 0 as sa_family_t;
         free(ip as *mut ::core::ffi::c_void);
-        if n == 0 {
+        if php_zend_type_core::value_is_zero(n) {
             fcgi_log_extern::fcgi_log(
                 FCGI_ERROR as ::core::ffi::c_int,
                 b"There are no allowed addresses\0" as *const u8
@@ -2934,7 +2934,7 @@ unsafe extern "C" fn fcgi_make_header(
     (*hdr).reserved = 0 as ::core::ffi::c_uchar;
     (*hdr).type_0 = type_0 as ::core::ffi::c_uchar;
     (*hdr).version = FCGI_VERSION_1 as ::core::ffi::c_uchar;
-    if pad != 0 {
+    if php_zend_type_core::value_is_nonzero(pad) {
         memset(
             (hdr as *mut ::core::ffi::c_uchar)
                 .offset(::core::mem::size_of::<fcgi_header>() as usize as isize)
@@ -3074,7 +3074,7 @@ unsafe extern "C" fn fcgi_read_request(
     (*req).in_len = 0 as ::core::ffi::c_int;
     (*req).out_hdr = ::core::ptr::null_mut::<fcgi_header>();
     (*req).out_pos = &raw mut (*req).out_buf as *mut ::core::ffi::c_uchar;
-    if (*req).has_env != 0 {
+    if php_zend_type_core::value_is_nonzero((*req).has_env) {
         fcgi_hash_clean(&raw mut (*req).env);
     } else {
         (*req).has_env = 1 as ::core::ffi::c_int;
@@ -3128,7 +3128,7 @@ unsafe extern "C" fn fcgi_read_request(
         }
         b = &raw mut buf as *mut ::core::ffi::c_uchar as *mut fcgi_begin_request;
         (*req).keep = (*b).flags as ::core::ffi::c_int & FCGI_KEEP_CONN;
-        if (*req).keep != 0 && (*req).tcp != 0 && (*req).nodelay == 0 {
+        if php_zend_type_core::value_is_nonzero((*req).keep) && php_zend_type_core::value_is_nonzero((*req).tcp) && php_zend_type_core::value_is_zero((*req).nodelay) {
             let mut on: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
             setsockopt(
                 (*req).fd,
@@ -3555,7 +3555,7 @@ pub unsafe extern "C" fn fcgi_read(
             n += ret;
             str = str.offset(ret as isize);
             if (*req).in_len == 0 as ::core::ffi::c_int {
-                if (*req).in_pad != 0 {
+                if php_zend_type_core::value_is_nonzero((*req).in_pad) {
                     if safe_read(
                         req,
                         &raw mut buf as *mut ::core::ffi::c_uchar
@@ -3582,12 +3582,12 @@ pub unsafe extern "C" fn fcgi_close(
     mut force: ::core::ffi::c_int,
     mut destroy: ::core::ffi::c_int,
 ) {
-    if destroy != 0 && (*req).has_env != 0 {
+    if php_zend_type_core::value_is_nonzero(destroy) && php_zend_type_core::value_is_nonzero((*req).has_env) {
         fcgi_hash_clean(&raw mut (*req).env);
         (*req).has_env = 0 as ::core::ffi::c_int;
     }
-    if (force != 0 || (*req).keep == 0) && (*req).fd >= 0 as ::core::ffi::c_int {
-        if force == 0 {
+    if (php_zend_type_core::value_is_nonzero(force) || php_zend_type_core::value_is_zero((*req).keep)) && (*req).fd >= 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_zero(force) {
             let mut buf: [::core::ffi::c_char; 8] = [0; 8];
             shutdown((*req).fd, SHUT_WR as ::core::ffi::c_int);
             while recv(
@@ -3685,7 +3685,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
     loop {
         if (*req).fd < 0 as ::core::ffi::c_int {
             loop {
-                if in_shutdown != 0 {
+                if php_zend_type_core::value_is_nonzero(in_shutdown) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 (*req).hook.on_accept.expect("non-null function pointer")();
@@ -3716,7 +3716,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
                     (*req).fd = -(1 as ::core::ffi::c_int);
                 } else {
                     if (*req).fd < 0 as ::core::ffi::c_int
-                        && (in_shutdown != 0
+                        && (php_zend_type_core::value_is_nonzero(in_shutdown)
                             || *__errno_location() != EINTR
                                 && *__errno_location() != ECONNABORTED)
                     {
@@ -3772,7 +3772,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
                     fcgi_close(req, 1 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
                 }
             }
-        } else if in_shutdown != 0 {
+        } else if php_zend_type_core::value_is_nonzero(in_shutdown) {
             return -(1 as ::core::ffi::c_int)
         }
         (*req).hook.on_read.expect("non-null function pointer")();
@@ -3829,7 +3829,7 @@ pub unsafe extern "C" fn fcgi_flush(
         .out_pos
         .offset_from(&raw mut (*req).out_buf as *mut ::core::ffi::c_uchar)
         as ::core::ffi::c_long as ::core::ffi::c_int;
-    if end != 0 {
+    if php_zend_type_core::value_is_nonzero(end) {
         let mut rec: *mut fcgi_end_request_rec = (*req).out_pos
             as *mut fcgi_end_request_rec;
         fcgi_make_header(
@@ -3962,7 +3962,7 @@ pub unsafe extern "C" fn fcgi_write(
         }
         pad = (len - pos + 7 as ::core::ffi::c_int & !(7 as ::core::ffi::c_int))
             - (len - pos);
-        rest = if pad != 0 {
+        rest = if php_zend_type_core::value_is_nonzero(pad) {
             8 as ::core::ffi::c_int - pad
         } else {
             0 as ::core::ffi::c_int
@@ -3982,7 +3982,7 @@ pub unsafe extern "C" fn fcgi_write(
             (*req).keep = 0 as ::core::ffi::c_int;
             return -(1 as ::core::ffi::c_int);
         }
-        if pad != 0 {
+        if php_zend_type_core::value_is_nonzero(pad) {
             open_packet(req, type_0);
             (*req).out_pos = zend_mempcpy(
                 (*req).out_pos as *mut ::core::ffi::c_void,
@@ -3997,7 +3997,7 @@ pub unsafe extern "C" fn fcgi_write(
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_end(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    if (*req).ended == 0 {
+    if php_zend_type_core::value_is_zero((*req).ended) {
         ret = fcgi_flush(req, 1 as ::core::ffi::c_int);
         (*req).ended = 1 as ::core::ffi::c_int;
     }
@@ -4017,7 +4017,7 @@ pub unsafe extern "C" fn fcgi_finish_request(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
-    return (php_zend_type_core::ptr_is_present(req.is_null()) && (*req).has_env != 0) as ::core::ffi::c_int;
+    return (php_zend_type_core::ptr_is_present(req.is_null()) && php_zend_type_core::value_is_nonzero((*req).has_env)) as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_getenv(

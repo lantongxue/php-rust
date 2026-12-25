@@ -5126,7 +5126,7 @@ pub unsafe extern "C" fn php_verror(
             function = b"Unknown\0" as *const u8 as *const ::core::ffi::c_char;
         }
     }
-    if is_function != 0 {
+    if php_zend_type_core::value_is_nonzero(is_function) {
         origin_len = zend_spprintf(
             &raw mut origin,
             0 as size_t,
@@ -5151,7 +5151,7 @@ pub unsafe extern "C" fn php_verror(
         docref_target = strchr(docref, '#' as i32);
         docref = ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if php_zend_type_core::ptr_is_absent(docref.is_null()) && is_function != 0 {
+    if php_zend_type_core::ptr_is_absent(docref.is_null()) && php_zend_type_core::value_is_nonzero(is_function) {
         let mut doclen: size_t = 0;
         while *function as ::core::ffi::c_int == '_' as i32 {
             function = function.offset(1);
@@ -5183,7 +5183,7 @@ pub unsafe extern "C" fn php_verror(
         docref = docref_buf;
     }
     if php_zend_type_core::ptr_is_present(docref.is_null())
-        && is_function != 0
+        && php_zend_type_core::value_is_nonzero(is_function)
         && core_globals.html_errors as ::core::ffi::c_int != 0
         && strlen(core_globals.docref_root) != 0
     {
@@ -5479,7 +5479,7 @@ unsafe extern "C" fn php_error_cb(
         }
         if core_globals.log_errors as ::core::ffi::c_int != 0
             || !module_initialized
-                && (!core_globals.display_startup_errors || core_globals.display_errors == 0)
+                && (!core_globals.display_startup_errors || php_zend_type_core::value_is_zero(core_globals.display_errors))
         {
             let mut log_buffer: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5491,7 +5491,7 @@ unsafe extern "C" fn php_error_cb(
                 &raw mut (*message).val as *mut ::core::ffi::c_char,
                 &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
                 error_lineno,
-                if (*backtrace).len != 0 {
+                if php_zend_type_core::value_is_nonzero((*backtrace).len) {
                     b"\nStack trace:\n\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5515,7 +5515,7 @@ unsafe extern "C" fn php_error_cb(
                     &raw mut (*message).val as *mut ::core::ffi::c_char,
                     &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
                     error_lineno,
-                    if (*backtrace).len != 0 {
+                    if php_zend_type_core::value_is_nonzero((*backtrace).len) {
                         b"\nStack trace:\n\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5574,7 +5574,7 @@ unsafe extern "C" fn php_error_cb(
                             message,
                             &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
                             error_lineno,
-                            if (*backtrace).len != 0 {
+                            if php_zend_type_core::value_is_nonzero((*backtrace).len) {
                                 b"\nStack trace:\n\0" as *const u8
                                     as *const ::core::ffi::c_char
                             } else {
@@ -5620,7 +5620,7 @@ unsafe extern "C" fn php_error_cb(
                         b" in %s on line %u%s%s\n\0" as *const u8 as *const ::core::ffi::c_char,
                         &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
                         error_lineno,
-                        if (*backtrace).len != 0 {
+                        if php_zend_type_core::value_is_nonzero((*backtrace).len) {
                             b"\nStack trace:\n\0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5640,7 +5640,7 @@ unsafe extern "C" fn php_error_cb(
                         message,
                         &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
                         error_lineno,
-                        if (*backtrace).len != 0 {
+                        if php_zend_type_core::value_is_nonzero((*backtrace).len) {
                             b"\nStack trace:\n\0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5680,8 +5680,8 @@ unsafe extern "C" fn php_error_cb(
                 255 as ::core::ffi::c_int
             };
             if module_initialized {
-                if core_globals.display_errors == 0
-                    && sapi_globals.headers_sent == 0
+                if php_zend_type_core::value_is_zero(core_globals.display_errors)
+                    && php_zend_type_core::value_is_zero(sapi_globals.headers_sent)
                     && sapi_globals.sapi_headers.http_response_code == 200 as ::core::ffi::c_int
                 {
                     let mut ctr: sapi_header_line = sapi_header_line {
@@ -6090,7 +6090,7 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
         {
             cwd_globals.realpath_cache_size_limit = 0 as zend_long;
         }
-        if core_globals.expose_php as ::core::ffi::c_int != 0 && sapi_globals.headers_sent == 0 {
+        if core_globals.expose_php as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
             sapi_add_header_ex(
                 b"X-Powered-By: PHP/8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
@@ -6118,7 +6118,7 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             php_output_start_user(&raw mut oh, 0 as size_t, PHP_OUTPUT_HANDLER_STDFLAGS);
             zval_ptr_dtor(&raw mut oh);
-        } else if core_globals.output_buffering != 0 {
+        } else if php_zend_type_core::value_is_nonzero(core_globals.output_buffering) {
             php_output_start_user(
                 ::core::ptr::null_mut::<zval>(),
                 (if core_globals.output_buffering > 1 as zend_long {
@@ -6699,7 +6699,7 @@ pub unsafe extern "C" fn php_module_startup(
                 if cfg_get_long(*p as *mut ::core::ffi::c_char, &raw mut value)
                     as ::core::ffi::c_int
                     == SUCCESS as ::core::ffi::c_int
-                    && value != 0
+                    && php_zend_type_core::value_is_nonzero(value)
                 {
                     zend_error(
                         directives[i as usize].error_level as ::core::ffi::c_int,

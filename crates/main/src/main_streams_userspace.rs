@@ -3567,7 +3567,7 @@ unsafe extern "C" fn php_userstreamop_seek(
         }
         zval_ptr_dtor(&raw mut retval);
         retval.u1.type_info = IS_UNDEF as uint32_t;
-        if !(ret != 0) {
+        if !(php_zend_type_core::value_is_nonzero(ret)) {
             func_name = zend_string_init(
                 b"stream_tell\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"stream_tell\0" as *const u8 as *const ::core::ffi::c_char),

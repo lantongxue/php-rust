@@ -274,7 +274,7 @@ pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
     astro_sun_RA_dec(d, &raw mut sRA, &raw mut sdec, &raw mut sr);
     tsouth = 12.0f64 - astro_rev180(sidtime - sRA) / 15.0f64;
     sradius = 0.2666f64 / sr;
-    if upper_limb != 0 {
+    if php_zend_type_core::value_is_nonzero(upper_limb) {
         altit -= sradius;
     }
     let mut cost: ::core::ffi::c_double = 0.;

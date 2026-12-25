@@ -1099,7 +1099,7 @@ unsafe extern "C" fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                                                     cursor = cursor.offset(1);
                                                     let mut current: *mut timelib_time =
                                                         ::core::ptr::null_mut::<timelib_time>();
-                                                    if (*s).have_date != 0 || (*s).have_period != 0
+                                                    if php_zend_type_core::value_is_nonzero((*s).have_date) || php_zend_type_core::value_is_nonzero((*s).have_period)
                                                     {
                                                         current = (*s).end;
                                                         (*s).have_end_date =
@@ -2051,7 +2051,7 @@ unsafe extern "C" fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
                     (*(*s).period).s = nr;
                 }
                 77 => {
-                    if in_time != 0 {
+                    if php_zend_type_core::value_is_nonzero(in_time) {
                         (*(*s).period).i = nr;
                     } else {
                         (*(*s).period).m = nr;
@@ -2419,22 +2419,22 @@ pub unsafe extern "C" fn timelib_strtointerval(
     } else {
         timelib_error_container_dtor(in_0.errors);
     }
-    if in_0.have_begin_date != 0 {
+    if php_zend_type_core::value_is_nonzero(in_0.have_begin_date) {
         *begin = in_0.begin;
     } else {
         timelib_time_dtor(in_0.begin);
     }
-    if in_0.have_end_date != 0 {
+    if php_zend_type_core::value_is_nonzero(in_0.have_end_date) {
         *end = in_0.end;
     } else {
         timelib_time_dtor(in_0.end);
     }
-    if in_0.have_period != 0 {
+    if php_zend_type_core::value_is_nonzero(in_0.have_period) {
         *period = in_0.period;
     } else {
         timelib_rel_time_dtor(in_0.period);
     }
-    if in_0.have_recurrences != 0 {
+    if php_zend_type_core::value_is_nonzero(in_0.have_recurrences) {
         *recurrences = in_0.recurrences;
     }
 }

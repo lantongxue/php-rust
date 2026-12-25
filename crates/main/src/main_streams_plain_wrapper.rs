@@ -2292,7 +2292,7 @@ pub unsafe extern "C" fn php_stream_parse_fopen_modes(
     }
     if !strchr(mode, '+' as i32).is_null() {
         flags |= O_RDWR;
-    } else if flags != 0 {
+    } else if php_zend_type_core::value_is_nonzero(flags) {
         flags |= O_WRONLY;
     } else {
         flags |= O_RDONLY;
@@ -2310,7 +2310,7 @@ unsafe extern "C" fn do_fstat(
     mut d: *mut php_stdio_stream_data,
     mut force: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*d).cached_fstat() == 0 || force != 0 && (*d).no_forced_fstat() == 0 {
+    if (*d).cached_fstat() == 0 || php_zend_type_core::value_is_nonzero(force) && (*d).no_forced_fstat() == 0 {
         let mut fd: ::core::ffi::c_int = 0;
         let mut r: ::core::ffi::c_int = 0;
         fd = if php_zend_type_core::ptr_is_present((*d).file.is_null()) {
@@ -2867,7 +2867,7 @@ unsafe extern "C" fn php_stdiop_close(
         );
         (*data).last_mapped_addr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if close_handle != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
         if php_zend_type_core::ptr_is_present((*data).file.is_null()) {
             if (*data).is_process_pipe() != 0 {
                 *__errno_location() = 0 as ::core::ffi::c_int;
@@ -3085,7 +3085,7 @@ unsafe extern "C" fn php_stdiop_set_option(
             } else {
                 1 as ::core::ffi::c_int
             };
-            if value != 0 {
+            if php_zend_type_core::value_is_nonzero(value) {
                 flags &= !O_NONBLOCK;
             } else {
                 flags |= O_NONBLOCK;
@@ -3517,7 +3517,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
     } else if expand_filepath(filename, &raw mut realpath as *mut ::core::ffi::c_char).is_null() {
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if persistent != 0 {
+    if php_zend_type_core::value_is_nonzero(persistent) {
         zend_spprintf(
             &raw mut persistent_id,
             0 as size_t,
@@ -3799,7 +3799,7 @@ unsafe extern "C" fn php_plain_files_rename(
                             success = 0 as ::core::ffi::c_int;
                         }
                     }
-                    if success != 0 {
+                    if php_zend_type_core::value_is_nonzero(success) {
                         if chmod(url_to, sb.st_mode) != 0 {
                             php_error_docref2(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3818,7 +3818,7 @@ unsafe extern "C" fn php_plain_files_rename(
                             }
                         }
                     }
-                    if success != 0 {
+                    if php_zend_type_core::value_is_nonzero(success) {
                         unlink(url_from);
                     }
                 } else {
@@ -3998,7 +3998,7 @@ unsafe extern "C" fn php_plain_files_mkdir(
             }
             loop {
                 *p = DEFAULT_SLASH as ::core::ffi::c_char;
-                if n == 0 {
+                if php_zend_type_core::value_is_zero(n) {
                     break;
                 }
                 n -= 1;

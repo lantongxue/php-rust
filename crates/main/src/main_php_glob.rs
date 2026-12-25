@@ -420,7 +420,7 @@ unsafe extern "C" fn globexp2(
                 current_block_37 = 9441801433784995173;
             }
             RBRACE => {
-                if i != 0 {
+                if php_zend_type_core::value_is_nonzero(i) {
                     i -= 1;
                     current_block_37 = 9441801433784995173;
                 } else {
@@ -436,7 +436,7 @@ unsafe extern "C" fn globexp2(
         }
         match current_block_37 {
             16432913894821498969 => {
-                if !(i != 0 && *pm as ::core::ffi::c_int == COMMA) {
+                if !(php_zend_type_core::value_is_nonzero(i) && *pm as ::core::ffi::c_int == COMMA) {
                     lm = ls;
                     while pl < pm {
                         let fresh66 = pl;
@@ -457,7 +457,7 @@ unsafe extern "C" fn globexp2(
                         }
                     }
                     rv = globexp1(&raw mut patbuf as *mut Char, pglob, limitp);
-                    if rv != 0 && rv != PHP_GLOB_NOMATCH {
+                    if php_zend_type_core::value_is_nonzero(rv) && rv != PHP_GLOB_NOMATCH {
                         return rv;
                     }
                     pl = pm.offset(1 as ::core::ffi::c_int as isize);
@@ -568,14 +568,14 @@ unsafe extern "C" fn g_strncmp(
     loop {
         let fresh52 = n;
         n = n.wrapping_sub(1);
-        if !(fresh52 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh52)) {
             break;
         }
         let fresh53 = s2;
         s2 = s2.offset(1);
         rv = *(s1 as *mut Char) as ::core::ffi::c_int
             - *(fresh53 as *const ::core::ffi::c_uchar) as ::core::ffi::c_int;
-        if rv != 0 {
+        if php_zend_type_core::value_is_nonzero(rv) {
             break;
         }
         let fresh54 = s1;
@@ -688,7 +688,7 @@ unsafe extern "C" fn glob0(
                         if c == LBRACKET && *qpatnext as ::core::ffi::c_int == ':' as i32 {
                             loop {
                                 err = g_charclass(&raw mut qpatnext, &raw mut bufnext);
-                                if err != 0 {
+                                if php_zend_type_core::value_is_nonzero(err) {
                                     break;
                                 }
                                 let fresh11 = qpatnext;
@@ -981,7 +981,7 @@ unsafe extern "C" fn glob2(
             q = q.offset(1);
             *fresh38 = *fresh37;
         }
-        if anymeta == 0 {
+        if php_zend_type_core::value_is_zero(anymeta) {
             pathend = q;
             pattern = p;
             while *pattern as ::core::ffi::c_int == '/' as i32 {
@@ -1118,7 +1118,7 @@ unsafe extern "C" fn glob3(
                     pglob,
                     limitp,
                 );
-                if err != 0 {
+                if php_zend_type_core::value_is_nonzero(err) {
                     break;
                 }
             }
@@ -1437,7 +1437,7 @@ pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
         loop {
             let fresh70 = i;
             i = i.wrapping_sub(1);
-            if !(fresh70 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh70)) {
                 break;
             }
             free(*pp as *mut ::core::ffi::c_void);
@@ -1545,7 +1545,7 @@ unsafe extern "C" fn g_Ctoc(
     loop {
         let fresh31 = len;
         len = len.wrapping_sub(1);
-        if !(fresh31 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh31)) {
             break;
         }
         let fresh32 = str;

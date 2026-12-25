@@ -1763,7 +1763,7 @@ pub unsafe extern "C" fn php_stream_bucket_new(
     }) as *mut php_stream_bucket;
     (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
     (*bucket).next = (*bucket).prev;
-    if is_persistent as ::core::ffi::c_int != 0 && buf_persistent == 0 {
+    if is_persistent as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(buf_persistent) {
         (*bucket).buf = (if 1 as ::core::ffi::c_int != 0 {
             __zend_malloc(buflen)
         } else if 0 != 0 {
@@ -1845,7 +1845,7 @@ pub unsafe extern "C" fn php_stream_bucket_new(
     } else {
         (*bucket).buf = buf;
         (*bucket).buflen = buflen;
-        (*bucket).own_buf = own_buf != 0;
+        (*bucket).own_buf = php_zend_type_core::value_is_nonzero(own_buf);
     }
     (*bucket).is_persistent = is_persistent;
     (*bucket).refcount = 1 as ::core::ffi::c_int;
@@ -2448,7 +2448,7 @@ pub unsafe extern "C" fn php_stream_filter_free(mut filter: *mut php_stream_filt
     if (*(*filter).fops).dtor.is_some() {
         (*(*filter).fops).dtor.expect("non-null function pointer")(filter);
     }
-    if (*filter).is_persistent != 0 {
+    if php_zend_type_core::value_is_nonzero((*filter).is_persistent) {
         free(filter as *mut ::core::ffi::c_void);
     } else {
         _efree(filter as *mut ::core::ffi::c_void);

@@ -282,14 +282,14 @@ unsafe extern "C" fn do_range_limit_days_relative(
     );
     year = *base_y;
     month = *base_m;
-    if invert == 0 {
+    if php_zend_type_core::value_is_zero(invert) {
         while *d < 0 as timelib_sll {
             dec_month(&raw mut year, &raw mut month);
             leapyear = (year % 4 as timelib_sll == 0 as timelib_sll
                 && (year % 100 as timelib_sll != 0 as timelib_sll
                     || year % 400 as timelib_sll == 0 as timelib_sll))
                 as ::core::ffi::c_int as timelib_sll;
-            days = (if leapyear != 0 {
+            days = (if php_zend_type_core::value_is_nonzero(leapyear) {
                 days_in_month_leap[month as usize]
             } else {
                 days_in_month[month as usize]
@@ -303,7 +303,7 @@ unsafe extern "C" fn do_range_limit_days_relative(
                 && (year % 100 as timelib_sll != 0 as timelib_sll
                     || year % 400 as timelib_sll == 0 as timelib_sll))
                 as ::core::ffi::c_int as timelib_sll;
-            days = (if leapyear != 0 {
+            days = (if php_zend_type_core::value_is_nonzero(leapyear) {
                 days_in_month_leap[month as usize]
             } else {
                 days_in_month[month as usize]
@@ -335,7 +335,7 @@ unsafe extern "C" fn do_range_limit_days(
         && (*y % 100 as timelib_sll != 0 as timelib_sll
             || *y % 400 as timelib_sll == 0 as timelib_sll)) as ::core::ffi::c_int
         as timelib_sll;
-    days_per_month_current_year = if leapyear != 0 {
+    days_per_month_current_year = if php_zend_type_core::value_is_nonzero(leapyear) {
         &raw mut days_in_month_leap as *mut ::core::ffi::c_int
     } else {
         &raw mut days_in_month as *mut ::core::ffi::c_int
@@ -352,7 +352,7 @@ unsafe extern "C" fn do_range_limit_days(
             && (previous_year % 100 as timelib_sll != 0 as timelib_sll
                 || previous_year % 400 as timelib_sll == 0 as timelib_sll))
             as ::core::ffi::c_int as timelib_sll;
-        days_in_previous_month = (if leapyear != 0 {
+        days_in_previous_month = (if php_zend_type_core::value_is_nonzero(leapyear) {
             days_in_month_leap[previous_month as usize]
         } else {
             days_in_month[previous_month as usize]
@@ -521,11 +521,11 @@ pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
     );
 }
 unsafe extern "C" fn do_adjust_relative(mut time: *mut timelib_time) {
-    if (*time).relative.have_weekday_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*time).relative.have_weekday_relative) {
         do_adjust_for_weekday(time);
     }
     timelib_do_normalize(time);
-    if (*time).have_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*time).have_relative) {
         (*time).us += (*time).relative.us;
         (*time).s += (*time).relative.s;
         (*time).i += (*time).relative.i;
@@ -580,7 +580,7 @@ unsafe extern "C" fn do_adjust_special_weekday(mut time: *mut timelib_time) {
     (*time).d += rem;
 }
 unsafe extern "C" fn do_adjust_special(mut time: *mut timelib_time) {
-    if (*time).relative.have_special_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*time).relative.have_special_relative) {
         match (*time).relative.special.type_0 {
             1 => {
                 do_adjust_special_weekday(time);
@@ -596,7 +596,7 @@ unsafe extern "C" fn do_adjust_special(mut time: *mut timelib_time) {
     );
 }
 unsafe extern "C" fn do_adjust_special_early(mut time: *mut timelib_time) {
-    if (*time).relative.have_special_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*time).relative.have_special_relative) {
         match (*time).relative.special.type_0 {
             2 => {
                 (*time).d = 1 as timelib_sll;
@@ -668,8 +668,8 @@ unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut
     );
     actual_offset = after_offset;
     actual_transition_time = after_transition_time;
-    if current_offset == after_offset && (*tz).have_zone != 0 {
-        if current_offset >= 0 as int32_t && (*tz).dst != 0 && current_is_dst == 0 {
+    if current_offset == after_offset && php_zend_type_core::value_is_nonzero((*tz).have_zone) {
+        if current_offset >= 0 as int32_t && php_zend_type_core::value_is_nonzero((*tz).dst) && php_zend_type_core::value_is_zero(current_is_dst) {
             let mut earlier_offset: int32_t = 0;
             let mut earlier_transition_time: timelib_sll = 0;
             timelib_get_time_zone_offset_info(
@@ -685,7 +685,7 @@ unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut
                 actual_offset = earlier_offset;
                 actual_transition_time = earlier_transition_time;
             }
-        } else if current_offset <= 0 as int32_t && current_is_dst != 0 && (*tz).dst == 0 {
+        } else if current_offset <= 0 as int32_t && php_zend_type_core::value_is_nonzero(current_is_dst) && php_zend_type_core::value_is_zero((*tz).dst) {
             let mut later_offset: int32_t = 0;
             let mut later_transition_time: timelib_sll = 0;
             timelib_get_time_zone_offset_info(
@@ -709,7 +709,7 @@ unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut
             >= actual_transition_time + (current_offset - actual_offset) as timelib_sll
         && ((*tz).sse - actual_offset as timelib_sll) < actual_transition_time)
         as ::core::ffi::c_int;
-    if current_offset != actual_offset && in_transition == 0 {
+    if current_offset != actual_offset && php_zend_type_core::value_is_zero(in_transition) {
         adjustment = -actual_offset as timelib_sll;
     } else {
         adjustment = -current_offset as timelib_sll;

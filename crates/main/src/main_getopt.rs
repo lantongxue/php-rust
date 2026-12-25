@@ -100,7 +100,7 @@ unsafe extern "C" fn php_opt_error(
     mut err: ::core::ffi::c_int,
     mut show_err: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if show_err != 0 {
+    if php_zend_type_core::value_is_nonzero(show_err) {
         fprintf(
             stderr,
             b"Error in argument %d, char %d: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -166,7 +166,7 @@ pub unsafe extern "C" fn php_getopt(
     if *optind >= argc {
         return -(1 as ::core::ffi::c_int);
     }
-    if dash == 0 {
+    if php_zend_type_core::value_is_zero(dash) {
         if *(*argv.offset(*optind as isize)).offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
             != '-' as i32
@@ -234,7 +234,7 @@ pub unsafe extern "C" fn php_getopt(
         dash = 0 as ::core::ffi::c_int;
         arg_start += strlen((*opts.offset(php_optidx as isize)).opt_name) as ::core::ffi::c_int;
     } else {
-        if dash == 0 {
+        if php_zend_type_core::value_is_zero(dash) {
             dash = 1 as ::core::ffi::c_int;
             optchr = 1 as ::core::ffi::c_int;
         }

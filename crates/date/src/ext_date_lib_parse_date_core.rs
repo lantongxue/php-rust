@@ -8241,7 +8241,7 @@ unsafe extern "C" fn alloc_error_message(
     let mut is_pow2: ::core::ffi::c_int = (*count & *count - 1 as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     let mut current_block_1: u64;
-    if is_pow2 != 0 {
+    if php_zend_type_core::value_is_nonzero(is_pow2) {
         current_block_1 = 792017965103506125;
     } else {
         current_block_1 = 14916268686031723178;
@@ -8954,7 +8954,7 @@ unsafe extern "C" fn abbr_search(
         match current_block_14 {
             7095457783677275021 => {
                 let mut current_block_9: u64;
-                if first_found == 0 {
+                if php_zend_type_core::value_is_zero(first_found) {
                     current_block_9 = 6873731126896040597;
                 } else {
                     current_block_9 = 11812396948646013369;
@@ -8992,7 +8992,7 @@ unsafe extern "C" fn abbr_search(
         tp = tp.offset(1);
     }
     let mut current_block_19: u64;
-    if first_found != 0 {
+    if php_zend_type_core::value_is_nonzero(first_found) {
         current_block_19 = 7976072742316086414;
     } else {
         current_block_19 = 12039483399334584727;
@@ -9507,7 +9507,7 @@ pub unsafe extern "C" fn timelib_strtotime(
         }
     }
     let mut current_block_50: u64;
-    if (*in_0.time).have_time != 0
+    if php_zend_type_core::value_is_nonzero((*in_0.time).have_time)
         && timelib_valid_time((*in_0.time).h, (*in_0.time).i, (*in_0.time).s) == 0
     {
         current_block_50 = 7333393191927787629;
@@ -9526,7 +9526,7 @@ pub unsafe extern "C" fn timelib_strtotime(
         _ => {}
     }
     let mut current_block_53: u64;
-    if (*in_0.time).have_date != 0
+    if php_zend_type_core::value_is_nonzero((*in_0.time).have_date)
         && timelib_valid_date((*in_0.time).y, (*in_0.time).m, (*in_0.time).d) == 0
     {
         current_block_53 = 8845338526596852646;
@@ -10090,7 +10090,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
     let mut current_block_192: u64;
     while *fptr as ::core::ffi::c_int != 0 && *ptr as ::core::ffi::c_int != 0 {
         begin = ptr;
-        if prefix_char != 0 {
+        if php_zend_type_core::value_is_nonzero(prefix_char) {
             current_block_192 = 5948590327928692120;
         } else {
             current_block_192 = 15345278821338558188;
@@ -10335,7 +10335,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
                     (*s).tzdb,
                     tz_get_wrapper,
                 ) as ::core::ffi::c_int;
-                if tz_not_found != 0 {
+                if php_zend_type_core::value_is_nonzero(tz_not_found) {
                     current_block_190 = 17809788131590720680;
                 } else {
                     current_block_190 = 13434751124187322381;
@@ -11210,7 +11210,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
             }
             14893029325846850110 => {
                 tmp = timelib_lookup_month(&raw mut ptr) as timelib_sll;
-                if tmp == 0 {
+                if php_zend_type_core::value_is_zero(tmp) {
                     current_block_190 = 5372832139739605200;
                 } else {
                     current_block_190 = 13660591889533726445;
@@ -11520,7 +11520,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
     match current_block_209 {
         12691661418490471423 => {
             let mut done: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            while *fptr as ::core::ffi::c_int != 0 && done == 0 {
+            while *fptr as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(done) {
                 let mut current_block_204: u64;
                 match timelib_lookup_format(*fptr, format_map) as ::core::ffi::c_uint {
                     23 => {
@@ -11801,8 +11801,8 @@ pub unsafe extern "C" fn timelib_fill_holes(
     mut options: ::core::ffi::c_int,
 ) {
     let mut current_block_4: u64;
-    if options & TIMELIB_OVERRIDE_TIME == 0 && (*parsed).have_date != 0
-        && (*parsed).have_time == 0
+    if options & TIMELIB_OVERRIDE_TIME == 0 && php_zend_type_core::value_is_nonzero((*parsed).have_date)
+        && php_zend_type_core::value_is_zero((*parsed).have_time)
     {
         current_block_4 = 18088007599891946824;
     } else {

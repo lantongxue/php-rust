@@ -1552,12 +1552,12 @@ pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(
         }
         i += 1;
     }
-    if has_bin != 0 {
+    if php_zend_type_core::value_is_nonzero(has_bin) {
         let fresh4 = res_curs;
         res_curs = res_curs + 1;
         *result.offset(fresh4 as isize) = 'b' as i32 as ::core::ffi::c_char;
     }
-    if has_plus != 0 {
+    if php_zend_type_core::value_is_nonzero(has_plus) {
         let fresh5 = res_curs;
         res_curs = res_curs + 1;
         *result.offset(fresh5 as isize) = '+' as i32 as ::core::ffi::c_char;
@@ -1634,7 +1634,7 @@ pub unsafe extern "C" fn _php_stream_cast(
             }
         }
     } else if php_zend_type_core::ptr_is_present((*stream).readfilters.head.is_null()) || php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()) {
-        if show_err != 0 {
+        if php_zend_type_core::value_is_nonzero(show_err) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -1647,7 +1647,7 @@ pub unsafe extern "C" fn _php_stream_cast(
         && (*(*stream).ops).cast.expect("non-null function pointer")(stream, castas, ret)
             == SUCCESS as ::core::ffi::c_int)
     {
-        if show_err != 0 {
+        if php_zend_type_core::value_is_nonzero(show_err) {
             static mut cast_names: [*const ::core::ffi::c_char; 4] = [
                 b"STDIO FILE*\0" as *const u8 as *const ::core::ffi::c_char,
                 b"File Descriptor\0" as *const u8 as *const ::core::ffi::c_char,

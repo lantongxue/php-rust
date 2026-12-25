@@ -2286,7 +2286,7 @@ pub unsafe extern "C" fn php_stream_xport_connect(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_stream_xport_param>() as size_t,
     );
-    param.op = (if asynchronous != 0 {
+    param.op = (if php_zend_type_core::value_is_nonzero(asynchronous) {
         STREAM_XPORT_OP_CONNECT_ASYNC as ::core::ffi::c_int
     } else {
         STREAM_XPORT_OP_CONNECT as ::core::ffi::c_int
@@ -2503,7 +2503,7 @@ pub unsafe extern "C" fn php_stream_xport_get_name(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_stream_xport_param>() as size_t,
     );
-    param.op = (if want_peer != 0 {
+    param.op = (if php_zend_type_core::value_is_nonzero(want_peer) {
         STREAM_XPORT_OP_GET_PEER_NAME as ::core::ffi::c_int
     } else {
         STREAM_XPORT_OP_GET_NAME as ::core::ffi::c_int
@@ -2694,7 +2694,7 @@ pub unsafe extern "C" fn php_stream_xport_recvfrom(
         }
         return recvd_len + param.outputs.returncode;
     }
-    return if recvd_len != 0 {
+    return if php_zend_type_core::value_is_nonzero(recvd_len) {
         recvd_len
     } else {
         -(1 as ::core::ffi::c_int)
@@ -2738,7 +2738,7 @@ pub unsafe extern "C" fn php_stream_xport_sendto(
     let mut oob: ::core::ffi::c_int = 0;
     oob = (flags & STREAM_OOB as ::core::ffi::c_int == STREAM_OOB as ::core::ffi::c_int)
         as ::core::ffi::c_int;
-    if (oob != 0 || php_zend_type_core::ptr_is_present(addr.is_null())) && php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()) {
+    if (php_zend_type_core::value_is_nonzero(oob) || php_zend_type_core::ptr_is_present(addr.is_null())) && php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,

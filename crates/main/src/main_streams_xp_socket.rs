@@ -2687,7 +2687,7 @@ unsafe extern "C" fn php_sockop_close(
     if php_zend_type_core::ptr_is_absent(sock.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if close_handle != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
         if (*sock).socket != SOCK_ERR {
             close((*sock).socket as ::core::ffi::c_int);
             (*sock).socket = SOCK_ERR as php_socket_t;
@@ -2760,7 +2760,7 @@ unsafe extern "C" fn sock_recvfrom(
     let mut ret: ::core::ffi::c_int = 0;
     let mut want_addr: ::core::ffi::c_int =
         (php_zend_type_core::ptr_is_present(textaddr.is_null()) || php_zend_type_core::ptr_is_present(addr.is_null())) as ::core::ffi::c_int;
-    if want_addr != 0 {
+    if php_zend_type_core::value_is_nonzero(want_addr) {
         let mut sa: php_sockaddr_storage = sockaddr_storage {
             ss_family: 0,
             __ss_padding: [0; 118],
@@ -2782,7 +2782,7 @@ unsafe extern "C" fn sock_recvfrom(
         } else {
             ret
         };
-        if sl != 0 {
+        if php_zend_type_core::value_is_nonzero(sl) {
             php_network_populate_name_from_sockaddr(
                 &raw mut sa as *mut sockaddr,
                 sl,
@@ -2871,7 +2871,7 @@ unsafe extern "C" fn php_sockop_set_option(
                     }
                 }
             }
-            return if alive != 0 {
+            return if php_zend_type_core::value_is_nonzero(alive) {
                 PHP_STREAM_OPTION_RETURN_OK
             } else {
                 PHP_STREAM_OPTION_RETURN_ERR
@@ -2880,9 +2880,9 @@ unsafe extern "C" fn php_sockop_set_option(
         PHP_STREAM_OPTION_BLOCKING => {
             oldmode = (*sock).is_blocked as ::core::ffi::c_int;
             if SUCCESS as ::core::ffi::c_int
-                == php_set_sock_blocking((*sock).socket, value != 0) as ::core::ffi::c_int
+                == php_set_sock_blocking((*sock).socket, php_zend_type_core::value_is_nonzero(value)) as ::core::ffi::c_int
             {
-                (*sock).is_blocked = value != 0;
+                (*sock).is_blocked = php_zend_type_core::value_is_nonzero(value);
                 return oldmode;
             }
             return PHP_STREAM_OPTION_RETURN_ERR;
@@ -3331,7 +3331,7 @@ unsafe extern "C" fn parse_ip_address_ex(
         if php_zend_type_core::ptr_is_absent(p.is_null())
             || *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != ':' as i32
         {
-            if get_err != 0 {
+            if php_zend_type_core::value_is_nonzero(get_err) {
                 *err = zend_strpprintf(
                     0 as size_t,
                     b"Failed to parse IPv6 address \"%s\"\0" as *const u8
@@ -3342,7 +3342,7 @@ unsafe extern "C" fn parse_ip_address_ex(
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         if !parse_port(p.offset(2 as ::core::ffi::c_int as isize), portno) {
-            if get_err != 0 {
+            if php_zend_type_core::value_is_nonzero(get_err) {
                 *err = zend_strpprintf(
                     0 as size_t,
                     b"Failed to parse port of address \"%s\"\0" as *const u8
@@ -3357,7 +3357,7 @@ unsafe extern "C" fn parse_ip_address_ex(
             (p.offset_from(str) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
         );
     }
-    if str_len != 0 {
+    if php_zend_type_core::value_is_nonzero(str_len) {
         colon = memchr(
             str as *const ::core::ffi::c_void,
             ':' as i32,
@@ -3368,7 +3368,7 @@ unsafe extern "C" fn parse_ip_address_ex(
     }
     if php_zend_type_core::ptr_is_present(colon.is_null()) {
         if !parse_port(colon.offset(1 as ::core::ffi::c_int as isize), portno) {
-            if get_err != 0 {
+            if php_zend_type_core::value_is_nonzero(get_err) {
                 *err = zend_strpprintf(
                     0 as size_t,
                     b"Failed to parse port of address \"%s\"\0" as *const u8
@@ -3380,7 +3380,7 @@ unsafe extern "C" fn parse_ip_address_ex(
         }
         host = _estrndup(str, colon.offset_from(str) as ::core::ffi::c_long as size_t);
     } else {
-        if get_err != 0 {
+        if php_zend_type_core::value_is_nonzero(get_err) {
             *err = zend_strpprintf(
                 0 as size_t,
                 b"Failed to parse address \"%s\"\0" as *const u8 as *const ::core::ffi::c_char,

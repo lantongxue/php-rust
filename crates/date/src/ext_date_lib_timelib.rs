@@ -397,7 +397,7 @@ pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offse
 pub unsafe extern "C" fn timelib_get_tz_abbr_ptr(
     mut t: *mut timelib_time,
 ) -> *mut ::core::ffi::c_char {
-    if (*t).sse_uptodate == 0 {
+    if php_zend_type_core::value_is_zero((*t).sse_uptodate) {
         timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
     }
     return (*t).tz_abbr;
@@ -784,7 +784,7 @@ pub unsafe extern "C" fn timelib_strcasecmp(
     loop {
         let fresh0 = len;
         len = len.wrapping_sub(1);
-        if !(fresh0 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
         let fresh1 = s1;
@@ -825,7 +825,7 @@ pub unsafe extern "C" fn timelib_strncasecmp(
     loop {
         let fresh3 = len;
         len = len.wrapping_sub(1);
-        if !(fresh3 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh3)) {
             break;
         }
         let fresh4 = s1;
@@ -881,7 +881,7 @@ pub unsafe extern "C" fn timelib_dump_date(
             (*d).us,
         );
     }
-    if (*d).is_localtime != 0 {
+    if php_zend_type_core::value_is_nonzero((*d).is_localtime) {
         match (*d).zone_type {
             1 => {
                 printf(
@@ -927,7 +927,7 @@ pub unsafe extern "C" fn timelib_dump_date(
         }
     }
     if options & 1 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
-        if (*d).have_relative != 0 {
+        if php_zend_type_core::value_is_nonzero((*d).have_relative) {
             printf(
                 b"%3lldY %3lldM %3lldD / %3lldH %3lldM %3lldS\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -938,7 +938,7 @@ pub unsafe extern "C" fn timelib_dump_date(
                 (*d).relative.i,
                 (*d).relative.s,
             );
-            if (*d).relative.us != 0 {
+            if php_zend_type_core::value_is_nonzero((*d).relative.us) {
                 printf(
                     b" 0.%06lld\0" as *const u8 as *const ::core::ffi::c_char,
                     (*d).relative.us,
@@ -955,14 +955,14 @@ pub unsafe extern "C" fn timelib_dump_date(
                     _ => {}
                 }
             }
-            if (*d).relative.have_weekday_relative != 0 {
+            if php_zend_type_core::value_is_nonzero((*d).relative.have_weekday_relative) {
                 printf(
                     b" / %d.%d\0" as *const u8 as *const ::core::ffi::c_char,
                     (*d).relative.weekday,
                     (*d).relative.weekday_behavior,
                 );
             }
-            if (*d).relative.have_special_relative != 0 {
+            if php_zend_type_core::value_is_nonzero((*d).relative.have_special_relative) {
                 match (*d).relative.special.type_0 {
                     1 => {
                         printf(
@@ -997,7 +997,7 @@ pub unsafe extern "C" fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
         (*d).i,
         (*d).s,
         (*d).days,
-        if (*d).invert != 0 {
+        if php_zend_type_core::value_is_nonzero((*d).invert) {
             b" inverted\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char

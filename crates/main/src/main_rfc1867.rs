@@ -3435,7 +3435,7 @@ unsafe extern "C" fn php_ap_memstr(
             ptr as *const ::core::ffi::c_void,
             (if needlen < len { needlen } else { len }) as size_t,
         ) == 0 as ::core::ffi::c_int
-            && (partial != 0 || len >= needlen)
+            && (php_zend_type_core::value_is_nonzero(partial) || len >= needlen)
         {
             break;
         }
@@ -3520,7 +3520,7 @@ unsafe extern "C" fn multipart_buffer_read_body(
             ::core::mem::size_of::<[::core::ffi::c_char; 5120]>() as size_t,
             ::core::ptr::null_mut::<::core::ffi::c_int>(),
         );
-        if !(read_bytes != 0) {
+        if !(php_zend_type_core::value_is_nonzero(read_bytes)) {
             break;
         }
         let mut new_out: *mut ::core::ffi::c_char = (if 1 as ::core::ffi::c_int != 0 {
@@ -4499,7 +4499,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                     fresh0,
                                 );
                             }
-                            if skip_upload == 0 {
+                            if php_zend_type_core::value_is_zero(skip_upload) {
                                 let mut c: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
                                 tmp = param;
                                 while *tmp != 0 {
@@ -4533,7 +4533,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                             total_bytes = cancel_upload as int64_t;
                             temp_filename = ::core::ptr::null_mut::<zend_string>();
                             fd = -(1 as ::core::ffi::c_int);
-                            if skip_upload == 0 && php_rfc1867_callback.is_some() {
+                            if php_zend_type_core::value_is_zero(skip_upload) && php_rfc1867_callback.is_some() {
                                 let mut event_file_start: multipart_event_file_start =
                                     _multipart_event_file_start {
                                         post_bytes_processed: 0,
@@ -4571,7 +4571,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                     continue;
                                 }
                             }
-                            if skip_upload != 0 {
+                            if php_zend_type_core::value_is_nonzero(skip_upload) {
                                 _efree(param as *mut ::core::ffi::c_void);
                                 _efree(filename as *mut ::core::ffi::c_void);
                                 current_block = 5854763015135596753;
@@ -4584,7 +4584,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                 }
                                 offset = 0 as zend_off_t;
                                 end = 0 as ::core::ffi::c_int;
-                                if cancel_upload == 0 {
+                                if php_zend_type_core::value_is_zero(cancel_upload) {
                                     blen = multipart_buffer_read(
                                         mbuff,
                                         &raw mut buff as *mut ::core::ffi::c_char,
@@ -4618,7 +4618,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         cancel_upload = PHP_UPLOAD_ERROR_E;
                                     }
                                 }
-                                while cancel_upload == 0 && blen > 0 as size_t {
+                                while php_zend_type_core::value_is_zero(cancel_upload) && blen > 0 as size_t {
                                     if php_rfc1867_callback.is_some() {
                                         let mut event_file_data: multipart_event_file_data =
                                             _multipart_event_file_data {
@@ -4663,7 +4663,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             > upload_max_filesize
                                     {
                                         cancel_upload = PHP_UPLOAD_ERROR_A;
-                                    } else if max_file_size != 0
+                                    } else if php_zend_type_core::value_is_nonzero(max_file_size)
                                         && (total_bytes as size_t).wrapping_add(blen) as zend_long
                                             > max_file_size
                                     {
@@ -4698,7 +4698,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                 if fd != -(1 as ::core::ffi::c_int) {
                                     close(fd);
                                 }
-                                if cancel_upload == 0 && end == 0 {
+                                if php_zend_type_core::value_is_zero(cancel_upload) && php_zend_type_core::value_is_zero(end) {
                                     cancel_upload = PHP_UPLOAD_ERROR_C;
                                 }
                                 if php_rfc1867_callback.is_some() {
@@ -4738,7 +4738,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         cancel_upload = PHP_UPLOAD_ERROR_X;
                                     }
                                 }
-                                if cancel_upload != 0 {
+                                if php_zend_type_core::value_is_nonzero(cancel_upload) {
                                     if php_zend_type_core::ptr_is_present(temp_filename.is_null()) {
                                         if cancel_upload != PHP_UPLOAD_ERROR_E {
                                             unlink(
@@ -4779,7 +4779,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                 as ::core::ffi::c_int
                                                 == ']' as i32)
                                             as ::core::ffi::c_int;
-                                    if is_arr_upload != 0 {
+                                    if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                         array_len = strlen(start_arr);
                                         if php_zend_type_core::ptr_is_present(array_index.is_null()) {
                                             _efree(array_index as *mut ::core::ffi::c_void);
@@ -4847,7 +4847,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                 as ::core::ffi::c_uint;
                                         }
                                     }
-                                    if is_arr_upload != 0 {
+                                    if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                         if php_zend_type_core::ptr_is_present(abuf.is_null()) {
                                             _efree(abuf as *mut ::core::ffi::c_void);
                                         }
@@ -4890,7 +4890,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                     if php_zend_type_core::ptr_is_absent(s.is_null()) {
                                         s = filename;
                                     }
-                                    if is_arr_upload != 0 {
+                                    if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                         ap_php_snprintf(
                                             lbuf,
                                             llen as size_t,
@@ -4919,7 +4919,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         current_block = 14903338694991711737;
                                     } else {
                                         s = ::core::ptr::null_mut::<::core::ffi::c_char>();
-                                        if is_arr_upload != 0 {
+                                        if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                             ap_php_snprintf(
                                                 lbuf,
                                                 llen as size_t,
@@ -4948,7 +4948,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             current_block = 14903338694991711737;
                                         } else {
                                             _efree(filename as *mut ::core::ffi::c_void);
-                                            if cancel_upload != 0 || {
+                                            if php_zend_type_core::value_is_nonzero(cancel_upload) || {
                                                 cd = php_mime_get_hdr_value(
                                                     header,
                                                     b"Content-Type\0" as *const u8
@@ -4966,7 +4966,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                     *s = '\0' as i32 as ::core::ffi::c_char;
                                                 }
                                             }
-                                            if is_arr_upload != 0 {
+                                            if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                                 ap_php_snprintf(
                                                     lbuf,
                                                     llen as size_t,
@@ -5007,7 +5007,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                 if !add_protected_variable(param) {
                                                     current_block = 16865856787015282923;
                                                 } else {
-                                                    if is_arr_upload != 0 {
+                                                    if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                                         ap_php_snprintf(
                                                             lbuf,
                                                             llen as size_t,
@@ -5094,7 +5094,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                 cancel_upload as zend_long;
                                                             (*__z_2).u1.type_info =
                                                                 IS_LONG as uint32_t;
-                                                            if cancel_upload != 0 {
+                                                            if php_zend_type_core::value_is_nonzero(cancel_upload) {
                                                                 let mut __z_3: *mut zval =
                                                                     &raw mut file_size;
                                                                 (*__z_3).value.lval =
@@ -5123,7 +5123,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                 (*__z_4).u1.type_info =
                                                                     IS_LONG as uint32_t;
                                                             }
-                                                            if is_arr_upload != 0 {
+                                                            if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                                                 ap_php_snprintf(
                                                                     lbuf,
                                                                     llen as size_t,
@@ -5154,7 +5154,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                 current_block =
                                                                     16865856787015282923;
                                                             } else {
-                                                                if is_arr_upload != 0 {
+                                                                if php_zend_type_core::value_is_nonzero(is_arr_upload) {
                                                                     ap_php_snprintf(
                                                                         lbuf,
                                                                         llen as size_t,
@@ -5171,7 +5171,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                         param,
                                                                     );
                                                                 }
-                                                                if size_overflow != 0 {
+                                                                if php_zend_type_core::value_is_nonzero(size_overflow) {
                                                                     let mut _s: *const ::core::ffi::c_char = &raw mut file_size_buf
                                                                         as *mut ::core::ffi::c_char;
                                                                     let mut __z_5: *mut zval =
@@ -5191,7 +5191,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                     &raw mut file_size,
                                                                     (&raw mut core_globals.http_globals as *mut zval)
                                                                         .offset(TRACK_VARS_FILES as isize) as *mut zval,
-                                                                    size_overflow != 0,
+                                                                    php_zend_type_core::value_is_nonzero(size_overflow),
                                                                 ) {
                                                                     current_block = 16865856787015282923;
                                                                 } else {

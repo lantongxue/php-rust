@@ -296,7 +296,7 @@ unsafe extern "C" fn timelib_diff_with_tzid(
         (*rt).s = flipped % 60 as timelib_sll;
         (*rt).invert = 1 as ::core::ffi::c_int - (*rt).invert;
     }
-    timelib_do_rel_normalize(if (*rt).invert != 0 { one } else { two }, rt);
+    timelib_do_rel_normalize(if php_zend_type_core::value_is_nonzero((*rt).invert) { one } else { two }, rt);
     if (*one).dst == 1 as ::core::ffi::c_int && (*two).dst == 0 as ::core::ffi::c_int {
         if php_zend_type_core::ptr_is_present((*two).tz_info.is_null()) {
             if (*two).sse - (*one).sse + dst_corr < SECS_PER_DAY as timelib_sll {
@@ -313,7 +313,7 @@ unsafe extern "C" fn timelib_diff_with_tzid(
                 &raw mut trans_transition_time,
                 ::core::ptr::null_mut::<::core::ffi::c_uint>(),
             );
-            if success != 0
+            if php_zend_type_core::value_is_nonzero(success)
                 && !((*one).sse + SECS_PER_DAY as timelib_sll > trans_transition_time
                     && (*one).sse + SECS_PER_DAY as timelib_sll <= trans_transition_time + dst_corr)
                 && (*two).sse >= trans_transition_time
@@ -372,7 +372,7 @@ pub unsafe extern "C" fn timelib_diff(
     (*rt).s = (*two).s - (*one).s - (*two).z as timelib_sll + (*one).z as timelib_sll;
     (*rt).us = (*two).us - (*one).us;
     (*rt).days = timelib_diff_days(one, two) as timelib_sll;
-    timelib_do_rel_normalize(if (*rt).invert != 0 { one } else { two }, rt);
+    timelib_do_rel_normalize(if php_zend_type_core::value_is_nonzero((*rt).invert) { one } else { two }, rt);
     return rt;
 }
 #[no_mangle]
@@ -429,14 +429,14 @@ pub unsafe extern "C" fn timelib_add(
 ) -> *mut timelib_time {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
-    if (*interval).have_weekday_relative != 0 || (*interval).have_special_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*interval).have_weekday_relative) || php_zend_type_core::value_is_nonzero((*interval).have_special_relative) {
         memcpy(
             &raw mut (*t).relative as *mut ::core::ffi::c_void,
             interval as *const ::core::ffi::c_void,
             ::core::mem::size_of::<timelib_rel_time>() as size_t,
         );
     } else {
-        if (*interval).invert != 0 {
+        if php_zend_type_core::value_is_nonzero((*interval).invert) {
             bias = -(1 as ::core::ffi::c_int);
         }
         memset(
@@ -466,7 +466,7 @@ pub unsafe extern "C" fn timelib_sub(
 ) -> *mut timelib_time {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
-    if (*interval).invert != 0 {
+    if php_zend_type_core::value_is_nonzero((*interval).invert) {
         bias = -(1 as ::core::ffi::c_int);
     }
     memset(
@@ -513,7 +513,7 @@ pub unsafe extern "C" fn timelib_add_wall(
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
     (*t).have_relative = 1 as ::core::ffi::c_uint;
     (*t).sse_uptodate = 0 as ::core::ffi::c_uint;
-    if (*interval).have_weekday_relative != 0 || (*interval).have_special_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*interval).have_weekday_relative) || php_zend_type_core::value_is_nonzero((*interval).have_special_relative) {
         memcpy(
             &raw mut (*t).relative as *mut ::core::ffi::c_void,
             interval as *const ::core::ffi::c_void,
@@ -522,7 +522,7 @@ pub unsafe extern "C" fn timelib_add_wall(
         timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
         timelib_update_from_sse(t);
     } else {
-        if (*interval).invert != 0 {
+        if php_zend_type_core::value_is_nonzero((*interval).invert) {
             bias = -(1 as ::core::ffi::c_int);
         }
         memset(
@@ -533,7 +533,7 @@ pub unsafe extern "C" fn timelib_add_wall(
         (*t).relative.y = (*interval).y * bias as timelib_sll;
         (*t).relative.m = (*interval).m * bias as timelib_sll;
         (*t).relative.d = (*interval).d * bias as timelib_sll;
-        if (*t).relative.y != 0 || (*t).relative.m != 0 || (*t).relative.d != 0 {
+        if php_zend_type_core::value_is_nonzero((*t).relative.y) || php_zend_type_core::value_is_nonzero((*t).relative.m) || php_zend_type_core::value_is_nonzero((*t).relative.d) {
             timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
         }
         if (*interval).us == 0 as timelib_sll {
@@ -578,7 +578,7 @@ pub unsafe extern "C" fn timelib_sub_wall(
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
     (*t).have_relative = 1 as ::core::ffi::c_uint;
     (*t).sse_uptodate = 0 as ::core::ffi::c_uint;
-    if (*interval).have_weekday_relative != 0 || (*interval).have_special_relative != 0 {
+    if php_zend_type_core::value_is_nonzero((*interval).have_weekday_relative) || php_zend_type_core::value_is_nonzero((*interval).have_special_relative) {
         memcpy(
             &raw mut (*t).relative as *mut ::core::ffi::c_void,
             interval as *const ::core::ffi::c_void,
@@ -587,7 +587,7 @@ pub unsafe extern "C" fn timelib_sub_wall(
         timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
         timelib_update_from_sse(t);
     } else {
-        if (*interval).invert != 0 {
+        if php_zend_type_core::value_is_nonzero((*interval).invert) {
             bias = -(1 as ::core::ffi::c_int);
         }
         memset(
@@ -598,7 +598,7 @@ pub unsafe extern "C" fn timelib_sub_wall(
         (*t).relative.y = 0 as timelib_sll - (*interval).y * bias as timelib_sll;
         (*t).relative.m = 0 as timelib_sll - (*interval).m * bias as timelib_sll;
         (*t).relative.d = 0 as timelib_sll - (*interval).d * bias as timelib_sll;
-        if (*t).relative.y != 0 || (*t).relative.m != 0 || (*t).relative.d != 0 {
+        if php_zend_type_core::value_is_nonzero((*t).relative.y) || php_zend_type_core::value_is_nonzero((*t).relative.m) || php_zend_type_core::value_is_nonzero((*t).relative.d) {
             timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
         }
         if (*interval).us == 0 as timelib_sll {

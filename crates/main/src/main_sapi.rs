@@ -154,7 +154,7 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
     if php_zend_type_core::ptr_is_present((*sg).request_info.request_body.is_null()) {
         (*sg).request_info.request_body = std::ptr::null_mut();
     }
-    if php_zend_type_core::ptr_is_present((*sg).server_context.is_null()) && (*sg).post_read == 0 {
+    if php_zend_type_core::ptr_is_present((*sg).server_context.is_null()) && php_zend_type_core::value_is_zero((*sg).post_read) {
         // Consume all remaining request input (SAPI_POST_BLOCK_SIZE
         // is 0x4000, main/SAPI.h:28).
         let mut dummy = [0u8; 0x4000];
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *c
     if php_zend_type_core::ptr_is_present(val.is_null()) {
         let val = val.add(1);
         let first = *val as u8;
-        if !first.is_ascii_alphanumeric() && first != b'"' && first != b'\'' && first != 0 {
+        if !first.is_ascii_alphanumeric() && first != b'"' && first != b'\'' && php_zend_type_core::value_is_nonzero(first) {
             php_ini_builder_quoted(
                 b,
                 arg,

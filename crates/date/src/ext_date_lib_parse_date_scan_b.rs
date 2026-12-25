@@ -917,7 +917,7 @@ unsafe extern "C" fn alloc_error_message(
     let mut is_pow2: ::core::ffi::c_int = (*count & *count - 1 as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     let mut current_block_1: u64;
-    if is_pow2 != 0 {
+    if php_zend_type_core::value_is_nonzero(is_pow2) {
         current_block_1 = 792017965103506125;
     } else {
         current_block_1 = 14916268686031723178;
@@ -47352,7 +47352,7 @@ pub unsafe extern "C" fn timelib_scan_b(
                         tz_get_wrapper,
                     ) as ::core::ffi::c_int;
                     let mut current_block_9270: u64;
-                    if tz_not_found != 0 {
+                    if php_zend_type_core::value_is_nonzero(tz_not_found) {
                         current_block_9270 = 11420541472521287151;
                     } else {
                         current_block_9270 = 15540939398650144773;
@@ -55040,7 +55040,7 @@ pub unsafe extern "C" fn timelib_scan_b(
                                 tz_get_wrapper,
                             ) as ::core::ffi::c_int;
                             let mut current_block_20323: u64;
-                            if tz_not_found_1 != 0 {
+                            if php_zend_type_core::value_is_nonzero(tz_not_found_1) {
                                 current_block_20323 = 18099304191624592448;
                             } else {
                                 current_block_20323 = 15267356237788483527;
@@ -67565,7 +67565,7 @@ pub unsafe extern "C" fn timelib_scan_b(
                             tz_get_wrapper,
                         ) as ::core::ffi::c_int;
                         let mut current_block_11855: u64;
-                        if tz_not_found_0 != 0 {
+                        if php_zend_type_core::value_is_nonzero(tz_not_found_0) {
                             current_block_11855 = 11044989934579934395;
                         } else {
                             current_block_11855 = 11352661824448204542;
@@ -67798,7 +67798,7 @@ pub unsafe extern "C" fn timelib_scan_b(
                     tz_get_wrapper,
                 ) as ::core::ffi::c_int;
                 let mut current_block_20885: u64;
-                if tz_not_found_2 != 0 {
+                if php_zend_type_core::value_is_nonzero(tz_not_found_2) {
                     current_block_20885 = 5197227549236346144;
                 } else {
                     current_block_20885 = 6844423395967448460;

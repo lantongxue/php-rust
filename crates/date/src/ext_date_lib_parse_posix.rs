@@ -495,7 +495,7 @@ unsafe extern "C" fn calc_transition(
         TIMELIB_POSIX_TRANS_TYPE_JULIAN_NO_FEB29 => {
             let mut value: timelib_sll =
                 ((*psi).c2rust_unnamed.days - 1 as ::core::ffi::c_int) as timelib_sll;
-            if leap_year != 0 && (*psi).c2rust_unnamed.days >= 60 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonzero(leap_year) && (*psi).c2rust_unnamed.days >= 60 as ::core::ffi::c_int {
                 value += 1;
             }
             return value * SECS_PER_DAY as timelib_sll;

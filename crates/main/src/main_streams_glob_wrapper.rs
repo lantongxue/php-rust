@@ -1842,7 +1842,7 @@ unsafe extern "C" fn php_glob_stream_path_split(
         path = pos.offset(1 as ::core::ffi::c_int as isize);
     }
     *p_file = path;
-    if get_path != 0 {
+    if php_zend_type_core::value_is_nonzero(get_path) {
         if php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
             _efree((*pglob).path as *mut ::core::ffi::c_void);
         }
@@ -2049,7 +2049,7 @@ unsafe extern "C" fn php_glob_stream_opener(
     (*pglob).pattern_len = strlen(pos);
     (*pglob).pattern = _estrndup(pos, (*pglob).pattern_len);
     (*pglob).flags |= PHP_GLOB_APPEND;
-    if (*pglob).glob.gl_pathc != 0 {
+    if php_zend_type_core::value_is_nonzero((*pglob).glob.gl_pathc) {
         php_glob_stream_path_split(
             pglob,
             *(*pglob)

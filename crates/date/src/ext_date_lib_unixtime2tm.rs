@@ -422,7 +422,7 @@ pub unsafe extern "C" fn timelib_apply_localtime(
     mut t: *mut timelib_time,
     mut localtime: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    if localtime != 0 {
+    if php_zend_type_core::value_is_nonzero(localtime) {
         if php_zend_type_core::ptr_is_absent((*t).tz_info.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }

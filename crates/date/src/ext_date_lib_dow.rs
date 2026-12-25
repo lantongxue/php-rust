@@ -61,7 +61,7 @@ unsafe extern "C" fn timelib_day_of_week_ex(
         m_table_common[m as usize]
     }) as timelib_sll;
     dow = positive_mod(c1 + y1 + m1 + y1 / 4 as timelib_sll + d, 7 as timelib_sll);
-    if iso != 0 {
+    if php_zend_type_core::value_is_nonzero(iso) {
         if dow == 0 as timelib_sll {
             dow = 7 as timelib_sll;
         }
@@ -196,7 +196,7 @@ pub unsafe extern "C" fn timelib_isoweek_from_date(
             || (y - 1 as timelib_sll) % 400 as timelib_sll == 0 as timelib_sll))
         as ::core::ffi::c_int;
     doy = (timelib_day_of_year(y, m, d) + 1 as timelib_sll) as ::core::ffi::c_int;
-    if y_leap != 0 && m > 2 as timelib_sll {
+    if php_zend_type_core::value_is_nonzero(y_leap) && m > 2 as timelib_sll {
         doy += 1;
     }
     jan1weekday = timelib_day_of_week(y, 1 as timelib_sll, 1 as timelib_sll) as ::core::ffi::c_int;
@@ -210,7 +210,7 @@ pub unsafe extern "C" fn timelib_isoweek_from_date(
     if doy <= 8 as ::core::ffi::c_int - jan1weekday && jan1weekday > 4 as ::core::ffi::c_int {
         *iy = y - 1 as timelib_sll;
         if jan1weekday == 5 as ::core::ffi::c_int
-            || jan1weekday == 6 as ::core::ffi::c_int && prev_y_leap != 0
+            || jan1weekday == 6 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(prev_y_leap)
         {
             *iw = 53 as timelib_sll;
         } else {
@@ -221,7 +221,7 @@ pub unsafe extern "C" fn timelib_isoweek_from_date(
     }
     if *iy == y {
         let mut i: ::core::ffi::c_int = 0;
-        i = if y_leap != 0 {
+        i = if php_zend_type_core::value_is_nonzero(y_leap) {
             366 as ::core::ffi::c_int
         } else {
             365 as ::core::ffi::c_int

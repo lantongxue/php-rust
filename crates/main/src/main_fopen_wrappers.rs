@@ -2725,7 +2725,7 @@ pub unsafe extern "C" fn php_check_open_basedir_ex(
             }
             ptr = end;
         }
-        if warn != 0 {
+        if php_zend_type_core::value_is_nonzero(warn) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2835,7 +2835,7 @@ pub unsafe extern "C" fn php_fopen_primary_script(
         && php_zend_type_core::ptr_is_present(path_info.is_null())
         && {
             length = strlen(core_globals.doc_root);
-            length != 0
+            php_zend_type_core::value_is_nonzero(length)
         }
         && *core_globals
             .doc_root
@@ -2895,7 +2895,7 @@ pub unsafe extern "C" fn php_fopen_primary_script(
         resolved_path as *mut zend_string,
         0 as ::core::ffi::c_int != 0,
     );
-    orig_display_errors = core_globals.display_errors != 0;
+    orig_display_errors = php_zend_type_core::value_is_nonzero(core_globals.display_errors);
     core_globals.display_errors = 0 as uint8_t;
     zend_stream_init_filename_ex(file_handle, filename as *mut zend_string);
     (*file_handle).primary_script = 1 as ::core::ffi::c_int != 0;
@@ -3070,7 +3070,7 @@ pub unsafe extern "C" fn php_resolve_path(
             ptr = ::core::ptr::null::<::core::ffi::c_char>();
         }
         actual_path = &raw mut trypath as *mut ::core::ffi::c_char;
-        if is_stream_wrapper != 0 {
+        if php_zend_type_core::value_is_nonzero(is_stream_wrapper) {
             wrapper = php_stream_locate_url_wrapper(
                 &raw mut trypath as *mut ::core::ffi::c_char,
                 &raw mut actual_path,
