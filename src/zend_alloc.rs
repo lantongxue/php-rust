@@ -1973,7 +1973,7 @@ unsafe extern "C" fn zend_mm_delayed_verror(
         script_filename = zend_get_compiled_filename();
         script_lineno = zend_get_compiled_lineno() as uint32_t;
     }
-    if script_filename.is_null() {
+    if crate::zend_type_core::ptr_is_absent(script_filename.is_null()) {
         script_filename = *zend_known_strings
             .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string;
@@ -2021,11 +2021,11 @@ pub unsafe extern "C" fn zend_mm_delayed_error_or_panic(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
-    if !(*info).message.is_null() {
+    if crate::zend_type_core::ptr_is_present((*info).message.is_null()) {
         zend_string_release((*info).message);
         (*info).message = ::core::ptr::null_mut::<zend_string>();
     }
-    if !(*info).filename.is_null() {
+    if crate::zend_type_core::ptr_is_present((*info).filename.is_null()) {
         zend_string_release((*info).filename);
         (*info).filename = ::core::ptr::null_mut::<zend_string>();
     }
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn zend_mm_hard_limit_error(
         script_filename = zend_get_compiled_filename();
         script_lineno = zend_get_compiled_lineno() as uint32_t;
     }
-    if script_filename.is_null() {
+    if crate::zend_type_core::ptr_is_absent(script_filename.is_null()) {
         script_filename = *zend_known_strings
             .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string;
@@ -2072,7 +2072,7 @@ unsafe extern "C" fn zend_mm_check_limit(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if gc as ::core::ffi::c_int != 0 && zend_mm_gc(heap) != 0 {
-            if !did_gc.is_null() {
+            if crate::zend_type_core::ptr_is_present(did_gc.is_null()) {
                 *did_gc = true_0 != 0;
             }
         }
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn zend_mm_check_limit(
         // chunks from earlier allocations/requests inflated real_size
         // and tripped the hard limit (gh11189, gh24777).
         while gc
-            && !(*heap).cached_chunks.is_null()
+            && crate::zend_type_core::ptr_is_present((*heap).cached_chunks.is_null())
             && ((*heap).limit < (*heap).real_size
                 || add_size > (*heap).limit.wrapping_sub((*heap).real_size))
         {
@@ -2388,7 +2388,7 @@ unsafe extern "C" fn zend_mm_chunk_alloc_int(
     mut alignment: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut ptr: *mut ::core::ffi::c_void = zend_mm_mmap(size);
-    if ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
         return NULL_0
     } else if ptr as size_t & alignment.wrapping_sub(1 as size_t) == 0 as size_t {
         if zend_mm_use_huge_pages {
@@ -2399,7 +2399,7 @@ unsafe extern "C" fn zend_mm_chunk_alloc_int(
         let mut offset: size_t = 0;
         zend_mm_munmap(ptr, size);
         ptr = zend_mm_mmap(size.wrapping_add(alignment).wrapping_sub(_real_page_size));
-        if ptr.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
             return NULL_0;
         }
         offset = ptr as size_t & alignment.wrapping_sub(1 as size_t);
@@ -2428,7 +2428,7 @@ unsafe extern "C" fn zend_mm_chunk_alloc(
     mut size: size_t,
     mut alignment: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if !(*heap).storage.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present((*heap).storage.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut ptr: *mut ::core::ffi::c_void = (*(*heap).storage)
             .handlers
             .chunk_alloc
@@ -2442,7 +2442,7 @@ unsafe extern "C" fn zend_mm_chunk_free(
     mut addr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
-    if !(*heap).storage.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present((*heap).storage.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*(*heap).storage)
             .handlers
             .chunk_free
@@ -2457,7 +2457,7 @@ unsafe extern "C" fn zend_mm_chunk_truncate(
     mut old_size: size_t,
     mut new_size: size_t,
 ) -> ::core::ffi::c_int {
-    if !(*heap).storage.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present((*heap).storage.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*heap).storage).handlers.chunk_truncate.is_some() {
             return (*(*heap).storage)
                 .handlers
@@ -2482,7 +2482,7 @@ unsafe extern "C" fn zend_mm_chunk_extend(
     mut old_size: size_t,
     mut new_size: size_t,
 ) -> ::core::ffi::c_int {
-    if !(*heap).storage.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present((*heap).storage.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*heap).storage).handlers.chunk_extend.is_some() {
             return (*(*heap).storage)
                 .handlers
@@ -2606,7 +2606,7 @@ unsafe extern "C" fn zend_mm_alloc_pages(
         }
         if (*chunk).next == (*heap).main_chunk {
             loop {
-                if !(*heap).cached_chunks.is_null() {
+                if crate::zend_type_core::ptr_is_present((*heap).cached_chunks.is_null()) {
                     (*heap).cached_chunks_count -= 1;
                     chunk = (*heap).cached_chunks;
                     (*heap).cached_chunks = (*chunk).next;
@@ -2632,7 +2632,7 @@ unsafe extern "C" fn zend_mm_alloc_pages(
                             ZEND_MM_CHUNK_SIZE,
                             ZEND_MM_CHUNK_SIZE,
                         ) as *mut zend_mm_chunk;
-                        if chunk.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                        if crate::zend_type_core::ptr_is_absent(chunk.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
                             if zend_mm_gc(heap) != 0
@@ -2642,7 +2642,7 @@ unsafe extern "C" fn zend_mm_alloc_pages(
                                         ZEND_MM_CHUNK_SIZE,
                                         ZEND_MM_CHUNK_SIZE,
                                     ) as *mut zend_mm_chunk;
-                                    !chunk.is_null()
+                                    crate::zend_type_core::ptr_is_present(chunk.is_null())
                                 }
                             {} else {
                                 zend_out_of_memory();
@@ -2727,7 +2727,7 @@ unsafe extern "C" fn zend_mm_alloc_large_ex(
         heap,
         pages_count as uint32_t,
     );
-    if ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return NULL_0;
     }
     let mut size_0: size_t = (*heap)
@@ -2777,7 +2777,7 @@ unsafe extern "C" fn zend_mm_delete_chunk(
         (*heap).cached_chunks = chunk;
     } else {
         (*heap).real_size = (*heap).real_size.wrapping_sub(ZEND_MM_CHUNK_SIZE);
-        if (*heap).cached_chunks.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*heap).cached_chunks.is_null()) {
             if (*heap).chunks_count != (*heap).last_chunks_delete_boundary {
                 (*heap).last_chunks_delete_boundary = (*heap).chunks_count;
                 (*heap).last_chunks_delete_count = 0 as ::core::ffi::c_int;
@@ -2785,7 +2785,7 @@ unsafe extern "C" fn zend_mm_delete_chunk(
                 (*heap).last_chunks_delete_count += 1;
             }
         }
-        if (*heap).cached_chunks.is_null() || (*chunk).num > (*(*heap).cached_chunks).num
+        if crate::zend_type_core::ptr_is_absent((*heap).cached_chunks.is_null()) || (*chunk).num > (*(*heap).cached_chunks).num
         {
             zend_mm_chunk_free(
                 heap,
@@ -2922,7 +2922,7 @@ unsafe extern "C" fn zend_mm_get_next_free_slot(
     mut slot: *mut zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
     let mut next: *mut zend_mm_free_slot = (*slot).next_free_slot;
-    if !next.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(next.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut shadow: *mut zend_mm_free_slot = *((slot as *mut ::core::ffi::c_char)
             .offset(bin_data_size[bin_num as usize] as isize)
             .offset(
@@ -2949,7 +2949,7 @@ unsafe extern "C" fn zend_mm_alloc_small_slow(
     let mut p: *mut zend_mm_free_slot = ::core::ptr::null_mut::<zend_mm_free_slot>();
     let mut end: *mut zend_mm_free_slot = ::core::ptr::null_mut::<zend_mm_free_slot>();
     bin = zend_mm_alloc_pages(heap, bin_pages[bin_num as usize]) as *mut zend_mm_bin;
-    if bin.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(bin.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*heap).size = (*heap)
             .size
             .wrapping_sub(bin_data_size[bin_num as usize] as size_t);
@@ -3086,7 +3086,7 @@ unsafe extern "C" fn zend_mm_free_heap(
             * 1024 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(1 as size_t);
     if (page_offset == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if !ptr.is_null() {
+        if crate::zend_type_core::ptr_is_present(ptr.is_null()) {
             zend_mm_free_huge(heap, ptr);
         }
     } else {
@@ -3179,11 +3179,11 @@ unsafe extern "C" fn zend_mm_realloc_slow(
     >();
     let mut orig_peak: size_t = (*heap).peak;
     ret = zend_mm_alloc_heap(heap, size);
-    if !ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         memcpy(ret, ptr, copy_size);
         zend_mm_free_heap(heap, ptr);
     }
-    if !ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*heap).peak = if orig_peak > (*heap).size { orig_peak } else { (*heap).size };
     }
     return ret;
@@ -3275,7 +3275,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
             * 1024 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(1 as size_t);
     if (page_offset == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_absent(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return _zend_mm_alloc(heap, size)
         } else {
             return zend_mm_realloc_huge(heap, ptr, size, copy_size)
@@ -3308,7 +3308,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
                             as usize] as size_t
                 {
                     ret = zend_mm_alloc_small(heap, zend_mm_small_size_to_bin(size));
-                    if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         current_block = 159618882467703219;
                     } else {
                         copy_size = if use_copy_size as ::core::ffi::c_int != 0 {
@@ -3327,7 +3327,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
             } else if size <= ZEND_MM_MAX_SMALL_SIZE as size_t {
                 let mut orig_peak: size_t = (*heap).peak;
                 ret = zend_mm_alloc_small(heap, zend_mm_small_size_to_bin(size));
-                if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 159618882467703219;
                 } else {
                     copy_size = if use_copy_size as ::core::ffi::c_int != 0 {
@@ -3469,10 +3469,10 @@ unsafe extern "C" fn zend_mm_del_huge_block(
 ) -> size_t {
     let mut prev: *mut zend_mm_huge_list = ::core::ptr::null_mut::<zend_mm_huge_list>();
     let mut list: *mut zend_mm_huge_list = (*heap).huge_list;
-    while !list.is_null() {
+    while crate::zend_type_core::ptr_is_present(list.is_null()) {
         if (*list).ptr == ptr {
             let mut size: size_t = 0;
-            if !prev.is_null() {
+            if crate::zend_type_core::ptr_is_present(prev.is_null()) {
                 (*prev).next = (*list).next;
             } else {
                 (*heap).huge_list = (*list).next;
@@ -3496,7 +3496,7 @@ unsafe extern "C" fn zend_mm_get_huge_block_size(
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
     let mut list: *mut zend_mm_huge_list = (*heap).huge_list;
-    while !list.is_null() {
+    while crate::zend_type_core::ptr_is_present(list.is_null()) {
         if (*list).ptr == ptr {
             return (*list).size;
         }
@@ -3515,7 +3515,7 @@ unsafe extern "C" fn zend_mm_change_huge_block_size(
     mut size: size_t,
 ) {
     let mut list: *mut zend_mm_huge_list = (*heap).huge_list;
-    while !list.is_null() {
+    while crate::zend_type_core::ptr_is_present(list.is_null()) {
         if (*list).ptr == ptr {
             (*list).size = size;
             return;
@@ -3556,11 +3556,11 @@ unsafe extern "C" fn zend_mm_alloc_huge(
         return NULL_0;
     }
     ptr = zend_mm_chunk_alloc(heap, new_size, ZEND_MM_CHUNK_SIZE);
-    if ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if zend_mm_gc(heap) != 0
             && {
                 ptr = zend_mm_chunk_alloc(heap, new_size, ZEND_MM_CHUNK_SIZE);
-                !ptr.is_null()
+                crate::zend_type_core::ptr_is_present(ptr.is_null())
             }
         {} else {
             zend_out_of_memory();
@@ -3626,13 +3626,13 @@ pub unsafe extern "C" fn zend_mm_refresh_key_child(mut heap: *mut zend_mm_heap) 
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < ZEND_MM_BINS {
         let mut slot: *mut zend_mm_free_slot = (*heap).free_slot[i as usize];
-        if !slot.is_null() {
+        if crate::zend_type_core::ptr_is_present(slot.is_null()) {
             let mut next: *mut zend_mm_free_slot = ::core::ptr::null_mut::<
                 zend_mm_free_slot,
             >();
             loop {
                 next = (*slot).next_free_slot;
-                if next.is_null() {
+                if crate::zend_type_core::ptr_is_absent(next.is_null()) {
                     break;
                 }
                 let mut shadow: *mut zend_mm_free_slot = *((slot
@@ -3663,7 +3663,7 @@ unsafe extern "C" fn zend_mm_init() -> *mut zend_mm_heap {
         ZEND_MM_CHUNK_SIZE,
     ) as *mut zend_mm_chunk;
     let mut heap: *mut zend_mm_heap = ::core::ptr::null_mut::<zend_mm_heap>();
-    if chunk.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(chunk.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         fprintf(
             stderr,
             b"Can't initialize heap\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3728,7 +3728,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
     while i < ZEND_MM_BINS as uint32_t {
         has_free_pages = false_0 != 0;
         p = (*heap).free_slot[i as usize];
-        while !p.is_null() {
+        while crate::zend_type_core::ptr_is_present(p.is_null()) {
             chunk = (p as size_t
                 & !((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
                     * 1024 as ::core::ffi::c_int) as size_t)
@@ -3771,7 +3771,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
                 .offset(i as isize) as *mut *mut zend_mm_free_slot
                 as *mut zend_mm_free_slot;
             p = (*q).next_free_slot;
-            while !p.is_null() {
+            while crate::zend_type_core::ptr_is_present(p.is_null()) {
                 chunk = (p as size_t
                     & !((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
                         * 1024 as ::core::ffi::c_int) as size_t)
@@ -3893,7 +3893,7 @@ unsafe extern "C" fn zend_mm_check_freelists(mut heap: *mut zend_mm_heap) {
     let mut bin_num: uint32_t = 0 as uint32_t;
     while bin_num < ZEND_MM_BINS as uint32_t {
         let mut slot: *mut zend_mm_free_slot = (*heap).free_slot[bin_num as usize];
-        while !slot.is_null() {
+        while crate::zend_type_core::ptr_is_present(slot.is_null()) {
             slot = zend_mm_get_next_free_slot(heap, bin_num, slot);
         }
         bin_num = bin_num.wrapping_add(1);
@@ -3945,7 +3945,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
     }
     list = (*heap).huge_list;
     (*heap).huge_list = ::core::ptr::null_mut::<zend_mm_huge_list>();
-    while !list.is_null() {
+    while crate::zend_type_core::ptr_is_present(list.is_null()) {
         let mut q: *mut zend_mm_huge_list = list;
         list = (*list).next;
         zend_mm_chunk_free(heap, (*q).ptr, (*q).size);
@@ -3960,7 +3960,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
         (*heap).cached_chunks_count += 1;
     }
     if full {
-        while !(*heap).cached_chunks.is_null() {
+        while crate::zend_type_core::ptr_is_present((*heap).cached_chunks.is_null()) {
             p = (*heap).cached_chunks;
             (*heap).cached_chunks = (*p).next;
             zend_mm_chunk_free(heap, p as *mut ::core::ffi::c_void, ZEND_MM_CHUNK_SIZE);
@@ -3974,7 +3974,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
         (*heap).avg_chunks_count = ((*heap).avg_chunks_count
             + (*heap).peak_chunks_count as ::core::ffi::c_double) / 2.0f64;
         while (*heap).cached_chunks_count as ::core::ffi::c_double + 0.9f64
-            > (*heap).avg_chunks_count && !(*heap).cached_chunks.is_null()
+            > (*heap).avg_chunks_count && crate::zend_type_core::ptr_is_present((*heap).cached_chunks.is_null())
         {
             p = (*heap).cached_chunks;
             (*heap).cached_chunks = (*p).next;
@@ -3982,7 +3982,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
             (*heap).cached_chunks_count -= 1;
         }
         p = (*heap).cached_chunks;
-        while !p.is_null() {
+        while crate::zend_type_core::ptr_is_present(p.is_null()) {
             let mut q_1: *mut zend_mm_chunk = (*p).next;
             memset(
                 p as *mut ::core::ffi::c_void,
@@ -4088,7 +4088,7 @@ pub unsafe extern "C" fn _zend_mm_block_size(
                 (*heap).c2rust_unnamed.tracked_allocs,
                 h,
             ) as *mut zval;
-            if !size_zv.is_null() {
+            if crate::zend_type_core::ptr_is_present(size_zv.is_null()) {
                 return (*size_zv).value.lval as size_t;
             }
         } else if (*heap).custom_heap._malloc
@@ -4122,13 +4122,13 @@ pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> boo
                 (*alloc_globals.mm_heap).c2rust_unnamed.tracked_allocs,
                 h,
             ) as *mut zval;
-            if !size_zv.is_null() {
+            if crate::zend_type_core::ptr_is_present(size_zv.is_null()) {
                 return 1 as ::core::ffi::c_int != 0;
             }
         }
         return 0 as ::core::ffi::c_int != 0;
     }
-    if !(*alloc_globals.mm_heap).main_chunk.is_null() {
+    if crate::zend_type_core::ptr_is_present((*alloc_globals.mm_heap).main_chunk.is_null()) {
         let mut chunk: *mut zend_mm_chunk = (*alloc_globals.mm_heap).main_chunk;
         loop {
             if ptr >= chunk as *mut ::core::ffi::c_void as *const ::core::ffi::c_void
@@ -4146,7 +4146,7 @@ pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> boo
         }
     }
     let mut block: *mut zend_mm_huge_list = (*alloc_globals.mm_heap).huge_list;
-    while !block.is_null() {
+    while crate::zend_type_core::ptr_is_present(block.is_null()) {
         if ptr >= (*block).ptr as *const ::core::ffi::c_void
             && ptr
                 < ((*block).ptr as *mut ::core::ffi::c_char)
@@ -5831,7 +5831,7 @@ pub unsafe extern "C" fn zend_strndup(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     p = malloc(length.wrapping_add(1 as size_t)) as *mut ::core::ffi::c_char;
-    if p.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(p.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_out_of_memory();
     }
     if (length != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -5854,7 +5854,7 @@ pub unsafe extern "C" fn _fecalloc(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut p: *mut ::core::ffi::c_void = _safe_femalloc(nmemb, size, 0 as size_t);
-    if p.is_null() {
+    if crate::zend_type_core::ptr_is_absent(p.is_null()) {
         return NULL_0;
     }
     memset(p, 0 as ::core::ffi::c_int, nmemb.wrapping_mul(size));
@@ -6082,13 +6082,13 @@ pub unsafe extern "C" fn shutdown_memory_manager(
 /// php_request_shutdown (main/main.c:2092).
 pub unsafe fn zend_mm_trim_cached_chunks() {
     let heap = alloc_globals.mm_heap;
-    if heap.is_null() {
+    if crate::zend_type_core::ptr_is_absent(heap.is_null()) {
         return;
     }
     (*heap).avg_chunks_count =
         ((*heap).avg_chunks_count + (*heap).peak_chunks_count as f64) / 2.0;
     while (*heap).cached_chunks_count as f64 + 0.9 > (*heap).avg_chunks_count
-        && !(*heap).cached_chunks.is_null()
+        && crate::zend_type_core::ptr_is_present((*heap).cached_chunks.is_null())
     {
         let p = (*heap).cached_chunks;
         (*heap).cached_chunks = (*p).next;
@@ -6108,7 +6108,7 @@ pub unsafe fn zend_mm_trim_cached_chunks() {
 /// the script unlimited.
 pub unsafe fn zend_mm_force_memory_limit(memory_limit: usize) {
     let heap = alloc_globals.mm_heap;
-    if heap.is_null() {
+    if crate::zend_type_core::ptr_is_absent(heap.is_null()) {
         return;
     }
     (*heap).limit = memory_limit.min(ZEND_MM_LIMIT_MAX);
@@ -6218,7 +6218,7 @@ unsafe extern "C" fn tracked_malloc(mut size: size_t) -> *mut ::core::ffi::c_voi
         return NULL_0;
     }
     let mut ptr: *mut ::core::ffi::c_void = malloc(size);
-    if ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_out_of_memory();
     }
     tracked_add(heap, ptr, size);
@@ -6227,7 +6227,7 @@ unsafe extern "C" fn tracked_malloc(mut size: size_t) -> *mut ::core::ffi::c_voi
     return ptr;
 }
 unsafe extern "C" fn tracked_free(mut ptr: *mut ::core::ffi::c_void) {
-    if ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
         return;
     }
     let mut heap: *mut zend_mm_heap = alloc_globals.mm_heap;
@@ -6244,7 +6244,7 @@ unsafe extern "C" fn tracked_realloc(
     let mut heap: *mut zend_mm_heap = alloc_globals.mm_heap;
     let mut old_size_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut old_size: size_t = 0 as size_t;
-    if !ptr.is_null() {
+    if crate::zend_type_core::ptr_is_present(ptr.is_null()) {
         old_size_zv = tracked_get_size_zv(heap, ptr);
         old_size = (*old_size_zv).value.lval as size_t;
     }
@@ -6262,7 +6262,7 @@ unsafe extern "C" fn tracked_realloc(
             return NULL_0;
         }
     }
-    if !old_size_zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(old_size_zv.is_null()) {
         zend_hash_del_bucket(
             (*heap).c2rust_unnamed.tracked_allocs,
             old_size_zv as *mut Bucket,
@@ -6342,7 +6342,7 @@ unsafe extern "C" fn poison_malloc(mut size: size_t) -> *mut ::core::ffi::c_void
                 * 2 as ::core::ffi::c_int) as size_t,
         );
     let mut ptr: *mut ::core::ffi::c_void = zend_mm_alloc_heap(heap, size);
-    if !ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*heap).c2rust_unnamed.debug.poison_alloc {
             memset(
                 ptr,
@@ -6358,7 +6358,7 @@ unsafe extern "C" fn poison_malloc(mut size: size_t) -> *mut ::core::ffi::c_void
 }
 unsafe extern "C" fn poison_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut heap: *mut zend_mm_heap = alloc_globals.mm_heap;
-    if !ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (ptr == heap as *mut ::core::ffi::c_void) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -6385,7 +6385,7 @@ unsafe extern "C" fn poison_realloc(
 ) -> *mut ::core::ffi::c_void {
     let mut heap: *mut zend_mm_heap = alloc_globals.mm_heap;
     let mut new: *mut ::core::ffi::c_void = poison_malloc(size);
-    if !ptr.is_null() {
+    if crate::zend_type_core::ptr_is_present(ptr.is_null()) {
         let mut oldsize: size_t = zend_mm_size(
             heap,
             (ptr as *mut ::core::ffi::c_char)
@@ -6491,7 +6491,7 @@ unsafe extern "C" fn poison_enable(
             '=' as i32,
             end.offset_from(tmp) as ::core::ffi::c_long as size_t,
         ) as *mut ::core::ffi::c_char;
-        if tmp.is_null() {
+        if crate::zend_type_core::ptr_is_absent(tmp.is_null()) {
             let mut key_len: size_t = end.offset_from(key) as ::core::ffi::c_long
                 as size_t;
             fprintf(
@@ -6628,9 +6628,9 @@ unsafe extern "C" fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_glo
         ::core::ffi::c_char,
     >();
     tmp = getenv(b"USE_ZEND_ALLOC\0" as *const u8 as *const ::core::ffi::c_char);
-    if !tmp.is_null() && atoll(tmp) == 0 {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) && atoll(tmp) == 0 {
         tmp = getenv(b"USE_TRACKED_ALLOC\0" as *const u8 as *const ::core::ffi::c_char);
-        let mut tracked: bool = !tmp.is_null() && atoll(tmp) != 0;
+        let mut tracked: bool = crate::zend_type_core::ptr_is_present(tmp.is_null()) && atoll(tmp) != 0;
         (*alloc_globals_0).mm_heap = malloc(
             ::core::mem::size_of::<zend_mm_heap>() as size_t,
         ) as *mut zend_mm_heap;
@@ -6702,12 +6702,12 @@ unsafe extern "C" fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_glo
     tmp = getenv(
         b"USE_ZEND_ALLOC_HUGE_PAGES\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if !tmp.is_null() && atoll(tmp) != 0 {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) && atoll(tmp) != 0 {
         zend_mm_use_huge_pages = true_0 != 0;
     }
     (*alloc_globals_0).mm_heap = zend_mm_init();
     tmp = getenv(b"ZEND_MM_DEBUG\0" as *const u8 as *const ::core::ffi::c_char);
-    if !tmp.is_null() {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         poison_enable((*alloc_globals_0).mm_heap, tmp);
     }
 }
@@ -6823,20 +6823,20 @@ pub unsafe extern "C" fn zend_mm_get_custom_handlers_ex(
         *_malloc = (*_heap).custom_heap._malloc;
         *_free = (*_heap).custom_heap._free;
         *_realloc = (*_heap).custom_heap._realloc;
-        if !_gc.is_null() {
+        if crate::zend_type_core::ptr_is_present(_gc.is_null()) {
             *_gc = (*_heap).custom_heap._gc;
         }
-        if !_shutdown.is_null() {
+        if crate::zend_type_core::ptr_is_present(_shutdown.is_null()) {
             *_shutdown = (*_heap).custom_heap._shutdown;
         }
     } else {
         *_malloc = None;
         *_free = None;
         *_realloc = None;
-        if !_gc.is_null() {
+        if crate::zend_type_core::ptr_is_present(_gc.is_null()) {
             *_gc = None;
         }
-        if !_shutdown.is_null() {
+        if crate::zend_type_core::ptr_is_present(_shutdown.is_null()) {
             *_shutdown = None;
         }
     };
@@ -6870,7 +6870,7 @@ pub unsafe extern "C" fn zend_mm_startup_ex(
             "non-null function pointer",
         )(&raw mut tmp_storage, ZEND_MM_CHUNK_SIZE, ZEND_MM_CHUNK_SIZE)
         as *mut zend_mm_chunk;
-    if chunk.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(chunk.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         fprintf(
             stderr,
             b"Can't initialize heap\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6918,7 +6918,7 @@ pub unsafe extern "C" fn zend_mm_startup_ex(
         heap,
         (::core::mem::size_of::<zend_mm_storage>() as size_t).wrapping_add(data_size),
     ) as *mut zend_mm_storage;
-    if storage.is_null() {
+    if crate::zend_type_core::ptr_is_absent(storage.is_null()) {
         (*handlers)
             .chunk_free
             .expect(
@@ -6939,7 +6939,7 @@ pub unsafe extern "C" fn zend_mm_startup_ex(
         &raw mut tmp_storage as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_mm_storage>() as size_t,
     );
-    if !data.is_null() {
+    if crate::zend_type_core::ptr_is_present(data.is_null()) {
         (*storage).data = (storage as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<zend_mm_storage>() as usize as isize)
             as *mut ::core::ffi::c_void;
@@ -6967,7 +6967,7 @@ pub unsafe extern "C" fn zend_handle_delayed_oom() {
     ) as *mut zend_string;
     zend_string_release((*info).message);
     (*info).message = message as *mut zend_string;
-    if !execute_data.is_null() {
+    if crate::zend_type_core::ptr_is_present(execute_data.is_null()) {
         executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
         zend_throw_unwind_exit();
     }
@@ -6995,7 +6995,7 @@ pub unsafe extern "C" fn zend_handle_delayed_oom() {
     executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
     zend_mm_oom_info_dtor(info);
     (*info).state = ZEND_OOM_STATE_HANDLED;
-    if execute_data.is_null() {
+    if crate::zend_type_core::ptr_is_absent(execute_data.is_null()) {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/Zend/zend_alloc.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7006,7 +7006,7 @@ pub unsafe extern "C" fn zend_handle_delayed_oom() {
 #[no_mangle]
 pub unsafe extern "C" fn __zend_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
     let mut tmp: *mut ::core::ffi::c_void = malloc(len);
-    if (!tmp.is_null() || len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::ptr_is_present(tmp.is_null()) || len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return tmp;
     }
     zend_out_of_memory();
@@ -7048,7 +7048,7 @@ pub unsafe extern "C" fn __zend_realloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     p = realloc(p, len);
-    if (!p.is_null() || len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::ptr_is_present(p.is_null()) || len == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     zend_out_of_memory();
@@ -7062,7 +7062,7 @@ pub unsafe extern "C" fn __zend_strdup(
     mut s: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut tmp: *mut ::core::ffi::c_char = strdup(s);
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return tmp;
     }
     zend_out_of_memory();
@@ -7409,7 +7409,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
