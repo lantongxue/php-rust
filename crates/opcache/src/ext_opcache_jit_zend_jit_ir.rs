@@ -63189,8 +63189,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
 
         // 1474: zend_jit_start(&ctx, op_array,
         // ssa); (return value ignored upstream)
-        zend_jit_start(&raw mut ctx, op_array, ssa);
-        // 1475-1479.
+        zend_jit_start(&raw mut ctx, op_array, ssa); // 1475-1479.
         if jit_globals.opt_flags
             & (ZEND_JIT_REG_ALLOC_LOCAL
                 | ZEND_JIT_REG_ALLOC_GLOBAL)
@@ -63199,8 +63198,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
             // checkpoint =
             // zend_arena_checkpoint(CG(arena));
             checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
-            zend_jit_allocate_registers(&raw mut ctx, op_array, ssa);
-            ra = ctx.ra;
+            zend_jit_allocate_registers(&raw mut ctx, op_array, ssa); ra = ctx.ra;
         }
 
         /* Process blocks in Reverse Post Order */
@@ -63576,7 +63574,6 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                 if zend_jit_inc_call_level((*opline).opcode) {
                     call_level += 1;
                 }
-
                 // goto done lands after this block
                 // (dec_call_level, then i += 1);
                 // part C closes match / if, writes
@@ -63603,9 +63600,9 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
 
                             if (*opline).result_type == IS_CV
                                 && !(*ssa).vars.is_null()
-                                && (*ssa_op).result_use >= 0
+                                && (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }) >= 0
                                 && !(*(*ssa).vars.add(
-                                    (*ssa_op).result_use as usize,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }) as usize,
                                 ))
                                 .no_val()
                             {
@@ -63617,7 +63614,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                         opline,
                                         (*opline).result_type,
                                         (*opline).result,
-                                        (*ssa_op).result_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }),
                                     );
 
                                 if z_mode(res_use_addr) != IS_REG
@@ -63641,7 +63638,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                                     .var_info
                                                     .is_null()
                                                 {
-                                                    (*ssa_op).result_use
+                                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use })
                                                 } else {
                                                     -1
                                                 },
@@ -63656,7 +63653,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).result_def
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                     }
                                 } else {
                                     -1
@@ -63671,7 +63668,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).result_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                 },
                             );
                         } else {
@@ -63688,7 +63685,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def })
                                 }
                             } else {
                                 -1
@@ -63719,7 +63716,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_def
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def })
                             },
                         );
                         let op1_addr_arg = jit_op_reg_addr(
@@ -63730,7 +63727,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         if zend_jit_inc_dec(
@@ -63780,7 +63777,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).result_def
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                             },
                         );
                         if z_mode(res_addr) != IS_REG
@@ -63806,9 +63803,9 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
 
                             if (*opline).result_type == IS_CV
                                 && !(*ssa).vars.is_null()
-                                && (*ssa_op).result_use >= 0
+                                && (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }) >= 0
                                 && !(*(*ssa).vars.add(
-                                    (*ssa_op).result_use as usize,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }) as usize,
                                 ))
                                 .no_val()
                             {
@@ -63820,7 +63817,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                         opline,
                                         (*opline).result_type,
                                         (*opline).result,
-                                        (*ssa_op).result_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }),
                                     );
 
                                 if z_mode(res_use_addr) != IS_REG
@@ -63844,7 +63841,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                                     .var_info
                                                     .is_null()
                                                 {
-                                                    (*ssa_op).result_use
+                                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use })
                                                 } else {
                                                     -1
                                                 },
@@ -63867,7 +63864,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).result_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                 }
                             } else {
                                 -1
@@ -63881,7 +63878,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op2_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                             },
                         );
                         let op2_range_arg = jit_op_range(
@@ -63890,7 +63887,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op2_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                             },
                         );
                         let op1_addr_arg = jit_op_reg_addr(
@@ -63901,7 +63898,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         let op1_range_arg = jit_op_range(
@@ -63910,7 +63907,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         if zend_jit_long_math(
@@ -63978,7 +63975,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).result_def
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                             },
                         );
                         if z_mode(res_addr) != IS_REG
@@ -64004,9 +64001,9 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
 
                             if (*opline).result_type == IS_CV
                                 && !(*ssa).vars.is_null()
-                                && (*ssa_op).result_use >= 0
+                                && (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }) >= 0
                                 && !(*(*ssa).vars.add(
-                                    (*ssa_op).result_use as usize,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }) as usize,
                                 ))
                                 .no_val()
                             {
@@ -64018,7 +64015,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                         opline,
                                         (*opline).result_type,
                                         (*opline).result,
-                                        (*ssa_op).result_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use }),
                                     );
 
                                 if z_mode(res_use_addr) != IS_REG
@@ -64042,7 +64039,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                                     .var_info
                                                     .is_null()
                                                 {
-                                                    (*ssa_op).result_use
+                                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_use })
                                                 } else {
                                                     -1
                                                 },
@@ -64058,7 +64055,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).result_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                 }
                             } else {
                                 -1
@@ -64081,7 +64078,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op2_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                                 },
                             );
                             let op1_addr_arg = jit_op_reg_addr(
@@ -64092,7 +64089,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                                 },
                             );
                             if zend_jit_add_arrays(
@@ -64132,7 +64129,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op2_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                                 },
                             );
                             let op1_addr_arg = jit_op_reg_addr(
@@ -64143,7 +64140,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                                 },
                             );
                             if zend_jit_math(
@@ -64198,7 +64195,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).result_def
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                             },
                         );
                         // (no Z_MODE(res_addr) test here,
@@ -64268,7 +64265,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         // op1_mem_info = -1;
@@ -64286,7 +64283,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def })
                                 }
                             } else {
                                 -1
@@ -64316,7 +64313,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op2_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                             },
                         );
                         let op2_addr_arg = jit_op_reg_addr(
@@ -64327,7 +64324,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op2_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                             },
                         );
                         let op1_def_addr_arg = jit_op_reg_addr(
@@ -64338,7 +64335,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_def
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def })
                             },
                         );
                         let op1_range_arg = jit_op_range(
@@ -64347,7 +64344,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         if zend_jit_assign_op(
@@ -64417,7 +64414,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_use })
                             },
                         );
                         let op1_data_addr_arg = jit_op_reg_addr(
@@ -64428,7 +64425,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_use })
                             },
                         );
                         let op1_data_info_arg = ssa_op1_info(
@@ -64451,7 +64448,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).op2_use
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                                     },
                                 )
                             } else {
@@ -64469,7 +64466,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).op2_use
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                                     },
                                 )
                             } else {
@@ -64485,7 +64482,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         let op1_def_info_arg = get_ssa_var_info(
@@ -64494,7 +64491,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def })
                                 }
                             } else {
                                 -1
@@ -64552,7 +64549,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).result_def
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                     },
                                 )
                             } else {
@@ -64566,14 +64563,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                         // non-NULL but ssa->ops is NULL)
                         let op1_data_def_addr_arg = if !ctx.ra.is_null()
                             && !ssa_op.is_null()
-                            && (*ssa_op.add(1)).op1_def >= 0
+                            && (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_def }) >= 0
                         {
                             jit_op_reg_addr(
                                 ctx.ra,
                                 opline.add(1),
                                 (*opline.add(1)).op1_type,
                                 (*opline.add(1)).op1,
-                                (*ssa_op.add(1)).op1_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_def }),
                             )
                         } else {
                             0
@@ -64586,7 +64583,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_use })
                             },
                         );
                         let op1_data_info_arg = ssa_op1_info(
@@ -64609,7 +64606,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).op2_use
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                                     },
                                 )
                             } else {
@@ -64627,7 +64624,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).op2_use
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use })
                                     },
                                 )
                             } else {
@@ -64643,7 +64640,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                             },
                         );
                         let op1_info_arg =
@@ -64723,7 +64720,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                                 },
                             );
                             if !(*ssa).var_info.is_null()
@@ -64739,14 +64736,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                             (*op_array).opcodes,
                                         ) as usize,
                                     );
-                                if (*ssa_op).op1_use >= 0 {
+                                if (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) >= 0 {
                                     // zend_ssa_var_info
                                     // *op1_ssa =
                                     // ssa->var_info +
                                     // ssa_op->op1_use;
                                     let op1_ssa: *mut zend_ssa_var_info =
                                         (*ssa).var_info.add(
-                                            (*ssa_op).op1_use as usize,
+                                            (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) as usize,
                                         );
                                     if !ssa_var_info_ce(op1_ssa)
                                         .is_null()
@@ -64862,7 +64859,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                                 },
                             );
                             if !(*ssa).var_info.is_null()
@@ -64878,14 +64875,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                             (*op_array).opcodes,
                                         ) as usize,
                                     );
-                                if (*ssa_op).op1_use >= 0 {
+                                if (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) >= 0 {
                                     // zend_ssa_var_info
                                     // *op1_ssa =
                                     // ssa->var_info +
                                     // ssa_op->op1_use;
                                     let op1_ssa: *mut zend_ssa_var_info =
                                         (*ssa).var_info.add(
-                                            (*ssa_op).op1_use as usize,
+                                            (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) as usize,
                                         );
                                     if !ssa_var_info_ce(op1_ssa)
                                         .is_null()
@@ -64919,7 +64916,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_use })
                             },
                         );
                         let op1_data_addr_arg = jit_op_reg_addr(
@@ -64930,7 +64927,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_use })
                             },
                         );
                         let op1_data_info_arg = ssa_op1_info(
@@ -65022,7 +65019,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 if ssa_op.is_null() {
                                     -1
                                 } else {
-                                    (*ssa_op).op1_use
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                                 },
                             );
                             if !(*ssa).var_info.is_null()
@@ -65038,14 +65035,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                             (*op_array).opcodes,
                                         ) as usize,
                                     );
-                                if (*ssa_op).op1_use >= 0 {
+                                if (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) >= 0 {
                                     // zend_ssa_var_info
                                     // *op1_ssa =
                                     // ssa->var_info +
                                     // ssa_op->op1_use;
                                     let op1_ssa: *mut zend_ssa_var_info =
                                         (*ssa).var_info.add(
-                                            (*ssa_op).op1_use as usize,
+                                            (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) as usize,
                                         );
                                     if !ssa_var_info_ce(op1_ssa)
                                         .is_null()
@@ -65086,7 +65083,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     if ssa_op.is_null() {
                                         -1
                                     } else {
-                                        (*ssa_op).result_def
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                     },
                                 )
                             } else {
@@ -65100,7 +65097,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_def
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_def })
                             },
                         );
                         let op1_data_addr_arg = jit_op_reg_addr(
@@ -65111,7 +65108,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if ssa_op.is_null() {
                                 -1
                             } else {
-                                (*ssa_op.add(1)).op1_use
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).op1_use })
                             },
                         );
                         let op1_data_info_arg = ssa_op1_info(
@@ -65206,15 +65203,15 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op2_type,
                                 (*opline).op2,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             // ssa->ops[opline - op_array->opcodes]
                             // is ssa_op.
                             if !ra.is_null()
-                                && (*ssa_op).op2_def >= 0
+                                && (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_def }) >= 0
                                 && !(*(*ssa)
                                     .vars
-                                    .add((*ssa_op).op2_def as usize))
+                                    .add((if ssa_op.is_null() { -1 } else { (*ssa_op).op2_def }) as usize))
                                 .no_val()
                             {
                                 // op2_def_addr = OP2_DEF_REG_ADDR();
@@ -65223,7 +65220,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).op2_type,
                                     (*opline).op2,
-                                    (*ssa_op).op2_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_def }),
                                 );
                             } else {
                                 op2_def_addr = op2_addr;
@@ -65234,7 +65231,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             if !ra.is_null()
                                 && (*(*ssa)
                                     .vars
-                                    .add((*ssa_op).op1_use as usize))
+                                    .add((if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }) as usize))
                                 .no_val()
                             {
                                 op1_info |= MAY_BE_UNDEF; // requres type assignment
@@ -65249,13 +65246,13 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).result_type,
                                     (*opline).result,
-                                    (*ssa_op).result_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                 );
                                 // res_info = RES_INFO();
                                 res_info = get_ssa_var_info(
                                     ssa,
                                     if !(*ssa).var_info.is_null() {
-                                        (*ssa_op).result_def
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                     } else {
                                         -1
                                     },
@@ -65289,12 +65286,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }),
                             );
                             let op1_def_info_arg = get_ssa_var_info(
                                 ssa,
                                 if !(*ssa).var_info.is_null() {
-                                    (*ssa_op).op1_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def })
                                 } else {
                                     -1
                                 },
@@ -65304,7 +65301,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             if zend_jit_assign(
                                 jit,
@@ -65334,13 +65331,13 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             if !ra.is_null()
-                                && (*ssa_op).op1_def >= 0
+                                && (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }) >= 0
                                 && !(*(*ssa)
                                     .vars
-                                    .add((*ssa_op).op1_def as usize))
+                                    .add((if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }) as usize))
                                 .no_val()
                             {
                                 // op1_def_addr = OP1_DEF_REG_ADDR();
@@ -65349,7 +65346,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).op1_type,
                                     (*opline).op1,
-                                    (*ssa_op).op1_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }),
                                 );
                             } else {
                                 op1_def_addr = op1_addr;
@@ -65361,12 +65358,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).result_type,
                                 (*opline).result,
-                                (*ssa_op).result_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                             );
                             let res_info_arg = get_ssa_var_info(
                                 ssa,
                                 if !(*ssa).var_info.is_null() {
-                                    (*ssa_op).result_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                 } else {
                                     -1
                                 },
@@ -65428,7 +65425,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -65488,13 +65485,13 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             if !ra.is_null()
-                                && (*ssa_op).op1_def >= 0
+                                && (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }) >= 0
                                 && !(*(*ssa)
                                     .vars
-                                    .add((*ssa_op).op1_def as usize))
+                                    .add((if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }) as usize))
                                 .no_val()
                             {
                                 // op1_def_addr = OP1_DEF_REG_ADDR();
@@ -65503,7 +65500,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).op1_type,
                                     (*opline).op1,
-                                    (*ssa_op).op1_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_def }),
                                 );
                             } else {
                                 op1_def_addr = op1_addr;
@@ -65580,7 +65577,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).result_type,
                                 (*opline).result,
-                                (*ssa_op).result_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                             );
                             if (*opline).result_type & IS_TMP_VAR != 0
                                 && (i + 1) <= end
@@ -65621,7 +65618,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                         opline.add(1),
                                         (*opline.add(1)).result_type,
                                         (*opline.add(1)).result,
-                                        (*ssa_op.add(1)).result_def,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).result_def }),
                                     );
                                 }
                             } else {
@@ -65639,12 +65636,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op2_type,
                                 (*opline).op2,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_range_arg = jit_op_range(
                                 (*opline).op2_type,
                                 ssa,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_info_arg =
                                 ssa_op2_info(op_array, ssa, opline, ssa_op);
@@ -65653,12 +65650,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_range_arg = jit_op_range(
                                 (*opline).op1_type,
                                 ssa,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -65696,7 +65693,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).result_type,
                                 (*opline).result,
-                                (*ssa_op).result_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                             );
                             if (*opline).result_type & IS_TMP_VAR != 0
                                 && (i + 1) <= end
@@ -65737,7 +65734,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                         opline.add(1),
                                         (*opline.add(1)).result_type,
                                         (*opline.add(1)).result,
-                                        (*ssa_op.add(1)).result_def,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op.add(1)).result_def }),
                                     );
                                 }
                             } else {
@@ -65755,12 +65752,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op2_type,
                                 (*opline).op2,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_range_arg = jit_op_range(
                                 (*opline).op2_type,
                                 ssa,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_info_arg =
                                 ssa_op2_info(op_array, ssa, opline, ssa_op);
@@ -65769,12 +65766,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_range_arg = jit_op_range(
                                 (*opline).op1_type,
                                 ssa,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -65915,7 +65912,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).op1_type,
                                     (*opline).op1,
-                                    (*ssa_op).op1_use,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                                 );
                                 if zend_jit_return(
                                     jit,
@@ -65944,14 +65941,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).result_type,
                                 (*opline).result,
-                                (*ssa_op).result_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                             );
                             let op1_addr_arg = jit_op_reg_addr(
                                 ctx.ra,
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -66023,7 +66020,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).result_type,
                                     (*opline).result,
-                                    (*ssa_op).result_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                 );
                             }
                             // OP1_INFO(), OP1_REG_ADDR(),
@@ -66036,7 +66033,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -66100,7 +66097,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -66169,7 +66166,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             if zend_jit_in_array(
                                 jit,
@@ -66205,12 +66202,12 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).result_type,
                                 (*opline).result,
-                                (*ssa_op).result_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                             );
                             let res_info_arg = get_ssa_var_info(
                                 ssa,
                                 if !(*ssa).var_info.is_null() {
-                                    (*ssa_op).result_def
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def })
                                 } else {
                                     -1
                                 },
@@ -66218,14 +66215,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             let op2_range_arg = jit_op_range(
                                 (*opline).op2_type,
                                 ssa,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_addr_arg = jit_op_reg_addr(
                                 ctx.ra,
                                 opline,
                                 (*opline).op2_type,
                                 (*opline).op2,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_info_arg =
                                 ssa_op2_info(op_array, ssa, opline, ssa_op);
@@ -66234,7 +66231,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -66288,14 +66285,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).result_type,
                                 (*opline).result,
-                                (*ssa_op).result_def,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                             );
                             let op2_range_arg =
                                 if (*opline).op2_type != IS_UNUSED {
                                     jit_op_range(
                                         (*opline).op2_type,
                                         ssa,
-                                        (*ssa_op).op2_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                                     )
                                 } else {
                                     ::core::ptr::null_mut()
@@ -66307,7 +66304,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                         opline,
                                         (*opline).op2_type,
                                         (*opline).op2,
-                                        (*ssa_op).op2_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                                     )
                                 } else {
                                     0
@@ -66319,7 +66316,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -66388,14 +66385,14 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                             let op2_range_arg = jit_op_range(
                                 (*opline).op2_type,
                                 ssa,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_addr_arg = jit_op_reg_addr(
                                 ctx.ra,
                                 opline,
                                 (*opline).op2_type,
                                 (*opline).op2,
-                                (*ssa_op).op2_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op2_use }),
                             );
                             let op2_info_arg =
                                 ssa_op2_info(op_array, ssa, opline, ssa_op);
@@ -66404,7 +66401,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                 opline,
                                 (*opline).op1_type,
                                 (*opline).op1,
-                                (*ssa_op).op1_use,
+                                (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                             );
                             let op1_info_arg =
                                 ssa_op1_info(op_array, ssa, opline, ssa_op);
@@ -66465,7 +66462,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).op1_type,
                                     (*opline).op1,
-                                    (*ssa_op).op1_use,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                                 );
                                 if !(*ssa).var_info.is_null()
                                     && !(*ssa).ops.is_null()
@@ -66538,7 +66535,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).result_type,
                                     (*opline).result,
-                                    (*ssa_op).result_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                 );
                                 if zend_jit_fetch_obj_func_arg(
                                     jit,
@@ -66567,7 +66564,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     opline,
                                     (*opline).result_type,
                                     (*opline).result,
-                                    (*ssa_op).result_def,
+                                    (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                 );
                                 if zend_jit_fetch_obj(
                                     jit,
@@ -66827,7 +66824,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     // OP1_REG_ADDR()
                                     op_reg_addr(
                                         ra,
-                                        (*ssa_op).op1_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                                         opline,
                                         (*opline).op1_type,
                                         (*opline).op1,
@@ -66835,7 +66832,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     // RES_REG_ADDR()
                                     op_reg_addr(
                                         ra,
-                                        (*ssa_op).result_def,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                         opline,
                                         (*opline).result_type,
                                         (*opline).result,
@@ -66867,7 +66864,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     // OP1_REG_ADDR()
                                     op_reg_addr(
                                         ra,
-                                        (*ssa_op).op1_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                                         opline,
                                         (*opline).op1_type,
                                         (*opline).op1,
@@ -66875,7 +66872,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     // RES_REG_ADDR()
                                     op_reg_addr(
                                         ra,
-                                        (*ssa_op).result_def,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                         opline,
                                         (*opline).result_type,
                                         (*opline).result,
@@ -67041,7 +67038,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     // RES_REG_ADDR()
                                     op_reg_addr(
                                         ra,
-                                        (*ssa_op).result_def,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).result_def }),
                                         opline,
                                         (*opline).result_type,
                                         (*opline).result,
@@ -67116,7 +67113,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                     //   OP1_REG_ADDR()
                                     op1_addr = op_reg_addr(
                                         ra,
-                                        (*ssa_op).op1_use,
+                                        (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use }),
                                         opline,
                                         (*opline).op1_type,
                                         (*opline).op1,
@@ -67150,7 +67147,7 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                                                         as isize)
                                                     as usize,
                                             );
-                                        if (*ssa_op).op1_use
+                                        if (if ssa_op.is_null() { -1 } else { (*ssa_op).op1_use })
                                             >= 0
                                         {
                                             // zend_ssa_var_info

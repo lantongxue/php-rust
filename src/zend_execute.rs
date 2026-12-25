@@ -171556,19 +171556,190 @@ unsafe extern "C" fn ZEND_NULL_HANDLER(
         (*opline).op2_type as ::core::ffi::c_int,
     );
 }
+
+// ---------------------------------------------------------------------------
+// Round 604: HYBRID VM bridge for genuine JIT enable.
+//
+// Upstream builds ZEND_VM_KIND=HYBRID with GCC global registers
+// (r14 = execute_data/FP, r15 = opline/IP): opcode handlers are
+// labels inside execute_ex, JIT-generated code is entered by jump
+// with FP/IP in r14/r15, calls opcode handlers as void functions
+// expecting FP/IP updated in r14/r15, and tail-jumps to handlers
+// and to the halt handler. This translation's handlers are CALL
+// convention functions fn(execute_data, opline) -> opline (with
+// ZEND_VM_ENTER_BIT marking frame switches). The bridge below
+// presents the HYBRID convention at every handler address stored
+// in an opline:
+// - zend_vm_init fills zend_opcode_handlers with per-handler
+//   trampolines (mmap'd: mov rax, imm64 rust_handler; jmp generic)
+//   instead of the raw Rust handler addresses, so opline->handler
+//   is always HYBRID-convention (JIT orig_handler fallbacks,
+//   exception_op, serialized handler indices stay consistent).
+// - The generic trampoline calls the Rust handler with
+//   (r14, r15), then writes the result back: NULL or ENTER_BIT|NULL
+//   -> r15 = NULL (halt); ENTER_BIT -> r14 =
+//   EG(current_execute_data), r15 = opline & ~ENTER_BIT; plain ->
+//   r15 = opline. It returns to its caller, which is either the
+//   execute_ex dispatch loop or JIT code that called the handler
+//   (zend_jit_handler); a JIT tail-jump to a handler likewise
+//   returns to whoever called the JIT code with FP/IP updated.
+// - execute_ex keeps its entry checks, then runs an asm dispatch
+//   loop: save callee-saved, r14 = ex, r15 = ex->opline, call
+//   *handler(r15) until r15 == NULL. JIT stubs entered this way
+//   use the 48-byte red zone below rsp exactly as upstream
+//   (ZEND_VM_HYBRID_JIT_RED_ZONE_SIZE); the loop reserves it.
+// - execute_ex(NULL) is the upstream HYBRID initialisation entry:
+//   handlers are already initialised by zend_vm_init here, so it
+//   only runs the zend_touch_vm_stack_data callback (JIT measures
+//   the VM stack adjustment for GDB registration) and returns.
+// - zend_get_halt_op returns a real halt op whose handler sets
+//   r15 = NULL and returns (HYBRID_HALT_LABEL equivalent).
+// ---------------------------------------------------------------------------
+::core::arch::global_asm!(
+    ".text",
+    ".globl php_rust_vm_loop",
+    ".type php_rust_vm_loop, @function",
+    "php_rust_vm_loop:",
+    "push rbx",
+    "push rbp",
+    "push r12",
+    "push r13",
+    "push r14",
+    "push r15",
+    "sub rsp, 48",
+    "mov r14, rdi",
+    "mov r15, qword ptr [rdi]",
+    "2:",
+    "test r15, r15",
+    "jz 3f",
+    "call qword ptr [r15]",
+    "jmp 2b",
+    "3:",
+    "add rsp, 48",
+    "pop r15",
+    "pop r14",
+    "pop r13",
+    "pop r12",
+    "pop rbp",
+    "pop rbx",
+    "ret",
+    ".size php_rust_vm_loop, .-php_rust_vm_loop",
+    ".globl php_rust_halt_trampoline",
+    ".type php_rust_halt_trampoline, @function",
+    "php_rust_halt_trampoline:",
+    "xor r15, r15",
+    "ret",
+    ".size php_rust_halt_trampoline, .-php_rust_halt_trampoline",
+    ".globl php_rust_handler_trampoline",
+    ".type php_rust_handler_trampoline, @function",
+    "php_rust_handler_trampoline:",
+    // rax = Rust CALL handler; r14 = execute_data, r15 = opline.
+    // HYBRID handler entry rsp alignment differs between
+    // the VM loop call and JIT call/tail-jump sites, so
+    // align dynamically before calling the Rust handler.
+    "push rbp",
+    "mov rbp, rsp",
+    "and rsp, -16",
+    "mov rdi, r14",
+    "mov rsi, r15",
+    "call rax",
+    "mov rsp, rbp",
+    "pop rbp",
+    "test rax, rax",
+    "jz 4f",
+    "test al, 1",
+    "jz 5f",
+    "and rax, -2",
+    "jz 4f",
+    "lea rcx, [rip + executor_globals]",
+    "mov r14, qword ptr [rcx + 512]",
+    "5:",
+    "mov r15, rax",
+    "ret",
+    "4:",
+    "xor r15, r15",
+    "ret",
+    ".size php_rust_handler_trampoline, .-php_rust_handler_trampoline",
+);
+
+extern "C" {
+    fn php_rust_vm_loop(ex: *mut zend_execute_data);
+    fn php_rust_halt_trampoline();
+    fn php_rust_handler_trampoline();
+}
+
+static mut hybrid_halt_op: zend_op = unsafe { ::core::mem::zeroed() };
+static mut hybrid_trampoline_handlers: [zend_vm_opcode_handler_t; 3494] =
+    [None; 3494];
+
+unsafe fn zend_vm_init_hybrid_trampolines(
+    funcs: *const zend_vm_opcode_handler_func_t,
+    count: usize,
+) {
+    // Each trampoline: 48 b8 <imm64 handler> (mov rax, imm64)
+    // 49 ba <imm64 generic> (mov r10, imm64) 41 ff e2 (jmp r10);
+    // 32-byte slots (mmap may be >2GB from the binary, so no rel32).
+    let size = count * 32;
+    let mem = libc::mmap(
+        ::core::ptr::null_mut(),
+        size,
+        libc::PROT_READ | libc::PROT_WRITE | libc::PROT_EXEC,
+        libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+        -1,
+        0,
+    );
+    assert!(mem != libc::MAP_FAILED, "handler trampoline mmap failed");
+    let generic = php_rust_handler_trampoline as usize;
+    for i in 0..count {
+        let slot = (mem as *mut u8).add(i * 32);
+        let handler = *funcs.add(i);
+        let handler_addr = handler.map(|f| f as usize).unwrap_or(0);
+        *slot = 0x48;
+        *slot.add(1) = 0xb8;
+        ::core::ptr::write_unaligned(slot.add(2) as *mut u64, handler_addr as u64);
+        *slot.add(10) = 0x49;
+        *slot.add(11) = 0xba;
+        ::core::ptr::write_unaligned(slot.add(12) as *mut u64, generic as u64);
+        *slot.add(20) = 0x41;
+        *slot.add(21) = 0xff;
+        *slot.add(22) = 0xe2;
+        hybrid_trampoline_handlers[i] =
+            ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(slot as usize);
+    }
+    hybrid_halt_op.handler = ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(
+        php_rust_halt_trampoline as usize,
+    );
+    zend_opcode_handlers =
+        &raw const hybrid_trampoline_handlers as *const zend_vm_opcode_handler_t;
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn execute_ex(mut ex: *mut zend_execute_data) {
-    let mut opline: *const zend_op = ::core::ptr::null::<zend_op>();
+    if ex.is_null() {
+        // HYBRID initialisation entry (zend_vm_execute.h): opcode
+        // handlers are initialised by zend_vm_init in this build;
+        // run the touch callback over a vm_stack_data-shaped frame
+        // (48-byte red zone + orig opline + orig execute_data) so
+        // the JIT can measure its stack adjustment, then return.
+        if let Some(touch) = zend_touch_vm_stack_data {
+            let mut vm_stack_data = [0usize; 8];
+            touch(&raw mut vm_stack_data as *mut ::core::ffi::c_void);
+        }
+        return;
+    }
     let mut execute_data: *mut zend_execute_data = ex;
-    opline = (*execute_data).opline as *const zend_op;
+    let mut opline: *const zend_op = (*execute_data).opline as *const zend_op;
     if zend_atomic_bool_load_ex(&raw mut executor_globals.vm_interrupt) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         opline = crate::zend_type_core::vm_strip_enter_bit(
-            zend_interrupt_helper_SPEC(execute_data, opline)
-                as uintptr_t,
+            zend_interrupt_helper_SPEC(execute_data, opline) as uintptr_t,
         ) as *mut zend_op;
+        if opline.is_null() {
+            return;
+        }
+        (*execute_data).opline = opline;
     }
     if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -171577,31 +171748,11 @@ pub unsafe extern "C" fn execute_ex(mut ex: *mut zend_execute_data) {
         zend_call_stack_size_error();
         executor_globals.opline_before_exception = ::core::ptr::null::<zend_op>();
         opline = (*execute_data).opline as *const zend_op;
-    }
-    loop {
-        opline = (*opline).handler.expect("non-null function pointer")(
-            execute_data as *mut _zend_execute_data,
-            opline as *const _zend_op,
-        ) as *const zend_op;
-        if crate::zend_type_core::vm_enter_bit_set(opline as uintptr_t) {
-            opline = crate::zend_type_core::vm_strip_enter_bit(opline as uintptr_t)
-                as *const zend_op;
-            if crate::zend_type_core::ptr_is_present(opline.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
-                if zend_atomic_bool_load_ex(&raw mut executor_globals.vm_interrupt)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                {
-                    opline = crate::zend_type_core::vm_strip_enter_bit(
-                        zend_interrupt_helper_SPEC(execute_data, opline)
-                            as uintptr_t,
-                    ) as *mut zend_op;
-                }
-            } else {
-                return;
-            }
+        if opline.is_null() {
+            return;
         }
     }
+    php_rust_vm_loop(execute_data);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_execute(
@@ -196399,7 +196550,11 @@ pub unsafe extern "C" fn zend_vm_init() {
         3493 as ::core::ffi::c_int as uint32_t,
         3493 as ::core::ffi::c_int as uint32_t,
     ];
-    zend_opcode_handlers = handlers;
+    let _ = handlers;
+    zend_vm_init_hybrid_trampolines(
+        &raw const funcs as *const zend_vm_opcode_handler_func_t,
+        zend_handlers_count as usize,
+    );
     zend_spec_handlers = &raw const specs as *const uint32_t;
 }
 static mut zend_handlers_table: *mut HashTable = ::core::ptr::null::<HashTable>() as *mut HashTable;
@@ -196472,7 +196627,14 @@ pub unsafe extern "C" fn zend_get_opcode_handler_func(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_halt_op() -> *const zend_op {
-    return ::core::ptr::null::<zend_op>();
+    // HYBRID halt op (round 604 bridge): handler sets r15 = NULL.
+    if hybrid_halt_op.handler.is_none() {
+        hybrid_halt_op.handler =
+            ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(
+                php_rust_halt_trampoline as usize,
+            );
+    }
+    return &raw const hybrid_halt_op;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_interrupt_op() -> *const zend_op {
@@ -197073,37 +197235,40 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
 pub unsafe extern "C" fn zend_vm_call_opcode_handler(
     mut ex: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    let mut opline: *const zend_op = ::core::ptr::null::<zend_op>();
-    let mut ret: ::core::ffi::c_int = 0;
-    let mut execute_data: *mut zend_execute_data = ex;
-    opline = (*execute_data).opline as *const zend_op;
-    opline = (*opline).handler.expect("non-null function pointer")(
-        execute_data as *mut _zend_execute_data,
-        opline as *const _zend_op,
-    ) as *const zend_op;
-    if (opline as uintptr_t & 1 as ::core::ffi::c_int as uintptr_t != 0) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        opline = (opline as uintptr_t & !ZEND_VM_ENTER_BIT) as *const zend_op;
-        if crate::zend_type_core::ptr_is_present(opline.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            ret = if executor_globals.current_execute_data != ex {
-                ((*executor_globals.current_execute_data).prev_execute_data != ex)
-                    as ::core::ffi::c_int
-                    + 1 as ::core::ffi::c_int
-            } else {
-                0 as ::core::ffi::c_int
-            };
-            execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
-            (*execute_data).opline = opline as *const zend_op;
-        } else {
-            ret = -(1 as ::core::ffi::c_int);
-        }
-    } else {
-        (*execute_data).opline = opline as *const zend_op;
-        ret = 0 as ::core::ffi::c_int;
+    // opline->handler is a HYBRID trampoline (r14/r15 in
+    // and out); call it with that convention and read
+    // the updated execute_data/opline pair back.
+    extern "C" {
+        fn php_rust_call_hybrid_handler(
+            handler: *const ::core::ffi::c_void,
+            execute_data: *mut zend_execute_data,
+            opline: *const zend_op,
+            out_execute_data: *mut *mut zend_execute_data,
+            out_opline: *mut *const zend_op,
+        );
     }
-    return ret;
+    let opline = (*ex).opline as *const zend_op;
+    let handler = (*opline).handler.expect("non-null function pointer");
+    let mut new_ex = ex;
+    let mut new_opline = opline;
+    php_rust_call_hybrid_handler(
+        handler as *const ::core::ffi::c_void,
+        ex,
+        opline,
+        &raw mut new_ex,
+        &raw mut new_opline,
+    );
+    if new_opline.is_null() {
+        return -1;
+    }
+    (*new_ex).opline = new_opline;
+    if new_ex != ex {
+        return ((executor_globals.current_execute_data != ex
+            && (*executor_globals.current_execute_data).prev_execute_data != ex)
+            as ::core::ffi::c_int)
+            + 1;
+    }
+    0
 }
 #[inline(always)]
 unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
