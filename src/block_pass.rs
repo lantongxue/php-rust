@@ -2004,7 +2004,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn zend_string_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2093,7 +2093,7 @@ unsafe extern "C" fn zend_string_fextend(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2124,7 +2124,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2481,7 +2481,7 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
     let mut c: *mut zend_constant =
         zend_hash_find_ptr(executor_globals.zend_constants, name as *mut zend_string)
             as *mut zend_constant;
-    if !c.is_null() {
+    if crate::zend_type_core::ptr_is_present(c.is_null()) {
         if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_PERSISTENT as uint32_t != 0
             && (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_DEPRECATED as uint32_t == 0
             && ((*c).value.u2.constant_flags & 0xff as uint32_t & CONST_NO_FILE_CACHE as uint32_t
@@ -2510,7 +2510,7 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
         &raw mut (*name).val as *mut ::core::ffi::c_char,
         (*name).len,
     );
-    if !c.is_null() {
+    if crate::zend_type_core::ptr_is_present(c.is_null()) {
         let mut _z1_0: *mut zval = result;
         let mut _z2_0: *const zval = &raw mut (*c).value;
         let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -2606,7 +2606,7 @@ unsafe extern "C" fn get_const_switch_target(
     } else {
         zv = zend_hash_find(jumptable, (*val).value.str_0 as *mut zend_string) as *mut zval;
     }
-    if zv.is_null() {
+    if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         return *(*block).successors.offset(
             ((*block).successors_count
                 - (if (*opline).opcode as ::core::ffi::c_int == ZEND_MATCH {
@@ -2665,7 +2665,7 @@ unsafe extern "C" fn zend_optimize_block(
                     .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t
                     as isize,
             );
-            if !src.is_null()
+            if crate::zend_type_core::ptr_is_present(src.is_null())
                 && (*src).opcode as ::core::ffi::c_int == ZEND_QM_ASSIGN
                 && (*src).op1_type as ::core::ffi::c_int == IS_CONST
             {
@@ -2765,7 +2765,7 @@ unsafe extern "C" fn zend_optimize_block(
                     .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t
                     as isize,
             );
-            if !src.is_null()
+            if crate::zend_type_core::ptr_is_present(src.is_null())
                 && (*src).opcode as ::core::ffi::c_int == ZEND_QM_ASSIGN
                 && (*src).op1_type as ::core::ffi::c_int == IS_CONST
             {
@@ -2829,7 +2829,7 @@ unsafe extern "C" fn zend_optimize_block(
                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                             as uint32_t as isize,
                     );
-                    if !src.is_null()
+                    if crate::zend_type_core::ptr_is_present(src.is_null())
                         && (*src).opcode as ::core::ffi::c_int == ZEND_CAST
                         && (*src).extended_value == IS_STRING as uint32_t
                     {
@@ -3061,7 +3061,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if !src.is_null() {
+                        if crate::zend_type_core::ptr_is_present(src.is_null()) {
                             match (*src).opcode as ::core::ffi::c_int {
                                 ZEND_BOOL | ZEND_BOOL_NOT => {
                                     let ref mut fresh19 = *Tsource.offset(
@@ -3450,7 +3450,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if src.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(src.is_null()) {
                             break;
                         }
                         if (*src).opcode as ::core::ffi::c_int == ZEND_BOOL_NOT {
@@ -3558,7 +3558,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if src.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(src.is_null()) {
                             break;
                         }
                         if !((*src).opcode as ::core::ffi::c_int == ZEND_BOOL
@@ -3602,7 +3602,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if !src.is_null()
+                        if crate::zend_type_core::ptr_is_present(src.is_null())
                             && ((*src).opcode as ::core::ffi::c_int == ZEND_CONCAT
                                 || (*src).opcode as ::core::ffi::c_int == ZEND_FAST_CONCAT)
                             && (*src).op2_type as ::core::ffi::c_int == IS_CONST
@@ -3781,7 +3781,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if !src.is_null()
+                        if crate::zend_type_core::ptr_is_present(src.is_null())
                             && (*src).opcode as ::core::ffi::c_int == ZEND_CAST
                             && (*src).extended_value == IS_STRING as uint32_t
                             && (*src).op1_type as ::core::ffi::c_int != IS_CONST
@@ -3812,7 +3812,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if !src.is_null()
+                        if crate::zend_type_core::ptr_is_present(src.is_null())
                             && (*src).opcode as ::core::ffi::c_int == ZEND_CAST
                             && (*src).extended_value == IS_STRING as uint32_t
                             && (*src).op1_type as ::core::ffi::c_int != IS_CONST
@@ -4105,7 +4105,7 @@ unsafe extern "C" fn zend_optimize_block(
                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                             as uint32_t as isize,
                     );
-                    if !src.is_null() && (*src).opcode as ::core::ffi::c_int == ZEND_QM_ASSIGN {
+                    if crate::zend_type_core::ptr_is_present(src.is_null()) && (*src).opcode as ::core::ffi::c_int == ZEND_QM_ASSIGN {
                         let mut op: *mut zend_op = src.offset(1 as ::core::ffi::c_int as isize);
                         let mut optimize: bool = 1 as ::core::ffi::c_int != 0;
                         while op < opline {
@@ -4174,7 +4174,7 @@ unsafe extern "C" fn zend_optimize_block(
                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                             as uint32_t as isize,
                     );
-                    if !src.is_null()
+                    if crate::zend_type_core::ptr_is_present(src.is_null())
                         && (*src).opcode as ::core::ffi::c_int != ZEND_COPY_TMP
                         && (*src).opcode as ::core::ffi::c_int != ZEND_ADD_ARRAY_ELEMENT
                         && (*src).opcode as ::core::ffi::c_int != ZEND_ADD_ARRAY_UNPACK
@@ -4237,7 +4237,7 @@ unsafe extern "C" fn zend_optimize_block(
                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                             as uint32_t as isize,
                     );
-                    if src.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(src.is_null()) {
                         current_block = 4187073793469983967;
                         break;
                     }
@@ -4515,7 +4515,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                 as uint32_t as isize,
                         );
-                        if !src.is_null() {
+                        if crate::zend_type_core::ptr_is_present(src.is_null()) {
                             match (*src).opcode as ::core::ffi::c_int {
                                 ZEND_BOOL | ZEND_BOOL_NOT => {
                                     (*src).opcode = (if ((*src).opcode as ::core::ffi::c_int
@@ -5834,7 +5834,7 @@ unsafe extern "C" fn zend_t_usage(
         opline = end
             .offset((*block).len as isize)
             .offset(-(1 as ::core::ffi::c_int as isize));
-        if next_block.is_null()
+        if crate::zend_type_core::ptr_is_absent(next_block.is_null())
             || (*next_block).flags & ZEND_BB_FOLLOW as uint32_t == 0
             || (*next_block).flags & ZEND_BB_TARGET as uint32_t != 0
         {
@@ -5973,7 +5973,7 @@ unsafe extern "C" fn zend_merge_blocks(
         if (*b).flags & ZEND_BB_REACHABLE as uint32_t != 0 {
             if (*b).flags & ZEND_BB_FOLLOW as uint32_t != 0
                 && (*b).flags & (ZEND_BB_TARGET | ZEND_BB_PROTECTED) as uint32_t == 0
-                && !prev.is_null()
+                && crate::zend_type_core::ptr_is_present(prev.is_null())
                 && (*prev).successors_count == 1 as ::core::ffi::c_int
                 && *(*prev).successors.offset(0 as ::core::ffi::c_int as isize) == i
             {

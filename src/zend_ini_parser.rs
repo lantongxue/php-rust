@@ -1809,7 +1809,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1899,7 +1899,7 @@ unsafe extern "C" fn zend_string_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1914,7 +1914,7 @@ unsafe extern "C" fn zend_string_fextend(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -2049,7 +2049,7 @@ unsafe extern "C" fn zend_ini_do_op(
     let mut str_len: ::core::ffi::c_int = 0;
     let mut str_result: [::core::ffi::c_char; 21] = [0; 21];
     i_op1 = get_int_val(op1);
-    i_op2 = if !op2.is_null() {
+    i_op2 = if crate::zend_type_core::ptr_is_present(op2.is_null()) {
         get_int_val(op2)
     } else {
         0 as ::core::ffi::c_int
@@ -2183,7 +2183,7 @@ unsafe extern "C" fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut
     .is_null()
         && {
             c = zend_get_constant((*name).value.str_0 as *mut zend_string);
-            !c.is_null()
+            crate::zend_type_core::ptr_is_present(c.is_null())
         }
     {
         if zval_get_type(c) as ::core::ffi::c_int != IS_STRING {
@@ -2239,7 +2239,7 @@ unsafe extern "C" fn zend_ini_get_var(
     let mut curval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut envvar: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     curval = zend_get_configuration_directive((*name).value.str_0 as *mut zend_string) as *mut zval;
-    if !curval.is_null() {
+    if crate::zend_type_core::ptr_is_present(curval.is_null()) {
         let mut __z: *mut zval = result;
         let mut __s: *mut zend_string = zend_string_init(
             &raw mut (*(*curval).value.str_0).val as *mut ::core::ffi::c_char,
@@ -2253,7 +2253,7 @@ unsafe extern "C" fn zend_ini_get_var(
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*name).value.str_0).len,
         );
-        if !envvar.is_null() {
+        if crate::zend_type_core::ptr_is_present(envvar.is_null()) {
             let mut __z_0: *mut zval = result;
             let mut __s_0: *mut zend_string = zend_string_init(
                 envvar,
@@ -2265,7 +2265,7 @@ unsafe extern "C" fn zend_ini_get_var(
             _efree(envvar as *mut ::core::ffi::c_void);
         } else {
             envvar = getenv(&raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char);
-            if !envvar.is_null() {
+            if crate::zend_type_core::ptr_is_present(envvar.is_null()) {
                 let mut __z_1: *mut zval = result;
                 let mut __s_1: *mut zend_string = zend_string_init(
                     envvar,
@@ -2274,7 +2274,7 @@ unsafe extern "C" fn zend_ini_get_var(
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
-            } else if !fallback.is_null() {
+            } else if crate::zend_type_core::ptr_is_present(fallback.is_null()) {
                 let mut __z_2: *mut zval = result;
                 let mut __s_2: *mut zend_string = zend_string_init(
                     &raw mut (*(*fallback).value.str_0).val as *mut ::core::ffi::c_char,
@@ -2294,7 +2294,7 @@ unsafe extern "C" fn ini_error(mut msg: *const ::core::ffi::c_char) {
     let mut error_buf_len: ::core::ffi::c_int = 0;
     let currently_parsed_filename: *const ::core::ffi::c_char =
         zend_ini_scanner_get_filename() as *const ::core::ffi::c_char;
-    if !currently_parsed_filename.is_null() {
+    if crate::zend_type_core::ptr_is_present(currently_parsed_filename.is_null()) {
         error_buf_len = 128 as ::core::ffi::c_int
             + strlen(msg) as ::core::ffi::c_int
             + strlen(currently_parsed_filename) as ::core::ffi::c_int;
@@ -3568,7 +3568,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
                 && yyx != YYSYMBOL_YYerror as ::core::ffi::c_int
                 && 0 as ::core::ffi::c_int == 0
             {
-                if yyarg.is_null() {
+                if crate::zend_type_core::ptr_is_absent(yyarg.is_null()) {
                     yycount += 1;
                 } else if yycount == yyargn {
                     return 0 as ::core::ffi::c_int;
@@ -3581,7 +3581,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
             yyx += 1;
         }
     }
-    if !yyarg.is_null() && yycount == 0 as ::core::ffi::c_int && (0 as ::core::ffi::c_int) < yyargn
+    if crate::zend_type_core::ptr_is_present(yyarg.is_null()) && yycount == 0 as ::core::ffi::c_int && (0 as ::core::ffi::c_int) < yyargn
     {
         *yyarg.offset(0 as ::core::ffi::c_int as isize) = YYSYMBOL_YYEMPTY;
     }
@@ -3607,20 +3607,20 @@ unsafe extern "C" fn yytnamerr(
                     }
                 }
                 34 => {
-                    if !yyres.is_null() {
+                    if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                         *yyres.offset(yyn as isize) = '\0' as i32 as ::core::ffi::c_char;
                     }
                     return yyn;
                 }
                 _ => {}
             }
-            if !yyres.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 *yyres.offset(yyn as isize) = *yyp;
             }
             yyn += 1;
         }
     }
-    if !yyres.is_null() {
+    if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
         return stpcpy(yyres, yystr).offset_from(yyres) as ::core::ffi::c_long;
     } else {
         return strlen(yystr) as ::core::ffi::c_long;
@@ -3634,13 +3634,13 @@ unsafe extern "C" fn yy_syntax_error_arguments(
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*yyctx).yytoken as ::core::ffi::c_int != YYSYMBOL_YYEMPTY as ::core::ffi::c_int {
         let mut yyn: ::core::ffi::c_int = 0;
-        if !yyarg.is_null() {
+        if crate::zend_type_core::ptr_is_present(yyarg.is_null()) {
             *yyarg.offset(yycount as isize) = (*yyctx).yytoken;
         }
         yycount += 1;
         yyn = yypcontext_expected_tokens(
             yyctx,
-            if !yyarg.is_null() {
+            if crate::zend_type_core::ptr_is_present(yyarg.is_null()) {
                 yyarg.offset(1 as ::core::ffi::c_int as isize)
             } else {
                 yyarg
@@ -3772,7 +3772,7 @@ unsafe extern "C" fn yydestruct(
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut INI_STYPE,
 ) {
-    if yymsg.is_null() {
+    if crate::zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
     match yykind as ::core::ffi::c_int {
@@ -3910,7 +3910,7 @@ unsafe extern "C" fn ini_parse() -> ::core::ffi::c_int {
                     + (::core::mem::size_of::<yyalloc>() as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long)) as size_t,
             ) as *mut yyalloc;
-            if yyptr.is_null() {
+            if crate::zend_type_core::ptr_is_absent(yyptr.is_null()) {
                 current_block = 3972396602920633861;
                 break;
             }
@@ -4047,7 +4047,7 @@ unsafe extern "C" fn ini_parse() -> ::core::ffi::c_int {
                                     free(yymsg as *mut ::core::ffi::c_void);
                                 }
                                 yymsg = malloc(yymsg_alloc as size_t) as *mut ::core::ffi::c_char;
-                                if !yymsg.is_null() {
+                                if crate::zend_type_core::ptr_is_present(yymsg.is_null()) {
                                     yysyntax_error_status = yysyntax_error(
                                         &raw mut yymsg_alloc,
                                         &raw mut yymsg,

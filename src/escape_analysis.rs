@@ -1376,7 +1376,7 @@ unsafe extern "C" fn zend_build_equi_escape_sets(
         ));
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut ::core::ffi::c_int;
-    if size.is_null() {
+    if crate::zend_type_core::ptr_is_absent(size.is_null()) {
         return FAILURE;
     }
     union_find_init(parent, size, ssa_vars_count);
@@ -1474,8 +1474,8 @@ unsafe extern "C" fn is_allocation_def(
                     | ZEND_ACC_INTERFACE
                     | ZEND_ACC_TRAIT)
                     as uint32_t;
-                if !ce.is_null()
-                    && (*ce).c2rust_unnamed.parent.is_null()
+                if crate::zend_type_core::ptr_is_present(ce.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).c2rust_unnamed.parent.is_null())
                     && (*ce).c2rust_unnamed_0.create_object.is_none()
                     && (*(*ce).default_object_handlers).get_constructor
                         == Some(
@@ -1487,11 +1487,11 @@ unsafe extern "C" fn is_allocation_def(
                             zend_objects_destroy_object
                                 as unsafe extern "C" fn(*mut zend_object) -> (),
                         )
-                    && (*ce).constructor.is_null()
-                    && (*ce).destructor.is_null()
-                    && (*ce).__get.is_null()
-                    && (*ce).__set.is_null()
-                    && (*ce).__isset.is_null()
+                    && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).destructor.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).__get.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).__set.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).__isset.is_null())
                     && (*ce).num_hooked_props == 0
                     && (*ce).ce_flags & forbidden_flags == 0
                     && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t != 0
@@ -1588,7 +1588,7 @@ unsafe extern "C" fn is_local_def(
             ZEND_NEW => {
                 let mut ce: *mut zend_class_entry =
                     zend_optimizer_get_class_entry_from_op1(script, op_array, opline);
-                if !ce.is_null()
+                if crate::zend_type_core::ptr_is_present(ce.is_null())
                     && (*ce).c2rust_unnamed_0.create_object.is_none()
                     && (*(*ce).default_object_handlers).get_constructor
                         == Some(
@@ -1600,13 +1600,13 @@ unsafe extern "C" fn is_local_def(
                             zend_objects_destroy_object
                                 as unsafe extern "C" fn(*mut zend_object) -> (),
                         )
-                    && (*ce).constructor.is_null()
-                    && (*ce).destructor.is_null()
-                    && (*ce).__get.is_null()
-                    && (*ce).__set.is_null()
-                    && (*ce).__isset.is_null()
+                    && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).destructor.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).__get.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).__set.is_null())
+                    && crate::zend_type_core::ptr_is_absent((*ce).__isset.is_null())
                     && (*ce).num_hooked_props == 0
-                    && (*ce).c2rust_unnamed.parent.is_null()
+                    && crate::zend_type_core::ptr_is_absent((*ce).c2rust_unnamed.parent.is_null())
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
@@ -1628,13 +1628,13 @@ unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> 
         return 0 as ::core::ffi::c_int != 0;
     }
     let mut ce: *const zend_class_entry = (*info).ce;
-    if ce.is_null() || (*info).is_instanceof() as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*info).is_instanceof() as ::core::ffi::c_int != 0 {
         return 1 as ::core::ffi::c_int != 0;
     }
     if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
-        return !(*ce).arrayaccess_funcs_ptr.is_null();
+        return crate::zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null());
     }
-    return (*ce).num_interfaces != 0 || !(*ce).c2rust_unnamed.parent_name.is_null();
+    return (*ce).num_interfaces != 0 || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null());
 }
 unsafe extern "C" fn is_escape_use(
     mut op_array: *mut zend_op_array,
@@ -1762,7 +1762,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
     let mut has_allocations: bool = false;
     let mut num_non_escaped: ::core::ffi::c_int = 0;
     let mut use_heap: bool = false;
-    if ssa_vars.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ssa_vars.is_null()) {
         return SUCCESS;
     }
     has_allocations = 0 as ::core::ffi::c_int != 0;
@@ -1975,7 +1975,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
         ));
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut ::core::ffi::c_int;
-    if ees.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ees.is_null()) {
         return FAILURE;
     }
     if zend_build_equi_escape_sets(ees, op_array, ssa) as ::core::ffi::c_int
@@ -2241,7 +2241,7 @@ unsafe extern "C" fn get_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
 ) -> uint32_t {
-    if !(*ssa).var_info.is_null() && ssa_var_num >= 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
         return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0;
     } else {
         return (MAY_BE_UNDEF | MAY_BE_RC1) as uint32_t
@@ -2273,7 +2273,7 @@ unsafe extern "C" fn _ssa_op1_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op1_use
             } else {
                 -(1 as ::core::ffi::c_int)
@@ -2300,7 +2300,7 @@ unsafe extern "C" fn _ssa_op2_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op2_use
             } else {
                 -(1 as ::core::ffi::c_int)
