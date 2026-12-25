@@ -1023,11 +1023,11 @@ unsafe fn set_ini_base_value(name: &str, value: &str) {
         name.as_ptr() as *const c_char,
         name.len(),
     ) as *mut zi::zend_ini_entry;
-    if entry.is_null() || (*entry).modified != 0 {
+    if crate::zend_type_core::ptr_is_absent(entry.is_null()) || (*entry).modified != 0 {
         return;
     }
     let cur = (*entry).value;
-    if !cur.is_null()
+    if crate::zend_type_core::ptr_is_present(cur.is_null())
         && crate::zend_string::zend_string_equals_cstr(
             std::mem::transmute(cur),
             value.as_ptr() as *const c_char,
@@ -1058,7 +1058,7 @@ unsafe fn set_ini_base_value(name: &str, value: &str) {
     }
     if ok && (*entry).value == prev {
         (*entry).value = std::mem::transmute(new_value);
-        if !prev.is_null() {
+        if crate::zend_type_core::ptr_is_present(prev.is_null()) {
             zend_string_release(std::mem::transmute(prev));
         }
     } else {
@@ -1096,13 +1096,13 @@ fn resolve_ini_value(name: &str, raw_value: &str) -> (Option<String>, bool) {
         let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
         let found = ini::cfg_get_entry_ex(std::mem::transmute(name_zstr));
         zend_string_release(name_zstr);
-        if !found.is_null() {
+        if crate::zend_type_core::ptr_is_present(found.is_null()) {
             // configuration_hash holds parsed strings for top-level
             // entries (a `foo[bar]=baz` pair would be an array).
             let zv: *mut z::zval = std::mem::transmute(found);
             if ((*zv).u1.type_info & 0xFF) as i32 == z::IS_STRING {
                 let s: *mut z::zend_string = (*zv).value.str_0;
-                if !s.is_null() {
+                if crate::zend_type_core::ptr_is_present(s.is_null()) {
                     let bytes =
                         std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
                     return (
@@ -1194,16 +1194,16 @@ unsafe fn cli_register_file_handles() {
     );
     // Release stream resources, but don't free the underlying
     // handles (NO_RSCR_DTOR_CLOSE = 0x200).
-    if !s_in.is_null() {
+    if crate::zend_type_core::ptr_is_present(s_in.is_null()) {
         (*s_in).flags |= ms::PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as u32;
     }
-    if !s_out.is_null() {
+    if crate::zend_type_core::ptr_is_present(s_out.is_null()) {
         (*s_out).flags |= ms::PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as u32;
     }
-    if !s_err.is_null() {
+    if crate::zend_type_core::ptr_is_present(s_err.is_null()) {
         (*s_err).flags |= ms::PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as u32;
     }
-    if s_in.is_null() || s_out.is_null() || s_err.is_null() {
+    if crate::zend_type_core::ptr_is_absent(s_in.is_null()) || crate::zend_type_core::ptr_is_absent(s_out.is_null()) || crate::zend_type_core::ptr_is_absent(s_err.is_null()) {
         return;
     }
     // Round 505: C's s_in_process = s_in (php_cli.c:555) — the
@@ -1606,7 +1606,7 @@ pub unsafe fn request_startup() {
     // slots are truncated away.
     let map_ptr_base = *MAP_PTR_LAST_BASE.lock().unwrap();
     c::compiler_globals.map_ptr_last = map_ptr_base;
-    if map_ptr_base != 0 && !c::compiler_globals.map_ptr_real_base.is_null() {
+    if map_ptr_base != 0 && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null()) {
         std::ptr::write_bytes(
             (c::compiler_globals.map_ptr_real_base as *mut *mut std::ffi::c_void)
                 .add(z::zend_map_ptr_static_size),
@@ -2557,7 +2557,7 @@ pub unsafe fn request_startup() {
         0,
     );
     ea::executor_globals.error_reporting =
-        if er.is_null() || *er == 0 { z::E_ALL } else { libc::atoi(er) };
+        if crate::zend_type_core::ptr_is_absent(er.is_null()) || *er == 0 { z::E_ALL } else { libc::atoi(er) };
     // Round 18: url_rewriter RINIT (basic_functions.c:501,
     // zm_activate_basic calls zm_activate_url_scanner_ex, which
     // calls php_url_scanner_early_rinit) — zeroes both adapt
@@ -2571,7 +2571,7 @@ pub unsafe fn request_startup() {
     us::php_url_scanner_early_rinit();
     for name in ["url_rewriter.tags", "session.trans_sid_tags"] {
         let v = zi::zend_ini_string(name.as_ptr() as *const c_char, name.len(), 0);
-        if !v.is_null() {
+        if crate::zend_type_core::ptr_is_present(v.is_null()) {
             let s = unsafe { std::ffi::CStr::from_ptr(v) }.to_str().unwrap_or("");
             apply_ini_entry(name, s);
         }
@@ -5953,7 +5953,7 @@ pub unsafe fn request_startup() {
         // resource registration. Re-init it here when the
         // cache_list path zeroed it (arData NULL); without a
         // cache_list the table is untouched and this is a no-op.
-        if ea::executor_globals.regular_list.c2rust_unnamed.arData.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ea::executor_globals.regular_list.c2rust_unnamed.arData.is_null()) {
             zl::zend_init_rsrc_list();
         }
     });
@@ -6621,12 +6621,12 @@ pub unsafe fn request_startup() {
         // Later requests re-register internal functions with the
         // reserved size already non-zero, so their arena slots
         // are real and this Once does not run again.
-        if !c::compiler_globals.internal_run_time_cache.is_null() {
+        if crate::zend_type_core::ptr_is_present(c::compiler_globals.internal_run_time_cache.is_null()) {
             let rt_size = ze::zend_internal_run_time_cache_reserved_size();
             let mut ptr = c::compiler_globals.internal_run_time_cache as *mut u8;
             let end = ptr.add(c::compiler_globals.internal_run_time_cache_size as usize);
             let mut assign = |table: *mut h::HashTable, ptr: &mut *mut u8| {
-                if table.is_null() || (*table).c2rust_unnamed.arData.is_null() {
+                if crate::zend_type_core::ptr_is_absent(table.is_null()) || crate::zend_type_core::ptr_is_absent((*table).c2rust_unnamed.arData.is_null()) {
                     return;
                 }
                 for i in 0..(*table).nNumUsed as isize {
@@ -6635,7 +6635,7 @@ pub unsafe fn request_startup() {
                         continue;
                     }
                     let zif = (*bucket).val.value.ptr as *mut api::zend_internal_function;
-                    if zif.is_null() || (*zif).type_0 != 1 {
+                    if crate::zend_type_core::ptr_is_absent(zif.is_null()) || (*zif).type_0 != 1 {
                         continue;
                     }
                     assert!((*ptr).add(rt_size) <= end, "internal RTC overflow");
@@ -6649,14 +6649,14 @@ pub unsafe fn request_startup() {
             );
             let classes: *mut h::HashTable =
                 std::mem::transmute(c::compiler_globals.class_table);
-            if !classes.is_null() && !(*classes).c2rust_unnamed.arData.is_null() {
+            if crate::zend_type_core::ptr_is_present(classes.is_null()) && crate::zend_type_core::ptr_is_present((*classes).c2rust_unnamed.arData.is_null()) {
                 for i in 0..(*classes).nNumUsed as isize {
                     let bucket = (*classes).c2rust_unnamed.arData.offset(i);
                     if (*bucket).val.u1.type_info == z::IS_UNDEF as u32 {
                         continue;
                     }
                     let ce = (*bucket).val.value.ptr as *mut api::zend_class_entry;
-                    if !ce.is_null() {
+                    if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                         assign(&raw mut (*ce).function_table as *mut h::HashTable, &mut ptr);
                     }
                 }
@@ -6682,7 +6682,7 @@ pub unsafe fn request_startup() {
         // a warning because that cycle segfaulted over the
         // harness lifecycle; the state save/restore around the
         // cb below is what makes the cycle survivable now.
-        let preloading = !accel::accel_globals.accel_directives.preload.is_null()
+        let preloading = crate::zend_type_core::ptr_is_present(accel::accel_globals.accel_directives.preload.is_null())
             && *accel::accel_globals.accel_directives.preload != 0;
         if preloading {
             // Round 557: php_module_startup collects the module
@@ -6777,7 +6777,7 @@ pub unsafe fn request_startup() {
                 ea::init_executor();
                 s::startup_scanner();
                 if c::compiler_globals.map_ptr_last != 0
-                    && !c::compiler_globals.map_ptr_real_base.is_null()
+                    && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null())
                 {
                     std::ptr::write_bytes(
                         (c::compiler_globals.map_ptr_real_base
@@ -7434,7 +7434,7 @@ fn print_ini_diff_inner() {
     let mut entries: Vec<(Vec<u8>, Option<Vec<u8>>, Option<Vec<u8>>)> = Vec::new();
     unsafe {
         let ht: *mut ea::HashTable = ea::executor_globals.ini_directives;
-        if !ht.is_null() {
+        if crate::zend_type_core::ptr_is_present(ht.is_null()) {
             let mut p = (*ht).c2rust_unnamed.arData;
             let end = (*ht).c2rust_unnamed.arData.offset((*ht).nNumUsed as isize);
             while p != end {
@@ -7442,18 +7442,18 @@ fn print_ini_diff_inner() {
                 // Skip UNDEF buckets (deleted entries leave holes).
                 if (*zv).u1.type_info != z::IS_UNDEF as u32 {
                     let entry = (*zv).value.ptr as *mut zi::zend_ini_entry;
-                    if !entry.is_null() {
-                        let name = if (*entry).name.is_null() {
+                    if crate::zend_type_core::ptr_is_present(entry.is_null()) {
+                        let name = if crate::zend_type_core::ptr_is_absent((*entry).name.is_null()) {
                             Vec::new()
                         } else {
                             zstr_bytes(std::mem::transmute((*entry).name)).to_vec()
                         };
-                        let value = if (*entry).value.is_null() {
+                        let value = if crate::zend_type_core::ptr_is_absent((*entry).value.is_null()) {
                             None
                         } else {
                             Some(zstr_bytes(std::mem::transmute((*entry).value)).to_vec())
                         };
-                        let def = if (*entry).def.is_null()
+                        let def = if crate::zend_type_core::ptr_is_absent((*entry).def.is_null())
                             || (*(*entry).def).value.is_null()
                         {
                             None
@@ -7523,8 +7523,8 @@ fn print_ini_diff_inner() {
 /// Byte-compare two zend_strings (zend_string_equals) — NULL only
 /// equals NULL. Used by cli_error_cb's repeated-error check.
 unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
-    if a.is_null() || b.is_null() {
-        return a.is_null() && b.is_null();
+    if crate::zend_type_core::ptr_is_absent(a.is_null()) || crate::zend_type_core::ptr_is_absent(b.is_null()) {
+        return crate::zend_type_core::ptr_is_absent(a.is_null()) && crate::zend_type_core::ptr_is_absent(b.is_null());
     }
     let (la, lb) = (unsafe { (*a).len }, unsafe { (*b).len });
     if la != lb {
@@ -7545,7 +7545,7 @@ unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
 /// the stack trace and the `\n  thrown` line. Use this wherever a
 /// message / filename / trace zend_string is turned into Rust text.
 unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
-    if s.is_null() {
+    if crate::zend_type_core::ptr_is_absent(s.is_null()) {
         b""
     } else {
         std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len)
@@ -7570,11 +7570,11 @@ unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
 /// log lines).
 pub unsafe fn clear_last_error() {
     let cg = &raw mut mm::core_globals;
-    if !(*cg).last_error_message.is_null() {
+    if crate::zend_type_core::ptr_is_present((*cg).last_error_message.is_null()) {
         zend_string_release(std::mem::transmute((*cg).last_error_message));
         (*cg).last_error_message = std::ptr::null_mut();
     }
-    if !(*cg).last_error_file.is_null() {
+    if crate::zend_type_core::ptr_is_present((*cg).last_error_file.is_null()) {
         zend_string_release(std::mem::transmute((*cg).last_error_file));
         (*cg).last_error_file = std::ptr::null_mut();
     }
@@ -7594,7 +7594,7 @@ pub unsafe fn clear_last_error() {
 /// "...#0 {main}\n  thrown in file on line 1", exactly like C.
 pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
     let cg = &raw mut mm::core_globals;
-    if (*cg).last_error_message.is_null() || (*cg).last_error_type & z::E_FATAL_ERRORS == 0
+    if crate::zend_type_core::ptr_is_absent((*cg).last_error_message.is_null()) || (*cg).last_error_type & z::E_FATAL_ERRORS == 0
     {
         return None;
     }
@@ -7602,7 +7602,7 @@ pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
         (*cg).last_error_message,
     )))
     .into_owned();
-    let file = if (*cg).last_error_file.is_null() {
+    let file = if crate::zend_type_core::ptr_is_absent((*cg).last_error_file.is_null()) {
         String::new()
     } else {
         String::from_utf8_lossy(zstr_bytes(std::mem::transmute((*cg).last_error_file)))
@@ -7643,7 +7643,7 @@ unsafe extern "C" fn cli_error_cb(
                 || t == z::E_COMPILE_WARNING
                 || t == z::E_USER_WARNING =>
             {
-                if ea::executor_globals.exception.is_null() {
+                if crate::zend_type_core::ptr_is_absent(ea::executor_globals.exception.is_null()) {
                     // Per-module struct copies: the pointers need a
                     // transmute (same pattern as the printf wiring).
                     ex::zend_throw_error_exception(
@@ -7682,7 +7682,7 @@ unsafe extern "C" fn cli_error_cb(
     // log condition and `show` below can gate on it too.
     let display = {
         let cg = &raw mut mm::core_globals;
-        if (*cg).ignore_repeated_errors && !(*cg).last_error_message.is_null() {
+        if (*cg).ignore_repeated_errors && crate::zend_type_core::ptr_is_present((*cg).last_error_message.is_null()) {
             let same_msg =
                 zstr_equal(std::mem::transmute((*cg).last_error_message), message);
             let same_src = (*cg).ignore_repeated_source
@@ -7698,20 +7698,20 @@ unsafe extern "C" fn cli_error_cb(
     };
     {
         let cg = &raw mut mm::core_globals;
-        if display && !message.is_null() {
+        if display && crate::zend_type_core::ptr_is_present(message.is_null()) {
             // clear_last_error (main_main.rs:5316): release the old
             // strings. The translated fn is private; inline it.
-            if !(*cg).last_error_message.is_null() {
+            if crate::zend_type_core::ptr_is_present((*cg).last_error_message.is_null()) {
                 zend_string_release(std::mem::transmute((*cg).last_error_message));
                 (*cg).last_error_message = std::ptr::null_mut();
             }
-            if !(*cg).last_error_file.is_null() {
+            if crate::zend_type_core::ptr_is_present((*cg).last_error_file.is_null()) {
                 zend_string_release(std::mem::transmute((*cg).last_error_file));
                 (*cg).last_error_file = std::ptr::null_mut();
             }
             // A NULL filename stores "Unknown", like C (which
             // substitutes the known string before the store).
-            let file_zstr: *mut z::zend_string = if error_filename.is_null() {
+            let file_zstr: *mut z::zend_string = if crate::zend_type_core::ptr_is_absent(error_filename.is_null()) {
                 std::mem::transmute(zend_string_init(
                     "Unknown".as_ptr() as *const c_char,
                     7,
@@ -7784,13 +7784,13 @@ unsafe extern "C" fn cli_error_cb(
     // false, so both blocks skip on their own — the only effect of
     // removing the return is that the fatal tail below now runs.
     let label = z::zend_error_type_label(type_0);
-    let msg = if message.is_null() {
+    let msg = if crate::zend_type_core::ptr_is_absent(message.is_null()) {
         String::new()
     } else {
         // Round 25: length-aware, not CStr — see zstr_bytes.
         String::from_utf8_lossy(zstr_bytes(message)).into_owned()
     };
-    let file = if error_filename.is_null() {
+    let file = if crate::zend_type_core::ptr_is_absent(error_filename.is_null()) {
         String::from("Unknown")
     } else {
         // Round 25: length-aware, not CStr — see zstr_bytes.
@@ -7836,7 +7836,7 @@ unsafe extern "C" fn cli_error_cb(
             std::mem::transmute::<*mut ea::HashTable, *const ex::HashTable>(arr),
             true,
         );
-        if s.is_null() {
+        if crate::zend_type_core::ptr_is_absent(s.is_null()) {
             String::new()
         } else {
             // Round 25: length-aware, not CStr — see zstr_bytes.
@@ -7994,7 +7994,7 @@ unsafe extern "C" fn cli_error_cb(
     // flushed.
     if !(fatal
         && msg.starts_with("Uncaught ")
-        && !mo::output_globals.running.is_null())
+        && crate::zend_type_core::ptr_is_present(mo::output_globals.running.is_null()))
     {
         // Round 70: PG(error_prepend_string/error_append_string)
         // are read once here for both display formats — the HTML
@@ -8002,13 +8002,13 @@ unsafe extern "C" fn cli_error_cb(
         // reads them for both; the plain-text format is
         // "%s\n%s: %S in %s on line %d%s%s\n%s", main/main.c:1521).
         // NULL by default (STR_PRINT).
-        let prepend: &[u8] = if mm::core_globals.error_prepend_string.is_null() {
+        let prepend: &[u8] = if crate::zend_type_core::ptr_is_absent(mm::core_globals.error_prepend_string.is_null()) {
             b""
         } else {
             unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_prepend_string) }
                 .to_bytes()
         };
-        let append: &[u8] = if mm::core_globals.error_append_string.is_null() {
+        let append: &[u8] = if crate::zend_type_core::ptr_is_absent(mm::core_globals.error_append_string.is_null()) {
             b""
         } else {
             unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_append_string) }
@@ -8026,7 +8026,7 @@ unsafe extern "C" fn cli_error_cb(
             // which the lossy `msg` above would replace with
             // U+FFFD. prepend/append are PG(error_prepend_string/
             // error_append_string), NULL by default (STR_PRINT).
-            let msg_raw: &[u8] = if message.is_null() {
+            let msg_raw: &[u8] = if crate::zend_type_core::ptr_is_absent(message.is_null()) {
                 b""
             } else {
                 unsafe {
@@ -8207,7 +8207,7 @@ unsafe extern "C" fn cli_error_cb(
         }
         if mm::php_get_module_initialized()
             && type_0 & z::E_DONT_BAIL == 0
-            && !ea::executor_globals.bailout.is_null()
+            && crate::zend_type_core::ptr_is_present(ea::executor_globals.bailout.is_null())
         {
             crate::zend_alloc::zend_set_memory_limit(mm::core_globals.memory_limit as usize);
             zend_objects_store_mark_destructed(
@@ -8351,7 +8351,7 @@ fn ini_constant_string(name: &str) -> String {
         Ok(cname) => unsafe { zc::zend_get_constant_str(cname.as_ptr(), name.len()) },
         Err(_) => std::ptr::null_mut(),
     };
-    if zv.is_null() {
+    if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         return name.to_string();
     }
     // Round 30: C parses -d at php_init_config time, when only
@@ -8383,7 +8383,7 @@ fn ini_constant_string(name: &str) -> String {
     match (type_info & 0xFF) as i32 {
         x if x == z::IS_LONG => lval.to_string(),
         x if x == z::IS_STRING => {
-            if str_0.is_null() {
+            if crate::zend_type_core::ptr_is_absent(str_0.is_null()) {
                 name.to_string()
             } else {
                 let s = unsafe { &*str_0 };
@@ -8412,11 +8412,11 @@ fn ini_var_lookup(name: &str, fallback: Option<&str>) -> String {
             let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
             let found = ini::cfg_get_entry_ex(std::mem::transmute(name_zstr));
             zend_string_release(name_zstr);
-            if !found.is_null() {
+            if crate::zend_type_core::ptr_is_present(found.is_null()) {
                 let zv: *mut z::zval = std::mem::transmute(found);
                 if ((*zv).u1.type_info & 0xFF) as i32 == z::IS_STRING {
                     let s: *mut z::zend_string = (*zv).value.str_0;
-                    if !s.is_null() {
+                    if crate::zend_type_core::ptr_is_present(s.is_null()) {
                         let bytes =
                             std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
                         return String::from_utf8_lossy(bytes).into_owned();
@@ -8426,7 +8426,7 @@ fn ini_var_lookup(name: &str, fallback: Option<&str>) -> String {
         }
         if let Ok(n) = CString::new(name) {
             let p = libc::getenv(n.as_ptr());
-            if !p.is_null() {
+            if crate::zend_type_core::ptr_is_present(p.is_null()) {
                 let bytes = std::ffi::CStr::from_ptr(p).to_bytes();
                 return String::from_utf8_lossy(bytes).into_owned();
             }
@@ -9288,7 +9288,7 @@ unsafe fn compile_file_primary(
 ) -> Option<*mut c::zend_op_array> {
     let fname_c = CString::new(filename).ok()?;
     let fp = libc::fopen(fname_c.as_ptr(), b"rb\0".as_ptr() as *const c_char);
-    if fp.is_null() {
+    if crate::zend_type_core::ptr_is_absent(fp.is_null()) {
         return None;
     }
     let mut fh: s::zend_file_handle = std::mem::zeroed();
@@ -9345,7 +9345,7 @@ unsafe fn compile_file_primary(
 /// handle (php_cli.c:916) and `cli_seek_file_begin` does for files.
 unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_op_array {
     let fp = libc::tmpfile();
-    if fp.is_null() {
+    if crate::zend_type_core::ptr_is_absent(fp.is_null()) {
         return std::ptr::null_mut();
     }
     if !bytes.is_empty() {
@@ -9414,7 +9414,7 @@ unsafe fn expand_path(filename: &str) -> Option<String> {
     let cname = CString::new(filename).ok()?;
     let mut realbuf = vec![0 as c_char; 4096];
     let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
-    if real.is_null() {
+    if crate::zend_type_core::ptr_is_absent(real.is_null()) {
         None
     } else {
         Some(
@@ -9462,7 +9462,7 @@ unsafe fn register_primary_included_file(filename: &str) {
             std::mem::transmute(&raw mut ea::executor_globals.included_files),
             std::mem::transmute(zstr),
         );
-        if added.is_null() {
+        if crate::zend_type_core::ptr_is_absent(added.is_null()) {
             // Duplicate key: the hash did not take ownership.
             zend_string_release(std::mem::transmute(zstr));
         }
@@ -9497,7 +9497,7 @@ unsafe fn compile_file_by_name(filename: &[u8]) -> *mut c::zend_op_array {
 /// string, and the filename handle below takes raw bytes + len.
 unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
     let read = |p: *mut c_char| -> Option<Vec<u8>> {
-        if p.is_null() {
+        if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             return None;
         }
         let b = unsafe { ::std::ffi::CStr::from_ptr(p) }.to_bytes();
@@ -9817,19 +9817,19 @@ unsafe fn eval_code_unit_full(
         src = zend_string_init(code.as_ptr() as *const c_char, code.len(), false);
         compile_string_path(src, compile_filename, after_open_tag)
     };
-    if op_array.is_null() {
+    if crate::zend_type_core::ptr_is_absent(op_array.is_null()) {
         if cli_mode {
             // C's zenderror throws a ParseError exception instead of
             // printing; the caller prints it via zend_exception_error
             // (like zend_eval_stringl does). Without this the CLI
             // exits 255 with no message at all.
-            if !ea::executor_globals.exception.is_null() {
+            if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
                 let ex_obj = ea::executor_globals.exception;
                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
             }
             return (Some(255), true, false);
         }
-        assert!(!op_array.is_null(), "compile_string returned NULL for {code:?}");
+        assert!(crate::zend_type_core::ptr_is_present(op_array.is_null()), "compile_string returned NULL for {code:?}");
     }
     // Round 19: the main script is compiled via zend_compile_string,
     // so its op_array type is ZEND_EVAL_CODE — but a file-compiled
@@ -9863,7 +9863,7 @@ unsafe fn eval_code_unit_full(
                 std::mem::transmute(&raw mut ea::executor_globals.included_files),
                 std::mem::transmute(zstr),
             );
-            if added.is_null() {
+            if crate::zend_type_core::ptr_is_absent(added.is_null()) {
                 // Duplicate key: the hash did not take ownership.
                 zend_string_release(std::mem::transmute(zstr));
             }
@@ -9916,10 +9916,10 @@ unsafe fn eval_code_unit_full(
     // exact `false` matters (the router-decline test); read it now,
     // before the exception paths below clear the slot.
     let retval_is_false = retval.u1.type_info == z::IS_FALSE as u32;
-    if !src.is_null() {
+    if crate::zend_type_core::ptr_is_present(src.is_null()) {
         zend_string_release(src);
     }
-    if cli_mode && !ea::executor_globals.exception.is_null() {
+    if cli_mode && crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
         // Round 17: exit()/die() throws an unwind-exit exception
         // (zend_ce_unwind_exit, via zend_throw_unwind_exit from
         // zif_exit). C's php_execute_simple_script returns
@@ -9976,7 +9976,7 @@ unsafe fn eval_code_unit_full(
         {
             z::zend_user_exception_handler();
         }
-        if !ea::executor_globals.exception.is_null() {
+        if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
             let ex_obj = ea::executor_globals.exception;
             ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
             return (Some(255), true, retval_is_false);
@@ -10200,7 +10200,7 @@ unsafe fn check_deprecated_removed_directives() {
         // FAILURE when the key is absent, so a missing directive
         // reads 0 exactly like the old path.
         let mut value: z::zend_long = 0;
-        if !name.is_null() {
+        if crate::zend_type_core::ptr_is_present(name.is_null()) {
             let _ = ini::cfg_get_long(name, &mut value);
         }
         if value != 0 {
@@ -10509,7 +10509,7 @@ unsafe fn run_script_inner(
         // its previous value: skip. Only the lib-test path
         // (ini_entries NULL — the startup buffer never saw the pair)
         // uses the fallback.
-        if !in_config && !shim::sapi_module.ini_entries.is_null() {
+        if !in_config && crate::zend_type_core::ptr_is_present(shim::sapi_module.ini_entries.is_null()) {
             continue;
         }
         // Round 27: resolve_ini_value returns None when C's ini
@@ -10520,7 +10520,7 @@ unsafe fn run_script_inner(
         let value = value.as_str();
         let n = CString::new(*name).unwrap();
         let cur = zi::zend_ini_string(n.as_ptr(), name.len(), 0);
-        if !cur.is_null() {
+        if crate::zend_type_core::ptr_is_present(cur.is_null()) {
             let cur_s = unsafe { std::ffi::CStr::from_ptr(cur) };
             if cur_s.to_bytes() == value.as_bytes() {
                 continue;
@@ -10710,7 +10710,7 @@ unsafe fn run_script_inner(
     // is ignored, like C (a bad handler name just leaves no buffer).
     // The oh zval is released after the call, like C's zval_ptr_dtor:
     // the handler holds its own copy of the name (fcall_info_init).
-    if !mm::core_globals.output_handler.is_null()
+    if crate::zend_type_core::ptr_is_present(mm::core_globals.output_handler.is_null())
         && unsafe { *mm::core_globals.output_handler } != 0
     {
         let handler =
@@ -10909,8 +10909,8 @@ unsafe fn run_script_inner(
                         // through the file path too).
                         let op_array =
                             compile_bytes_via_file(code, compile_filename);
-                        if op_array.is_null() {
-                            if !ea::executor_globals.exception.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(op_array.is_null()) {
+                            if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
                                 let ex_obj = ea::executor_globals.exception;
                                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
                             }
@@ -10987,7 +10987,7 @@ unsafe fn run_script_inner(
                     // the script's fread(STDIN, ...) (010.phpt).
                     // std::io remains the fallback when no CLI
                     // handles were registered (lib-test path).
-                    if !S_IN_PROCESS.is_null() {
+                    if crate::zend_type_core::ptr_is_present(S_IN_PROCESS.is_null()) {
                         let mut line_len: usize = 0;
                         let line = ms::_php_stream_get_line(
                             S_IN_PROCESS,
@@ -10995,7 +10995,7 @@ unsafe fn run_script_inner(
                             0,
                             &raw mut line_len,
                         );
-                        if line.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(line.is_null()) {
                             break;
                         }
                         buf.extend_from_slice(std::slice::from_raw_parts(
@@ -11251,7 +11251,7 @@ unsafe fn request_tail() {
     // unwind-exit (exit()/die() inside a shutdown function) is not
     // printed: it only carries the exit code, which is already in
     // EG(exit_status).
-    if !ea::executor_globals.exception.is_null() {
+    if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
         let ex_obj = ea::executor_globals.exception;
         if !ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
             ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
@@ -11439,7 +11439,7 @@ unsafe fn request_tail() {
     // flush, also stops a later throw during the resource destroy
     // from printing this exception via zend_throw_exception_internal's
     // already-pending branch.
-    if !ea::executor_globals.exception.is_null() {
+    if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
         ea::executor_globals.exception = std::ptr::null_mut();
         ea::executor_globals.exit_status = 255;
     }
@@ -11531,7 +11531,7 @@ unsafe fn request_tail() {
     // them in zend_try and clears the pending exception in
     // shutdown_executor, exiting 255. Never let a pending exception
     // escape the tail — the next request would trip over it.
-    if !ea::executor_globals.exception.is_null() {
+    if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
         ea::executor_globals.exception = std::ptr::null_mut();
         ea::executor_globals.exit_status = 255;
     }
@@ -11578,7 +11578,7 @@ unsafe fn request_tail() {
     // across requests (gh24777).
     if (SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
         || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst))
-        && !ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null()
+        && crate::zend_type_core::ptr_is_present(ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null())
     {
         // Round 552: a FastCGI request is the same real request
         // boundary as a served -S request; without the destroy,
@@ -11631,12 +11631,12 @@ unsafe fn request_tail() {
             ea::executor_globals.symtable_cache_ptr =
                 ea::executor_globals.symtable_cache_ptr.sub(1);
             let cached = *ea::executor_globals.symtable_cache_ptr;
-            if !cached.is_null() {
+            if crate::zend_type_core::ptr_is_present(cached.is_null()) {
                 zend_hash_destroy(std::mem::transmute(cached));
                 crate::zend_alloc::_efree(cached as *mut std::ffi::c_void);
             }
         }
-        if !ea::executor_globals.included_files.c2rust_unnamed.arData.is_null() {
+        if crate::zend_type_core::ptr_is_present(ea::executor_globals.included_files.c2rust_unnamed.arData.is_null()) {
             zend_hash_destroy(std::mem::transmute(
                 &raw mut ea::executor_globals.included_files,
             ));
@@ -11657,7 +11657,7 @@ unsafe fn request_tail() {
         crate::zend_objects_API::zend_objects_store_destroy(std::mem::transmute(
             &raw mut ea::executor_globals.objects_store,
         ));
-        if !ea::executor_globals.in_autoload.is_null() {
+        if crate::zend_type_core::ptr_is_present(ea::executor_globals.in_autoload.is_null()) {
             zend_hash_destroy(std::mem::transmute(ea::executor_globals.in_autoload));
             crate::zend_alloc::_efree(
                 ea::executor_globals.in_autoload as *mut std::ffi::c_void,
@@ -11676,7 +11676,7 @@ unsafe fn request_tail() {
                     as *mut ea::HashTableIterator;
         }
         ea::executor_globals.ht_iterators_used = 0;
-        if !ea::executor_globals.get_gc_buffer.start.is_null() {
+        if crate::zend_type_core::ptr_is_present(ea::executor_globals.get_gc_buffer.start.is_null()) {
             crate::zend_alloc::_efree(
                 ea::executor_globals.get_gc_buffer.start as *mut std::ffi::c_void,
             );
@@ -11721,7 +11721,7 @@ unsafe fn request_tail() {
         // re-creates it next request.
         let mut arena = c::compiler_globals.arena;
         c::compiler_globals.arena = std::ptr::null_mut();
-        while !arena.is_null() {
+        while crate::zend_type_core::ptr_is_present(arena.is_null()) {
             let prev = (*arena).prev;
             crate::zend_alloc::_efree(arena as *mut std::ffi::c_void);
             arena = prev;
@@ -12310,7 +12310,7 @@ static SENT_STATUS_LINE: std::sync::Mutex<Option<String>> =
 /// sapi_send_headers just before it frees the line.
 pub(crate) unsafe fn snapshot_status_line() {
     let sg = &raw mut shim::sapi_globals;
-    if (*sg).sapi_headers.http_status_line.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.http_status_line.is_null()) {
         return;
     }
     let mut slot = SENT_STATUS_LINE.lock().unwrap();
@@ -12331,7 +12331,7 @@ pub unsafe fn server_status_line() -> Option<String> {
         return Some(s);
     }
     let sg = &raw mut shim::sapi_globals;
-    if (*sg).sapi_headers.http_status_line.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.http_status_line.is_null()) {
         return None;
     }
     Some(
@@ -12383,10 +12383,10 @@ pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
     >(&raw mut (*sg).sapi_headers.headers);
     let mut out: Vec<(String, String)> = Vec::new();
     let mut el = (*list).head;
-    while !el.is_null() {
+    while crate::zend_type_core::ptr_is_present(el.is_null()) {
         let h = (*el).data.as_ptr()
             as *const crate::ext_opcache_zend_accelerator::sapi_header_struct;
-        if !(*h).header.is_null() {
+        if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
             let bytes =
                 std::slice::from_raw_parts((*h).header as *const u8, (*h).header_len);
             let line = String::from_utf8_lossy(bytes).into_owned();
@@ -12416,10 +12416,10 @@ pub unsafe fn server_response_header_lines() -> Vec<String> {
     >(&raw mut (*sg).sapi_headers.headers);
     let mut out: Vec<String> = Vec::new();
     let mut el = (*list).head;
-    while !el.is_null() {
+    while crate::zend_type_core::ptr_is_present(el.is_null()) {
         let h = (*el).data.as_ptr()
             as *const crate::ext_opcache_zend_accelerator::sapi_header_struct;
-        if !(*h).header.is_null() {
+        if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
             let bytes =
                 std::slice::from_raw_parts((*h).header as *const u8, (*h).header_len);
             out.push(String::from_utf8_lossy(bytes).into_owned());
