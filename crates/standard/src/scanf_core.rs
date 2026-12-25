@@ -131,7 +131,7 @@ pub fn validate_format(
             ch = byte_at(format, pos);
             pos += 1;
         }
-        if flags & SCAN_SUPPRESS == 0 && php_zend_type_core::value_is_nonzero(num_vars) && obj_index >= num_vars {
+        if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) && php_zend_type_core::value_is_nonzero(num_vars) && obj_index >= num_vars {
             return Err(ValidateError::OutOfRange { got_xpg });
         }
         match ch {
@@ -171,7 +171,7 @@ pub fn validate_format(
                 return Err(ValidateError::BadConversion(ch));
             }
         }
-        if flags & SCAN_SUPPRESS == 0 {
+        if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) {
             if obj_index >= nspace {
                 let old_nspace = nspace;
                 if php_zend_type_core::value_is_nonzero(xpg_size) {

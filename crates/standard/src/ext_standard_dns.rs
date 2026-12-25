@@ -1360,7 +1360,7 @@ unsafe extern "C" fn zend_gc_set_refcount(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2104,7 +2104,7 @@ pub unsafe extern "C" fn zif_gethostbyaddr(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2147,7 +2147,7 @@ pub unsafe extern "C" fn zif_gethostbyaddr(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -2274,7 +2274,7 @@ pub unsafe extern "C" fn zif_gethostbyname(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2317,7 +2317,7 @@ pub unsafe extern "C" fn zif_gethostbyname(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -2388,7 +2388,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2431,7 +2431,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -2625,7 +2625,7 @@ pub unsafe extern "C" fn zif_dns_check_record(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -2704,7 +2704,7 @@ pub unsafe extern "C" fn zif_dns_check_record(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5042,7 +5042,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -5214,7 +5214,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -5283,7 +5283,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             0 => {
-                type_to_fetch = if type_param & PHP_DNS_A as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_A as zend_long) {
                     DNS_T_A
                 } else {
                     0 as ::core::ffi::c_int
@@ -5291,7 +5291,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             1 => {
-                type_to_fetch = if type_param & PHP_DNS_NS as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_NS as zend_long) {
                     DNS_T_NS
                 } else {
                     0 as ::core::ffi::c_int
@@ -5299,7 +5299,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             2 => {
-                type_to_fetch = if type_param & PHP_DNS_CNAME as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_CNAME as zend_long) {
                     DNS_T_CNAME
                 } else {
                     0 as ::core::ffi::c_int
@@ -5307,7 +5307,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             3 => {
-                type_to_fetch = if type_param & PHP_DNS_SOA as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_SOA as zend_long) {
                     DNS_T_SOA
                 } else {
                     0 as ::core::ffi::c_int
@@ -5315,7 +5315,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             4 => {
-                type_to_fetch = if type_param & PHP_DNS_PTR as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_PTR as zend_long) {
                     DNS_T_PTR
                 } else {
                     0 as ::core::ffi::c_int
@@ -5323,7 +5323,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             5 => {
-                type_to_fetch = if type_param & PHP_DNS_HINFO as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_HINFO as zend_long) {
                     DNS_T_HINFO
                 } else {
                     0 as ::core::ffi::c_int
@@ -5331,7 +5331,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             6 => {
-                type_to_fetch = if type_param & PHP_DNS_MX as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_MX as zend_long) {
                     DNS_T_MX
                 } else {
                     0 as ::core::ffi::c_int
@@ -5339,7 +5339,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             7 => {
-                type_to_fetch = if type_param & PHP_DNS_TXT as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_TXT as zend_long) {
                     DNS_T_TXT
                 } else {
                     0 as ::core::ffi::c_int
@@ -5347,7 +5347,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             8 => {
-                type_to_fetch = if type_param & PHP_DNS_AAAA as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_AAAA as zend_long) {
                     DNS_T_AAAA
                 } else {
                     0 as ::core::ffi::c_int
@@ -5355,7 +5355,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             9 => {
-                type_to_fetch = if type_param & PHP_DNS_SRV as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_SRV as zend_long) {
                     DNS_T_SRV
                 } else {
                     0 as ::core::ffi::c_int
@@ -5363,7 +5363,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             10 => {
-                type_to_fetch = if type_param & PHP_DNS_NAPTR as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_NAPTR as zend_long) {
                     DNS_T_NAPTR
                 } else {
                     0 as ::core::ffi::c_int
@@ -5371,7 +5371,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             11 => {
-                type_to_fetch = if type_param & PHP_DNS_A6 as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_A6 as zend_long) {
                     DNS_T_A6
                 } else {
                     0 as ::core::ffi::c_int
@@ -5379,7 +5379,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                 current_block_306 = 7929919437805978889;
             }
             12 => {
-                type_to_fetch = if type_param & PHP_DNS_CAA as zend_long != 0 {
+                type_to_fetch = if php_zend_type_core::flags_any_set(type_param, PHP_DNS_CAA as zend_long) {
                     DNS_T_CAA
                 } else {
                     0 as ::core::ffi::c_int
@@ -6754,7 +6754,7 @@ pub unsafe extern "C" fn zif_dns_get_mx(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -6845,7 +6845,7 @@ pub unsafe extern "C" fn zif_dns_get_mx(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;

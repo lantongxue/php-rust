@@ -2001,11 +2001,11 @@ unsafe extern "C" fn zend_get_unmangled_property_name(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags & IS_OBJ_LAZY_PROXY as uint32_t != 0;
+    return php_zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
-    if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
+    if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
@@ -2583,7 +2583,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3917,12 +3917,12 @@ unsafe extern "C" fn is_property_visibility_changed(
             ) as *mut zend_property_info;
         }
         if php_zend_type_core::ptr_is_present(existing_propinfo.is_null()) {
-            if (*existing_propinfo).flags & ZEND_ACC_VIRTUAL as uint32_t == 0 {
+            if php_zend_type_core::flags_are_clear((*existing_propinfo).flags, ZEND_ACC_VIRTUAL as uint32_t) {
                 zval_ptr_dtor_str(key as *mut zval);
                 let mut __z: *mut zval = key;
                 let mut __s: *mut zend_string = (*existing_propinfo).name;
                 (*__z).value.str_0 = __s as *mut zend_string;
-                if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s).gc);
@@ -5338,7 +5338,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                 }
                             }
                             *p = cursor;
-                            if (*ce).ce_flags & ZEND_ACC_NOT_SERIALIZABLE as uint32_t != 0 {
+                            if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_NOT_SERIALIZABLE as uint32_t) {
                                 zend_throw_exception_ex(
                                     ::core::ptr::null_mut::<zend_class_entry>(),
                                     0 as zend_long,
@@ -5632,7 +5632,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                                 &raw mut (*enum_name).val
                                                     as *mut ::core::ffi::c_char,
                                             );
-                                        } else if (*ce_0).ce_flags & ZEND_ACC_ENUM as uint32_t == 0
+                                        } else if php_zend_type_core::flags_are_clear((*ce_0).ce_flags, ZEND_ACC_ENUM as uint32_t)
                                         {
                                             php_error_docref(
                                                 ::core::ptr::null::<::core::ffi::c_char>(),

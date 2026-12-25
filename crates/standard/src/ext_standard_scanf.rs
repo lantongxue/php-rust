@@ -1751,7 +1751,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                     }
                     match *ch as ::core::ffi::c_int {
                         110 => {
-                            if flags & SCAN_SUPPRESS == 0 {
+                            if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) {
                                 if php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount {
                                     current_block = 18002345992382212654;
                                 } else {
@@ -1959,7 +1959,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                         underflow = 1 as ::core::ffi::c_int;
                         break;
                     } else {
-                        if flags & SCAN_NOSKIP == 0 {
+                        if php_zend_type_core::flags_are_clear(flags, SCAN_NOSKIP) {
                             while *string as ::core::ffi::c_int != '\0' as i32 {
                                 sch = *string;
                                 if *(*__ctype_b_loc()).offset(
@@ -2001,7 +2001,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         break;
                                     }
                                 }
-                                if flags & SCAN_SUPPRESS == 0 {
+                                if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) {
                                     if php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount {
                                         current_block = 17599097503002835108;
                                     } else {
@@ -2109,7 +2109,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 if string == end {
                                     break;
                                 }
-                                if flags & SCAN_SUPPRESS == 0 {
+                                if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) {
                                     if php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount {
                                         current_block = 17599097503002835108;
                                     } else {
@@ -2217,7 +2217,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                 base = 8 as ::core::ffi::c_int;
                                                 flags |= SCAN_XOK;
                                             }
-                                            if flags & SCAN_NOZERO != 0 {
+                                            if php_zend_type_core::flags_any_set(flags, SCAN_NOZERO) {
                                                 flags &=
                                                     !(SCAN_SIGNOK | SCAN_NODIGITS | SCAN_NOZERO);
                                             } else {
@@ -2253,7 +2253,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             }
                                         }
                                         43 | 45 => {
-                                            if flags & SCAN_SIGNOK != 0 {
+                                            if php_zend_type_core::flags_any_set(flags, SCAN_SIGNOK) {
                                                 flags &= !SCAN_SIGNOK;
                                                 current_block = 8552568504716360457;
                                             } else {
@@ -2261,7 +2261,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             }
                                         }
                                         120 | 88 => {
-                                            if flags & SCAN_XOK != 0
+                                            if php_zend_type_core::flags_any_set(flags, SCAN_XOK)
                                                 && end
                                                     == (&raw mut buf as *mut ::core::ffi::c_char)
                                                         .offset(1 as ::core::ffi::c_int as isize)
@@ -2294,7 +2294,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         }
                                     }
                                 }
-                                if flags & SCAN_NODIGITS != 0 {
+                                if php_zend_type_core::flags_any_set(flags, SCAN_NODIGITS) {
                                     if *string as ::core::ffi::c_int == '\0' as i32 {
                                         underflow = 1 as ::core::ffi::c_int;
                                     }
@@ -2310,7 +2310,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         end = end.offset(-1);
                                         string = string.offset(-1);
                                     }
-                                    if flags & SCAN_SUPPRESS == 0 {
+                                    if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) {
                                         *end = '\0' as i32 as ::core::ffi::c_char;
                                         value = Some(fn_0.expect("non-null function pointer"))
                                             .expect("non-null function pointer")(
@@ -2318,7 +2318,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                                             base,
                                         );
-                                        if flags & SCAN_UNSIGNED != 0 && php_zend_type_core::value_is_negative(value) {
+                                        if php_zend_type_core::flags_any_set(flags, SCAN_UNSIGNED) && php_zend_type_core::value_is_negative(value) {
                                             ap_php_snprintf(
                                                 &raw mut buf as *mut ::core::ffi::c_char,
                                                 ::core::mem::size_of::<[::core::ffi::c_char; 64]>()
@@ -2471,7 +2471,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             current_block = 2491802696365710208;
                                         }
                                         43 | 45 => {
-                                            if flags & SCAN_SIGNOK != 0 {
+                                            if php_zend_type_core::flags_any_set(flags, SCAN_SIGNOK) {
                                                 flags &= !SCAN_SIGNOK;
                                                 current_block = 2491802696365710208;
                                             } else {
@@ -2479,7 +2479,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             }
                                         }
                                         46 => {
-                                            if flags & SCAN_PTOK != 0 {
+                                            if php_zend_type_core::flags_any_set(flags, SCAN_PTOK) {
                                                 flags &= !(SCAN_SIGNOK | SCAN_PTOK);
                                                 current_block = 2491802696365710208;
                                             } else {
@@ -2517,8 +2517,8 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         }
                                     }
                                 }
-                                if flags & SCAN_NODIGITS != 0 {
-                                    if flags & SCAN_EXPOK != 0 {
+                                if php_zend_type_core::flags_any_set(flags, SCAN_NODIGITS) {
+                                    if php_zend_type_core::flags_any_set(flags, SCAN_EXPOK) {
                                         if *string as ::core::ffi::c_int == '\0' as i32 {
                                             underflow = 1 as ::core::ffi::c_int;
                                         }
@@ -2534,7 +2534,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         }
                                     }
                                 }
-                                if flags & SCAN_SUPPRESS == 0 {
+                                if php_zend_type_core::flags_are_clear(flags, SCAN_SUPPRESS) {
                                     let mut dvalue: ::core::ffi::c_double = 0.;
                                     *end = '\0' as i32 as ::core::ffi::c_char;
                                     dvalue = zend_strtod(

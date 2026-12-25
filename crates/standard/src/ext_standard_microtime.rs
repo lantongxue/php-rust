@@ -1281,7 +1281,7 @@ unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     let mut current_block_3: u64;
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         current_block_3 = 18088007599891946824;
     } else {
         current_block_3 = 4644295000439058019;
@@ -1516,7 +1516,7 @@ unsafe extern "C" fn _php_gettimeofday(
     match current_block_42 {
         7746791466490516765 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 12209867499936983673;
             } else {
                 current_block_8 = 12800627514080957624;
@@ -1600,7 +1600,7 @@ unsafe extern "C" fn _php_gettimeofday(
         5891011138178424807 => {}
         _ => {
             let mut current_block_45: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_45 = 10150597327160359210;
             } else {
                 current_block_45 = 13460095289871124136;
@@ -1764,7 +1764,7 @@ pub unsafe extern "C" fn zif_getrusage(
     match current_block_42 {
         12209867499936983673 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 5399440093318478209;
             } else {
                 current_block_8 = 4166486009154926805;
@@ -1848,7 +1848,7 @@ pub unsafe extern "C" fn zif_getrusage(
         5141539773904409130 => {}
         _ => {
             let mut current_block_45: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_45 = 12497913735442871383;
             } else {
                 current_block_45 = 13619784596304402172;

@@ -2110,7 +2110,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2125,7 +2125,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3676,7 +3676,7 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
                 ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
             );
             if result < 200 as ::core::ffi::c_int || result > 299 as ::core::ffi::c_int {
-                if (*ssb).sb.st_mode & S_IFDIR as __mode_t != 0 {
+                if php_zend_type_core::flags_any_set((*ssb).sb.st_mode, S_IFDIR as __mode_t) {
                     (*ssb).sb.st_size = 0 as __off_t;
                     current_block = 26972500619410423;
                 } else {
@@ -3844,7 +3844,7 @@ unsafe extern "C" fn php_stream_ftp_unlink(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3853,7 +3853,7 @@ unsafe extern "C" fn php_stream_ftp_unlink(
             );
         }
     } else if php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3873,7 +3873,7 @@ unsafe extern "C" fn php_stream_ftp_unlink(
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
         );
         if result < 200 as ::core::ffi::c_int || result > 299 as ::core::ffi::c_int {
-            if options & REPORT_ERRORS != 0 {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -3962,7 +3962,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
                 ::core::ptr::null_mut::<::core::ffi::c_int>(),
             );
             if php_zend_type_core::ptr_is_absent(stream.is_null()) {
-                if options & REPORT_ERRORS != 0 {
+                if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -3982,7 +3982,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
                     ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
                 );
                 if result < 300 as ::core::ffi::c_int || result > 399 as ::core::ffi::c_int {
-                    if options & REPORT_ERRORS != 0 {
+                    if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
@@ -4002,7 +4002,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
                         ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
                     );
                     if result < 200 as ::core::ffi::c_int || result > 299 as ::core::ffi::c_int {
-                        if options & REPORT_ERRORS != 0 {
+                        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_WARNING,
@@ -4055,7 +4055,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4064,7 +4064,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
             );
         }
     } else if php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4155,7 +4155,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
                         );
                         if result < 200 as ::core::ffi::c_int || result > 299 as ::core::ffi::c_int
                         {
-                            if options & REPORT_ERRORS != 0 {
+                            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                                 php_error_docref(
                                     ::core::ptr::null::<::core::ffi::c_char>(),
                                     E_WARNING,
@@ -4209,7 +4209,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4218,7 +4218,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
             );
         }
     } else if php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
-        if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4238,7 +4238,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
         );
         if result < 200 as ::core::ffi::c_int || result > 299 as ::core::ffi::c_int {
-            if options & REPORT_ERRORS != 0 {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,

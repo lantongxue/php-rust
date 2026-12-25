@@ -1290,7 +1290,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     let mut current_block_3: u64;
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         current_block_3 = 18088007599891946824;
     } else {
         current_block_3 = 4644295000439058019;
@@ -2040,7 +2040,7 @@ unsafe extern "C" fn zend_string_init(
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
     let mut current_block_1: u64;
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         current_block_1 = 18088007599891946824;
     } else {
         current_block_1 = 6239978542346980191;
@@ -2306,7 +2306,7 @@ pub unsafe extern "C" fn zif_gettype(
     match current_block_40 {
         7746791466490516765 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 12209867499936983673;
             } else {
                 current_block_8 = 12800627514080957624;
@@ -2368,7 +2368,7 @@ pub unsafe extern "C" fn zif_gettype(
         12497913735442871383 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 9441801433784995173;
             } else {
                 current_block_43 = 1345366029464561491;
@@ -2452,7 +2452,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
     match current_block_40 {
         7746791466490516765 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 12209867499936983673;
             } else {
                 current_block_8 = 12800627514080957624;
@@ -2514,7 +2514,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
         12497913735442871383 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 9441801433784995173;
             } else {
                 current_block_43 = 1345366029464561491;
@@ -2748,7 +2748,7 @@ pub unsafe extern "C" fn zif_settype(
     match current_block_69 {
         12209867499936983673 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 5399440093318478209;
             } else {
                 current_block_8 = 4166486009154926805;
@@ -2857,7 +2857,7 @@ pub unsafe extern "C" fn zif_settype(
         11052029508375673978 => {}
         _ => {
             let mut current_block_72: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_72 = 3229571381435211107;
             } else {
                 current_block_72 = 17020603795727957434;
@@ -3291,7 +3291,7 @@ pub unsafe extern "C" fn zif_intval(
     match current_block_70 {
         7746791466490516765 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 12209867499936983673;
             } else {
                 current_block_8 = 12800627514080957624;
@@ -3402,7 +3402,7 @@ pub unsafe extern "C" fn zif_intval(
         5658374378798827547 => {}
         _ => {
             let mut current_block_73: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_73 = 4746626699541760585;
             } else {
                 current_block_73 = 919954187481050311;
@@ -3484,7 +3484,7 @@ pub unsafe extern "C" fn zif_floatval(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -3546,7 +3546,7 @@ pub unsafe extern "C" fn zif_floatval(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -3601,7 +3601,7 @@ pub unsafe extern "C" fn zif_boolval(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -3663,7 +3663,7 @@ pub unsafe extern "C" fn zif_boolval(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -3720,7 +3720,7 @@ pub unsafe extern "C" fn zif_strval(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -3782,7 +3782,7 @@ pub unsafe extern "C" fn zif_strval(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -3845,7 +3845,7 @@ unsafe extern "C" fn php_is_type(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -3907,7 +3907,7 @@ unsafe extern "C" fn php_is_type(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -4016,7 +4016,7 @@ pub unsafe extern "C" fn zif_is_bool(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -4078,7 +4078,7 @@ pub unsafe extern "C" fn zif_is_bool(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -4166,7 +4166,7 @@ pub unsafe extern "C" fn zif_array_is_list(
     match current_block_41 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -4246,7 +4246,7 @@ pub unsafe extern "C" fn zif_array_is_list(
         13619784596304402172 => {}
         _ => {
             let mut current_block_44: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_44 = 1345366029464561491;
             } else {
                 current_block_44 = 11763295167351361500;
@@ -4365,7 +4365,7 @@ pub unsafe extern "C" fn zif_is_numeric(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -4427,7 +4427,7 @@ pub unsafe extern "C" fn zif_is_numeric(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -4489,7 +4489,7 @@ pub unsafe extern "C" fn zif_is_scalar(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -4551,7 +4551,7 @@ pub unsafe extern "C" fn zif_is_scalar(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -4639,7 +4639,7 @@ pub unsafe extern "C" fn zif_is_callable(
     match current_block_98 {
         1856101646708284338 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 11050875288958768710;
             } else {
                 current_block_8 = 10048703153582371463;
@@ -4781,7 +4781,7 @@ pub unsafe extern "C" fn zif_is_callable(
         9521147444787763968 => {}
         _ => {
             let mut current_block_101: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_101 = 4691324637564808323;
             } else {
                 current_block_101 = 562309032768341766;
@@ -4928,7 +4928,7 @@ pub unsafe extern "C" fn zif_is_iterable(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -4990,7 +4990,7 @@ pub unsafe extern "C" fn zif_is_iterable(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;
@@ -5047,7 +5047,7 @@ pub unsafe extern "C" fn zif_is_countable(
     match current_block_40 {
         13536709405535804910 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 7746791466490516765;
             } else {
                 current_block_8 = 11050875288958768710;
@@ -5109,7 +5109,7 @@ pub unsafe extern "C" fn zif_is_countable(
         10150597327160359210 => {}
         _ => {
             let mut current_block_43: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_43 = 1622411330066726685;
             } else {
                 current_block_43 = 2122094917359643297;

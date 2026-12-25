@@ -42,11 +42,11 @@ pub unsafe extern "C" fn php_flock(
     flck.l_len = 0 as __off_t;
     flck.l_start = flck.l_len;
     flck.l_whence = SEEK_SET as ::core::ffi::c_short;
-    if operation & LOCK_SH != 0 {
+    if php_zend_type_core::flags_any_set(operation, LOCK_SH) {
         flck.l_type = F_RDLCK as ::core::ffi::c_short;
-    } else if operation & LOCK_EX != 0 {
+    } else if php_zend_type_core::flags_any_set(operation, LOCK_EX) {
         flck.l_type = F_WRLCK as ::core::ffi::c_short;
-    } else if operation & LOCK_UN != 0 {
+    } else if php_zend_type_core::flags_any_set(operation, LOCK_UN) {
         flck.l_type = F_UNLCK as ::core::ffi::c_short;
     } else {
         *__errno_location() = EINVAL;
@@ -54,14 +54,14 @@ pub unsafe extern "C" fn php_flock(
     }
     ret = fcntl(
         fd,
-        if operation & LOCK_NB != 0 {
+        if php_zend_type_core::flags_any_set(operation, LOCK_NB) {
             F_SETLK
         } else {
             F_SETLKW
         },
         &raw mut flck,
     );
-    if operation & LOCK_NB != 0
+    if php_zend_type_core::flags_any_set(operation, LOCK_NB)
         && ret == -(1 as ::core::ffi::c_int)
         && (*__errno_location() == EACCES || *__errno_location() == EAGAIN)
     {

@@ -2332,7 +2332,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -2345,7 +2345,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2416,7 +2416,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2431,7 +2431,7 @@ unsafe extern "C" fn zend_string_realloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -2448,7 +2448,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2463,7 +2463,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -3288,7 +3288,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        if options & STREAM_ONLY_GET_HEADERS == 0 {
+        if php_zend_type_core::flags_are_clear(options, STREAM_ONLY_GET_HEADERS) {
             let mut decode: bool = php_zend_type_core::value_is_nonzero(true_0);
             if php_zend_type_core::ptr_is_present(context.is_null()) && {
                 tmpzval = php_stream_context_get_option(
@@ -3632,7 +3632,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             let mut __z: *mut zval = &raw mut ssl_proxy_peer_name;
             let mut __s: *mut zend_string = (*resource).host;
             (*__z).value.str_0 = __s as *mut zend_string;
-            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s).gc);
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
     }
     php_stream_http_response_header_info_init(&raw mut header_info);
     if php_zend_type_core::ptr_is_present(stream.is_null()) {
-        if options & STREAM_WILL_CAST != 0 {
+        if php_zend_type_core::flags_any_set(options, STREAM_WILL_CAST) {
             chunk_size = _php_stream_set_option(
                 stream,
                 PHP_STREAM_OPTION_SET_CHUNK_SIZE,
@@ -4002,7 +4002,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                 user_headers =
                     _estrndup(&raw mut (*tmp).val as *mut ::core::ffi::c_char, (*tmp).len);
-                if zval_gc_flags((*tmp).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set(zval_gc_flags((*tmp).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     tmp = zend_string_init(
                         &raw mut (*tmp).val as *mut ::core::ffi::c_char,
                         (*tmp).len,
@@ -4030,7 +4030,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                         b"content-type\0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                if flags & HTTP_WRAPPER_STRIP_AUTH != 0 {
+                if php_zend_type_core::flags_any_set(flags, HTTP_WRAPPER_STRIP_AUTH) {
                     strip_header(
                         user_headers,
                         t,
@@ -4206,7 +4206,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             zend_string_efree(scratch_str as *mut zend_string);
             zend_string_free(stmp as *mut zend_string);
         }
-        if have_header & HTTP_HEADER_FROM == 0 && php_zend_type_core::ptr_is_present(file_globals.from_address.is_null()) {
+        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_FROM) && php_zend_type_core::ptr_is_present(file_globals.from_address.is_null()) {
             smart_str_appends(
                 &raw mut req_buf,
                 b"From: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
         if php_zend_type_core::ptr_is_present(user_headers.is_null()) {
             if (php_zend_type_core::value_is_nonzero(header_init) || php_zend_type_core::value_is_nonzero(redirect_keep_method))
                 && php_zend_type_core::ptr_is_present(context.is_null())
-                && have_header & HTTP_HEADER_CONTENT_LENGTH == 0
+                && php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_CONTENT_LENGTH)
                 && {
                     tmpzval = php_stream_context_get_option(
                         context,
@@ -4401,7 +4401,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             && zval_get_type(tmpzval) as ::core::ffi::c_int == IS_STRING
             && (*(*tmpzval).value.str_0).len > 0 as size_t
         {
-            if have_header & HTTP_HEADER_CONTENT_LENGTH == 0 {
+            if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_CONTENT_LENGTH) {
                 smart_str_appends(
                     &raw mut req_buf,
                     b"Content-Length: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -4415,7 +4415,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            if have_header & HTTP_HEADER_TYPE == 0 {
+            if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_TYPE) {
                 smart_str_appends(
                     &raw mut req_buf,
                     b"Content-Type: application/x-www-form-urlencoded\r\n\0" as *const u8
@@ -5057,7 +5057,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 );
             }
         }
-        if options & STREAM_WILL_CAST != 0 {
+        if php_zend_type_core::flags_any_set(options, STREAM_WILL_CAST) {
             _php_stream_set_option(
                 stream,
                 PHP_STREAM_OPTION_SET_CHUNK_SIZE,

@@ -1062,7 +1062,7 @@ unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     let mut current_block_3: u64;
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         current_block_3 = 18088007599891946824;
     } else {
         current_block_3 = 4644295000439058019;
@@ -1270,7 +1270,7 @@ pub unsafe extern "C" fn zif_version_compare(
     match current_block_100 {
         5399440093318478209 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 1856101646708284338;
             } else {
                 current_block_8 = 12599329904712511516;
@@ -1448,7 +1448,7 @@ pub unsafe extern "C" fn zif_version_compare(
         16593409533420678784 => {}
         _ => {
             let mut current_block_103: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_103 = 14155412868135599428;
             } else {
                 current_block_103 = 5846959088466685742;

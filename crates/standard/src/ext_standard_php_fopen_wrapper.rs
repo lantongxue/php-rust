@@ -2197,8 +2197,8 @@ unsafe extern "C" fn php_stream_url_wrap_php(
     }
     if strcasecmp(path, b"input\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
         let mut input: *mut php_stream_input_t = ::core::ptr::null_mut::<php_stream_input_t>();
-        if options & STREAM_OPEN_FOR_INCLUDE != 0 && !core_globals.allow_url_include {
-            if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !core_globals.allow_url_include {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -2231,8 +2231,8 @@ unsafe extern "C" fn php_stream_url_wrap_php(
         );
     }
     if strcasecmp(path, b"stdin\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
-        if options & STREAM_OPEN_FOR_INCLUDE != 0 && !core_globals.allow_url_include {
-            if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !core_globals.allow_url_include {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -2311,7 +2311,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) != 0
         {
-            if options & REPORT_ERRORS != 0 {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -2321,8 +2321,8 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             }
             return ::core::ptr::null_mut::<php_stream>();
         }
-        if options & STREAM_OPEN_FOR_INCLUDE != 0 && !core_globals.allow_url_include {
-            if options & REPORT_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !core_globals.allow_url_include {
+            if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,

@@ -1431,7 +1431,7 @@ unsafe extern "C" fn zend_gc_set_refcount(
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     let mut current_block_3: u64;
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         current_block_3 = 18088007599891946824;
     } else {
         current_block_3 = 4644295000439058019;
@@ -2158,7 +2158,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut persistent: bool,
 ) {
     let mut current_block_9: u64;
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         current_block_9 = 18088007599891946824;
     } else {
         current_block_9 = 14523784380283086299;
@@ -2483,7 +2483,7 @@ pub unsafe extern "C" fn zif_pack(
     match current_block_52 {
         17860125682698302841 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 9606288038608642794;
             } else {
                 current_block_8 = 15976848397966268834;
@@ -2603,7 +2603,7 @@ pub unsafe extern "C" fn zif_pack(
         13125627826496529465 => {}
         _ => {
             let mut current_block_55: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_55 = 3546145585875536353;
             } else {
                 current_block_55 = 12930649117290160518;
@@ -4073,7 +4073,7 @@ pub unsafe extern "C" fn zif_unpack(
     match current_block_100 {
         1856101646708284338 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 11050875288958768710;
             } else {
                 current_block_8 = 10048703153582371463;
@@ -4250,7 +4250,7 @@ pub unsafe extern "C" fn zif_unpack(
         4751196792806374320 => {}
         _ => {
             let mut current_block_103: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_103 = 14851765859726653900;
             } else {
                 current_block_103 = 3812947724376655173;
@@ -4951,9 +4951,9 @@ pub unsafe extern "C" fn zif_unpack(
                                     let mut __z_6: *mut zval = &raw mut val;
                                     let mut __s_2: *mut zend_string = buf_0;
                                     (*__z_6).value.str_0 = __s_2 as *mut zend_string;
-                                    (*__z_6).u1.type_info = (if zval_gc_flags(
+                                    (*__z_6).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags(
                                         (*__s_2).gc.u.type_info,
-                                    ) & IS_STR_INTERNED as uint32_t != 0
+                                    ), IS_STR_INTERNED as uint32_t)
                                     {
                                         IS_INTERNED_STRING_EX
                                     } else {

@@ -1052,7 +1052,7 @@ pub const PHP_CREDITS_WEB: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && flag & PHP_CREDITS_FULLPAGE != 0 {
+    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && php_zend_type_core::flags_any_set(flag, PHP_CREDITS_FULLPAGE) {
         php_print_info_htmlhead();
     }
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
@@ -1064,7 +1064,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
             b"PHP Credits\n\0" as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str_0, strlen(__str_0));
     }
-    if flag & PHP_CREDITS_GROUP != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_GROUP) {
         php_info_print_table_start();
         php_info_print_table_header(
             1 as ::core::ffi::c_int,
@@ -1077,7 +1077,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if flag & PHP_CREDITS_GENERAL != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_GENERAL) {
         php_info_print_table_start();
         if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
             php_info_print_table_header(
@@ -1161,7 +1161,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if flag & PHP_CREDITS_SAPI != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_SAPI) {
         php_info_print_table_start();
         php_info_print_table_colspan_header(
             2 as ::core::ffi::c_int,
@@ -1213,7 +1213,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if flag & PHP_CREDITS_MODULES != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_MODULES) {
         php_info_print_table_start();
         php_info_print_table_colspan_header(
             2 as ::core::ffi::c_int,
@@ -1586,7 +1586,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if flag & PHP_CREDITS_DOCS != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_DOCS) {
         php_info_print_table_start();
         php_info_print_table_colspan_header(
             2 as ::core::ffi::c_int,
@@ -1616,7 +1616,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if flag & PHP_CREDITS_QA != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_QA) {
         php_info_print_table_start();
         php_info_print_table_header(
             1 as ::core::ffi::c_int,
@@ -1629,7 +1629,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if flag & PHP_CREDITS_WEB != 0 {
+    if php_zend_type_core::flags_any_set(flag, PHP_CREDITS_WEB) {
         php_info_print_table_start();
         php_info_print_table_colspan_header(
             2 as ::core::ffi::c_int,
@@ -1658,7 +1658,7 @@ pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
         );
         php_info_print_table_end();
     }
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && flag & PHP_CREDITS_FULLPAGE != 0 {
+    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && php_zend_type_core::flags_any_set(flag, PHP_CREDITS_FULLPAGE) {
         let mut __str_1: *const ::core::ffi::c_char =
             b"</div></body></html>\n\0" as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str_1, strlen(__str_1));

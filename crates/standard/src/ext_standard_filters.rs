@@ -1526,7 +1526,7 @@ unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2950,8 +2950,8 @@ unsafe extern "C" fn php_conv_qprint_encode_ctor(
     (*inst)._super.dtor = Some(php_conv_qprint_encode_dtor);
     (&raw mut (*inst).state).write(php_quoted_printable::StreamEncoder::new(
         line_len,
-        opts & PHP_CONV_QPRINT_OPT_BINARY != 0,
-        opts & PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST != 0,
+        php_zend_type_core::flags_any_set(opts, PHP_CONV_QPRINT_OPT_BINARY),
+        php_zend_type_core::flags_any_set(opts, PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST),
         core::ffi::c_char::MIN != 0,
     ));
     if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
@@ -4507,7 +4507,7 @@ unsafe extern "C" fn strfilter_convert_filter(
     }
     match current_block {
         6873731126896040597 => {
-            if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+            if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
                 if strfilter_convert_append_bucket(
                     inst,
                     stream,

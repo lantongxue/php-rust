@@ -1197,7 +1197,7 @@ unsafe extern "C" fn zend_gc_set_refcount(
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     let mut current_block_3: u64;
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         current_block_3 = 18088007599891946824;
     } else {
         current_block_3 = 4644295000439058019;
@@ -1867,7 +1867,7 @@ unsafe extern "C" fn php_base64_encode_impl(
     let written = crate::base64_core::encode(
         input,
         out_slice,
-        flags & PHP_BASE64_NO_PADDING as zend_long != 0,
+        php_zend_type_core::flags_any_set(flags, PHP_BASE64_NO_PADDING as zend_long),
     );
     *out.offset(written as isize) = 0;
     out.offset(written as isize)
@@ -2940,7 +2940,7 @@ pub unsafe extern "C" fn zif_base64_encode(
     match current_block_41 {
         12209867499936983673 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 5399440093318478209;
             } else {
                 current_block_8 = 4166486009154926805;
@@ -3020,7 +3020,7 @@ pub unsafe extern "C" fn zif_base64_encode(
         14945149239039849694 => {}
         _ => {
             let mut current_block_44: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_44 = 14775119014532381840;
             } else {
                 current_block_44 = 16738040538446813684;
@@ -3088,7 +3088,7 @@ pub unsafe extern "C" fn zif_base64_decode(
     match current_block_71 {
         5399440093318478209 => {
             let mut current_block_8: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_8 = 1856101646708284338;
             } else {
                 current_block_8 = 12599329904712511516;
@@ -3218,7 +3218,7 @@ pub unsafe extern "C" fn zif_base64_decode(
         16231175055492490595 => {}
         _ => {
             let mut current_block_74: u64;
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 current_block_74 = 11052029508375673978;
             } else {
                 current_block_74 = 7318352876044315808;
