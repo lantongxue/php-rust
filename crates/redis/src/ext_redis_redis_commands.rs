@@ -11429,7 +11429,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
-            b"Count must be > 0\0" as *const u8 as *const ::core::ffi::c_char,
+            b"Count must php_zend_type_core::value_is_positive(be)\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return ::core::ptr::null_mut::<RedisCmd>();
     } else if php_zend_type_core::value_is_zero(is_zmpop)
@@ -16814,7 +16814,7 @@ pub unsafe extern "C" fn redis_get_restore_options(
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
-                            b"IDLETIME must be >= 0\0" as *const u8
+                            b"IDLETIME must php_zend_type_core::value_is_nonnegative(be)\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
                     } else {
@@ -16837,7 +16837,7 @@ pub unsafe extern "C" fn redis_get_restore_options(
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
-                            b"FREQ must be >= 0 and <= 255\0" as *const u8
+                            b"FREQ must php_zend_type_core::value_is_nonnegative(be) and <= 255\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
                     } else {
@@ -20501,7 +20501,7 @@ unsafe extern "C" fn fill_sunioncard_options(
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
-                            b"LIMIT must be >= 0\0" as *const u8
+                            b"LIMIT must php_zend_type_core::value_is_nonnegative(be)\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
                         return FAILURE as ::core::ffi::c_int;
@@ -24864,7 +24864,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_WARNING,
-                                b"COUNT must be an integer > 0!\0" as *const u8
+                                b"COUNT must be an php_zend_type_core::value_is_positive(integer)!\0" as *const u8
                                     as *const ::core::ffi::c_char,
                             );
                             return ::core::ptr::null_mut::<RedisCmd>();
@@ -25189,7 +25189,7 @@ unsafe extern "C" fn get_hgetex_expiry_opts(
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
-                        b"Expiry must be an integer >= 0\0" as *const u8
+                        b"Expiry must be an php_zend_type_core::value_is_nonnegative(integer)\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
                     return FAILURE as ::core::ffi::c_int;
@@ -25551,7 +25551,7 @@ pub unsafe extern "C" fn get_hsetex_expiry_options(
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
-                        b"Timeouts must be >= 0\0" as *const u8
+                        b"Timeouts must php_zend_type_core::value_is_nonnegative(be)\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
                 }
@@ -33355,7 +33355,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
-            b"Limit must be >= 0\0" as *const u8 as *const ::core::ffi::c_char,
+            b"Limit must php_zend_type_core::value_is_nonnegative(be)\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
     return cmd;

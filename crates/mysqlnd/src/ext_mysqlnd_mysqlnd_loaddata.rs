@@ -3785,7 +3785,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
                         let mut tmp_error_no_0: ::core::ffi::c_int = 0;
                         *is_warning = php_zend_type_core::value_is_nonzero(TRUE);
                         DBG_ERR_FMT(
-                            b"Bufsize < 0, warning,  %d %s %s\0" as *const u8
+                            b"php_zend_type_core::value_is_negative(Bufsize), warning,  %d %s %s\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             CR_SERVER_LOST,
                             UNKNOWN_SQLSTATE.as_ptr(),

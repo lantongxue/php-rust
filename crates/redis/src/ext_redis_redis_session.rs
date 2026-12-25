@@ -2964,7 +2964,7 @@ unsafe extern "C" fn session_gc_maxlifetime() -> ::core::ffi::c_int {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,
-            b"session.gc_maxlifetime is <= 0, defaulting to 1440 seconds\0" as *const u8
+            b"session.gc_maxlifetime php_zend_type_core::value_is_nonpositive(is), defaulting to 1440 seconds\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return 1440 as ::core::ffi::c_int;
