@@ -2590,7 +2590,7 @@ pub unsafe extern "C" fn fpm_log_write(
                                 written
                                     += zlog_stream_cstr(
                                         stream,
-                                        if php_zend_type_core::ptr_is_present(header.is_null()) && *header as ::core::ffi::c_int != 0 {
+                                        if php_zend_type_core::ptr_is_present(header.is_null()) && php_zend_type_core::value_is_nonzero(*header as ::core::ffi::c_int) {
                                             header as *const ::core::ffi::c_char
                                         } else {
                                             b"-\0" as *const u8 as *const ::core::ffi::c_char

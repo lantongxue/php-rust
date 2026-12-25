@@ -1468,7 +1468,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
         );
         return;
     }
-    if (*internpix).initialized as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*internpix).initialized as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*internpix).pixel_iterator.is_null())
     {
         DestroyPixelIterator((*internpix).pixel_iterator);
@@ -1612,7 +1612,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
         );
         return;
     }
-    if (*internpix).initialized as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*internpix).initialized as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*internpix).pixel_iterator.is_null())
     {
         DestroyPixelIterator((*internpix).pixel_iterator);

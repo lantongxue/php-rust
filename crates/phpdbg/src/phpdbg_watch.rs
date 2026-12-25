@@ -2789,7 +2789,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2798,7 +2798,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3121,7 +3121,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -5092,7 +5092,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 idx = __h as zend_long;
@@ -5547,7 +5547,7 @@ pub unsafe extern "C" fn phpdbg_dequeue_elements_for_recreation() {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -5638,7 +5638,7 @@ pub unsafe extern "C" fn phpdbg_remove_watch_element_recursively(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 child = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -5808,7 +5808,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_collision_elements(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             parent = (*_z).value.ptr as *mut phpdbg_watchpoint_t;
@@ -5874,7 +5874,7 @@ pub unsafe extern "C" fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpo
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -5926,7 +5926,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_change_collision_name(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 parent = (*_z).value.ptr as *mut phpdbg_watchpoint_t;
@@ -5955,7 +5955,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_change_collision_name(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z_0).value.ptr as *mut phpdbg_watch_element;
@@ -6020,7 +6020,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 element = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -6210,7 +6210,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                 {
                     _z_2 = (*_z_2).value.zv as *mut zval;
                 }
-                if (zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if (php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _p_2 = _p_2.offset(1);
@@ -6275,7 +6275,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
             {
                 _z_3 = (*_z_3).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_3) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 element_1 = (*_z_3).value.ptr as *mut phpdbg_watch_element;
@@ -6314,7 +6314,7 @@ pub unsafe extern "C" fn phpdbg_reenable_memory_watches() {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             page = (*_p).h;
@@ -6390,7 +6390,7 @@ pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 page = (*_p).h;
@@ -6430,7 +6430,7 @@ pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
         phpdbg_globals.watchlist_mem = mem_list;
         phpdbg_reenable_memory_watches();
     }
-    ret = if phpdbg_globals.watchpoint_hit as ::core::ffi::c_int != 0 {
+    ret = if php_zend_type_core::value_is_nonzero(phpdbg_globals.watchpoint_hit as ::core::ffi::c_int) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
@@ -6531,7 +6531,7 @@ pub unsafe extern "C" fn phpdbg_list_watchpoints() {
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -7222,7 +7222,7 @@ pub unsafe extern "C" fn phpdbg_destroy_watchpoints() {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -7269,7 +7269,7 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z).value.ptr as *mut phpdbg_watch_element;
@@ -7302,7 +7302,7 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if (zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if (php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 _z_0 = (_z_0 as *mut ::core::ffi::c_char).offset(_size as isize)

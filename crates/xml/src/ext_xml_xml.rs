@@ -3134,7 +3134,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3143,7 +3143,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3466,7 +3466,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3490,7 +3490,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -3501,7 +3501,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -3531,7 +3531,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3575,7 +3575,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3587,7 +3587,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3661,7 +3661,7 @@ unsafe extern "C" fn zend_string_safe_frealloc(
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     n,
@@ -3673,7 +3673,7 @@ unsafe extern "C" fn zend_string_safe_frealloc(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     n,
@@ -3855,7 +3855,7 @@ unsafe extern "C" fn zend_hash_index_find_deref(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -3866,7 +3866,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if (*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
         if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -5444,7 +5444,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         while php_zend_type_core::value_is_positive(_idx) {
             _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-            if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if (php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 _idx = _idx.wrapping_sub(1);
@@ -7540,7 +7540,7 @@ pub unsafe extern "C" fn zif_xml_parser_free(
         return;
     }
     parser = xml_parser_from_obj((*pind).value.obj as *mut zend_object);
-    if (*parser).isparsing as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_one((*parser).isparsing as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,

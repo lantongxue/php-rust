@@ -2260,7 +2260,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2269,7 +2269,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2592,7 +2592,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2803,7 +2803,7 @@ pub static mut phpdbg_print_commands: [phpdbg_command_t; 7] = [_phpdbg_command_t
 pub unsafe extern "C" fn phpdbg_do_print_opline(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if phpdbg_globals.in_execution as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
     {
         phpdbg_print_opline(
@@ -2910,7 +2910,7 @@ pub unsafe extern "C" fn phpdbg_do_print_exec(
 pub unsafe extern "C" fn phpdbg_do_print_stack(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    if phpdbg_globals.in_execution as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
     {
         let mut ops: *mut zend_op_array = &raw mut (*(*(phpdbg_user_execute_data
@@ -3019,7 +3019,7 @@ pub unsafe extern "C" fn phpdbg_do_print_class(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     method = (*_z).value.ptr as *mut zend_function;
@@ -3328,7 +3328,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             method = (*_z).value.ptr as *mut zend_function;
@@ -3375,7 +3375,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             method = (*_z_0).value.ptr as *mut zend_function;
@@ -3432,7 +3432,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 name = (*_p).key as *mut zend_string;
@@ -3462,7 +3462,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 ce = (*_z_0).value.ptr as *mut zend_class_entry;
@@ -3514,7 +3514,7 @@ pub unsafe extern "C" fn phpdbg_print_opline(
     mut execute_data: *mut zend_execute_data,
     mut ignore_flags: bool,
 ) {
-    if ignore_flags as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(ignore_flags as ::core::ffi::c_int)
         || php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET)
             && php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STEPPING)
     {

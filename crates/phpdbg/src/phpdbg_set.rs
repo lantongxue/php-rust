@@ -2085,7 +2085,7 @@ pub unsafe extern "C" fn phpdbg_do_set_break(
                         b"Breakpoint #%ld %s\0" as *const u8
                             as *const ::core::ffi::c_char,
                         (*param).num,
-                        if (*brake).disabled as ::core::ffi::c_int != 0 {
+                        if php_zend_type_core::value_is_nonzero((*brake).disabled as ::core::ffi::c_int) {
                             b"off\0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"on\0" as *const u8 as *const ::core::ffi::c_char

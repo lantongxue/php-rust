@@ -2047,7 +2047,7 @@ unsafe extern "C" fn zval_copy_ctor(mut zvalue: *mut zval) {
         let mut __z: *mut zval = zvalue;
         (*__z).value.arr = __arr;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    } else if (*zvalue).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    } else if php_zend_type_core::value_is_nonzero((*zvalue).u1.v.type_flags as ::core::ffi::c_int)
     {
         zval_addref_p(zvalue);
     }
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
@@ -2396,7 +2396,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_double_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             pzvalue = _z;
@@ -2442,7 +2442,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_long_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             pzvalue = _z;
@@ -2490,7 +2490,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_char_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             pzvalue = _z;
@@ -2831,7 +2831,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             pzvalue = _z;

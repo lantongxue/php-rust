@@ -1103,7 +1103,7 @@ unsafe extern "C" fn zlog_stream_init_internal(
         (*stream)
             .set_use_buffer(
                 (zlog_buffering as ::core::ffi::c_int != 0 || external_logger.is_some()
-                    || (*stream).use_syslog() as ::core::ffi::c_int != 0)
+                    || php_zend_type_core::value_is_nonzero((*stream).use_syslog() as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
             );
         (*stream)
@@ -1116,9 +1116,9 @@ unsafe extern "C" fn zlog_stream_init_internal(
         (*stream)
             .set_prefix_buffer(
                 (flags & ZLOG_LEVEL_MASK >= zlog_level
-                    && ((*stream).use_fd() as ::core::ffi::c_int != 0
-                        || (*stream).use_stderr() as ::core::ffi::c_int != 0
-                        || (*stream).use_syslog() as ::core::ffi::c_int != 0))
+                    && (php_zend_type_core::value_is_nonzero((*stream).use_fd() as ::core::ffi::c_int)
+                        || php_zend_type_core::value_is_nonzero((*stream).use_stderr() as ::core::ffi::c_int)
+                        || php_zend_type_core::value_is_nonzero((*stream).use_syslog() as ::core::ffi::c_int)))
                     as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
             );
     };
@@ -1159,7 +1159,7 @@ pub unsafe extern "C" fn zlog_stream_set_wrapping(
 ) {
     (*stream)
         .set_wrap(
-            (if wrap as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(wrap as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -1173,7 +1173,7 @@ pub unsafe extern "C" fn zlog_stream_set_is_stdout(
 ) {
     (*stream)
         .set_is_stdout(
-            (if is_stdout as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(is_stdout as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -1194,8 +1194,8 @@ pub unsafe extern "C" fn zlog_stream_set_msg_quoting(
 ) {
     (*stream)
         .set_msg_quote(
-            (if quote as ::core::ffi::c_int != 0
-                && (*stream).decorate() as ::core::ffi::c_int != 0
+            (if php_zend_type_core::value_is_nonzero(quote as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero((*stream).decorate() as ::core::ffi::c_int)
             {
                 1 as ::core::ffi::c_int
             } else {
@@ -1353,7 +1353,7 @@ pub unsafe extern "C" fn zlog_stream_prefix_ex(
     if (*stream).prefix_buffer() == 0 {
         return 0 as ssize_t;
     }
-    if (*stream).wrap() as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_absent((*stream).function.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*stream).wrap() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent((*stream).function.is_null()) {
         (*stream).function = function;
         (*stream).line = line;
     }
@@ -1479,7 +1479,7 @@ pub unsafe extern "C" fn zlog_stream_str(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> ssize_t {
-    if php_zend_type_core::value_is_zero(str_len) || (*stream).full() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_zero(str_len) || php_zend_type_core::value_is_nonzero((*stream).full() as ::core::ffi::c_int) {
         return 0 as ssize_t;
     }
     if (*stream).finished() != 0 {

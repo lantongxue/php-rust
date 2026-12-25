@@ -1489,7 +1489,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1498,7 +1498,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1821,7 +1821,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2077,7 +2077,7 @@ pub unsafe extern "C" fn php_filter_int(
     if *p as ::core::ffi::c_int == '0' as i32 {
         p = p.offset(1);
         len = len.wrapping_sub(1);
-        if allow_hex as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(allow_hex as ::core::ffi::c_int)
             && (*p as ::core::ffi::c_int == 'x' as i32
                 || *p as ::core::ffi::c_int == 'X' as i32)
         {
@@ -2499,7 +2499,7 @@ pub unsafe extern "C" fn php_filter_float(
                                             num,
                                             b"123456789\0" as *const u8 as *const ::core::ffi::c_char,
                                         )
-                                        .is_null() || dval.is_finite() as i32 == 0
+                                        .is_null() || php_zend_type_core::value_is_zero(dval.is_finite() as i32)
                                 {
                                     current_block = 297269164980893549;
                                 } else if php_zend_type_core::value_is_nonzero(min_range_set) && dval < min_range
@@ -2549,7 +2549,7 @@ pub unsafe extern "C" fn php_filter_float(
                                             num,
                                             b"123456789\0" as *const u8 as *const ::core::ffi::c_char,
                                         )
-                                        .is_null() || dval.is_finite() as i32 == 0
+                                        .is_null() || php_zend_type_core::value_is_zero(dval.is_finite() as i32)
                                 {
                                     current_block = 297269164980893549;
                                 } else if php_zend_type_core::value_is_nonzero(min_range_set) && dval < min_range

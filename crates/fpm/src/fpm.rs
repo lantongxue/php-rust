@@ -485,7 +485,7 @@ pub unsafe extern "C" fn fpm_init(
 ) -> fpm_init_return_status {
     fpm_globals.argc = argc;
     fpm_globals.argv = argv;
-    if php_zend_type_core::ptr_is_present(config.is_null()) && *config as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(config.is_null()) && php_zend_type_core::value_is_nonzero(*config as ::core::ffi::c_int) {
         fpm_globals.config = strdup(config);
     }
     fpm_globals.prefix = prefix;

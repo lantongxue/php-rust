@@ -444,7 +444,7 @@ pub unsafe extern "C" fn der_offs(
     }
     offs = offs
         .wrapping_add((*ms).offset.wrapping_add((*m).offset as uint32_t) as size_t);
-    if (*m).cont_level as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*m).cont_level as ::core::ffi::c_int) {
         if offs.wrapping_add(tlen as size_t) > nbytes {
             return -(1 as ::core::ffi::c_int);
         }

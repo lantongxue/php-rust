@@ -2873,7 +2873,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
         } else {
             reclen as ::core::ffi::c_int
         }) as uint16_t;
-        if reclen as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_zero(reclen as ::core::ffi::c_int) {
             break;
         }
         b = b.offset(reclen as ::core::ffi::c_int as isize);
@@ -3254,7 +3254,7 @@ pub unsafe extern "C" fn cdf_u16tos8(
 ) -> *mut ::core::ffi::c_char {
     let mut i: size_t = 0;
     i = 0 as size_t;
-    while i < len && *p.offset(i as isize) as ::core::ffi::c_int != 0 {
+    while i < len && php_zend_type_core::value_is_nonzero(*p.offset(i as isize) as ::core::ffi::c_int) {
         *buf.offset(i as isize) = *p.offset(i as isize) as ::core::ffi::c_char;
         i = i.wrapping_add(1);
     }

@@ -2422,7 +2422,7 @@ pub unsafe extern "C" fn phpdbg_do_help_aliases(
     );
     c = &raw const phpdbg_prompt_commands as *const phpdbg_command_t;
     while php_zend_type_core::ptr_is_present((*c).name.is_null()) {
-        if (*c).alias as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero((*c).alias as ::core::ffi::c_int)
             && (*c).alias as ::core::ffi::c_int != 'h' as i32
         {
             phpdbg_print(

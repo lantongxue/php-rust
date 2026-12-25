@@ -442,7 +442,7 @@ unsafe extern "C" fn str_purify_filename(
     >();
     d = dst;
     end = dst.offset(size as isize).offset(-(1 as ::core::ffi::c_int as isize));
-    while d < end && *src as ::core::ffi::c_int != 0 {
+    while d < end && php_zend_type_core::value_is_nonzero(*src as ::core::ffi::c_int) {
         if (*(src as *mut ::core::ffi::c_uchar) as ::core::ffi::c_int) < ' ' as i32
             || *(src as *mut ::core::ffi::c_uchar) as ::core::ffi::c_int
                 > '\u{7f}' as i32

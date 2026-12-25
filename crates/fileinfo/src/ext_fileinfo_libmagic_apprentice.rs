@@ -2642,7 +2642,7 @@ unsafe extern "C" fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
             }
             63 | 42 | 46 | 43 | 94 | 36 => {}
             91 => {
-                while *p as ::core::ffi::c_int != 0
+                while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                     && *p as ::core::ffi::c_int != ']' as i32
                 {
                     p = p.offset(1);
@@ -2650,7 +2650,7 @@ unsafe extern "C" fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
                 p = p.offset(-1);
             }
             123 => {
-                while *p as ::core::ffi::c_int != 0
+                while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                     && *p as ::core::ffi::c_int != '}' as i32
                 {
                     p = p.offset(1);
@@ -2802,7 +2802,7 @@ unsafe extern "C" fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t
                     .wrapping_div(2 as ::core::ffi::c_uint) as ssize_t;
         }
         FILE_SEARCH => {
-            if !((*m).vallen as ::core::ffi::c_int == 0 as ::core::ffi::c_int) {
+            if !(php_zend_type_core::value_is_zero((*m).vallen as ::core::ffi::c_int)) {
                 val
                     += ((*m).vallen as ::core::ffi::c_uint)
                         .wrapping_mul(
@@ -4668,7 +4668,7 @@ unsafe extern "C" fn parse(
             (*m).flag = ((*m).flag as ::core::ffi::c_int | OFFADD) as uint8_t;
         }
     }
-    if (*m).cont_level as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_zero((*m).cont_level as ::core::ffi::c_int)
         && (*m).flag as ::core::ffi::c_int & (OFFADD | INDIROFFADD) != 0
     {
         if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_CHECK) {
@@ -5184,7 +5184,7 @@ unsafe extern "C" fn parse_strength(
             b"Too large factor `%lu'\0" as *const u8 as *const ::core::ffi::c_char,
             factor,
         );
-    } else if *el as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(*el as ::core::ffi::c_int)
         && *(*__ctype_b_loc())
             .offset(*el as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
@@ -5198,7 +5198,7 @@ unsafe extern "C" fn parse_strength(
         );
     } else {
         (*m).factor = factor as uint8_t;
-        if (*m).factor as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+        if php_zend_type_core::value_is_zero((*m).factor as ::core::ffi::c_int)
             && (*m).factor_op as ::core::ffi::c_int == FILE_FACTOR_OP_DIV
         {
             file_magwarn(
@@ -5289,7 +5289,7 @@ unsafe extern "C" fn parse_extra(
         l = l.offset(1);
     }
     i = 0 as size_t;
-    while *l as ::core::ffi::c_int != 0 && i < llen && i < len_0
+    while php_zend_type_core::value_is_nonzero(*l as ::core::ffi::c_int) && i < llen && i < len_0
         && goodchar(*l as ::core::ffi::c_uchar, extra) != 0
     {
         let fresh34 = l;
@@ -5298,7 +5298,7 @@ unsafe extern "C" fn parse_extra(
         i = i.wrapping_add(1);
         *buf.offset(fresh35 as isize) = *fresh34;
     }
-    if i == len_0 && *l as ::core::ffi::c_int != 0 {
+    if i == len_0 && php_zend_type_core::value_is_nonzero(*l as ::core::ffi::c_int) {
         if php_zend_type_core::value_is_nonzero(nt) {
             *buf.offset(len_0.wrapping_sub(1 as size_t) as isize) = '\0' as i32
                 as ::core::ffi::c_char;
@@ -5557,7 +5557,7 @@ unsafe extern "C" fn check_format_type(
             } else {
                 h = 0 as ::core::ffi::c_int;
             }
-            while *ptr as ::core::ffi::c_int != 0
+            while php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int)
                 && !strchr(
                         b"-.#\0" as *const u8 as *const ::core::ffi::c_char,
                         *ptr as ::core::ffi::c_int,

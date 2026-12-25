@@ -1376,7 +1376,7 @@ pub unsafe extern "C" fn fpm_sockets_init_main() -> ::core::ffi::c_int {
         if php_zend_type_core::ptr_is_absent(inherited.is_null()) {
             break;
         }
-        while php_zend_type_core::ptr_is_present(inherited.is_null()) && *inherited as ::core::ffi::c_int != 0 {
+        while php_zend_type_core::ptr_is_present(inherited.is_null()) && php_zend_type_core::value_is_nonzero(*inherited as ::core::ffi::c_int) {
             let mut comma: *mut ::core::ffi::c_char = strchr(inherited, ',' as i32);
             let mut type_0: ::core::ffi::c_int = 0;
             let mut fd_no: ::core::ffi::c_int = 0;

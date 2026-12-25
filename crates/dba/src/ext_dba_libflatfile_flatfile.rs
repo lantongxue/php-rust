@@ -1958,7 +1958,7 @@ pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
             break;
         }
         num = _php_stream_read((*dba).fp, buf, num) as size_t;
-        if *buf as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero(*buf as ::core::ffi::c_int) {
             (*dba).CurrentFlatFilePos = _php_stream_tell((*dba).fp) as size_t;
             res.dptr = buf;
             res.dsize = num;
@@ -2122,7 +2122,7 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
             break;
         }
         num = _php_stream_read((*dba).fp, buf, num) as size_t;
-        if *buf as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero(*buf as ::core::ffi::c_int) {
             (*dba).CurrentFlatFilePos = _php_stream_tell((*dba).fp) as size_t;
             res.dptr = buf;
             res.dsize = num;

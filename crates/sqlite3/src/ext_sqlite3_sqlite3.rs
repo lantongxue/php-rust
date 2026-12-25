@@ -2755,7 +2755,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2794,7 +2794,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2825,8 +2825,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     mut error: *mut *mut ::core::ffi::c_char,
     mut free_trampoline: bool,
 ) -> bool {
-    if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2857,8 +2857,8 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2890,8 +2890,8 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2915,7 +2915,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2924,7 +2924,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3251,7 +3251,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3861,7 +3861,7 @@ unsafe extern "C" fn php_sqlite3_error(
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     arg = args.clone();
     zend_vspprintf(&raw mut message, 0 as size_t, format, arg.clone());
-    if php_zend_type_core::ptr_is_present(db_obj.is_null()) && (*db_obj).exception as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(db_obj.is_null()) && php_zend_type_core::value_is_nonzero((*db_obj).exception as ::core::ffi::c_int) {
         zend_throw_exception(php_sqlite3_exception_ce, message, errcode as zend_long);
     } else {
         php_error_docref(
@@ -4276,7 +4276,7 @@ pub unsafe extern "C" fn zim_SQLite3_enableExtendedResultCodes(
     if (*db_obj).initialised {
         ret = sqlite3_extended_result_codes(
             (*db_obj).db,
-            if enable as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(enable as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -5936,7 +5936,7 @@ pub unsafe extern "C" fn zim_SQLite3_enableExceptions(
     {
         return;
     }
-    (*return_value).u1.type_info = (if (*db_obj).exception as ::core::ffi::c_int != 0 {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*db_obj).exception as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -6628,7 +6628,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -8059,7 +8059,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
     mut arg3: *const ::core::ffi::c_char,
     mut arg4: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && *core_globals.open_basedir as ::core::ffi::c_int != 0
+    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
     {
         if action == SQLITE_ATTACH {
             if php_zend_type_core::ptr_is_absent(arg1.is_null()) {
@@ -8071,7 +8071,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
                     as *const ::core::ffi::c_void,
                 ::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t,
             ) != 0
-                && *arg1 as ::core::ffi::c_int != 0
+                && php_zend_type_core::value_is_nonzero(*arg1 as ::core::ffi::c_int)
             {
                 if strncmp(
                     arg1,
@@ -8227,7 +8227,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
 }
 unsafe extern "C" fn php_sqlite3_free_list_dtor(mut item: *mut *mut ::core::ffi::c_void) {
     let mut stmt_obj: *mut php_sqlite3_stmt = *item as *mut php_sqlite3_stmt;
-    if php_zend_type_core::ptr_is_present(stmt_obj.is_null()) && (*stmt_obj).initialised as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(stmt_obj.is_null()) && php_zend_type_core::value_is_nonzero((*stmt_obj).initialised as ::core::ffi::c_int) {
         sqlite3_finalize((*stmt_obj).stmt);
         (*stmt_obj).initialised = false_0 != 0;
     }
@@ -8250,7 +8250,7 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
     while php_zend_type_core::ptr_is_present((*intern).funcs.is_null()) {
         func = (*intern).funcs;
         (*intern).funcs = (*func).next as *mut php_sqlite3_func;
-        if (*intern).initialised as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*intern).initialised as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
             sqlite3_create_function(
                 (*intern).db,
                 &raw mut (*(*func).func_name).val as *mut ::core::ffi::c_char,
@@ -8277,7 +8277,7 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
     while php_zend_type_core::ptr_is_present((*intern).collations.is_null()) {
         collation = (*intern).collations;
         (*intern).collations = (*collation).next as *mut php_sqlite3_collation;
-        if (*intern).initialised as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*intern).initialised as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
             sqlite3_create_collation(
                 (*intern).db,
                 &raw mut (*(*collation).collation_name).val as *mut ::core::ffi::c_char,
@@ -8292,7 +8292,7 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
         }
         _efree(collation as *mut ::core::ffi::c_void);
     }
-    if (*intern).initialised as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*intern).initialised as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
         sqlite3_close_v2((*intern).db);
         (*intern).initialised = false_0 != 0;
     }
@@ -8554,7 +8554,7 @@ unsafe extern "C" fn php_sqlite3_fetch_one(
         if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_ASSOC as zend_long) {
             if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_NUM as zend_long) {
                 let mut _pz: *mut zval = &raw mut data;
-                if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
                     zval_addref_p(_pz as *mut zval);
                 }
             }

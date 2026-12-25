@@ -1742,7 +1742,7 @@ unsafe extern "C" fn etrim(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     val = str as *mut ::core::ffi::c_char;
-    while *val as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*val as ::core::ffi::c_int)
         && !strchr(
                 b" \t\r\n\0" as *const u8 as *const ::core::ffi::c_char,
                 *val as ::core::ffi::c_int,

@@ -1847,7 +1847,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1856,7 +1856,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2179,7 +2179,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2530,7 +2530,7 @@ pub unsafe extern "C" fn dba_optimize_tcadb(mut info: *mut dba_info) -> zend_res
 #[no_mangle]
 pub unsafe extern "C" fn dba_sync_tcadb(mut info: *mut dba_info) -> zend_result {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
-    return (if tcadbsync((*dba).tcadb) as ::core::ffi::c_int != 0 {
+    return (if php_zend_type_core::value_is_nonzero(tcadbsync((*dba).tcadb) as ::core::ffi::c_int) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int

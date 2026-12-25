@@ -2493,7 +2493,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2527,7 +2527,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2559,7 +2559,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2585,8 +2585,8 @@ unsafe extern "C" fn zend_parse_arg_object(
                 != 0)
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
@@ -2616,8 +2616,8 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -2640,7 +2640,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2649,7 +2649,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2972,7 +2972,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3023,7 +3023,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3035,7 +3035,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3155,7 +3155,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
@@ -3592,7 +3592,7 @@ unsafe extern "C" fn free_connection(
     (*conn).hdbc = NULL_1 as SQLHANDLE;
     (*conn).henv = NULL_1 as SQLHANDLE;
     zend_hash_destroy(&raw mut (*conn).results);
-    if persistent as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         free(conn as *mut ::core::ffi::c_void);
     } else {
         _efree(conn as *mut ::core::ffi::c_void);
@@ -3863,7 +3863,7 @@ unsafe extern "C" fn close_results_with_connection(mut conn: *mut odbc_connectio
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             p = _z;
@@ -3890,7 +3890,7 @@ unsafe extern "C" fn display_link_nums(
     mut type_0: ::core::ffi::c_int,
 ) {
     let mut value: *const zend_string = ::core::ptr::null::<zend_string>();
-    if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
+    if type_0 == PHP_INI_DISPLAY_ORIG && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
         value = (*ini_entry).orig_value;
     } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
@@ -3920,7 +3920,7 @@ unsafe extern "C" fn display_binmode(
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
+    if type_0 == PHP_INI_DISPLAY_ORIG && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
@@ -3956,7 +3956,7 @@ unsafe extern "C" fn display_lrl(
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
+    if type_0 == PHP_INI_DISPLAY_ORIG && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
@@ -3984,7 +3984,7 @@ unsafe extern "C" fn display_cursortype(
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
+    if type_0 == PHP_INI_DISPLAY_ORIG && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
     } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
@@ -4725,7 +4725,7 @@ pub unsafe extern "C" fn odbc_column_lengths(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4795,7 +4795,7 @@ pub unsafe extern "C" fn zif_odbc_close_all(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             zv = _z;
@@ -4944,7 +4944,7 @@ pub unsafe extern "C" fn zif_odbc_prepare(
     }
     SQLNumParams((*result).stmt as SQLHSTMT, &raw mut (*result).numparams);
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -5031,7 +5031,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
         );
         return;
     }
-    if (*result).numparams as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numparams as ::core::ffi::c_int) {
         let mut ne: uint32_t = zend_hash_num_elements(pv_param_ht);
         if ne < (*result).numparams as uint32_t {
             php_error_docref(
@@ -5071,7 +5071,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 tmp = _z;
@@ -5282,7 +5282,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
         }
     }
-    if (*result).numparams as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numparams as ::core::ffi::c_int) {
         odbc_release_params(result, params);
     }
     if rc as ::core::ffi::c_int == SQL_SUCCESS
@@ -5291,9 +5291,9 @@ pub unsafe extern "C" fn zif_odbc_execute(
     {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-        if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
             odbc_bindcols(result);
         } else {
             (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -5344,7 +5344,7 @@ pub unsafe extern "C" fn zif_odbc_cursor(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if max_len as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive(max_len as ::core::ffi::c_int) {
         cursorname = (if 0 != 0 {
             if max_len as ::core::ffi::c_int + 1 as ::core::ffi::c_int
                 <= 8 as ::core::ffi::c_int
@@ -5636,8 +5636,8 @@ pub unsafe extern "C" fn zif_odbc_data_source(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if len1 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
-        || len2 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_zero(len1 as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_zero(len2 as ::core::ffi::c_int)
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5773,7 +5773,7 @@ pub unsafe extern "C" fn zif_odbc_exec(
         return;
     }
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -5826,7 +5826,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6262,7 +6262,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6647,7 +6647,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_row(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -6849,7 +6849,7 @@ pub unsafe extern "C" fn zif_odbc_result(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -7243,7 +7243,7 @@ pub unsafe extern "C" fn zif_odbc_result(
         }
         php_output_write(
             field,
-            (if rc as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+            (if php_zend_type_core::value_is_one(rc as ::core::ffi::c_int) {
                 4095 as SQLLEN
             } else {
                 (*(*result).values.offset(field_ind as isize)).vallen
@@ -7295,7 +7295,7 @@ pub unsafe extern "C" fn zif_odbc_result_all(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -7660,7 +7660,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
     let mut link: *mut odbc_link = ::core::ptr::null_mut::<odbc_link>();
     object_init_ex(zv, odbc_connection_ce);
     link = odbc_link_from_obj((*zv).value.obj as *mut zend_object);
-    (*link).connection = (if persistent as ::core::ffi::c_int != 0 {
+    (*link).connection = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(1 as size_t, ::core::mem::size_of::<odbc_connection>() as size_t)
     } else {
         _ecalloc(1 as size_t, ::core::mem::size_of::<odbc_connection>() as size_t)
@@ -7745,8 +7745,8 @@ pub unsafe extern "C" fn odbc_sqlconnect(
                     db_end,
                 )
                 .is_null();
-        if use_uid_arg as ::core::ffi::c_int != 0
-            || use_pwd_arg as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(use_uid_arg as ::core::ffi::c_int)
+            || php_zend_type_core::value_is_nonzero(use_pwd_arg as ::core::ffi::c_int)
         {
             let mut base_len: size_t = db_len;
             if php_zend_type_core::value_is_positive(base_len)
@@ -7765,7 +7765,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
             let mut should_quote_pwd: bool = false;
             if use_uid_arg {
                 should_quote_uid = !php_odbc_connstr_is_quoted(uid)
-                    && php_odbc_connstr_should_quote(uid) as ::core::ffi::c_int != 0;
+                    && php_zend_type_core::value_is_nonzero(php_odbc_connstr_should_quote(uid) as ::core::ffi::c_int);
                 if should_quote_uid {
                     let mut estimated_length: size_t = php_odbc_connstr_estimate_quote_length(
                         uid,
@@ -7856,7 +7856,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
             }
             if use_pwd_arg {
                 should_quote_pwd = !php_odbc_connstr_is_quoted(pwd)
-                    && php_odbc_connstr_should_quote(pwd) as ::core::ffi::c_int != 0;
+                    && php_zend_type_core::value_is_nonzero(php_odbc_connstr_should_quote(pwd) as ::core::ffi::c_int);
                 if should_quote_pwd {
                     let mut estimated_length_0: size_t = php_odbc_connstr_estimate_quote_length(
                         pwd,
@@ -7945,8 +7945,8 @@ pub unsafe extern "C" fn odbc_sqlconnect(
                     );
                 }
             }
-            if use_uid_arg as ::core::ffi::c_int != 0
-                && use_pwd_arg as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(use_uid_arg as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero(use_pwd_arg as ::core::ffi::c_int)
             {
                 zend_spprintf(
                     &raw mut ldb,
@@ -7958,10 +7958,10 @@ pub unsafe extern "C" fn odbc_sqlconnect(
                     pwd_quoted,
                 );
             }
-            if php_zend_type_core::ptr_is_present(uid_quoted.is_null()) && should_quote_uid as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(uid_quoted.is_null()) && php_zend_type_core::value_is_nonzero(should_quote_uid as ::core::ffi::c_int) {
                 _efree(uid_quoted as *mut ::core::ffi::c_void);
             }
-            if php_zend_type_core::ptr_is_present(pwd_quoted.is_null()) && should_quote_pwd as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(pwd_quoted.is_null()) && php_zend_type_core::value_is_nonzero(should_quote_pwd as ::core::ffi::c_int) {
                 _efree(pwd_quoted as *mut ::core::ffi::c_void);
             }
         } else {
@@ -8421,7 +8421,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                         &raw mut len,
                     ) as RETCODE;
                     if !(ret as ::core::ffi::c_int != SQL_SUCCESS
-                        || len as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                        || php_zend_type_core::value_is_zero(len as ::core::ffi::c_int))
                     {
                         current_block = 12717620301112128284;
                         break;
@@ -8652,7 +8652,7 @@ pub unsafe extern "C" fn zif_odbc_next_result(
             as ::core::ffi::c_int;
         SQLNumParams((*result).stmt as SQLHSTMT, &raw mut (*result).numparams);
         SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-        if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
             odbc_bindcols(result);
         } else {
             (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -8736,7 +8736,7 @@ pub unsafe extern "C" fn zif_odbc_field_name(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -8806,7 +8806,7 @@ pub unsafe extern "C" fn zif_odbc_field_type(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -8901,7 +8901,7 @@ pub unsafe extern "C" fn zif_odbc_field_num(
         );
         return;
     }
-    if (*result).numcols as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero((*result).numcols as ::core::ffi::c_int) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -8968,7 +8968,7 @@ pub unsafe extern "C" fn zif_odbc_autocommit(
         rc = SQLSetConnectAttr(
             (*conn).hdbc as SQLHDBC,
             SQL_ATTR_AUTOCOMMIT,
-            (if pv_onoff as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(pv_onoff as ::core::ffi::c_int) {
                 SQL_AUTOCOMMIT_ON
             } else {
                 SQL_AUTOCOMMIT_OFF
@@ -9340,7 +9340,7 @@ pub unsafe extern "C" fn zif_odbc_tables(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -9460,7 +9460,7 @@ pub unsafe extern "C" fn zif_odbc_columns(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -9591,7 +9591,7 @@ pub unsafe extern "C" fn zif_odbc_columnprivileges(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -9746,7 +9746,7 @@ pub unsafe extern "C" fn zif_odbc_foreignkeys(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -9831,7 +9831,7 @@ pub unsafe extern "C" fn zif_odbc_gettypeinfo(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -9950,7 +9950,7 @@ pub unsafe extern "C" fn zif_odbc_primarykeys(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -10081,7 +10081,7 @@ pub unsafe extern "C" fn zif_odbc_procedurecolumns(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -10200,7 +10200,7 @@ pub unsafe extern "C" fn zif_odbc_procedures(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -10334,7 +10334,7 @@ pub unsafe extern "C" fn zif_odbc_specialcolumns(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -10463,7 +10463,7 @@ pub unsafe extern "C" fn zif_odbc_statistics(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();
@@ -10582,7 +10582,7 @@ pub unsafe extern "C" fn zif_odbc_tableprivileges(
     }
     (*result).numparams = 0 as SQLSMALLINT;
     SQLNumResultCols((*result).stmt as SQLHSTMT, &raw mut (*result).numcols);
-    if (*result).numcols as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_positive((*result).numcols as ::core::ffi::c_int) {
         odbc_bindcols(result);
     } else {
         (*result).values = ::core::ptr::null_mut::<odbc_result_value>();

@@ -2134,7 +2134,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2143,7 +2143,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2466,7 +2466,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2490,7 +2490,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -2501,7 +2501,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -2531,7 +2531,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2660,7 +2660,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -3304,7 +3304,7 @@ unsafe extern "C" fn sxe_prop_dim_read(
                             cnt,
                         );
                     }
-                    if appendable as ::core::ffi::c_int != 0
+                    if php_zend_type_core::value_is_nonzero(appendable as ::core::ffi::c_int)
                         && (php_zend_type_core::ptr_is_absent(member.is_null()) || php_zend_type_core::value_is_nonnegative((*member).value.lval))
                     {
                         node = xmlNewTextChild(
@@ -4642,7 +4642,7 @@ unsafe extern "C" fn sxe_prop_is_empty(
                 == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 let mut cur: *const xmlChar = (*node).content;
-                if *cur as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero(*cur as ::core::ffi::c_int) {
                     is_empty = 0 as ::core::ffi::c_int;
                     break;
                 } else {
@@ -4936,7 +4936,7 @@ unsafe extern "C" fn sxe_get_prop_hash(
                                     as ::core::ffi::c_uint
                             {
                                 let mut cur: *const xmlChar = (*node).content;
-                                if *cur as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                                if php_zend_type_core::value_is_nonzero(*cur as ::core::ffi::c_int) {
                                     let mut str_1: *mut zend_string = sxe_xmlNodeListGetString(
                                         (*node).doc as xmlDocPtr,
                                         node,
@@ -6276,7 +6276,7 @@ unsafe extern "C" fn sxe_object_cast_ex(
         }
     }
     rv = cast_object(writeobj, type_0, contents as *mut ::core::ffi::c_char);
-    if php_zend_type_core::ptr_is_present(contents.is_null()) && free_contents as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(contents.is_null()) && php_zend_type_core::value_is_nonzero(free_contents as ::core::ffi::c_int) {
         xmlFree
             .expect("non-null function pointer")(contents as *mut ::core::ffi::c_void);
     }
@@ -7083,7 +7083,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___construct(
     let mut xml_old_blanks_read_file_or_memory: ::core::ffi::c_int = xmlKeepBlanksDefault(
         1 as ::core::ffi::c_int,
     );
-    docp = if is_url as ::core::ffi::c_int != 0 {
+    docp = if php_zend_type_core::value_is_nonzero(is_url as ::core::ffi::c_int) {
         xmlReadFile(
             data,
             ::core::ptr::null::<::core::ffi::c_char>(),

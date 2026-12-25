@@ -1453,7 +1453,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1462,7 +1462,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1785,7 +1785,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2580,7 +2580,7 @@ unsafe extern "C" fn varexpand(
         }
         t = ptr.offset(2 as ::core::ffi::c_int as isize);
         et = t;
-        while *et as ::core::ffi::c_int != 0 && *et as ::core::ffi::c_int != ':' as i32 {
+        while php_zend_type_core::value_is_nonzero(*et as ::core::ffi::c_int) && *et as ::core::ffi::c_int != ':' as i32 {
             et = et.offset(1);
         }
         if *et as ::core::ffi::c_int != ':' as i32 {
@@ -2588,7 +2588,7 @@ unsafe extern "C" fn varexpand(
         }
         e = et.offset(1 as ::core::ffi::c_int as isize);
         ee = e;
-        while *ee as ::core::ffi::c_int != 0 && *ee as ::core::ffi::c_int != '}' as i32 {
+        while php_zend_type_core::value_is_nonzero(*ee as ::core::ffi::c_int) && *ee as ::core::ffi::c_int != '}' as i32 {
             ee = ee.offset(1);
         }
         if *ee as ::core::ffi::c_int != '}' as i32 {
@@ -3467,13 +3467,13 @@ unsafe extern "C" fn cvt_32(
                 (*p).l = (*p).l.wrapping_mul((*m)._u._mask as uint32_t);
             }
             FILE_OPDIVIDE => {
-                if (*m)._u._mask as uint32_t == 0 as uint32_t {
+                if php_zend_type_core::value_is_zero((*m)._u._mask as uint32_t) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 (*p).l = (*p).l.wrapping_div((*m)._u._mask as uint32_t);
             }
             FILE_OPMODULO => {
-                if (*m)._u._mask as uint32_t == 0 as uint32_t {
+                if php_zend_type_core::value_is_zero((*m)._u._mask as uint32_t) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 (*p).l = (*p).l.wrapping_rem((*m)._u._mask as uint32_t);
@@ -5621,7 +5621,7 @@ unsafe extern "C" fn file_strncmp(
         if php_zend_type_core::value_is_zero(len) && php_zend_type_core::value_is_zero(v)
             && php_zend_type_core::flags_any_set(flags, STRING_FULL_WORD as uint32_t)
         {
-            if *b as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(*b as ::core::ffi::c_int)
                 && *(*__ctype_b_loc()).offset(*b as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
                     & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
@@ -5708,14 +5708,14 @@ unsafe extern "C" fn magiccheck(
                     matched = 1 as ::core::ffi::c_int;
                 }
                 33 => {
-                    matched = if fl.is_nan() as i32 != 0 || fv.is_nan() as i32 != 0 {
+                    matched = if fl.is_nan() as i32 != 0 || php_zend_type_core::value_is_nonzero(fv.is_nan() as i32) {
                         1 as ::core::ffi::c_int
                     } else {
                         (fv != fl) as ::core::ffi::c_int
                     };
                 }
                 61 => {
-                    matched = if fl.is_nan() as i32 != 0 || fv.is_nan() as i32 != 0 {
+                    matched = if fl.is_nan() as i32 != 0 || php_zend_type_core::value_is_nonzero(fv.is_nan() as i32) {
                         0 as ::core::ffi::c_int
                     } else {
                         (fv == fl) as ::core::ffi::c_int
@@ -5747,14 +5747,14 @@ unsafe extern "C" fn magiccheck(
                     matched = 1 as ::core::ffi::c_int;
                 }
                 33 => {
-                    matched = if dv.is_nan() as i32 != 0 || dl.is_nan() as i32 != 0 {
+                    matched = if dv.is_nan() as i32 != 0 || php_zend_type_core::value_is_nonzero(dl.is_nan() as i32) {
                         1 as ::core::ffi::c_int
                     } else {
                         (dv != dl) as ::core::ffi::c_int
                     };
                 }
                 61 => {
-                    matched = if dv.is_nan() as i32 != 0 || dl.is_nan() as i32 != 0 {
+                    matched = if dv.is_nan() as i32 != 0 || php_zend_type_core::value_is_nonzero(dl.is_nan() as i32) {
                         0 as ::core::ffi::c_int
                     } else {
                         (dv == dl) as ::core::ffi::c_int
@@ -6160,7 +6160,7 @@ unsafe extern "C" fn handle_annotation(
     mut firstline: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_APPLE)
-        && (*m).apple[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*m).apple[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
     {
         if print_sep(ms, firstline) == -(1 as ::core::ffi::c_int) {
             return -(1 as ::core::ffi::c_int);
@@ -6176,7 +6176,7 @@ unsafe extern "C" fn handle_annotation(
         return 1 as ::core::ffi::c_int;
     }
     if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_EXTENSION)
-        && (*m).ext[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*m).ext[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
     {
         if print_sep(ms, firstline) == -(1 as ::core::ffi::c_int) {
             return -(1 as ::core::ffi::c_int);
@@ -6192,7 +6192,7 @@ unsafe extern "C" fn handle_annotation(
         return 1 as ::core::ffi::c_int;
     }
     if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE)
-        && (*m).mimetype[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero((*m).mimetype[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int)
     {
         let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
         let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<

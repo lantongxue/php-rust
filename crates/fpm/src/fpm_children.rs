@@ -612,7 +612,7 @@ unsafe extern "C" fn fpm_child_close(
             (*child).fd_stderr = -(1 as ::core::ffi::c_int);
         }
     }
-    if php_zend_type_core::value_is_nonzero(in_event_loop) && (*child).postponed_free as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(in_event_loop) && php_zend_type_core::value_is_nonzero((*child).postponed_free as ::core::ffi::c_int) {
         fpm_event_set(
             &raw mut (*child).ev_free,
             -(1 as ::core::ffi::c_int),
@@ -761,7 +761,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                 b"with code %d\0" as *const u8 as *const ::core::ffi::c_char,
                 (status & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int,
             );
-            if php_zend_type_core::ptr_is_present(child.is_null()) && (*child).idle_kill as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(child.is_null()) && php_zend_type_core::value_is_nonzero((*child).idle_kill as ::core::ffi::c_int) {
                 restart_child = 0 as ::core::ffi::c_int;
             }
             if (status & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int
@@ -792,7 +792,7 @@ pub unsafe extern "C" fn fpm_children_bury() {
                 signame,
                 have_core,
             );
-            if php_zend_type_core::ptr_is_present(child.is_null()) && (*child).idle_kill as ::core::ffi::c_int != 0
+            if php_zend_type_core::ptr_is_present(child.is_null()) && php_zend_type_core::value_is_nonzero((*child).idle_kill as ::core::ffi::c_int)
                 && status & 0x7f as ::core::ffi::c_int == SIGQUIT
             {
                 restart_child = 0 as ::core::ffi::c_int;

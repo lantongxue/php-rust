@@ -2382,7 +2382,7 @@ pub unsafe extern "C" fn phpdbg_param_debug(
     mut param: *const phpdbg_param_t,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    if php_zend_type_core::ptr_is_present(param.is_null()) && (*param).type_0 as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::ptr_is_present(param.is_null()) && php_zend_type_core::value_is_nonzero((*param).type_0 as ::core::ffi::c_uint) {
         match (*param).type_0 as ::core::ffi::c_uint {
             5 => {
                 fprintf(
@@ -2726,7 +2726,7 @@ pub unsafe extern "C" fn phpdbg_stack_verify(
             return FAILURE as ::core::ffi::c_int;
         }
         least = 0 as zend_ulong;
-        while php_zend_type_core::ptr_is_present(arg.is_null()) && *arg as ::core::ffi::c_int != 0 {
+        while php_zend_type_core::ptr_is_present(arg.is_null()) && php_zend_type_core::value_is_nonzero(*arg as ::core::ffi::c_int) {
             if *arg.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '|' as i32
             {
@@ -2736,7 +2736,7 @@ pub unsafe extern "C" fn phpdbg_stack_verify(
             arg = arg.offset(1);
         }
         arg = (*command).args;
-        while php_zend_type_core::ptr_is_present(arg.is_null()) && *arg as ::core::ffi::c_int != 0 {
+        while php_zend_type_core::ptr_is_present(arg.is_null()) && php_zend_type_core::value_is_nonzero(*arg as ::core::ffi::c_int) {
             if php_zend_type_core::ptr_is_present(top.is_null())
                 && (*top).type_0 as ::core::ffi::c_uint
                     == STACK_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3121,7 +3121,7 @@ pub unsafe extern "C" fn phpdbg_stack_resolve(
         && (*command).handler.is_some()
     {
         if php_zend_type_core::value_is_one((*name).len) || (*command).name_len >= (*name).len {
-            if (*command).alias as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_one((*name).len)
+            if php_zend_type_core::value_is_nonzero((*command).alias as ::core::ffi::c_int) && php_zend_type_core::value_is_one((*name).len)
             {
                 if (*command).alias as ::core::ffi::c_int
                     == *(*name).str_0 as ::core::ffi::c_int
@@ -3136,7 +3136,7 @@ pub unsafe extern "C" fn phpdbg_stack_resolve(
                     break;
                 }
                 if (*name).len != (*command).name_len
-                    && (*command).alias as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero((*command).alias as ::core::ffi::c_int)
                     || (*name).len == (*command).name_len
                 {
                     matched[matches as usize] = command;

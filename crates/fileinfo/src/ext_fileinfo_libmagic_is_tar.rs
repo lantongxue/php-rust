@@ -424,7 +424,7 @@ unsafe extern "C" fn from_oct(
             | *fresh2 as ::core::ffi::c_int - '0' as i32;
         digs = digs.wrapping_sub(1);
     }
-    if php_zend_type_core::value_is_positive(digs) && *where_0 as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_positive(digs) && php_zend_type_core::value_is_nonzero(*where_0 as ::core::ffi::c_int)
         && *(*__ctype_b_loc())
             .offset(*where_0 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int

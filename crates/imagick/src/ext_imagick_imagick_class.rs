@@ -4368,7 +4368,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -4377,7 +4377,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -4700,7 +4700,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4827,7 +4827,7 @@ pub unsafe extern "C" fn zim_Imagick_pingImageFile(
         return;
     }
     result = php_imagick_stream_handler(intern, stream, ImagickPingImageFile);
-    if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
@@ -7339,7 +7339,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImageFile(
         MagickSetImageFilename((*intern).magick_wand, orig_name);
         MagickRelinquishMemory(orig_name as *mut ::core::ffi::c_void);
     }
-    if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
@@ -7423,7 +7423,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImagesFile(
         MagickSetImageFilename((*intern).magick_wand, orig_name);
         MagickRelinquishMemory(orig_name as *mut ::core::ffi::c_void);
     }
-    if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
@@ -11378,7 +11378,7 @@ pub unsafe extern "C" fn zim_Imagick_smushImages(
     }
     retwand = MagickSmushImages(
         (*intern).magick_wand,
-        (if stack as ::core::ffi::c_int != 0 {
+        (if php_zend_type_core::value_is_nonzero(stack as ::core::ffi::c_int) {
             MagickTrue as ::core::ffi::c_int
         } else {
             MagickFalse as ::core::ffi::c_int
@@ -11483,7 +11483,7 @@ pub unsafe extern "C" fn zim_Imagick___construct(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 pzval = _z;
@@ -12180,7 +12180,7 @@ pub unsafe extern "C" fn zim_Imagick_readImages(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             value = _z;
@@ -12329,7 +12329,7 @@ pub unsafe extern "C" fn zim_Imagick_readImageFile(
         return;
     }
     result = php_imagick_stream_handler(intern, stream, ImagickReadImageFile);
-    if result as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
@@ -18970,7 +18970,7 @@ pub unsafe extern "C" fn zim_Imagick_thumbnailImage(
     {
         return;
     }
-    if bestfit as ::core::ffi::c_int != 0 && fill as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(bestfit as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(fill as ::core::ffi::c_int) {
         if !s_resize_bounding_box((*intern).magick_wand, width, height, fill, legacy) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
@@ -19160,7 +19160,7 @@ unsafe extern "C" fn s_crop_thumbnail_image(
     let mut orig_width: zend_long = MagickGetImageWidth(magick_wand) as zend_long;
     let mut orig_height: zend_long = MagickGetImageHeight(magick_wand) as zend_long;
     if orig_width == desired_width && orig_height == desired_height {
-        if MagickStripImage(magick_wand) as u64 == 0 {
+        if php_zend_type_core::value_is_zero(MagickStripImage(magick_wand) as u64) {
             return 0 as ::core::ffi::c_int != 0;
         }
         return 1 as ::core::ffi::c_int != 0;
@@ -19935,7 +19935,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
     }
     current = MagickGetIteratorIndex((*intern).magick_wand) as ::core::ffi::c_int;
     MagickResetIterator((*intern).magick_wand);
-    while MagickNextImage((*intern).magick_wand) as u64 != 0 {
+    while php_zend_type_core::value_is_nonzero(MagickNextImage((*intern).magick_wand) as u64) {
         if !s_image_has_format((*intern).magick_wand) {
             php_imagick_throw_exception(
                 IMAGICK_CLASS,
@@ -20392,7 +20392,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
         MagickRelinquishMemory(signature as *mut ::core::ffi::c_void);
         signature = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if append_raw_string as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_one(append_raw_string as ::core::ffi::c_int) {
         add_assoc_string(
             return_value,
             b"rawOutput\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26099,7 +26099,7 @@ pub unsafe extern "C" fn zim_Imagick_setProgressMonitor(
     (*callback).previous_callback = imagick_globals.progress_callback
         as *mut _php_imagick_callback;
     let mut _pz: *mut zval = user_callback;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     let mut _z1: *mut zval = &raw mut (*callback).user_callback;
@@ -26860,7 +26860,7 @@ pub unsafe extern "C" fn zim_Imagick_getRegistry(
     ex_info = AcquireExceptionInfo();
     value = GetImageRegistry(StringRegistryType, key, ex_info)
         as *mut ::core::ffi::c_char;
-    if (*ex_info).severity as ::core::ffi::c_uint != 0 as ::core::ffi::c_uint {
+    if php_zend_type_core::value_is_nonzero((*ex_info).severity as ::core::ffi::c_uint) {
         zend_throw_exception_ex(
             php_imagick_exception_class_entry,
             1 as zend_long,
@@ -27061,7 +27061,7 @@ pub unsafe extern "C" fn zim_Imagick_filter(
         );
         return;
     }
-    if channel as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint {
+    if php_zend_type_core::value_is_zero(channel as ::core::ffi::c_uint) {
         status = MagickFilterImage((*intern).magick_wand, (*kernel).kernel_info);
     } else {
         status = MagickFilterImageChannel(

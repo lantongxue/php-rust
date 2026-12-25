@@ -2474,7 +2474,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2483,7 +2483,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2806,7 +2806,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2910,7 +2910,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
@@ -2982,8 +2982,8 @@ pub unsafe extern "C" fn phpdbg_is_empty(
 pub unsafe extern "C" fn phpdbg_is_addr(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    return (*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
-        && *str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
+    return (php_zend_type_core::value_is_nonzero(*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(*str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
         && memcmp(
             str as *const ::core::ffi::c_void,
             b"0x\0" as *const u8 as *const ::core::ffi::c_char
@@ -3120,7 +3120,7 @@ pub unsafe extern "C" fn phpdbg_trim(
         p = p.offset(1);
         len = len.wrapping_sub(1);
     }
-    while *p as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
         && *(*__ctype_b_loc())
             .offset(
                 *p.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar
@@ -3412,7 +3412,7 @@ pub unsafe extern "C" fn phpdbg_safe_class_lookup(
 pub unsafe extern "C" fn phpdbg_get_property_key(
     mut key: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    if *key as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero(*key as ::core::ffi::c_int) {
         return key;
     }
     return strchr(key.offset(1 as ::core::ffi::c_int as isize), 0 as ::core::ffi::c_int)
@@ -3626,7 +3626,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
                             }
                         }
                     }
-                    if new_index as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(index_len) {
+                    if php_zend_type_core::value_is_nonzero(new_index as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(index_len) {
                         let mut numkey: zend_ulong = 0;
                         let mut strkey: *mut zend_string = ::core::ptr::null_mut::<
                             zend_string,
@@ -4228,7 +4228,7 @@ pub unsafe extern "C" fn phpdbg_short_zval_print(
                 14 as ::core::ffi::c_int,
                 (*zv).value.dval,
             );
-            if (*zv).value.dval.is_finite() as i32 != 0
+            if php_zend_type_core::value_is_nonzero((*zv).value.dval.is_finite() as i32)
                 && strchr(decode, '.' as i32).is_null()
             {
                 let mut len: size_t = strlen(decode);

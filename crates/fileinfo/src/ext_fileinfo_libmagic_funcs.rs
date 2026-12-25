@@ -1733,7 +1733,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1742,7 +1742,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2065,7 +2065,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2154,7 +2154,7 @@ unsafe extern "C" fn file_checkfield(
 ) -> ::core::ffi::c_int {
     let mut p: *const ::core::ffi::c_char = *pp;
     let mut fw: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while *p as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
         && *(*__ctype_b_loc())
             .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
@@ -3212,7 +3212,7 @@ pub unsafe extern "C" fn file_printable(
         as *const ::core::ffi::c_uchar;
     let mut es: *const ::core::ffi::c_uchar = s.offset(slen as isize);
     ptr = buf;
-    while ptr < eptr && s < es && *s as ::core::ffi::c_int != 0 {
+    while ptr < eptr && s < es && php_zend_type_core::value_is_nonzero(*s as ::core::ffi::c_int) {
         if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_RAW)
             || *(*__ctype_b_loc()).offset(*s as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int

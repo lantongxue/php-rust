@@ -3350,7 +3350,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3359,7 +3359,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3682,7 +3682,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4354,7 +4354,7 @@ unsafe extern "C" fn phpdbg_line_init(
         cmd_len = cmd_len.wrapping_sub(1);
     }
     *cmd.offset(cmd_len as isize) = '\0' as i32 as ::core::ffi::c_char;
-    if *cmd as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_positive(cmd_len)
+    if php_zend_type_core::value_is_nonzero(*cmd as ::core::ffi::c_int) && php_zend_type_core::value_is_positive(cmd_len)
         && *cmd.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '#' as i32
     {
@@ -4620,7 +4620,7 @@ pub unsafe extern "C" fn phpdbg_init(
         if php_zend_type_core::ptr_is_absent(scan_dir.is_null()) {
             scan_dir = PHP_CONFIG_FILE_SCAN_DIR.as_ptr() as *mut ::core::ffi::c_char;
         }
-        while *scan_dir as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        while php_zend_type_core::value_is_nonzero(*scan_dir as ::core::ffi::c_int) {
             i = 0 as ::core::ffi::c_int;
             while *scan_dir.offset(i as isize) as ::core::ffi::c_int != ':' as i32 {
                 let fresh0 = i;
@@ -5794,7 +5794,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                                 p = p.offset(1);
                                 sep = *fresh3;
                             }
-                            while *p as ::core::ffi::c_int != 0
+                            while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                                 && *p as ::core::ffi::c_int != sep as ::core::ffi::c_int
                             {
                                 if *p as ::core::ffi::c_int == '\\' as i32
@@ -5876,7 +5876,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                             {
                                 p = p.offset(1);
                             }
-                            while *p as ::core::ffi::c_int != 0
+                            while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                                 && *p as ::core::ffi::c_int != sep as ::core::ffi::c_int
                             {
                                 if *p as ::core::ffi::c_int == '\\' as i32
@@ -6234,7 +6234,7 @@ pub unsafe extern "C" fn phpdbg_do_ev(
     executor_globals.bailout = __orig_bailout_0;
     phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
         & !PHPDBG_IN_EVAL) as uint64_t;
-    if stepping as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(stepping as ::core::ffi::c_int)
         && php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STEPONEVAL)
     {
         phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
@@ -6467,7 +6467,7 @@ pub unsafe extern "C" fn phpdbg_do_info(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Executing  %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if phpdbg_globals.in_execution as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int) {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"no\0" as *const u8 as *const ::core::ffi::c_char
@@ -7483,7 +7483,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
             phpdbg_resolve_op_array_breaks(&raw mut (*(*execute_data).func).op_array);
         }
         if php_zend_type_core::ptr_is_present(exception.is_null())
-            && zend_is_unwind_exit(exception) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_is_unwind_exit(exception) as ::core::ffi::c_int)
         {
             _zend_bailout(
                 b"/home/hatch/workspace/php-src/sapi/phpdbg/phpdbg_prompt.c\0"

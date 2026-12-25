@@ -28,7 +28,7 @@ pub unsafe extern "C" fn fpm_trace_get_strz(
         }
         while i < SIZEOF_LONG {
             sz = sz.wrapping_sub(1);
-            if php_zend_type_core::value_is_nonzero(sz) && *lc.offset(i as isize) as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(sz) && php_zend_type_core::value_is_nonzero(*lc.offset(i as isize) as ::core::ffi::c_int) {
                 let fresh0 = buf;
                 buf = buf.offset(1);
                 *fresh0 = *lc.offset(i as isize);

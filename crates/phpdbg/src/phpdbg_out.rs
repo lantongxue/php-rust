@@ -2097,7 +2097,7 @@ pub unsafe extern "C" fn phpdbg_vprint(
         argcpy = crate::valist::VaListImpl::from_va_list(args.clone());
         msglen = vasprintf(&raw mut msg, strfmt, argcpy.as_va_list());
     }
-    if phpdbg_globals.err_buf.active as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(phpdbg_globals.err_buf.active as ::core::ffi::c_int)
         && type_0 != P_STDOUT as ::core::ffi::c_int
         && type_0 != P_STDERR as ::core::ffi::c_int
     {

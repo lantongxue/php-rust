@@ -3090,7 +3090,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3099,7 +3099,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3422,7 +3422,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4904,7 +4904,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     filename = _z;
@@ -4951,7 +4951,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             name = (*_p).key as *mut zend_string;
@@ -4994,7 +4994,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         {
             _z_1 = (*_z_1).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             name = (*_p_0).key as *mut zend_string;
@@ -5081,7 +5081,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         {
             _z_3 = (*_z_3).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_3) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             name = (*_p_2).key as *mut zend_string;
@@ -6512,8 +6512,8 @@ unsafe fn main_0(
             == SUCCESS as ::core::ffi::c_int
         {
             let mut mm_heap: *mut zend_mm_heap = ::core::ptr::null_mut::<zend_mm_heap>();
-            if show_version as ::core::ffi::c_int != 0
-                || show_help as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(show_version as ::core::ffi::c_int)
+                || php_zend_type_core::value_is_nonzero(show_help as ::core::ffi::c_int)
             {
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd = fileno(stdout);
                 if show_help {
@@ -7328,7 +7328,7 @@ unsafe fn main_0(
                 {
                     is_exit = !phpdbg_globals.in_execution;
                     compiler_globals.unclean_shutdown = is_exit as ::core::ffi::c_int
-                        != 0 || phpdbg_globals.unclean_eval as ::core::ffi::c_int != 0;
+                        != 0 || php_zend_type_core::value_is_nonzero(phpdbg_globals.unclean_eval as ::core::ffi::c_int);
                 }
                 if phpdbg_globals.flags as ::core::ffi::c_ulonglong
                     & (PHPDBG_IS_CLEANING | PHPDBG_IS_RUNNING) == PHPDBG_IS_CLEANING
@@ -7441,8 +7441,8 @@ unsafe fn main_0(
                 {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_QUITTING) as uint64_t;
-                    if phpdbg_globals.in_execution as ::core::ffi::c_int != 0
-                        || is_exit as ::core::ffi::c_int != 0
+                    if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
+                        || php_zend_type_core::value_is_nonzero(is_exit as ::core::ffi::c_int)
                     {
                         if !quit_immediately && php_zend_type_core::value_is_zero(phpdbg_startup_run) {
                             phpdbg_globals.flags = (phpdbg_globals.flags

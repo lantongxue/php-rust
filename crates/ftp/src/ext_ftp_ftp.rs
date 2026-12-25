@@ -2081,7 +2081,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2090,7 +2090,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2532,7 +2532,7 @@ pub unsafe extern "C" fn ftp_open(
     tv.tv_usec = 0 as __suseconds_t;
     (*ftp).fd = php_network_connect_socket_to_host(
         host,
-        (if port as ::core::ffi::c_int != 0 {
+        (if php_zend_type_core::value_is_nonzero(port as ::core::ffi::c_int) {
             port as ::core::ffi::c_int
         } else {
             21 as ::core::ffi::c_int
@@ -2590,7 +2590,7 @@ pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
         SSL_SESSION_free((*ftp).last_ssl_session);
     }
     data_close(ftp);
-    if php_zend_type_core::ptr_is_present((*ftp).stream.is_null()) && (*ftp).closestream as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present((*ftp).stream.is_null()) && php_zend_type_core::value_is_nonzero((*ftp).closestream as ::core::ffi::c_int) {
         _php_stream_free((*ftp).stream, PHP_STREAM_FREE_CLOSE);
     }
     if (*ftp).fd != -(1 as ::core::ffi::c_int) {
@@ -2668,7 +2668,7 @@ pub unsafe extern "C" fn ftp_login(
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
-    if (*ftp).use_ssl as ::core::ffi::c_int != 0 && !(*ftp).ssl_active {
+    if php_zend_type_core::value_is_nonzero((*ftp).use_ssl as ::core::ffi::c_int) && !(*ftp).ssl_active {
         if !ftp_putcmd(
             ftp,
             b"AUTH\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3517,7 +3517,7 @@ pub unsafe extern "C" fn ftp_pasv(
         }
         if (*ftp).resp == 229 as ::core::ffi::c_int {
             ptr = &raw mut (*ftp).inbuf as *mut ::core::ffi::c_char;
-            while *ptr as ::core::ffi::c_int != 0
+            while php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int)
                 && *ptr as ::core::ffi::c_int != '(' as i32
             {
                 ptr = ptr.offset(1);
@@ -3528,7 +3528,7 @@ pub unsafe extern "C" fn ftp_pasv(
             ptr = ptr.offset(1);
             delimiter = *ptr;
             n = 0 as socklen_t;
-            while *ptr as ::core::ffi::c_int != 0 && n < 3 as socklen_t {
+            while php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int) && n < 3 as socklen_t {
                 if *ptr as ::core::ffi::c_int == delimiter as ::core::ffi::c_int {
                     n = n.wrapping_add(1);
                 }
@@ -3560,7 +3560,7 @@ pub unsafe extern "C" fn ftp_pasv(
         return false_0 != 0;
     }
     ptr = &raw mut (*ftp).inbuf as *mut ::core::ffi::c_char;
-    while *ptr as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int)
         && *(*__ctype_b_loc())
             .offset(*ptr as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
@@ -4124,7 +4124,7 @@ pub unsafe extern "C" fn ftp_mdtm(
         return -(1 as ::core::ffi::c_int) as time_t;
     }
     ptr = &raw mut (*ftp).inbuf as *mut ::core::ffi::c_char;
-    while *ptr as ::core::ffi::c_int != 0
+    while php_zend_type_core::value_is_nonzero(*ptr as ::core::ffi::c_int)
         && *(*__ctype_b_loc())
             .offset(*ptr as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
@@ -4262,7 +4262,7 @@ unsafe extern "C" fn ftp_putcmd(
         return false_0 != 0;
     }
     if php_zend_type_core::ptr_is_present(args.is_null())
-        && *args.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(*args.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
     {
         if cmd_len.wrapping_add(args_len).wrapping_add(4 as size_t)
             > FTP_BUFSIZE as size_t
@@ -4502,13 +4502,13 @@ unsafe extern "C" fn single_send(
     let mut handle: *mut SSL = ::core::ptr::null_mut::<SSL>();
     let mut fd: php_socket_t = 0;
     let mut sent: size_t = 0;
-    if (*ftp).use_ssl as ::core::ffi::c_int != 0 && (*ftp).fd == s
-        && (*ftp).ssl_active as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*ftp).use_ssl as ::core::ffi::c_int) && (*ftp).fd == s
+        && php_zend_type_core::value_is_nonzero((*ftp).ssl_active as ::core::ffi::c_int)
     {
         handle = (*ftp).ssl_handle;
         fd = (*ftp).fd;
-    } else if (*ftp).use_ssl as ::core::ffi::c_int != 0 && (*ftp).fd != s
-        && (*ftp).use_ssl_for_data as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero((*ftp).use_ssl as ::core::ffi::c_int) && (*ftp).fd != s
+        && php_zend_type_core::value_is_nonzero((*ftp).use_ssl_for_data as ::core::ffi::c_int)
         && (*(*ftp).data).ssl_active != 0
     {
         handle = (*(*ftp).data).ssl_handle;
@@ -4664,13 +4664,13 @@ unsafe extern "C" fn my_recv(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if (*ftp).use_ssl as ::core::ffi::c_int != 0 && (*ftp).fd == s
-        && (*ftp).ssl_active as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*ftp).use_ssl as ::core::ffi::c_int) && (*ftp).fd == s
+        && php_zend_type_core::value_is_nonzero((*ftp).ssl_active as ::core::ffi::c_int)
     {
         handle = (*ftp).ssl_handle;
         fd = (*ftp).fd;
-    } else if (*ftp).use_ssl as ::core::ffi::c_int != 0 && (*ftp).fd != s
-        && (*ftp).use_ssl_for_data as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero((*ftp).use_ssl as ::core::ffi::c_int) && (*ftp).fd != s
+        && php_zend_type_core::value_is_nonzero((*ftp).use_ssl_for_data as ::core::ffi::c_int)
         && (*(*ftp).data).ssl_active != 0
     {
         handle = (*(*ftp).data).ssl_handle;
@@ -5037,8 +5037,8 @@ unsafe extern "C" fn data_accept(
             return ::core::ptr::null_mut::<databuf_t>();
         }
     }
-    if (*ftp).use_ssl as ::core::ffi::c_int != 0
-        && (*ftp).use_ssl_for_data as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*ftp).use_ssl as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*ftp).use_ssl_for_data as ::core::ffi::c_int)
     {
         ctx = SSL_get_SSL_CTX((*ftp).ssl_handle);
         if php_zend_type_core::ptr_is_absent(ctx.is_null()) {
@@ -5159,7 +5159,7 @@ unsafe extern "C" fn ftp_ssl_shutdown(
     } else if err == 0 as ::core::ffi::c_int {
         done = 0 as ::core::ffi::c_int;
     }
-    while done == 0 && data_available(ftp, fd, true_0 != 0) as ::core::ffi::c_int != 0 {
+    while done == 0 && php_zend_type_core::value_is_nonzero(data_available(ftp, fd, true_0 != 0) as ::core::ffi::c_int) {
         ERR_clear_error();
         nread = SSL_read(
             ssl_handle,

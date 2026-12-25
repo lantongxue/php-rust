@@ -4452,7 +4452,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                             }
                                         }
                                         4923917445496981135 => {
-                                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                                 current_block = 14227601527583608294;
                                             } else if yych as ::core::ffi::c_int
                                                 <= 0x8 as ::core::ffi::c_int
@@ -4496,7 +4496,7 @@ pub unsafe extern "C" fn phpdbg_lex(
             phpdbg_globals.lexer.marker = phpdbg_globals.lexer.cursor;
             yych = *phpdbg_globals.lexer.marker;
             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                     current_block = 7189308829251266000;
                 } else if yych as ::core::ffi::c_int <= '\t' as i32 {
                     current_block = 8401395776411289795;
@@ -4518,7 +4518,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                             & 16 as ::core::ffi::c_int != 0)
                         {
                             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                     current_block = 15905385608785565022;
                                     break;
                                 } else {
@@ -4606,7 +4606,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                     }
                                 }
                                 11271090240167667812 => {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 15905385608785565022;
                                     } else if yych as ::core::ffi::c_int
                                         <= 0x8 as ::core::ffi::c_int
@@ -4632,7 +4632,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                             .offset(1);
                                         phpdbg_globals.lexer.marker = phpdbg_globals.lexer.cursor;
                                         yych = *phpdbg_globals.lexer.marker;
-                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                             current_block = 14575203612169622940;
                                         } else if yych as ::core::ffi::c_int == '\n' as i32 {
                                             current_block = 14575203612169622940;
@@ -4714,7 +4714,7 @@ pub unsafe extern "C" fn phpdbg_lex(
             phpdbg_globals.lexer.marker = phpdbg_globals.lexer.cursor;
             yych = *phpdbg_globals.lexer.marker;
             if yych as ::core::ffi::c_int <= '\n' as i32 {
-                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                     current_block = 7189308829251266000;
                 } else if yych as ::core::ffi::c_int <= '\t' as i32 {
                     current_block = 16988252441985098516;
@@ -4736,7 +4736,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                             & 4 as ::core::ffi::c_int != 0)
                         {
                             if yych as ::core::ffi::c_int <= ' ' as i32 {
-                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                     current_block = 15905385608785565022;
                                     break;
                                 } else {
@@ -4831,7 +4831,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                     }
                                 }
                                 8509155302313502899 => {
-                                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                         current_block = 15905385608785565022;
                                     } else if yych as ::core::ffi::c_int
                                         <= 0x8 as ::core::ffi::c_int
@@ -4855,7 +4855,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                             .offset(1);
                                         phpdbg_globals.lexer.marker = phpdbg_globals.lexer.cursor;
                                         yych = *phpdbg_globals.lexer.marker;
-                                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                             current_block = 14575203612169622940;
                                         } else if yych as ::core::ffi::c_int == '\n' as i32 {
                                             current_block = 14575203612169622940;
@@ -5130,7 +5130,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                 current_block = 12065775993741208975;
             } else if yych as ::core::ffi::c_int <= 0x1f as ::core::ffi::c_int {
                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                         current_block = 12625034345703806147;
                     } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                         current_block = 15597372965620363352;
@@ -5175,7 +5175,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                     }
                     if yych as ::core::ffi::c_int <= ' ' as i32 {
                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 9075617506943177277;
                             } else if yych as ::core::ffi::c_int
                                 <= 0x8 as ::core::ffi::c_int
@@ -5431,7 +5431,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                     }
                     if yych as ::core::ffi::c_int <= ' ' as i32 {
                         if yych as ::core::ffi::c_int <= '\n' as i32 {
-                            if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                            if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                 current_block = 10597345339362693228;
                             } else if yych as ::core::ffi::c_int
                                 <= 0x8 as ::core::ffi::c_int
@@ -5479,7 +5479,7 @@ pub unsafe extern "C" fn phpdbg_lex(
             phpdbg_globals.lexer.marker = phpdbg_globals.lexer.cursor;
             yych = *phpdbg_globals.lexer.marker;
             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                     current_block = 8721743609413834362;
                 } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                     current_block = 15597372965620363352;
@@ -5534,7 +5534,7 @@ pub unsafe extern "C" fn phpdbg_lex(
             phpdbg_globals.lexer.marker = phpdbg_globals.lexer.cursor;
             yych = *phpdbg_globals.lexer.marker;
             if yych as ::core::ffi::c_int <= '\u{c}' as i32 {
-                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                     current_block = 17838957735842640462;
                 } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                     current_block = 15597372965620363352;
@@ -5590,7 +5590,7 @@ pub unsafe extern "C" fn phpdbg_lex(
             yych = *phpdbg_globals.lexer.marker;
             if yych as ::core::ffi::c_int <= '\r' as i32 {
                 if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
-                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                         current_block = 12997042908615822766;
                     } else {
                         current_block = 8043170781270456123;
@@ -5628,7 +5628,7 @@ pub unsafe extern "C" fn phpdbg_lex(
             }
             if yych as ::core::ffi::c_int <= ' ' as i32 {
                 if yych as ::core::ffi::c_int <= '\n' as i32 {
-                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                         current_block = 12625034345703806147;
                     } else if yych as ::core::ffi::c_int <= 0x8 as ::core::ffi::c_int {
                         current_block = 18153031941552419006;
@@ -5724,7 +5724,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                     continue;
                 }
                 if yych as ::core::ffi::c_int <= '!' as i32 {
-                    if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                         current_block = 13878178881630082554;
                         break;
                     }
@@ -5828,7 +5828,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                 yych = *phpdbg_globals.lexer.cursor;
                 if yych as ::core::ffi::c_int <= ' ' as i32 {
                     if yych as ::core::ffi::c_int <= '\n' as i32 {
-                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                             current_block = 12997042908615822766;
                             continue;
                         }
@@ -6188,7 +6188,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                 .offset(1);
                             yych = *phpdbg_globals.lexer.cursor;
                             if yych as ::core::ffi::c_int <= '&' as i32 {
-                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                     current_block = 13878178881630082554;
                                     break 's_4098;
                                 }
@@ -6240,7 +6240,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                 .offset(1);
                             yych = *phpdbg_globals.lexer.cursor;
                             if yych as ::core::ffi::c_int <= '!' as i32 {
-                                if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                                if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                                     current_block = 13878178881630082554;
                                     break 's_4098;
                                 }
@@ -6351,7 +6351,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                                 continue 's_4497;
                             }
                         }
-                        if yych as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+                        if php_zend_type_core::value_is_nonpositive(yych as ::core::ffi::c_int) {
                             current_block = 13878178881630082554;
                             break 's_4098;
                         }
