@@ -649,7 +649,7 @@ unsafe extern "C" fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut
     let mut in_transition: ::core::ffi::c_int = 0;
     let mut actual_offset: int32_t = 0;
     let mut actual_transition_time: timelib_sll = 0;
-    if tzi.is_null() {
+    if php_zend_type_core::ptr_is_absent(tzi.is_null()) {
         return;
     }
     timelib_get_time_zone_offset_info(

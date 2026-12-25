@@ -647,7 +647,7 @@ unsafe extern "C" fn read_64bit_transitions(
                     .wrapping_mul(::core::mem::size_of::<int64_t>() as size_t),
             )
         }) as *mut int64_t;
-        if buffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
             return TIMELIB_ERROR_CANNOT_ALLOCATE;
         }
         memcpy(
@@ -905,7 +905,7 @@ unsafe extern "C" fn read_64bit_transitions(
                     .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uchar>() as size_t),
             )
         }) as *mut ::core::ffi::c_uchar;
-        if cbuffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(cbuffer.is_null()) {
             _efree(buffer as *mut ::core::ffi::c_void);
             return TIMELIB_ERROR_CANNOT_ALLOCATE;
         }
@@ -1214,7 +1214,7 @@ unsafe extern "C" fn read_64bit_types(
                 .wrapping_mul(6 as size_t),
         )
     }) as *mut ::core::ffi::c_uchar;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return TIMELIB_ERROR_CANNOT_ALLOCATE;
     }
     memcpy(
@@ -1235,7 +1235,7 @@ unsafe extern "C" fn read_64bit_types(
             .wrapping_add(2 as size_t)
             .wrapping_mul(::core::mem::size_of::<ttinfo>() as size_t),
     ) as *mut ttinfo;
-    if (*tz).type_0.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tz).type_0.is_null()) {
         _efree(buffer as *mut ::core::ffi::c_void);
         return TIMELIB_ERROR_CANNOT_ALLOCATE;
     }
@@ -1330,7 +1330,7 @@ unsafe extern "C" fn read_64bit_types(
     } else {
         _emalloc((*tz).bit64.charcnt as size_t)
     }) as *mut ::core::ffi::c_char;
-    if (*tz).timezone_abbr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tz).timezone_abbr.is_null()) {
         return TIMELIB_ERROR_CORRUPT_NO_ABBREVIATION;
     }
     memcpy(
@@ -1552,7 +1552,7 @@ unsafe extern "C" fn read_64bit_types(
                 ),
             )
         }) as *mut int32_t;
-        if leap_buffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(leap_buffer.is_null()) {
             return TIMELIB_ERROR_CANNOT_ALLOCATE;
         }
         memcpy(
@@ -1802,7 +1802,7 @@ unsafe extern "C" fn read_64bit_types(
                     .wrapping_mul(::core::mem::size_of::<tlinfo>() as size_t),
             )
         }) as *mut tlinfo;
-        if (*tz).leap_times.is_null() {
+        if php_zend_type_core::ptr_is_absent((*tz).leap_times.is_null()) {
             _efree(leap_buffer as *mut ::core::ffi::c_void);
             return TIMELIB_ERROR_CANNOT_ALLOCATE;
         }
@@ -2061,7 +2061,7 @@ unsafe extern "C" fn read_64bit_types(
                     .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uchar>() as size_t),
             )
         }) as *mut ::core::ffi::c_uchar;
-        if buffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
             return TIMELIB_ERROR_CANNOT_ALLOCATE;
         }
         memcpy(
@@ -2316,7 +2316,7 @@ unsafe extern "C" fn read_64bit_types(
                     .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uchar>() as size_t),
             )
         }) as *mut ::core::ffi::c_uchar;
-        if buffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
             return TIMELIB_ERROR_CANNOT_ALLOCATE;
         }
         memcpy(
@@ -2455,7 +2455,7 @@ unsafe extern "C" fn add_new_ttinfo_index(
 }
 unsafe extern "C" fn integrate_posix_string(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_int {
     (*tz).posix_info = timelib_parse_posix_str((*tz).posix_string);
-    if (*tz).posix_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tz).posix_info.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     (*(*tz).posix_info).type_index_std_type = find_ttinfo_index(
@@ -2819,7 +2819,7 @@ pub unsafe extern "C" fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
         _efree(date_str as *mut ::core::ffi::c_void);
         i = i.wrapping_add(1);
     }
-    if (*tz).posix_string.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tz).posix_string.is_null()) {
         printf(
             b"\n%43sNo POSIX string\n\0" as *const u8 as *const ::core::ffi::c_char,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2842,7 +2842,7 @@ pub unsafe extern "C" fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         (*tz).posix_string,
     );
-    if !(*tz).posix_info.is_null() && !(*(*tz).posix_info).std.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).posix_info.is_null()) && !(*(*tz).posix_info).std.is_null() {
         trans_str = format_offset_type(tz, (*(*tz).posix_info).type_index_std_type);
         printf(
             b"%43sstd: %s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3048,42 +3048,42 @@ pub unsafe extern "C" fn timelib_parse_tzfile(
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_tzinfo_dtor(mut tz: *mut timelib_tzinfo) {
-    if !(*tz).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).name.is_null()) {
         _efree((*tz).name as *mut ::core::ffi::c_void);
         (*tz).name = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*tz).trans.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).trans.is_null()) {
         _efree((*tz).trans as *mut ::core::ffi::c_void);
         (*tz).trans = ::core::ptr::null_mut::<int64_t>();
     }
-    if !(*tz).trans_idx.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).trans_idx.is_null()) {
         _efree((*tz).trans_idx as *mut ::core::ffi::c_void);
         (*tz).trans_idx = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
-    if !(*tz).type_0.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).type_0.is_null()) {
         _efree((*tz).type_0 as *mut ::core::ffi::c_void);
         (*tz).type_0 = ::core::ptr::null_mut::<ttinfo>();
     }
-    if !(*tz).timezone_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).timezone_abbr.is_null()) {
         _efree((*tz).timezone_abbr as *mut ::core::ffi::c_void);
         (*tz).timezone_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*tz).leap_times.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).leap_times.is_null()) {
         _efree((*tz).leap_times as *mut ::core::ffi::c_void);
         (*tz).leap_times = ::core::ptr::null_mut::<tlinfo>();
     }
-    if !(*tz).location.comments.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).location.comments.is_null()) {
         _efree((*tz).location.comments as *mut ::core::ffi::c_void);
         (*tz).location.comments = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*tz).posix_string.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).posix_string.is_null()) {
         _efree((*tz).posix_string as *mut ::core::ffi::c_void);
         (*tz).posix_string = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*tz).posix_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).posix_info.is_null()) {
         timelib_posix_str_dtor((*tz).posix_info);
     }
-    if !tz.is_null() {
+    if php_zend_type_core::ptr_is_present(tz.is_null()) {
         _efree(tz as *mut ::core::ffi::c_void);
         tz = ::core::ptr::null_mut::<timelib_tzinfo>();
     }
@@ -4137,7 +4137,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
                 .wrapping_mul(::core::mem::size_of::<tlinfo>() as size_t),
         );
     }
-    if !(*tz).posix_string.is_null() {
+    if php_zend_type_core::ptr_is_present((*tz).posix_string.is_null()) {
         (*tmp).posix_string = _estrdup((*tz).posix_string);
     }
     return tmp;
@@ -4150,8 +4150,8 @@ pub unsafe extern "C" fn timelib_fetch_timezone_offset(
 ) -> *mut ttinfo {
     let mut left: uint32_t = 0;
     let mut right: uint32_t = 0;
-    if (*tz).bit64.timecnt == 0 || (*tz).trans.is_null() {
-        if !(*tz).posix_info.is_null() {
+    if (*tz).bit64.timecnt == 0 || php_zend_type_core::ptr_is_absent((*tz).trans.is_null()) {
+        if php_zend_type_core::ptr_is_present((*tz).posix_info.is_null()) {
             *transition_time = INT64_MIN as timelib_sll;
             return timelib_fetch_posix_timezone_offset(
                 tz,
@@ -4175,7 +4175,7 @@ pub unsafe extern "C" fn timelib_fetch_timezone_offset(
             .offset((*tz).bit64.timecnt.wrapping_sub(1 as uint64_t) as isize)
             as timelib_sll
     {
-        if !(*tz).posix_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*tz).posix_info.is_null()) {
             return timelib_fetch_posix_timezone_offset(tz, ts, transition_time);
         }
         *transition_time = *(*tz)
@@ -4209,7 +4209,7 @@ unsafe extern "C" fn fetch_leaptime_offset(
     mut ts: timelib_sll,
 ) -> *mut tlinfo {
     let mut i: ::core::ffi::c_int = 0;
-    if (*tz).bit64.leapcnt == 0 || (*tz).leap_times.is_null() {
+    if (*tz).bit64.leapcnt == 0 || php_zend_type_core::ptr_is_absent((*tz).leap_times.is_null()) {
         return ::core::ptr::null_mut::<tlinfo>();
     }
     i = (*tz).bit64.leapcnt.wrapping_sub(1 as uint64_t) as ::core::ffi::c_int;
@@ -4229,7 +4229,7 @@ pub unsafe extern "C" fn timelib_timestamp_is_in_dst(
     let mut to: *mut ttinfo = ::core::ptr::null_mut::<ttinfo>();
     let mut dummy: timelib_sll = 0;
     to = timelib_fetch_timezone_offset(tz, ts, &raw mut dummy);
-    if !to.is_null() {
+    if php_zend_type_core::ptr_is_present(to.is_null()) {
         return (*to).isdst;
     }
     return -(1 as ::core::ffi::c_int);
@@ -4247,7 +4247,7 @@ pub unsafe extern "C" fn timelib_get_time_zone_info(
     let mut tmp: *mut timelib_time_offset = timelib_time_offset_ctor();
     let mut transition_time: timelib_sll = 0;
     to = timelib_fetch_timezone_offset(tz, ts, &raw mut transition_time);
-    if !to.is_null() {
+    if php_zend_type_core::ptr_is_present(to.is_null()) {
         offset = (*to).offset;
         abbr = (*tz).timezone_abbr.offset((*to).abbr_idx as isize) as *mut ::core::ffi::c_char;
         (*tmp).is_dst = (*to).isdst as ::core::ffi::c_uint;
@@ -4259,12 +4259,12 @@ pub unsafe extern "C" fn timelib_get_time_zone_info(
         (*tmp).transition_time = 0 as timelib_sll;
     }
     tl = fetch_leaptime_offset(tz, ts);
-    if !tl.is_null() {
+    if php_zend_type_core::ptr_is_present(tl.is_null()) {
         leap_secs = -(*tl).offset;
     }
     (*tmp).offset = offset;
     (*tmp).leap_secs = leap_secs as ::core::ffi::c_uint;
-    (*tmp).abbr = if !abbr.is_null() {
+    (*tmp).abbr = if php_zend_type_core::ptr_is_present(abbr.is_null()) {
         _estrdup(abbr)
     } else {
         _estrdup(b"GMT\0" as *const u8 as *const ::core::ffi::c_char)
@@ -4281,18 +4281,18 @@ pub unsafe extern "C" fn timelib_get_time_zone_offset_info(
 ) -> ::core::ffi::c_int {
     let mut to: *mut ttinfo = ::core::ptr::null_mut::<ttinfo>();
     let mut tmp_transition_time: timelib_sll = 0;
-    if tz.is_null() {
+    if php_zend_type_core::ptr_is_absent(tz.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     to = timelib_fetch_timezone_offset(tz, ts, &raw mut tmp_transition_time);
-    if !to.is_null() {
-        if !offset.is_null() {
+    if php_zend_type_core::ptr_is_present(to.is_null()) {
+        if php_zend_type_core::ptr_is_present(offset.is_null()) {
             *offset = (*to).offset;
         }
-        if !is_dst.is_null() {
+        if php_zend_type_core::ptr_is_present(is_dst.is_null()) {
             *is_dst = (*to).isdst as ::core::ffi::c_uint;
         }
-        if !transition_time.is_null() {
+        if php_zend_type_core::ptr_is_present(transition_time.is_null()) {
             *transition_time = tmp_transition_time;
         }
         return 1 as ::core::ffi::c_int;

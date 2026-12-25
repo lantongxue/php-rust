@@ -8287,12 +8287,12 @@ unsafe extern "C" fn add_warning(
         &raw mut (*(*s).errors).warning_count,
     );
     (*message).error_code = error_code;
-    (*message).position = (if !(*s).tok.is_null() {
+    (*message).position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
-    (*message).character = (if !(*s).tok.is_null() {
+    (*message).character = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         *(*s).tok as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -8319,12 +8319,12 @@ unsafe extern "C" fn add_error(
         &raw mut (*(*s).errors).error_count,
     );
     (*message).error_code = error_code;
-    (*message).position = (if !(*s).tok.is_null() {
+    (*message).position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
-    (*message).character = (if !(*s).tok.is_null() {
+    (*message).character = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         *(*s).tok as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -8539,7 +8539,7 @@ unsafe extern "C" fn timelib_get_nr_ex(
     }
     end = *ptr;
     let mut current_block_13: u64;
-    if !scanned_length.is_null() {
+    if php_zend_type_core::ptr_is_present(scanned_length.is_null()) {
         current_block_13 = 11650488183268122163;
     } else {
         current_block_13 = 1841672684692190573;
@@ -8782,7 +8782,7 @@ unsafe extern "C" fn timelib_lookup_month(
         end.offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     tp = &raw const timelib_month_lookup as *const timelib_lookup_table;
-    while !(*tp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
         let mut current_block_8: u64;
         if timelib_strcasecmp(word, (*tp).name) == 0 as ::core::ffi::c_int {
             current_block_8 = 10886091980245723256;
@@ -8895,7 +8895,7 @@ unsafe extern "C" fn timelib_lookup_relunit(
     );
     let mut current_block_7: u64;
     tp = &raw const timelib_relunit_lookup as *const timelib_relunit;
-    while !(*tp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
         if timelib_strcasecmp(word, (*tp).name) == 0 as ::core::ffi::c_int {
             current_block_7 = 6937071982253665452;
         } else {
@@ -8944,7 +8944,7 @@ unsafe extern "C" fn abbr_search(
         _ => return &raw const timelib_timezone_utc as *const timelib_tz_lookup_table,
     }
     tp = &raw const timelib_timezone_lookup as *const timelib_tz_lookup_table;
-    while !(*tp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
         let mut current_block_14: u64;
         if timelib_strcasecmp(word, (*tp).name) == 0 as ::core::ffi::c_int {
             current_block_14 = 7095457783677275021;
@@ -9002,7 +9002,7 @@ unsafe extern "C" fn abbr_search(
         _ => return first_found_elem,
     }
     fmp = &raw const timelib_timezone_fallbackmap as *const timelib_tz_lookup_table;
-    while !(*fmp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*fmp).name.is_null()) {
         let mut current_block_23: u64;
         if (*fmp).gmtoffset == gmtoffset as ::core::ffi::c_float
             && (*fmp).type_0 == isdst
@@ -9302,7 +9302,7 @@ pub unsafe extern "C" fn timelib_strtotime(
                 b"Empty string\0" as *const u8 as *const ::core::ffi::c_char,
             );
             let mut current_block_19: u64;
-            if !errors.is_null() {
+            if php_zend_type_core::ptr_is_present(errors.is_null()) {
                 current_block_19 = 4166486009154926805;
             } else {
                 current_block_19 = 3512920355445576850;
@@ -9546,7 +9546,7 @@ pub unsafe extern "C" fn timelib_strtotime(
     }
     _efree(in_0.str_0 as *mut ::core::ffi::c_void);
     let mut current_block_59: u64;
-    if !errors.is_null() {
+    if php_zend_type_core::ptr_is_present(errors.is_null()) {
         current_block_59 = 7226443171521532240;
     } else {
         current_block_59 = 3934796541983872331;
@@ -9857,7 +9857,7 @@ unsafe extern "C" fn timelib_lookup_format(
     mut input: ::core::ffi::c_char,
     mut format_map: *const timelib_format_specifier,
 ) -> timelib_format_specifier_code {
-    while !format_map.is_null()
+    while php_zend_type_core::ptr_is_present(format_map.is_null())
         && (*format_map).specifier as ::core::ffi::c_int != '\0' as i32
     {
         let mut current_block_1: u64;
@@ -11445,7 +11445,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
                     timelib_relunit,
                 >();
                 tmprel = timelib_lookup_relunit(&raw mut ptr);
-                if tmprel.is_null() {
+                if php_zend_type_core::ptr_is_absent(tmprel.is_null()) {
                     current_block_190 = 8693738493027456495;
                 } else {
                     current_block_190 = 17788412896529399552;
@@ -11779,7 +11779,7 @@ pub unsafe extern "C" fn timelib_parse_from_format_with_map(
         _ => {}
     }
     let mut current_block_252: u64;
-    if !errors.is_null() {
+    if php_zend_type_core::ptr_is_present(errors.is_null()) {
         current_block_252 = 6660696667549920226;
     } else {
         current_block_252 = 15375688482130298215;
@@ -11960,14 +11960,14 @@ pub unsafe extern "C" fn timelib_fill_holes(
         _ => {}
     }
     let mut current_block_33: u64;
-    if (*parsed).tz_info.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parsed).tz_info.is_null()) {
         current_block_33 = 13797916685926291137;
     } else {
         current_block_33 = 14818589718467733107;
     }
     match current_block_33 {
         13797916685926291137 => {
-            (*parsed).tz_info = if !(*now).tz_info.is_null() {
+            (*parsed).tz_info = if php_zend_type_core::ptr_is_present((*now).tz_info.is_null()) {
                 if options & TIMELIB_NO_CLONE == 0 {
                     timelib_tzinfo_clone((*now).tz_info)
                 } else {
@@ -12009,14 +12009,14 @@ pub unsafe extern "C" fn timelib_fill_holes(
                 _ => {}
             }
             let mut current_block_31: u64;
-            if (*parsed).tz_abbr.is_null() {
+            if php_zend_type_core::ptr_is_absent((*parsed).tz_abbr.is_null()) {
                 current_block_31 = 13472856163611868459;
             } else {
                 current_block_31 = 6669252993407410313;
             }
             match current_block_31 {
                 13472856163611868459 => {
-                    (*parsed).tz_abbr = if !(*now).tz_abbr.is_null() {
+                    (*parsed).tz_abbr = if php_zend_type_core::ptr_is_present((*now).tz_abbr.is_null()) {
                         _estrdup((*now).tz_abbr)
                     } else {
                         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -12054,7 +12054,7 @@ pub unsafe extern "C" fn timelib_timezone_id_from_abbr(
     >();
     tp = abbr_search(abbr, gmtoffset, isdst);
     let mut current_block_4: u64;
-    if !tp.is_null() {
+    if php_zend_type_core::ptr_is_present(tp.is_null()) {
         current_block_4 = 10771263883588581193;
     } else {
         current_block_4 = 16668937799742929182;

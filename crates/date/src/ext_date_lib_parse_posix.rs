@@ -321,7 +321,7 @@ unsafe extern "C" fn read_transition_spec(
         ::core::ptr::null_mut::<timelib_posix_trans_info>();
     if **ptr as ::core::ffi::c_int == 'M' as i32 {
         tmp = read_trans_spec_mwd(ptr);
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             return ::core::ptr::null_mut::<timelib_posix_trans_info>();
         }
         current_block = 11650488183268122163;
@@ -378,16 +378,16 @@ unsafe extern "C" fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_tr
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
-    if !(*ps).std.is_null() {
+    if php_zend_type_core::ptr_is_present((*ps).std.is_null()) {
         _efree((*ps).std as *mut ::core::ffi::c_void);
     }
-    if !(*ps).dst.is_null() {
+    if php_zend_type_core::ptr_is_present((*ps).dst.is_null()) {
         _efree((*ps).dst as *mut ::core::ffi::c_void);
     }
-    if !(*ps).dst_begin.is_null() {
+    if php_zend_type_core::ptr_is_present((*ps).dst_begin.is_null()) {
         timelib_posix_trans_info_dtor((*ps).dst_begin);
     }
-    if !(*ps).dst_end.is_null() {
+    if php_zend_type_core::ptr_is_present((*ps).dst_end.is_null()) {
         timelib_posix_trans_info_dtor((*ps).dst_end);
     }
     _efree(ps as *mut ::core::ffi::c_void);
@@ -402,7 +402,7 @@ pub unsafe extern "C" fn timelib_parse_posix_str(
     ) as *mut timelib_posix_str;
     let mut ptr: *mut ::core::ffi::c_char = posix as *mut ::core::ffi::c_char;
     (*tmp).std = read_description(&raw mut ptr);
-    if (*tmp).std.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tmp).std.is_null()) {
         timelib_posix_str_dtor(tmp);
         return ::core::ptr::null_mut::<timelib_posix_str>();
     }
@@ -416,7 +416,7 @@ pub unsafe extern "C" fn timelib_parse_posix_str(
     }
     (*tmp).dst_offset = (*tmp).std_offset + 3600 as timelib_sll;
     (*tmp).dst = read_description(&raw mut ptr);
-    if (*tmp).dst.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tmp).dst.is_null()) {
         timelib_posix_str_dtor(tmp);
         return ::core::ptr::null_mut::<timelib_posix_str>();
     }
@@ -433,7 +433,7 @@ pub unsafe extern "C" fn timelib_parse_posix_str(
     }
     ptr = ptr.offset(1);
     (*tmp).dst_begin = read_transition_spec(&raw mut ptr);
-    if (*tmp).dst_begin.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tmp).dst_begin.is_null()) {
         timelib_posix_str_dtor(tmp);
         return ::core::ptr::null_mut::<timelib_posix_str>();
     }
@@ -443,7 +443,7 @@ pub unsafe extern "C" fn timelib_parse_posix_str(
     }
     ptr = ptr.offset(1);
     (*tmp).dst_end = read_transition_spec(&raw mut ptr);
-    if (*tmp).dst_end.is_null() {
+    if php_zend_type_core::ptr_is_absent((*tmp).dst_end.is_null()) {
         timelib_posix_str_dtor(tmp);
         return ::core::ptr::null_mut::<timelib_posix_str>();
     }
@@ -664,7 +664,7 @@ pub unsafe extern "C" fn timelib_fetch_posix_timezone_offset(
     };
     let mut i: size_t = 0;
     if (*(*tz).posix_info).dst_end.is_null() {
-        if !transition_time.is_null() {
+        if php_zend_type_core::ptr_is_present(transition_time.is_null()) {
             *transition_time = *(*tz)
                 .trans
                 .offset((*tz).bit64.timecnt.wrapping_sub(1 as uint64_t) as isize)
@@ -683,7 +683,7 @@ pub unsafe extern "C" fn timelib_fetch_posix_timezone_offset(
     i = 1 as size_t;
     while i < transitions.count {
         if ts < transitions.times[i as usize] {
-            if !transition_time.is_null() {
+            if php_zend_type_core::ptr_is_present(transition_time.is_null()) {
                 *transition_time = transitions.times[i.wrapping_sub(1 as size_t) as usize];
             }
             return (*tz).type_0.offset(

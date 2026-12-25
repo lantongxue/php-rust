@@ -2594,13 +2594,13 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 #[inline(always)]
 unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
-        && !(*ce).mutable_data__ptr.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        if !mutable_data.is_null() && !(*mutable_data).constants_table.is_null() {
+        if php_zend_type_core::ptr_is_present(mutable_data.is_null()) && php_zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
             return (*mutable_data).constants_table;
         } else {
             return zend_separate_class_constants_table(ce);
@@ -2614,7 +2614,7 @@ unsafe extern "C" fn zend_class_default_properties_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut zval {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_PROPERTIES as uint32_t != 0
-        && !(*ce).mutable_data__ptr.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
@@ -2883,7 +2883,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -2921,7 +2921,7 @@ unsafe extern "C" fn zend_parse_arg_object(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2949,7 +2949,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -3066,7 +3066,7 @@ unsafe extern "C" fn zend_parse_arg_obj_or_str(
         as ::core::ffi::c_long
         != 0
     {
-        if base_ce.is_null()
+        if php_zend_type_core::ptr_is_absent(base_ce.is_null())
             || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -3141,7 +3141,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3155,7 +3155,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3221,7 +3221,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
-                if !str_idx.is_null() || {
+                if php_zend_type_core::ptr_is_present(str_idx.is_null()) || {
                     let fresh1 = expected_idx;
                     expected_idx = expected_idx.wrapping_add(1);
                     num_idx != fresh1
@@ -3276,7 +3276,7 @@ unsafe extern "C" fn zend_memnstr(
                 *needle as ::core::ffi::c_int,
                 (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
             ) as *const ::core::ffi::c_char;
-            if !p.is_null() {
+            if php_zend_type_core::ptr_is_present(p.is_null()) {
                 if ne as ::core::ffi::c_int
                     == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
@@ -3325,7 +3325,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -3826,7 +3826,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3923,7 +3923,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4175,14 +4175,14 @@ static mut reflection_object_handlers: zend_object_handlers = _zend_object_handl
 };
 #[inline(always)]
 unsafe extern "C" fn prop_get_flags(mut ref_0: *const property_reference) -> uint32_t {
-    return if !(*ref_0).prop.is_null() {
+    return if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
         (*(*ref_0).prop).flags
     } else {
         ZEND_ACC_PUBLIC as uint32_t
     };
 }
 unsafe extern "C" fn _copy_function(mut fptr: *mut zend_function) -> *mut zend_function {
-    if !fptr.is_null()
+    if php_zend_type_core::ptr_is_present(fptr.is_null())
         && (*fptr).internal_function.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0
     {
         let mut copy_fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -4268,7 +4268,7 @@ unsafe extern "C" fn _copy_function(mut fptr: *mut zend_function) -> *mut zend_f
     };
 }
 unsafe extern "C" fn _free_function(mut fptr: *mut zend_function) {
-    if !fptr.is_null()
+    if php_zend_type_core::ptr_is_present(fptr.is_null())
         && (*fptr).internal_function.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0
     {
         zend_string_release_ex(
@@ -4297,7 +4297,7 @@ unsafe extern "C" fn reflection_free_parameter_reference(mut reference: *mut par
 }
 unsafe extern "C" fn reflection_free_objects_storage(mut object: *mut zend_object) {
     let mut intern: *mut reflection_object = reflection_object_from_obj(object);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         match (*intern).ref_type as ::core::ffi::c_uint {
             4 => {
                 reflection_free_parameter_reference((*intern).ptr as *mut parameter_reference);
@@ -4318,7 +4318,7 @@ unsafe extern "C" fn reflection_free_objects_storage(mut object: *mut zend_objec
             8 => {
                 let mut attr_ref: *mut attribute_reference =
                     (*intern).ptr as *mut attribute_reference;
-                if !(*attr_ref).filename.is_null() {
+                if php_zend_type_core::ptr_is_present((*attr_ref).filename.is_null()) {
                     zend_string_release((*attr_ref).filename as *mut zend_string);
                 }
                 _efree((*intern).ptr);
@@ -4366,12 +4366,12 @@ unsafe extern "C" fn _class_string(
         b"%s    \0" as *const u8 as *const ::core::ffi::c_char,
         indent,
     );
-    if !(*ce).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
         smart_str_appends(str, indent);
         smart_str_append(str, (*ce).doc_comment);
         smart_str_appendc(str, '\n' as i32 as ::core::ffi::c_char);
     }
-    if !obj.is_null() && zval_get_type(obj) as ::core::ffi::c_int == IS_OBJECT {
+    if php_zend_type_core::ptr_is_present(obj.is_null()) && zval_get_type(obj) as ::core::ffi::c_int == IS_OBJECT {
         smart_str_append_printf(
             str,
             b"%sObject of class [ \0" as *const u8 as *const ::core::ffi::c_char,
@@ -4405,7 +4405,7 @@ unsafe extern "C" fn _class_string(
         },
     );
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-        && !(*ce).info.internal.module.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).info.internal.module.is_null())
     {
         smart_str_append_printf(
             str,
@@ -4451,7 +4451,7 @@ unsafe extern "C" fn _class_string(
         smart_str_appends(str, b"class \0" as *const u8 as *const ::core::ffi::c_char);
     }
     smart_str_append(str, (*ce).name);
-    if !(*ce).c2rust_unnamed.parent.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
         smart_str_append_printf(
             str,
             b" extends %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4570,7 +4570,7 @@ unsafe extern "C" fn _class_string(
                     );
                     constant_count = constant_count.wrapping_add(1);
                 }
-                if !executor_globals.exception.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -4831,7 +4831,7 @@ unsafe extern "C" fn _class_string(
         b"%s  }\n\0" as *const u8 as *const ::core::ffi::c_char,
         indent,
     );
-    if !obj.is_null() && zval_get_type(obj) as ::core::ffi::c_int == IS_OBJECT {
+    if php_zend_type_core::ptr_is_present(obj.is_null()) && zval_get_type(obj) as ::core::ffi::c_int == IS_OBJECT {
         let mut properties: *mut HashTable =
             zend_get_properties_no_lazy_init((*obj).value.obj as *mut zend_object);
         let mut prop_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4840,7 +4840,7 @@ unsafe extern "C" fn _class_string(
             a: 0,
         };
         count = 0 as ::core::ffi::c_int;
-        if !properties.is_null() && zend_hash_num_elements(properties) != 0 {
+        if php_zend_type_core::ptr_is_present(properties.is_null()) && zend_hash_num_elements(properties) != 0 {
             let mut __ht_5: *const HashTable = properties;
             let mut __h: zend_ulong = 0;
             let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4879,7 +4879,7 @@ unsafe extern "C" fn _class_string(
                     != 0)
                 {
                     prop_name = __key;
-                    if !prop_name.is_null()
+                    if php_zend_type_core::ptr_is_present(prop_name.is_null())
                         && (*prop_name).len != 0
                         && *(&raw mut (*prop_name).val as *mut ::core::ffi::c_char)
                             .offset(0 as ::core::ffi::c_int as isize)
@@ -4952,7 +4952,7 @@ unsafe extern "C" fn _class_string(
                         || (*mptr_1).common.scope == ce)
                 {
                     let mut closure: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-                    if !obj.is_null()
+                    if php_zend_type_core::ptr_is_present(obj.is_null())
                         && is_closure_invoke(ce, (*mptr_1).common.function_name)
                             as ::core::ffi::c_int
                             != 0
@@ -4960,7 +4960,7 @@ unsafe extern "C" fn _class_string(
                             closure = zend_get_closure_invoke_method(
                                 (*obj).value.obj as *mut zend_object,
                             );
-                            !closure.is_null()
+                            php_zend_type_core::ptr_is_present(closure.is_null())
                         }
                     {
                         mptr_1 = closure;
@@ -5111,12 +5111,12 @@ unsafe extern "C" fn _class_const_string(
         } else {
             ::core::ptr::null_mut::<zend_string>()
         };
-    let mut type_0: *const ::core::ffi::c_char = if !type_str.is_null() {
+    let mut type_0: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(type_str.is_null()) {
         &raw mut (*type_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
     } else {
         zend_zval_type_name(&raw mut (*c).value)
     };
-    if !(*c).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
         smart_str_appends(str, indent);
         smart_str_append(str, (*c).doc_comment);
         smart_str_appendc(str, '\n' as i32 as ::core::ffi::c_char);
@@ -5149,7 +5149,7 @@ unsafe extern "C" fn _class_const_string(
         zend_tmp_string_release(tmp_value_str);
     }
     smart_str_appends(str, b" }\n\0" as *const u8 as *const ::core::ffi::c_char);
-    if !type_str.is_null() {
+    if php_zend_type_core::ptr_is_present(type_str.is_null()) {
         zend_string_release(type_str as *mut zend_string);
     }
 }
@@ -5165,7 +5165,7 @@ unsafe extern "C" fn _enum_case_string(
     {
         return;
     }
-    if !(*c).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
         smart_str_appends(str, indent);
         smart_str_append(str, (*c).doc_comment);
         smart_str_appendc(str, '\n' as i32 as ::core::ffi::c_char);
@@ -5214,7 +5214,7 @@ unsafe extern "C" fn get_default_from_recv(
     mut offset: uint32_t,
 ) -> *mut zval {
     let mut recv: *mut zend_op = get_recv_op(op_array, offset);
-    if recv.is_null() || (*recv).opcode as ::core::ffi::c_int != ZEND_RECV_INIT {
+    if php_zend_type_core::ptr_is_absent(recv.is_null()) || (*recv).opcode as ::core::ffi::c_int != ZEND_RECV_INIT {
         return ::core::ptr::null_mut::<zval>();
     }
     return (recv as *mut ::core::ffi::c_char).offset((*recv).op2.constant as int32_t as isize)
@@ -5275,7 +5275,7 @@ unsafe extern "C" fn format_default_value(mut str: *mut smart_str, mut value: *m
                     }
                     first = false_0 != 0;
                     if !is_list {
-                        if !str_key.is_null() {
+                        if php_zend_type_core::ptr_is_present(str_key.is_null()) {
                             smart_str_appendc(str, '\'' as i32 as ::core::ffi::c_char);
                             smart_str_append_escaped(
                                 str,
@@ -5389,7 +5389,7 @@ unsafe extern "C" fn _parameter_string(
         } else {
             let mut default_value: *mut zval =
                 get_default_from_recv(fptr as *mut zend_op_array, offset);
-            if !default_value.is_null() {
+            if php_zend_type_core::ptr_is_present(default_value.is_null()) {
                 smart_str_appends(str, b" = \0" as *const u8 as *const ::core::ffi::c_char);
                 format_default_value(str, default_value);
             }
@@ -5406,7 +5406,7 @@ unsafe extern "C" fn _function_parameter_string(
     let mut i: uint32_t = 0;
     let mut num_args: uint32_t = 0;
     let mut num_required: uint32_t = (*fptr).common.required_num_args;
-    if arg_info.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg_info.is_null()) {
         return;
     }
     num_args = (*fptr).common.num_args;
@@ -5448,7 +5448,7 @@ unsafe extern "C" fn _function_closure_string(
     let mut key: *const zend_string = ::core::ptr::null::<zend_string>();
     let mut static_variables: *const HashTable = ::core::ptr::null::<HashTable>();
     if (*fptr).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION
-        || (*fptr).op_array.static_variables.is_null()
+        || php_zend_type_core::ptr_is_absent((*fptr).op_array.static_variables.is_null())
     {
         return;
     }
@@ -5524,13 +5524,13 @@ unsafe extern "C" fn _function_string(
     let mut overwrites: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut lc_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (*fptr).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-        && !(*fptr).op_array.doc_comment.is_null()
+        && php_zend_type_core::ptr_is_present((*fptr).op_array.doc_comment.is_null())
     {
         smart_str_appends(str, indent);
         smart_str_append(str, (*fptr).op_array.doc_comment);
         smart_str_appendc(str, '\n' as i32 as ::core::ffi::c_char);
     } else if (*fptr).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
-        && !(*fptr).internal_function.doc_comment.is_null()
+        && php_zend_type_core::ptr_is_present((*fptr).internal_function.doc_comment.is_null())
     {
         smart_str_appends(str, indent);
         smart_str_append(str, (*fptr).internal_function.doc_comment);
@@ -5541,7 +5541,7 @@ unsafe extern "C" fn _function_string(
         str,
         if (*fptr).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
             b"Closure [ \0" as *const u8 as *const ::core::ffi::c_char
-        } else if !(*fptr).common.scope.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*fptr).common.scope.is_null()) {
             b"Method [ \0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"Function [ \0" as *const u8 as *const ::core::ffi::c_char
@@ -5570,7 +5570,7 @@ unsafe extern "C" fn _function_string(
             (*(*(fptr as *mut zend_internal_function)).module).name,
         );
     }
-    if !scope.is_null() && !(*fptr).common.scope.is_null() {
+    if php_zend_type_core::ptr_is_present(scope.is_null()) && php_zend_type_core::ptr_is_present((*fptr).common.scope.is_null()) {
         if (*fptr).common.scope != scope {
             smart_str_append_printf(
                 str,
@@ -5583,7 +5583,7 @@ unsafe extern "C" fn _function_string(
                 &raw mut (*(*(*fptr).common.scope).c2rust_unnamed.parent).function_table,
                 lc_name as *mut zend_string,
             ) as *mut zend_function;
-            if !overwrites.is_null() {
+            if php_zend_type_core::ptr_is_present(overwrites.is_null()) {
                 if (*fptr).common.scope != (*overwrites).common.scope
                     && (*overwrites).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t == 0
                 {
@@ -5598,7 +5598,7 @@ unsafe extern "C" fn _function_string(
             zend_string_release_ex(lc_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         }
     }
-    if !(*fptr).common.prototype.is_null() && !(*(*fptr).common.prototype).common.scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*fptr).common.prototype.is_null()) && !(*(*fptr).common.prototype).common.scope.is_null() {
         smart_str_append_printf(
             str,
             b", prototype %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5622,7 +5622,7 @@ unsafe extern "C" fn _function_string(
     if (*fptr).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
         smart_str_appends(str, b"static \0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if !(*fptr).common.scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*fptr).common.scope.is_null()) {
         match (*fptr).common.fn_flags & ZEND_ACC_PPP_MASK as uint32_t {
             1 => {
                 smart_str_appends(str, b"public \0" as *const u8 as *const ::core::ffi::c_char);
@@ -5766,7 +5766,7 @@ unsafe extern "C" fn _property_string(
     mut prop_name: *const zend_string,
     mut indent: *const ::core::ffi::c_char,
 ) {
-    if !prop.is_null() && !(*prop).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) && php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
         smart_str_appends(str, indent);
         smart_str_append(str, (*prop).doc_comment);
         smart_str_appendc(str, '\n' as i32 as ::core::ffi::c_char);
@@ -5776,7 +5776,7 @@ unsafe extern "C" fn _property_string(
         b"%sProperty [ \0" as *const u8 as *const ::core::ffi::c_char,
         indent,
     );
-    if prop.is_null() {
+    if php_zend_type_core::ptr_is_absent(prop.is_null()) {
         smart_str_appends(
             str,
             b"<dynamic> public $\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5850,7 +5850,7 @@ unsafe extern "C" fn _property_string(
             zend_string_release(type_str as *mut zend_string);
         }
         smart_str_appendc(str, '$' as i32 as ::core::ffi::c_char);
-        if prop_name.is_null() {
+        if php_zend_type_core::ptr_is_absent(prop_name.is_null()) {
             let mut class_name: *const ::core::ffi::c_char =
                 ::core::ptr::null::<::core::ffi::c_char>();
             let mut prop_name_cstr: *const ::core::ffi::c_char =
@@ -5866,18 +5866,18 @@ unsafe extern "C" fn _property_string(
             smart_str_append(str, prop_name);
         }
         let mut default_value: *mut zval = property_get_default(prop);
-        if !default_value.is_null()
+        if php_zend_type_core::ptr_is_present(default_value.is_null())
             && !(zval_get_type(default_value) as ::core::ffi::c_int == IS_UNDEF)
         {
             smart_str_appends(str, b" = \0" as *const u8 as *const ::core::ffi::c_char);
             format_default_value(str, default_value);
         }
-        if !(*prop).hooks.is_null() {
+        if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
             smart_str_appends(str, b" {\0" as *const u8 as *const ::core::ffi::c_char);
             let mut get_hooked: *const zend_function = *(*prop)
                 .hooks
                 .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize);
-            if !get_hooked.is_null() {
+            if php_zend_type_core::ptr_is_present(get_hooked.is_null()) {
                 if (*get_hooked).common.fn_flags & ZEND_ACC_FINAL as uint32_t != 0 {
                     smart_str_appends(
                         str,
@@ -5890,7 +5890,7 @@ unsafe extern "C" fn _property_string(
             let mut set_hooked: *const zend_function = *(*prop)
                 .hooks
                 .offset(ZEND_PROPERTY_HOOK_SET as ::core::ffi::c_int as isize);
-            if !set_hooked.is_null() {
+            if php_zend_type_core::ptr_is_present(set_hooked.is_null()) {
                 if (*set_hooked).common.fn_flags & ZEND_ACC_FINAL as uint32_t != 0 {
                     smart_str_appends(
                         str,
@@ -5946,7 +5946,7 @@ unsafe extern "C" fn _extension_ini_string(
             }
         }
         smart_str_appends(str, b"> ]\n\0" as *const u8 as *const ::core::ffi::c_char);
-        if !(*ini_entry).value.is_null() {
+        if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
             smart_str_append_printf(
                 str,
                 b"    %s  Current = '\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5962,7 +5962,7 @@ unsafe extern "C" fn _extension_ini_string(
             );
         }
         if (*ini_entry).modified != 0 {
-            if !(*ini_entry).orig_value.is_null() {
+            if php_zend_type_core::ptr_is_present((*ini_entry).orig_value.is_null()) {
                 smart_str_append_printf(
                     str,
                     b"    %s  Default = '\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5994,7 +5994,7 @@ unsafe extern "C" fn _extension_class_string(
     mut num_classes: *mut ::core::ffi::c_int,
 ) {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-        && !(*ce).info.internal.module.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).info.internal.module.is_null())
         && strcasecmp((*(*ce).info.internal.module).name, (*module).name) == 0
     {
         if (*(*ce).name).len == (*key).len
@@ -6038,19 +6038,19 @@ unsafe extern "C" fn _extension_string(
         b" extension #%d %s version %s ] {\n\0" as *const u8 as *const ::core::ffi::c_char,
         (*module).module_number,
         (*module).name,
-        if (*module).version.is_null() {
+        if php_zend_type_core::ptr_is_absent((*module).version.is_null()) {
             b"<no_version>\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             (*module).version
         },
     );
-    if !(*module).deps.is_null() {
+    if php_zend_type_core::ptr_is_present((*module).deps.is_null()) {
         let mut dep: *const zend_module_dep = (*module).deps as *const zend_module_dep;
         smart_str_appends(
             str,
             b"\n  - Dependencies {\n\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        while !(*dep).name.is_null() {
+        while php_zend_type_core::ptr_is_present((*dep).name.is_null()) {
             smart_str_append_printf(
                 str,
                 b"%s    Dependency [ %s (\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6080,14 +6080,14 @@ unsafe extern "C" fn _extension_string(
                     smart_str_appends(str, b"Error\0" as *const u8 as *const ::core::ffi::c_char);
                 }
             }
-            if !(*dep).rel.is_null() {
+            if php_zend_type_core::ptr_is_present((*dep).rel.is_null()) {
                 smart_str_append_printf(
                     str,
                     b" %s\0" as *const u8 as *const ::core::ffi::c_char,
                     (*dep).rel,
                 );
             }
-            if !(*dep).version.is_null() {
+            if php_zend_type_core::ptr_is_present((*dep).version.is_null()) {
                 smart_str_append_printf(
                     str,
                     b" %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6396,7 +6396,7 @@ unsafe extern "C" fn reflection_attribute_factory(
     (*reference).attributes = attributes;
     (*reference).data = data;
     (*reference).scope = scope;
-    (*reference).filename = (if !filename.is_null() {
+    (*reference).filename = (if php_zend_type_core::ptr_is_present(filename.is_null()) {
         zend_string_copy(filename as *mut zend_string)
     } else {
         ::core::ptr::null_mut::<zend_string>()
@@ -6430,7 +6430,7 @@ unsafe extern "C" fn read_attributes(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut filter: *mut zend_string = zend_string_tolower(name);
         let mut __ht: *const HashTable = attributes;
         let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -6486,11 +6486,11 @@ unsafe extern "C" fn read_attributes(
         {
             attr = (*_z_0).value.ptr as *mut zend_attribute;
             if !((*attr).offset != offset) {
-                if !base.is_null() {
+                if php_zend_type_core::ptr_is_present(base.is_null()) {
                     let mut ce: *mut zend_class_entry =
                         zend_lookup_class_ex((*attr).name, (*attr).lcname, 0 as uint32_t);
-                    if ce.is_null() {
-                        if !executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(ce.is_null()) {
+                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                             return FAILURE;
                         }
                         current_block_25 = 224731115979188411;
@@ -6552,10 +6552,10 @@ unsafe extern "C" fn reflect_attributes(
         );
         return;
     }
-    if !name.is_null() && flags & REFLECTION_ATTRIBUTE_IS_INSTANCEOF as zend_long != 0 {
+    if php_zend_type_core::ptr_is_present(name.is_null()) && flags & REFLECTION_ATTRIBUTE_IS_INSTANCEOF as zend_long != 0 {
         base = zend_lookup_class(name);
-        if base.is_null() {
-            if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(base.is_null()) {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 let mut format: *const ::core::ffi::c_char =
                     b"Class \"%S\" not found\0" as *const u8 as *const ::core::ffi::c_char;
                 zend_throw_error(::core::ptr::null_mut::<zend_class_entry>(), format, name);
@@ -6564,7 +6564,7 @@ unsafe extern "C" fn reflect_attributes(
         }
         name = ::core::ptr::null_mut::<zend_string>();
     }
-    if attributes.is_null() {
+    if php_zend_type_core::ptr_is_absent(attributes.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
@@ -6608,28 +6608,28 @@ unsafe extern "C" fn _zend_extension_string(
         indent,
         (*extension).name,
     );
-    if !(*extension).version.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).version.is_null()) {
         smart_str_append_printf(
             str,
             b"%s \0" as *const u8 as *const ::core::ffi::c_char,
             (*extension).version,
         );
     }
-    if !(*extension).copyright.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).copyright.is_null()) {
         smart_str_append_printf(
             str,
             b"%s \0" as *const u8 as *const ::core::ffi::c_char,
             (*extension).copyright,
         );
     }
-    if !(*extension).author.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).author.is_null()) {
         smart_str_append_printf(
             str,
             b"by %s \0" as *const u8 as *const ::core::ffi::c_char,
             (*extension).author,
         );
     }
-    if !(*extension).URL.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).URL.is_null()) {
         smart_str_append_printf(
             str,
             b"<%s> \0" as *const u8 as *const ::core::ffi::c_char,
@@ -6653,8 +6653,8 @@ unsafe extern "C" fn _function_check_flag(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -6733,7 +6733,7 @@ unsafe extern "C" fn reflection_extension_factory(
     module = zend_hash_find_ptr(&raw mut module_registry, lcname as *mut zend_string)
         as *mut _zend_module_entry;
     zend_string_efree(lcname as *mut zend_string);
-    if module.is_null() {
+    if php_zend_type_core::ptr_is_absent(module.is_null()) {
         return;
     }
     reflection_extension_factory_ex(object, module as *mut zend_module_entry);
@@ -6827,7 +6827,7 @@ unsafe extern "C" fn reflection_parameter_factory(
     (*intern).ptr = reference as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_PARAMETER;
     (*intern).ce = (*fptr).common.scope;
-    if !closure_object.is_null() {
+    if php_zend_type_core::ptr_is_present(closure_object.is_null()) {
         let mut __z: *mut zval = &raw mut (*intern).obj;
         let mut __o: *mut zend_object = (*closure_object).value.obj as *mut zend_object;
         zend_gc_addref(&raw mut (*__o).gc);
@@ -7007,7 +7007,7 @@ unsafe extern "C" fn reflection_function_factory(
     (*intern).ptr = function as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_FUNCTION;
     (*intern).ce = ::core::ptr::null_mut::<zend_class_entry>();
-    if !closure_object.is_null() {
+    if php_zend_type_core::ptr_is_present(closure_object.is_null()) {
         let mut __z: *mut zval = &raw mut (*intern).obj;
         let mut __o: *mut zend_object = (*closure_object).value.obj as *mut zend_object;
         zend_gc_addref(&raw mut (*__o).gc);
@@ -7036,7 +7036,7 @@ unsafe extern "C" fn reflection_method_factory(
     (*intern).ptr = method as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_FUNCTION;
     (*intern).ce = ce;
-    if !closure_object.is_null() {
+    if php_zend_type_core::ptr_is_present(closure_object.is_null()) {
         let mut __z: *mut zval = &raw mut (*intern).obj;
         let mut __o: *mut zend_object = (*closure_object).value.obj as *mut zend_object;
         zend_gc_addref(&raw mut (*__o).gc);
@@ -7162,7 +7162,7 @@ unsafe extern "C" fn reflection_property_factory(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let mut __z_0: *mut zval = reflection_prop_class(object);
-    let mut __s_0: *mut zend_string = if !prop.is_null() {
+    let mut __s_0: *mut zend_string = if php_zend_type_core::ptr_is_present(prop.is_null()) {
         (*(*prop).ce).name
     } else {
         (*ce).name
@@ -7269,7 +7269,7 @@ unsafe extern "C" fn get_parameter_default(
     } else {
         let mut default_value: *mut zval =
             get_default_from_recv((*param).fptr as *mut zend_op_array, (*param).offset);
-        if default_value.is_null() {
+        if php_zend_type_core::ptr_is_absent(default_value.is_null()) {
             return FAILURE;
         }
         let mut _z1: *mut zval = result;
@@ -7427,8 +7427,8 @@ pub unsafe extern "C" fn zim_ReflectionFunction___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7472,8 +7472,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7511,8 +7511,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_isClosure(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7549,8 +7549,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureThis(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7589,8 +7589,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureScopeClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7604,7 +7604,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureScopeClass(
     }
     if !(zval_get_type(&raw mut (*intern).obj) as ::core::ffi::c_int == IS_UNDEF) {
         closure_func = zend_get_closure_method_def((*intern).obj.value.obj as *mut zend_object);
-        if !closure_func.is_null() && !(*closure_func).common.scope.is_null() {
+        if php_zend_type_core::ptr_is_present(closure_func.is_null()) && php_zend_type_core::ptr_is_present((*closure_func).common.scope.is_null()) {
             zend_reflection_class_factory((*closure_func).common.scope, return_value);
         }
     }
@@ -7623,8 +7623,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureCalledClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7651,11 +7651,11 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureCalledClass(
                 1 as ::core::ffi::c_int != 0,
             ) as ::core::ffi::c_int
                 == SUCCESS as ::core::ffi::c_int
-            && !closure_func.is_null()
-            && (!called_scope.is_null() || !(*closure_func).common.scope.is_null())
+            && php_zend_type_core::ptr_is_present(closure_func.is_null())
+            && (php_zend_type_core::ptr_is_present(called_scope.is_null()) || php_zend_type_core::ptr_is_present((*closure_func).common.scope.is_null()))
         {
             zend_reflection_class_factory(
-                if !called_scope.is_null() {
+                if php_zend_type_core::ptr_is_present(called_scope.is_null()) {
                     called_scope
                 } else {
                     (*closure_func).common.scope
@@ -7680,8 +7680,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7707,9 +7707,9 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     if !(zval_get_type(&raw mut (*intern).obj) as ::core::ffi::c_int == IS_UNDEF) {
         closure_func = zend_get_closure_method_def((*intern).obj.value.obj as *mut zend_object);
-        if closure_func.is_null()
+        if php_zend_type_core::ptr_is_absent(closure_func.is_null())
             || (*closure_func).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION
-            || (*closure_func).op_array.static_variables.is_null()
+            || php_zend_type_core::ptr_is_absent((*closure_func).op_array.static_variables.is_null())
         {
             return;
         }
@@ -7724,7 +7724,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
         } else {
             (*ops).static_variables_ptr__ptr as *mut ::core::ffi::c_void
         }) as *mut HashTable;
-        if static_variables.is_null() {
+        if php_zend_type_core::ptr_is_absent(static_variables.is_null()) {
             return;
         }
         let mut opline: *mut zend_op = (*ops).opcodes.offset((*ops).num_args as isize);
@@ -7772,8 +7772,8 @@ pub unsafe extern "C" fn zim_ReflectionFunction_getClosure(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7818,8 +7818,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_isInternal(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7854,8 +7854,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_isUserDefined(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7890,8 +7890,8 @@ pub unsafe extern "C" fn zim_ReflectionFunction_isAnonymous(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7943,8 +7943,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getFileName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -7986,8 +7986,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStartLine(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8023,8 +8023,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getEndLine(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8060,8 +8060,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getDocComment(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8075,7 +8075,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getDocComment(
     }
     fptr = (*intern).ptr as *mut zend_function;
     if (*fptr).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-        && !(*fptr).op_array.doc_comment.is_null()
+        && php_zend_type_core::ptr_is_present((*fptr).op_array.doc_comment.is_null())
     {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*fptr).op_array.doc_comment as *mut zend_string;
@@ -8116,8 +8116,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getAttributes(
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut target: uint32_t = 0;
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8130,7 +8130,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getAttributes(
         return;
     }
     fptr = (*intern).ptr as *mut zend_function;
-    if !(*fptr).common.scope.is_null()
+    if php_zend_type_core::ptr_is_present((*fptr).common.scope.is_null())
         && (*fptr).common.fn_flags & (ZEND_ACC_CLOSURE | ZEND_ACC_FAKE_CLOSURE) as uint32_t
             != ZEND_ACC_CLOSURE as uint32_t
     {
@@ -8167,8 +8167,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStaticVariables(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8182,7 +8182,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStaticVariables(
     }
     fptr = (*intern).ptr as *mut zend_function;
     if (*fptr).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-        && !(*fptr).op_array.static_variables.is_null()
+        && php_zend_type_core::ptr_is_present((*fptr).op_array.static_variables.is_null())
     {
         let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         let mut __arr: *mut zend_array = if 0 != 0 {
@@ -8207,7 +8207,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getStaticVariables(
         } else {
             (*fptr).op_array.static_variables_ptr__ptr as *mut ::core::ffi::c_void
         }) as *mut HashTable;
-        if ht.is_null() {
+        if php_zend_type_core::ptr_is_absent(ht.is_null()) {
             ht = zend_array_dup((*fptr).op_array.static_variables);
             if (*fptr).op_array.static_variables_ptr__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
@@ -8300,8 +8300,8 @@ pub unsafe extern "C" fn zim_ReflectionFunction_invoke(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8336,7 +8336,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_invoke(
         named_params,
     );
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF
-        && executor_globals.exception.is_null()
+        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         zend_throw_exception_ex(
             reflection_exception_ptr,
@@ -8386,8 +8386,8 @@ pub unsafe extern "C" fn zim_ReflectionFunction_invokeArgs(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8422,7 +8422,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_invokeArgs(
         params,
     );
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF
-        && executor_globals.exception.is_null()
+        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         zend_throw_exception_ex(
             reflection_exception_ptr,
@@ -8457,8 +8457,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_returnsReference(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8496,8 +8496,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNumberOfParameters(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8533,8 +8533,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNumberOfRequiredParam
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8569,8 +8569,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getParameters(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8650,8 +8650,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getExtension(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8669,7 +8669,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getExtension(
         return;
     }
     internal = fptr as *mut zend_internal_function;
-    if !(*internal).module.is_null() {
+    if php_zend_type_core::ptr_is_present((*internal).module.is_null()) {
         reflection_extension_factory(return_value, (*(*internal).module).name);
     } else {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -8693,8 +8693,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getExtensionName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -8712,7 +8712,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getExtensionName(
         return;
     }
     internal = fptr as *mut zend_internal_function;
-    if !(*internal).module.is_null() {
+    if php_zend_type_core::ptr_is_present((*internal).module.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*(*internal).module).name;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -8745,7 +8745,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator___construct(
     {
         return;
     }
-    if !(*intern).ce.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
         zval_ptr_dtor(&raw mut (*intern).obj);
     }
     (*intern).ref_type = REF_TYPE_GENERATOR;
@@ -8782,7 +8782,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getTrace(
     {
         return;
     }
-    if ex.is_null() {
+    if php_zend_type_core::ptr_is_absent(ex.is_null()) {
         zend_throw_exception(
             reflection_exception_ptr,
             b"Cannot fetch information from a closed Generator\0" as *const u8
@@ -8831,7 +8831,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getExecutingLine(
         zend_wrong_parameters_none_error();
         return;
     }
-    if ex.is_null() {
+    if php_zend_type_core::ptr_is_absent(ex.is_null()) {
         zend_throw_exception(
             reflection_exception_ptr,
             b"Cannot fetch information from a closed Generator\0" as *const u8
@@ -8862,7 +8862,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getExecutingFile(
         zend_wrong_parameters_none_error();
         return;
     }
-    if ex.is_null() {
+    if php_zend_type_core::ptr_is_absent(ex.is_null()) {
         zend_throw_exception(
             reflection_exception_ptr,
             b"Cannot fetch information from a closed Generator\0" as *const u8
@@ -8911,7 +8911,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getFunction(
             as *mut zend_object as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
         reflection_function_factory(func, &raw mut closure, return_value);
-    } else if !(*func).op_array.scope.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*func).op_array.scope.is_null()) {
         reflection_method_factory(
             (*func).op_array.scope,
             func,
@@ -8940,7 +8940,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getThis(
         zend_wrong_parameters_none_error();
         return;
     }
-    if ex.is_null() {
+    if php_zend_type_core::ptr_is_absent(ex.is_null()) {
         zend_throw_exception(
             reflection_exception_ptr,
             b"Cannot fetch information from a closed Generator\0" as *const u8
@@ -8980,7 +8980,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_getExecutingGenerator(
         zend_wrong_parameters_none_error();
         return;
     }
-    if ex.is_null() {
+    if php_zend_type_core::ptr_is_absent(ex.is_null()) {
         zend_throw_exception(
             reflection_exception_ptr,
             b"Cannot fetch information from a closed Generator\0" as *const u8
@@ -9014,7 +9014,7 @@ pub unsafe extern "C" fn zim_ReflectionGenerator_isClosed(
         zend_wrong_parameters_none_error();
         return;
     }
-    (*return_value).u1.type_info = (if ex.is_null() { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_absent(ex.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionParameter___toString(
@@ -9035,8 +9035,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9082,8 +9082,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9133,8 +9133,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDeclaringFunction(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9185,8 +9185,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDeclaringClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9219,8 +9219,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9247,7 +9247,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getClass(
             ) == 0
         {
             ce = (*(*param).fptr).common.scope;
-            if ce.is_null() {
+            if php_zend_type_core::ptr_is_absent(ce.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     0 as zend_long,
@@ -9268,7 +9268,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getClass(
             ) == 0
         {
             ce = (*(*param).fptr).common.scope;
-            if ce.is_null() {
+            if php_zend_type_core::ptr_is_absent(ce.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     0 as zend_long,
@@ -9277,7 +9277,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getClass(
                 );
                 return;
             }
-            if (*ce).c2rust_unnamed.parent.is_null() {
+            if php_zend_type_core::ptr_is_absent((*ce).c2rust_unnamed.parent.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     0 as zend_long,
@@ -9289,7 +9289,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getClass(
             ce = (*ce).c2rust_unnamed.parent;
         } else {
             ce = zend_lookup_class(class_name);
-            if ce.is_null() {
+            if php_zend_type_core::ptr_is_absent(ce.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     0 as zend_long,
@@ -9317,8 +9317,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_hasType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9355,8 +9355,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9395,8 +9395,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isArray(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9440,8 +9440,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isCallable(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9479,8 +9479,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_allowsNull(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9518,8 +9518,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isPassedByReference(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9557,8 +9557,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_canBePassedByValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9588,8 +9588,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getAttributes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9633,8 +9633,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getPosition(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9666,8 +9666,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isOptional(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9701,8 +9701,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isDefaultValueAvailable(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9731,7 +9731,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isDefaultValueAvailable(
     } else {
         let mut default_value: *mut zval =
             get_default_from_recv((*param).fptr as *mut zend_op_array, (*param).offset);
-        (*return_value).u1.type_info = (if !default_value.is_null() {
+        (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present(default_value.is_null()) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -9754,8 +9754,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDefaultValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9798,8 +9798,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isDefaultValueConstant(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9861,8 +9861,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_getDefaultValueConstantName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9958,8 +9958,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isVariadic(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -9997,8 +9997,8 @@ pub unsafe extern "C" fn zim_ReflectionParameter_isPromoted(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10036,8 +10036,8 @@ pub unsafe extern "C" fn zim_ReflectionType_allowsNull(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10095,8 +10095,8 @@ pub unsafe extern "C" fn zim_ReflectionType___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10134,8 +10134,8 @@ pub unsafe extern "C" fn zim_ReflectionNamedType_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10185,8 +10185,8 @@ pub unsafe extern "C" fn zim_ReflectionNamedType_isBuiltin(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10206,7 +10206,7 @@ pub unsafe extern "C" fn zim_ReflectionNamedType_isBuiltin(
     (*return_value).u1.type_info = (if (*param).type_0.type_mask
         & ((1 as uint32_t) << 25 as ::core::ffi::c_int).wrapping_sub(1 as uint32_t)
         != 0 as uint32_t
-        && (*param).type_0.ptr.is_null()
+        && php_zend_type_core::ptr_is_absent((*param).type_0.ptr.is_null())
         && (*param).type_0.type_mask
             & ((1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int) as uint32_t
             == 0
@@ -10261,8 +10261,8 @@ pub unsafe extern "C" fn zim_ReflectionUnionType_getTypes(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10363,8 +10363,8 @@ pub unsafe extern "C" fn zim_ReflectionIntersectionType_getTypes(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10432,8 +10432,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10481,8 +10481,8 @@ unsafe extern "C" fn reflection_method_invoke(
     let mut argc: uint32_t = 0 as uint32_t;
     let mut obj_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10613,7 +10613,7 @@ unsafe extern "C" fn reflection_method_invoke(
         object = ::core::ptr::null_mut::<zval>();
         obj_ce = (*mptr).common.scope;
     } else {
-        if object.is_null() {
+        if php_zend_type_core::ptr_is_absent(object.is_null()) {
             zend_throw_exception_ex(
                 reflection_exception_ptr,
                 0 as zend_long,
@@ -10641,7 +10641,7 @@ unsafe extern "C" fn reflection_method_invoke(
     callback = _copy_function(mptr);
     zend_call_known_function(
         callback,
-        if !object.is_null() {
+        if php_zend_type_core::ptr_is_present(object.is_null()) {
             (*object).value.obj as *mut zend_object
         } else {
             ::core::ptr::null_mut::<zend_object>()
@@ -10653,7 +10653,7 @@ unsafe extern "C" fn reflection_method_invoke(
         named_params,
     );
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF
-        && executor_globals.exception.is_null()
+        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         zend_throw_exception_ex(
             reflection_exception_ptr,
@@ -10766,8 +10766,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_inNamespace(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10792,7 +10792,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_inNamespace(
         '\\' as i32,
         (*name).len,
     ) as *const ::core::ffi::c_char;
-    (*return_value).u1.type_info = (if !backslash.is_null() {
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -10813,8 +10813,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNamespaceName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10842,7 +10842,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getNamespaceName(
         '\\' as i32,
         (*name).len,
     ) as *const ::core::ffi::c_char;
-    if !backslash.is_null() {
+    if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut __z_0: *mut zval = return_value;
         let mut __s_0: *mut zend_string = zend_string_init(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -10874,8 +10874,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getShortName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10897,7 +10897,7 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getShortName(
             '\\' as i32,
             (*name).len,
         ) as *const ::core::ffi::c_char;
-        if !backslash.is_null() {
+        if php_zend_type_core::ptr_is_present(backslash.is_null()) {
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
                 backslash.offset(1 as ::core::ffi::c_int as isize),
@@ -10938,8 +10938,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_hasReturnType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -10985,8 +10985,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getReturnType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11037,8 +11037,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_hasTentativeReturnType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11084,8 +11084,8 @@ pub unsafe extern "C" fn zim_ReflectionFunctionAbstract_getTentativeReturnType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11136,8 +11136,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_isConstructor(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11176,8 +11176,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_isDestructor(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11222,8 +11222,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getModifiers(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11255,8 +11255,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getDeclaringClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11286,8 +11286,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_hasPrototype(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11300,7 +11300,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_hasPrototype(
         return;
     }
     mptr = (*intern).ptr as *mut zend_function;
-    (*return_value).u1.type_info = (if !(*mptr).common.prototype.is_null() {
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*mptr).common.prototype.is_null()) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -11321,8 +11321,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getPrototype(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11335,7 +11335,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getPrototype(
         return;
     }
     mptr = (*intern).ptr as *mut zend_function;
-    if (*mptr).common.prototype.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mptr).common.prototype.is_null()) {
         zend_throw_exception_ex(
             reflection_exception_ptr,
             0 as zend_long,
@@ -11480,11 +11480,11 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___construct(
         }
         return;
     }
-    if !classname_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(classname_obj.is_null()) {
         ce = (*classname_obj).ce as *mut zend_class_entry;
     } else {
         ce = zend_lookup_class(classname_str);
-        if ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             let mut format: *const ::core::ffi::c_char =
                 b"Class \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
             zend_throw_exception_ex(
@@ -11502,7 +11502,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___construct(
         zend_class_constants_table(ce),
         constname as *mut zend_string,
     ) as *mut zend_class_constant;
-    if constant.is_null() {
+    if php_zend_type_core::ptr_is_absent(constant.is_null()) {
         let mut format_0: *const ::core::ffi::c_char =
             b"Constant %S::%S does not exist\0" as *const u8 as *const ::core::ffi::c_char;
         zend_throw_exception_ex(
@@ -11514,7 +11514,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___construct(
         );
         return;
     }
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         zval_ptr_dtor(reflection_prop_name(object) as *mut zval);
         zval_ptr_dtor(reflection_prop_class(object) as *mut zval);
     }
@@ -11559,8 +11559,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11661,8 +11661,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11696,8 +11696,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_hasType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11734,8 +11734,8 @@ unsafe extern "C" fn _class_constant_check_flag(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11798,8 +11798,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getModifiers(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11831,8 +11831,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11896,8 +11896,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getDeclaringClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11927,8 +11927,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getDocComment(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11941,7 +11941,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getDocComment(
         return;
     }
     ref_0 = (*intern).ptr as *mut zend_class_constant;
-    if !(*ref_0).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ref_0).doc_comment.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*ref_0).doc_comment as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -11963,8 +11963,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getAttributes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -11999,8 +11999,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_isEnumCase(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12037,8 +12037,8 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_isDeprecated(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12221,7 +12221,7 @@ unsafe extern "C" fn reflection_class_object_ctor(
     }
     object = &raw mut (*execute_data).This as *mut zval;
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
-    if !arg_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_obj.is_null()) {
         let mut __z_1: *mut zval = reflection_prop_name(object);
         let mut __s: *mut zend_string = (*(*arg_obj).ce).name;
         (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -12242,8 +12242,8 @@ unsafe extern "C" fn reflection_class_object_ctor(
         }
     } else {
         ce = zend_lookup_class(arg_class);
-        if ce.is_null() {
-            if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 let mut format: *const ::core::ffi::c_char =
                     b"Class \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
                 zend_throw_exception_ex(
@@ -12313,7 +12313,7 @@ unsafe extern "C" fn add_class_vars(
                     (*prop_info).flags & ZEND_ACC_STATIC as uint32_t != 0 as uint32_t;
                 if !(statics as ::core::ffi::c_int != is_static as ::core::ffi::c_int) {
                     prop = property_get_default(prop_info);
-                    if !(prop.is_null() || zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF) {
+                    if !(php_zend_type_core::ptr_is_absent(prop.is_null()) || zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF) {
                         if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -12385,8 +12385,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticProperties(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12515,8 +12515,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12539,7 +12539,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
     executor_globals.fake_scope = ce;
     prop = zend_std_get_static_property(ce, name, BP_VAR_IS) as *mut zval;
     executor_globals.fake_scope = old_scope;
-    if !prop.is_null() && !(zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF) {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) && !(zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF) {
         let mut _z3: *mut zval = prop;
         if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
@@ -12562,7 +12562,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
         (*_z1).u1.type_info = _t;
         return;
     }
-    if !def_value.is_null() {
+    if php_zend_type_core::ptr_is_present(def_value.is_null()) {
         let mut _z1_0: *mut zval = return_value;
         let mut _z2_0: *const zval = def_value;
         let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -12574,7 +12574,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
         }
         return;
     }
-    if !prop.is_null() {
+    if php_zend_type_core::ptr_is_present(prop.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Typed property %s::$%s must not be accessed before initialization\0" as *const u8
@@ -12634,7 +12634,7 @@ unsafe extern "C" fn zend_copy_to_variable(
             zval_addref_p(variable_ptr as *mut zval);
         }
     } else if value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-        && !ref_0.is_null()
+        && php_zend_type_core::ptr_is_present(ref_0.is_null())
     {
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
             _efree(ref_0 as *mut ::core::ffi::c_void);
@@ -12695,8 +12695,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_setStaticPropertyValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12720,7 +12720,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_setStaticPropertyValue(
     variable_ptr =
         zend_std_get_static_property_with_info(ce, name, BP_VAR_W, &raw mut prop_info) as *mut zval;
     executor_globals.fake_scope = old_scope;
-    if variable_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
         zend_clear_exception();
         let mut format: *const ::core::ffi::c_char = b"Class %S does not have a property named %S\0"
             as *const u8
@@ -12773,8 +12773,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getDefaultProperties(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12827,8 +12827,8 @@ pub unsafe extern "C" fn zim_ReflectionClass___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12872,8 +12872,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12911,8 +12911,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isInternal(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12947,8 +12947,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUserDefined(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -12983,8 +12983,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isAnonymous(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13021,8 +13021,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getFileName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13064,8 +13064,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStartLine(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13101,8 +13101,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getEndLine(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13138,8 +13138,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getDocComment(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13152,7 +13152,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getDocComment(
         return;
     }
     ce = (*intern).ptr as *mut zend_class_entry;
-    if !(*ce).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*ce).doc_comment;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -13174,8 +13174,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getAttributes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13217,8 +13217,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstructor(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13231,7 +13231,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstructor(
         return;
     }
     ce = (*intern).ptr as *mut zend_class_entry;
-    if !(*ce).constructor.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         reflection_method_factory(
             ce,
             (*ce).constructor,
@@ -13262,8 +13262,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_hasMethod(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13314,8 +13314,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethod(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13333,7 +13333,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethod(
         && is_closure_invoke(ce, lc_name) as ::core::ffi::c_int != 0
         && {
             mptr = zend_get_closure_invoke_method((*intern).obj.value.obj as *mut zend_object);
-            !mptr.is_null()
+            php_zend_type_core::ptr_is_present(mptr.is_null())
         }
     {
         reflection_method_factory(ce, mptr, ::core::ptr::null_mut::<zval>(), return_value);
@@ -13343,7 +13343,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethod(
             == SUCCESS as ::core::ffi::c_int
         && {
             mptr = zend_get_closure_invoke_method(obj_tmp.value.obj as *mut zend_object);
-            !mptr.is_null()
+            php_zend_type_core::ptr_is_present(mptr.is_null())
         }
     {
         reflection_method_factory(ce, mptr, ::core::ptr::null_mut::<zval>(), return_value);
@@ -13351,7 +13351,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethod(
     } else {
         mptr = zend_hash_find_ptr(&raw mut (*ce).function_table, lc_name as *mut zend_string)
             as *mut zend_function;
-        if !mptr.is_null() {
+        if php_zend_type_core::ptr_is_present(mptr.is_null()) {
             reflection_method_factory(ce, mptr, ::core::ptr::null_mut::<zval>(), return_value);
         } else {
             let mut format: *const ::core::ffi::c_char =
@@ -13407,8 +13407,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_hasProperty(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13423,7 +13423,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_hasProperty(
     ce = (*intern).ptr as *mut zend_class_entry;
     property_info = zend_hash_find_ptr(&raw mut (*ce).properties_info, name as *mut zend_string)
         as *mut zend_property_info;
-    if !property_info.is_null()
+    if php_zend_type_core::ptr_is_present(property_info.is_null())
         && ((*property_info).flags & ZEND_ACC_PRIVATE as uint32_t == 0 || (*property_info).ce == ce)
     {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -13471,8 +13471,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -13487,7 +13487,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
     ce = (*intern).ptr as *mut zend_class_entry;
     property_info = zend_hash_find_ptr(&raw mut (*ce).properties_info, name as *mut zend_string)
         as *mut zend_property_info;
-    if !property_info.is_null()
+    if php_zend_type_core::ptr_is_present(property_info.is_null())
         && ((*property_info).flags & ZEND_ACC_PRIVATE as uint32_t == 0 || (*property_info).ce == ce)
     {
         reflection_property_factory(ce, name, property_info, return_value);
@@ -13519,7 +13519,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
         2 as size_t,
         (&raw mut (*name).val as *mut ::core::ffi::c_char).offset((*name).len as isize),
     );
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         fully_qualified = true_0 != 0;
         classname_len = tmp.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
@@ -13533,8 +13533,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
             .wrapping_sub(classname_len.wrapping_add(2 as size_t));
         str_name = tmp.offset(2 as ::core::ffi::c_int as isize);
         ce2 = zend_lookup_class(classname);
-        if ce2.is_null() {
-            if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce2.is_null()) {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     -(1 as ::core::ffi::c_int) as zend_long,
@@ -13883,7 +13883,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
         property_info =
             zend_hash_str_find_ptr(&raw mut (*ce).properties_info, str_name, str_name_len)
                 as *mut zend_property_info;
-        if !property_info.is_null()
+        if php_zend_type_core::ptr_is_present(property_info.is_null())
             && ((*property_info).flags & ZEND_ACC_PRIVATE as uint32_t == 0
                 || (*property_info).ce == ce)
         {
@@ -14265,7 +14265,7 @@ unsafe extern "C" fn _adddynproperty(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         return;
     }
     if zval_get_type(ptr) as ::core::ffi::c_int == IS_INDIRECT {
@@ -14304,8 +14304,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperties(
         filter = (ZEND_ACC_PPP_MASK | ZEND_ACC_STATIC) as zend_long;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14431,8 +14431,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_hasConstant(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14483,8 +14483,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstants(
         filter = ZEND_ACC_PPP_MASK as zend_long;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14594,8 +14594,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getReflectionConstants(
         filter = ZEND_ACC_PPP_MASK as zend_long;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14677,8 +14677,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstant(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14725,7 +14725,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstant(
         _p = _p.offset(1);
     }
     c = zend_hash_find_ptr(constants_table, name as *mut zend_string) as *mut zend_class_constant;
-    if c.is_null() {
+    if php_zend_type_core::ptr_is_absent(c.is_null()) {
         zend_error(
             E_DEPRECATED,
             b"ReflectionClass::getConstant() for a non-existent constant is deprecated, use ReflectionClass::hasConstant() to check if the constant exists\0"
@@ -14764,8 +14764,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getReflectionConstant(
     let mut constant: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14789,7 +14789,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getReflectionConstant(
     }
     constant = zend_hash_find_ptr(zend_class_constants_table(ce), name as *mut zend_string)
         as *mut zend_class_constant;
-    if constant.is_null() {
+    if php_zend_type_core::ptr_is_absent(constant.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -14810,8 +14810,8 @@ unsafe extern "C" fn _class_check_flag(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14845,8 +14845,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isInstantiable(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14870,7 +14870,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isInstantiable(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*ce).constructor.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ce).constructor.is_null()) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
@@ -14903,8 +14903,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isCloneable(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -14928,7 +14928,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isCloneable(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !(*ce).clone.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).clone.is_null()) {
         (*return_value).u1.type_info = (if (*(*ce).clone).common.fn_flags
             & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -15026,8 +15026,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getModifiers(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15062,8 +15062,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isInstance(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15092,8 +15092,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstance(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut constructor: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15120,7 +15120,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstance(
         (*return_value).value.obj as *mut zend_object
     );
     executor_globals.fake_scope = old_scope;
-    if !constructor.is_null() {
+    if php_zend_type_core::ptr_is_present(constructor.is_null()) {
         let mut params: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut num_args: ::core::ffi::c_int = 0;
         let mut named_params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -15199,7 +15199,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstance(
             params as *mut zval,
             named_params,
         );
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_object_store_ctor_failed((*return_value).value.obj as *mut zend_object);
         }
     } else if (*execute_data).This.u2.num_args != 0 {
@@ -15220,8 +15220,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceWithoutConstructor(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15267,8 +15267,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
     let mut args: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut constructor: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15290,7 +15290,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
     {
         return;
     }
-    if !args.is_null() {
+    if php_zend_type_core::ptr_is_present(args.is_null()) {
         argc = zend_hash_num_elements(args) as ::core::ffi::c_int;
     }
     if (object_init_ex(return_value as *mut zval, ce) as ::core::ffi::c_int
@@ -15307,7 +15307,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
         (*return_value).value.obj as *mut zend_object
     );
     executor_globals.fake_scope = old_scope;
-    if !constructor.is_null() {
+    if php_zend_type_core::ptr_is_present(constructor.is_null()) {
         if (*constructor).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0 {
             zend_throw_exception_ex(
                 reflection_exception_ptr,
@@ -15330,7 +15330,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
             ::core::ptr::null_mut::<zval>(),
             args,
         );
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_object_store_ctor_failed((*return_value).value.obj as *mut zend_object);
         }
     } else if argc != 0 {
@@ -15375,8 +15375,8 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
     };
     let mut options: zend_long = 0 as zend_long;
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15434,7 +15434,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if !ce.is_null() {
+                        if php_zend_type_core::ptr_is_present(ce.is_null()) {
                             _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
                             _error_code = if 0 as ::core::ffi::c_int != 0 {
                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15476,7 +15476,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                                     as ::core::ffi::c_long
                                     != 0
                                 {
-                                    if _error.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                         } else {
@@ -15604,7 +15604,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                     ) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if _error_0.is_null() {
+                        if php_zend_type_core::ptr_is_absent(_error_0.is_null()) {
                             _expected_type_0 = (if 0 as ::core::ffi::c_int != 0 {
                                 Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                             } else {
@@ -15709,7 +15709,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
     } else {
         obj = ::core::ptr::null_mut::<zend_object>();
     }
-    if fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(fcc.function_handler.is_null()) {
         zend_is_callable_ex(
             &raw mut fci.function_name,
             ::core::ptr::null_mut::<zend_object>(),
@@ -15726,7 +15726,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
         &raw mut fcc,
         (strategy as zend_long | options) as zend_lazy_object_flags_t,
     );
-    if obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(obj.is_null()) {
         zend_release_fcall_info_cache(&raw mut fcc);
         return;
     }
@@ -15794,8 +15794,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUninitializedLazyObject(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15851,7 +15851,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUninitializedLazyObject(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15893,8 +15893,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_initializeLazyObject(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -15950,7 +15950,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_initializeLazyObject(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16000,8 +16000,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_markLazyObjectAsInitialized(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16057,7 +16057,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_markLazyObjectAsInitialized(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16107,8 +16107,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16164,7 +16164,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16249,8 +16249,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getInterfaces(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16318,8 +16318,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getInterfaceNames(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16377,8 +16377,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraits(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16447,8 +16447,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraitNames(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16504,8 +16504,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraitAliases(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16518,7 +16518,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraitAliases(
         return;
     }
     ce = (*intern).ptr as *mut zend_class_entry;
-    if !(*ce).trait_aliases.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).trait_aliases.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -16538,7 +16538,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getTraitAliases(
                 &raw mut (**(*ce).trait_aliases.offset(i as isize)).trait_method;
             if !(**(*ce).trait_aliases.offset(i as isize)).alias.is_null() {
                 let mut class_name: *mut zend_string = (*cur_ref).class_name;
-                if class_name.is_null() {
+                if php_zend_type_core::ptr_is_absent(class_name.is_null()) {
                     let mut j: uint32_t = 0 as uint32_t;
                     let mut lcname: *mut zend_string = zend_string_tolower((*cur_ref).method_name);
                     j = 0 as uint32_t;
@@ -16609,8 +16609,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getParentClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16623,7 +16623,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getParentClass(
         return;
     }
     ce = (*intern).ptr as *mut zend_class_entry;
-    if !(*ce).c2rust_unnamed.parent.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
         zend_reflection_class_factory((*ce).c2rust_unnamed.parent, return_value);
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -16690,7 +16690,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isSubclassOf(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !reflection_class_ptr.is_null() {
+                    if php_zend_type_core::ptr_is_present(reflection_class_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_class_ptr).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -16716,9 +16716,9 @@ pub unsafe extern "C" fn zim_ReflectionClass_isSubclassOf(
         }
         return;
     }
-    if !class_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(class_obj.is_null()) {
         argument = reflection_object_from_obj(class_obj);
-        if (*argument).ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent((*argument).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Internal error: Failed to retrieve the argument's reflection object\0"
@@ -16729,7 +16729,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isSubclassOf(
         class_ce = (*argument).ptr as *mut zend_class_entry;
     } else {
         class_ce = zend_lookup_class(class_str);
-        if class_ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(class_ce.is_null()) {
             let mut format: *const ::core::ffi::c_char =
                 b"Class \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
             zend_throw_exception_ex(reflection_exception_ptr, 0 as zend_long, format, class_str);
@@ -16737,8 +16737,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isSubclassOf(
         }
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16818,7 +16818,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !reflection_class_ptr.is_null() {
+                    if php_zend_type_core::ptr_is_present(reflection_class_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_class_ptr).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -16844,9 +16844,9 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
         }
         return;
     }
-    if !interface_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(interface_obj.is_null()) {
         argument = reflection_object_from_obj(interface_obj);
-        if (*argument).ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent((*argument).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Internal error: Failed to retrieve the argument's reflection object\0"
@@ -16857,7 +16857,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
         interface_ce = (*argument).ptr as *mut zend_class_entry;
     } else {
         interface_ce = zend_lookup_class(interface_str);
-        if interface_ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(interface_ce.is_null()) {
             let mut format: *const ::core::ffi::c_char =
                 b"Interface \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
             zend_throw_exception_ex(
@@ -16879,8 +16879,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16915,8 +16915,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_isIterable(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16971,8 +16971,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getExtension(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -16986,7 +16986,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getExtension(
     }
     ce = (*intern).ptr as *mut zend_class_entry;
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-        && !(*ce).info.internal.module.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).info.internal.module.is_null())
     {
         reflection_extension_factory(return_value, (*(*ce).info.internal.module).name);
     }
@@ -17006,8 +17006,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getExtensionName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17021,7 +17021,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getExtensionName(
     }
     ce = (*intern).ptr as *mut zend_class_entry;
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-        && !(*ce).info.internal.module.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).info.internal.module.is_null())
     {
         let mut _s: *const ::core::ffi::c_char = (*(*ce).info.internal.module).name;
         let mut __z: *mut zval = return_value;
@@ -17050,8 +17050,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_inNamespace(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17070,7 +17070,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_inNamespace(
         '\\' as i32,
         (*name).len,
     ) as *const ::core::ffi::c_char;
-    (*return_value).u1.type_info = (if !backslash.is_null() {
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -17091,8 +17091,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getNamespaceName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17111,7 +17111,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getNamespaceName(
         '\\' as i32,
         (*name).len,
     ) as *const ::core::ffi::c_char;
-    if !backslash.is_null() {
+    if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -17143,8 +17143,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getShortName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17163,7 +17163,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getShortName(
         '\\' as i32,
         (*name).len,
     ) as *const ::core::ffi::c_char;
-    if !backslash.is_null() {
+    if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             backslash.offset(1 as ::core::ffi::c_int as isize),
@@ -17311,11 +17311,11 @@ pub unsafe extern "C" fn zim_ReflectionProperty___construct(
     }
     object = &raw mut (*execute_data).This as *mut zval;
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
-    if !classname_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(classname_obj.is_null()) {
         ce = (*classname_obj).ce as *mut zend_class_entry;
     } else {
         ce = zend_lookup_class(classname_str);
-        if ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             let mut format: *const ::core::ffi::c_char =
                 b"Class \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
             zend_throw_exception_ex(
@@ -17329,10 +17329,10 @@ pub unsafe extern "C" fn zim_ReflectionProperty___construct(
     }
     property_info = zend_hash_find_ptr(&raw mut (*ce).properties_info, name as *mut zend_string)
         as *mut zend_property_info;
-    if property_info.is_null()
+    if php_zend_type_core::ptr_is_absent(property_info.is_null())
         || (*property_info).flags & ZEND_ACC_PRIVATE as uint32_t != 0 && (*property_info).ce != ce
     {
-        if property_info.is_null() && !classname_obj.is_null() {
+        if php_zend_type_core::ptr_is_absent(property_info.is_null()) && php_zend_type_core::ptr_is_present(classname_obj.is_null()) {
             if zend_hash_exists(
                 (*(*classname_obj).handlers)
                     .get_properties
@@ -17387,7 +17387,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty___construct(
             (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
         }
     }
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         reflection_free_property_reference((*intern).ptr as *mut property_reference);
     }
     reference = (if 0 != 0 {
@@ -17494,8 +17494,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17539,8 +17539,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17578,8 +17578,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getMangledName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17592,7 +17592,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getMangledName(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    if (*ref_0).prop.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*ref_0).unmangled_name;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -17629,8 +17629,8 @@ unsafe extern "C" fn _property_check_flag(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17727,8 +17727,8 @@ unsafe extern "C" fn _property_check_dynamic(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17741,7 +17741,7 @@ unsafe extern "C" fn _property_check_dynamic(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    let mut is_dynamic: bool = (*ref_0).prop.is_null();
+    let mut is_dynamic: bool = php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null());
     (*return_value).u1.type_info = (if if dynamic_true as ::core::ffi::c_int != 0 {
         is_dynamic as ::core::ffi::c_int
     } else {
@@ -17796,8 +17796,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getModifiers(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17888,8 +17888,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -17908,7 +17908,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
             (*ref_0).unmangled_name,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zval;
-        if !member_p.is_null() {
+        if php_zend_type_core::ptr_is_present(member_p.is_null()) {
             let mut _z3: *mut zval = member_p;
             if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
                 if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
@@ -17937,7 +17937,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        if object.is_null() {
+        if php_zend_type_core::ptr_is_absent(object.is_null()) {
             zend_argument_type_error(
                 1 as uint32_t,
                 b"must be provided for instance properties\0" as *const u8
@@ -17947,7 +17947,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
         }
         if !instanceof_function(
             (*(*object).value.obj).ce,
-            if !(*ref_0).prop.is_null() {
+            if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
                 (*(*ref_0).prop).ce
             } else {
                 (*intern).ce
@@ -18062,8 +18062,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -18106,7 +18106,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
                     &raw mut (*method_name).val as *mut ::core::ffi::c_char,
                 );
                 zend_string_release(method_name as *mut zend_string);
-                if !executor_globals.exception.is_null() as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -18122,7 +18122,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
                 &raw mut (*method_name_0).val as *mut ::core::ffi::c_char,
             );
             zend_string_release(method_name_0 as *mut zend_string);
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 return;
@@ -18246,7 +18246,7 @@ unsafe extern "C" fn reflection_property_get_effective_prop(
 ) -> *mut zend_property_info {
     let mut prop: *mut zend_property_info = (*ref_0).prop;
     if scope != (*object).ce
-        && !(!prop.is_null() && (*prop).flags & ZEND_ACC_PRIVATE as uint32_t != 0)
+        && !(php_zend_type_core::ptr_is_present(prop.is_null()) && (*prop).flags & ZEND_ACC_PRIVATE as uint32_t != 0)
     {
         prop = zend_hash_find_ptr(
             &raw mut (*(*object).ce).properties_info,
@@ -18327,8 +18327,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -18395,7 +18395,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
         (*intern).ce,
         (*object).value.obj as *mut zend_object,
     );
-    if (!prop.is_null()
+    if (php_zend_type_core::ptr_is_present(prop.is_null())
         && (*prop).flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t != 0)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -18408,8 +18408,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
         );
         return;
     }
-    if prop.is_null()
-        || (*prop).hooks.is_null()
+    if php_zend_type_core::ptr_is_absent(prop.is_null())
+        || php_zend_type_core::ptr_is_absent((*prop).hooks.is_null())
         || (*(*prop)
             .hooks
             .offset(ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize))
@@ -18487,8 +18487,8 @@ unsafe extern "C" fn reflection_property_set_raw_value(
     mut object: *mut zend_object,
     mut value: *mut zval,
 ) {
-    if prop.is_null()
-        || (*prop).hooks.is_null()
+    if php_zend_type_core::ptr_is_absent(prop.is_null())
+        || php_zend_type_core::ptr_is_absent((*prop).hooks.is_null())
         || (*(*prop)
             .hooks
             .offset(ZEND_PROPERTY_HOOK_SET as ::core::ffi::c_int as isize))
@@ -18526,8 +18526,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValue(
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -18631,7 +18631,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValue(
         (*intern).ce,
         (*object).value.obj as *mut zend_object,
     );
-    if (!prop.is_null()
+    if (php_zend_type_core::ptr_is_present(prop.is_null())
         && (*prop).flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t != 0)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -18660,7 +18660,7 @@ unsafe extern "C" fn reflection_property_check_lazy_compatible(
     mut object: *mut zend_object,
     mut method: *const ::core::ffi::c_char,
 ) -> zend_result {
-    if prop.is_null() {
+    if php_zend_type_core::ptr_is_absent(prop.is_null()) {
         let mut format: *const ::core::ffi::c_char = b"Can not use %s on dynamic property %S::$%S\0"
             as *const u8
             as *const ::core::ffi::c_char;
@@ -18733,8 +18733,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -18794,7 +18794,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !(*intern).ce.is_null() {
+                    if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
                         _error = &raw mut (*(*(*intern).ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -18872,7 +18872,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
         object,
         value,
     );
-    if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         && prop_was_lazy as ::core::ffi::c_int != 0
         && zval_get_type(var_ptr) as ::core::ffi::c_int == IS_UNDEF
         && zend_object_is_lazy(object) as ::core::ffi::c_int != 0
@@ -18899,8 +18899,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -18960,7 +18960,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !(*intern).ce.is_null() {
+                    if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
                         _error = &raw mut (*(*(*intern).ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -19047,8 +19047,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19108,7 +19108,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !(*intern).ce.is_null() {
+                    if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
                         _error = &raw mut (*(*(*intern).ce).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -19140,7 +19140,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
     }
     let mut prop: *const zend_property_info =
         reflection_property_get_effective_prop(ref_0, (*intern).ce, object);
-    if prop.is_null() || (*prop).flags & (ZEND_ACC_STATIC | ZEND_ACC_VIRTUAL) as uint32_t != 0 {
+    if php_zend_type_core::ptr_is_absent(prop.is_null()) || (*prop).flags & (ZEND_ACC_STATIC | ZEND_ACC_VIRTUAL) as uint32_t != 0 {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -19230,8 +19230,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19250,7 +19250,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
             (*ref_0).unmangled_name,
             1 as ::core::ffi::c_int != 0,
         ) as *mut zval;
-        if !member_p.is_null() {
+        if php_zend_type_core::ptr_is_present(member_p.is_null()) {
             (*return_value).u1.type_info =
                 (if !(zval_get_type(member_p) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) {
                     IS_TRUE
@@ -19263,7 +19263,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
         return;
     } else {
         let mut retval: ::core::ffi::c_int = 0;
-        if object.is_null() {
+        if php_zend_type_core::ptr_is_absent(object.is_null()) {
             zend_argument_type_error(
                 1 as uint32_t,
                 b"must be provided for instance properties\0" as *const u8
@@ -19273,7 +19273,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
         }
         if !instanceof_function(
             (*(*object).value.obj).ce,
-            if !(*ref_0).prop.is_null() {
+            if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
                 (*(*ref_0).prop).ce
             } else {
                 (*intern).ce
@@ -19346,8 +19346,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDeclaringClass(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19360,7 +19360,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDeclaringClass(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    ce = if !(*ref_0).prop.is_null() {
+    ce = if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
         (*(*ref_0).prop).ce
     } else {
         (*intern).ce
@@ -19382,8 +19382,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDocComment(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19396,7 +19396,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDocComment(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    if !(*ref_0).prop.is_null() && !(*(*ref_0).prop).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) && !(*(*ref_0).prop).doc_comment.is_null() {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*(*ref_0).prop).doc_comment as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -19418,8 +19418,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getAttributes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19432,7 +19432,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getAttributes(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    if (*ref_0).prop.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
@@ -19483,8 +19483,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19497,7 +19497,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getType(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    if (*ref_0).prop.is_null()
+    if php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null())
         || !((*(*ref_0).prop).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
     {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -19524,8 +19524,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getSettableType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19539,11 +19539,11 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getSettableType(
     }
     ref_0 = (*intern).ptr as *mut property_reference;
     let mut prop: *mut zend_property_info = (*ref_0).prop;
-    if (*ref_0).prop.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    if !(*prop).hooks.is_null()
+    if php_zend_type_core::ptr_is_present((*prop).hooks.is_null())
         && (*prop).flags & ZEND_ACC_VIRTUAL as uint32_t != 0
         && (*(*prop)
             .hooks
@@ -19583,7 +19583,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getSettableType(
         reflection_type_factory(never_type, return_value, 1 as ::core::ffi::c_int != 0);
         return;
     }
-    if !(*prop).hooks.is_null()
+    if php_zend_type_core::ptr_is_present((*prop).hooks.is_null())
         && !(*(*prop)
             .hooks
             .offset(ZEND_PROPERTY_HOOK_SET as ::core::ffi::c_int as isize))
@@ -19632,8 +19632,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19646,7 +19646,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasType(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    (*return_value).u1.type_info = (if !(*ref_0).prop.is_null()
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null())
         && (*(*ref_0).prop).type_0.type_mask
             & ((1 as uint32_t) << 25 as ::core::ffi::c_int).wrapping_sub(1 as uint32_t)
             != 0 as uint32_t
@@ -19673,8 +19673,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasDefaultValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19688,12 +19688,12 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasDefaultValue(
     }
     ref_0 = (*intern).ptr as *mut property_reference;
     prop_info = (*ref_0).prop;
-    if prop_info.is_null() {
+    if php_zend_type_core::ptr_is_absent(prop_info.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     prop = property_get_default(prop_info);
-    (*return_value).u1.type_info = (if !prop.is_null()
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present(prop.is_null())
         && !(zval_get_type(prop) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
     {
         IS_TRUE
@@ -19718,8 +19718,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDefaultValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19733,7 +19733,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDefaultValue(
     }
     ref_0 = (*intern).ptr as *mut property_reference;
     prop_info = (*ref_0).prop;
-    if prop_info.is_null() {
+    if php_zend_type_core::ptr_is_absent(prop_info.is_null()) {
         zend_error(
             E_DEPRECATED,
             b"ReflectionProperty::getDefaultValue() for a property without a default value is deprecated, use ReflectionProperty::hasDefaultValue() to check if the default value exists\0"
@@ -19742,7 +19742,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDefaultValue(
         return;
     }
     prop = property_get_default(prop_info);
-    if prop.is_null() || zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF {
+    if php_zend_type_core::ptr_is_absent(prop.is_null()) || zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF {
         zend_error(
             E_DEPRECATED,
             b"ReflectionProperty::getDefaultValue() for a property without a default value is deprecated, use ReflectionProperty::hasDefaultValue() to check if the default value exists\0"
@@ -19801,8 +19801,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHooks(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19815,7 +19815,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHooks(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    (*return_value).u1.type_info = (if !(*ref_0).prop.is_null() && !(*(*ref_0).prop).hooks.is_null()
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) && !(*(*ref_0).prop).hooks.is_null()
     {
         IS_TRUE
     } else {
@@ -19837,8 +19837,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHooks(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -19851,7 +19851,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHooks(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    if (*ref_0).prop.is_null() || (*(*ref_0).prop).hooks.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null()) || (*(*ref_0).prop).hooks.is_null() {
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
@@ -19975,7 +19975,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHook(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !reflection_property_hook_type_ptr.is_null() {
+                    if php_zend_type_core::ptr_is_present(reflection_property_hook_type_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_property_hook_type_ptr).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20002,8 +20002,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHook(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20026,7 +20026,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHook(
     } else {
         kind = ZEND_PROPERTY_HOOK_SET;
     }
-    (*return_value).u1.type_info = (if !(*ref_0).prop.is_null()
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null())
         && !(*(*ref_0).prop).hooks.is_null()
         && !(*(*(*ref_0).prop).hooks.offset(kind as isize)).is_null()
     {
@@ -20090,7 +20090,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !reflection_property_hook_type_ptr.is_null() {
+                    if php_zend_type_core::ptr_is_present(reflection_property_hook_type_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_property_hook_type_ptr).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -20117,8 +20117,8 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20131,7 +20131,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
         return;
     }
     ref_0 = (*intern).ptr as *mut property_reference;
-    if (*ref_0).prop.is_null() || (*(*ref_0).prop).hooks.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ref_0).prop.is_null()) || (*(*ref_0).prop).hooks.is_null() {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -20149,7 +20149,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
             .hooks
             .offset(ZEND_PROPERTY_HOOK_SET as ::core::ffi::c_int as isize);
     }
-    if hook.is_null() {
+    if php_zend_type_core::ptr_is_absent(hook.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -20278,7 +20278,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension___construct(
     );
     module = zend_hash_str_find_ptr(&raw mut module_registry, lcname, (*name_zstr).len)
         as *mut zend_module_entry;
-    if module.is_null() {
+    if php_zend_type_core::ptr_is_absent(module.is_null()) {
         if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             _efree(lcname as *mut ::core::ffi::c_void);
         }
@@ -20321,8 +20321,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20365,8 +20365,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20401,8 +20401,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getVersion(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20415,7 +20415,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getVersion(
         return;
     }
     module = (*intern).ptr as *mut zend_module_entry;
-    if (*module).version.is_null() {
+    if php_zend_type_core::ptr_is_absent((*module).version.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     } else {
@@ -20449,8 +20449,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getFunctions(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20528,8 +20528,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getConstants(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20622,7 +20622,7 @@ unsafe extern "C" fn _addinientry(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        if !(*ini_entry).value.is_null() {
+        if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
             let mut __z: *mut zval = &raw mut zv;
             let mut __s: *mut zend_string = (*ini_entry).value;
             (*__z).value.str_0 = __s as *mut zend_string;
@@ -20658,8 +20658,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getINIEntries(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20716,7 +20716,7 @@ unsafe extern "C" fn add_extension_class(
     mut add_reflection_class: bool,
 ) {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-        && !(*ce).info.internal.module.is_null()
+        && php_zend_type_core::ptr_is_present((*ce).info.internal.module.is_null())
         && strcasecmp((*(*ce).info.internal.module).name, (*module).name) == 0
     {
         let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -20769,8 +20769,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getClasses(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20837,8 +20837,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getClassNames(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20904,8 +20904,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getDependencies(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -20919,7 +20919,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getDependencies(
     }
     module = (*intern).ptr as *mut zend_module_entry;
     dep = (*module).deps as *const zend_module_dep;
-    if dep.is_null() {
+    if php_zend_type_core::ptr_is_absent(dep.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
@@ -20937,7 +20937,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getDependencies(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-    while !(*dep).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*dep).name.is_null()) {
         let mut relation: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut rel_type: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut len: size_t = 0 as size_t;
@@ -20975,10 +20975,10 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getDependencies(
                 ) as size_t as size_t;
             }
         }
-        if !(*dep).rel.is_null() {
+        if php_zend_type_core::ptr_is_present((*dep).rel.is_null()) {
             len = len.wrapping_add(strlen((*dep).rel).wrapping_add(1 as size_t));
         }
-        if !(*dep).version.is_null() {
+        if php_zend_type_core::ptr_is_present((*dep).version.is_null()) {
             len = len.wrapping_add(strlen((*dep).version).wrapping_add(1 as size_t));
         }
         relation = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
@@ -20987,22 +20987,22 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getDependencies(
             (*relation).len.wrapping_add(1 as size_t),
             b"%s%s%s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
             rel_type,
-            if !(*dep).rel.is_null() {
+            if php_zend_type_core::ptr_is_present((*dep).rel.is_null()) {
                 b" \0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !(*dep).rel.is_null() {
+            if php_zend_type_core::ptr_is_present((*dep).rel.is_null()) {
                 (*dep).rel
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !(*dep).version.is_null() {
+            if php_zend_type_core::ptr_is_present((*dep).version.is_null()) {
                 b" \0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !(*dep).version.is_null() {
+            if php_zend_type_core::ptr_is_present((*dep).version.is_null()) {
                 (*dep).version
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -21027,8 +21027,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_info(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21058,8 +21058,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_isPersistent(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21094,8 +21094,8 @@ pub unsafe extern "C" fn zim_ReflectionExtension_isTemporary(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21136,7 +21136,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension___construct(
     object = &raw mut (*execute_data).This as *mut zval;
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
     extension = zend_get_extension(&raw mut (*name_zstr).val as *mut ::core::ffi::c_char);
-    if extension.is_null() {
+    if php_zend_type_core::ptr_is_absent(extension.is_null()) {
         let mut format: *const ::core::ffi::c_char =
             b"Zend Extension \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
         zend_throw_exception_ex(reflection_exception_ptr, 0 as zend_long, format, name_zstr);
@@ -21171,8 +21171,8 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21215,8 +21215,8 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21251,8 +21251,8 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getVersion(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21265,7 +21265,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getVersion(
         return;
     }
     extension = (*intern).ptr as *mut zend_extension;
-    if !(*extension).version.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).version.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*extension).version;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -21296,8 +21296,8 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getAuthor(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21310,7 +21310,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getAuthor(
         return;
     }
     extension = (*intern).ptr as *mut zend_extension;
-    if !(*extension).author.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).author.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*extension).author;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -21341,8 +21341,8 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getURL(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21355,7 +21355,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getURL(
         return;
     }
     extension = (*intern).ptr as *mut zend_extension;
-    if !(*extension).URL.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).URL.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*extension).URL;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -21386,8 +21386,8 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getCopyright(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21400,7 +21400,7 @@ pub unsafe extern "C" fn zim_ReflectionZendExtension_getCopyright(
         return;
     }
     extension = (*intern).ptr as *mut zend_extension;
-    if !(*extension).copyright.is_null() {
+    if php_zend_type_core::ptr_is_present((*extension).copyright.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*extension).copyright;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -21546,12 +21546,12 @@ pub unsafe extern "C" fn zim_ReflectionReference_fromArrayElement(
         }
         return;
     }
-    if !string_key.is_null() {
+    if php_zend_type_core::ptr_is_present(string_key.is_null()) {
         item = zend_hash_find(ht, string_key as *mut zend_string) as *mut zval;
     } else {
         item = zend_hash_index_find(ht, int_key as zend_ulong) as *mut zval;
     }
-    if item.is_null() {
+    if php_zend_type_core::ptr_is_absent(item.is_null()) {
         zend_throw_exception(
             reflection_exception_ptr,
             b"Array key not found\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21679,8 +21679,8 @@ pub unsafe extern "C" fn zim_ReflectionAttribute___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21786,8 +21786,8 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21825,8 +21825,8 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_getTarget(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21858,8 +21858,8 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_isRepeated(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21901,8 +21901,8 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_getArguments(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21968,8 +21968,8 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_newInstance(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -21983,7 +21983,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_newInstance(
     }
     attr = (*intern).ptr as *mut attribute_reference;
     ce = zend_lookup_class((*(*attr).data).name);
-    if ce.is_null() {
+    if php_zend_type_core::ptr_is_absent(ce.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Attribute class \"%s\" not found\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21996,7 +21996,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_newInstance(
         b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
     );
-    if marker.is_null() {
+    if php_zend_type_core::ptr_is_absent(marker.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Attempting to use non-attribute class \"%s\" as attribute\0" as *const u8
@@ -22006,7 +22006,7 @@ pub unsafe extern "C" fn zim_ReflectionAttribute_newInstance(
         return;
     }
     let mut flags: uint32_t = zend_attribute_attribute_get_flags(marker, ce);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*attr).target & flags == 0 {
@@ -22074,14 +22074,14 @@ pub unsafe extern "C" fn zim_ReflectionEnum___construct(
     mut return_value: *mut zval,
 ) {
     reflection_class_object_ctor(execute_data, return_value, 0 as ::core::ffi::c_int);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22122,8 +22122,8 @@ pub unsafe extern "C" fn zim_ReflectionEnum_hasCase(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22139,7 +22139,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_hasCase(
     let mut class_const: *mut zend_class_constant =
         zend_hash_find_ptr(&raw mut (*ce).constants_table, name as *mut zend_string)
             as *mut zend_class_constant;
-    if class_const.is_null() {
+    if php_zend_type_core::ptr_is_absent(class_const.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -22170,8 +22170,8 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getCase(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22187,7 +22187,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getCase(
     let mut constant: *mut zend_class_constant =
         zend_hash_find_ptr(zend_class_constants_table(ce), name as *mut zend_string)
             as *mut zend_class_constant;
-    if constant.is_null() {
+    if php_zend_type_core::ptr_is_absent(constant.is_null()) {
         let mut format: *const ::core::ffi::c_char =
             b"Case %S::%S does not exist\0" as *const u8 as *const ::core::ffi::c_char;
         zend_throw_exception_ex(
@@ -22228,8 +22228,8 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getCases(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22305,8 +22305,8 @@ pub unsafe extern "C" fn zim_ReflectionEnum_isBacked(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22340,8 +22340,8 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getBackingType(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22397,14 +22397,14 @@ pub unsafe extern "C" fn zim_ReflectionEnumUnitCase___construct(
     mut return_value: *mut zval,
 ) {
     zim_ReflectionClassConstant___construct(execute_data, return_value);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22444,8 +22444,8 @@ pub unsafe extern "C" fn zim_ReflectionEnumUnitCase_getEnum(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22466,14 +22466,14 @@ pub unsafe extern "C" fn zim_ReflectionEnumBackedCase___construct(
     mut return_value: *mut zval,
 ) {
     zim_ReflectionEnumUnitCase___construct(execute_data, return_value);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22513,8 +22513,8 @@ pub unsafe extern "C" fn zim_ReflectionEnumBackedCase_getBackingValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -22529,7 +22529,7 @@ pub unsafe extern "C" fn zim_ReflectionEnumBackedCase_getBackingValue(
     ref_0 = (*intern).ptr as *mut zend_class_constant;
     if zval_get_type(&raw mut (*ref_0).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
         zval_update_constant_ex(&raw mut (*ref_0).value, (*ref_0).ce);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     }
@@ -22612,7 +22612,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber___construct(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !zend_ce_fiber.is_null() {
+                    if php_zend_type_core::ptr_is_present(zend_ce_fiber.is_null()) {
                         _error = &raw mut (*(*zend_ce_fiber).name).val as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -22637,7 +22637,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber___construct(
         }
         return;
     }
-    if !(*intern).ce.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
         zval_ptr_dtor(&raw mut (*intern).obj);
     }
     (*intern).ref_type = REF_TYPE_FIBER;
@@ -22748,7 +22748,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getTrace(
         }
         return;
     }
-    if fiber.is_null()
+    if php_zend_type_core::ptr_is_absent(fiber.is_null())
         || (*fiber).context.status as ::core::ffi::c_uint
             == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*fiber).context.status as ::core::ffi::c_uint
@@ -22794,7 +22794,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getExecutingLine(
         zend_wrong_parameters_none_error();
         return;
     }
-    if fiber.is_null()
+    if php_zend_type_core::ptr_is_absent(fiber.is_null())
         || (*fiber).context.status as ::core::ffi::c_uint
             == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*fiber).context.status as ::core::ffi::c_uint
@@ -22812,15 +22812,15 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getExecutingLine(
     } else {
         prev_execute_data = (*(*fiber).execute_data).prev_execute_data;
     }
-    while !prev_execute_data.is_null()
-        && ((*prev_execute_data).func.is_null()
+    while php_zend_type_core::ptr_is_present(prev_execute_data.is_null())
+        && (php_zend_type_core::ptr_is_absent((*prev_execute_data).func.is_null())
             || !((*(*prev_execute_data).func).common.type_0 as ::core::ffi::c_int
                 != ZEND_INTERNAL_FUNCTION))
     {
         prev_execute_data = (*prev_execute_data).prev_execute_data;
     }
-    if !prev_execute_data.is_null()
-        && !(*prev_execute_data).func.is_null()
+    if php_zend_type_core::ptr_is_present(prev_execute_data.is_null())
+        && php_zend_type_core::ptr_is_present((*prev_execute_data).func.is_null())
         && (*(*prev_execute_data).func).common.type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION
     {
@@ -22850,7 +22850,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getExecutingFile(
         zend_wrong_parameters_none_error();
         return;
     }
-    if fiber.is_null()
+    if php_zend_type_core::ptr_is_absent(fiber.is_null())
         || (*fiber).context.status as ::core::ffi::c_uint
             == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*fiber).context.status as ::core::ffi::c_uint
@@ -22868,15 +22868,15 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getExecutingFile(
     } else {
         prev_execute_data = (*(*fiber).execute_data).prev_execute_data;
     }
-    while !prev_execute_data.is_null()
-        && ((*prev_execute_data).func.is_null()
+    while php_zend_type_core::ptr_is_present(prev_execute_data.is_null())
+        && (php_zend_type_core::ptr_is_absent((*prev_execute_data).func.is_null())
             || !((*(*prev_execute_data).func).common.type_0 as ::core::ffi::c_int
                 != ZEND_INTERNAL_FUNCTION))
     {
         prev_execute_data = (*prev_execute_data).prev_execute_data;
     }
-    if !prev_execute_data.is_null()
-        && !(*prev_execute_data).func.is_null()
+    if php_zend_type_core::ptr_is_present(prev_execute_data.is_null())
+        && php_zend_type_core::ptr_is_present((*prev_execute_data).func.is_null())
         && (*(*prev_execute_data).func).common.type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION
     {
@@ -22911,7 +22911,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getCallable(
         zend_wrong_parameters_none_error();
         return;
     }
-    if fiber.is_null()
+    if php_zend_type_core::ptr_is_absent(fiber.is_null())
         || (*fiber).context.status as ::core::ffi::c_uint
             == ZEND_FIBER_STATUS_DEAD as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -23053,7 +23053,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant___construct(
         source_len,
     ) as *const ::core::ffi::c_char;
     let mut ns_len: size_t = 0 as size_t;
-    if !ns_end.is_null() {
+    if php_zend_type_core::ptr_is_present(ns_end.is_null()) {
         ns_len = ns_end.offset_from(&raw mut (*name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
         zend_str_tolower_copy(
@@ -23070,7 +23070,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant___construct(
     );
     let mut const_: *mut zend_constant = zend_get_constant_ptr(lc_name);
     zend_string_release_ex(lc_name as *mut zend_string, false_0 != 0);
-    if const_.is_null() {
+    if php_zend_type_core::ptr_is_absent(const_.is_null()) {
         let mut format: *const ::core::ffi::c_char =
             b"Constant \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;
         zend_throw_exception_ex(reflection_exception_ptr, 0 as zend_long, format, name);
@@ -23105,8 +23105,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23144,8 +23144,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getNamespaceName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23163,7 +23163,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getNamespaceName(
         '\\' as i32,
         (*(*const_).name).len,
     ) as *const ::core::ffi::c_char;
-    if !backslash.is_null() {
+    if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut length: size_t = backslash
             .offset_from(&raw mut (*(*const_).name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
@@ -23199,8 +23199,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getShortName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23218,7 +23218,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getShortName(
         '\\' as i32,
         (*(*const_).name).len,
     ) as *const ::core::ffi::c_char;
-    if !backslash.is_null() {
+    if php_zend_type_core::ptr_is_present(backslash.is_null()) {
         let mut prefix: size_t = (backslash
             .offset_from(&raw mut (*(*const_).name).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long
@@ -23261,8 +23261,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getValue(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23300,8 +23300,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_isDeprecated(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23339,8 +23339,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getFileName(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23353,7 +23353,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getFileName(
         return;
     }
     const_ = (*intern).ptr as *mut zend_constant;
-    if !(*const_).filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*const_).filename.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = (*const_).filename;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -23382,8 +23382,8 @@ unsafe extern "C" fn reflection_constant_find_ext(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23474,8 +23474,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant_getAttributes(
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23517,8 +23517,8 @@ pub unsafe extern "C" fn zim_ReflectionConstant___toString(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -23927,14 +23927,14 @@ unsafe extern "C" fn zend_object_alloc(
 unsafe extern "C" fn zend_generator_get_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
-    if (*generator).node.parent.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*generator).node.parent.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return generator;
     }
     let mut root: *mut zend_generator = (*generator).node.ptr.root;
-    if root.is_null() {
+    if php_zend_type_core::ptr_is_absent(root.is_null()) {
         root = zend_generator_update_root(generator);
     }
-    if !(*root).execute_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*root).execute_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return root;
     }
     return zend_generator_update_current(generator);
@@ -23947,7 +23947,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 2699277490688596607;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -23998,7 +23998,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -24010,14 +24010,14 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if !(*str).s.is_null() {
+    return if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         (*(*str).s).len
     } else {
         0 as size_t
@@ -24025,7 +24025,7 @@ unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -24036,7 +24036,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);
@@ -24117,7 +24117,7 @@ unsafe extern "C" fn smart_str_append_smart_str_ex(
     mut src: *const smart_str,
     mut persistent: bool,
 ) {
-    if !(*src).s.is_null() && (*(*src).s).len != 0 {
+    if php_zend_type_core::ptr_is_present((*src).s.is_null()) && (*(*src).s).len != 0 {
         smart_str_append_ex(dest, (*src).s, persistent);
     }
 }
@@ -41434,7 +41434,7 @@ unsafe extern "C" fn instantiate_reflection_method(
                 b"Calling ReflectionMethod::__construct() with 1 argument is deprecated, use ReflectionMethod::createFromMethodName() instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 return;
             }
         }
@@ -41476,8 +41476,8 @@ unsafe extern "C" fn instantiate_reflection_method(
             // cross-module copy.
             let strict = {
                 let prev = (*execute_data).prev_execute_data;
-                !prev.is_null()
-                    && !(*prev).func.is_null()
+                php_zend_type_core::ptr_is_present(prev.is_null())
+                    && php_zend_type_core::ptr_is_present((*prev).func.is_null())
                     && ((*(*prev).func).common.fn_flags
                         & ZEND_ACC_STRICT_TYPES)
                         != 0
@@ -41501,7 +41501,7 @@ unsafe extern "C" fn instantiate_reflection_method(
                     b"ReflectionMethod::__construct(): Passing null to parameter #1 ($objectOrMethod) of type object|string is deprecated\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
-                if !executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                     return;
                 }
             }
@@ -41552,8 +41552,8 @@ unsafe extern "C" fn instantiate_reflection_method(
     {
         return;
     }
-    if !arg1_obj.is_null() {
-        if arg2_str.is_null() {
+    if php_zend_type_core::ptr_is_present(arg1_obj.is_null()) {
+        if php_zend_type_core::ptr_is_absent(arg2_str.is_null()) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"cannot be null when argument #1 ($objectOrMethod) is an object\0"
@@ -41565,7 +41565,7 @@ unsafe extern "C" fn instantiate_reflection_method(
         ce = (*arg1_obj).ce;
         method_name = &raw const (*arg2_str).val as *const ::core::ffi::c_char;
         method_name_len = (*arg2_str).len;
-    } else if !arg2_str.is_null() {
+    } else if php_zend_type_core::ptr_is_present(arg2_str.is_null()) {
         class_name = zend_string_copy(arg1_str);
         method_name = &raw const (*arg2_str).val as *const ::core::ffi::c_char;
         method_name_len = (*arg2_str).len;
@@ -41580,7 +41580,7 @@ unsafe extern "C" fn instantiate_reflection_method(
             2 as size_t,
             name.offset((*arg1_str).len as isize),
         );
-        if tmp.is_null() {
+        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
             zend_argument_error(
                 reflection_exception_ptr,
                 1 as uint32_t,
@@ -41596,10 +41596,10 @@ unsafe extern "C" fn instantiate_reflection_method(
             .wrapping_sub(tmp_len)
             .wrapping_sub(2 as size_t);
     }
-    if !class_name.is_null() {
+    if php_zend_type_core::ptr_is_present(class_name.is_null()) {
         ce = zend_lookup_class(class_name);
-        if ce.is_null() {
-            if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     0 as zend_long,
@@ -41615,7 +41615,7 @@ unsafe extern "C" fn instantiate_reflection_method(
     if is_constructor {
         object = &raw mut (*execute_data).This;
     } else {
-        let mut called_ce: *mut zend_class_entry = if !(*execute_data).This.value.ce.is_null() {
+        let mut called_ce: *mut zend_class_entry = if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce
         } else {
             reflection_method_ptr
@@ -41630,7 +41630,7 @@ unsafe extern "C" fn instantiate_reflection_method(
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
     lcname = zend_str_tolower_dup(method_name, method_name_len);
     if ce == zend_ce_closure
-        && !orig_obj.is_null()
+        && php_zend_type_core::ptr_is_present(orig_obj.is_null())
         && method_name_len == 8 as size_t
         && memcmp(
             lcname as *const ::core::ffi::c_void,
@@ -41639,7 +41639,7 @@ unsafe extern "C" fn instantiate_reflection_method(
         ) == 0
         && {
             mptr = zend_get_closure_invoke_method(orig_obj);
-            !mptr.is_null()
+            php_zend_type_core::ptr_is_present(mptr.is_null())
         }
     {
         // mptr already set by the closure-invoke lookup
@@ -41649,7 +41649,7 @@ unsafe extern "C" fn instantiate_reflection_method(
             lcname,
             method_name_len,
         ) as *mut zend_function;
-        mptr.is_null()
+        php_zend_type_core::ptr_is_absent(mptr.is_null())
     } {
         _efree(lcname as *mut ::core::ffi::c_void);
         // ZSTR_ALLOCA_INIT replaced by a heap string (same lifetime).
@@ -41666,7 +41666,7 @@ unsafe extern "C" fn instantiate_reflection_method(
         return;
     }
     _efree(lcname as *mut ::core::ffi::c_void);
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         _free_function((*intern).ptr as *mut zend_function);
         zval_ptr_dtor(reflection_prop_name(object) as *mut zval);
         zval_ptr_dtor(reflection_prop_class(object) as *mut zval);
@@ -41749,7 +41749,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction___construct(
         );
         return;
     }
-    if !closure_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(closure_obj.is_null()) {
         fptr = zend_get_closure_method_def(closure_obj) as *mut zend_function;
     } else {
         if (*fname).val[0] == b'\\' as ::core::ffi::c_char {
@@ -41768,7 +41768,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction___construct(
             fptr = zend_fetch_function(lcname);
             zend_string_release(lcname);
         }
-        if fptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(fptr.is_null()) {
             zend_throw_exception_ex(
                 reflection_exception_ptr,
                 0 as zend_long,
@@ -41778,7 +41778,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction___construct(
             return;
         }
     }
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         zval_ptr_dtor(&raw mut (*intern).obj);
         zval_ptr_dtor(reflection_prop_name(object) as *mut zval);
     }
@@ -41794,7 +41794,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction___construct(
     }
     (*intern).ptr = fptr as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_FUNCTION;
-    if !closure_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(closure_obj.is_null()) {
         // ZVAL_OBJ_COPY(&intern->obj, closure_obj)
         zend_gc_addref(&raw mut (*closure_obj).gc);
         (*intern).obj.value.obj = closure_obj as *mut zend_object;
@@ -41824,8 +41824,8 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getClosure(
         return;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -41858,7 +41858,7 @@ pub unsafe extern "C" fn zim_ReflectionMethod_getClosure(
             ::core::ptr::null_mut::<zval>(),
         );
     } else {
-        if obj.is_null() {
+        if php_zend_type_core::ptr_is_absent(obj.is_null()) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"cannot be null for non-static methods\0" as *const u8
@@ -41921,8 +41921,8 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethods(
             as zend_long;
     }
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).ptr.is_null() {
-        if !executor_globals.exception.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             && (*executor_globals.exception).ce == reflection_exception_ptr
         {
             return;
@@ -41973,7 +41973,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethods(
             obj = (*intern).obj.value.obj as *mut zend_object;
         }
         let mut closure: *mut zend_function = zend_get_closure_invoke_method(obj);
-        if !closure.is_null() {
+        if php_zend_type_core::ptr_is_present(closure.is_null()) {
             if !_addmethod(closure, ce, (*return_value).value.arr as *mut HashTable, filter) {
                 _free_function(closure);
             }
@@ -42051,7 +42051,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                 fptr = zend_fetch_function(lcname);
                 zend_string_release(lcname);
             }
-            if fptr.is_null() {
+            if php_zend_type_core::ptr_is_absent(fptr.is_null()) {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
                     0 as zend_long,
@@ -42075,7 +42075,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                 (*reference).value.arr as *const HashTable,
                 1 as zend_ulong,
             );
-            if classref.is_null() || method.is_null() {
+            if php_zend_type_core::ptr_is_absent(classref.is_null()) || php_zend_type_core::ptr_is_absent(method.is_null()) {
                 zend_throw_exception(
                     reflection_exception_ptr,
                     b"Expected array($object, $method) or array($classname, $method)\0"
@@ -42088,11 +42088,11 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                 ce = (*(*classref).value.obj).ce;
             } else {
                 name = zval_try_get_string(classref);
-                if name.is_null() {
+                if php_zend_type_core::ptr_is_absent(name.is_null()) {
                     return;
                 }
                 ce = zend_lookup_class(name);
-                if ce.is_null() {
+                if php_zend_type_core::ptr_is_absent(ce.is_null()) {
                     zend_throw_exception_ex(
                         reflection_exception_ptr,
                         0 as zend_long,
@@ -42106,7 +42106,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                 zend_string_release(name);
             }
             name = zval_try_get_string(method);
-            if name.is_null() {
+            if php_zend_type_core::ptr_is_absent(name.is_null()) {
                 return;
             }
             lcname = zend_string_tolower(name);
@@ -42116,7 +42116,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                     fptr = zend_get_closure_invoke_method(
                         (*classref).value.obj as *mut zend_object,
                     );
-                    !fptr.is_null()
+                    php_zend_type_core::ptr_is_present(fptr.is_null())
                 }
             {
                 // fptr already set by the closure-invoke lookup
@@ -42125,7 +42125,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                     &raw mut (*ce).function_table,
                     lcname,
                 ) as *mut zend_function;
-                fptr.is_null()
+                php_zend_type_core::ptr_is_absent(fptr.is_null())
             } {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
@@ -42157,7 +42157,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
                         ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize,
                     ),
                 ) as *mut zend_function;
-                fptr.is_null()
+                php_zend_type_core::ptr_is_absent(fptr.is_null())
             } {
                 zend_throw_exception_ex(
                     reflection_exception_ptr,
@@ -42187,7 +42187,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
     if (*fptr).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
         num_args = num_args.wrapping_add(1);
     }
-    if !arg_name.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_name.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
         position = -1 as zend_long;
         if has_internal_arg_info(fptr) {
@@ -42260,7 +42260,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
         }
         return;
     }
-    if !(*intern).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         reflection_free_parameter_reference((*intern).ptr as *mut parameter_reference);
     }
     ref_ = _emalloc(::core::mem::size_of::<parameter_reference>() as size_t)
@@ -42273,7 +42273,7 @@ pub unsafe extern "C" fn zim_ReflectionParameter___construct(
     (*intern).ref_type = REF_TYPE_PARAMETER;
     (*intern).ce = ce;
     zval_ptr_dtor(&raw mut (*intern).obj);
-    if !reference.is_null() && is_closure {
+    if php_zend_type_core::ptr_is_present(reference.is_null()) && is_closure {
         (*intern).obj = *reference;
     } else {
         (*intern).obj.u1.type_info = IS_UNDEF as uint32_t;

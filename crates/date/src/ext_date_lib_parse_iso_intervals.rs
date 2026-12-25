@@ -294,7 +294,7 @@ unsafe extern "C" fn add_error(mut s: *mut Scanner, mut error: *const ::core::ff
     (*(*(*s).errors)
         .error_messages
         .offset(((*(*s).errors).error_count - 1 as ::core::ffi::c_int) as isize))
-    .position = (if !(*s).tok.is_null() {
+    .position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
@@ -302,7 +302,7 @@ unsafe extern "C" fn add_error(mut s: *mut Scanner, mut error: *const ::core::ff
     (*(*(*s).errors)
         .error_messages
         .offset(((*(*s).errors).error_count - 1 as ::core::ffi::c_int) as isize))
-    .character = (if !(*s).tok.is_null() {
+    .character = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         *(*s).tok as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -2213,7 +2213,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
             &raw mut in_0,
             b"Empty string\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !errors.is_null() {
+        if php_zend_type_core::ptr_is_present(errors.is_null()) {
             *errors = in_0.errors;
         } else {
             timelib_error_container_dtor(in_0.errors);
@@ -2414,7 +2414,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
         }
     }
     _efree(in_0.str_0 as *mut ::core::ffi::c_void);
-    if !errors.is_null() {
+    if php_zend_type_core::ptr_is_present(errors.is_null()) {
         *errors = in_0.errors;
     } else {
         timelib_error_container_dtor(in_0.errors);

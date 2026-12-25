@@ -257,11 +257,11 @@ pub unsafe extern "C" fn timelib_time_ctor() -> *mut timelib_time {
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_time_dtor(mut t: *mut timelib_time) {
-    if !(*t).tz_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
         (*t).tz_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !t.is_null() {
+    if php_zend_type_core::ptr_is_present(t.is_null()) {
         _efree(t as *mut ::core::ffi::c_void);
         t = ::core::ptr::null_mut::<timelib_time>();
     }
@@ -295,10 +295,10 @@ pub unsafe extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut
         orig as *const ::core::ffi::c_void,
         ::core::mem::size_of::<timelib_time>() as size_t,
     );
-    if !(*orig).tz_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*orig).tz_abbr.is_null()) {
         (*tmp).tz_abbr = _estrdup((*orig).tz_abbr);
     }
-    if !(*orig).tz_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*orig).tz_info.is_null()) {
         (*tmp).tz_info = (*orig).tz_info;
     }
     return tmp;
@@ -314,7 +314,7 @@ pub unsafe extern "C" fn timelib_rel_time_ctor() -> *mut timelib_rel_time {
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_rel_time_dtor(mut t: *mut timelib_rel_time) {
-    if !t.is_null() {
+    if php_zend_type_core::ptr_is_present(t.is_null()) {
         _efree(t as *mut ::core::ffi::c_void);
         t = ::core::ptr::null_mut::<timelib_rel_time>();
     }
@@ -338,7 +338,7 @@ pub unsafe extern "C" fn timelib_time_tz_abbr_update(
 ) {
     let mut i: ::core::ffi::c_uint = 0;
     let mut tz_abbr_len: size_t = strlen(tz_abbr);
-    if !(*tm).tz_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*tm).tz_abbr.is_null()) {
         _efree((*tm).tz_abbr as *mut ::core::ffi::c_void);
         (*tm).tz_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -384,11 +384,11 @@ pub unsafe extern "C" fn timelib_time_offset_ctor() -> *mut timelib_time_offset 
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offset) {
-    if !(*t).abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*t).abbr.is_null()) {
         _efree((*t).abbr as *mut ::core::ffi::c_void);
         (*t).abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !t.is_null() {
+    if php_zend_type_core::ptr_is_present(t.is_null()) {
         _efree(t as *mut ::core::ffi::c_void);
         t = ::core::ptr::null_mut::<timelib_time_offset>();
     }
@@ -429,12 +429,12 @@ pub unsafe extern "C" fn timelib_date_to_int(
     let mut ts: timelib_sll = 0;
     ts = (*d).sse;
     if ts < TIMELIB_LONG_MIN as timelib_sll || ts > TIMELIB_LONG_MAX as timelib_sll {
-        if !error.is_null() {
+        if php_zend_type_core::ptr_is_present(error.is_null()) {
             *error = 1 as ::core::ffi::c_int;
         }
         return 0 as timelib_long;
     }
-    if !error.is_null() {
+    if php_zend_type_core::ptr_is_present(error.is_null()) {
         *error = 0 as ::core::ffi::c_int;
     }
     return (*d).sse as timelib_long;
@@ -895,13 +895,13 @@ pub unsafe extern "C" fn timelib_dump_date(
                 );
             }
             3 => {
-                if !(*d).tz_abbr.is_null() {
+                if php_zend_type_core::ptr_is_present((*d).tz_abbr.is_null()) {
                     printf(
                         b" %s\0" as *const u8 as *const ::core::ffi::c_char,
                         (*d).tz_abbr,
                     );
                 }
-                if !(*d).tz_info.is_null() {
+                if php_zend_type_core::ptr_is_present((*d).tz_info.is_null()) {
                     printf(
                         b" %s\0" as *const u8 as *const ::core::ffi::c_char,
                         (*(*d).tz_info).name,

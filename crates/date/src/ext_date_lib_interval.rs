@@ -298,14 +298,14 @@ unsafe extern "C" fn timelib_diff_with_tzid(
     }
     timelib_do_rel_normalize(if (*rt).invert != 0 { one } else { two }, rt);
     if (*one).dst == 1 as ::core::ffi::c_int && (*two).dst == 0 as ::core::ffi::c_int {
-        if !(*two).tz_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*two).tz_info.is_null()) {
             if (*two).sse - (*one).sse + dst_corr < SECS_PER_DAY as timelib_sll {
                 (*rt).h -= dst_h_corr;
                 (*rt).i -= dst_m_corr;
             }
         }
     } else if (*one).dst == 0 as ::core::ffi::c_int && (*two).dst == 1 as ::core::ffi::c_int {
-        if !(*two).tz_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*two).tz_info.is_null()) {
             let mut success: ::core::ffi::c_int = timelib_get_time_zone_offset_info(
                 (*two).sse,
                 (*two).tz_info,

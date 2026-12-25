@@ -374,7 +374,7 @@ pub unsafe extern "C" fn timelib_set_timezone_from_offset(
     mut t: *mut timelib_time,
     mut utc_offset: timelib_sll,
 ) {
-    if !(*t).tz_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
     }
     (*t).tz_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -389,7 +389,7 @@ pub unsafe extern "C" fn timelib_set_timezone_from_abbr(
     mut t: *mut timelib_time,
     mut abbr_info: timelib_abbr_info,
 ) {
-    if !(*t).tz_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
     }
     (*t).tz_abbr = _estrdup(abbr_info.abbr);
@@ -409,7 +409,7 @@ pub unsafe extern "C" fn timelib_set_timezone(
     (*t).z = (*gmt_offset).offset as ::core::ffi::c_int;
     (*t).dst = (*gmt_offset).is_dst as ::core::ffi::c_int;
     (*t).tz_info = tz;
-    if !(*t).tz_abbr.is_null() {
+    if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
     }
     (*t).tz_abbr = _estrdup((*gmt_offset).abbr);
@@ -423,7 +423,7 @@ pub unsafe extern "C" fn timelib_apply_localtime(
     mut localtime: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
     if localtime != 0 {
-        if (*t).tz_info.is_null() {
+        if php_zend_type_core::ptr_is_absent((*t).tz_info.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         timelib_unixtime2local(t, (*t).sse);

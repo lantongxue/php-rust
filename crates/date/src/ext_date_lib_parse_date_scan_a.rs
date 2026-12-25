@@ -8142,12 +8142,12 @@ unsafe extern "C" fn add_warning(
         &raw mut (*(*s).errors).warning_count,
     );
     (*message).error_code = error_code;
-    (*message).position = (if !(*s).tok.is_null() {
+    (*message).position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
-    (*message).character = (if !(*s).tok.is_null() {
+    (*message).character = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         *(*s).tok as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -8174,12 +8174,12 @@ unsafe extern "C" fn add_error(
         &raw mut (*(*s).errors).error_count,
     );
     (*message).error_code = error_code;
-    (*message).position = (if !(*s).tok.is_null() {
+    (*message).position = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         (*s).tok.offset_from((*s).str_0) as ::core::ffi::c_long
     } else {
         0 as ::core::ffi::c_long
     }) as ::core::ffi::c_int;
-    (*message).character = (if !(*s).tok.is_null() {
+    (*message).character = (if php_zend_type_core::ptr_is_present((*s).tok.is_null()) {
         *(*s).tok as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -8329,7 +8329,7 @@ unsafe extern "C" fn timelib_get_nr_ex(
     }
     end = *ptr;
     let mut current_block_13: u64;
-    if !scanned_length.is_null() {
+    if php_zend_type_core::ptr_is_present(scanned_length.is_null()) {
         current_block_13 = 11650488183268122163;
     } else {
         current_block_13 = 1841672684692190573;
@@ -8626,7 +8626,7 @@ unsafe extern "C" fn timelib_lookup_month(
         end.offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     tp = &raw const timelib_month_lookup as *const timelib_lookup_table;
-    while !(*tp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
         let mut current_block_8: u64;
         if timelib_strcasecmp(word, (*tp).name) == 0 as ::core::ffi::c_int {
             current_block_8 = 10886091980245723256;
@@ -8739,7 +8739,7 @@ unsafe extern "C" fn timelib_lookup_relunit(
     );
     let mut current_block_7: u64;
     tp = &raw const timelib_relunit_lookup as *const timelib_relunit;
-    while !(*tp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
         if timelib_strcasecmp(word, (*tp).name) == 0 as ::core::ffi::c_int {
             current_block_7 = 6937071982253665452;
         } else {
@@ -8793,7 +8793,7 @@ unsafe extern "C" fn timelib_set_relative(
     let mut relunit: *const timelib_relunit = ::core::ptr::null::<timelib_relunit>();
     let mut current_block_1: u64;
     relunit = timelib_lookup_relunit(ptr);
-    if relunit.is_null() {
+    if php_zend_type_core::ptr_is_absent(relunit.is_null()) {
         current_block_1 = 792017965103506125;
     } else {
         current_block_1 = 6239978542346980191;
@@ -8976,7 +8976,7 @@ unsafe extern "C" fn abbr_search(
         _ => return &raw const timelib_timezone_utc as *const timelib_tz_lookup_table,
     }
     tp = &raw const timelib_timezone_lookup as *const timelib_tz_lookup_table;
-    while !(*tp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*tp).name.is_null()) {
         let mut current_block_14: u64;
         if timelib_strcasecmp(word, (*tp).name) == 0 as ::core::ffi::c_int {
             current_block_14 = 7095457783677275021;
@@ -9034,7 +9034,7 @@ unsafe extern "C" fn abbr_search(
         _ => return first_found_elem,
     }
     fmp = &raw const timelib_timezone_fallbackmap as *const timelib_tz_lookup_table;
-    while !(*fmp).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*fmp).name.is_null()) {
         let mut current_block_23: u64;
         if (*fmp).gmtoffset == gmtoffset as ::core::ffi::c_float
             && (*fmp).type_0 == isdst
@@ -9099,7 +9099,7 @@ unsafe extern "C" fn timelib_lookup_abbr(
                 -(1 as ::core::ffi::c_int) as timelib_long,
                 0 as ::core::ffi::c_int,
             );
-            !tp.is_null()
+            php_zend_type_core::ptr_is_present(tp.is_null())
         }
     {
         current_block_12 = 15619007995458559411;
@@ -9425,7 +9425,7 @@ pub unsafe extern "C" fn timelib_parse_zone(
                                 .expect(
                                     "non-null function pointer",
                                 )(tz_abbr, tzdb, &raw mut dummy_error_code);
-                            if !res.is_null() {
+                            if php_zend_type_core::ptr_is_present(res.is_null()) {
                                 current_block_30 = 11298138898191919651;
                             } else {
                                 current_block_30 = 4068382217303356765;
